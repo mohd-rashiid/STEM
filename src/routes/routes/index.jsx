@@ -13,26 +13,26 @@ const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
 
-
 // ----------------------------------------------------------------------
 
 export default function Router() {
-  const role = 'super_admin'
+  const role = 'super_admin';
 
   const publicRoutes = [
     {
-      element: <CompactLayout>
-        <Outlet />
-      </CompactLayout>,
+      element: (
+        <CompactLayout>
+          <Outlet />
+        </CompactLayout>
+      ),
       children: [
         { path: 'new', element: 'pubic', index: true },
 
         { path: '404', element: <Page404 /> },
         { path: '*', element: <Navigate to="/404" /> },
-      ]
+      ],
     },
-  ]
-
+  ];
 
   const authRoutes = [
     {
@@ -71,8 +71,7 @@ export default function Router() {
         { path: '*', element: <Navigate to="/404" /> },
       ],
     },
-
-  ]
+  ];
 
   const routesList = [
     {
@@ -101,7 +100,6 @@ export default function Router() {
       ],
     },
 
-
     // handle notfound routes
     {
       path: '/',
@@ -113,16 +111,13 @@ export default function Router() {
     },
   ];
 
-
-
-
   const adminRoutes = [
     // PartnerType
     {
       path: 'partnerType',
       element: 'asd',
     },
-  ]
+  ];
 
   const handleRouteByRoles = () => {
     switch (role) {
@@ -130,9 +125,9 @@ export default function Router() {
         const modifiedRoute = routesList?.map((route) =>
           route.path === '/dashboard'
             ? {
-              ...route,
-              children: [...route.children, ...adminRoutes],
-            }
+                ...route,
+                children: [...route.children, ...adminRoutes],
+              }
             : route
         );
         return modifiedRoute;
@@ -146,7 +141,7 @@ export default function Router() {
   return useRoutes([
     {
       path: '/',
-      element: <Navigate to='/dashboard/app' replace />,
+      element: <Navigate to="/dashboard/app" replace />,
     },
 
     ...handleRouteByRoles(),

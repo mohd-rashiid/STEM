@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createReview = createAsyncThunk(
   'reviews/create',
@@ -40,38 +41,44 @@ export const updateReviewDetails = createAsyncThunk(
     }
   }
 );
-export const getAllReview = createAsyncThunk('reviews/list', async ({ page, search, dispatch, limit }) => {
-  try {
-    // const URL_DROPDOWN = `/review/admin/all`;
+export const getAllReview = createAsyncThunk(
+  'reviews/list',
+  async ({ page, search, dispatch, limit }) => {
+    try {
+      // const URL_DROPDOWN = `/review/admin/all`;
 
-    const response = await get(
-      `/review/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`
-    );
-    if (response) {
-      return {
-        list: response?.reviews,
-        total: response?.total,
-      };
+      const response = await get(
+        `/review/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`
+      );
+      if (response) {
+        return {
+          list: response?.reviews,
+          total: response?.total,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
-export const getReviewDetails = createAsyncThunk('reviews/single', async ({ reviewId, dispatch }) => {
-  try {
-    const response = await get(`/review/admin/${reviewId}/`);
-    if (response) {
-      return response;
+export const getReviewDetails = createAsyncThunk(
+  'reviews/single',
+  async ({ reviewId, dispatch }) => {
+    try {
+      const response = await get(`/review/admin/${reviewId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 export const deleteReview = createAsyncThunk(
   'reviews/delete',
   async ({ reviewId, dispatch, handleCloseDeleteDialog }) => {

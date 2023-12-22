@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+
 import { getDashboardDatas } from '../api/dashboard';
 
 export const dashboardSlice = createSlice({

@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+
 import { getApp } from '../api/app';
 
 export const appSlice = createSlice({

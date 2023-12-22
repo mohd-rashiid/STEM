@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createPartnerCommission = createAsyncThunk(
   'partner-commission/create',
@@ -11,7 +12,9 @@ export const createPartnerCommission = createAsyncThunk(
       if (response) {
         handleClose();
         handleClear();
-        dispatch(activeSnack({ type: 'success', message: 'partner-commission created successfully' }));
+        dispatch(
+          activeSnack({ type: 'success', message: 'partner-commission created successfully' })
+        );
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -26,9 +29,9 @@ export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
   async ({ page, search, dispatch, limit }) => {
     try {
-      const URL = `/partner-commission/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }`;
+      const URL = `/partner-commission/admin/all?page=${page && page}&search=${
+        search && search
+      }&limit=${limit && limit}`;
 
       const URL_DROPDOWN = `/partner-commission/admin/all`;
 
@@ -79,7 +82,9 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
         // if (navigate) {
         //   navigate();
         // }
-        dispatch(activeSnack({ type: 'success', message: 'partner-commission updated Successfully' }));
+        dispatch(
+          activeSnack({ type: 'success', message: 'partner-commission updated Successfully' })
+        );
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -97,7 +102,9 @@ export const deletePartnerCommission = createAsyncThunk(
       const response = await del(`/partner-commission/admin/${partnerCommissionId}/`);
       if (response) {
         handleCloseDeleteDialog();
-        dispatch(activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' }));
+        dispatch(
+          activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
+        );
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

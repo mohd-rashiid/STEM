@@ -21,7 +21,6 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
-
   const [errorMsg, setErrorMsg] = useState('');
 
   const password = useBoolean();
@@ -51,9 +50,7 @@ export default function RegisterView() {
     formState: { isSubmitting },
   } = methods;
 
-  const onSubmit = handleSubmit(async (data) => {
-
-  });
+  const onSubmit = handleSubmit(async (data) => {});
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5, position: 'relative' }}>
@@ -62,7 +59,7 @@ export default function RegisterView() {
       <Stack direction="row" spacing={0.5}>
         <Typography variant="body2"> Already have an account? </Typography>
 
-        <Link href='/auth/login' component={RouterLink} variant="subtitle2">
+        <Link href="/auth/login" component={RouterLink} variant="subtitle2">
           Sign in
         </Link>
       </Stack>

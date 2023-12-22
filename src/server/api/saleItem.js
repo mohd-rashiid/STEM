@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createSaleItem = createAsyncThunk(
   'saleItem/create',
@@ -52,18 +53,21 @@ export const getAllSaleItem = createAsyncThunk(
   }
 );
 
-export const getSaleItemDetails = createAsyncThunk('SaleItem/single', async ({ saleItemId, dispatch }) => {
-  try {
-    const response = await get(`/sale-item/admin/${saleItemId}/`);
-    if (response) {
-      return response;
+export const getSaleItemDetails = createAsyncThunk(
+  'SaleItem/single',
+  async ({ saleItemId, dispatch }) => {
+    try {
+      const response = await get(`/sale-item/admin/${saleItemId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updateSaleItemDetails = createAsyncThunk(
   'SaleItem/update',

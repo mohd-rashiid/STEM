@@ -1,41 +1,45 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
-export const createSchool = createAsyncThunk('school/create', async ({ state, dispatch, handleClose, handleClear }) => {
-  try {
-    const URL = `/school/admin/new`;
-    const response = await post(URL, state);
-    if (response) {
-      handleClose();
-      handleClear();
-      dispatch(
-        getAllSchool({
-          page: 1,
-          search: '',
-          dispatch,
-          limit: 10,
-          partner: '',
-          lab_model: '',
-        })
-      );
-      dispatch(activeSnack({ type: 'success', message: 'School Item created successfully' }));
-      return response;
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createSchool = createAsyncThunk(
+  'school/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/school/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(
+          getAllSchool({
+            page: 1,
+            search: '',
+            dispatch,
+            limit: 10,
+            partner: '',
+            lab_model: '',
+          })
+        );
+        dispatch(activeSnack({ type: 'success', message: 'School Item created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const getAllSchool = createAsyncThunk(
   'school/list',
   async ({ page, search, dispatch, limit, partner, lab_model }) => {
     try {
-      const URL = `/school/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&partner=${
-        partner ?? ''
-      }&lab_model=${lab_model || ''}`;
+      const URL = `/school/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
 
       const URL_DROPDOWN = `/school/admin/all`;
 
@@ -57,18 +61,21 @@ export const getAllSchool = createAsyncThunk(
   }
 );
 
-export const getSchoolDetails = createAsyncThunk('school/single', async ({ schoolId, dispatch }) => {
-  try {
-    const response = await get(`/school/admin/${schoolId}/`);
-    if (response) {
-      return response;
+export const getSchoolDetails = createAsyncThunk(
+  'school/single',
+  async ({ schoolId, dispatch }) => {
+    try {
+      const response = await get(`/school/admin/${schoolId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updateSchoolDetails = createAsyncThunk(
   'school/update',

@@ -1,31 +1,35 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
-export const createSale = createAsyncThunk('sale/create', async ({ state, dispatch, handleClose, handleClear }) => {
-  try {
-    const URL = `/sale/admin/new`;
-    const response = await post(URL, state);
-    if (response) {
-      handleClose();
-      handleClear();
-      dispatch(activeSnack({ type: 'success', message: 'Sale Item created successfully' }));
-      return response;
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createSale = createAsyncThunk(
+  'sale/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/sale/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(activeSnack({ type: 'success', message: 'Sale Item created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
   async ({ page, search, dispatch, limit, partner, sale_items, sale_status }) => {
     try {
-      const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&partner=${
-        partner ?? ''
-      }&sale_items=${sale_items || ''}&sale_status=${sale_status || ''}`;
+      const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }&partner=${partner ?? ''}&sale_items=${sale_items || ''}&sale_status=${sale_status || ''}`;
 
       const URL_DROPDOWN = `/sale/admin/all`;
 
@@ -60,36 +64,42 @@ export const getSaleDetails = createAsyncThunk('Sale/single', async ({ saleId, d
   }
 });
 
-export const updateSaleDetails = createAsyncThunk('Sale/update', async ({ state, saleId, dispatch, navigate }) => {
-  try {
-    const URL = `/sale/admin/${saleId}`;
+export const updateSaleDetails = createAsyncThunk(
+  'Sale/update',
+  async ({ state, saleId, dispatch, navigate }) => {
+    try {
+      const URL = `/sale/admin/${saleId}`;
 
-    const response = await put(URL, state);
-    if (response) {
-      if (navigate) {
-        navigate();
+      const response = await put(URL, state);
+      if (response) {
+        if (navigate) {
+          navigate();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Sale Item updated Successfully' }));
+        return response;
       }
-      dispatch(activeSnack({ type: 'success', message: 'Sale Item updated Successfully' }));
-      return response;
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
-export const deleteSale = createAsyncThunk('Sale/delete', async ({ saleId, dispatch, handleCloseDeleteDialog }) => {
-  try {
-    const response = await del(`/sale/admin/${saleId}/`);
-    if (response) {
-      handleCloseDeleteDialog();
-      dispatch(activeSnack({ type: 'success', message: 'Sale Item deleted Successfully' }));
-      return response?._id;
+export const deleteSale = createAsyncThunk(
+  'Sale/delete',
+  async ({ saleId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/sale/admin/${saleId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'Sale Item deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);

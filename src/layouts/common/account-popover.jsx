@@ -47,7 +47,6 @@ export default function AccountPopover() {
 
   const { user } = useMockedUser();
 
-
   const popover = usePopover();
 
   const signOff = async () => {
@@ -120,13 +119,10 @@ export default function AccountPopover() {
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-
-        <MenuItem
-          sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
-          onClick={logout} >
+        <MenuItem sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }} onClick={logout}>
           Logout
         </MenuItem>
-        <Tooltip title='Logout from all device'>
+        <Tooltip title="Logout from all device">
           <MenuItem id="signOffId" onClick={signOff} sx={{ m: 1 }}>
             Sign Off
           </MenuItem>

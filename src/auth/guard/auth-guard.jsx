@@ -10,7 +10,6 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-
 export default function AuthGuard({ children }) {
   const { loading } = useSelector((state) => ({
     loading: state.auth.loading,

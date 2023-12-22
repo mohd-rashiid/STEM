@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { getAuthenticatedUserApi, loginApi, logoutApi, registerApi } from '../api/auth';
+
+import { loginApi, logoutApi, registerApi, getAuthenticatedUserApi } from '../api/auth';
 
 export const authSlice = createSlice({
   name: 'auth',

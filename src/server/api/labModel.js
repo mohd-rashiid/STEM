@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createLabModel = createAsyncThunk(
   'lab-model/create',
@@ -22,44 +23,50 @@ export const createLabModel = createAsyncThunk(
   }
 );
 
-export const getAllLabModel = createAsyncThunk('lab-model/list', async ({ page, search, dispatch, limit, school }) => {
-  try {
-    const URL = `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&school=${
-      school || ''
-    }`;
+export const getAllLabModel = createAsyncThunk(
+  'lab-model/list',
+  async ({ page, search, dispatch, limit, school }) => {
+    try {
+      const URL = `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }&school=${school || ''}`;
 
-    const URL_DROPDOWN = `/lab-model/admin/all`;
+      const URL_DROPDOWN = `/lab-model/admin/all`;
 
-    const response = await get(page ? URL : URL_DROPDOWN);
-    console.log(response);
-    if (response) {
-      return {
-        // response,
-        labModels: response?.labModels,
-        total: response?.total,
-        page: response?.page,
-      };
+      const response = await get(page ? URL : URL_DROPDOWN);
+      console.log(response);
+      if (response) {
+        return {
+          // response,
+          labModels: response?.labModels,
+          total: response?.total,
+          page: response?.page,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
-export const getLabModelDetails = createAsyncThunk('lab-model/single', async ({ labModelId, dispatch }) => {
-  try {
-    console.log('ID:', labModelId);
-    const response = await get(`/lab-model/admin/${labModelId}`);
-    if (response) {
-      return response;
+export const getLabModelDetails = createAsyncThunk(
+  'lab-model/single',
+  async ({ labModelId, dispatch }) => {
+    try {
+      console.log('ID:', labModelId);
+      const response = await get(`/lab-model/admin/${labModelId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updateLabModelDetails = createAsyncThunk(
   'lab-model/update',

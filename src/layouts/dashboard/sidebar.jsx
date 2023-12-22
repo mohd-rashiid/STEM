@@ -11,7 +11,7 @@ const icon = (name) => (
 // ----------------------------------------------------------------------
 
 export function useNavData() {
-  const baseRoute = '/dashboard'
+  const baseRoute = '/dashboard';
   const data = useMemo(
     () => [
       {
@@ -43,7 +43,6 @@ export function useNavData() {
 
   return data;
 }
-
 
 // const ICONS = {
 //   job: icon('ic_job'),

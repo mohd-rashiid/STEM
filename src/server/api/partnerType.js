@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createPartnerType = createAsyncThunk(
   'partnerType/create',
@@ -30,41 +31,49 @@ export const createPartnerType = createAsyncThunk(
   }
 );
 
-export const getAllPartnerType = createAsyncThunk('partnerType/list', async ({ page, search, dispatch, limit }) => {
-  try {
-    const URL = `/partner-type/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`;
+export const getAllPartnerType = createAsyncThunk(
+  'partnerType/list',
+  async ({ page, search, dispatch, limit }) => {
+    try {
+      const URL = `/partner-type/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }`;
 
-    const URL_DROPDOWN = `/partner-type/admin/all`;
+      const URL_DROPDOWN = `/partner-type/admin/all`;
 
-    const response = await get(page ? URL : URL_DROPDOWN);
-    console.log(response);
-    if (response) {
-      return {
-        // response,
-        partnerTypes: response?.partnertypes,
-        total: response?.total,
-        page: response?.page,
-      };
+      const response = await get(page ? URL : URL_DROPDOWN);
+      console.log(response);
+      if (response) {
+        return {
+          // response,
+          partnerTypes: response?.partnertypes,
+          total: response?.total,
+          page: response?.page,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
-export const getPartnerTypeDetails = createAsyncThunk('partnerType/single', async ({ partnerTypeId, dispatch }) => {
-  try {
-    const response = await get(`/partner-type/admin/${partnerTypeId}/`);
-    if (response) {
-      return response;
+export const getPartnerTypeDetails = createAsyncThunk(
+  'partnerType/single',
+  async ({ partnerTypeId, dispatch }) => {
+    try {
+      const response = await get(`/partner-type/admin/${partnerTypeId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updatePartnerTypeDetails = createAsyncThunk(
   'partnerType/update',

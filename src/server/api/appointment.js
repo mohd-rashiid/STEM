@@ -1,21 +1,30 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
-export const createAppointment = createAsyncThunk('appointment/create', async ({ state, dispatch, handleClose }) => {
-  try {
-    const response = await post(`/appointment/admin/new`, state);
-    if (response) {
-      handleClose();
-      dispatch(activeSnack({ type: 'success', message: 'Create Appointment SuccessFully' }));
-      return response;
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createAppointment = createAsyncThunk(
+  'appointment/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const response = await post(`/appointment/admin/new`, state);
+      if (response) {
+        handleClose();
+        dispatch(activeSnack({ type: 'success', message: 'Create Appointment SuccessFully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message || 'something went wrong' }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const getAllAppointment = createAsyncThunk(
   'appointment/list',
@@ -24,9 +33,9 @@ export const getAllAppointment = createAsyncThunk(
       // const URL = `/appointment/admin/all?page=${page && page}&limit=${limit && limit}&search=${
       //   search && search
       // }&fromDate=${from || ''}&toDate=${to || ''}`;
-      const URL = `/appointment/admin/all?page=${page || ''}&limit=${limit || ''}&search=${search || ''}&fromDate=${
-        from || ''
-      }&toDate=${to || ''}&status=${status || ''}`;
+      const URL = `/appointment/admin/all?page=${page || ''}&limit=${limit || ''}&search=${
+        search || ''
+      }&fromDate=${from || ''}&toDate=${to || ''}&status=${status || ''}`;
       // const URL_DROPDOWN = '/appointment/admin/all';
       // &limit=${limit && limit}&sortBy=${
       //   sortBy && sortBy
@@ -64,18 +73,21 @@ export const deleteAppointment = createAsyncThunk(
   }
 );
 
-export const getAppointmentDetails = createAsyncThunk('appointment/single', async ({ appointmentId, dispatch }) => {
-  try {
-    const response = await get(`/appointment/admin/${appointmentId}/`);
-    if (response) {
-      return response;
+export const getAppointmentDetails = createAsyncThunk(
+  'appointment/single',
+  async ({ appointmentId, dispatch }) => {
+    try {
+      const response = await get(`/appointment/admin/${appointmentId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updateAppointmentDetails = createAsyncThunk(
   'appointment/update',
@@ -90,7 +102,12 @@ export const updateAppointmentDetails = createAsyncThunk(
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       console.log(error);
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message || 'something went wrong' }));
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
       throw error?.response?.data?.message;
     }
   }

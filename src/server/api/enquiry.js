@@ -1,21 +1,30 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
-export const createEnquiry = createAsyncThunk('enquiry/create', async ({ state, dispatch, handleClose }) => {
-  try {
-    const response = await post(`/enquiry/admin/new`, state);
-    if (response) {
-      handleClose();
-      dispatch(activeSnack({ type: 'success', message: 'Create Enquiry SuccessFully' }));
-      return response;
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createEnquiry = createAsyncThunk(
+  'enquiry/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const response = await post(`/enquiry/admin/new`, state);
+      if (response) {
+        handleClose();
+        dispatch(activeSnack({ type: 'success', message: 'Create Enquiry SuccessFully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message || 'something went wrong' }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const getAllEnquiry = createAsyncThunk(
   'enquiry/list',
@@ -26,9 +35,9 @@ export const getAllEnquiry = createAsyncThunk(
       if (isDropDown) {
         URL = `/enquiry/admin/all?page=${page && page}&limit=${limit && limit}`;
       } else {
-        URL = `/enquiry/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&fromDate=${
-          from && from
-        }&toDate=${to && to}&status=${status || ''}`;
+        URL = `/enquiry/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&fromDate=${from && from}&toDate=${to && to}&status=${status || ''}`;
       }
 
       // &sortBy=${sortBy && sortBy}&sortDirection=${sortDirection && sortDirection}`;
@@ -66,18 +75,21 @@ export const deleteEnquiry = createAsyncThunk(
   }
 );
 
-export const getEnquiryDetails = createAsyncThunk('enquiry/single', async ({ enquiryId, dispatch }) => {
-  try {
-    const response = await get(`/enquiry/admin/${enquiryId}/`);
-    if (response) {
-      return response;
+export const getEnquiryDetails = createAsyncThunk(
+  'enquiry/single',
+  async ({ enquiryId, dispatch }) => {
+    try {
+      const response = await get(`/enquiry/admin/${enquiryId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updateEnquiryDetails = createAsyncThunk(
   'enquiry/update',
@@ -96,7 +108,12 @@ export const updateEnquiryDetails = createAsyncThunk(
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message || 'something went wrong' }));
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
       throw error?.response?.data?.message;
     }
   }

@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { del, get, post, put } from './http';
 
 export const createPartner = createAsyncThunk(
   'partner/create',
@@ -35,9 +36,9 @@ export const getAllPartner = createAsyncThunk(
   'partner/list',
   async ({ page, search, dispatch, limit, type, partner_type, country }) => {
     try {
-      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&type=${
-        type || ''
-      }&partner_type=${partner_type || ''}&country=${country || ''}`;
+      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
 
       const URL_DROPDOWN = `/partner/admin/all`;
 
@@ -59,18 +60,21 @@ export const getAllPartner = createAsyncThunk(
   }
 );
 
-export const getPartnerDetails = createAsyncThunk('Partner/single', async ({ partnerId, dispatch }) => {
-  try {
-    const response = await get(`/partner/admin/${partnerId}/`);
-    if (response) {
-      return response;
+export const getPartnerDetails = createAsyncThunk(
+  'Partner/single',
+  async ({ partnerId, dispatch }) => {
+    try {
+      const response = await get(`/partner/admin/${partnerId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 export const updatePartnerDetails = createAsyncThunk(
   'Partner/update',

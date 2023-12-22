@@ -26,7 +26,6 @@ export default function LoginView() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
     loading: state.auth.loading,
@@ -117,9 +116,11 @@ export default function LoginView() {
     <>
       {renderHead}
 
-
-      {error?.message && <Alert severity="error" sx={{ mb: 3 }}>{error?.message}</Alert>}
-
+      {error?.message && (
+        <Alert severity="error" sx={{ mb: 3 }}>
+          {error?.message}
+        </Alert>
+      )}
 
       <FormProvider methods={methods} onSubmit={onSubmit}>
         {renderForm}

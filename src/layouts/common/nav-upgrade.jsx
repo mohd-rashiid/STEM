@@ -3,7 +3,6 @@ import Typography from '@mui/material/Typography';
 
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
-
 // ----------------------------------------------------------------------
 
 export default function NavUpgrade() {
@@ -40,7 +39,7 @@ export default function NavUpgrade() {
         </Box> */}
 
         <Stack spacing={0} sx={{ mb: 2, mt: 1.5, width: 1 }}>
-          <Typography variant="subtitle2" noWrap sx={{ color: "#1881bb" }}>
+          <Typography variant="subtitle2" noWrap sx={{ color: '#1881bb' }}>
             {/* {user?.displayName} */}
             from osperb
           </Typography>
