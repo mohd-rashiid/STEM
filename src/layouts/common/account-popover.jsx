@@ -1,7 +1,10 @@
 import { m } from 'framer-motion';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import { Tooltip } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
@@ -12,8 +15,6 @@ import Typography from '@mui/material/Typography';
 import { useRouter } from 'src/routes/hooks';
 
 import { useMockedUser } from 'src/hooks/use-mocked-user';
-
-import { useAuthContext } from 'src/auth/hooks';
 
 import { varHover } from 'src/components/animate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -39,21 +40,25 @@ const OPTIONS = [
 
 export default function AccountPopover() {
   const router = useRouter();
+  const navigate = useNavigate();
+  const { account } = useSelector((state) => ({
+    account: state.auth.user,
+  }));
 
   const { user } = useMockedUser();
 
-  const { logout } = useAuthContext();
 
   const popover = usePopover();
 
-  const handleLogout = async () => {
-    try {
-      await logout();
-      popover.onClose();
-      router.replace('/');
-    } catch (error) {
-      console.error(error);
-    }
+  const signOff = async () => {
+    popover.onClose();
+    navigate('/auth/logout');
+  };
+
+  const logout = () => {
+    popover.onClose();
+    navigate('/auth/login');
+    sessionStorage.clear();
   };
 
   const handleClickItem = (path) => {
@@ -115,12 +120,17 @@ export default function AccountPopover() {
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
+
         <MenuItem
-          onClick={handleLogout}
           sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
-        >
+          onClick={logout} >
           Logout
         </MenuItem>
+        <Tooltip title='Logout from all device'>
+          <MenuItem id="signOffId" onClick={signOff} sx={{ m: 1 }}>
+            Sign Off
+          </MenuItem>
+        </Tooltip>
       </CustomPopover>
     </>
   );

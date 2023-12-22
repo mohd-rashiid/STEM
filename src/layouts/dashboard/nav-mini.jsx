@@ -9,7 +9,7 @@ import Logo from 'src/components/logo';
 import { NavSectionMini } from 'src/components/nav-section';
 
 import { NAV } from '../config-layout';
-import { useNavData } from './config-navigation';
+import { useNavData } from './sidebar';
 import NavToggleButton from '../common/nav-toggle-button';
 
 // ----------------------------------------------------------------------

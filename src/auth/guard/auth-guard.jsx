@@ -1,23 +1,20 @@
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
+
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
+import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-import { useAuthContext } from '../hooks';
-
-// ----------------------------------------------------------------------
-
-const loginPaths = {
-  jwt: paths.auth.jwt.login,
-};
-
-// ----------------------------------------------------------------------
 
 export default function AuthGuard({ children }) {
-  const { loading } = useAuthContext();
+  const { loading } = useSelector((state) => ({
+    loading: state.auth.loading,
+  }));
 
   return <>{loading ? <SplashScreen /> : <Container> {children}</Container>}</>;
 }
@@ -30,26 +27,16 @@ AuthGuard.propTypes = {
 
 function Container({ children }) {
   const router = useRouter();
-
-  const { authenticated, method } = useAuthContext();
-
+  const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
 
   const check = useCallback(() => {
-    if (!authenticated) {
-      const searchParams = new URLSearchParams({
-        returnTo: window.location.pathname,
-      }).toString();
-
-      const loginPath = loginPaths[method];
-
-      const href = `${loginPath}?${searchParams}`;
-
-      router.replace(href);
+    if (!token) {
+      router.replace('/auth/login');
     } else {
       setChecked(true);
     }
-  }, [authenticated, method, router]);
+  }, [router, token]);
 
   useEffect(() => {
     check();

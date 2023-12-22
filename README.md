@@ -1,13 +1,5 @@
-## NODE.JS
+# CRINNOLABES ERP LMS DASHBOARD
 
-- Node 16.x || 18.x
+It is a learning platform with erp system
 
-## USING YARN (Recommend)
-
-- yarn install
-- yarn dev
-
-## USING NPM
-
-- npm i OR npm i --legacy-peer-deps
-- npm run dev
+TECHNOLOGY : react js, mui, redux-toolkit, hook-form

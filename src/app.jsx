@@ -3,7 +3,8 @@ import 'src/global.css';
 
 // ----------------------------------------------------------------------
 
-import Router from 'src/routes/sections';
+import { Provider } from 'react-redux';
+import Router from 'src/routes/routes';
 
 import ThemeProvider from 'src/theme';
 
@@ -13,45 +14,33 @@ import ProgressBar from 'src/components/progress-bar';
 import { MotionLazy } from 'src/components/animate/motion-lazy';
 import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
 
-import { AuthProvider } from 'src/auth/context/jwt';
+import store from './server/store/store';
 
 // ----------------------------------------------------------------------
 
 export default function App() {
-  const charAt = `
-
-  ░░░    ░░░
-  ▒▒▒▒  ▒▒▒▒
-  ▒▒ ▒▒▒▒ ▒▒
-  ▓▓  ▓▓  ▓▓
-  ██      ██
-
-  `;
-
-  console.info(`%c${charAt}`, 'color: #5BE49B');
-
   useScrollToTop();
 
   return (
-    <AuthProvider>
-      <SettingsProvider
-        defaultSettings={{
-          themeMode: 'light', // 'light' | 'dark'
-          themeDirection: 'ltr', //  'rtl' | 'ltr'
-          themeContrast: 'default', // 'default' | 'bold'
-          themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
-          themeColorPresets: 'default', // 'default' | 'cyan' | 'purple' | 'blue' | 'orange' | 'red'
-          themeStretch: false,
-        }}
-      >
-        <ThemeProvider>
-          <MotionLazy>
+    <SettingsProvider
+      defaultSettings={{
+        themeMode: 'light', // 'light' | 'dark'
+        themeDirection: 'ltr', //  'rtl' | 'ltr'
+        themeContrast: 'default', // 'default' | 'bold'
+        themeLayout: 'vertical', // 'vertical' | 'horizontal' | 'mini'
+        themeColorPresets: 'default', // 'default' | 'cyan' | 'purple' | 'blue' | 'orange' | 'red'
+        themeStretch: false,
+      }}
+    >
+      <ThemeProvider>
+        <MotionLazy>
+          <Provider store={store}>
             <SettingsDrawer />
             <ProgressBar />
             <Router />
-          </MotionLazy>
-        </ThemeProvider>
-      </SettingsProvider>
-    </AuthProvider>
+          </Provider>
+        </MotionLazy>
+      </ThemeProvider>
+    </SettingsProvider>
   );
 }

@@ -1,0 +1,146 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+import { covertToJSON } from '../../utils/stateToJson';
+import {
+  createPartnerCommission,
+  getAllPartnerCommission,
+  deletePartnerCommission,
+  getPartnerCommissionDetails,
+  updatePartnerCommissionDetails,
+} from '../api/partnerCommission';
+
+export const partnerCommissionSlice = createSlice({
+  name: 'partnerCommission',
+  initialState: {
+    loading: false,
+    error: {},
+    // staff
+    partnerCommission: {},
+    staffDropList: [],
+    partnerCommissionDetails: {},
+  },
+  reducers: {
+    clearStaffError: (state) => {
+      state.error = true;
+    },
+  },
+  extraReducers: {
+    // create staff details
+    [createPartnerCommission.pending]: (state) => {
+      state.loading = true;
+    },
+    [createPartnerCommission.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.partnerCommission;
+
+      const oldPartnerCommission = jsonState?.countrys;
+
+      const modifiedPartnerCommissionList = {
+        ...jsonState,
+        countrys: Array.isArray(oldPartnerCommission)
+          ? [action.payload, ...oldPartnerCommission]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.partnerCommissionDetails = action.payload;
+      state.partnerCommission = modifiedPartnerCommissionList;
+      state.error = {};
+    },
+    [createPartnerCommission.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partnerCommission
+    [getAllPartnerCommission.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerCommission.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommission = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerCommission.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get single staff details
+    [getPartnerCommissionDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerCommissionDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommissionDetails = action.payload;
+      state.error = {};
+    },
+    [getPartnerCommissionDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update staff details
+    [updatePartnerCommissionDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    // [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
+    //   state.loading = false;
+    //   state.partnerCommissionDetails = action.payload;
+    //   state.error = {};
+    // },
+    [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.partnerCommission;
+      const modifiedPartnerCommissionList = {
+        ...jsonState,
+        countrys: jsonState.countrys?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.partnerCommission = modifiedPartnerCommissionList;
+      state.partnerCommissionDetails = action.payload;
+      state.partnerCommission = modifiedPartnerCommissionList;
+      state.error = {};
+    },
+    // [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
+    //   console.log(action.payload)
+    //   const jsonState = covertToJSON(state)?.partnerCommission;
+    //   console.log(jsonState)
+    //   const modifiedPartnerCommissionList = {
+    //     ...jsonState,
+    //     countrys: jsonState.countrys?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
+    //     // list: Array.isArray(jsonState?.list) ? [...jsonState?.list, action.payload] : [action.payload],
+    //   };
+    //   state.loading = false;
+    //   state.partnerCommissionDetails = action.payload;
+    //   state.partnerType = modifiedPartnerCommissionList;
+    //   state.error = {};
+    // },
+    [updatePartnerCommissionDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [deletePartnerCommission.pending]: (state) => {
+      state.loading = true;
+    },
+    [deletePartnerCommission.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.partnerCommission;
+      const modifiedPartnerCommissionList = {
+        ...jsonState,
+        countrys: jsonState.countrys?.filter(
+          (partnerCommission) => partnerCommission._id !== action.payload
+        ),
+      };
+      state.loading = false;
+      state.partnerCommission = modifiedPartnerCommissionList;
+      state.error = {};
+    },
+    [deletePartnerCommission.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+  },
+});
+export const { clearStaffError } = partnerCommissionSlice.actions;
+
+export default partnerCommissionSlice.reducer;

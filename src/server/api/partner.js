@@ -1,0 +1,113 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { activeSnack } from '../store/common';
+import { del, get, post, put } from './http';
+
+export const createPartner = createAsyncThunk(
+  'partner/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/partner/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(activeSnack({ type: 'success', message: 'Partner created successfully' }));
+        dispatch(
+          getAllPartner({
+            page: 1,
+            search: '',
+            dispatch,
+            limit: 10,
+            sort: '',
+          })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllPartner = createAsyncThunk(
+  'partner/list',
+  async ({ page, search, dispatch, limit, type, partner_type, country }) => {
+    try {
+      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&type=${
+        type || ''
+      }&partner_type=${partner_type || ''}&country=${country || ''}`;
+
+      const URL_DROPDOWN = `/partner/admin/all`;
+
+      const response = await get(page ? URL : URL_DROPDOWN);
+      console.log(response);
+      if (response) {
+        return {
+          // response,
+          partners: response?.partners,
+          total: response?.total,
+          page: response?.page,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getPartnerDetails = createAsyncThunk('Partner/single', async ({ partnerId, dispatch }) => {
+  try {
+    const response = await get(`/partner/admin/${partnerId}/`);
+    if (response) {
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
+
+export const updatePartnerDetails = createAsyncThunk(
+  'Partner/update',
+  async ({ state, partnerId, dispatch, navigate }) => {
+    try {
+      const URL = `/partner/admin/${partnerId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        if (navigate) {
+          navigate();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'partner updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deletePartner = createAsyncThunk(
+  'Partner/delete',
+  async ({ partnerId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/partner/admin/${partnerId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'Partner  deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

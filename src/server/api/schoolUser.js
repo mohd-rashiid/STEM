@@ -1,0 +1,116 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { activeSnack } from '../store/common';
+import { del, get, post, put } from './http';
+
+export const createSchoolUser = createAsyncThunk(
+  'school-user/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/school-user/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(
+          getAllSchoolUser({
+            page: 1,
+            search: '',
+            dispatch,
+            limit: 10,
+            partner: '',
+            lab_model: '',
+          })
+        );
+        dispatch(activeSnack({ type: 'success', message: 'School-user Item created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllSchoolUser = createAsyncThunk(
+  'school-user/list',
+  async ({ page, search, dispatch, limit, partner, lab_model }) => {
+    try {
+      const URL = `/school-user/admin/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
+
+      const URL_DROPDOWN = `/school-user/admin/all`;
+
+      const response = await get(page ? URL : URL_DROPDOWN);
+      console.log(response);
+      if (response) {
+        return {
+          // response,
+          // eslint-disable-next-line no-undef
+          schoolUsers: response?.schoolusers,
+          total: response?.total,
+          page: response?.page,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSchoolUserDetails = createAsyncThunk('school-user/single', async ({ schoolUserId, dispatch }) => {
+  try {
+    const response = await get(`/school-user/admin/${schoolUserId}/`);
+    if (response) {
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
+
+export const updateSchoolUserDetails = createAsyncThunk(
+  'school-user/update',
+  async ({ state, schoolUserId, dispatch, navigate, handleClose }) => {
+    try {
+      const URL = `/school-user/admin/${schoolUserId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        handleClose();
+        if (navigate) {
+          navigate();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'School-user Item updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteSchoolUser = createAsyncThunk(
+  'school-user/delete',
+  async ({ schoolUserId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/school-user/admin/${schoolUserId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'School-user Item deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

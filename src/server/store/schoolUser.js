@@ -1,0 +1,118 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+import { covertToJSON } from '../../utils/stateToJson';
+import {
+  createSchoolUser,
+  getAllSchoolUser,
+  deleteSchoolUser,
+  getSchoolUserDetails,
+  updateSchoolUserDetails,
+} from '../api/schoolUser';
+
+export const schoolUserSlice = createSlice({
+  name: 'sale',
+  initialState: {
+    loading: false,
+    error: {},
+    // sale
+    schoolUser: {},
+    staffDropList: [],
+    schoolUserDetails: {},
+  },
+  reducers: {
+    clearStaffError: (state) => {
+      state.error = true;
+    },
+  },
+  extraReducers: {
+    // create schoolUser details
+    [createSchoolUser.pending]: (state) => {
+      state.loading = true;
+    },
+    [createSchoolUser.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.schools;
+      const newSchoolList = jsonState?.schools;
+      const modifiedSchoolUserList = {
+        ...jsonState,
+        schools: Array.isArray(newSchoolList)
+          ? [action.payload, ...newSchoolList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.schoolUserDetails = action.payload;
+      state.schoolUser = modifiedSchoolUserList;
+      state.error = {};
+    },
+    [createSchoolUser.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all schoolUser
+    [getAllSchoolUser.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllSchoolUser.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolUser = action.payload;
+      state.error = {};
+    },
+    [getAllSchoolUser.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get single schoolUser details
+    [getSchoolUserDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolUserDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolUserDetails = action.payload;
+      state.error = {};
+    },
+    [getSchoolUserDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update schoolUser details
+    [updateSchoolUserDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateSchoolUserDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolUserDetails = action.payload;
+      state.error = {};
+    },
+    [updateSchoolUserDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // delete schoolUser
+    [deleteSchoolUser.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteSchoolUser.fulfilled]: (state, action) => {
+      console.log('Action Payload:', action.payload);
+      const jsonState = covertToJSON(state)?.schoolUser;
+      console.log('JSON State :', jsonState);
+
+      const modifiedSchoolUserList = {
+        ...jsonState,
+        schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
+      };
+
+      state.loading = false;
+      state.schoolUser = modifiedSchoolUserList;
+      state.error = {};
+    },
+    [deleteSchoolUser.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+  },
+});
+
+export const { clearStaffError } = schoolUserSlice.actions;
+
+export default schoolUserSlice.reducer;

@@ -1,0 +1,59 @@
+import axiosApi from 'axios';
+
+// eslint-disable-next-line import/no-cycle
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
+// apply base url for axios
+export const TOKEN_PREFIX = 'token';
+
+export const DEV_BASE_URL = 'http://192.168.1.81:4000';
+export const PRO_BASE_URL = 'http://35.154.251.110:4000/';
+
+const axios = axiosApi.create({
+  baseURL: PRO_BASE_URL,
+});
+
+axios.interceptors.request.use(
+  (config) => {
+    const { token } = useGetToken(TOKEN_PREFIX);
+
+    if (token) {
+      config.headers.authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => error
+);
+
+axios.interceptors.response.use(
+  (response) => response,
+  (err) => {
+    console.error(err.response.status);
+    // if (err.response.status === 401) {
+    //   sessionStorage.clear('token');
+    //   window.location.replace('/');
+    //   return Promise.reject(err);
+    // }
+    return Promise.reject(err);
+  }
+);
+
+export async function get(url, config = {}) {
+  return axios.get(url, { ...config }).then((response) => response.data);
+}
+
+export async function post(url, data, config = {}) {
+  return axios.post(url, { ...data }, { ...config }).then((response) => response.data);
+}
+
+export async function put(url, data, config = {}) {
+  return axios.put(url, { ...data }, { ...config }).then((response) => response.data);
+}
+
+export async function patch(url, data, config = {}) {
+  return axios.patch(url, { ...data }, { ...config }).then((response) => response.data);
+}
+
+export async function del(url, config = {}) {
+  return axios.delete(url, { ...config }).then((response) => response.data);
+}
