@@ -1,10 +1,8 @@
 import * as Yup from 'yup';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import Link from '@mui/material/Link';
-import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
@@ -21,8 +19,6 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function RegisterView() {
-  const [errorMsg, setErrorMsg] = useState('');
-
   const password = useBoolean();
 
   const RegisterSchema = Yup.object().shape({
@@ -45,7 +41,6 @@ export default function RegisterView() {
   });
 
   const {
-    reset,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -128,12 +123,12 @@ export default function RegisterView() {
   return (
     <>
       {renderHead}
-
+      {/* 
       {!!errorMsg && (
         <Alert severity="error" sx={{ m: 3 }}>
           {errorMsg}
         </Alert>
-      )}
+      )} */}
 
       <FormProvider methods={methods} onSubmit={onSubmit}>
         {renderForm}

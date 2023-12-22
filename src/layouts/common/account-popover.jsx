@@ -1,5 +1,4 @@
 import { m } from 'framer-motion';
-import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import Box from '@mui/material/Box';
@@ -41,9 +40,9 @@ const OPTIONS = [
 export default function AccountPopover() {
   const router = useRouter();
   const navigate = useNavigate();
-  const { account } = useSelector((state) => ({
-    account: state.auth.user,
-  }));
+  // const { account } = useSelector((state) => ({
+  //   account: state.auth.user,
+  // }));
 
   const { user } = useMockedUser();
 
