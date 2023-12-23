@@ -1,0 +1,270 @@
+import PropTypes from 'prop-types';
+import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { LoadingButton } from '@mui/lab';
+import Button from '@mui/material/Button';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+// @mui
+import {
+  Stack,
+  Alert,
+  Dialog,
+  TextField,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
+
+// components
+import { colors } from 'src/theme/colors';
+import { createCountry, updateCountryDetails } from 'src/server/api/country';
+
+// import { clearEnquiryError } from '../../../server/store/enquiry';
+// eslint-disable-next-line import/no-unresolved
+import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+
+CreateCountryDialog.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  setOpenCountryId: PropTypes.func,
+  isUpdate: PropTypes.object,
+};
+
+export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCountryId }) {
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+
+  const handleClose = () => {
+    setOpen(false);
+    setOpenCountryId({});
+    // dispatch(clearEnquiryError());
+  };
+  const dispatch = useDispatch();
+
+  const { loading, error } = useSelector((state) => ({
+    loading: state.country.loading,
+
+    error: state.country.error,
+  }));
+  const [imagesPreview, setImagesPreview] = useState([]);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm({
+    defaultValues: {
+      name: '',
+      phone: '',
+      email: '',
+      message: '',
+    },
+  });
+
+  console.log('data :', imagesPreview);
+
+  // const [status, setStatus] = useState('Search status');
+  // const [statusValue, setStatusValue] = useState('');
+
+  // function handlerFinalValueStatus(event) {
+  //   setStatus(event?.label);
+  //   setStatusValue(event?.value);
+  // }
+
+  // useEffect(() => {
+  //   if (isUpdate?.status) {
+  //     setStatus(isUpdate?.status);
+  //     setStatusValue(isUpdate?.status);
+  //   }
+  // }, [isUpdate]);
+
+  // console.log(status);
+
+  const [status, setStatus] = useState('new');
+  const statusOptions = [
+    { label: 'New', value: 'new' },
+    { label: 'Opened', value: 'opened' },
+    { label: 'Closed', value: 'closed' },
+  ];
+
+  const handleStatusChange = (event) => {
+    setStatus(event.target.value);
+  };
+
+  useEffect(() => {
+    if (isUpdate?._id) {
+      setStatus(isUpdate?.status);
+    }
+  }, [isUpdate]);
+
+  useEffect(() => {
+    if (isUpdate?._id) {
+      reset({
+        country_code: isUpdate?.country_code,
+        currency: isUpdate?.currency,
+        currency_symbol: isUpdate?.currency_symbol,
+        name: isUpdate?.name,
+      });
+    } else {
+      reset({
+        country_code: '',
+        currency: '',
+        currency_symbol: '',
+        name: '',
+      });
+    }
+  }, [reset, isUpdate]);
+
+  console.log(isUpdate);
+
+  const onSubmit = async (formData, e) => {
+    console.log(formData);
+    e?.preventDefault();
+    // const credentials = {
+    //   state: formData,
+    //   dispatch,
+    //   handleClose,
+    // };
+    const credentialsCreate = {
+      state: { ...formData, flag_image: imagesPreview },
+      dispatch,
+      handleClose,
+      // Other create-specific properties...
+    };
+
+    if (isUpdate?._id) {
+      const credentialsUpdate = {
+        state: { ...formData, flag_image: imagesPreview },
+        countryId: isUpdate?._id,
+        dispatch,
+        handleClose,
+        // Other update-specific properties...
+      };
+
+      dispatch(updateCountryDetails(credentialsUpdate));
+    } else {
+      delete credentialsCreate.state.status;
+      dispatch(createCountry(credentialsCreate));
+    }
+  };
+
+  return (
+    <div>
+      <Dialog
+        fullScreen={fullScreen}
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <DialogTitle id="responsive-dialog-title">
+          {isUpdate?.name ? 'Update Country' : 'Create Country'}
+        </DialogTitle>
+        <DialogContent sx={{ minWidth: '450px' }}>
+          <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
+            <Stack direction="column">
+              <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
+                {error.message && <Alert severity="error">{error?.message}</Alert>}
+              </Stack>
+              <Stack spacing={2} direction="row" sx={{ marginBottom: '10px' }}>
+                <TextField
+                  required
+                  name="name"
+                  label="Name"
+                  {...register('name', {
+                    required: {
+                      value: false,
+                      message: 'name is required',
+                    },
+                  })}
+                  sx={{ width: '100%', mb: 2 }}
+                  error={!!errors?.name}
+                  helperText={errors?.name?.message}
+                  size="small"
+                  InputLabelProps={{ shrink: true }}
+                  type="text"
+                />
+                <TextField
+                  name="country_code"
+                  required
+                  label="Country code"
+                  {...register('country_code', {
+                    required: { value: true, message: 'country_code is required' },
+                  })}
+                  error={!!errors.country_code}
+                  helperText={errors?.country_code?.message}
+                  sx={{ width: '100%', mb: 2 }}
+                  size="small"
+                  type="text"
+                  InputLabelProps={{ shrink: true }}
+                />
+              </Stack>
+              <Stack spacing={2} direction="row" sx={{ marginBottom: '10px' }}>
+                <TextField
+                  required
+                  name="currency"
+                  label="currency"
+                  {...register('currency', {
+                    required: { value: false, message: 'currency is required' },
+                  })}
+                  error={!!errors.currency}
+                  helperText={errors?.currency?.message}
+                  sx={{ width: '100%', mb: 2 }}
+                  size="small"
+                  type="text"
+                  InputLabelProps={{ shrink: true }}
+                />
+                <TextField
+                  required
+                  name="currency_symbol"
+                  label="Currency Symbol"
+                  {...register('currency_symbol', {
+                    required: { value: false, message: 'Currency symbol is required' },
+                  })}
+                  error={!!errors.currency_symbol}
+                  helperText={errors?.currency_symbol?.message}
+                  sx={{ width: '100%', mb: 2 }}
+                  size="small"
+                  type="text"
+                  InputLabelProps={{ shrink: true }}
+                />
+              </Stack>
+
+              <Stack spacing={2} direction="row">
+                <FileUploadCustom
+                  uploadUrl="/country"
+                  setImagesPreview={setImagesPreview}
+                  imagesPreview={imagesPreview}
+                  title="Upload Image"
+                  isMultiple
+                />
+              </Stack>
+              <DialogActions sx={{ mt: 2 }}>
+                <Button autoFocus onClick={handleClose}>
+                  Cancel
+                </Button>
+                <LoadingButton
+                  sx={{
+                    backgroundColor: colors.green,
+                    color: 'white',
+                    padding: '5px 20px',
+                  }}
+                  size="small"
+                  type="submit"
+                  variant="contained"
+                  color="info"
+                  loading={loading}
+                  autoFocus
+                >
+                  {isUpdate?._id ? 'Update ' : 'Create '}
+                </LoadingButton>
+              </DialogActions>
+            </Stack>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
