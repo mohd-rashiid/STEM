@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Autocomplete, CircularProgress, Stack, TextField } from '@mui/material';
 import PropTypes from 'prop-types';
+import React, { useState, useEffect } from 'react';
+
+import { Stack, TextField, Autocomplete, CircularProgress } from '@mui/material';
 
 const AutocompleteComponent = ({
   api,

@@ -16,7 +16,10 @@
     "re:start": "yarn rm:all && yarn install && yarn dev",
     "re:build": "yarn rm:all && yarn install && yarn build",
     "re:build-npm": "npm run rm:all && npm install && npm run build",
-    "clear-all": "rm -rf build node_modules"
+    "clear-all": "rm -rf build node_modules",
+    "test": "react-scripts test",
+    "pretest": "./node_modules/.bin/eslint --ignore-path .gitignore . --fix",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@emotion/cache": "^11.11.0",
@@ -51,6 +54,7 @@
     "react-router": "^6.20.1",
     "react-router-dom": "^6.20.1",
     "react-scripts": "^5.0.1",
+    "husky": "^8.0.3",
     "react-select": "^5.7.3",
     "redux-script": "^1.2.1",
     "simplebar-react": "^3.2.4",
@@ -81,6 +85,22 @@
   "eslintConfig": {
     "extends": [
       "react-app"
+    ]
+  },
+  "babel": {
+    "presets": [
+      "@babel/preset-react"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged && npm run pretest"
+    }
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint 'src/**' --fix",
+      "npm run test:staged"
     ]
   },
   "browserslist": {

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-import { useState } from 'react';
-import { Button, Chip, CircularProgress, IconButton, Stack } from '@mui/material';
 import { useDropzone } from 'react-dropzone';
+
 import DeleteIcon from '@mui/icons-material/Delete';
+import { Chip, Stack, Button, IconButton, CircularProgress } from '@mui/material';
+
 import { post } from '../../server/api/http';
 import { activeSnack } from '../../server/store/common';
 
