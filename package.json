@@ -16,8 +16,9 @@
     "re:start": "yarn rm:all && yarn install && yarn dev",
     "re:build": "yarn rm:all && yarn install && yarn build",
     "re:build-npm": "npm run rm:all && npm install && npm run build",
-    "pretest": "./node_modules/.bin/eslint --ignore-path .gitignore . --fix",
     "clear-all": "rm -rf build node_modules",
+    "test": "react-scripts test",
+    "pretest": "./node_modules/.bin/eslint --ignore-path .gitignore . --fix",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -66,7 +67,7 @@
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^18.4.3",
     "@types/react": "^18.2.43",
-    "eslint": "^8.55.0",
+    "eslint": "^8.56.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^9.1.0",
     "eslint-import-resolver-alias": "^1.1.2",
@@ -84,6 +85,22 @@
   "eslintConfig": {
     "extends": [
       "react-app"
+    ]
+  },
+  "babel": {
+    "presets": [
+      "@babel/preset-react"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged && npm run pretest"
+    }
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint 'src/**' --fix",
+      "npm run test:staged"
     ]
   },
   "browserslist": {

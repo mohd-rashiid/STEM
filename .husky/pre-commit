@@ -11,10 +11,10 @@ BLUE="\033[1;34m"
 RESET="\033[0m"
 
 # Validate the branch name using grep with a regular expression
-# if ! git rev-parse --abbrev-ref HEAD | grep -Eq "^${PROJECT_CODE}/(hotfix|bugfix|feature|test)/"; then
-# echo -e "${RED}Invalid branch name. Branch name must start with '${PROJECT_CODE}/feature/{your branch name}', '${PROJECT_CODE}/hotfix/{your branch name}','${PROJECT_CODE}/test/{your branch name}, or '${PROJECT_CODE}/bugfix/{your branch name}'.${RESET}"
-#   exit 1
-# fi
+if ! git rev-parse --abbrev-ref HEAD | grep -Eq "^${PROJECT_CODE}/(hotfix|bugfix|feature|test)/"; then
+echo -e "${RED}Invalid branch name. Branch name must start with '${PROJECT_CODE}/feature/{your branch name}', '${PROJECT_CODE}/hotfix/{your branch name}','${PROJECT_CODE}/test/{your branch name}, or '${PROJECT_CODE}/bugfix/{your branch name}'.${RESET}"
+  exit 1
+fi
 
 # Run ESLint to check for linting errors
 npm run lint

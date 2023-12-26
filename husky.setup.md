@@ -8,6 +8,7 @@
 # commitlint
 
 1.  npm install @commitlint/{config-conventional,cli} --save-dev
+
 2.  commitlint.config.js
     module.exports = {
     extends: ['@commitlint/config-conventional'],

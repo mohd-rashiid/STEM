@@ -4,6 +4,7 @@
     "browser": true,
     "es2021": true
   },
+
   "plugins": ["perfectionist", "unused-imports", "prettier"],
   "extends": ["airbnb", "airbnb/hooks", "prettier"],
   "parserOptions": {

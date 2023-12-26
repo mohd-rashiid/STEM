@@ -19,6 +19,7 @@ export function useNavData() {
         items: [
           { title: 'one', path: `${baseRoute}/one`, icon: icon('ic_dashboard') },
           { title: 'two', path: `${baseRoute}/two`, icon: icon('ic_ecommerce') },
+          { title: 'Country', path: `${baseRoute}/country`, icon: icon('ic_ecommerce') },
         ],
       },
 

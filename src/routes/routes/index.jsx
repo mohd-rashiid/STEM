@@ -5,6 +5,7 @@ import CompactLayout from 'src/layouts/compact';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import LogoutPage from 'src/pages/auth/logoutPage';
 import DashboardLayout from 'src/layouts/dashboard';
+import CountryPage from 'src/pages/Country/CountryPage';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 
 import { SplashScreen, LoadingScreen } from 'src/components/loading-screen';
@@ -116,6 +117,10 @@ export default function Router() {
     {
       path: 'partnerType',
       element: 'asd',
+    },
+    {
+      path: 'country',
+      element: <CountryPage />,
     },
   ];
 
