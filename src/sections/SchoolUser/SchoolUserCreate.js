@@ -1,8 +1,7 @@
-import { parseInt } from 'lodash';
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
@@ -13,14 +12,12 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   Stack,
   Alert,
-  TextField,
   Dialog,
+  TextField,
+  Typography,
   DialogTitle,
   DialogContent,
   DialogActions,
-  Grid,
-  Typography,
-  MenuItem,
 } from '@mui/material';
 
 // components
@@ -28,8 +25,6 @@ import { colors } from 'src/theme/colors';
 import { getAllSchool } from 'src/server/api/school';
 import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createSchoolUser, updateSchoolUserDetails } from 'src/server/api/schoolUser';
-
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateSchoolUserDialog.propTypes = {
   open: PropTypes.bool,
@@ -197,7 +192,12 @@ export default function CreateSchoolUserDialog({ open, setOpen, isUpdate, setOpe
   }, [dispatch, schoolSearchText]);
   return (
     <div>
-      <Dialog fullScreen={fullScreen} open={open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
+      <Dialog
+        fullScreen={fullScreen}
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update School User' : 'Create School User'}
         </DialogTitle>
@@ -208,8 +208,15 @@ export default function CreateSchoolUserDialog({ open, setOpen, isUpdate, setOpe
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
 
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem', flexDirection: 'column' }}>
-                <Typography gutterBottom sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}>
+              <Stack
+                spacing={2}
+                direction="row"
+                sx={{ marginBottom: '1rem', flexDirection: 'column' }}
+              >
+                <Typography
+                  gutterBottom
+                  sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
+                >
                   Select School
                 </Typography>
 

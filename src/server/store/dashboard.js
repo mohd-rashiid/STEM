@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getDashboardDatas } from '../api/dashboard';
+import { getDashboardData } from '../api/dashboard';
 
 export const dashboardSlice = createSlice({
   name: 'dashboard',
@@ -15,15 +15,15 @@ export const dashboardSlice = createSlice({
     },
   },
   extraReducers: {
-    [getDashboardDatas.pending]: (state) => {
+    [getDashboardData.pending]: (state) => {
       state.loading = true;
     },
-    [getDashboardDatas.fulfilled]: (state, action) => {
+    [getDashboardData.fulfilled]: (state, action) => {
       state.loading = false;
       state.dashboardData = action.payload;
       state.error = {};
     },
-    [getDashboardDatas.rejected]: (state, action) => {
+    [getDashboardData.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

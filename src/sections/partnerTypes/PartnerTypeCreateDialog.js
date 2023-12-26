@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
+import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
-import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
@@ -10,23 +10,16 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
-  Grid,
   Stack,
   Alert,
   Dialog,
-  Select,
-  MenuItem,
   TextField,
-  InputLabel,
   Typography,
   DialogTitle,
-  FormControl,
   DialogContent,
   DialogActions,
 } from '@mui/material';
 
-// components
-import { colors } from 'src/theme/colors';
 import { getAllCountry } from 'src/server/api/country';
 import { clearEnquiryError } from 'src/server/store/enquiry';
 import {
@@ -34,6 +27,8 @@ import {
   getAllPartnerType,
   updatePartnerTypeDetails,
 } from 'src/server/api/partnerType';
+
+// components
 
 CreatePartnerTypeDialog.propTypes = {
   open: PropTypes.bool,
@@ -138,7 +133,6 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   const {
     register,
     handleSubmit,
-    control,
     formState: { errors },
     reset,
   } = useForm({
@@ -162,22 +156,22 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
 
   // console.log(status);
 
-  const [status, setStatus] = useState('new');
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
+  // const [status, setStatus] = useState('new');
+  // const statusOptions = [
+  //   { label: 'New', value: 'new' },
+  //   { label: 'Opened', value: 'opened' },
+  //   { label: 'Closed', value: 'closed' },
+  // ];
 
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
+  // const handleStatusChange = (event) => {
+  //   setStatus(event.target.value);
+  // };
 
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setStatus(isUpdate?.status);
-    }
-  }, [isUpdate]);
+  // useEffect(() => {
+  //   if (isUpdate?._id) {
+  //     setStatus(isUpdate?.status);
+  //   }
+  // }, [isUpdate]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -199,6 +193,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       });
     }
   }, [reset, isUpdate, selectedCountry, partnerType]);
+
   const handleClear = () => {
     reset(initial);
     setSelectedCountryId('');
@@ -269,34 +264,13 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
               <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
-              <Stack spacing={2} direction="row">
-                <TextField
-                  name="title"
-                  label="Title"
-                  {...register('title', {
-                    required: {
-                      value: false,
-                      message: 'title is required',
-                    },
-                  })}
-                  sx={{
-                    width: '100%',
-                    mb: 2,
-                  }}
-                  className="placeholder-sm"
-                  error={!!errors?.title}
-                  helperText={errors?.title?.message}
-                  size="small"
-                  type="text"
-                />
-              </Stack>
+
               <Stack
-                spacing={2}
                 direction="row"
                 display="flex"
-                sx={{ marginBottom: '5px', flexDirection: 'column' }}
+                sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                <Typography gutterBottom sx={{ fontSize: '12px', marginBottom: '0px' }}>
+                <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                   Select Country
                 </Typography>
                 <ReactSelect
@@ -321,43 +295,13 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   }}
                 />
               </Stack>
-              {/* <Stack spacing={2} direction={'row'} sx={{ marginBottom: '5px' }}>
-                <FormControl fullWidth>
-                  <InputLabel>Affiliate Type</InputLabel>
-                  <Controller
-                    name="affiliateType"
-                    control={control}
-                    defaultValue="Affiliate Type"
-                    rules={{ required: 'Affiliate Type is required' }}
-                    render={({ field }) => (
-                      <Select
-                        {...field}
-                        label="Affiliate Type"
-                        value={field.value || 'affiliate'}
-                        error={!!errors.affiliateType}
-                        helperText={errors?.affiliateType?.message}
-                        sx={{ width: '100%', mb: 2 }}
-                        defaultValue="affiliate"
-                      >
-                        <MenuItem value="affiliate">Affiliate</MenuItem>
-                        <MenuItem value="franchise">Franchise</MenuItem>
-                        <MenuItem value="country_head">Country Head</MenuItem>
-                      </Select>
-                    )}
-                  />
-                </FormControl>
-              </Stack> */}
 
               <Stack
-                spacing={2}
                 direction="row"
                 display="flex"
-                sx={{ marginBottom: '5px', flexDirection: 'column' }}
+                sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                <Typography
-                  gutterBottom
-                  sx={{ fontSize: '12px', paddingTop: '8px', marginBottom: '0px' }}
-                >
+                <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                   Select Header Partner Type
                 </Typography>
                 <ReactSelect
@@ -382,7 +326,28 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   }}
                 />
               </Stack>
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '5px', marginTop: '1rem' }}>
+
+              <Stack spacing={2} direction="row" sx={{ mt: 2 }}>
+                <TextField
+                  name="title"
+                  label="Title"
+                  {...register('title', {
+                    required: {
+                      value: false,
+                      message: 'title is required',
+                    },
+                  })}
+                  sx={{
+                    width: '100%',
+                  }}
+                  className="placeholder-sm"
+                  error={!!errors?.title}
+                  helperText={errors?.title?.message}
+                  size="small"
+                  type="text"
+                />
+              </Stack>
+              <Stack spacing={2} direction="row" sx={{ marginBottom: '10px', marginTop: '1rem' }}>
                 <TextField
                   name="description"
                   label="Description "
@@ -404,20 +369,25 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   rows={4}
                 />
               </Stack>
-              <DialogActions sx={{ mt: 2 }}>
-                <Button autoFocus onClick={handleClose}>
+              <DialogActions sx={{ mt: 2, px: 0 }}>
+                <Button
+                  autoFocus
+                  onClick={handleClose}
+                  size="medium"
+                  sx={{
+                    padding: '8px 25px',
+                  }}
+                >
                   Cancel
                 </Button>
                 <LoadingButton
                   sx={{
-                    backgroundColor: colors.green,
-                    color: 'white',
-                    padding: '5px 20px',
+                    padding: '8px 25px',
                   }}
-                  size="small"
+                  size="medium"
                   type="submit"
                   variant="contained"
-                  color="info"
+                  color="warning"
                   loading={loading}
                   autoFocus
                 >

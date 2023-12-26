@@ -10,10 +10,8 @@ import {
   Paper,
   Button,
   TableRow,
-  MenuItem,
   TableBody,
   TableCell,
-  TextField,
   Typography,
   IconButton,
   TableContainer,
@@ -29,13 +27,12 @@ import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
 import Scrollbar from 'src/components/scrollbar';
 // import { deleteCountry, getAllEnquiry } from 'src/server/api/enquiry';
-import TextTruncate from 'src/components/Typography/TextTruncate';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateCountryDialog from 'src/sections/Countrys/CountryCreate';
+import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
 
 // ----------------------------------------------------------------------
 

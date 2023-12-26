@@ -1,10 +1,10 @@
 // import moment from 'moment';
 // import PropTypes from 'prop-types';
 // import ReactSelect from 'react-select';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 // import { Controller, useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate } from 'react-router-dom';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -20,31 +20,27 @@ import Person3Icon from '@mui/icons-material/Person3';
 // @mui
 import { Grid, Container } from '@mui/material';
 
-import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 // import { getAllCountry } from 'src/server/api/country';
 // import { getAllPartnerType, getPartnerTypeDetails } from 'src/server/api/partnerType';
 import { getPartnerDetails } from 'src/server/api/partner';
 
 // components
-import Iconify from 'src/components/iconify';
 
 import PartnerDetailsPage from './PartnerUpdatePage';
 
 export default function PartnerSingleViewPage() {
   const dispatch = useDispatch();
   const location = useLocation();
-  const navigate = useNavigate();
   const Id = location.state;
-  const { loading, error, partnerDetails, countryList, partnersList, partnerTypesList } =
-    useSelector((state) => ({
-      loading: state.partnerType.loading,
-      partnerDetails: state.partner.partnerDetails,
-      error: state.partnerType.error,
-      countryList: state.country.country,
-      partnerTypesList: state.partnerType.partnerType,
-      partnersList: state.partner.partner,
-    }));
+  const { partnerDetails } = useSelector((state) => ({
+    loading: state.partnerType.loading,
+    partnerDetails: state.partner.partnerDetails,
+    error: state.partnerType.error,
+    countryList: state.country.country,
+    partnerTypesList: state.partnerType.partnerType,
+    partnersList: state.partner.partner,
+  }));
   const [selectedTab, setSelectedTab] = useState(0);
 
   const handleTabChange = (event, newValue) => {
@@ -62,7 +58,7 @@ export default function PartnerSingleViewPage() {
   return (
     <>
       <MetaHelmet title="partner" />
-      <Container>
+      <Container sx={{ mt: 2 }}>
         <Grid container spacing={2}>
           {/* First Column */}
           {/* <Grid

@@ -5,7 +5,7 @@ import { activeSnack } from 'src/server/store/common';
 
 import { get } from './http';
 
-export const getDashboardDatas = createAsyncThunk('static/dashboard', async ({ dispatch }) => {
+export const getDashboardData = createAsyncThunk('static/dashboard', async ({ dispatch }) => {
   try {
     const response = await get('/static/admin/dashboard/data');
     return {

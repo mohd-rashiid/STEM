@@ -19,19 +19,15 @@ import {
   Alert,
   Dialog,
   Select,
-  Switch,
   Stepper,
   MenuItem,
   TextField,
-  StepLabel,
   Typography,
   InputLabel,
   StepButton,
   DialogTitle,
   FormControl,
-  StepContent,
   DialogContent,
-  DialogActions,
 } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
@@ -53,7 +49,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
 
   const dispatch = useDispatch();
 
-  const { loading, error, countryList, partnerTypesList, partnersList } = useSelector((state) => ({
+  const { loading, countryList, partnerTypesList, partnersList } = useSelector((state) => ({
     loading: state.partner.loading,
     error: state.partner.error,
     countryList: state.country.country,
@@ -250,9 +246,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     dispatch(createPartner(credentials));
   };
 
-  console.log('title =>');
-  console.log('data :', errors);
-
   return (
     <div>
       <Dialog
@@ -262,8 +255,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
         aria-labelledby="responsive-dialog-title"
         className="partner-type-modal"
       >
-        <DialogTitle id="responsive-dialog-title" sx={{ position: ' ' }}>
-          {'Create  Partner '}{' '}
+        <DialogTitle id="responsive-dialog-title">
+          {'Create Partner '}{' '}
           <IconButton
             edge="end"
             color="inherit"
@@ -271,14 +264,14 @@ export default function CreatePartnerDialog({ open, setOpen }) {
             aria-label="close"
             sx={{
               position: 'relative',
-              left: '21rem',
-              top: '0px',
+              left: '18.5rem',
+              top: '-15px',
             }}
           >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
-        <DialogContent>
+        <DialogContent sx={{ minWidth: '500px' }}>
           <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
             {Object.keys(errors).length > 0 && (
               <Alert severity="error" sx={{ mb: 3 }}>
@@ -294,7 +287,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                 </Stack>
               </Alert>
             )}
-            <Box sx={{ width: '100%' }}>
+
+            <Box sx={{ width: '100%', paddingBottom: '25px', overflow: 'hidden' }}>
               <Stepper
                 nonLinear
                 activeStep={activeStep}
@@ -311,7 +305,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
 
               <div className="step-wrapper">
                 <Stack className={`step ${activeStep === 0 ? 'active' : 'inactive'}`}>
-                  <Stack spacing={2} direction="row">
+                  <Stack direction="row">
                     <FormControl fullWidth className="custom-select-ui">
                       <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
                       <Controller
@@ -327,6 +321,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                             helperText={errors?.type?.message}
                             sx={{ width: '100%', mb: 2 }}
                             defaultValue="affiliate"
+                            className="custom-select-ui-child"
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
                             <MenuItem value="franchise">Franchise</MenuItem>
@@ -337,15 +332,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       />
                     </FormControl>
                   </Stack>
-                  <Stack
-                    spacing={2}
-                    direction="row"
-                    sx={{ marginBottom: '10px', flexDirection: 'column' }}
-                  >
-                    <Typography
-                      gutterBottom
-                      sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
-                    >
+                  <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                    <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                       Select Partner Type
                     </Typography>
                     <ReactSelect
@@ -367,22 +355,14 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                         valueContainer: (base) => ({ ...base, width: '100%' }),
                         menuPortal: (base) => ({
                           ...base,
-                          // Set the width to 100%
                           borderRadius: '4px',
                           zIndex: 9999,
                         }),
                       }}
                     />
                   </Stack>
-                  <Stack
-                    spacing={2}
-                    direction="row"
-                    sx={{ marginBottom: '10px', flexDirection: 'column' }}
-                  >
-                    <Typography
-                      gutterBottom
-                      sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
-                    >
+                  <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                    <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                       Select Head Partner
                     </Typography>
                     <ReactSelect
@@ -411,15 +391,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       }}
                     />
                   </Stack>
-                  <Stack
-                    spacing={2}
-                    direction="row"
-                    sx={{ marginBottom: '10px', flexDirection: 'column' }}
-                  >
-                    <Typography
-                      gutterBottom
-                      sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
-                    >
+                  <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                    <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                       Select Country
                     </Typography>
                     <ReactSelect
@@ -448,7 +421,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       }}
                     />
                   </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
+                  <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
                     <TextField
                       name="partner_code"
                       label="Partner Code"
@@ -466,8 +439,9 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                     />
                   </Stack>
                 </Stack>
+
                 <Stack className={`step ${activeStep === 1 ? 'active' : 'inactive'}`}>
-                  <Stack spacing={2} direction="row">
+                  <Stack direction="row">
                     <TextField
                       name="name"
                       label="Name "
@@ -482,7 +456,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       })}
                       error={!!errors.name}
                       helperText={errors?.name?.message}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       size="small"
                       type="text"
                     />
@@ -502,7 +476,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       })}
                       error={!!errors.phone}
                       helperText={errors?.phone?.message}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       size="small"
                       type="number"
                     />
@@ -515,7 +489,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           message: 'email head is required',
                         },
                       })}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       error={!!errors?.email}
                       helperText={errors?.email?.message}
                       size="small"
@@ -534,7 +508,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       })}
                       error={!!errors.qualification}
                       helperText={errors?.qualification?.message}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       size="small"
                       type="text"
                     />
@@ -554,7 +528,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       })}
                       sx={{
                         width: '100%',
-                        mb: 2,
+                        mb: 0.5,
                         '& .MuiInputBase-root': {
                           minHeight: '100px', // Adjust this value as needed
                           display: 'flex',
@@ -587,15 +561,15 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       helperText={errors?.address_line2?.message}
                       sx={{
                         width: '100%',
-                        mb: 2,
+                        mb: 0.5,
                         '& .MuiInputBase-root': {
-                          minHeight: '100px', // Adjust this value as needed
+                          minHeight: '100px',
                           display: 'flex',
-                          alignItems: 'flex-start', // Align the text to the top
+                          alignItems: 'flex-start',
                           flexWrap: 'wrap',
                         },
                         '& .MuiInputBase-input': {
-                          fontSize: '12px', // Remove padding
+                          fontSize: '12px',
                         },
                       }}
                       size="small"
@@ -613,7 +587,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           message: 'pin-code head is required',
                         },
                       })}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       error={!!errors?.pincode}
                       helperText={errors?.pincode?.message}
                       size="small"
@@ -630,7 +604,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       })}
                       error={!!errors.district}
                       helperText={errors?.district?.message}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       size="small"
                       type="text"
                     />
@@ -645,7 +619,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           message: 'State head is required',
                         },
                       })}
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%', mb: 0.5 }}
                       error={!!errors?.state}
                       helperText={errors?.state?.message}
                       size="small"
@@ -674,17 +648,16 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                   className="stepper-button"
                 >
                   <Button
-                    color="inherit"
+                    color="info"
                     disabled={activeStep === 0}
                     onClick={handleBack}
                     sx={{
-                      backgroundColor: colors.green,
                       mr: 1,
-                      color: 'white',
                       padding: '5px 20px',
                     }}
-                    size="small"
+                    size="medium"
                     autoFocus
+                    variant="outlined"
                   >
                     Back
                   </Button>
@@ -692,19 +665,17 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                   {activeStep !== 2 && (
                     <Button
                       onClick={handleNext}
-                      // sx={{ mr: 1 }}
-                      // eslint-disable-next-line react/jsx-no-duplicate-props
                       sx={{
                         backgroundColor: colors.green,
                         mr: 1,
                         color: 'white',
-                        padding: '5px 20px',
+                        padding: '8px 25px',
                         '&:hover': {
-                          // eslint-disable-next-line no-undef
-                          backgroundColor: colors.green, // You can adjust the darkness level
+                          backgroundColor: colors.green,
                         },
                       }}
-                      size="small"
+                      size="medium"
+                      color="info"
                       autoFocus
                     >
                       Next
@@ -717,7 +688,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                         color: 'white',
                         padding: '5px 20px',
                       }}
-                      size="small"
+                      size="medium"
                       type="submit"
                       variant="contained"
                       color="info"
@@ -727,30 +698,9 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       Create
                     </LoadingButton>
                   )}
-                  {/* <Button onClick={handleComplete}>Finish</Button>} */}
                 </Box>
               </div>
             </Box>
-            {/* <DialogActions sx={{ mt: 2 }}>
-              <Button autoFocus onClick={handleClose}>
-                Cancel
-              </Button>
-              <LoadingButton
-                sx={{
-                  backgroundColor: colors.green,
-                  color: 'white',
-                  padding: '5px 20px',
-                }}
-                size="small"
-                type="submit"
-                variant="contained"
-                color="info"
-                loading={loading}
-                autoFocus
-              >
-                Create
-              </LoadingButton>
-            </DialogActions> */}
           </form>
         </DialogContent>
       </Dialog>

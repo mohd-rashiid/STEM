@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,15 +12,15 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   Stack,
   Alert,
-  TextField,
   Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   Select,
   MenuItem,
+  TextField,
   InputLabel,
+  DialogTitle,
   FormControl,
+  DialogContent,
+  DialogActions,
 } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
@@ -196,8 +196,13 @@ export default function CreateSaleDialog({ open, setOpen }) {
   }, [dispatch, coursesSearchText]);
   return (
     <div>
-      <Dialog fullScreen={fullScreen} open={open} onClose={handleClose} aria-labelledby="responsive-dialog-title">
-        <DialogTitle id="responsive-dialog-title">Create  Sale Item</DialogTitle>
+      <Dialog
+        fullScreen={fullScreen}
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+      >
+        <DialogTitle id="responsive-dialog-title">Create Sale Item</DialogTitle>
         <DialogContent>
           <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
             <Stack direction="column" spacing={2}>

@@ -1,31 +1,27 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate, useRoutes } from 'react-router-dom';
 
+import { useGetRoles, } from 'src/hooks/useHandleSessions';
+
+import SalePage from 'src/pages/Sale/Sale';
 import CompactLayout from 'src/layouts/compact';
+import SchoolPage from 'src/pages/School/School';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import LogoutPage from 'src/pages/auth/logoutPage';
 import DashboardLayout from 'src/layouts/dashboard';
-
-import CountryPage from 'src/pages/Country/CountryPage';
-import PartnerTypePage from 'src/pages/PartnerType/PartnerTypePage';
 import PartnerPage from 'src/pages/Partner/Partner';
-import PartnerDetailsPage from 'src/pages/Partner/PartnerSingleView';
-
-import SaleItemDetailsPage from 'src/pages/SaleItem/SaleItemUpdatePage';
-import SaleItemSingleViewPage from 'src/pages/SaleItem/SaleItemSingleViewPage';
 import SaleItemPage from 'src/pages/SaleItem/SaleItem';
-
-import SalePage from 'src/pages/Sale/Sale';
-import SaleDetailsPage from 'src/pages/Sale/SaleUpdatePage';
-
-import LabModelPage from 'src/pages/LabModel/LabModelPage';
-
+import CountryPage from 'src/pages/Country/CountryPage';
 import AuthClassicLayout from 'src/layouts/auth/classic';
-
-import SchoolPage from 'src/pages/School/School';
-import SchoolDetailsPage from 'src/pages/School/SchoolUpdatePage';
-
+import LabModelPage from 'src/pages/LabModel/LabModelPage';
+import SaleDetailsPage from 'src/pages/Sale/SaleUpdatePage';
 import SchoolUserPage from 'src/pages/SchoolUser/SchoolUserPage';
+import SchoolDetailsPage from 'src/pages/School/SchoolUpdatePage';
+import PartnerTypePage from 'src/pages/PartnerType/PartnerTypePage';
+import DashboardAdminApp from 'src/pages/dashboard/DashboardAdminApp';
+import SaleItemDetailsPage from 'src/pages/SaleItem/SaleItemUpdatePage';
+import PartnerProfileView from 'src/pages/Partner/partner-profile-view';
+import SaleItemSingleViewPage from 'src/pages/SaleItem/SaleItemSingleViewPage';
 
 import { SplashScreen, LoadingScreen } from 'src/components/loading-screen';
 
@@ -36,7 +32,7 @@ const RegisterPage = lazy(() => import('src/pages/auth/register'));
 // ----------------------------------------------------------------------
 
 export default function Router() {
-  const role = 'super_admin';
+  const { role } = useGetRoles();
 
   const publicRoutes = [
     {
@@ -107,12 +103,7 @@ export default function Router() {
       ),
       children: [
         { element: <Navigate to="/dashboard/app" />, index: true },
-        { path: 'app', element: 'app' },
-        { path: 'one', element: <div>One</div> },
-        { path: 'two', element: <div>One</div> },
-        { path: 'one', element: <div>One</div> },
-
-        // { path: 'app', element: role === 'super_admin' ? <DashboardAdminApp /> : <DashboardEmployeeApp /> },
+        { path: 'app', element: role === 'super_admin' ? <DashboardAdminApp /> : '' },
         // { path: 'profile', element: <ProfilePage /> },
 
         { path: '404', element: <Page404 /> },
@@ -132,11 +123,6 @@ export default function Router() {
   ];
 
   const adminRoutes = [
-    // PartnerType
-    {
-      path: 'partnerType',
-      element: 'asd',
-    },
     {
       path: 'country',
       element: <CountryPage />,
@@ -149,14 +135,21 @@ export default function Router() {
       path: 'partner',
       element: <PartnerPage />,
     },
+    { path: 'partner/:name', element: <PartnerProfileView /> },
+
     {
       path: 'saleItem',
       element: <SaleItemPage />,
     },
+    { path: 'saleItem/:name', element: <SaleItemDetailsPage /> },
+    { path: 'saleItem/singleView/:name', element: <SaleItemSingleViewPage /> },
+
     {
       path: 'sale',
       element: <SalePage />,
     },
+    { path: 'sale/:name', element: <SaleDetailsPage /> },
+
     {
       path: 'labModel',
       element: <LabModelPage />,
@@ -170,11 +163,7 @@ export default function Router() {
       element: <SchoolUserPage />,
     },
     { path: 'school/:name', element: <SchoolDetailsPage /> },
-
-    { path: 'saleItem/:name', element: <SaleItemDetailsPage /> },
-    { path: 'saleItem/singleView/:name', element: <SaleItemSingleViewPage /> },
-    { path: 'sale/:name', element: <SaleDetailsPage /> },
-    { path: 'partner/:name', element: <PartnerDetailsPage /> },
+    // { path: 'partner/:name', element: <PartnerDetailsPage /> },
   ];
 
   const handleRouteByRoles = () => {
@@ -183,9 +172,9 @@ export default function Router() {
         const modifiedRoute = routesList?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...adminRoutes],
-              }
+              ...route,
+              children: [...route.children, ...adminRoutes],
+            }
             : route
         );
         return modifiedRoute;
