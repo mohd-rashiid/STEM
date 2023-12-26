@@ -2,12 +2,13 @@ import { useMemo } from 'react';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
-import HandshakeIcon from '@mui/icons-material/Handshake';
-import CrisisAlertIcon from '@mui/icons-material/CrisisAlert';
-import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
-import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import SchoolIcon from '@mui/icons-material/School';
 import PortraitIcon from '@mui/icons-material/Portrait';
+import HandshakeIcon from '@mui/icons-material/Handshake';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import CrisisAlertIcon from '@mui/icons-material/CrisisAlert';
+import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
 
 import SvgColor from 'src/components/svg-color';
 
@@ -26,13 +27,21 @@ export function useNavData() {
       {
         subheader: 'Dashboard',
         items: [
-          { title: 'one', path: `${baseRoute}/one`, icon: icon('ic_dashboard') },
-          { title: 'two', path: `${baseRoute}/two`, icon: icon('ic_ecommerce') },
-          { title: 'Country', path: `${baseRoute}/country`, icon: <FlagIcon /> },
+          { title: 'Over View', path: `${baseRoute}/app`, icon: <DashboardIcon /> },
+          { title: 'Sale ', path: `${baseRoute}/sale`, icon: <FlightClassTwoToneIcon /> },
+          { title: 'Sale Item', path: `${baseRoute}/saleItem`, icon: <CrisisAlertIcon /> },
+        ],
+      },
+      {
+        subheader: 'PARTNER',
+        items: [
           { title: 'Partner Type', path: `${baseRoute}/partner-type`, icon: <GroupIcon /> },
           { title: 'Partner', path: `${baseRoute}/partner`, icon: <HandshakeIcon /> },
-          { title: 'Sale Item', path: `${baseRoute}/saleItem`, icon: <CrisisAlertIcon /> },
-          { title: 'Sale ', path: `${baseRoute}/sale`, icon: <FlightClassTwoToneIcon /> },
+        ],
+      },
+      {
+        subheader: 'LMS',
+        items: [
           { title: 'Lab Model ', path: `${baseRoute}/labModel`, icon: <ModelTrainingIcon /> },
           { title: 'School', path: `${baseRoute}/school`, icon: <SchoolIcon /> },
           { title: 'School User', path: `${baseRoute}/schoolUser`, icon: <PortraitIcon /> },
@@ -41,8 +50,10 @@ export function useNavData() {
 
       // if need sub menu use this
       {
-        subheader: 'management',
+        subheader: 'SETTINGS',
         items: [
+          { title: 'Country', path: `${baseRoute}/country`, icon: <FlagIcon /> },
+
           {
             title: 'user',
             path: `${baseRoute}/user`,

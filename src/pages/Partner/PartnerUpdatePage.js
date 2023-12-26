@@ -17,19 +17,14 @@ import {
   Box,
   Card,
   Grid,
-  Chip,
   Stack,
   Alert,
   Button,
-  Avatar,
   Select,
-  Switch,
   MenuItem,
-  Container,
   TextField,
   InputLabel,
   FormControl,
-  FormControlLabel,
 } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
@@ -62,7 +57,6 @@ export default function PartnerDetailsPage() {
   const [isDeleted, setIsDeleted] = useState(false);
 
   const [isSaved, setIsSaved] = useState(false);
-  const [editAvatar, setEditAvatar] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('Search Country');
   const [selectedCountryId, setSelectedCountryId] = useState();
   const [countrySearchText, setCountrySearchText] = useState('');
@@ -668,7 +662,7 @@ export default function PartnerDetailsPage() {
                     justifyContent: 'center',
                     alignItem: 'center',
                     fontWeight: '700',
-                    textDecoration: 'underLine',
+                    // textDecoration: 'underLine',
                   }}
                 >
                   Edit Details

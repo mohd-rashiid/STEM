@@ -1,0 +1,200 @@
+.step-wrapper {
+  position: relative;
+  min-height: 500px;
+  margin: 0 5px;
+  .stepper-button {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+  }
+  .step {
+    transition: all ease-in-out 0.6s;
+    background: #fff;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: -33rem;
+    margin-top: 2rem;
+    &.active {
+      left: 0;
+    }
+    &.inactive {
+    }
+  }
+}
+#responsive-dialog-title {
+  overflow: hidden;
+}
+.partner-create-form {
+  width: 500px;
+}
+.modal-input {
+  .css-n26ql7-MuiInputBase-input-MuiOutlinedInput-input {
+    padding: 4.5px 14px !important;
+  }
+}
+.custom-accordion {
+  .css-kdwozy-MuiPaper-root-MuiAccordion-root.Mui-expanded {
+    margin: 0 !important;
+  }
+}
+
+.css-12vka4q-MuiFormLabel-root-MuiInputLabel-root,
+.css-1jqq78o-placeholder {
+  font-size: 13px;
+}
+
+.placeholder-sm {
+  &::placeholder {
+    font-size: 12px; // Adjust the font size as needed
+  }
+}
+textarea,
+input {
+  font-size: 14px !important;
+}
+.select2-selection__control {
+  border-radius: 8px !important;
+  border: 1px solid #e8ecee !important;
+}
+.custom-select-ui {
+  label {
+    top: -6px;
+  }
+  .custom-select-ui-child {
+    height: 40px;
+  }
+  .css-1x5orh4-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root {
+    height: 40px;
+  }
+}
+// input::placeholder {
+//   font-size: 12px !important;
+// }
+
+.box-shadow-unset {
+  box-shadow: unset !important;
+}
+.partner-type-modal {
+  .css-154lg22-MuiPaper-root-MuiDialog-paper {
+    max-width: unset;
+    min-width: 550px !important;
+  }
+}
+.table-pd {
+  .table-pd2 {
+    .session-card-pd {
+      width: 25px;
+    }
+  }
+}
+.session-table {
+  td {
+    vertical-align: top;
+    padding: 8px;
+  }
+  tr {
+    max-width: 10px;
+  }
+}
+
+.cardPadding {
+  .css-1j5s3cl {
+    margin-bottom: 10px;
+  }
+  .css-48anut-MuiStack-root {
+    margin-top: 15px;
+  }
+}
+.card2 {
+  .css-8145p1 {
+    margin-bottom: 10px;
+  }
+  .css-48anut-MuiStack-root {
+    margin-top: 15px;
+  }
+}
+.card3 {
+  .css-189e0nv {
+    margin-bottom: 10px;
+  }
+  .css-1ludl2-MuiStack-root {
+    margin-top: 15px;
+  }
+}
+.single-view-taps {
+  .single-view-tab {
+    .css-heg063-MuiTabs-flexContainer {
+      display: flex;
+      flex-direction: column;
+    }
+    .css-6d3pg0-MuiTabs-indicator {
+      display: none !important;
+    }
+  }
+  #simple-tabpanel-0,
+  #simple-tabpanel-1 {
+    flex: 1;
+  }
+  .css-wdsdfe-MuiButtonBase-root-MuiTab-root.Mui-selected {
+    border: 1px solid #009688;
+    border-radius: 10px;
+    color: #009688 !important;
+  }
+  .css-19kzrtu {
+    padding: 0;
+    padding-right: 4px !important;
+  }
+}
+@media screen and (min-width: 1200px) {
+  #sidebar-inActive {
+    transition: all ease-in-out 0.3s;
+    width: 65px;
+    .css-mpr9kc-MuiPaper-root-MuiDrawer-paper {
+      width: 65px;
+    }
+    .css-121b4uz-MuiListItemIcon-root {
+      min-width: 48px;
+    }
+    .css-1y6sui9 {
+      width: 65px !important;
+    }
+  }
+
+  #sidebar-active {
+    transition: all ease-in-out 0.3s;
+    width: 280px;
+    .css-mpr9kc-MuiPaper-root-MuiDrawer-paper {
+      width: 280px;
+    }
+  }
+}
+@media screen and (max-width: 1200px) {
+  #main-body-sidebar-active {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+#main-body-sidebar-inActive {
+  .css-1oqqzyl-MuiContainer-root {
+    @media (min-width: 1200px) {
+      max-width: none;
+    }
+  }
+}
+
+.my-new-select .css-13cymwt-control {
+  border-radius: 6px;
+  min-height: 40px !important;
+}
+.my-new-select .css-1jqq78o-placeholder {
+  color: #212b36;
+}
+.session-update-form .css-1ifcsjq-MuiFormLabel-root-MuiInputLabel-root {
+  z-index: -1 !important;
+}
+
+.my-new-select .select2-selection__menu.css-1nmdiq5-menu {
+  z-index: 99;
+  position: absolute;
+}

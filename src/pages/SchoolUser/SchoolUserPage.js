@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
@@ -13,12 +13,10 @@ import {
   TableBody,
   TableCell,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  TextField,
-  IconButton,
-  MenuItem,
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -33,7 +31,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateSchoolUserDialog from 'src/sections/SchoolUser/SchoolUserCreate';
+import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
 
 // ----------------------------------------------------------------------
 
@@ -157,9 +155,6 @@ export default function SchoolUser() {
     setOpenCreateSchoolUserDialog(true);
   };
 
-  // eslint-disable-next-line no-nested-ternary, no-shadow
-  const hanldeStatusColors = (status) => (status === 'new' ? 'primary' : status === 'opened' ? 'success' : 'error');
-  console.log(openSchoolUserId);
   return (
     <>
       <MetaHelmet title="Country" />
@@ -202,7 +197,10 @@ export default function SchoolUser() {
             setType={setEnquiryType}
             type={enquiryType}
             // handleDelete={}
-            heading={{ title: 'School User list', subTitle: `Total ${schoolUserList?.total} School User` }}
+            heading={{
+              title: 'School User list',
+              subTitle: `Total ${schoolUserList?.total} School User`,
+            }}
             children=""
           />
         </Stack>
@@ -264,7 +262,13 @@ export default function SchoolUser() {
                       const { _id, phone, email, school, currency_symbol, name, createdAt } = item;
                       const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                       return (
-                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedCountry}>
+                        <TableRow
+                          hover
+                          key={_id}
+                          tabIndex={-1}
+                          role="checkbox"
+                          selected={selectedCountry}
+                        >
                           <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
                           {/* <TableCell align="left">
                             {flag_image && flag_image.url && (
@@ -293,10 +297,18 @@ export default function SchoolUser() {
 
                           <TableCell align="right">
                             <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton size="large" color="inherit" onClick={() => handleEditClick(item)}>
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleEditClick(item)}
+                              >
                                 <Iconify icon="eva:edit-fill" />
                               </IconButton>
-                              <IconButton size="large" color="error" onClick={() => handleDeleteClick(item)}>
+                              <IconButton
+                                size="large"
+                                color="error"
+                                onClick={() => handleDeleteClick(item)}
+                              >
                                 <Iconify icon="eva:trash-2-outline" />
                               </IconButton>
                             </Stack>
