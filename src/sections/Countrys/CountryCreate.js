@@ -20,10 +20,9 @@ import {
 
 // components
 import { colors } from 'src/theme/colors';
+import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createCountry, updateCountryDetails } from 'src/server/api/country';
 
-// import { clearEnquiryError } from '../../../server/store/enquiry';
-// eslint-disable-next-line import/no-unresolved
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateCountryDialog.propTypes = {
@@ -40,7 +39,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   const handleClose = () => {
     setOpen(false);
     setOpenCountryId({});
-    // dispatch(clearEnquiryError());
+    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
 
@@ -49,22 +48,23 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
     error: state.country.error,
   }));
-  const [imagesPreview, setImagesPreview] = useState([]);
+  const [flagImagePreview, setFlagImagePreview] = useState([]);
+  const initial = {
+    country_code: '',
+    currency: '',
+    currency_symbol: '',
+    name: '',
+  };
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm({
-    defaultValues: {
-      name: '',
-      phone: '',
-      email: '',
-      message: '',
-    },
+    defaultValues: initial,
   });
 
-  console.log('data :', imagesPreview);
+  console.log('image :', flagImagePreview);
 
   // const [status, setStatus] = useState('Search status');
   // const [statusValue, setStatusValue] = useState('');
@@ -100,6 +100,20 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     }
   }, [isUpdate]);
 
+  // useEffect(() => {
+  //   setFlagImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] ?? []);
+  // }, [isUpdate]);
+  useEffect(() => {
+    if (isUpdate?._id) {
+      setFlagImagePreview(
+        [{ public_id: isUpdate.flag_image?.public_id, url: isUpdate.flag_image?.url }] || []
+      );
+    }
+  }, [isUpdate?._id, isUpdate.flag_image?.public_id, isUpdate.flag_image?.url]);
+  console.log(isUpdate?._id);
+  const handleClear = () => {
+    reset(initial);
+  };
   useEffect(() => {
     if (isUpdate?._id) {
       reset({
@@ -129,18 +143,23 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     //   handleClose,
     // };
     const credentialsCreate = {
-      state: { ...formData, flag_image: imagesPreview },
+      state: { ...formData, flag_image: flagImagePreview[0] },
       dispatch,
       handleClose,
+      handleClear,
       // Other create-specific properties...
     };
 
     if (isUpdate?._id) {
       const credentialsUpdate = {
-        state: { ...formData, flag_image: imagesPreview },
+        state: {
+          ...formData,
+          //  flag_image: imagesPreview.length > 0 ? imagesPreview[0] : null
+        },
         countryId: isUpdate?._id,
         dispatch,
         handleClose,
+        handleClear,
         // Other update-specific properties...
       };
 
@@ -160,7 +179,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">
-          {isUpdate?.name ? 'Update Country' : 'Create Country'}
+          {isUpdate?._id ? 'Update Country' : 'Create Country'}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px' }}>
           <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
@@ -234,11 +253,13 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
               <Stack spacing={2} direction="row">
                 <FileUploadCustom
-                  uploadUrl="/country"
-                  setImagesPreview={setImagesPreview}
-                  imagesPreview={imagesPreview}
+                  uploadUrl="/stemxpert"
+                  setImagesPreview={setFlagImagePreview}
+                  imagesPreview={flagImagePreview}
                   title="Upload Image"
                   isMultiple
+                  // isLogo={true}
+                  imageSize={4}
                 />
               </Stack>
               <DialogActions sx={{ mt: 2 }}>

@@ -5,8 +5,27 @@ import CompactLayout from 'src/layouts/compact';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import LogoutPage from 'src/pages/auth/logoutPage';
 import DashboardLayout from 'src/layouts/dashboard';
+
 import CountryPage from 'src/pages/Country/CountryPage';
+import PartnerTypePage from 'src/pages/PartnerType/PartnerTypePage';
+import PartnerPage from 'src/pages/Partner/Partner';
+import PartnerDetailsPage from 'src/pages/Partner/PartnerSingleView';
+
+import SaleItemDetailsPage from 'src/pages/SaleItem/SaleItemUpdatePage';
+import SaleItemSingleViewPage from 'src/pages/SaleItem/SaleItemSingleViewPage';
+import SaleItemPage from 'src/pages/SaleItem/SaleItem';
+
+import SalePage from 'src/pages/Sale/Sale';
+import SaleDetailsPage from 'src/pages/Sale/SaleUpdatePage';
+
+import LabModelPage from 'src/pages/LabModel/LabModelPage';
+
 import AuthClassicLayout from 'src/layouts/auth/classic';
+
+import SchoolPage from 'src/pages/School/School';
+import SchoolDetailsPage from 'src/pages/School/SchoolUpdatePage';
+
+import SchoolUserPage from 'src/pages/SchoolUser/SchoolUserPage';
 
 import { SplashScreen, LoadingScreen } from 'src/components/loading-screen';
 
@@ -122,6 +141,40 @@ export default function Router() {
       path: 'country',
       element: <CountryPage />,
     },
+    {
+      path: 'partner-type',
+      element: <PartnerTypePage />,
+    },
+    {
+      path: 'partner',
+      element: <PartnerPage />,
+    },
+    {
+      path: 'saleItem',
+      element: <SaleItemPage />,
+    },
+    {
+      path: 'sale',
+      element: <SalePage />,
+    },
+    {
+      path: 'labModel',
+      element: <LabModelPage />,
+    },
+    {
+      path: 'school',
+      element: <SchoolPage />,
+    },
+    {
+      path: 'schoolUser',
+      element: <SchoolUserPage />,
+    },
+    { path: 'school/:name', element: <SchoolDetailsPage /> },
+
+    { path: 'saleItem/:name', element: <SaleItemDetailsPage /> },
+    { path: 'saleItem/singleView/:name', element: <SaleItemSingleViewPage /> },
+    { path: 'sale/:name', element: <SaleDetailsPage /> },
+    { path: 'partner/:name', element: <PartnerDetailsPage /> },
   ];
 
   const handleRouteByRoles = () => {

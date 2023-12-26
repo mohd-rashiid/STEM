@@ -41,6 +41,18 @@ export default function DeleteConfirmDialog({
     setOpen(false);
   };
 
+  const deleteItem = selectedName()?.map((name, key) => (
+    <React.Fragment key={key}>
+      `
+      <span>
+        {name}
+        {key + 1 !== selectedName()?.length && ','}&nbsp;
+      </span>
+      `
+      <br />
+    </React.Fragment>
+  ));
+
   return (
     <div>
       <Dialog
@@ -52,15 +64,8 @@ export default function DeleteConfirmDialog({
         <DialogTitle id="responsive-dialog-title">{`Delete ${title || 'item'}?`}</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            {`Are you sure you want to delete " &nbsp;
-           ${selectedName()?.map((name, key) => (
-             <span key={key}>
-               {name}
-               {key + 1 !== selectedName()?.length && ','}&nbsp;
-             </span>
-           ))}
-            " <br />
-            You can't undo this action.`}
+            Are you sure you want to delete &nbsp;{deleteItem}
+            {` You can't undo this action.`}
           </DialogContentText>
           <Chip
             sx={{ mt: 2 }}

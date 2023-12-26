@@ -10,8 +10,10 @@ import {
   Paper,
   Button,
   TableRow,
+  MenuItem,
   TableBody,
   TableCell,
+  TextField,
   Typography,
   IconButton,
   TableContainer,
@@ -19,7 +21,15 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-// import { deleteCountry, getAllEnquiry } from '../../server/api/enquiry';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getAllCountry, deleteCountry } from 'src/server/api/country';
+
+// components
+import Iconify from 'src/components/iconify';
+// import Label from 'src/components/label/Label';
+import Scrollbar from 'src/components/scrollbar';
+// import { deleteCountry, getAllEnquiry } from 'src/server/api/enquiry';
+import TextTruncate from 'src/components/Typography/TextTruncate';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -27,18 +37,12 @@ import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreateCountryDialog from 'src/sections/Countrys/CountryCreate';
 
-// components
-import Iconify from '../../components/iconify';
-import Scrollbar from '../../components/scrollbar';
-import { MetaHelmet } from '../../layouts/Helmet/Helmet';
-import { getAllCountry, deleteCountry } from '../../server/api/country';
-
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
   { _id: 'created_on', label: 'Created On', alignRight: false },
-  // { _id: 'flag_image', label: 'Flag image', alignRight: false },
+  { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'name', label: 'Name', alignRight: false },
   { _id: 'currency', label: 'Currency ', alignRight: false },
   { _id: 'country_code', label: 'Country code', alignRight: false },
@@ -80,7 +84,7 @@ export default function Enquiry() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = countryList?.total;
-  console.log(countryList);
+
   useEffect(() => {
     const credentials = {
       page: page + 1,
@@ -93,7 +97,7 @@ export default function Enquiry() {
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
-
+  console.log(limit);
   const handleRequestSort = (event, property) => {
     const isAsc = sortBy === property && sortDirection === 'asc';
     setSortDirection(isAsc ? 'desc' : 'asc');
@@ -226,7 +230,7 @@ export default function Enquiry() {
                 </TableBody>
               )}
 
-              {countryList?.list <= 0 ? (
+              {countryList?.countrys <= 0 ? (
                 <TableBody>
                   <TableRow>
                     <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -236,7 +240,7 @@ export default function Enquiry() {
                         }}
                       >
                         <Typography variant="h6" paragraph>
-                          No Enquiry yet!
+                          No Country yet!
                         </Typography>
 
                         <Typography variant="body2">
@@ -261,8 +265,15 @@ export default function Enquiry() {
                   />
                   <TableBody>
                     {countryList?.countrys?.map((item, key) => {
-                      const { _id, country_code, currency, currency_symbol, name, createdAt } =
-                        item;
+                      const {
+                        _id,
+                        country_code,
+                        currency,
+                        currency_symbol,
+                        name,
+                        createdAt,
+                        flag_image,
+                      } = item;
                       const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -273,8 +284,16 @@ export default function Enquiry() {
                           selected={selectedCountry}
                         >
                           <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                          <TableCell align="left">
+                            {flag_image && flag_image.url && (
+                              <img
+                                src={flag_image.url}
+                                alt={`Flag of ${name}`}
+                                style={{ height: '50px', width: '50px' }}
+                              />
+                            )}
+                          </TableCell>
                           <TableCell align="left">{name}</TableCell>
-                          {/* <TableCell align="left">flag_image</TableCell> */}
                           <TableCell align="left">{currency}</TableCell>
 
                           <TableCell align="left">
