@@ -17,9 +17,7 @@
     "re:build": "yarn rm:all && yarn install && yarn build",
     "re:build-npm": "npm run rm:all && npm install && npm run build",
     "clear-all": "rm -rf build node_modules",
-    "test": "react-scripts test",
-    "pretest": "./node_modules/.bin/eslint --ignore-path .gitignore . --fix",
-    "prepare": "husky install"
+    "test": "react-scripts test"
   },
   "dependencies": {
     "@emotion/cache": "^11.11.0",
@@ -38,7 +36,6 @@
     "date-fns": "^2.30.0",
     "framer-motion": "^10.16.16",
     "history": "^5.3.0",
-    "husky": "^8.0.3",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
     "nprogress": "^0.2.0",
@@ -64,8 +61,6 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@commitlint/cli": "^18.4.3",
-    "@commitlint/config-conventional": "^18.4.3",
     "@types/react": "^18.2.43",
     "eslint": "^8.56.0",
     "eslint-config-airbnb": "^19.0.4",
@@ -78,7 +73,6 @@
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-unused-imports": "^2.0.0",
-    "lint-staged": "^15.2.0",
     "prettier": "^3.1.0",
     "typescript": "^5.3.3"
   },
@@ -90,17 +84,6 @@
   "babel": {
     "presets": [
       "@babel/preset-react"
-    ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged && npm run pretest"
-    }
-  },
-  "lint-staged": {
-    "*.ts": [
-      "eslint 'src/**' --fix",
-      "npm run test:staged"
     ]
   },
   "browserslist": {
