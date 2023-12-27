@@ -10,6 +10,8 @@ import CrisisAlertIcon from '@mui/icons-material/CrisisAlert';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
 
+import { paths } from 'src/routes/routes/paths';
+
 import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -21,30 +23,29 @@ const icon = (name) => (
 // ----------------------------------------------------------------------
 
 export function useNavData() {
-  const baseRoute = '/dashboard';
   const data = useMemo(
     () => [
       {
         subheader: 'Dashboard',
         items: [
-          { title: 'Over View', path: `${baseRoute}/app`, icon: <DashboardIcon /> },
-          { title: 'Sale ', path: `${baseRoute}/sale`, icon: <FlightClassTwoToneIcon /> },
-          { title: 'Sale Item', path: `${baseRoute}/saleItem`, icon: <CrisisAlertIcon /> },
+          { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
+          { title: 'Sales ', path: paths.dashboard.sale, icon: <FlightClassTwoToneIcon /> },
+          { title: 'Sale Items', path: paths.dashboard.saleItem, icon: <CrisisAlertIcon /> },
         ],
       },
       {
         subheader: 'PARTNER',
         items: [
-          { title: 'Partner Type', path: `${baseRoute}/partner-type`, icon: <GroupIcon /> },
-          { title: 'Partner', path: `${baseRoute}/partner`, icon: <HandshakeIcon /> },
+          { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
+          { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
         ],
       },
       {
         subheader: 'LMS',
         items: [
-          { title: 'Lab Model ', path: `${baseRoute}/labModel`, icon: <ModelTrainingIcon /> },
-          { title: 'School', path: `${baseRoute}/school`, icon: <SchoolIcon /> },
-          { title: 'School User', path: `${baseRoute}/schoolUser`, icon: <PortraitIcon /> },
+          { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
+          { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
+          { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
         ],
       },
 
@@ -52,17 +53,17 @@ export function useNavData() {
       {
         subheader: 'SETTINGS',
         items: [
-          { title: 'Country', path: `${baseRoute}/country`, icon: <FlagIcon /> },
+          { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
 
-          {
-            title: 'user',
-            path: `${baseRoute}/user`,
-            icon: icon('ic_user'),
-            children: [
-              { title: 'four', path: `${baseRoute}/four` },
-              { title: 'five', path: `${baseRoute}/five` },
-            ],
-          },
+          // {
+          //   title: 'users',
+          //   path: `${baseRoute}/user`,
+          //   icon: icon('ic_user'),
+          //   children: [
+          //     { title: 'four', path: `${baseRoute}/four` },
+          //     { title: 'five', path: `${baseRoute}/five` },
+          //   ],
+          // },
         ],
       },
     ],

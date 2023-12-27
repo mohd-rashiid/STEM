@@ -30,6 +30,7 @@ const Image = forwardRef(
       visibleByDefault,
       wrapperClassName,
       useIntersectionObserver,
+      objectFit,
       sx,
       ...other
     },
@@ -73,7 +74,7 @@ const Image = forwardRef(
         sx={{
           width: 1,
           height: 1,
-          objectFit: 'cover',
+          objectFit: objectFit || 'cover',
           verticalAlign: 'bottom',
           ...(!!ratio && {
             top: 0,
@@ -136,6 +137,7 @@ Image.propTypes = {
   wrapperClassName: PropTypes.string,
   wrapperProps: PropTypes.object,
   placeholder: PropTypes.element,
+  objectFit: PropTypes.string,
 };
 
 export default Image;

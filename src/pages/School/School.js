@@ -1,14 +1,15 @@
 import moment from 'moment';
-import { debounce, map } from 'lodash';
+import { debounce } from 'lodash';
 import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
-import { useState, useEffect, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
   Card,
+  Grid,
   Table,
   Stack,
   Paper,
@@ -19,14 +20,10 @@ import {
   TableBody,
   TableCell,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  Grid,
-  IconButton,
-  Box,
-  Chip,
-  TextField,
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -35,6 +32,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 // import { deleteSchool, getAllStaff } from 'src/server/api/users';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
@@ -67,13 +66,14 @@ export default function SchoolPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, schoolList, countryList, labModelList, partnersList, saleItemList } = useSelector((state) => ({
-    loading: state.partner.loading,
-    schoolList: state.school.school,
-    countryList: state.country.country,
-    partnersList: state.partner.partner,
-    labModelList: state.labModel.labModel,
-  }));
+  const { loading, schoolList, countryList, labModelList, partnersList, saleItemList } =
+    useSelector((state) => ({
+      loading: state.partner.loading,
+      schoolList: state.school.school,
+      countryList: state.country.country,
+      partnersList: state.partner.partner,
+      labModelList: state.labModel.labModel,
+    }));
   console.log(schoolList);
   const [sort, setSort] = useState('all');
   // LabModel
@@ -196,16 +196,9 @@ export default function SchoolPage() {
   };
 
   const handleEditClick = (_id) => {
-    if (_id && _id !== null) {
-      navigate(`/dashboard/school/${_id}`, {
-        state: _id,
-      });
-    } else {
-      navigate(`/dashboard/school/${openStaffId?.name}`, {
-        state: openStaffId?._id,
-      });
-      handleCloseMenu();
-    }
+    navigate(paths.dashboard.school_view(_id), {
+      state: _id,
+    });
   };
   // lab model
   function handlerFinalValueLabModel(event) {
@@ -311,11 +304,17 @@ export default function SchoolPage() {
                 type={staffType}
                 // handleDelete={}
                 // tabs={[]}
-                heading={{ title: ' School list', subTitle: `Total ${schoolList?.total}  School  ` }}
+                heading={{
+                  title: ' School list',
+                  subTitle: `Total ${schoolList?.total}  School  `,
+                }}
               />
             </Stack>
             <Stack>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}>
+              <Typography
+                gutterBottom
+                sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}
+              >
                 Select Lab Model
               </Typography>
               <ReactSelect
@@ -341,7 +340,10 @@ export default function SchoolPage() {
               />
             </Stack>
             <Stack sx={{ paddingRight: 5, display: 'flex', alignItems: 'center' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}>
+              <Typography
+                gutterBottom
+                sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}
+              >
                 Select Partner
               </Typography>
               <ReactSelect
@@ -422,7 +424,8 @@ export default function SchoolPage() {
                   />
                   <TableBody>
                     {schoolList?.schools?.map((item) => {
-                      const { _id, lab_model, email, partner, link, createdAt, country, name } = item;
+                      const { _id, lab_model, email, partner, link, createdAt, country, name } =
+                        item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -469,7 +472,11 @@ export default function SchoolPage() {
                               <MoreVertIcon />
                             </IconButton> */}
                             <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton size="large" color="inherit" onClick={() => handleEditClick(_id)}>
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleEditClick(_id)}
+                              >
                                 <VisibilityIcon titleAccess="View Deatils" />
                               </IconButton>
                               <IconButton

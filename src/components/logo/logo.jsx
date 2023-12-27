@@ -7,13 +7,13 @@ import { useTheme } from '@mui/material/styles';
 
 import { RouterLink } from 'src/routes/components';
 
-import logoSmPng from "src/assets/logo/logo_sm.png"
-import logoDarkPng from "src/assets/logo/logo_dark.png"
-import logoWhitePng from "src/assets/logo/logo_white.png"
+import logoDarkPng from 'src/assets/logo/logo_dark.png';
+import logoWhitePng from 'src/assets/logo/logo_white.png';
+import logoSmDarkPng from 'src/assets/logo/logo_sm_dark.png';
+import logoSmWhitePng from 'src/assets/logo/logo_sm_white.png';
 
 import Image from '../image';
 import { useSettingsContext } from '../settings';
-
 
 // ----------------------------------------------------------------------
 
@@ -21,35 +21,32 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
   const theme = useTheme();
   const settings = useSettingsContext();
 
-
   const PRIMARY_LIGHT = theme.palette.primary.light;
 
   const PRIMARY_MAIN = theme.palette.primary.main;
 
   const PRIMARY_DARK = theme.palette.primary.dark;
 
-
   const logo = (
     <>
-      {settings?.themeLayout === 'mini' ?
+      {settings?.themeLayout === 'mini' ? (
         <Box
           ref={ref}
           component="div"
           sx={{
-            width: "60%",
+            width: '60%',
             height: 60,
             display: 'flex',
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: 'center',
+            justifyContent: 'center',
             ...sx,
           }}
           {...other}
         >
-          <Image
-            alt="logo"
-            src={logoSmPng}
-          />
-        </Box> : <Box
+          <Image alt="logo" src={logoSmDarkPng} />
+        </Box>
+      ) : (
+        <Box
           ref={ref}
           component="div"
           sx={{
@@ -60,36 +57,32 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image
-            alt="logo"
-            src={logoWhitePng}
-          />
+          <Image objectFit="contain" alt="logo" src={logoDarkPng} />
         </Box>
-      }
+      )}
     </>
   );
 
   const logoDark = (
     <>
-      {settings?.themeLayout === 'mini' ?
+      {settings?.themeLayout === 'mini' ? (
         <Box
           ref={ref}
           component="div"
           sx={{
-            width: "60%",
+            width: '60%',
             height: 60,
             display: 'flex',
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: 'center',
+            justifyContent: 'center',
             ...sx,
           }}
           {...other}
         >
-          <Image
-            alt="logo"
-            src={logoSmPng}
-          />
-        </Box> : <Box
+          <Image alt="logo" src={logoSmWhitePng} />
+        </Box>
+      ) : (
+        <Box
           ref={ref}
           component="div"
           sx={{
@@ -100,13 +93,11 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image
-            alt="logo"
-            src={logoDarkPng}
-          />
+          <Image objectFit="contain" alt="logo" src={logoWhitePng} />
         </Box>
-      }</>
-  )
+      )}
+    </>
+  );
 
   if (disabledLink) {
     return logo;
@@ -114,7 +105,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
 
   return (
     <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-      {settings.themeMode === "light" ? logo : logoDark}
+      {settings.themeMode === 'light' ? logo : logoDark}
     </Link>
   );
 });

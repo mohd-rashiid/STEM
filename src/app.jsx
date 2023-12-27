@@ -18,6 +18,7 @@ import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
 // style
 import './style/custom.scss';
 import store from './server/store/store';
+import { SnackbarAlert } from './components/snack/snackAlert';
 
 // ----------------------------------------------------------------------
 
@@ -40,6 +41,7 @@ export default function App() {
           <Provider store={store}>
             <SettingsDrawer />
             <ProgressBar />
+            <SnackbarAlert />
             <Router />
           </Provider>
         </MotionLazy>

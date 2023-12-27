@@ -28,7 +28,7 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
         direction={{ xs: 'column', md: 'row' }}
         sx={{
           left: { md: 24 },
-          bottom: { md: 24 },
+          bottom: { md: 40 },
           zIndex: { md: 10 },
           pt: { xs: 6, md: 0 },
           position: { md: 'absolute' },
@@ -36,15 +36,16 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
       >
         <Avatar
           alt={name}
-          src={avatarUrl}
+          // src={userProfile}
           sx={{
             mx: 'auto',
-            width: { xs: 64, md: 128 },
-            height: { xs: 64, md: 128 },
+            width: { xs: 64, md: 100 },
+            height: { xs: 64, md: 100 },
             border: `solid 2px ${theme.palette.common.white}`,
           }}
+
         >
-          {name?.charAt(0).toUpperCase()}
+          <span>  {name?.charAt(0).toUpperCase()}</span>
         </Avatar>
 
         <ListItemText

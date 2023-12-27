@@ -1,8 +1,8 @@
 import moment from 'moment';
-import { debounce, map } from 'lodash';
+import { debounce } from 'lodash';
 import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
-import { useState, useEffect, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
@@ -10,6 +10,7 @@ import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
 // @mui
 import {
   Card,
+  Grid,
   Table,
   Stack,
   Paper,
@@ -19,22 +20,22 @@ import {
   MenuItem,
   TableBody,
   TableCell,
+  TextField,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  Grid,
-  IconButton,
-  Box,
-  Chip,
-  TextField,
 } from '@mui/material';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 // import { deleteSaleItem, getAllStaff } from 'src/server/api/users';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { getAllCountry } from 'src/server/api/country';
 import { getAllCourses } from 'src/server/api/Courses';
@@ -216,19 +217,12 @@ export default function SaleItemPage() {
   };
 
   const handleEditClick = (_id) => {
-    if (_id && _id !== null) {
-      navigate(`/dashboard/saleItem/${_id}`, {
-        state: _id,
-      });
-    } else {
-      navigate(`/dashboard/saleItem/${openStaffId?.name}`, {
-        state: openStaffId?._id,
-      });
-      handleCloseMenu();
-    }
+    navigate(paths.dashboard.saleItem_view(_id), {
+      state: _id,
+    });
   };
   const handleViewClick = (_id) => {
-    navigate(`/dashboard/saleItem/singleView/${_id}`, {
+    navigate(paths.dashboard.saleItem_view(_id), {
       state: _id,
     });
     handleCloseMenu();
