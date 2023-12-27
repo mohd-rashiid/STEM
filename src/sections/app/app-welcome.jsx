@@ -5,10 +5,19 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
+import { Details } from '@mui/icons-material';
 
 // ----------------------------------------------------------------------
 
-export default function AppWelcome({ title, description, action, img, ...other }) {
+export default function AppWelcome({
+  title,
+  description,
+  address,
+  details,
+  action,
+  img,
+  ...other
+}) {
   const theme = useTheme();
 
   return (
@@ -49,12 +58,31 @@ export default function AppWelcome({ title, description, action, img, ...other }
           sx={{
             opacity: 0.8,
             maxWidth: 360,
-            mb: { xs: 3, xl: 5 },
+            mb: { xs: 1, xl: 2 },
           }}
         >
           {description}
         </Typography>
-
+        <Typography
+          variant="body2"
+          sx={{
+            opacity: 0.8,
+            maxWidth: 360,
+            mb: { xs: 1, xl: 2 },
+          }}
+        >
+          {address}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            opacity: 0.8,
+            maxWidth: 360,
+            mb: { xs: 3, xl: 5 },
+          }}
+        >
+          {details}
+        </Typography>
         {action && action}
       </Stack>
 
@@ -80,4 +108,6 @@ AppWelcome.propTypes = {
   action: PropTypes.node,
   title: PropTypes.string,
   description: PropTypes.string,
+  address: PropTypes.string,
+  details: PropTypes.string,
 };

@@ -6,6 +6,8 @@ import { useState, useEffect, Fragment } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
+
 // @mui
 import {
   Card,
@@ -67,13 +69,14 @@ export default function SchoolPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, schoolList, countryList, labModelList, partnersList, saleItemList } = useSelector((state) => ({
-    loading: state.partner.loading,
-    schoolList: state.school.school,
-    countryList: state.country.country,
-    partnersList: state.partner.partner,
-    labModelList: state.labModel.labModel,
-  }));
+  const { loading, schoolList, countryList, labModelList, partnersList, saleItemList } =
+    useSelector((state) => ({
+      loading: state.partner.loading,
+      schoolList: state.school.school,
+      countryList: state.country.country,
+      partnersList: state.partner.partner,
+      labModelList: state.labModel.labModel,
+    }));
   console.log(schoolList);
   const [sort, setSort] = useState('all');
   // LabModel
@@ -207,6 +210,12 @@ export default function SchoolPage() {
       handleCloseMenu();
     }
   };
+  const handleViewClick = (_id) => {
+    navigate(`/dashboard/school/singleView/${_id}`, {
+      state: _id,
+    });
+    handleCloseMenu();
+  };
   // lab model
   function handlerFinalValueLabModel(event) {
     setLabModel(event.label);
@@ -311,11 +320,17 @@ export default function SchoolPage() {
                 type={staffType}
                 // handleDelete={}
                 // tabs={[]}
-                heading={{ title: ' School list', subTitle: `Total ${schoolList?.total}  School  ` }}
+                heading={{
+                  title: ' School list',
+                  subTitle: `Total ${schoolList?.total}  School  `,
+                }}
               />
             </Stack>
             <Stack>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}>
+              <Typography
+                gutterBottom
+                sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}
+              >
                 Select Lab Model
               </Typography>
               <ReactSelect
@@ -341,7 +356,10 @@ export default function SchoolPage() {
               />
             </Stack>
             <Stack sx={{ paddingRight: 5, display: 'flex', alignItems: 'center' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}>
+              <Typography
+                gutterBottom
+                sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}
+              >
                 Select Partner
               </Typography>
               <ReactSelect
@@ -422,7 +440,8 @@ export default function SchoolPage() {
                   />
                   <TableBody>
                     {schoolList?.schools?.map((item) => {
-                      const { _id, lab_model, email, partner, link, createdAt, country, name } = item;
+                      const { _id, lab_model, email, partner, link, createdAt, country, name } =
+                        item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -469,8 +488,15 @@ export default function SchoolPage() {
                               <MoreVertIcon />
                             </IconButton> */}
                             <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton size="large" color="inherit" onClick={() => handleEditClick(_id)}>
-                                <VisibilityIcon titleAccess="View Deatils" />
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleEditClick(_id)}
+                              >
+                                <BorderColorTwoToneIcon
+                                  titleAccess="Edit Details"
+                                  style={{ color: 'green' }}
+                                />
                               </IconButton>
                               <IconButton
                                 size="large"
@@ -478,6 +504,16 @@ export default function SchoolPage() {
                                 onClick={() => handleDeleteClick(item?._id, item?.name)}
                               >
                                 <Iconify icon="eva:trash-2-outline" />
+                              </IconButton>
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleViewClick(_id)}
+                              >
+                                <VisibilityIcon
+                                  titleAccess="View Details"
+                                  style={{ color: 'blue' }}
+                                />
                               </IconButton>
                             </Stack>
                           </TableCell>

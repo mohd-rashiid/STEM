@@ -671,7 +671,7 @@ export default function SaleItemPage() {
                               </IconButton>
                               <IconButton
                                 size="large"
-                                color="inherit"
+                                color="inherit" 
                                 onClick={() => handleViewClick(_id)}
                               >
                                 <VisibilityIcon

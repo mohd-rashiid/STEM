@@ -19,6 +19,7 @@ import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import appointmentsReducer from './appointments';
 import partnerCommissionReducer from './partnerCommission';
+import ClassReducer from './class';
 
 export default configureStore({
   reducer: {
@@ -41,5 +42,6 @@ export default configureStore({
     partnerCommission: partnerCommissionReducer,
     labModel: labModelReducer,
     schoolUser: schoolUserReducer,
+    class: ClassReducer,
   },
 });
