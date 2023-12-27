@@ -1,5 +1,4 @@
-import moment from 'moment';
-import { debounce, map } from 'lodash';
+import { debounce } from 'lodash';
 import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
@@ -18,15 +17,12 @@ import {
   MenuItem,
   TableBody,
   TableCell,
+  TextField,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  Grid,
-  IconButton,
-  Box,
-  Chip,
-  TextField,
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -35,6 +31,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -250,16 +248,9 @@ export default function PartnerPage() {
   };
 
   const handleEditClick = (_id) => {
-    if (_id && _id !== null) {
-      navigate(`/dashboard/partner/${_id}`, {
-        state: _id,
-      });
-    } else {
-      navigate(`/dashboard/partner/${openStaffId?.name}`, {
-        state: openStaffId?._id,
-      });
-      handleCloseMenu();
-    }
+    navigate(paths.dashboard.partner_view(_id), {
+      state: _id,
+    });
   };
 
   const statusOptions = [

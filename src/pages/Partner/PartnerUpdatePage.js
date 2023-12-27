@@ -27,6 +27,8 @@ import {
   FormControl,
 } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCountry } from 'src/server/api/country';
@@ -160,7 +162,7 @@ export default function PartnerDetailsPage() {
       },
       dispatch,
       partnerId: partnerDetails?._id,
-      navigate: isSaved === true ? navigate('/dashboard/partner') : '',
+      navigate: isSaved === true ? navigate(paths.dashboard.partner) : '',
     };
     dispatch(updatePartnerDetails(credentials));
   };

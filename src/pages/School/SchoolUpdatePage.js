@@ -1,78 +1,42 @@
 import moment from 'moment';
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
-import { useEffect, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import List from '@mui/material/List';
 import { LoadingButton } from '@mui/lab';
-import Tooltip from '@mui/material/Tooltip';
-import { grey } from '@mui/material/colors';
-import ListItem from '@mui/material/ListItem';
 import Typography from '@mui/material/Typography';
 import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import DateRangeIcon from '@mui/icons-material/DateRange';
-import InputAdornment from '@mui/material/InputAdornment';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import HomeTwoToneIcon from '@mui/icons-material/HomeTwoTone';
-import FlagTwoToneIcon from '@mui/icons-material/FlagTwoTone';
-import PinchTwoToneIcon from '@mui/icons-material/PinchTwoTone';
-import SchoolTwoToneIcon from '@mui/icons-material/SchoolTwoTone';
-import PublicTwoToneIcon from '@mui/icons-material/PublicTwoTone';
+import { KeyboardBackspace } from '@mui/icons-material';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
-import BusinessTwoToneIcon from '@mui/icons-material/BusinessTwoTone';
-import HandshakeTwoToneIcon from '@mui/icons-material/HandshakeTwoTone';
-import HouseboatTwoToneIcon from '@mui/icons-material/HouseboatTwoTone';
-import GroupWorkTwoToneIcon from '@mui/icons-material/GroupWorkTwoTone';
-import HistoryEduTwoToneIcon from '@mui/icons-material/HistoryEduTwoTone';
-import LocationCityTwoToneIcon from '@mui/icons-material/LocationCityTwoTone';
-import SupportAgentTwoToneIcon from '@mui/icons-material/SupportAgentTwoTone';
-import AccountCircleTwoToneIcon from '@mui/icons-material/AccountCircleTwoTone';
-import CurrencyRupeeTwoToneIcon from '@mui/icons-material/CurrencyRupeeTwoTone';
-import { EmailRounded, KeyboardBackspace, PhoneRounded } from '@mui/icons-material';
 // @mui
 import {
+  Box,
   Card,
+  Grid,
   Stack,
-  Badge,
+  Alert,
   Button,
   Container,
-  Avatar,
-  Chip,
-  Box,
-  Alert,
   TextField,
-  MenuItem,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Select,
-  Switch,
-  FormControlLabel,
-  Grid,
-  InputLabel,
-  FormControl,
-  CardMedia,
   CardContent,
 } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllPartner } from 'src/server/api/partner';
-import { getAllSaleItem } from 'src/server/api/saleItem';
 import { getAllLabModel } from 'src/server/api/labModel';
-import { updateSchoolDetails, getSchoolDetails, getAllSchool } from 'src/server/api/school';
+import { getSchoolDetails, updateSchoolDetails } from 'src/server/api/school';
 
 // components
 import Iconify from 'src/components/iconify';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 // import { getAllSchool } from 'src/server/api/school';
 
 export default function SchoolDetailsPage() {
@@ -189,7 +153,7 @@ export default function SchoolDetailsPage() {
       },
       dispatch,
       schoolId: schoolDetails?._id,
-      navigate: isSaved === true ? navigate('/dashboard/school') : '',
+      navigate: isSaved === true ? navigate(paths.dashboard.school) : '',
     };
     dispatch(updateSchoolDetails(credentials));
   };

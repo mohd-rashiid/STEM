@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
 
 import { get, post } from './http';
@@ -8,11 +10,16 @@ import { activeSnack } from '../store/common';
 export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch, navigate }) => {
   try {
     const response = await post('dashboard/login', state);
+    dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
     if (response) {
-      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       useSetToken(response?.token);
-      useSetRole(response?.role, response?.username);
-      navigate('/dashboard', { replace: true });
+
+      if (response?.role === 'user') {
+        navigate(paths.auth.set_role, { replace: true });
+      } else {
+        useSetRole(response?.role);
+        navigate(paths.dashboard.root, { replace: true });
+      }
       return response;
     }
 
@@ -51,7 +58,7 @@ export const registerApi = createAsyncThunk(
 
       if (response) {
         dispatch(activeSnack({ type: 'success', message: response.message }));
-        navigate('/auth/login', { replace: true });
+        navigate(paths.auth.login, { replace: true });
         return response?.user;
       }
 

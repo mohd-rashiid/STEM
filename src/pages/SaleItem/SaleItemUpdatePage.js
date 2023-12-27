@@ -1,4 +1,3 @@
-import moment from 'moment';
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
 import { useState, useEffect } from 'react';
@@ -6,33 +5,25 @@ import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import { LoadingButton } from '@mui/lab';
-import Tooltip from '@mui/material/Tooltip';
-import { grey } from '@mui/material/colors';
 import Typography from '@mui/material/Typography';
-import { EmailRounded, KeyboardBackspace, PhoneRounded } from '@mui/icons-material';
+import { KeyboardBackspace } from '@mui/icons-material';
 // @mui
 import {
   Box,
   Card,
-  Chip,
-  Grid,
   Stack,
   Alert,
   Button,
-  Avatar,
   Select,
-  Switch,
   MenuItem,
   Container,
   TextField,
-  CardMedia,
   InputLabel,
   FormControl,
-  FormControlLabel,
 } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -50,14 +41,15 @@ export default function SaleItemDetailsPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { loading, error, saleItemDetails, countryList, partnerTypesList, courseList } = useSelector((state) => ({
-    loading: state.partnerType.loading,
-    saleItemDetails: state.saleItem.saleItemDetails,
-    error: state.partnerType.error,
-    countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
-    courseList: state.Course.courses,
-  }));
+  const { loading, error, saleItemDetails, countryList, partnerTypesList, courseList } =
+    useSelector((state) => ({
+      loading: state.partnerType.loading,
+      saleItemDetails: state.saleItem.saleItemDetails,
+      error: state.partnerType.error,
+      countryList: state.country.country,
+      partnerTypesList: state.partnerType.partnerType,
+      courseList: state.Course.courses,
+    }));
   console.log(saleItemDetails);
   const Id = location.state;
 
@@ -159,7 +151,7 @@ export default function SaleItemDetailsPage() {
       },
       dispatch,
       saleItemId: saleItemDetails?._id,
-      navigate: isSaved === true ? navigate('/dashboard/saleItem') : '',
+      navigate: isSaved === true ? navigate(paths.dashboard.saleItem) : '',
     };
     dispatch(updateSaleItemDetails(credentials));
   };
@@ -274,7 +266,10 @@ export default function SaleItemDetailsPage() {
         <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
             <Stack direction="row" alignItems="center">
-              <KeyboardBackspace onClick={() => navigate(-1)} sx={{ cursor: 'pointer', mr: 2, mb: 1 }} />
+              <KeyboardBackspace
+                onClick={() => navigate(-1)}
+                sx={{ cursor: 'pointer', mr: 2, mb: 1 }}
+              />
               <Typography variant="h4" gutterBottom>
                 Sale Item Update
               </Typography>

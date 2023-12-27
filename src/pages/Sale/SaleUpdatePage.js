@@ -1,8 +1,7 @@
-import moment from 'moment';
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
-import { useEffect, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
+import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -10,21 +9,19 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import List from '@mui/material/List';
 import { LoadingButton } from '@mui/lab';
-import Tooltip from '@mui/material/Tooltip';
-import { grey } from '@mui/material/colors';
 import ListItem from '@mui/material/ListItem';
 import Typography from '@mui/material/Typography';
 import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
+import { KeyboardBackspace } from '@mui/icons-material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HomeTwoToneIcon from '@mui/icons-material/HomeTwoTone';
 import FlagTwoToneIcon from '@mui/icons-material/FlagTwoTone';
 import PinchTwoToneIcon from '@mui/icons-material/PinchTwoTone';
 import SchoolTwoToneIcon from '@mui/icons-material/SchoolTwoTone';
 import PublicTwoToneIcon from '@mui/icons-material/PublicTwoTone';
-import BusinessTwoToneIcon from '@mui/icons-material/BusinessTwoTone';
 import HandshakeTwoToneIcon from '@mui/icons-material/HandshakeTwoTone';
 import HouseboatTwoToneIcon from '@mui/icons-material/HouseboatTwoTone';
 import GroupWorkTwoToneIcon from '@mui/icons-material/GroupWorkTwoTone';
@@ -33,43 +30,39 @@ import LocationCityTwoToneIcon from '@mui/icons-material/LocationCityTwoTone';
 import SupportAgentTwoToneIcon from '@mui/icons-material/SupportAgentTwoTone';
 import AccountCircleTwoToneIcon from '@mui/icons-material/AccountCircleTwoTone';
 import CurrencyRupeeTwoToneIcon from '@mui/icons-material/CurrencyRupeeTwoTone';
-import { EmailRounded, KeyboardBackspace, PhoneRounded } from '@mui/icons-material';
 // @mui
 import {
+  Box,
   Card,
+  Grid,
   Stack,
   Badge,
-  Button,
-  Container,
-  Avatar,
-  Chip,
-  Box,
   Alert,
-  TextField,
-  MenuItem,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
+  Button,
   Select,
-  Switch,
-  FormControlLabel,
-  Grid,
+  MenuItem,
+  Container,
+  TextField,
+  Accordion,
+  CardMedia,
   InputLabel,
   FormControl,
-  CardMedia,
   CardContent,
+  AccordionSummary,
+  AccordionDetails,
 } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { colors } from 'src/theme/colors';
 import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllSaleItem } from 'src/server/api/saleItem';
-import { updateSaleDetails, getSaleDetails } from 'src/server/api/sale';
+import { getSaleDetails, updateSaleDetails } from 'src/server/api/sale';
 
 // components
 import Iconify from 'src/components/iconify';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 export default function SaleDetailsPage() {
   const dispatch = useDispatch();
@@ -175,7 +168,7 @@ export default function SaleDetailsPage() {
       },
       dispatch,
       saleId: saleDetails?._id,
-      navigate: isSaved === true ? navigate('/dashboard/sale') : '',
+      navigate: isSaved === true ? navigate(paths.dashboard.sale) : '',
     };
     dispatch(updateSaleDetails(credentials));
   };
