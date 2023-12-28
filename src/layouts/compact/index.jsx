@@ -7,10 +7,10 @@ import Header from '../common/header-simple';
 
 // ----------------------------------------------------------------------
 
-export default function CompactLayout({ children }) {
+export default function CompactLayout({ children, isInner }) {
   return (
     <>
-      <Header />
+      {!isInner && <Header />}
 
       <Container component="main">
         <Stack
@@ -32,4 +32,5 @@ export default function CompactLayout({ children }) {
 
 CompactLayout.propTypes = {
   children: PropTypes.node,
+  isInner: PropTypes.bool,
 };

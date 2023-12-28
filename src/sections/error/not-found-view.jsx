@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import PropTypes from 'prop-types';
 
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
@@ -12,9 +13,9 @@ import { varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-export default function NotFoundView() {
+export default function NotFoundView({ isInner }) {
   return (
-    <CompactLayout>
+    <CompactLayout isInner>
       <MotionContainer>
         <m.div variants={varBounce().in}>
           <Typography variant="h3" sx={{ mb: 2 }}>
@@ -45,3 +46,7 @@ export default function NotFoundView() {
     </CompactLayout>
   );
 }
+
+NotFoundView.propTypes = {
+  isInner: PropTypes.bool,
+};
