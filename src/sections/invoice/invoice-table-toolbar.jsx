@@ -11,8 +11,7 @@ import IconButton from '@mui/material/IconButton';
 import FormControl from '@mui/material/FormControl';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { formHelperTextClasses } from '@mui/material/FormHelperText';
+// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -45,19 +44,19 @@ export default function InvoiceTableToolbar({
     [onFilters]
   );
 
-  const handleFilterStartDate = useCallback(
-    (newValue) => {
-      onFilters('startDate', newValue);
-    },
-    [onFilters]
-  );
+  // const handleFilterStartDate = useCallback(
+  //   (newValue) => {
+  //     onFilters('startDate', newValue);
+  //   },
+  //   [onFilters]
+  // );
 
-  const handleFilterEndDate = useCallback(
-    (newValue) => {
-      onFilters('endDate', newValue);
-    },
-    [onFilters]
-  );
+  // const handleFilterEndDate = useCallback(
+  //   (newValue) => {
+  //     onFilters('endDate', newValue);
+  //   },
+  //   [onFilters]
+  // );
 
   return (
     <>
@@ -98,7 +97,7 @@ export default function InvoiceTableToolbar({
           </Select>
         </FormControl>
 
-        <DatePicker
+        {/* <DatePicker
           label="Start date"
           value={filters.startDate}
           onChange={handleFilterStartDate}
@@ -126,7 +125,7 @@ export default function InvoiceTableToolbar({
               bottom: { md: -40 },
             },
           }}
-        />
+        /> */}
 
         <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
           <TextField

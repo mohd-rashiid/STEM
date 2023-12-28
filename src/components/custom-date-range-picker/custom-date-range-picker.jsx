@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -9,9 +8,9 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import FormHelperText from '@mui/material/FormHelperText';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
+// import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -68,7 +67,7 @@ export default function CustomDateRangePicker({
         >
           {isCalendarView ? (
             <>
-              <Paper
+              {/* <Paper
                 variant="outlined"
                 sx={{
                   borderRadius: 2,
@@ -88,13 +87,13 @@ export default function CustomDateRangePicker({
                 }}
               >
                 <DateCalendar value={endDate} onChange={onChangeEndDate} />
-              </Paper>
+              </Paper> */}
             </>
           ) : (
             <>
-              <DatePicker label="Start date" value={startDate} onChange={onChangeStartDate} />
+              {/* <DatePicker label="Start date" value={startDate} onChange={onChangeStartDate} />
 
-              <DatePicker label="End date" value={endDate} onChange={onChangeEndDate} />
+              <DatePicker label="End date" value={endDate} onChange={onChangeEndDate} /> */}
             </>
           )}
         </Stack>

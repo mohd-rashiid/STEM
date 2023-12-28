@@ -15,8 +15,8 @@ import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 
-import { paths } from 'src/routes/paths';
 import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -223,7 +223,7 @@ export default function InvoiceListView() {
             },
             {
               name: 'Invoice',
-              href: paths.dashboard.invoice.root,
+              href: paths.dashboard.root,
             },
             {
               name: 'List',
@@ -232,7 +232,7 @@ export default function InvoiceListView() {
           action={
             <Button
               component={RouterLink}
-              href={paths.dashboard.invoice.new}
+              href={paths.dashboard.root}
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >

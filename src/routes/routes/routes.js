@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
-import roleBg from 'src/assets/other/set-role1.jpg';
 
+import roleBg from 'src/assets/other/set-role1.jpg';
 import ConfirmRole from 'src/pages/auth/confirmRole';
 import AuthRoleLayout from 'src/layouts/auth/set_role';
 import AuthClassicLayout from 'src/layouts/auth/classic';
@@ -21,6 +21,7 @@ const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage')
 const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage'));
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-profile-view'));
+const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
 
 const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
@@ -108,7 +109,6 @@ const adminRoutes = [
   },
   { path: 'partner/:id', element: <PartnerProfileView /> },
 
-
   {
     path: 'sale',
     element: <SalePage />,
@@ -141,7 +141,7 @@ const partnerRoutes = [
   },
   {
     path: 'earnings',
-    element: 'Earning List',
+    element: <EarningPage />,
   },
   {
     path: 'school',
