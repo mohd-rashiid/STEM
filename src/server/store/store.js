@@ -13,6 +13,7 @@ import holidayReducer from './holiday';
 import enquiryReducer from './enquiry';
 import CountryReducer from './country';
 import partnerReducer from './partner';
+import earningReducer from './earning';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
@@ -49,5 +50,6 @@ export default configureStore({
     schoolClass: schoolClassReducer,
     schoolCourse: schoolCourseReducer,
     schoolDivision: schoolDivisionReducer,
+    earning: earningReducer,
   },
 });

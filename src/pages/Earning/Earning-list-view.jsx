@@ -1,5 +1,5 @@
 import sumBy from 'lodash/sumBy';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -43,19 +43,22 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import InvoiceAnalytic from 'src/sections/invoice/invoice-analytic';
-import InvoiceTableRow from 'src/sections/invoice/invoice-table-row';
-import InvoiceTableToolbar from 'src/sections/invoice/invoice-table-toolbar';
-import InvoiceTableFiltersResult from 'src/sections/invoice/invoice-table-filters-result';
+import InvoiceAnalytic from 'src/sections/earning/invoice-analytic';
+import InvoiceTableRow from 'src/sections/earning/earning-table-row';
+import InvoiceTableToolbar from 'src/sections/earning/invoice-table-toolbar';
+import InvoiceTableFiltersResult from 'src/sections/earning/invoice-table-filters-result';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllCountry } from 'src/server/api/country';
+import { getAllEarning } from 'src/server/api/earning';
 
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: 'invoiceNumber', label: 'Customer' },
+  { id: 'sale', label: 'Sale' },
   { id: 'createDate', label: 'Create' },
-  { id: 'dueDate', label: 'Due' },
-  { id: 'price', label: 'Amount' },
-  { id: 'sent', label: 'Sent', align: 'center' },
+  { id: 'partner', label: 'Partner' },
+  { id: 'commission_percentage', label: 'Commission' },
+  { id: 'total_price', label: 'Total price', align: 'center' },
   { id: 'status', label: 'Status' },
   { id: '' },
 ];
@@ -70,9 +73,14 @@ const defaultFilters = {
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceListView() {
-  const { enqueueSnackbar } = useSnackbar();
+export default function EarningListView() {
+  const { loading, earningList } = useSelector((state) => ({
+    loading: state.enquiry.loading,
+    earningList: state.earning.earning,
+  }));
 
+  const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
   const theme = useTheme();
 
   const settings = useSettingsContext();
@@ -86,6 +94,19 @@ export default function InvoiceListView() {
   const [tableData, setTableData] = useState(_invoices);
 
   const [filters, setFilters] = useState(defaultFilters);
+
+  // const [page, setPage] = useState(0);
+  useEffect(() => {
+    const credentials = {
+      // page: table.page,
+      // search: '',
+      // limit: table.rowsPerPage,
+      dispatch,
+    };
+    dispatch(getAllEarning(credentials));
+  }, [dispatch, table.page, table.rowsPerPage]);
+
+  console.log(table.rowsPerPage);
 
   const dateError = isAfter(filters.startDate, filters.endDate);
 
@@ -221,87 +242,25 @@ export default function InvoiceListView() {
               name: 'Dashboard',
               href: paths.dashboard.root,
             },
+
             {
-              name: 'Invoice',
-              href: paths.dashboard.root,
-            },
-            {
-              name: 'List',
+              name: 'Earning',
             },
           ]}
-          action={
-            <Button
-              component={RouterLink}
-              href={paths.dashboard.root}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Invoice
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     component={RouterLink}
+          //     href={paths.dashboard.root}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Invoice
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
-
-        <Card
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
-        >
-          <Scrollbar>
-            <Stack
-              direction="row"
-              divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
-              sx={{ py: 2 }}
-            >
-              <InvoiceAnalytic
-                title="Total"
-                total={tableData.length}
-                percent={100}
-                price={sumBy(tableData, 'totalAmount')}
-                icon="solar:bill-list-bold-duotone"
-                color={theme.palette.info.main}
-              />
-
-              <InvoiceAnalytic
-                title="Paid"
-                total={getInvoiceLength('paid')}
-                percent={getPercentByStatus('paid')}
-                price={getTotalAmount('paid')}
-                icon="solar:file-check-bold-duotone"
-                color={theme.palette.success.main}
-              />
-
-              <InvoiceAnalytic
-                title="Pending"
-                total={getInvoiceLength('pending')}
-                percent={getPercentByStatus('pending')}
-                price={getTotalAmount('pending')}
-                icon="solar:sort-by-time-bold-duotone"
-                color={theme.palette.warning.main}
-              />
-
-              <InvoiceAnalytic
-                title="Overdue"
-                total={getInvoiceLength('overdue')}
-                percent={getPercentByStatus('overdue')}
-                price={getTotalAmount('overdue')}
-                icon="solar:bell-bing-bold-duotone"
-                color={theme.palette.error.main}
-              />
-
-              <InvoiceAnalytic
-                title="Draft"
-                total={getInvoiceLength('draft')}
-                percent={getPercentByStatus('draft')}
-                price={getTotalAmount('draft')}
-                icon="solar:file-corrupted-bold-duotone"
-                color={theme.palette.text.secondary}
-              />
-            </Stack>
-          </Scrollbar>
-        </Card>
 
         <Card>
           <Tabs
@@ -410,7 +369,7 @@ export default function InvoiceListView() {
                 />
 
                 <TableBody>
-                  {dataFiltered
+                  {(earningList?.earnings || [])
                     .slice(
                       table.page * table.rowsPerPage,
                       table.page * table.rowsPerPage + table.rowsPerPage
@@ -439,7 +398,7 @@ export default function InvoiceListView() {
           </TableContainer>
 
           <TablePaginationCustom
-            count={dataFiltered.length}
+            count={earningList?.total}
             page={table.page}
             rowsPerPage={table.rowsPerPage}
             onPageChange={table.onChangePage}

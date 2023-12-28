@@ -125,7 +125,7 @@ export function useNavData() {
         case 'school_user':
           return schoolSideBarData;
         default:
-          return adminSideBarData;
+          return [];
       }
     };
 

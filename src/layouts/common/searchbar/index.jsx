@@ -41,6 +41,8 @@ function Searchbar() {
 
   const navData = useNavData();
 
+  console.log('navData', navData);
+
   const handleClose = useCallback(() => {
     search.onFalse();
     setSearchQuery('');
@@ -72,7 +74,7 @@ function Searchbar() {
   }, []);
 
   const dataFiltered = applyFilter({
-    inputData: getAllItems({ data: navData }),
+    inputData: getAllItems({ data: navData || [] }),
     query: searchQuery,
   });
 

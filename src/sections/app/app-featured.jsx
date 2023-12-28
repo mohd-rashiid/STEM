@@ -59,7 +59,7 @@ function CarouselItem({ item, active }) {
   const renderImg = (
     <Image
       alt={title}
-      src={bookingIllustration}
+      src={bookingIllustration.toString()}
       overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${
         theme.palette.grey[900]
       } 75%)`}
@@ -112,5 +112,5 @@ function CarouselItem({ item, active }) {
 
 CarouselItem.propTypes = {
   active: PropTypes.bool,
-  item: PropTypes.object,
+  item: PropTypes.any,
 };
