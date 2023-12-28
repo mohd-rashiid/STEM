@@ -32,7 +32,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateCountryDialog from 'src/sections/Countrys/CountryCreate';
+import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
 
 // ----------------------------------------------------------------------
 
@@ -51,7 +51,6 @@ const TABLE_HEAD = [
 
 export default function Enquiry() {
   const dispatch = useDispatch();
-  const [status, setStatus] = useState('');
 
   const { loading, countryList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -61,11 +60,6 @@ export default function Enquiry() {
   const [enquiryType, setEnquiryType] = useState({
     tab: 0,
     label: 'courses',
-  });
-
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
   });
 
   const [openCountryId, setOpenCountryId] = useState({});
@@ -124,15 +118,6 @@ export default function Enquiry() {
     setSearchText(event.target.value);
   };
 
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
-
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
   const handleDeleteClick = (item) => {
@@ -155,11 +140,6 @@ export default function Enquiry() {
     }
     setOpenCreateCountryDialog(true);
   };
-
-  // eslint-disable-next-line no-shadow
-  const hanldeStatusColors = (status) =>
-    // eslint-disable-next-line no-nested-ternary
-    status === 'new' ? 'primary' : status === 'opened' ? 'success' : 'error';
 
   return (
     <>

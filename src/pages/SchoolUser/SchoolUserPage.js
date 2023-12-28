@@ -31,7 +31,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateSchoolUserDialog from 'src/sections/SchoolUser/SchoolUserCreate';
+import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
 
 // ----------------------------------------------------------------------
 
@@ -50,7 +50,6 @@ const TABLE_HEAD = [
 
 export default function SchoolUser() {
   const dispatch = useDispatch();
-  const [status, setStatus] = useState('');
 
   const { loading, schoolUserList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -62,10 +61,10 @@ export default function SchoolUser() {
     label: 'courses',
   });
 
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
+  // const [sortDate, setSortDate] = useState({
+  //   from: '',
+  //   to: '',
+  // });
 
   const [openSchoolUserId, setOpenSchoolUserId] = useState({});
 
@@ -122,15 +121,6 @@ export default function SchoolUser() {
     setPage(0);
     setSearchText(event.target.value);
   };
-
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
@@ -259,7 +249,7 @@ export default function SchoolUser() {
                   />
                   <TableBody>
                     {schoolUserList?.schoolUsers?.map((item, key) => {
-                      const { _id, phone, email, school, currency_symbol, name, createdAt } = item;
+                      const { _id, phone, email, school, name, createdAt } = item;
                       const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                       return (
                         <TableRow

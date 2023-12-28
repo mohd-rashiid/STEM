@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
-import bookingIllustration from "src/assets/illustrations/booking-illustration"
+import bookingIllustration from 'src/assets/illustrations/booking-illustration';
 
 import Image from 'src/components/image';
 import { varFade, MotionContainer } from 'src/components/animate';
@@ -54,14 +54,15 @@ AppFeatured.propTypes = {
 function CarouselItem({ item, active }) {
   const theme = useTheme();
 
-  const { coverUrl, title, description } = item;
+  const { title, description } = item;
 
   const renderImg = (
     <Image
       alt={title}
       src={bookingIllustration}
-      overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${theme.palette.grey[900]
-        } 75%)`}
+      overlay={`linear-gradient(to bottom, ${alpha(theme.palette.grey[900], 0)} 0%, ${
+        theme.palette.grey[900]
+      } 75%)`}
       sx={{
         width: 1,
         height: 42,

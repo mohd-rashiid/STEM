@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
-import { Alert, Snackbar } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { Alert, Snackbar } from '@mui/material';
+
 import { hideSnack } from '../../server/store/common';
 
 export const SnackbarAlert = () => {
@@ -25,7 +27,12 @@ export const SnackbarAlert = () => {
   }, [snack.status, dispatch]);
 
   return (
-    <Snackbar anchorOrigin={snack?.position} open={snack?.status} autoHideDuration={3000} onClose={handleClose}>
+    <Snackbar
+      anchorOrigin={snack?.position}
+      open={snack?.status}
+      autoHideDuration={3000}
+      onClose={handleClose}
+    >
       <Alert onClose={handleClose} severity={snack?.type || 'info'} sx={{ width: '100%' }}>
         {snack?.message}
       </Alert>

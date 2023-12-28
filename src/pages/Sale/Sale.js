@@ -66,7 +66,7 @@ export default function SalePage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, saleList, countryList, partnersList, saleItemList } = useSelector((state) => ({
+  const { loading, saleList, partnersList, saleItemList } = useSelector((state) => ({
     loading: state.partner.loading,
     saleList: state.sale.sale,
     countryList: state.country.country,
@@ -74,7 +74,6 @@ export default function SalePage() {
     saleItemList: state.saleItem.saleItem,
   }));
   console.log(saleList);
-  const [sort, setSort] = useState('all');
   // saleItem
   const [saleItem, setSaleItem] = useState('Search saleItem');
   const [selectedSaleItemId, setSelectedSaleItemId] = useState();
@@ -491,9 +490,7 @@ export default function SalePage() {
                         commission_amount,
                         sale_status,
                         partner,
-                        link,
                         createdAt,
-                        country,
                         total_price,
                       } = item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;

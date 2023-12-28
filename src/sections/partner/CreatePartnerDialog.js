@@ -74,7 +74,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
 
   // stepper
   const [activeStep, setActiveStep] = React.useState(0);
-  const [completed, setCompleted] = React.useState({});
+  const [completed] = React.useState({});
 
   const totalSteps = () => steps.length;
   const completedSteps = () => Object.keys(completed).length;
@@ -101,12 +101,12 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     setActiveStep(step);
   };
 
-  const handleComplete = () => {
-    const newCompleted = completed;
-    newCompleted[activeStep] = true;
-    setCompleted(newCompleted);
-    handleNext();
-  };
+  // const handleComplete = () => {
+  //   const newCompleted = completed;
+  //   newCompleted[activeStep] = true;
+  //   setCompleted(newCompleted);
+  //   handleNext();
+  // };
   // useEffect(() => {
   //   const credentials = {
   //     search: countrySearchText,

@@ -1,154 +1,50 @@
-import moment from 'moment';
-import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
-import { Controller, useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState, useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
-import List from '@mui/material/List';
-import { LoadingButton } from '@mui/lab';
-import Tooltip from '@mui/material/Tooltip';
-import { grey } from '@mui/material/colors';
 import Divider from '@mui/material/Divider';
-import ListItem from '@mui/material/ListItem';
 import Typography from '@mui/material/Typography';
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
 import { alpha, useTheme } from '@mui/material/styles';
-import DateRangeIcon from '@mui/icons-material/DateRange';
-import InputAdornment from '@mui/material/InputAdornment';
-import TableContainer from '@mui/material/TableContainer';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import HomeTwoToneIcon from '@mui/icons-material/HomeTwoTone';
-import FlagTwoToneIcon from '@mui/icons-material/FlagTwoTone';
-import PinchTwoToneIcon from '@mui/icons-material/PinchTwoTone';
-import SchoolTwoToneIcon from '@mui/icons-material/SchoolTwoTone';
-import PublicTwoToneIcon from '@mui/icons-material/PublicTwoTone';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
-import BusinessTwoToneIcon from '@mui/icons-material/BusinessTwoTone';
-import HandshakeTwoToneIcon from '@mui/icons-material/HandshakeTwoTone';
-import HouseboatTwoToneIcon from '@mui/icons-material/HouseboatTwoTone';
-import GroupWorkTwoToneIcon from '@mui/icons-material/GroupWorkTwoTone';
-import HistoryEduTwoToneIcon from '@mui/icons-material/HistoryEduTwoTone';
-import LocationCityTwoToneIcon from '@mui/icons-material/LocationCityTwoTone';
-import SupportAgentTwoToneIcon from '@mui/icons-material/SupportAgentTwoTone';
-import AccountCircleTwoToneIcon from '@mui/icons-material/AccountCircleTwoTone';
-import CurrencyRupeeTwoToneIcon from '@mui/icons-material/CurrencyRupeeTwoTone';
-import { EmailRounded, KeyboardBackspace, PhoneRounded } from '@mui/icons-material';
 // @mui
-import {
-  Card,
-  Stack,
-  Badge,
-  Button,
-  Container,
-  Avatar,
-  Chip,
-  Box,
-  Alert,
-  TextField,
-  MenuItem,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  Select,
-  Switch,
-  FormControlLabel,
-  Grid,
-  InputLabel,
-  FormControl,
-  CardMedia,
-  CardContent,
-  IconButton,
-} from '@mui/material';
+import { Card, Grid, Stack, Button, Container } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
-import { colors } from 'src/theme/colors';
+import { _userAbout } from 'src/_mock';
 import { bgGradient } from 'src/theme/css';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllPartner } from 'src/server/api/partner';
-import { getAllCourses } from 'src/server/api/Courses';
-import { getAllSaleItem } from 'src/server/api/saleItem';
-import { getAllLabModel } from 'src/server/api/labModel';
 import { getSchoolDetails } from 'src/server/api/school';
 // import { getAllSchool } from 'src/server/api/school';
 import {
+  SeoIllustration,
   BookingIllustration,
   CheckInIllustration,
   CheckoutIllustration,
-  SeoIllustration,
-  UpgradeStorageIllustration,
 } from 'src/assets/illustrations';
-import {
-  _invoices,
-  _userAbout,
-  _userFeeds,
-  _appFeatured,
-  _userFriends,
-  _userGallery,
-  _userFollowers,
-  INVOICE_SERVICE_OPTIONS,
-} from 'src/_mock';
 
-import Label from 'src/components/label';
 // components
-import Iconify from 'src/components/iconify';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
-import {
-  useTable,
-  emptyRows,
-  TableNoData,
-  getComparator,
-  TableEmptyRows,
-  TableHeadCustom,
-  TableSelectedAction,
-  TablePaginationCustom,
-} from 'src/components/table'; // Import an example MUI icon
 
-import InvoiceAnalytic from 'src/sections/invoice/invoice-analytic';
-import InvoiceTableRow from 'src/sections/invoice/invoice-table-row';
-import InvoiceTableToolbar from 'src/sections/invoice/invoice-table-toolbar';
-import InvoiceTableFiltersResult from 'src/sections/invoice/invoice-table-filters-result';
-import AppWelcome from 'src/sections/app/app-welcome';
-import AppFeatured from 'src/sections/app/app-featured';
-import ProfileCover from 'src/sections/user/profile-cover-modified';
-import BookingWidgetSummary from 'src/sections/overview/booking/booking-widget-summary';
-// import { IconButton } from 'yet-another-react-lightbox';
-import Scrollbar from 'src/components/scrollbar';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import { isAfter, isBetween } from 'src/utils/format-time';
-import { getAllClasses } from 'src/server/api/Class';
+// Import an example MUI icon
+
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
+// import { IconButton } from 'yet-another-react-lightbox';
+import Scrollbar from 'src/components/scrollbar';
+
+import AppWelcome from 'src/sections/app/app-welcome';
+import InvoiceAnalytic from 'src/sections/invoice/invoice-analytic';
+import ProfileCover from 'src/sections/user/profile-cover-modified';
+import BookingWidgetSummary from 'src/sections/overview/booking/booking-widget-summary';
+
 export default function SchoolDetailsPage() {
   const dispatch = useDispatch();
   const location = useLocation();
-  const navigate = useNavigate();
   const { user } = useMockedUser();
 
-  const confirm = useBoolean();
   const theme = useTheme();
-  const {
-    loading,
-    error,
-    schoolDetails,
-    schoolCourseList,
-    schoolDivisionList,
-    schoolClassList,
-    courseList,
-    classList,
-  } = useSelector((state) => ({
+  const { schoolCourseList, schoolDivisionList, schoolClassList } = useSelector((state) => ({
     loading: state.partnerType.loading,
     schoolDetails: state.school.schoolDetails,
     error: state.partnerType.error,

@@ -1,29 +1,24 @@
 /* eslint-disable react/button-has-type */
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useForm } from 'react-hook-form';
 import PropTypes from 'prop-types';
-import Button from '@mui/material/Button';
+import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
+import Button from '@mui/material/Button';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
   Stack,
   Alert,
-  TextField,
   Dialog,
+  TextField,
+  Typography,
   DialogTitle,
   DialogContent,
   DialogActions,
-  Grid,
-  Box,
-  MenuItem,
-  Typography,
 } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
 
 // import ReactDragListView from 'react-drag-listview';
 
@@ -110,23 +105,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   // }, [isUpdate]);
 
   // console.log(status);
-
-  const [status, setStatus] = useState('new');
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
-
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setStatus(isUpdate?.status);
-    }
-  }, [isUpdate]);
 
   // useEffect(() => {
   //   setImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] ?? []);

@@ -6,8 +6,6 @@ import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
-
 // @mui
 import {
   Card,
@@ -59,31 +57,23 @@ const TABLE_HEAD = [
 
   { _id: '', label: 'Action', alignRight: true },
 ];
-const statusOptions = [
-  { label: 'Pending', value: 'pending' },
-  { label: 'Approved', value: 'approved' },
-];
 
 export default function SchoolPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, schoolList, countryList, labModelList, partnersList, saleItemList } =
-    useSelector((state) => ({
-      loading: state.partner.loading,
-      schoolList: state.school.school,
-      countryList: state.country.country,
-      partnersList: state.partner.partner,
-      labModelList: state.labModel.labModel,
-    }));
+  const { loading, schoolList, labModelList, partnersList } = useSelector((state) => ({
+    loading: state.partner.loading,
+    schoolList: state.school.school,
+    countryList: state.country.country,
+    partnersList: state.partner.partner,
+    labModelList: state.labModel.labModel,
+  }));
   console.log(schoolList);
-  const [sort, setSort] = useState('all');
   // LabModel
   const [labModel, setLabModel] = useState('Search Lab Model');
   const [selectedLabModelId, setSelectedLabModelId] = useState();
   const [labModelSearchText, setLabModelSearchText] = useState('');
-
-  const [saleStatus, setSaleStatus] = useState('');
 
   // partner
   const [partnerName, setPartnerName] = useState('Search Partner ');
@@ -100,9 +90,7 @@ export default function SchoolPage() {
     _id: '',
     name: '',
   });
-  const handleSaleItemTypeChange = (event) => {
-    setSaleStatus(event.target.value);
-  };
+
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
@@ -432,8 +420,7 @@ export default function SchoolPage() {
                   />
                   <TableBody>
                     {schoolList?.schools?.map((item) => {
-                      const { _id, lab_model, email, partner, link, createdAt, country, name } =
-                        item;
+                      const { _id, lab_model, email, partner, createdAt, name } = item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                       return (
                         <TableRow

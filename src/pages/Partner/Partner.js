@@ -71,7 +71,6 @@ export default function PartnerPage() {
     partnerTypesList: state.partnerType.partnerType,
   }));
 
-  const [sort, setSort] = useState('all');
   // country
   const [countryName, setCountryName] = useState('Search ');
   const [selectedCountryId, setSelectedCountryId] = useState();

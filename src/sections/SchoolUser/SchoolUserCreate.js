@@ -72,20 +72,20 @@ export default function CreateSchoolUserDialog({ open, setOpen, isUpdate, setOpe
     defaultValues: initial,
   });
 
-  const [status, setStatus] = useState('new');
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
+  // const [status, setStatus] = useState('new');
+  // const statusOptions = [
+  //   { label: 'New', value: 'new' },
+  //   { label: 'Opened', value: 'opened' },
+  //   { label: 'Closed', value: 'closed' },
+  // ];
 
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
+  // const handleStatusChange = (event) => {
+  //   setStatus(event.target.value);
+  // };
 
   useEffect(() => {
     if (isUpdate?._id) {
-      setStatus(isUpdate?.status);
+      // setStatus(isUpdate?.status);
       setSchool(isUpdate?.school?.name);
     }
   }, [isUpdate]);

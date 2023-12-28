@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
@@ -10,10 +10,8 @@ import {
   Paper,
   Button,
   TableRow,
-  MenuItem,
   TableBody,
   TableCell,
-  TextField,
   Typography,
   IconButton,
   TableContainer,
@@ -22,13 +20,11 @@ import {
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { deleteEnquiry, getAllEnquiry } from 'src/server/api/enquiry';
 import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType';
 
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import TextTruncate from 'src/components/Typography/TextTruncate';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -54,7 +50,6 @@ const TABLE_HEAD = [
 
 export default function PartnerType() {
   const dispatch = useDispatch();
-  const [status, setStatus] = useState('');
 
   const { loading, partnerTypesList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -119,15 +114,6 @@ export default function PartnerType() {
     setSearchText(event.target.value);
   };
 
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
-
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
   const handleDeleteClick = (item) => {
@@ -151,11 +137,6 @@ export default function PartnerType() {
     setOpenCreatePartnerTypeDialog(true);
   };
 
-  // eslint-disable-next-line no-shadow
-  const hanldeStatusColors = (status) =>
-    // eslint-disable-next-line no-nested-ternary
-    status === 'new' ? 'primary' : status === 'opened' ? 'success' : 'error';
-  console.log(openPartnerTypeId);
   return (
     <>
       <MetaHelmet title="Partner Type" />
@@ -307,7 +288,7 @@ export default function PartnerType() {
                                 color="inherit"
                                 onClick={() => handleEditClick(item)}
                               >
-                                <Iconify icon="eva:edit-fill" /> 
+                                <Iconify icon="eva:edit-fill" />
                               </IconButton>
                               <IconButton
                                 size="large"

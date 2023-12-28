@@ -83,23 +83,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
   // console.log(status);
 
-  const [status, setStatus] = useState('new');
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
-
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setStatus(isUpdate?.status);
-    }
-  }, [isUpdate]);
-
   // useEffect(() => {
   //   setFlagImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] ?? []);
   // }, [isUpdate]);

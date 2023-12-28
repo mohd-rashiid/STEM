@@ -5,7 +5,6 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { bgGradient } from 'src/theme/css';
-import { Details } from '@mui/icons-material';
 
 // ----------------------------------------------------------------------
 

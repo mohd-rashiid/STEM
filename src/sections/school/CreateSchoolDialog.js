@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import ReactSelect from 'react-select';
-import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
@@ -16,13 +16,9 @@ import {
   Stack,
   Alert,
   Dialog,
-  Select,
-  MenuItem,
   TextField,
-  InputLabel,
   Typography,
   DialogTitle,
-  FormControl,
   DialogContent,
   DialogActions,
 } from '@mui/material';

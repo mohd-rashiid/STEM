@@ -83,7 +83,6 @@ export default function SaleDetailsPage() {
   console.log(saleDetails);
   const Id = location.state;
 
-  const [isDeleted, setIsDeleted] = useState(false);
   const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
 
   const [isSaved, setIsSaved] = useState(false);
@@ -91,8 +90,6 @@ export default function SaleDetailsPage() {
   const [saleItem, setSaleItem] = useState('Search saleItem');
   const [selectedSaleItemId, setSelectedSaleItemId] = useState();
   const [saleItemSearchText, setSaleItemSearchText] = useState('');
-
-  const [saleStatus, setSaleStatus] = useState('');
 
   // partner
   const [partner, setPartner] = useState('Search Partner ');
@@ -107,9 +104,7 @@ export default function SaleDetailsPage() {
   const handleFirstAccordionToggle = () => {
     setFirstAccordionExpanded(!isFirstAccordionExpanded);
   };
-  const handleChangeDelete = (event) => {
-    setIsDeleted(event.target.checked);
-  };
+
   useEffect(() => {
     const credentials = {
       saleId: Id,

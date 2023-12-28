@@ -54,12 +54,7 @@ export default function SchoolDetailsPage() {
   console.log(schoolDetails);
   const Id = location.state;
 
-  const [isDeleted, setIsDeleted] = useState(false);
-  const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
-
   const [isSaved, setIsSaved] = useState(false);
-  const [formattedDate, setFormattedDate] = useState('');
-  const [saleStatus, setSaleStatus] = useState('');
 
   // partner
   const [partner, setPartner] = useState('Search Partner ');
@@ -71,12 +66,6 @@ export default function SchoolDetailsPage() {
   const [selectedLabModelId, setSelectedLabModelId] = useState();
   const [labModelSearchText, setLabModelSearchText] = useState('');
 
-  const handleFirstAccordionToggle = () => {
-    setFirstAccordionExpanded(!isFirstAccordionExpanded);
-  };
-  const handleChangeDelete = (event) => {
-    setIsDeleted(event.target.checked);
-  };
   useEffect(() => {
     const credentials = {
       schoolId: Id,
@@ -88,7 +77,6 @@ export default function SchoolDetailsPage() {
   const {
     register,
     handleSubmit,
-    control,
     formState: { errors },
     reset,
   } = useForm({

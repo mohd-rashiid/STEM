@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 // @mui
 import { Container } from '@mui/material';
@@ -19,9 +19,7 @@ import DashboardContent from 'src/sections/app/DashboardContent';
 // ----------------------------------------------------------------------
 
 export default function DashboardAdminApp() {
-  const dispatch = useDispatch();
-
-  const { loading, dashLoading } = useSelector((state) => ({
+  const { dashLoading } = useSelector((state) => ({
     loading: state.common.loading,
     dashLoading: state.dashboard.loading,
   }));

@@ -33,7 +33,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateLabModelDialog from 'src/sections/LabModel/LabModelCreate';
+import CreateLabModelDialog from 'src/sections/labModel/LabModelCreate';
 
 // ----------------------------------------------------------------------
 
@@ -52,7 +52,6 @@ const TABLE_HEAD = [
 
 export default function LabModel() {
   const dispatch = useDispatch();
-  const [status, setStatus] = useState('');
 
   const { loading, labModelList, schoolList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -65,10 +64,6 @@ export default function LabModel() {
     label: 'courses',
   });
 
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
   // school
   const [school, setSchool] = useState('Search school ');
   const [selectedSchoolId, setSelectedSchoolId] = useState();
@@ -131,15 +126,6 @@ export default function LabModel() {
     setSearchText(event.target.value);
   };
 
-  const handleStatusChange = (event) => {
-    setStatus(event.target.value);
-  };
-  const statusOptions = [
-    { label: 'New', value: 'new' },
-    { label: 'Opened', value: 'opened' },
-    { label: 'Closed', value: 'closed' },
-  ];
-
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
   const handleDeleteClick = (item) => {
@@ -163,10 +149,6 @@ export default function LabModel() {
     setOpenCreateLabModelDialog(true);
   };
 
-  // eslint-disable-next-line no-shadow
-  const hanldeStatusColors = (status) =>
-    // eslint-disable-next-line no-nested-ternary
-    status === 'new' ? 'primary' : status === 'opened' ? 'success' : 'error';
   // console.log(openLabModelId)
   function handlerFinalValueSchool(event) {
     setSchool(event.label);
@@ -332,7 +314,7 @@ export default function LabModel() {
                   />
                   <TableBody>
                     {labModelList?.labModels?.map((item, key) => {
-                      const { _id, lab_cost, description, title, createdAt, flag_image } = item;
+                      const { _id, lab_cost, description, title, createdAt } = item;
                       const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
