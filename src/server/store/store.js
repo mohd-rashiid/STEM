@@ -4,6 +4,7 @@ import appReducer from './app';
 import authReducer from './auth';
 import saleReducer from './sale';
 import leaveReducer from './leave';
+import ClassReducer from './class';
 import commonReducer from './common';
 import ReviewReducer from './review';
 import schoolReducer from './school';
@@ -17,7 +18,10 @@ import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
 import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
+import schoolClassReducer from './schoolClass';
 import appointmentsReducer from './appointments';
+import schoolCourseReducer from './schoolCourse';
+import schoolDivisionReducer from './schoolDivision';
 import partnerCommissionReducer from './partnerCommission';
 
 export default configureStore({
@@ -41,5 +45,9 @@ export default configureStore({
     partnerCommission: partnerCommissionReducer,
     labModel: labModelReducer,
     schoolUser: schoolUserReducer,
+    class: ClassReducer,
+    schoolClass: schoolClassReducer,
+    schoolCourse: schoolCourseReducer,
+    schoolDivision: schoolDivisionReducer,
   },
 });

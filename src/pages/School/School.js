@@ -6,6 +6,8 @@ import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
+
 // @mui
 import {
   Card,
@@ -196,9 +198,15 @@ export default function SchoolPage() {
   };
 
   const handleEditClick = (_id) => {
+    navigate(paths.dashboard.school_update(_id), {
+      state: _id,
+    });
+  };
+  const handleViewClick = (_id) => {
     navigate(paths.dashboard.school_view(_id), {
       state: _id,
     });
+    handleCloseMenu();
   };
   // lab model
   function handlerFinalValueLabModel(event) {
@@ -477,7 +485,7 @@ export default function SchoolPage() {
                                 color="inherit"
                                 onClick={() => handleEditClick(_id)}
                               >
-                                <VisibilityIcon titleAccess="View Deatils" />
+                                <Iconify icon="eva:edit-fill" />
                               </IconButton>
                               <IconButton
                                 size="large"
@@ -485,6 +493,13 @@ export default function SchoolPage() {
                                 onClick={() => handleDeleteClick(item?._id, item?.name)}
                               >
                                 <Iconify icon="eva:trash-2-outline" />
+                              </IconButton>
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleViewClick(_id)}
+                              >
+                                <VisibilityIcon titleAccess="View Deatils" />
                               </IconButton>
                             </Stack>
                           </TableCell>

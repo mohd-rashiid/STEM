@@ -1,27 +1,26 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
-
-import SalePage from 'src/pages/Sale/Sale';
-import CompactLayout from 'src/layouts/compact';
-import SchoolPage from 'src/pages/School/School';
-import LogoutPage from 'src/pages/auth/logoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
-import PartnerPage from 'src/pages/Partner/Partner';
+
 import ConfirmRole from 'src/pages/auth/confirmRole';
-import SaleItemPage from 'src/pages/SaleItem/SaleItem';
 import AuthRoleLayout from 'src/layouts/auth/set_role';
-import CountryPage from 'src/pages/Country/CountryPage';
 import AuthClassicLayout from 'src/layouts/auth/classic';
-import LabModelPage from 'src/pages/LabModel/LabModelPage';
-import SaleDetailsPage from 'src/pages/Sale/SaleUpdatePage';
-import SchoolUserPage from 'src/pages/SchoolUser/SchoolUserPage';
-import SchoolDetailsPage from 'src/pages/School/SchoolUpdatePage';
-import PartnerTypePage from 'src/pages/PartnerType/PartnerTypePage';
-import SaleItemDetailsPage from 'src/pages/SaleItem/SaleItemUpdatePage';
-import PartnerProfileView from 'src/pages/Partner/partner-profile-view';
-import SaleItemSingleViewPage from 'src/pages/SaleItem/SaleItemSingleViewPage';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
+const SalePage = lazy(() => import('src/pages/Sale/Sale'));
+const CompactLayout = lazy(() => import('src/layouts/compact'));
+const SchoolPage = lazy(() => import('src/pages/School/School'));
+const LogoutPage = lazy(() => import('src/pages/auth/logoutPage'));
+const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
+const CountryPage = lazy(() => import('src/pages/Country/CountryPage'));
+const LabModelPage = lazy(() => import('src/pages/LabModel/LabModelPage'));
+const SaleDetailsPage = lazy(() => import('src/pages/Sale/SaleUpdatePage'));
+const SchoolUserPage = lazy(() => import('src/pages/SchoolUser/SchoolUserPage'));
+const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage'));
+const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage'));
+const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
+const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-profile-view'));
 
 const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
@@ -109,12 +108,6 @@ const adminRoutes = [
   },
   { path: 'partner/:id', element: <PartnerProfileView /> },
 
-  {
-    path: 'saleItem',
-    element: <SaleItemPage />,
-  },
-  { path: 'saleItem/update/:id', element: <SaleItemDetailsPage /> },
-  { path: 'saleItem/singleView/:id', element: <SaleItemSingleViewPage /> },
 
   {
     path: 'sale',
@@ -136,7 +129,8 @@ const adminRoutes = [
     path: 'schoolUser',
     element: <SchoolUserPage />,
   },
-  { path: 'school/:id', element: <SchoolDetailsPage /> },
+  { path: 'school/update/:id', element: <SchoolDetailsPage /> },
+  { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 ];
 
 // partner

@@ -31,7 +31,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
+import CreateSchoolUserDialog from 'src/sections/SchoolUser/SchoolUserCreate';
 
 // ----------------------------------------------------------------------
 

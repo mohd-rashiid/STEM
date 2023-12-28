@@ -307,7 +307,7 @@ export default function PartnerType() {
                                 color="inherit"
                                 onClick={() => handleEditClick(item)}
                               >
-                                <Iconify icon="eva:edit-fill" />
+                                <Iconify icon="eva:edit-fill" /> 
                               </IconButton>
                               <IconButton
                                 size="large"

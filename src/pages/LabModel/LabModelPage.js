@@ -33,7 +33,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateCountryDialog from 'src/sections/labModel/LabModelCreate';
+import CreateLabModelDialog from 'src/sections/LabModel/LabModelCreate';
 
 // ----------------------------------------------------------------------
 
@@ -200,7 +200,7 @@ export default function LabModel() {
     <>
       <MetaHelmet title="Lab-model" />
       {openCreateLabModelDialog && (
-        <CreateCountryDialog
+        <CreateLabModelDialog
           setOpen={setOpenCreateLabModelDialog}
           open={openCreateLabModelDialog}
           isUpdate={openLabModelId}

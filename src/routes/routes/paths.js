@@ -30,9 +30,7 @@ export const paths = {
     partner: `${ROOTS.DASHBOARD}/partner`,
     partner_type: `${ROOTS.DASHBOARD}/partner-type`,
 
-    saleItem: `${ROOTS.DASHBOARD}/saleItem`,
-    saleItem_view: (id) => `${ROOTS.DASHBOARD}/saleItem/singleView/${id}`,
-    saleItem_update: (id) => `${ROOTS.DASHBOARD}/saleItem/update/${id}`,
+  
 
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
@@ -40,7 +38,8 @@ export const paths = {
     labModel: `${ROOTS.DASHBOARD}/labModel`,
 
     school: `${ROOTS.DASHBOARD}/school`,
-    school_view: (id) => `${ROOTS.DASHBOARD}/school/${id}`,
+    school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
+    school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,

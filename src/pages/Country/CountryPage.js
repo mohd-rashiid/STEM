@@ -32,7 +32,7 @@ import ListHead from 'src/sections/common/ListHead';
 // sections
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
+import CreateCountryDialog from 'src/sections/Countrys/CountryCreate';
 
 // ----------------------------------------------------------------------
 
