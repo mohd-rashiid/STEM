@@ -12,6 +12,7 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 
 import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
 
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
@@ -50,12 +51,12 @@ export default function AccountPopover() {
 
   const signOff = async () => {
     popover.onClose();
-    navigate('/auth/logout');
+    navigate(paths.auth.logout);
   };
 
   const logout = () => {
     popover.onClose();
-    navigate('/auth/login');
+    navigate(paths.auth.login);
     sessionStorage.clear();
   };
 

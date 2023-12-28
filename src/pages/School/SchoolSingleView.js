@@ -127,6 +127,9 @@ import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import { isAfter, isBetween } from 'src/utils/format-time';
 import { getAllClasses } from 'src/server/api/Class';
+import { getAllSchoolClass } from 'src/server/api/schoolClass';
+import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
+import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 export default function SchoolDetailsPage() {
   const dispatch = useDispatch();
@@ -136,17 +139,32 @@ export default function SchoolDetailsPage() {
 
   const confirm = useBoolean();
   const theme = useTheme();
-  const { loading, error, schoolDetails, courseList, classList } = useSelector((state) => ({
+  const {
+    loading,
+    error,
+    schoolDetails,
+    schoolCourseList,
+    schoolDivisionList,
+    schoolClassList,
+    courseList,
+    classList,
+  } = useSelector((state) => ({
     loading: state.partnerType.loading,
     schoolDetails: state.school.schoolDetails,
     error: state.partnerType.error,
     labModelList: state.labModel.labModel,
     partnersList: state.partner.partner,
     courseList: state.Course.courses,
+    schoolCourseList: state.schoolCourse.schoolCourse,
+    schoolClassList: state.schoolClass.schoolClass,
+    schoolDivisionList: state.schoolDivision.schoolDivision,
+
     classList: state.class.classes,
   }));
 
-  console.log(classList);
+  console.log(schoolCourseList);
+  console.log(schoolClassList);
+  console.log(schoolDivisionList);
   const Id = location.state;
 
   useEffect(() => {
@@ -165,7 +183,7 @@ export default function SchoolDetailsPage() {
       limit: '',
       sort: '',
     };
-    dispatch(getAllCourses(credentials));
+    dispatch(getAllSchoolCourse(credentials));
   }, [dispatch]);
   useEffect(() => {
     const credentials = {
@@ -175,7 +193,17 @@ export default function SchoolDetailsPage() {
       limit: '',
       sort: '',
     };
-    dispatch(getAllClasses(credentials));
+    dispatch(getAllSchoolClass(credentials));
+  }, [dispatch]);
+  useEffect(() => {
+    const credentials = {
+      page: '',
+      search: '',
+      dispatch,
+      limit: '',
+      sort: '',
+    };
+    dispatch(getAllSchoolDivision(credentials));
   }, [dispatch]);
   return (
     <>
@@ -269,7 +297,7 @@ export default function SchoolDetailsPage() {
         <Grid container sx={{ marginTop: '1rem' }}>
           <Grid xs={12} md={8}>
             <Typography variant="h4" sx={{ color: 'primary.darker' }}>
-              Class
+              Class (stepper)
             </Typography>
             <Stack sx={{ paddingRight: '1rem' }}>
               <Card
@@ -363,57 +391,6 @@ export default function SchoolDetailsPage() {
                 </Scrollbar>
               </Card>
             </Stack>
-            <Typography variant="h4" sx={{ color: 'primary.darker' }}>
-              School Course
-            </Typography>
-            {courseList?.courses?.map((course, index) => (
-              <Stack sx={{ paddingRight: '1rem' }}>
-                <Card
-                  key={index}
-                  sx={{
-                    mb: { xs: 3, md: 5 },
-                  }}
-                >
-                  <Scrollbar>
-                    <Stack
-                      direction="row"
-                      divider={
-                        <Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />
-                      }
-                      sx={{ py: 2 }}
-                    >
-                      {/* InvoiceAnalytic for title */}
-                      <InvoiceAnalytic
-                        title={course.title}
-                        percent={course.is_active ? 100 : 0}
-                        // icon={<AccountCircleIcon />}
-                        icon="solar:bill-list-bold-duotone"
-                        color={theme.palette.info.main}
-                        // Other properties based on your course data
-                      />
-
-                      {/* InvoiceAnalytic for comments */}
-                      <InvoiceAnalytic
-                        title={course.description}
-                        percent={course.is_active ? 100 : 0}
-                        icon="solar:file-check-bold-duotone"
-                        color={theme.palette.success.main}
-                        // Other properties based on your course data
-                      />
-
-                      {/* InvoiceAnalytic for isActive */}
-                      <InvoiceAnalytic
-                        title={course.is_active ? 'Active' : 'Inactive'}
-                        percent={course.is_active ? 100 : 0}
-                        icon="solar:sort-by-time-bold-duotone"
-                        color={theme.palette.warning.main}
-                        // Other properties based on your course data
-                      />
-                    </Stack>
-                  </Scrollbar>
-                </Card>
-              </Stack>
-            ))}
           </Grid>
           <Grid xs={12} md={4}>
             <Stack
@@ -511,6 +488,16 @@ export default function SchoolDetailsPage() {
                 </Typography>
               </Card>
             </Stack>
+          </Grid>
+        </Grid>
+        <Grid container sx={{ marginTop: '1rem' }}>
+          <Typography variant="h4" sx={{ color: 'primary.darker' }}>
+            School Course
+          </Typography>
+          <Grid>
+            <Typography variant="h4" sx={{ color: 'red', marginTop: '20px' }}>
+              Carousal Here
+            </Typography>
           </Grid>
         </Grid>
       </Container>

@@ -1,0 +1,46 @@
+// ----------------------------------------------------------------------
+
+const ROOTS = {
+  AUTH: '/auth',
+  DASHBOARD: '/dashboard',
+};
+
+// ----------------------------------------------------------------------
+
+export const paths = {
+  public: {
+    partner_registration: '/partner-registration',
+    school_registration: '/school-registration',
+  },
+  // AUTH
+  auth: {
+    login: `${ROOTS.AUTH}/login`,
+    register: `${ROOTS.AUTH}/register`,
+    set_role: `${ROOTS.AUTH}/select-user-role`,
+    logout: `${ROOTS.AUTH}/logout`,
+  },
+  // DASHBOARD
+  dashboard: {
+    root: ROOTS.DASHBOARD,
+    profile: `${ROOTS.DASHBOARD}/profile`,
+
+    country: `${ROOTS.DASHBOARD}/country`,
+
+    partner_view: (id) => `${ROOTS.DASHBOARD}/partner/${id}`,
+    partner: `${ROOTS.DASHBOARD}/partner`,
+    partner_type: `${ROOTS.DASHBOARD}/partner-type`,
+
+  
+
+    sale: `${ROOTS.DASHBOARD}/sale`,
+    sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
+
+    labModel: `${ROOTS.DASHBOARD}/labModel`,
+
+    school: `${ROOTS.DASHBOARD}/school`,
+    school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
+    school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
+
+    school_user: `${ROOTS.DASHBOARD}/schoolUser`,
+  },
+};

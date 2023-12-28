@@ -1,8 +1,8 @@
 import moment from 'moment';
-import { debounce, map } from 'lodash';
+import { debounce } from 'lodash';
 import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
-import { useState, useEffect, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
@@ -11,6 +11,7 @@ import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
 // @mui
 import {
   Card,
+  Grid,
   Table,
   Stack,
   Paper,
@@ -21,14 +22,10 @@ import {
   TableBody,
   TableCell,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  Grid,
-  IconButton,
-  Box,
-  Chip,
-  TextField,
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -37,6 +34,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 // import { deleteSchool, getAllStaff } from 'src/server/api/users';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
@@ -199,19 +198,12 @@ export default function SchoolPage() {
   };
 
   const handleEditClick = (_id) => {
-    if (_id && _id !== null) {
-      navigate(`/dashboard/school/${_id}`, {
-        state: _id,
-      });
-    } else {
-      navigate(`/dashboard/school/${openStaffId?.name}`, {
-        state: openStaffId?._id,
-      });
-      handleCloseMenu();
-    }
+    navigate(paths.dashboard.school_update(_id), {
+      state: _id,
+    });
   };
   const handleViewClick = (_id) => {
-    navigate(`/dashboard/school/singleView/${_id}`, {
+    navigate(paths.dashboard.school_view(_id), {
       state: _id,
     });
     handleCloseMenu();
@@ -493,10 +485,7 @@ export default function SchoolPage() {
                                 color="inherit"
                                 onClick={() => handleEditClick(_id)}
                               >
-                                <BorderColorTwoToneIcon
-                                  titleAccess="Edit Details"
-                                  style={{ color: 'green' }}
-                                />
+                                <Iconify icon="eva:edit-fill" />
                               </IconButton>
                               <IconButton
                                 size="large"
@@ -510,10 +499,7 @@ export default function SchoolPage() {
                                 color="inherit"
                                 onClick={() => handleViewClick(_id)}
                               >
-                                <VisibilityIcon
-                                  titleAccess="View Details"
-                                  style={{ color: 'blue' }}
-                                />
+                                <VisibilityIcon titleAccess="View Deatils" />
                               </IconButton>
                             </Stack>
                           </TableCell>

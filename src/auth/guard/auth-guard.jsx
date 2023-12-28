@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
@@ -31,7 +32,7 @@ function Container({ children }) {
 
   const check = useCallback(() => {
     if (!token) {
-      router.replace('/auth/login');
+      router.replace(paths.auth.login);
     } else {
       setChecked(true);
     }

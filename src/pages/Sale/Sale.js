@@ -1,41 +1,40 @@
 import moment from 'moment';
-import { debounce, map } from 'lodash';
+import { debounce } from 'lodash';
 import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
-import { useState, useEffect, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
   Card,
+  Grid,
   Table,
   Stack,
   Paper,
-  Button,
   Popover,
   TableRow,
   MenuItem,
   TableBody,
   TableCell,
+  TextField,
   Typography,
+  IconButton,
   TableContainer,
   TablePagination,
   CircularProgress,
-  Grid,
-  IconButton,
-  Box,
-  Chip,
-  TextField,
 } from '@mui/material';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 // components
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 // import { deleteSale, getAllStaff } from 'src/server/api/users';
 
-import { getAllCountry } from 'src/server/api/country';
+import { paths } from 'src/routes/routes/paths';
+
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllSaleItem } from 'src/server/api/saleItem';
 import { deleteSale, getAllSale } from 'src/server/api/sale';
@@ -197,17 +196,11 @@ export default function SalePage() {
   };
 
   const handleEditClick = (_id) => {
-    if (_id && _id !== null) {
-      navigate(`/dashboard/sale/${_id}`, {
-        state: _id,
-      });
-    } else {
-      navigate(`/dashboard/sale/${openStaffId?.name}`, {
-        state: openStaffId?._id,
-      });
-      handleCloseMenu();
-    }
+    navigate(paths.dashboard.sale_view(_id), {
+      state: _id,
+    });
   };
+
   function handlerFinalValueSaleItem(event) {
     setSaleItem(event.label);
     setSelectedSaleItemId(event.value);
