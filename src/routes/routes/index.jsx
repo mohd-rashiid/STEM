@@ -23,9 +23,9 @@ export default function Router() {
       case 'super_admin':
         return <DashboardAdminApp />;
       case 'partner':
-        return <DashboardAdminApp />;
+        return 'Partner Dashboard';
       case 'school_user':
-        return <DashboardAdminApp />;
+        return 'school dashboard';
       default:
         return '';
     }

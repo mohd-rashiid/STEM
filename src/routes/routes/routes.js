@@ -85,7 +85,7 @@ const authRoutes = [
         element: <LogoutPage />,
       },
 
-      { path: '404', element: <Page404 /> },
+      { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
     ],
   },
@@ -136,13 +136,51 @@ const adminRoutes = [
     path: 'schoolUser',
     element: <SchoolUserPage />,
   },
-  { path: 'school/:name', element: <SchoolDetailsPage /> },
+  { path: 'school/:id', element: <SchoolDetailsPage /> },
 ];
 
 // partner
-const partnerRoutes = [];
+const partnerRoutes = [
+  {
+    path: 'sale',
+    element: <SalePage />,
+  },
+  {
+    path: 'earnings',
+    element: 'Earning List',
+  },
+  {
+    path: 'school',
+    element: <SchoolPage />,
+  },
+  {
+    path: 'course',
+    element: 'course all list',
+  },
+  {
+    path: 'kit',
+    element: 'kit all list',
+  },
+];
 
 // school user (school admin)
-const schoolUserRoutes = [];
+const schoolUserRoutes = [
+  {
+    path: 'school/update',
+    element: 'update my school details',
+  },
+  {
+    path: 'course',
+    element: 'all course of this school',
+  },
+  {
+    path: 'course/:id',
+    element: 'single view of this course like udemy',
+  },
+  {
+    path: 'class',
+    element: 'class all list with table',
+  },
+];
 
 export { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes };
