@@ -9,8 +9,11 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import CrisisAlertIcon from '@mui/icons-material/CrisisAlert';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 import { paths } from 'src/routes/routes/paths';
+
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import SvgColor from 'src/components/svg-color';
 
@@ -22,55 +25,121 @@ const icon = (name) => (
 
 // ----------------------------------------------------------------------
 
-export function useNavData() {
-  const data = useMemo(
-    () => [
-      {
-        subheader: 'Dashboard',
-        items: [
-          { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-          { title: 'Sales ', path: paths.dashboard.sale, icon: <FlightClassTwoToneIcon /> },
-        ],
-      },
-      {
-        subheader: 'PARTNER',
-        items: [
-          { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
-          { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
-        ],
-      },
-      {
-        subheader: 'LMS',
-        items: [
-          { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
-          { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
-          { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
-        ],
-      },
+const adminSideBarData = [
+  {
+    subheader: 'Dashboard',
+    items: [
+      { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'Sales ', path: paths.dashboard.sale, icon: <FlightClassTwoToneIcon /> },
+      { title: 'Sale Items', path: paths.dashboard.saleItem, icon: <CrisisAlertIcon /> },
+    ],
+  },
+  {
+    subheader: 'PARTNER',
+    items: [
+      { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
+      { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
+    ],
+  },
+  {
+    subheader: 'LMS',
+    items: [
+      { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
+      { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
+      { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
+    ],
+  },
 
-      // if need sub menu use this
-      {
-        subheader: 'SETTINGS',
-        items: [
-          { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
+  {
+    subheader: 'SETTINGS',
+    items: [
+      { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
 
-          // {
-          //   title: 'users',
-          //   path: `${baseRoute}/user`,
-          //   icon: icon('ic_user'),
-          //   children: [
-          //     { title: 'four', path: `${baseRoute}/four` },
-          //     { title: 'five', path: `${baseRoute}/five` },
-          //   ],
-          // },
+      {
+        title: 'users',
+        path: `user`,
+        icon: icon('ic_user'),
+        children: [
+          { title: 'four', path: `four` },
+          { title: 'five', path: `five` },
         ],
       },
     ],
-    []
-  );
+  },
+];
+
+const partnerSideBarData = [
+  {
+    subheader: 'Dashboard',
+    items: [
+      { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'Earnings ', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
+    ],
+  },
+
+  {
+    subheader: 'Sale',
+    items: [
+      { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
+
+      {
+        title: 'Sale Items',
+        path: `user`,
+        icon: icon('ic_user'),
+        children: [
+          { title: 'school', path: paths.dashboard.school },
+          { title: 'course', path: paths.dashboard.course },
+          { title: 'kit', path: paths.dashboard.kit },
+        ],
+      },
+    ],
+  },
+];
+const schoolSideBarData = [
+  {
+    subheader: 'Dashboard',
+    items: [
+      { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'School Details', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'Classes ', path: paths.dashboard.class, icon: <FlightClassTwoToneIcon /> },
+    ],
+  },
+
+  {
+    subheader: 'LMS',
+    items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
+  },
+];
+
+export function useNavData() {
+  const { role } = useGetRoles();
+
+  console.log(role);
+  const data = useMemo(() => {
+    const handleSideBarDataWithRole = () => {
+      switch (role) {
+        case 'super_admin':
+          return adminSideBarData;
+        case 'partner':
+          return partnerSideBarData;
+        case 'school_user':
+          return schoolSideBarData;
+        default:
+          return adminSideBarData;
+      }
+    };
+
+    return handleSideBarDataWithRole();
+  }, [role]);
 
   return data;
 }
+
+// export function useNavData() {
+//   const data = useMemo(() => adminSideBarData, []);
+
+//   return data;
+// }
 
 // const ICONS = {
 //   job: icon('ic_job'),

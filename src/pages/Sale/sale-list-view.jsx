@@ -44,9 +44,9 @@ import {
 } from 'src/components/table';
 
 import InvoiceAnalytic from 'src/sections/invoice/invoice-analytic';
-import InvoiceTableRow from '../invoice-table-row';
-import InvoiceTableToolbar from '../invoice-table-toolbar';
-import InvoiceTableFiltersResult from '../invoice-table-filters-result';
+import InvoiceTableRow from 'src/sections/invoice/invoice-table-row';
+import InvoiceTableToolbar from 'src/sections/invoice/invoice-table-toolbar';
+import InvoiceTableFiltersResult from 'src/sections/invoice/invoice-table-filters-result';
 
 // ----------------------------------------------------------------------
 
