@@ -76,12 +76,12 @@ export function RHFMultiCheckbox({ row, name, label, options, spacing, helperTex
               ...sx,
             }}
           >
-            {options.map((option) => (
+            {options?.map((option) => (
               <FormControlLabel
                 key={option.value}
                 control={
                   <Checkbox
-                    checked={field.value.includes(option.value)}
+                    checked={field?.value?.includes(option.value)}
                     onChange={() => field.onChange(getSelected(field.value, option.value))}
                   />
                 }

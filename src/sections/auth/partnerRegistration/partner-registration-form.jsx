@@ -1,48 +1,33 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm, Controller } from 'react-hook-form';
 
 import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
-import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
+// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import Switch from '@mui/material/Switch';
+import { orange } from '@mui/material/colors';
 import Grid from '@mui/material/Unstable_Grid2';
-import ButtonBase from '@mui/material/ButtonBase';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
-// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { useRouter } from 'src/routes/hooks';
-import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { countries } from 'src/assets/data';
-import {
-  _roles,
-  JOB_SKILL_OPTIONS,
-  JOB_BENEFIT_OPTIONS,
-  JOB_EXPERIENCE_OPTIONS,
-  JOB_EMPLOYMENT_TYPE_OPTIONS,
-  JOB_WORKING_SCHEDULE_OPTIONS,
-} from 'src/_mock';
+import { _roles } from 'src/_mock';
 
-import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, {
-  RHFEditor,
-  RHFSwitch,
   RHFTextField,
   RHFRadioGroup,
   RHFAutocomplete,
-  RHFMultiCheckbox,
 } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -112,26 +97,24 @@ export default function PartnerRegistrationForm({ currentJob }) {
   }, [currentJob, defaultValues, reset]);
 
   const onSubmit = handleSubmit(async (data) => {
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      reset();
-      enqueueSnackbar(currentJob ? 'Update success!' : 'Create success!');
-      router.push(paths.dashboard.root);
-      console.info('DATA', data);
-    } catch (error) {
-      console.error(error);
-    }
+    console.log(data);
+    reset();
+    enqueueSnackbar(currentJob ? 'Update success!' : 'Create success!');
   });
 
-  const renderDetails = (
+  const renderProfile = (
     <>
       {mdUp && (
         <Grid md={4}>
-          <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Details
+          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
+            Profile
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Title, short description, image...
+            To become a partner,
+            <br /> kindly fill out the provided form
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            provide profile information in this section.
           </Typography>
         </Grid>
       )}
@@ -142,29 +125,60 @@ export default function PartnerRegistrationForm({ currentJob }) {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Title</Typography>
-              <RHFTextField name="title" placeholder="Ex: Software Engineer..." />
+              <Typography variant="subtitle2">Name</Typography>
+              <RHFTextField required name="name" placeholder="Enter your full name" />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Phone</Typography>
+              <RHFTextField name="phone" type="number" placeholder="Enter your phone number" />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Email</Typography>
+              <RHFTextField
+                required
+                name="email"
+                type="email"
+                placeholder="Enter your email address"
+              />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Qualification</Typography>
+              <RHFTextField
+                name="qualification"
+                type="text"
+                placeholder="Enter your email address"
+              />
             </Stack>
 
-            <Stack spacing={1.5}>
+            {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
               <RHFEditor simple name="content" />
-            </Stack>
+            </Stack> */}
           </Stack>
         </Card>
       </Grid>
     </>
   );
 
-  const renderProperties = (
+  const PARTNER_TYPE_OPTIONS = [
+    { value: 'affiliate', label: 'Affiliate' },
+    { value: 'franchise', label: 'Franchise' },
+    { value: 'country_head', label: 'Country Head' },
+  ];
+
+  const renderPartner = (
     <>
       {mdUp && (
         <Grid md={4}>
-          <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Properties
+          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
+            Affiliate Partner
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Additional functions and attributes...
+            Join our partner network and boost your income!.
+          </Typography>
+          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+            Are you passionate about STEM education and inspiring kids to pursue STEM careers? Do
+            you dream of owning your own business & boost your income? Join our partner program
           </Typography>
         </Grid>
       )}
@@ -175,22 +189,18 @@ export default function PartnerRegistrationForm({ currentJob }) {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1}>
-              <Typography variant="subtitle2">Employment type</Typography>
-              <RHFMultiCheckbox
+              <Typography variant="subtitle2">Partner Type</Typography>
+              <RHFRadioGroup
                 row
                 spacing={4}
-                name="employmentTypes"
-                options={JOB_EMPLOYMENT_TYPE_OPTIONS}
+                id="partner-type-id"
+                name="type"
+                options={PARTNER_TYPE_OPTIONS}
               />
             </Stack>
 
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Experience</Typography>
-              <RHFRadioGroup row spacing={4} name="experience" options={JOB_EXPERIENCE_OPTIONS} />
-            </Stack>
-
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Role</Typography>
+              <Typography variant="subtitle2">Country</Typography>
               <RHFAutocomplete
                 name="role"
                 autoHighlight
@@ -205,142 +215,78 @@ export default function PartnerRegistrationForm({ currentJob }) {
             </Stack>
 
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Skills</Typography>
-              <RHFAutocomplete
-                name="skills"
-                placeholder="+ Skills"
-                multiple
-                disableCloseOnSelect
-                options={JOB_SKILL_OPTIONS.map((option) => option)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
-                  </li>
-                )}
-                renderTags={(selected, getTagProps) =>
-                  selected.map((option, index) => (
-                    <Chip
-                      {...getTagProps({ index })}
-                      key={option}
-                      label={option}
-                      size="small"
-                      color="info"
-                      variant="soft"
-                    />
-                  ))
-                }
-              />
-            </Stack>
-
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Working schedule</Typography>
-              <RHFAutocomplete
-                name="workingSchedule"
-                placeholder="+ Schedule"
-                multiple
-                disableCloseOnSelect
-                options={JOB_WORKING_SCHEDULE_OPTIONS.map((option) => option)}
-                getOptionLabel={(option) => option}
-                renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
-                  </li>
-                )}
-                renderTags={(selected, getTagProps) =>
-                  selected.map((option, index) => (
-                    <Chip
-                      {...getTagProps({ index })}
-                      key={option}
-                      label={option}
-                      size="small"
-                      color="info"
-                      variant="soft"
-                    />
-                  ))
-                }
-              />
-            </Stack>
-
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Locations</Typography>
-              <RHFAutocomplete
-                name="locations"
-                type="country"
-                placeholder="+ Locations"
-                multiple
-                options={countries.map((option) => option.label)}
-                getOptionLabel={(option) => option}
-              />
-            </Stack>
-
-            <Stack spacing={2}>
-              <Typography variant="subtitle2">Salary</Typography>
-
-              <Controller
-                name="salary.type"
-                control={control}
-                render={({ field }) => (
-                  <Box gap={2} display="grid" gridTemplateColumns="repeat(2, 1fr)">
-                    {[
-                      {
-                        label: 'Hourly',
-                        icon: <Iconify icon="solar:clock-circle-bold" width={32} sx={{ mb: 2 }} />,
-                      },
-                      {
-                        label: 'Custom',
-                        icon: <Iconify icon="solar:wad-of-money-bold" width={32} sx={{ mb: 2 }} />,
-                      },
-                    ].map((item) => (
-                      <Paper
-                        component={ButtonBase}
-                        variant="outlined"
-                        key={item.label}
-                        onClick={() => field.onChange(item.label)}
-                        sx={{
-                          p: 2.5,
-                          borderRadius: 1,
-                          typography: 'subtitle2',
-                          flexDirection: 'column',
-                          ...(item.label === field.value && {
-                            borderWidth: 2,
-                            borderColor: 'text.primary',
-                          }),
-                        }}
-                      >
-                        {item.icon}
-                        {item.label}
-                      </Paper>
-                    ))}
-                  </Box>
-                )}
-              />
-
+              <Typography variant="subtitle2">Partner Code</Typography>
               <RHFTextField
-                name="salary.price"
-                placeholder="0.00"
-                type="number"
+                name="partner_code"
+                placeholder="P023"
+                type="text"
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>$</Box>
+                      <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>#</Box>
                     </InputAdornment>
                   ),
                 }}
               />
-              <RHFSwitch name="salary.negotiable" label="Salary is negotiable" />
+            </Stack>
+          </Stack>
+        </Card>
+      </Grid>
+    </>
+  );
+
+  const renderAddress = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
+            Address
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Please provide your address details in the designated fields in order for us to gather
+            information about you.
+          </Typography>
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Details" />}
+
+          <Stack spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Address Line 1</Typography>
+              <RHFTextField
+                name="address.address_line1"
+                placeholder="Enter your address"
+                type="textarea"
+              />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Address Line 2</Typography>
+              <RHFTextField
+                name="address.address_line2"
+                type="number"
+                placeholder="Enter your address"
+              />
             </Stack>
 
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Benefits</Typography>
-              <RHFMultiCheckbox
-                name="benefits"
-                options={JOB_BENEFIT_OPTIONS}
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(2, 1fr)',
-                }}
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">Pincode</Typography>
+              <RHFTextField
+                required
+                name="address.pincode"
+                type="number"
+                placeholder="Enter your pincode"
               />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">State</Typography>
+              <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
+            </Stack>
+            <Stack spacing={1.5}>
+              <Typography variant="subtitle2">District</Typography>
+              <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
             </Stack>
           </Stack>
         </Card>
@@ -374,9 +320,11 @@ export default function PartnerRegistrationForm({ currentJob }) {
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
-        {renderDetails}
+        {renderProfile}
 
-        {renderProperties}
+        {renderPartner}
+
+        {renderAddress}
 
         {renderActions}
       </Grid>

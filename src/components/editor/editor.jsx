@@ -1,6 +1,6 @@
-/* eslint-disable perfectionist/sort-imports */
 import 'src/utils/highlight';
 
+// eslint-disable-next-line perfectionist/sort-imports
 import PropTypes from 'prop-types';
 import ReactQuill from 'react-quill';
 
