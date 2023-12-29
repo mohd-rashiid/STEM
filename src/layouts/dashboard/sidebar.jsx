@@ -6,7 +6,6 @@ import SchoolIcon from '@mui/icons-material/School';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import CrisisAlertIcon from '@mui/icons-material/CrisisAlert';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
@@ -31,7 +30,6 @@ const adminSideBarData = [
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
       { title: 'Sales ', path: paths.dashboard.sale, icon: <FlightClassTwoToneIcon /> },
-      { title: 'Sale Items', path: paths.dashboard.saleItem, icon: <CrisisAlertIcon /> },
     ],
   },
   {
@@ -55,15 +53,15 @@ const adminSideBarData = [
     items: [
       { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
 
-      {
-        title: 'users',
-        path: `user`,
-        icon: icon('ic_user'),
-        children: [
-          { title: 'four', path: `four` },
-          { title: 'five', path: `five` },
-        ],
-      },
+      // {
+      //   title: 'users',
+      //   path: `user`,
+      //   icon: icon('ic_user'),
+      //   children: [
+      //     { title: 'four', path: `four` },
+      //     { title: 'five', path: `five` },
+      //   ],
+      // },
     ],
   },
 ];

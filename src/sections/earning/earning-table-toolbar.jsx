@@ -1,31 +1,29 @@
 import PropTypes from 'prop-types';
 import { useCallback } from 'react';
+import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
-import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
-import Checkbox from '@mui/material/Checkbox';
 import TextField from '@mui/material/TextField';
-import InputLabel from '@mui/material/InputLabel';
 import IconButton from '@mui/material/IconButton';
-import FormControl from '@mui/material/FormControl';
-import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
-// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceTableToolbar({
+export default function EarningsTableToolbar({
   filters,
   onFilters,
   //
-  dateError,
-  serviceOptions,
+  isSearchAvailable,
+  dateFilter,
 }) {
   const popover = usePopover();
+  const dispatch = useDispatch();
+
+  const { sate, setSate } = dateFilter;
 
   const handleFilterName = useCallback(
     (event) => {
@@ -34,15 +32,15 @@ export default function InvoiceTableToolbar({
     [onFilters]
   );
 
-  const handleFilterService = useCallback(
-    (event) => {
-      onFilters(
-        'service',
-        typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value
-      );
-    },
-    [onFilters]
-  );
+  // const handleFilterService = useCallback(
+  //   (event) => {
+  //     onFilters(
+  //       'service',
+  //       typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value
+  //     );
+  //   },
+  //   [onFilters]
+  // );
 
   // const handleFilterStartDate = useCallback(
   //   (newValue) => {
@@ -63,6 +61,7 @@ export default function InvoiceTableToolbar({
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}
+        justifyContent="end"
         direction={{
           xs: 'column',
           md: 'row',
@@ -72,7 +71,7 @@ export default function InvoiceTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <FormControl
+        {/* <FormControl
           sx={{
             flexShrink: 0,
             width: { xs: 1, md: 180 },
@@ -82,21 +81,20 @@ export default function InvoiceTableToolbar({
 
           <Select
             multiple
-            value={filters.service}
-            onChange={handleFilterService}
+            value={[1, 2, 3]}
+            // onChange={handleFilterService}
             input={<OutlinedInput label="Service" />}
             renderValue={(selected) => selected.map((value) => value).join(', ')}
             sx={{ textTransform: 'capitalize' }}
           >
-            {serviceOptions.map((option) => (
+            {[1, 2, 3].map((option) => (
               <MenuItem key={option} value={option}>
-                <Checkbox disableRipple size="small" checked={filters.service.includes(option)} />
+                <Checkbox disableRipple size="small" checked={filters.includes(option)} />
                 {option}
               </MenuItem>
             ))}
           </Select>
-        </FormControl>
-
+        </FormControl> */}
         {/* <DatePicker
           label="Start date"
           value={filters.startDate}
@@ -126,26 +124,60 @@ export default function InvoiceTableToolbar({
             },
           }}
         /> */}
-
-        <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+        <Stack flexDirection="row">
           <TextField
-            fullWidth
-            value={filters.name}
-            onChange={handleFilterName}
-            placeholder="Search customer or invoice number..."
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                </InputAdornment>
-              ),
-            }}
+            name="date"
+            label="From Date"
+            sx={{ width: '100%', mr: 2 }}
+            size="small"
+            type="date"
+            variant="standard"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setSate({
+                ...sate,
+                from: e.target.value,
+              })
+            }
           />
-
-          <IconButton onClick={popover.onOpen}>
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
+          <TextField
+            name="date"
+            label="To Date"
+            sx={{ width: '100%' }}
+            size="small"
+            type="date"
+            variant="standard"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setSate({
+                ...sate,
+                to: e.target.value,
+              })
+            }
+          />
         </Stack>
+
+        {isSearchAvailable && (
+          <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+            <TextField
+              fullWidth
+              value={filters.name}
+              onChange={handleFilterName}
+              placeholder="Search customer or invoice number..."
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+
+            <IconButton onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
+          </Stack>
+        )}
       </Stack>
 
       <CustomPopover
@@ -185,9 +217,9 @@ export default function InvoiceTableToolbar({
   );
 }
 
-InvoiceTableToolbar.propTypes = {
-  dateError: PropTypes.bool,
+EarningsTableToolbar.propTypes = {
+  isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
+  dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  serviceOptions: PropTypes.array,
 };

@@ -1,14 +1,16 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { del, get, put, post } from './http';
+import { get } from './http';
 import { activeSnack } from '../store/common';
 
 export const getAllEarning = createAsyncThunk(
   'earning/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, sort, date, search, limit, dispatch }) => {
     try {
       const response = await get(
-        `/earning/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 10}`
+        `/earning/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 10}&sort=${
+          sort && sort
+        }&dateFrom=${date.from}&dateTo=${date.to}`
       );
       console.log(response);
       if (response) {

@@ -8,16 +8,15 @@ const ROOTS = {
 // ----------------------------------------------------------------------
 
 export const paths = {
-  public: {
-    partner_registration: '/partner-registration',
-    school_registration: '/school-registration',
-  },
+  public: {},
   // AUTH
   auth: {
     login: `${ROOTS.AUTH}/login`,
     register: `${ROOTS.AUTH}/register`,
     set_role: `${ROOTS.AUTH}/select-user-role`,
     logout: `${ROOTS.AUTH}/logout`,
+    partner_registration: `${ROOTS.AUTH}partner-registration`,
+    school_registration: `${ROOTS.AUTH}school-registration`,
   },
   // DASHBOARD
   dashboard: {
@@ -29,8 +28,6 @@ export const paths = {
     partner_view: (id) => `${ROOTS.DASHBOARD}/partner/${id}`,
     partner: `${ROOTS.DASHBOARD}/partner`,
     partner_type: `${ROOTS.DASHBOARD}/partner-type`,
-
-  
 
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,

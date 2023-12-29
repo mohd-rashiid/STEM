@@ -10,7 +10,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 export default function TablePaginationCustom({
   dense,
   onChangeDense,
-  rowsPerPageOptions = [5, 10, 25],
+  rowsPerPageOptions = [1, 5, 10, 25],
   sx,
   ...other
 }) {

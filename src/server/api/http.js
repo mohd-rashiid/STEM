@@ -6,43 +6,13 @@ import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 // apply base url for axios
 export const TOKEN_PREFIX = 'token';
 
-export const DEV_BASE_URL = 'http://192.168.1.37:4000';
+export const DEV_BASE_URL = 'http://192.168.29.240:4000';
 export const PRO_BASE_URL = 'http://35.154.251.110:4000/';
 
 const axios = axiosApi.create({
   baseURL: DEV_BASE_URL,
 });
 
-// axios.interceptors.request.use(
-//   (config) => {
-//     const { token } = useGetToken(TOKEN_PREFIX);
-//     const { role } = useGetRoles();
-
-//     if (token) {
-//       config.headers.authorization = `Bearer ${token}`;
-//     }
-//     const handleDashboardApp = () => {
-//       switch (role) {
-//         case 'super_admin':
-//           return 'admin';
-//         case 'partner':
-//           return 'partner';
-//         case 'school_user':
-//           return 'school';
-//         default:
-//           return '';
-//       }
-//     };
-
-//     if (config && config.url && config.url.includes("/admin")) {
-//       const parts = config.url.split("/admin")
-//       config.url = ${parts[0]}/${handleDashboardApp()}${parts[1]}
-//     }
-//     return config;
-//   },
-
-//   (error) => error
-// );
 axios.interceptors.request.use(
   (config) => {
     const { token } = useGetToken(TOKEN_PREFIX);
@@ -106,3 +76,34 @@ export async function patch(url, data, config = {}) {
 export async function del(url, config = {}) {
   return axios.delete(url, { ...config }).then((response) => response.data);
 }
+
+// axios.interceptors.request.use(
+//   (config) => {
+//     const { token } = useGetToken(TOKEN_PREFIX);
+//     const { role } = useGetRoles();
+
+//     if (token) {
+//       config.headers.authorization = `Bearer ${token}`;
+//     }
+//     const handleDashboardApp = () => {
+//       switch (role) {
+//         case 'super_admin':
+//           return 'admin';
+//         case 'partner':
+//           return 'partner';
+//         case 'school_user':
+//           return 'school';
+//         default:
+//           return '';
+//       }
+//     };
+
+//     if (config && config.url && config.url.includes("/admin")) {
+//       const parts = config.url.split("/admin")
+//       config.url = ${parts[0]}/${handleDashboardApp()}${parts[1]}
+//     }
+//     return config;
+//   },
+
+//   (error) => error
+// );

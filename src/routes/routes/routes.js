@@ -1,12 +1,17 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
+import AuthGuard from 'src/auth/guard/auth-guard';
+import SimpleLayout from 'src/layouts/auth/simple';
 import roleBg from 'src/assets/other/set-role1.jpg';
+import partnerBg from 'src/assets/other/partner.jpg';
 import ConfirmRole from 'src/pages/auth/confirmRole';
-import AuthRoleLayout from 'src/layouts/auth/set_role';
+import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
+import PartnerRegistration from 'src/sections/auth/partnerRegistration';
 
 const SalePage = lazy(() => import('src/pages/Sale/Sale'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
@@ -22,7 +27,6 @@ const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-profile-view'));
 const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
-
 const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
@@ -35,9 +39,6 @@ const publicRoutes = [
       </CompactLayout>
     ),
     children: [
-      { path: 'partner-registration', element: 'pubic' },
-      { path: 'school-registration', element: 'pubic' },
-
       { path: '404', element: <Page404 /> },
       { path: '*', element: <Navigate to="/404" /> },
     ],
@@ -65,9 +66,11 @@ const authRoutes = [
       {
         path: 'select-user-role',
         element: (
-          <AuthRoleLayout image={roleBg}>
-            <ConfirmRole />
-          </AuthRoleLayout>
+          <AuthGuard>
+            <AuthRoleLayout image={roleBg}>
+              <ConfirmRole />
+            </AuthRoleLayout>
+          </AuthGuard>
         ),
       },
 
@@ -84,6 +87,16 @@ const authRoutes = [
         path: 'logout',
         element: <LogoutPage />,
       },
+
+      {
+        path: 'partner-registration',
+        element: (
+          <SimpleLayout image={partnerBg}>
+            <PartnerRegistration />
+          </SimpleLayout>
+        ),
+      },
+      { path: 'school-registration', element: 'pubic' },
 
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },

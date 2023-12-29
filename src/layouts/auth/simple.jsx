@@ -2,17 +2,19 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import { Typography } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { bgGradient } from 'src/theme/css';
+import { CLIENT_NAME } from 'src/config-global';
 
 import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 
-export default function AuthRoleLayout({ children, image, }) {
+export default function SimpleLayout({ children, image }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -39,7 +41,7 @@ export default function AuthRoleLayout({ children, image, }) {
         }),
         width: 1,
         mx: 'auto',
-        maxWidth: 480,
+        // maxWidth: 480,
         px: { xs: 2, md: 8 },
         pt: { xs: 15, md: 20 },
         pb: { xs: 15, md: 0 },
@@ -55,16 +57,26 @@ export default function AuthRoleLayout({ children, image, }) {
       spacing={10}
       alignItems="center"
       justifyContent="center"
+      flexDirection="row"
       sx={{
-        backgroundColor: "#fff",
-
+        mt: 5,
+        pt: 5,
+        pb: 5,
       }}
     >
+      <Stack>
+        <Typography variant="h4">Register as a Partner</Typography>
+        <Typography variant="h6">India‘s biggest STEM provider solutions</Typography>
+        <Typography variant="body2" color="orange">
+          Powered by {CLIENT_NAME}
+        </Typography>
+      </Stack>
       <Box
         component="img"
         alt="auth"
         src={image}
         sx={{
+          borderRadius: '7px',
           maxWidth: {
             xs: 480,
             lg: 560,
@@ -78,7 +90,7 @@ export default function AuthRoleLayout({ children, image, }) {
   return (
     <Stack
       component="main"
-      direction="row"
+      direction="column"
       sx={{
         minHeight: '100vh',
       }}
@@ -92,7 +104,7 @@ export default function AuthRoleLayout({ children, image, }) {
   );
 }
 
-AuthRoleLayout.propTypes = {
+SimpleLayout.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
 };

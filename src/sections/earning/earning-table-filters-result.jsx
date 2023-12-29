@@ -12,7 +12,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceTableFiltersResult({
+export default function EarningTableFiltersResult({
   filters,
   onFilters,
   //
@@ -21,8 +21,6 @@ export default function InvoiceTableFiltersResult({
   results,
   ...other
 }) {
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
-
   const handleRemoveKeyword = useCallback(() => {
     onFilters('name', '');
   }, [onFilters]);
@@ -45,6 +43,10 @@ export default function InvoiceTableFiltersResult({
     onFilters('endDate', null);
   }, [onFilters]);
 
+  console.log(filters);
+
+  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
+
   return (
     <Stack spacing={1.5} {...other}>
       <Box sx={{ typography: 'body2' }}>
@@ -55,6 +57,38 @@ export default function InvoiceTableFiltersResult({
       </Box>
 
       <Stack flexGrow={1} spacing={1} direction="row" flexWrap="wrap" alignItems="center">
+        {filters?.map((chip, key) => (
+          <>
+            {chip.title === 'Status' && chip.value === 'all' ? (
+              <></>
+            ) : (
+              <>
+                {typeof chip.value === 'string' && (
+                  <Block key={key} label={`${chip.title}:`}>
+                    <Chip
+                      size="small"
+                      sx={{ textTransform: 'capitalize' }}
+                      label={chip.value}
+                      onDelete={handleRemoveStatus}
+                    />
+                  </Block>
+                )}
+              </>
+            )}
+
+            {chip.title === 'Date' && chip.value?.from && chip.value?.to && (
+              <Block key={key} label={`${chip.title}:`}>
+                <Chip
+                  size="small"
+                  sx={{ textTransform: 'capitalize' }}
+                  label={shortDateLabel(chip.value?.from, chip.value?.to)}
+                  onDelete={handleRemoveStatus}
+                />
+              </Block>
+            )}
+          </>
+        ))}
+        {/*         
         {!!filters.service.length && (
           <Block label="Service:">
             {filters.service.map((item) => (
@@ -84,7 +118,7 @@ export default function InvoiceTableFiltersResult({
           <Block label="Keyword:">
             <Chip label={filters.name} size="small" onDelete={handleRemoveKeyword} />
           </Block>
-        )}
+        )} */}
 
         <Button
           color="error"
@@ -98,7 +132,7 @@ export default function InvoiceTableFiltersResult({
   );
 }
 
-InvoiceTableFiltersResult.propTypes = {
+EarningTableFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,
@@ -139,3 +173,20 @@ Block.propTypes = {
   label: PropTypes.string,
   sx: PropTypes.object,
 };
+
+// <EarningTableFiltersResult
+// filters={[
+//   {
+//     title: 'Status',
+//     value: sort,
+//   },
+//   {
+//     title: 'Date',
+//     value: sortDate,
+//   },
+// ]}
+// // onFilters={handleFilters}
+// // onResetFilters={handleResetFilters}
+// results={tableData?.length}
+// sx={{ p: 2.5, pt: 0 }}
+// />
