@@ -13,7 +13,7 @@ import { SplashScreen } from 'src/components/loading-screen';
 
 import PartnerRegistration from 'src/sections/auth/partnerRegistration';
 
-const SalePage = lazy(() => import('src/pages/Sale/Sale'));
+const SalePage = lazy(() => import('src/pages/Sale/Sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const SchoolPage = lazy(() => import('src/pages/School/School'));
 const LogoutPage = lazy(() => import('src/pages/auth/logoutPage'));
@@ -164,6 +164,7 @@ const partnerRoutes = [
     path: 'course',
     element: 'course all list',
   },
+
   {
     path: 'kit',
     element: 'kit all list',
