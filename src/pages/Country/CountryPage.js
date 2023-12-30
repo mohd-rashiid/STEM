@@ -207,7 +207,7 @@ export default function Enquiry() {
                 </TableBody>
               )}
 
-              {countryList?.countrys <= 0 ? (
+              {countryList?.countries <= 0 ? (
                 <TableBody>
                   <TableRow>
                     <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -241,7 +241,7 @@ export default function Enquiry() {
                     // isCheckBox
                   />
                   <TableBody>
-                    {countryList?.countrys?.map((item, key) => {
+                    {countryList?.countries?.map((item, key) => {
                       const {
                         _id,
                         country_code,

@@ -13,13 +13,13 @@ import ThemeProvider from 'src/theme';
 
 import ProgressBar from 'src/components/progress-bar';
 import { MotionLazy } from 'src/components/animate/motion-lazy';
+import SnackbarProvider from 'src/components/snackbar/snackbar-provider';
 import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
 
 // style
 import './style/custom.scss';
 import store from './server/store/store';
 import { SnackbarAlert } from './components/snack/snackAlert';
-
 // ----------------------------------------------------------------------
 
 export default function App() {
@@ -38,12 +38,14 @@ export default function App() {
     >
       <ThemeProvider>
         <MotionLazy>
-          <Provider store={store}>
-            <SettingsDrawer />
-            <ProgressBar />
-            <SnackbarAlert />
-            <Router />
-          </Provider>
+          <SnackbarProvider>
+            <Provider store={store}>
+              <SettingsDrawer />
+              <ProgressBar />
+              <SnackbarAlert />
+              <Router />
+            </Provider>
+          </SnackbarProvider>
         </MotionLazy>
       </ThemeProvider>
     </SettingsProvider>

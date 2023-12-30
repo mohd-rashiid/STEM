@@ -124,7 +124,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
   }
   const optionCountry = [
     {
-      options: (countryList?.countrys || [])?.map((results) => ({
+      options: (countryList?.countries || [])?.map((results) => ({
         label: results?.name,
         value: results?._id,
       })),

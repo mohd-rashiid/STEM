@@ -5,6 +5,7 @@ import {
   createPartner,
   getAllPartner,
   deletePartner,
+  registerPartner,
   getPartnerDetails,
   updatePartnerDetails,
 } from '../api/partner';
@@ -25,15 +26,25 @@ export const partnerSlice = createSlice({
     },
   },
   extraReducers: {
+    // register partner details
+    [registerPartner.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerPartner.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.partnerDetails = action.payload;
+    },
+    [registerPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // create partner details
     [createPartner.pending]: (state) => {
       state.loading = true;
     },
     [createPartner.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
       const jsonState = covertToJSON(state)?.partner?.partners;
-      console.log('JSON State :', jsonState);
-
       const oldPartnersList = jsonState?.partner?.partners;
 
       const modifiedPartnerList = {

@@ -80,7 +80,7 @@ export default function CreateSaleDialog({ open, setOpen }) {
   }
   const optionSession = [
     {
-      options: (countryList?.countrys || [])?.map((results) => ({
+      options: (countryList?.countries || [])?.map((results) => ({
         label: results?.name,
         value: results?._id,
       })),

@@ -128,7 +128,7 @@ export default function PartnerPage() {
   const optionCountry = [
     { label: 'All', value: '' },
     {
-      options: (countryList?.countrys || [])?.map((results) => ({
+      options: (countryList?.countries || [])?.map((results) => ({
         label: results?.name,
         value: results?._id,
       })),

@@ -32,11 +32,11 @@ export const partnerCommissionSlice = createSlice({
     [createPartnerCommission.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.partnerCommission;
 
-      const oldPartnerCommission = jsonState?.countrys;
+      const oldPartnerCommission = jsonState?.countries;
 
       const modifiedPartnerCommissionList = {
         ...jsonState,
-        countrys: Array.isArray(oldPartnerCommission)
+        countries: Array.isArray(oldPartnerCommission)
           ? [action.payload, ...oldPartnerCommission]
           : [action.payload],
       };
@@ -90,7 +90,7 @@ export const partnerCommissionSlice = createSlice({
       const jsonState = covertToJSON(state)?.partnerCommission;
       const modifiedPartnerCommissionList = {
         ...jsonState,
-        countrys: jsonState.countrys?.map((i) =>
+        countries: jsonState.countries?.map((i) =>
           i._id === action.payload._id ? action?.payload : i
         ),
       };
@@ -107,7 +107,7 @@ export const partnerCommissionSlice = createSlice({
     //   console.log(jsonState)
     //   const modifiedPartnerCommissionList = {
     //     ...jsonState,
-    //     countrys: jsonState.countrys?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
+    //     countries: jsonState.countries?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
     //     // list: Array.isArray(jsonState?.list) ? [...jsonState?.list, action.payload] : [action.payload],
     //   };
     //   state.loading = false;
@@ -127,7 +127,7 @@ export const partnerCommissionSlice = createSlice({
       const jsonState = covertToJSON(state)?.partnerCommission;
       const modifiedPartnerCommissionList = {
         ...jsonState,
-        countrys: jsonState.countrys?.filter(
+        countries: jsonState.countries?.filter(
           (partnerCommission) => partnerCommission._id !== action.payload
         ),
       };
