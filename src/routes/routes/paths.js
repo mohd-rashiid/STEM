@@ -11,12 +11,20 @@ export const paths = {
   public: {},
   // AUTH
   auth: {
-    login: `${ROOTS.AUTH}/login`,
+    login: `${ROOTS.AUTH}/login/admin`,
+    login_partner: `${ROOTS.AUTH}/login/partner`,
+    login_school: `${ROOTS.AUTH}/login/school`,
+
     register: `${ROOTS.AUTH}/register`,
+
     set_role: `${ROOTS.AUTH}/select-user-role`,
+
     logout: `${ROOTS.AUTH}/logout`,
-    partner_registration: `${ROOTS.AUTH}partner-registration`,
-    school_registration: `${ROOTS.AUTH}school-registration`,
+
+    partner_registration: `${ROOTS.AUTH}/partner-registration`,
+    school_registration: `${ROOTS.AUTH}/school-registration`,
+
+    create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
   },
   // DASHBOARD
   dashboard: {

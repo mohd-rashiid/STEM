@@ -38,7 +38,7 @@ export const getAllCountry = createAsyncThunk(
       if (response) {
         return {
           // response,
-          countrys: response?.countrys,
+          countries: response?.countries,
           total: response?.total,
           page: response?.page,
         };
@@ -77,9 +77,6 @@ export const updateCountryDetails = createAsyncThunk(
       const response = await put(URL, state);
       if (response) {
         handleClose();
-        // if (navigate) {
-        //   navigate();
-        // }
         dispatch(activeSnack({ type: 'success', message: 'country updated Successfully' }));
         return response;
       }
@@ -100,6 +97,32 @@ export const deleteCountry = createAsyncThunk(
         handleCloseDeleteDialog();
         dispatch(activeSnack({ type: 'success', message: 'country deleted Successfully' }));
         return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllCountries = createAsyncThunk(
+  'country/list',
+  async ({ page, search, dispatch, limit }) => {
+    try {
+      const URL = `/country/all?page=${page && page}&search=${search && search}&limit=${
+        limit && limit
+      }`;
+
+      const response = await get(URL);
+      console.log(response);
+      if (response) {
+        return {
+          // response,
+          countries: response?.countries,
+          total: response?.total,
+          page: response?.page,
+        };
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

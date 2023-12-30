@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -6,12 +7,14 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
+import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
+
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -19,8 +22,6 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { useNavigate } from 'react-router';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // ----------------------------------------------------------------------
 
@@ -40,9 +41,10 @@ export default function EarningTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const handleEditClick = (_id) => {
-    navigate(paths.dashboard.sale_view(_id), {
-      state: _id,
+
+  const handleEditClick = (id) => {
+    navigate(paths.dashboard.sale_view(id), {
+      state: id,
     });
   };
   // const handleDashboardApp = () => {

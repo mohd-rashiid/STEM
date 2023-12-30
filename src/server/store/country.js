@@ -31,11 +31,11 @@ export const countrySlice = createSlice({
     },
     [createCountry.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.country;
-      const newCountrysList = jsonState?.countrys;
+      const newCountrysList = jsonState?.countries;
 
       const modifiedCountryList = {
         ...jsonState,
-        countrys: Array.isArray(newCountrysList)
+        countries: Array.isArray(newCountrysList)
           ? [action.payload, ...newCountrysList]
           : [action.payload],
       };
@@ -89,7 +89,7 @@ export const countrySlice = createSlice({
       const jsonState = covertToJSON(state)?.country;
       const modifiedCountryList = {
         ...jsonState,
-        countrys: jsonState.countrys?.map((i) =>
+        countries: jsonState.countries?.map((i) =>
           i._id === action.payload._id ? action?.payload : i
         ),
       };
@@ -106,7 +106,7 @@ export const countrySlice = createSlice({
     //   console.log(jsonState)
     //   const modifiedCountryList = {
     //     ...jsonState,
-    //     countrys: jsonState.countrys?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
+    //     countries: jsonState.countries?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
     //     // list: Array.isArray(jsonState?.list) ? [...jsonState?.list, action.payload] : [action.payload],
     //   };
     //   state.loading = false;
@@ -126,7 +126,7 @@ export const countrySlice = createSlice({
       const jsonState = covertToJSON(state)?.country;
       const modifiedCountryList = {
         ...jsonState,
-        countrys: jsonState.countrys?.filter((country) => country._id !== action.payload),
+        countries: jsonState.countries?.filter((country) => country._id !== action.payload),
       };
       state.loading = false;
       state.country = modifiedCountryList;
