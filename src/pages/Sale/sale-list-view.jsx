@@ -18,6 +18,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -45,15 +46,6 @@ import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { id: 'createDate', label: 'Create' },
-  { id: 'total_price', label: 'Price ' },
-  { id: 'sale_status', label: 'Status' },
-  { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
-  { id: 'partner', label: 'Partner' },
-  { id: '' },
-];
-
 // ----------------------------------------------------------------------
 
 export default function EarningListView() {
@@ -64,6 +56,7 @@ export default function EarningListView() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const { role } = useGetRoles();
 
   const { loading, earningList, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -71,6 +64,20 @@ export default function EarningListView() {
     saleList: state.sale.sale,
   }));
   console.log(saleList);
+  // const [saleStatus, setSaleStatus] = useState('');
+  // const [selectedServices, setSelectedServices] = useState([]);
+
+  // console.log(saleStatus);
+  // const handleServiceChange = (selected) => {
+  //   setSelectedServices(selected);
+  // };
+
+  // Pass the selected values to the SecondModel as a prop
+  // const propsForSecondModel = {
+  //   saleStatus,
+  //   selectedServices,
+  // };
+
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -80,17 +87,24 @@ export default function EarningListView() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
-
+  const TABLE_HEAD = [
+    { id: 'createDate', label: 'Create' },
+    { id: 'total_price', label: 'Price ' },
+    { id: 'sale_status', label: 'Status' },
+    { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
+  ];
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       limit: table.rowsPerPage,
       search: searchText,
       partner: '',
-      sale_items: '',
-      sale_status: '',
+      sale_status: sort,
       // date: sortDate,
-      sort,
+      // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
@@ -126,12 +140,12 @@ export default function EarningListView() {
       color: 'success',
       count: 0,
     },
-    {
-      value: 'rejected',
-      label: 'Rejected',
-      color: 'error',
-      count: 0,
-    },
+    // {
+    //   value: 'rejected',
+    //   label: 'Rejected',
+    //   color: 'error',
+    //   count: 0,
+    // },
   ];
 
   const handleDeleteRow = useCallback(
@@ -214,6 +228,8 @@ export default function EarningListView() {
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable={false}
+            // saleStatus={saleStatus}
+            // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}

@@ -1,4 +1,6 @@
 import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -6,12 +8,15 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
+import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
+
+import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -19,8 +24,7 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { useNavigate } from 'react-router';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { deleteSale } from 'src/server/api/sale';
 
 // ----------------------------------------------------------------------
 
@@ -36,27 +40,42 @@ export default function EarningTableRow({
 }) {
   const { createdAt, total_price, sale_status, commission_amount, partner, _id } = row;
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
+  const router = useRouter();
+  // const handleEditClick = (_id) => {
+  //   navigate(paths.dashboard.sale_view(_id), {
+  //     state: _id,
+  //   });
+  // };
+  // eslint-disable-next-line no-shadow
   const handleEditClick = (_id) => {
-    navigate(paths.dashboard.sale_view(_id), {
-      state: _id,
+    router.push({
+      pathname: paths.dashboard.sale_view(_id),
+      query: { state: _id }, // Using query for state information
     });
   };
-  // const handleDashboardApp = () => {
-  //   switch (role) {
-  //     case 'super_admin':
-  //       return <DashboardAdminApp />;
-  //     case 'partner':
-  //       return 'Partner Dashboard';
-  //     case 'school_user':
-  //       return 'school dashboard';
-  //     default:
-  //       return '';
-  //   }
+  // const handleDeleteConfirmClick = (_id) => {
+  //   const credentials = {
+  //     dispatch,
+  //     saleId: _id,
+  //   };
+  //   dispatch(deleteSale(credentials));
   // };
+  const handleDeleteConfirmClick = (_id) => {
+    const credentials = {
+      dispatch,
+      saleId: _id,
+      // Add other necessary properties if needed
+    };
+
+    dispatch(deleteSale(credentials));
+
+    // Optionally, close the delete dialog if needed
+    // handleCloseDeleteDialog();
+  };
   return (
     <>
       {loading ? (
@@ -109,69 +128,77 @@ export default function EarningTableRow({
             </Label>
           </TableCell>
           <TableCell align="center">{commission_amount}</TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {partner?.name}
-            </Typography>
-          </TableCell>
+          {role === 'super_admin' && (
+            <>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner?.name}
+                </Typography>
+              </TableCell>
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
+              <TableCell align="right" sx={{ px: 1 }}>
+                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                  <Iconify icon="eva:more-vertical-fill" />
+                </IconButton>
+              </TableCell>
+            </>
+          )}
         </TableRow>
       )}
-      {role === 'super_admin' && (
-        <>
-          <CustomPopover
-            open={popover.open}
-            onClose={popover.onClose}
-            arrow="right-top"
-            sx={{ width: 160 }}
+
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        arrow="right-top"
+        sx={{ width: 160 }}
+      >
+        <MenuItem
+          onClick={() => handleEditClick(_id)}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
+        >
+          <Iconify icon="solar:eye-bold" />
+          View
+        </MenuItem>
+
+        {/* <MenuItem>
+          <Iconify icon="solar:pen-bold" />
+          Edit
+        </MenuItem> */}
+
+        <Divider sx={{ borderStyle: 'dashed' }} />
+
+        <MenuItem
+          onClick={() => {
+            confirm.onTrue();
+            popover.onClose();
+          }}
+          sx={{ color: 'error.main' }}
+        >
+          <Iconify icon="solar:trash-bin-trash-bold" />
+          Delete
+        </MenuItem>
+      </CustomPopover>
+
+      <ConfirmDialog
+        open={confirm.value}
+        // open={handleDeleteConfirmClick}
+        onClose={confirm.onFalse}
+        title="Delete"
+        content={`Are you sure want to delete '${total_price}' ?`}
+        action={
+          <Button
+            variant="contained"
+            color="error"
+            // onClick={onDeleteRow}
+            onClick={() => handleDeleteConfirmClick(_id)}
           >
-            <MenuItem
-              onClick={() => {
-                onViewRow();
-                popover.onClose();
-              }}
-            >
-              <Iconify icon="solar:eye-bold" />
-              View
-            </MenuItem>
-
-            <MenuItem onClick={() => handleEditClick(_id)}>
-              <Iconify icon="solar:pen-bold" />
-              Edit
-            </MenuItem>
-
-            <Divider sx={{ borderStyle: 'dashed' }} />
-
-            <MenuItem
-              onClick={() => {
-                confirm.onTrue();
-                popover.onClose();
-              }}
-              sx={{ color: 'error.main' }}
-            >
-              <Iconify icon="solar:trash-bin-trash-bold" />
-              Delete
-            </MenuItem>
-          </CustomPopover>
-
-          <ConfirmDialog
-            open={confirm.value}
-            onClose={confirm.onFalse}
-            title="Delete"
-            content="Are you sure want to delete?"
-            action={
-              <Button variant="contained" color="error" onClick={onDeleteRow}>
-                Delete
-              </Button>
-            }
-          />
-        </>
-      )}
+            Delete
+          </Button>
+        }
+      />
     </>
   );
 }

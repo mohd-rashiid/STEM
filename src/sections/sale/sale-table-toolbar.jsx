@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
@@ -10,6 +10,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -19,6 +20,8 @@ export default function EarningsTableToolbar({
   //
   isSearchAvailable,
   dateFilter,
+  saleStatus,
+  setSaleStatus,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -32,6 +35,7 @@ export default function EarningsTableToolbar({
     [onFilters]
   );
 
+  console.log(saleStatus);
   // const handleFilterService = useCallback(
   //   (event) => {
   //     onFilters(
@@ -55,7 +59,13 @@ export default function EarningsTableToolbar({
   //   },
   //   [onFilters]
   // );
-
+  // const statusOptions = [
+  //   { label: 'Pending', value: 'pending' },
+  //   { label: 'Approved', value: 'approved' },
+  // ];
+  // const handleSaleStatusChange = (event) => {
+  //   setSaleStatus(event.target.value);
+  // };
   return (
     <>
       <Stack
@@ -77,7 +87,7 @@ export default function EarningsTableToolbar({
             width: { xs: 1, md: 180 },
           }}
         >
-          <InputLabel>Service</InputLabel>
+          <InputLabel>Status</InputLabel>
 
           <Select
             multiple
@@ -94,7 +104,20 @@ export default function EarningsTableToolbar({
               </MenuItem>
             ))}
           </Select>
-        </FormControl> */}
+          </FormControl> */}
+        {/* <Select
+            value={saleStatus}
+            onChange={handleSaleStatusChange}
+           
+          >
+            {statusOptions.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+             
+                {option.label}
+              </MenuItem>
+            ))}
+          </Select> */}
+        {/* </FormControl> */}
         {/* <DatePicker
           label="Start date"
           value={filters.startDate}
@@ -222,4 +245,6 @@ EarningsTableToolbar.propTypes = {
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
+  saleStatus: PropTypes.any,
+  setSaleStatus: PropTypes.any,
 };

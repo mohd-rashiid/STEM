@@ -15,7 +15,8 @@ import PartnerRegistration from 'src/sections/auth/partnerRegistration';
 
 const SalePage = lazy(() => import('src/pages/Sale/Sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
-const SchoolPage = lazy(() => import('src/pages/School/School'));
+const CoursePage = lazy(() => import('src/pages/Course/Course-list-view'));
+const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
 const LogoutPage = lazy(() => import('src/pages/auth/logoutPage'));
 const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
 const CountryPage = lazy(() => import('src/pages/Country/CountryPage'));
@@ -162,9 +163,9 @@ const partnerRoutes = [
   },
   {
     path: 'course',
-    element: 'course all list',
+    element: <CoursePage />,
   },
-
+  { path: 'sale/:id', element: <SaleDetailsPage /> },
   {
     path: 'kit',
     element: 'kit all list',
