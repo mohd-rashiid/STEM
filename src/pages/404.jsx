@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet-async';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import { NotFoundView } from 'src/sections/error';
 
@@ -8,9 +9,7 @@ import { NotFoundView } from 'src/sections/error';
 export default function NotFoundPage({ isInner }) {
   return (
     <>
-      <Helmet>
-        <title> 404 Page Not Found!</title>
-      </Helmet>
+      <MetaHelmet title="404 Page Not Found!" />
 
       <NotFoundView isInner />
     </>

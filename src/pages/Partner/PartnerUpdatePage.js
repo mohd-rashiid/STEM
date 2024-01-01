@@ -195,7 +195,7 @@ export default function PartnerDetailsPage() {
   }
   const optionSession = [
     {
-      options: (countryList?.countrys || [])?.map((results) => ({
+      options: (countryList?.countries || [])?.map((results) => ({
         label: results?.name,
         value: results?._id,
       })),

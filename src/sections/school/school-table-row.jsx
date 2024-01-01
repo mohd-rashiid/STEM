@@ -64,10 +64,10 @@ export default function EarningTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
-  const handleDeleteConfirmClick = (_id) => {
+  const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
-      saleId: _id,
+      saleId: id,
       // Add other necessary properties if needed
     };
 
@@ -130,7 +130,7 @@ export default function EarningTableRow({
           <TableCell align="center">{email}</TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {lab_model?.name}
+              {lab_model?.title}
             </Typography>
           </TableCell>
           {role === 'super_admin' && (
@@ -168,10 +168,10 @@ export default function EarningTableRow({
           View
         </MenuItem>
 
-        {/* <MenuItem>
+        <MenuItem>
           <Iconify icon="solar:pen-bold" />
           Edit
-        </MenuItem> */}
+        </MenuItem>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -192,7 +192,7 @@ export default function EarningTableRow({
         // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
-        content={`Are you sure want to delete '${total_price}' ?`}
+        // content={`Are you sure want to delete '${total_price}' ?`}
         action={
           <Button
             variant="contained"

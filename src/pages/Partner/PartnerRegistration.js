@@ -1,6 +1,6 @@
 import React from 'react';
 
-import PartnerRegistrationView from './partner-registration-view';
+import PartnerRegistrationView from '../../sections/auth/partnerRegistration/partner-registration-view';
 
 function PartnerRegistration() {
   return <PartnerRegistrationView />;

@@ -3,11 +3,11 @@ import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { useMemo, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-// import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import Switch from '@mui/material/Switch';
 import { orange } from '@mui/material/colors';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -17,11 +17,10 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-import { useRouter } from 'src/routes/hooks';
-
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { _roles } from 'src/_mock';
+import { getAllCountries } from 'src/server/api/country';
+import { registerPartner } from 'src/server/api/partner';
 
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, {
@@ -32,74 +31,84 @@ import FormProvider, {
 
 // ----------------------------------------------------------------------
 
-export default function PartnerRegistrationForm({ currentJob }) {
-  const router = useRouter();
-
+export default function PartnerRegistrationForm({ openDialog }) {
+  const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
-
   const { enqueueSnackbar } = useSnackbar();
 
-  const NewJobSchema = Yup.object().shape({
-    title: Yup.string().required('Title is required'),
-    content: Yup.string().required('Content is required'),
-    employmentTypes: Yup.array().min(1, 'Choose at least one option'),
-    role: Yup.string().required('Role is required'),
-    skills: Yup.array().min(1, 'Choose at least one option'),
-    workingSchedule: Yup.array().min(1, 'Choose at least one option'),
-    benefits: Yup.array().min(1, 'Choose at least one option'),
-    locations: Yup.array().min(1, 'Choose at least one option'),
-    expiredDate: Yup.mixed().nullable().required('Expired date is required'),
-    salary: Yup.object().shape({
-      type: Yup.string(),
-      price: Yup.number().min(1, 'Price is required'),
-      negotiable: Yup.boolean(),
+  const { error, loading, countryList } = useSelector((state) => ({
+    error: state.partner.error,
+    loading: state.partner.loading,
+    countryList: state.country.country,
+  }));
+
+  const RegisterPartnerSchema = Yup.object().shape({
+    name: Yup.string().required('Title is required'),
+    phone: Yup.string(),
+    email: Yup.string().email().required('Email is required'),
+    qualification: Yup.string(),
+    type: Yup.string(),
+    country: Yup.object().shape({
+      value: Yup.string(),
+      label: Yup.string(),
     }),
-    experience: Yup.string(),
+    partner_code: Yup.string(),
+    address: Yup.object().shape({
+      address_line1: Yup.string(),
+      address_line2: Yup.string(),
+      pincode: Yup.number(),
+      state: Yup.string(),
+      district: Yup.string(),
+    }),
   });
 
   const defaultValues = useMemo(
     () => ({
-      title: currentJob?.title || '',
-      content: currentJob?.content || '',
-      employmentTypes: currentJob?.employmentTypes || [],
-      experience: currentJob?.experience || '1 year exp',
-      role: currentJob?.role || _roles[1],
-      skills: currentJob?.skills || [],
-      workingSchedule: currentJob?.workingSchedule || [],
-      locations: currentJob?.locations || [],
-      benefits: currentJob?.benefits || [],
-      expiredDate: currentJob?.expiredDate || null,
-      salary: currentJob?.salary || {
-        type: 'Hourly',
-        price: 0,
-        negotiable: false,
+      name: '',
+      phone: '',
+      email: '',
+      qualification: '',
+      type: '',
+      country: {
+        value: '',
+        label: '',
+      },
+      partner_code: '',
+      address: {
+        address_line1: '',
+        address_line2: '',
+        pincode: '',
+        state: '',
+        district: '',
       },
     }),
-    [currentJob]
+    []
   );
 
   const methods = useForm({
-    resolver: yupResolver(NewJobSchema),
+    resolver: yupResolver(RegisterPartnerSchema),
     defaultValues,
   });
 
   const {
     reset,
     control,
+    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
 
-  useEffect(() => {
-    if (currentJob) {
-      reset(defaultValues);
-    }
-  }, [currentJob, defaultValues, reset]);
-
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
-    reset();
-    enqueueSnackbar(currentJob ? 'Update success!' : 'Create success!');
+    const credentials = {
+      state: {
+        ...data,
+        country: data.country.value,
+      },
+      reset,
+      enqueueSnackbar,
+      openDialog,
+    };
+    dispatch(registerPartner(credentials));
   });
 
   const renderProfile = (
@@ -125,7 +134,9 @@ export default function PartnerRegistrationForm({ currentJob }) {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Name</Typography>
+              <Typography variant="subtitle2">
+                Name <span className="color-danger">*</span>
+              </Typography>
               <RHFTextField required name="name" placeholder="Enter your full name" />
             </Stack>
             <Stack spacing={1.5}>
@@ -133,7 +144,9 @@ export default function PartnerRegistrationForm({ currentJob }) {
               <RHFTextField name="phone" type="number" placeholder="Enter your phone number" />
             </Stack>
             <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Email</Typography>
+              <Typography variant="subtitle2">
+                Email <span className="color-danger">*</span>
+              </Typography>
               <RHFTextField
                 required
                 name="email"
@@ -146,7 +159,7 @@ export default function PartnerRegistrationForm({ currentJob }) {
               <RHFTextField
                 name="qualification"
                 type="text"
-                placeholder="Enter your email address"
+                placeholder="Enter your qualifications"
               />
             </Stack>
 
@@ -165,6 +178,21 @@ export default function PartnerRegistrationForm({ currentJob }) {
     { value: 'franchise', label: 'Franchise' },
     { value: 'country_head', label: 'Country Head' },
   ];
+
+  useEffect(() => {
+    const credentials = {
+      page: '',
+      search: '',
+      limit: '',
+      dispatch,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch]);
+
+  const COUNTRY_OPTIONS = countryList?.countries?.map((item) => ({
+    value: item?._id,
+    label: item?.name,
+  }));
 
   const renderPartner = (
     <>
@@ -199,20 +227,35 @@ export default function PartnerRegistrationForm({ currentJob }) {
               />
             </Stack>
 
-            <Stack spacing={1.5}>
+            <RHFAutocomplete
+              name="country"
+              label="Country"
+              options={COUNTRY_OPTIONS || []}
+              getOptionLabel={(option) => option.label}
+              isOptionEqualToValue={(option, value) => option.value === value.value}
+              renderOption={(props, option) => (
+                <li {...props} key={option.value} id={option.value}>
+                  {option.label}
+                </li>
+              )}
+              placeholder="select country"
+            />
+
+            {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Country</Typography>
               <RHFAutocomplete
-                name="role"
+                name="country"
                 autoHighlight
-                options={_roles.map((option) => option)}
-                getOptionLabel={(option) => option}
+                options={countryList?.countries?.map((option) => option)}
+                getOptionLabel={(option) => option?.name}
                 renderOption={(props, option) => (
-                  <li {...props} key={option}>
-                    {option}
+                  <li {...props} key={option?._id}>
+                    {option?.name}
                   </li>
                 )}
+                placeholder="select country"
               />
-            </Stack>
+            </Stack> */}
 
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Partner Code</Typography>
@@ -266,7 +309,7 @@ export default function PartnerRegistrationForm({ currentJob }) {
               <Typography variant="subtitle2">Address Line 2</Typography>
               <RHFTextField
                 name="address.address_line2"
-                type="number"
+                type="textarea"
                 placeholder="Enter your address"
               />
             </Stack>
@@ -300,7 +343,7 @@ export default function PartnerRegistrationForm({ currentJob }) {
       <Grid xs={12} md={8} sx={{ display: 'flex', alignItems: 'center' }}>
         <FormControlLabel
           control={<Switch defaultChecked />}
-          label="Publish"
+          label="Agree to terms and conditions"
           sx={{ flexGrow: 1, pl: 3 }}
         />
 
@@ -308,10 +351,11 @@ export default function PartnerRegistrationForm({ currentJob }) {
           type="submit"
           variant="contained"
           size="large"
-          loading={isSubmitting}
-          sx={{ ml: 2 }}
+          loading={isSubmitting || loading}
+          sx={{ ml: 2, px: 10 }}
+          color="success"
         >
-          {!currentJob ? 'Create Job' : 'Save Changes'}
+          Submit
         </LoadingButton>
       </Grid>
     </>
@@ -319,7 +363,7 @@ export default function PartnerRegistrationForm({ currentJob }) {
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3}>
+      <Grid container spacing={3} sx={{ mb: 10 }}>
         {renderProfile}
 
         {renderPartner}
@@ -333,5 +377,5 @@ export default function PartnerRegistrationForm({ currentJob }) {
 }
 
 PartnerRegistrationForm.propTypes = {
-  currentJob: PropTypes.object,
+  openDialog: PropTypes.func,
 };

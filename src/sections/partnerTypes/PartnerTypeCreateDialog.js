@@ -78,7 +78,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   }
   const optionSession = [
     {
-      options: (countryList?.countrys || [])?.map((results) => ({
+      options: (countryList?.countries || [])?.map((results) => ({
         label: results?.name,
         value: results?._id,
       })),

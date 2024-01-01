@@ -7,6 +7,35 @@ import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
 import { get, post } from './http';
 import { activeSnack } from '../store/common';
 
+export const passwordReset = createAsyncThunk(
+  'auth/password/reset',
+  async ({ state, enqueueSnackbar, router, token, type }) => {
+    try {
+      const response = await post(`password/reset/${token}`, state);
+
+      if (response) {
+        enqueueSnackbar('Password Updated Successfully!');
+        switch (type) {
+          case 'admin':
+            return router.push(paths.auth.login);
+          case 'partner':
+            return router.push(paths.auth.login_partner);
+          case 'school':
+            return router.push(paths.auth.login_school);
+
+          default:
+            router.push(paths.auth.login);
+        }
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch, navigate }) => {
   try {
     const response = await post('dashboard/login', state);

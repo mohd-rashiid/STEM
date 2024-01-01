@@ -40,7 +40,7 @@ export const getAllPartnerCommission = createAsyncThunk(
       if (response) {
         return {
           // response,
-          countrys: response?.countrys,
+          countries: response?.countries,
           total: response?.total,
           page: response?.page,
         };

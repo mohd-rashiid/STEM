@@ -44,6 +44,7 @@ import {
 import SchoolTableRow from 'src/sections/school/school-table-row';
 import SchoolTableToolbar from 'src/sections/school/school-table-toolbar';
 import { getAllSchool } from 'src/server/api/school';
+import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
 
 // ----------------------------------------------------------------------
 
@@ -59,12 +60,11 @@ export default function EarningListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading,schoolList } = useSelector((state) => ({
+  const { loading, schoolList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-   
-    schoolList: state.school.school,
 
+    schoolList: state.school.school,
   }));
   console.log(schoolList);
   // const [saleStatus, setSaleStatus] = useState('');
@@ -80,6 +80,7 @@ export default function EarningListView() {
   //   saleStatus,
   //   selectedServices,
   // };
+  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -103,7 +104,7 @@ export default function EarningListView() {
     const credentials = {
       page: table.page + 1,
       limit: table.rowsPerPage,
-      search: searchText,
+      search: '',
       // partner: '',
       // sale_status: sort,
       // date: sortDate,
@@ -182,6 +183,9 @@ export default function EarningListView() {
 
   return (
     <>
+      {openCreateSchoolDialog && (
+        <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
+      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="List"
@@ -195,7 +199,15 @@ export default function EarningListView() {
               name: 'School',
             },
           ]}
-          action="" // add create button here
+          action={
+            <Button
+            onClick={() => setOpenCreateSchoolDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="mingcute:add-line" />}
+            >
+              New School
+            </Button>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}

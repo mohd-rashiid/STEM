@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import { RegisterView } from 'src/sections/auth';
 
@@ -7,9 +7,7 @@ import { RegisterView } from 'src/sections/auth';
 export default function RegisterPage() {
   return (
     <>
-      <Helmet>
-        <title> Jwt: Register</title>
-      </Helmet>
+      <MetaHelmet title="Register" />
 
       <RegisterView />
     </>

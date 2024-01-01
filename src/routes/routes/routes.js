@@ -8,12 +8,13 @@ import partnerBg from 'src/assets/other/partner.jpg';
 import ConfirmRole from 'src/pages/auth/confirmRole';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
+import NewPasswordPage from 'src/pages/auth/newPassword';
+import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
+import PartnerRegistration from 'src/pages/Partner/PartnerRegistration';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-import PartnerRegistration from 'src/sections/auth/partnerRegistration';
-
-const SalePage = lazy(() => import('src/pages/Sale/Sale-list-view'));
+const SalePage = lazy(() => import('src/pages/Sale/sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const CoursePage = lazy(() => import('src/pages/Course/Course-list-view'));
 const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
@@ -26,11 +27,12 @@ const SchoolUserPage = lazy(() => import('src/pages/SchoolUser/SchoolUserPage'))
 const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage'));
 const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage'));
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
-const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-profile-view'));
+const PartnerProfileView = lazy(() => import('src/pages/Partner/PartnerProfileView'));
 const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
 const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
+const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 
 const publicRoutes = [
   {
@@ -60,10 +62,25 @@ const authRoutes = [
         path: 'login',
         element: (
           <AuthClassicLayout>
-            <LoginPage />
+            <Outlet />
           </AuthClassicLayout>
         ),
+        children: [
+          {
+            path: 'admin',
+            element: <LoginPage />,
+          },
+          {
+            path: 'partner',
+            element: 'Partner',
+          },
+          {
+            path: 'school',
+            element: 'School',
+          },
+        ],
       },
+
       {
         path: 'select-user-role',
         element: (
@@ -90,6 +107,15 @@ const authRoutes = [
       },
 
       {
+        path: 'create-password/:type/:token',
+        element: (
+          <AuthModernCompactLayout>
+            <NewPasswordPage />
+          </AuthModernCompactLayout>
+        ),
+      },
+
+      {
         path: 'partner-registration',
         element: (
           <SimpleLayout image={partnerBg}>
@@ -97,7 +123,14 @@ const authRoutes = [
           </SimpleLayout>
         ),
       },
-      { path: 'school-registration', element: 'pubic' },
+      {
+        path: 'school-registration',
+        element: (
+          <SimpleLayout image={partnerBg}>
+            <PartnerRegistration />
+          </SimpleLayout>
+        ),
+      },
 
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
@@ -138,6 +171,10 @@ const adminRoutes = [
   {
     path: 'school',
     element: <SchoolPage />,
+  },
+  {
+    path: 'schoolOld',
+    element: <SchoolOldPage />,
   },
   {
     path: 'schoolUser',

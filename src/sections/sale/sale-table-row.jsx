@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -12,7 +12,6 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -20,11 +19,12 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
+import { deleteSale } from 'src/server/api/sale';
+
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { deleteSale } from 'src/server/api/sale';
 
 // ----------------------------------------------------------------------
 
@@ -44,17 +44,10 @@ export default function EarningTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
-  // const handleEditClick = (_id) => {
-  //   navigate(paths.dashboard.sale_view(_id), {
-  //     state: _id,
-  //   });
-  // };
-  // eslint-disable-next-line no-shadow
-  const handleEditClick = (_id) => {
-    router.push({
-      pathname: paths.dashboard.sale_view(_id),
-      query: { state: _id }, // Using query for state information
+
+  const handleEditClick = (id) => {
+    navigate(paths.dashboard.sale_view(id), {
+      state: id,
     });
   };
   // const handleDeleteConfirmClick = (_id) => {
@@ -64,10 +57,10 @@ export default function EarningTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
-  const handleDeleteConfirmClick = (_id) => {
+  const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
-      saleId: _id,
+      saleId: id,
       // Add other necessary properties if needed
     };
 
