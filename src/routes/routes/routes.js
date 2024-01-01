@@ -1,19 +1,21 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
+import MainLayout from 'src/layouts/main';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import SimpleLayout from 'src/layouts/auth/simple';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import partnerBg from 'src/assets/other/partner.jpg';
-import ConfirmRole from 'src/pages/auth/confirmRole';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
-import NewPasswordPage from 'src/pages/auth/newPassword';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-import PartnerRegistration from 'src/pages/Partner/PartnerRegistration';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+const NewPasswordPage = lazy(() => import('src/pages/auth/newPassword'));
+const ConfirmRole = lazy(() => import('src/pages/auth/confirmRole'));
+const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
+const LandingPage = lazy(() => import('src/pages/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Sale/sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const CoursePage = lazy(() => import('src/pages/Course/Course-list-view'));
@@ -29,6 +31,8 @@ const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/PartnerProfileView'));
 const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
+const Page500 = lazy(() => import('src/pages/500'));
+const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
@@ -37,13 +41,26 @@ const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const publicRoutes = [
   {
     element: (
+      <MainLayout>
+        <Suspense fallback={<SplashScreen />}>
+          <Outlet />
+        </Suspense>
+      </MainLayout>
+    ),
+    children: [{ path: 'landing', element: <LandingPage /> }],
+  },
+  {
+    element: (
       <CompactLayout>
-        <Outlet />
+        <Suspense fallback={<SplashScreen />}>
+          <Outlet />
+        </Suspense>
       </CompactLayout>
     ),
     children: [
+      { path: '500', element: <Page500 /> },
       { path: '404', element: <Page404 /> },
-      { path: '*', element: <Navigate to="/404" /> },
+      { path: '403', element: <Page403 /> },
     ],
   },
 ];

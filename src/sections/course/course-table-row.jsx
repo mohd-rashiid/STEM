@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -20,11 +20,11 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
+import { deleteSale } from 'src/server/api/sale';
+
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { deleteSale } from 'src/server/api/sale';
 
 // ----------------------------------------------------------------------
 
@@ -51,10 +51,10 @@ export default function EarningTableRow({
   //   });
   // };
   // eslint-disable-next-line no-shadow
-  const handleEditClick = (_id) => {
+  const handleEditClick = (id) => {
     router.push({
-      pathname: paths.dashboard.sale_view(_id),
-      query: { state: _id }, // Using query for state information
+      pathname: paths.dashboard.sale_view(id),
+      query: { state: id }, // Using query for state information
     });
   };
   // const handleDeleteConfirmClick = (_id) => {
@@ -64,10 +64,10 @@ export default function EarningTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
-  const handleDeleteConfirmClick = (_id) => {
+  const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
-      saleId: _id,
+      saleId: id,
       // Add other necessary properties if needed
     };
 
@@ -192,7 +192,7 @@ export default function EarningTableRow({
         // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
-        content={`Are you sure want to delete '${total_price}' ?`}
+        content={`Are you sure want to delete '' ?`}
         action={
           <Button
             variant="contained"

@@ -5,7 +5,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
-import DashboardAdminApp from 'src/pages/dashboard/DashboardAdminApp';
+import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
 
 import { LoadingScreen } from 'src/components/loading-screen';
 
@@ -57,7 +57,7 @@ export default function Router() {
     // handle notfound routes
     {
       path: '/',
-      element: <Navigate to="/auth/login" replace />,
+      element: <Navigate to="/landing" replace />,
     },
     {
       path: '*',

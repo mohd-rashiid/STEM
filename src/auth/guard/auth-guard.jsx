@@ -32,7 +32,8 @@ function Container({ children }) {
 
   const check = useCallback(() => {
     if (!token) {
-      router.replace(paths.auth.login);
+      // router.replace(paths.auth.login);
+      router.replace(paths.public.landing);
     } else {
       setChecked(true);
     }

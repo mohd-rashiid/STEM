@@ -8,7 +8,9 @@ const ROOTS = {
 // ----------------------------------------------------------------------
 
 export const paths = {
-  public: {},
+  public: {
+    landing: '/landing',
+  },
   // AUTH
   auth: {
     login: `${ROOTS.AUTH}/login/admin`,
