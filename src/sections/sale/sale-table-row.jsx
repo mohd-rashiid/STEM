@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
@@ -17,6 +18,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
+
+import { deleteSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -37,7 +40,7 @@ export default function EarningTableRow({
 }) {
   const { createdAt, total_price, sale_status, commission_amount, partner, _id } = row;
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
@@ -47,18 +50,25 @@ export default function EarningTableRow({
       state: id,
     });
   };
-  // const handleDashboardApp = () => {
-  //   switch (role) {
-  //     case 'super_admin':
-  //       return <DashboardAdminApp />;
-  //     case 'partner':
-  //       return 'Partner Dashboard';
-  //     case 'school_user':
-  //       return 'school dashboard';
-  //     default:
-  //       return '';
-  //   }
+  // const handleDeleteConfirmClick = (_id) => {
+  //   const credentials = {
+  //     dispatch,
+  //     saleId: _id,
+  //   };
+  //   dispatch(deleteSale(credentials));
   // };
+  const handleDeleteConfirmClick = (id) => {
+    const credentials = {
+      dispatch,
+      saleId: id,
+      // Add other necessary properties if needed
+    };
+
+    dispatch(deleteSale(credentials));
+
+    // Optionally, close the delete dialog if needed
+    // handleCloseDeleteDialog();
+  };
   return (
     <>
       {loading ? (
@@ -111,69 +121,77 @@ export default function EarningTableRow({
             </Label>
           </TableCell>
           <TableCell align="center">{commission_amount}</TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {partner?.name}
-            </Typography>
-          </TableCell>
+          {role === 'super_admin' && (
+            <>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner?.name}
+                </Typography>
+              </TableCell>
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
+              <TableCell align="right" sx={{ px: 1 }}>
+                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                  <Iconify icon="eva:more-vertical-fill" />
+                </IconButton>
+              </TableCell>
+            </>
+          )}
         </TableRow>
       )}
-      {role === 'super_admin' && (
-        <>
-          <CustomPopover
-            open={popover.open}
-            onClose={popover.onClose}
-            arrow="right-top"
-            sx={{ width: 160 }}
+
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        arrow="right-top"
+        sx={{ width: 160 }}
+      >
+        <MenuItem
+          onClick={() => handleEditClick(_id)}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
+        >
+          <Iconify icon="solar:eye-bold" />
+          View
+        </MenuItem>
+
+        {/* <MenuItem>
+          <Iconify icon="solar:pen-bold" />
+          Edit
+        </MenuItem> */}
+
+        <Divider sx={{ borderStyle: 'dashed' }} />
+
+        <MenuItem
+          onClick={() => {
+            confirm.onTrue();
+            popover.onClose();
+          }}
+          sx={{ color: 'error.main' }}
+        >
+          <Iconify icon="solar:trash-bin-trash-bold" />
+          Delete
+        </MenuItem>
+      </CustomPopover>
+
+      <ConfirmDialog
+        open={confirm.value}
+        // open={handleDeleteConfirmClick}
+        onClose={confirm.onFalse}
+        title="Delete"
+        content={`Are you sure want to delete '${total_price}' ?`}
+        action={
+          <Button
+            variant="contained"
+            color="error"
+            // onClick={onDeleteRow}
+            onClick={() => handleDeleteConfirmClick(_id)}
           >
-            <MenuItem
-              onClick={() => {
-                onViewRow();
-                popover.onClose();
-              }}
-            >
-              <Iconify icon="solar:eye-bold" />
-              View
-            </MenuItem>
-
-            <MenuItem onClick={() => handleEditClick(_id)}>
-              <Iconify icon="solar:pen-bold" />
-              Edit
-            </MenuItem>
-
-            <Divider sx={{ borderStyle: 'dashed' }} />
-
-            <MenuItem
-              onClick={() => {
-                confirm.onTrue();
-                popover.onClose();
-              }}
-              sx={{ color: 'error.main' }}
-            >
-              <Iconify icon="solar:trash-bin-trash-bold" />
-              Delete
-            </MenuItem>
-          </CustomPopover>
-
-          <ConfirmDialog
-            open={confirm.value}
-            onClose={confirm.onFalse}
-            title="Delete"
-            content="Are you sure want to delete?"
-            action={
-              <Button variant="contained" color="error" onClick={onDeleteRow}>
-                Delete
-              </Button>
-            }
-          />
-        </>
-      )}
+            Delete
+          </Button>
+        }
+      />
     </>
   );
 }

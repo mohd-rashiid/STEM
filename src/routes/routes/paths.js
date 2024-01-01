@@ -43,6 +43,7 @@ export const paths = {
     labModel: `${ROOTS.DASHBOARD}/labModel`,
 
     school: `${ROOTS.DASHBOARD}/school`,
+    schoolOld: `${ROOTS.DASHBOARD}/schoolOld`,
     school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
     school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
 
