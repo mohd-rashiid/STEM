@@ -6,15 +6,19 @@ import AuthGuard from 'src/auth/guard/auth-guard';
 import SimpleLayout from 'src/layouts/auth/simple';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import partnerBg from 'src/assets/other/partner.jpg';
+import schoolBg from 'src/assets/other/school.png';
+import picBg from 'src/assets/other/pic.png';
+
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-
+import CreatePassword from 'src/sections/auth/new-password-view'
 import { SplashScreen } from 'src/components/loading-screen';
 
 const NewPasswordPage = lazy(() => import('src/pages/auth/newPassword'));
 const ConfirmRole = lazy(() => import('src/pages/auth/confirmRole'));
 const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
+const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Sale/sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
@@ -93,7 +97,7 @@ const authRoutes = [
           },
           {
             path: 'school',
-            element: 'School',
+            element: <LoginPage />,
           },
         ],
       },
@@ -135,7 +139,7 @@ const authRoutes = [
       {
         path: 'partner-registration',
         element: (
-          <SimpleLayout image={partnerBg}>
+          <SimpleLayout name="Partner" image={partnerBg}>
             <PartnerRegistration />
           </SimpleLayout>
         ),
@@ -143,12 +147,17 @@ const authRoutes = [
       {
         path: 'school-registration',
         element: (
-          <SimpleLayout image={partnerBg}>
-            <PartnerRegistration />
+          <SimpleLayout name="School" image={picBg}>
+            <SchoolRegistration />
           </SimpleLayout>
         ),
       },
-
+      {
+        path: 'create-password/:id',
+        element: (
+        <CreatePassword/>
+        ),
+      },
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
     ],

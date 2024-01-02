@@ -7,6 +7,7 @@ import {
   deleteSchool,
   getSchoolDetails,
   updateSchoolDetails,
+  registerSchool,
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -25,6 +26,18 @@ export const schoolSlice = createSlice({
     },
   },
   extraReducers: {
+    [registerSchool.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerSchool.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.schoolDetails = action.payload;
+    },
+    [registerSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // create school details
     [createSchool.pending]: (state) => {
       state.loading = true;
