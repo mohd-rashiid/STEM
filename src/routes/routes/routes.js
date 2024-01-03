@@ -152,12 +152,12 @@ const authRoutes = [
           </SimpleLayout>
         ),
       },
-      {
-        path: 'create-password/:id',
-        element: (
-        <CreatePassword/>
-        ),
-      },
+      // {
+      //   path: 'create-password/:id',
+      //   element: (
+      //   <CreatePassword/>
+      //   ),
+      // },
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
     ],

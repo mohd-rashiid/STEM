@@ -43,7 +43,7 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import { getAllSchool } from 'src/server/api/school';
+import { getAllCourses } from 'src/server/api/Courses';
 
 // ----------------------------------------------------------------------
 
@@ -59,14 +59,12 @@ export default function EarningListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading,schoolList } = useSelector((state) => ({
+  const { loading, courseList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-   
-    schoolList: state.school.school,
-
+    courseList: state.Course.courses,
   }));
-  console.log(schoolList);
+  console.log(courseList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -89,12 +87,12 @@ export default function EarningListView() {
   const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = schoolList?.total;
+  const totalPage = courseList?.total;
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
-    { id: 'name', label: 'Name ' },
-    { id: 'email', label: 'Email' },
-    { id: 'lab_model', label: 'Lab Model', align: 'center' },
+    { id: 'title', label: 'Title ' },
+    { id: 'description', label: 'description' },
+    { id: 'updatedAt', label: 'Update', align: 'center' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -103,19 +101,19 @@ export default function EarningListView() {
     const credentials = {
       page: table.page + 1,
       limit: table.rowsPerPage,
-      search: searchText,
+      search: '',
       // partner: '',
       // sale_status: sort,
       // date: sortDate,
       sort,
       dispatch,
     };
-    dispatch(getAllSchool(credentials));
+    dispatch(getAllCourses(credentials));
   }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(schoolList?.schools);
-  }, [schoolList]);
+    setTableData(courseList?.courses);
+  }, [courseList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 

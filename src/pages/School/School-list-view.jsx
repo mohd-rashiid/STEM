@@ -88,12 +88,15 @@ export default function EarningListView() {
     to: '',
   });
   const [sort, setSort] = useState('all');
+  // lab model
+  const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolList?.total;
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
     { id: 'name', label: 'Name ' },
+    { id: 'phone', label: 'Phone ' },
     { id: 'email', label: 'Email' },
     { id: 'lab_model', label: 'Lab Model', align: 'center' },
   ];
@@ -105,14 +108,15 @@ export default function EarningListView() {
       page: table.page + 1,
       limit: table.rowsPerPage,
       search: '',
-      // partner: '',
+      lab_model: selectedLabModel,
+      partner: '',
       // sale_status: sort,
       // date: sortDate,
       sort,
       dispatch,
     };
     dispatch(getAllSchool(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch,selectedLabModel, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(schoolList?.schools);
@@ -201,7 +205,7 @@ export default function EarningListView() {
           ]}
           action={
             <Button
-            onClick={() => setOpenCreateSchoolDialog(true)}
+              onClick={() => setOpenCreateSchoolDialog(true)}
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
@@ -243,6 +247,8 @@ export default function EarningListView() {
           <SchoolTableToolbar
             filters={sort}
             isSearchAvailable={false}
+            selectedLabModel={selectedLabModel}
+            setSelectedLabModel={setSelectedLabModel}
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

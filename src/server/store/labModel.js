@@ -58,6 +58,7 @@ export const labModelSlice = createSlice({
       state.loading = false;
       state.labModel = action.payload;
       state.error = {};
+      
     },
     [getAllLabModel.rejected]: (state, action) => {
       state.loading = false;

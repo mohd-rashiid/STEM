@@ -64,17 +64,17 @@ export default function EarningListView() {
     saleList: state.sale.sale,
   }));
   console.log(saleList);
-  // const [saleStatus, setSaleStatus] = useState('');
+  const [type, setType] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
-  // console.log(saleStatus);
+  console.log(type);
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
   // };
 
   // Pass the selected values to the SecondModel as a prop
   // const propsForSecondModel = {
-  //   saleStatus,
+  //   type,
   //   selectedServices,
   // };
 
@@ -103,12 +103,13 @@ export default function EarningListView() {
       search: searchText,
       partner: '',
       sale_status: sort,
+      type:type,
       // date: sortDate,
       // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch,type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -228,8 +229,8 @@ export default function EarningListView() {
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable={false}
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
+            type={type}
+            setType={setType}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}

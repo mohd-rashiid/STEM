@@ -57,11 +57,11 @@ export const getAllSchool = createAsyncThunk(
   'school/list',
   async ({ page, search, dispatch, limit, partner, lab_model }) => {
     try {
-      const URL = `/school/admin/all?page=${page && page}&search=${search && search}&limit=${
+      const URL = `/school/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
       }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
 
-      const URL_DROPDOWN = `/school/admin/all`;
+      const URL_DROPDOWN = `/school/all`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);

@@ -1,33 +1,57 @@
 import PropTypes from 'prop-types';
-import { useCallback, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useCallback, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
+import Autocomplete from '@mui/material/Autocomplete';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
+import { Box, Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
+import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
 export default function EarningsTableToolbar({
   filters,
   onFilters,
+  setSelectedLabModelId,
+  selectedLabModelId,
   //
   isSearchAvailable,
   dateFilter,
   saleStatus,
   setSaleStatus,
+  selectedLabModel,
+  setSelectedLabModel,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
+  const { labModelList } = useSelector((state) => ({
+    loading: state.partner.loading,
 
+    labModelList: state.labModel.labModel,
+  }));
+  // LabModel
+  const [searchValue, setSearchValue] = useState('');
+
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedLabModel(newValue?.value || '');
+  };
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+
+    // You can also call the existing onSearchProp if needed
+    // if (onSearchProp) {
+    //   onSearchProp(event);
+    // }
+  };
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -35,37 +59,29 @@ export default function EarningsTableToolbar({
     [onFilters]
   );
 
-  console.log(saleStatus);
-  // const handleFilterService = useCallback(
-  //   (event) => {
-  //     onFilters(
-  //       'service',
-  //       typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value
-  //     );
-  //   },
-  //   [onFilters]
-  // );
+  console.log('Selected Lab Model:', selectedLabModel);
+  console.log('search Lab Model:', searchValue);
+  const optionLabModel = [
+    { label: 'All', value: '' },
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
 
-  // const handleFilterStartDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('startDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      limit: 10,
+      school:'',
+      dispatch,
 
-  // const handleFilterEndDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('endDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
-  // const statusOptions = [
-  //   { label: 'Pending', value: 'pending' },
-  //   { label: 'Approved', value: 'approved' },
-  // ];
-  // const handleSaleStatusChange = (event) => {
-  //   setSaleStatus(event.target.value);
-  // };
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchValue]);
+
   return (
     <>
       <Stack
@@ -81,30 +97,38 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {/* <FormControl
-          sx={{
-            flexShrink: 0,
-            width: { xs: 1, md: 180 },
-          }}
-        >
-          <InputLabel>Status</InputLabel>
-
-          <Select
-            multiple
-            value={[1, 2, 3]}
-            // onChange={handleFilterService}
-            input={<OutlinedInput label="Service" />}
-            renderValue={(selected) => selected.map((value) => value).join(', ')}
-            sx={{ textTransform: 'capitalize' }}
-          >
-            {[1, 2, 3].map((option) => (
-              <MenuItem key={option} value={option}>
-                <Checkbox disableRipple size="small" checked={filters.includes(option)} />
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-          </FormControl> */}
+        <Autocomplete
+          id="country-select-demo"
+          sx={{ width: 300 }}
+          options={optionLabModel}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          // onChange={(_, newValue) => setSelectedLabModel(newValue?.value || '')}
+          onChange={handleAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {/* <img
+            loading="lazy"
+            width="20"
+            srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
+            src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
+            alt=""
+          /> */}
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Choose a Lab Model"
+              onChange={handleTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password', // disable autocomplete and autofill
+              }}
+            />
+          )}
+        />
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -247,4 +271,8 @@ EarningsTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   saleStatus: PropTypes.any,
   setSaleStatus: PropTypes.any,
+  setSelectedLabModelId: PropTypes.any,
+  selectedLabModelId: PropTypes.any,
+  setSelectedLabModel: PropTypes.any,
+  selectedLabModel: PropTypes.any,
 };

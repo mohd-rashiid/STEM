@@ -20,8 +20,8 @@ export default function EarningsTableToolbar({
   //
   isSearchAvailable,
   dateFilter,
-  saleStatus,
-  setSaleStatus,
+  type,
+  setType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -35,7 +35,7 @@ export default function EarningsTableToolbar({
     [onFilters]
   );
 
-  console.log(saleStatus);
+  console.log(type);
   // const handleFilterService = useCallback(
   //   (event) => {
   //     onFilters(
@@ -59,13 +59,15 @@ export default function EarningsTableToolbar({
   //   },
   //   [onFilters]
   // );
-  // const statusOptions = [
-  //   { label: 'Pending', value: 'pending' },
-  //   { label: 'Approved', value: 'approved' },
-  // ];
-  // const handleSaleStatusChange = (event) => {
-  //   setSaleStatus(event.target.value);
-  // };
+  const statusOptions = [
+    { label: 'SCHOOL', value: 'school' },
+    { label: 'COURSE', value: 'course' },
+    { label: 'PRODUCT', value: 'product' },
+    { label: 'OTHER', value: 'other' },
+  ];
+  const handleTypeChange = (event) => {
+    setType(event.target.value);
+  };
   return (
     <>
       <Stack
@@ -105,19 +107,21 @@ export default function EarningsTableToolbar({
             ))}
           </Select>
           </FormControl> */}
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
+        <FormControl
+          sx={{
+            flexShrink: 0,
+            width: { xs: 1, md: 180 },
+          }}
+        >
+          <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
+          <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>
-             
                 {option.label}
               </MenuItem>
             ))}
-          </Select> */}
-        {/* </FormControl> */}
+          </Select>
+        </FormControl>
         {/* <DatePicker
           label="Start date"
           value={filters.startDate}
@@ -245,6 +249,6 @@ EarningsTableToolbar.propTypes = {
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
+  type: PropTypes.any,
+  setType: PropTypes.any,
 };
