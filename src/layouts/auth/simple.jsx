@@ -14,7 +14,7 @@ import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 
-export default function SimpleLayout({ children, image }) {
+export default function SimpleLayout({ children, image,name }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -65,7 +65,7 @@ export default function SimpleLayout({ children, image }) {
       }}
     >
       <Stack>
-        <Typography variant="h4">Register as a Partner</Typography>
+        <Typography variant="h4">Register as a {name}</Typography>
         <Typography variant="h6">India‘s biggest STEM provider solutions</Typography>
         <Typography variant="body2" color="orange">
           Powered by {CLIENT_NAME}
@@ -107,4 +107,5 @@ export default function SimpleLayout({ children, image }) {
 SimpleLayout.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
+  name:PropTypes.string,
 };

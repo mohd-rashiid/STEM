@@ -5,8 +5,9 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
+// eslint-disable-next-line import/no-unresolved
 import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
-
+import DashboardSchoolApp from 'src/pages/Dashboard/DashboardSchoolApp';
 import { LoadingScreen } from 'src/components/loading-screen';
 
 import { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes } from './routes';
@@ -25,7 +26,7 @@ export default function Router() {
       case 'partner':
         return 'Partner Dashboard';
       case 'school_user':
-        return 'school dashboard';
+        return <DashboardSchoolApp />;
       default:
         return '';
     }

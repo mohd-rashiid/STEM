@@ -3,6 +3,26 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
+export const registerSchool = createAsyncThunk(
+  'school/register',
+  async ({ state, reset, enqueueSnackbar, openDialog }) => {
+    try {
+      const URL = `/school/register`;
+      const response = await post(URL, state);
+      if (response) {
+        enqueueSnackbar('School Registration Form Submitted Successfully!');
+        reset();
+        openDialog();
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const createSchool = createAsyncThunk(
   'school/create',
   async ({ state, dispatch, handleClose, handleClear }) => {
