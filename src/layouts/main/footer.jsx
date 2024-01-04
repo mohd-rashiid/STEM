@@ -104,8 +104,8 @@ export default function Footer() {
                 mx: { xs: 'auto', md: 'unset' },
               }}
             >
-              The starting point for your next project with Minimal UI Kit, built on the newest
-              version of Material-UI ©, ready to be customized to your style.
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Non recusandae earum nulla
+              totam neque, ullam magni, modi quisquam dignissimos eius nam vitae in? Odit culpa
             </Typography>
 
             <Stack

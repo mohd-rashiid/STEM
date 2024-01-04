@@ -4,7 +4,7 @@ import { LoginView } from 'src/sections/auth';
 
 // ----------------------------------------------------------------------
 
-export default function LoginPage() {
+export default function LoginAdminPage() {
   return (
     <>
       <MetaHelmet title="Login" />

@@ -66,13 +66,12 @@ export default function LoginView() {
     <Stack spacing={2} sx={{ mb: 5 }}>
       <Typography variant="h4">Sign in to {CLIENT_NAME}</Typography>
 
-      {/* <Stack direction="row" spacing={0.5}>
-        <Typography variant="body2">New user?</Typography>
-
-        <Link component={RouterLink} href='/auth/register' variant="subtitle2">
+      <Stack direction="row" spacing={0.5}>
+        {/* <Typography variant="body2">Continue as a Administrator</Typography> */}
+        {/* <Link component={RouterLink} href="/auth/register" variant="subtitle2">
           Create an account
-        </Link>
-      </Stack> */}
+        </Link> */}
+      </Stack>
     </Stack>
   );
 

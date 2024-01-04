@@ -1,7 +1,7 @@
-import ContactHero from '../contact-hero';
+import LandingHero from '../landing-hero';
 
 // ----------------------------------------------------------------------
 
 export default function LandingView() {
-  return <ContactHero />;
+  return <LandingHero />;
 }

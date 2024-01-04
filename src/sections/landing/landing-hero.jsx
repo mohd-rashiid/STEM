@@ -2,44 +2,71 @@ import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
+import { Fab } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
+import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
+
 import { bgGradient } from 'src/theme/css';
 
-import { varFade, MotionContainer } from 'src/components/animate';
+import { varFade, varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
-const CONTACTS = [
+const REGISTER_DATA = [
   {
-    country: 'Bali',
-    address: '508 Bridle Avenue Newnan, GA 30263',
-    phoneNumber: '(239) 555-0108',
+    title: 'Register as Partner',
+    description: 'India‘s biggest STEM provider solutions Powered by STEM-Xpert',
+    buttons: [
+      {
+        link: paths.auth.partner_registration,
+        text: 'Register as Partner',
+        theme: 'warning',
+      },
+      {
+        link: paths.auth.login_partner,
+        text: 'Partner Login',
+        theme: 'success',
+      },
+    ],
   },
   {
-    country: 'London',
-    address: '508 Bridle Avenue Newnan, GA 30263',
-    phoneNumber: '(319) 555-0115',
+    title: 'Register as a School',
+    description: 'Register your educational institution with our STEM system.',
+    buttons: [
+      {
+        link: paths.auth.school_registration,
+        text: 'Register as School',
+        theme: 'warning',
+      },
+      {
+        link: paths.auth.login_school,
+        text: 'School Login',
+        theme: 'success',
+      },
+    ],
   },
-  {
-    country: 'Prague',
-    address: '508 Bridle Avenue Newnan, GA 30263',
-    phoneNumber: '(252) 555-0126',
-  },
-  {
-    country: 'Moscow',
-    address: '508 Bridle',
-    phoneNumber: '(307) 555-0133',
-  },
+  // {
+  //   title: 'Prague',
+  //   description: '508 Bridle Avenue Newnan, GA 30263',
+  //   phoneNumber: '(252) 555-0126',
+  // },
+  // {
+  //   title: 'Moscow',
+  //   description: '508 Bridle',
+  //   phoneNumber: '(307) 555-0133',
+  // },
 ];
 
 // ----------------------------------------------------------------------
 
-export default function ContactHero() {
+export default function LandingHero() {
   const theme = useTheme();
+  const route = useRouter();
 
   return (
     <Box
@@ -62,13 +89,18 @@ export default function ContactHero() {
             textAlign: { xs: 'center', md: 'unset' },
           }}
         >
-          <TextAnimate text="Where" sx={{ color: 'primary.main' }} variants={varFade().inRight} />
+          <TextAnimate
+            text="STEM-XPERT"
+            sx={{ color: 'primary.main' }}
+            variants={varFade().inRight}
+          />
           <br />
 
           <Stack spacing={2} display="inline-flex" direction="row" sx={{ color: 'common.white' }}>
             <TextAnimate text="to" />
-            <TextAnimate text="find" />
-            <TextAnimate text="us?" />
+            <TextAnimate text="join" />
+            <TextAnimate text="our" />
+            <TextAnimate text="team" />
           </Stack>
 
           <Stack
@@ -77,19 +109,38 @@ export default function ContactHero() {
             direction={{ xs: 'column', md: 'row' }}
             sx={{ mt: 5, color: 'common.white' }}
           >
-            {CONTACTS.map((contact) => (
-              <Stack key={contact.country} sx={{ maxWidth: 180 }}>
+            {REGISTER_DATA.map((contact) => (
+              <Stack key={contact.title} sx={{ maxWidth: 250 }}>
                 <m.div variants={varFade().in}>
                   <Typography variant="h6" gutterBottom>
-                    {contact.country}
+                    {contact.title}
                   </Typography>
                 </m.div>
 
                 <m.div variants={varFade().inRight}>
                   <Typography variant="body2" sx={{ opacity: 0.8 }}>
-                    {contact.address}
+                    {contact.description}
                   </Typography>
                 </m.div>
+                {contact?.buttons?.map((item, key) => (
+                  <m.div
+                    key={key}
+                    variants={varBounce().inLeft}
+                    transition={{
+                      mass: 400,
+                      stiffness: 400,
+                    }}
+                  >
+                    <Fab
+                      sx={{ mt: 3, mr: 3 }}
+                      onClick={() => route.push(item.link)}
+                      color={item.theme}
+                      variant="extended"
+                    >
+                      {item?.text}
+                    </Fab>
+                  </m.div>
+                ))}
               </Stack>
             ))}
           </Stack>

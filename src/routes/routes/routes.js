@@ -2,18 +2,18 @@ import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
 import MainLayout from 'src/layouts/main';
+import picBg from 'src/assets/other/pic.png';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import SimpleLayout from 'src/layouts/auth/simple';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import partnerBg from 'src/assets/other/partner.jpg';
-import schoolBg from 'src/assets/other/school.png';
-import picBg from 'src/assets/other/pic.png';
-
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-import CreatePassword from 'src/sections/auth/new-password-view'
+
 import { SplashScreen } from 'src/components/loading-screen';
+
+import CreatePassword from 'src/sections/auth/new-password-view';
 
 const NewPasswordPage = lazy(() => import('src/pages/auth/newPassword'));
 const ConfirmRole = lazy(() => import('src/pages/auth/confirmRole'));
@@ -81,23 +81,31 @@ const authRoutes = [
     children: [
       {
         path: 'login',
-        element: (
-          <AuthClassicLayout>
-            <Outlet />
-          </AuthClassicLayout>
-        ),
+        element: <Outlet />,
         children: [
           {
             path: 'admin',
-            element: <LoginPage />,
+            element: (
+              <AuthClassicLayout image="" title="Authenticate as an administrator" userRole="admin">
+                <LoginPage />
+              </AuthClassicLayout>
+            ),
           },
           {
             path: 'partner',
-            element: 'Partner',
+            element: (
+              <AuthClassicLayout title="Authenticate as an partner" userRole="partner">
+                <LoginPage />
+              </AuthClassicLayout>
+            ),
           },
           {
             path: 'school',
-            element: <LoginPage />,
+            element: (
+              <AuthClassicLayout title="Authenticate as an school admin" userRole="school">
+                <LoginPage />
+              </AuthClassicLayout>
+            ),
           },
         ],
       },
@@ -152,12 +160,10 @@ const authRoutes = [
           </SimpleLayout>
         ),
       },
-      // {
-      //   path: 'create-password/:id',
-      //   element: (
-      //   <CreatePassword/>
-      //   ),
-      // },
+      {
+        path: 'create-password/:id',
+        element: <CreatePassword />,
+      },
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
     ],

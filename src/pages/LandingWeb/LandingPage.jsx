@@ -1,6 +1,6 @@
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
-import { ContactView } from 'src/sections/landing/view';
+import { LandingView } from 'src/sections/landing/view';
 
 // ----------------------------------------------------------------------
 
@@ -9,7 +9,7 @@ export default function LandingPage() {
     <>
       <MetaHelmet title="Landing" />
 
-      <ContactView />
+      <LandingView />
     </>
   );
 }

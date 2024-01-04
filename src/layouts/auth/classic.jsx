@@ -13,7 +13,7 @@ import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 
-export default function AuthClassicLayout({ children, image, title }) {
+export default function AuthClassicLayout({ children, image, title, role }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -99,4 +99,5 @@ AuthClassicLayout.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
   title: PropTypes.string,
+  role: PropTypes.string,
 };
