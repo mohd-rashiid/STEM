@@ -1,16 +1,27 @@
 import PropTypes from 'prop-types';
-import { useCallback, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useEffect, useState } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
+import {
+  Autocomplete,
+  Box,
+  Checkbox,
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  Select,
+} from '@mui/material';
+
+import { getAllSchool } from 'src/server/api/school';
+import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -22,20 +33,59 @@ export default function EarningsTableToolbar({
   dateFilter,
   saleStatus,
   setSaleStatus,
+  selectedSchool,
+  setSelectedSchool,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
-
+  // LabModel
+  const [searchValue, setSearchValue] = useState('');
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
     },
     [onFilters]
   );
+  console.log(onFilters);
+  const { schoolList } = useSelector((state) => ({
+    loading: state.school.loading,
 
-  console.log(saleStatus);
+    schoolList: state.school.school,
+  }));
+
+  const optionSchool = [
+    { label: 'All', value: '' },
+    ...(schoolList?.schools || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedSchool(newValue?.value || '');
+  };
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+
+    // You can also call the existing onSearchProp if needed
+    // if (onSearchProp) {
+    //   onSearchProp(event);
+    // }
+  };
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      limit: 10,
+      partner: '',
+      lab_model: '',
+      dispatch,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllSchool(credentials));
+  }, [dispatch, searchValue]);
+
   // const handleFilterService = useCallback(
   //   (event) => {
   //     onFilters(
@@ -81,6 +131,33 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
+        <Stack lg={3}>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: 300 }}
+            options={optionSchool}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedSchool(newValue?.value || '')}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Choose a School"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+        </Stack>
         {/* <FormControl
           sx={{
             flexShrink: 0,
@@ -147,7 +224,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row">
+        <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -181,7 +258,14 @@ export default function EarningsTableToolbar({
         </Stack>
 
         {isSearchAvailable && (
-          <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+          <Stack
+            lg={3}
+            direction="row"
+            alignItems="center"
+            spacing={2}
+            flexGrow={1}
+            sx={{ width: 1 }}
+          >
             <TextField
               fullWidth
               value={filters.name}
@@ -247,4 +331,6 @@ EarningsTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   saleStatus: PropTypes.any,
   setSaleStatus: PropTypes.any,
+  setSelectedSchool: PropTypes.any,
+  selectedSchool: PropTypes.any,
 };

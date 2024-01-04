@@ -20,12 +20,12 @@ export const createSale = createAsyncThunk(
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
-  }
+  } 
 );
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, dispatch, limit, partner, sale_status,type }) => {
+  async ({ page, search, limit, partner, sale_status,type,dispatch }) => {
     try {
       const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit

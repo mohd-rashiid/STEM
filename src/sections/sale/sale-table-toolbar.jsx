@@ -107,21 +107,23 @@ export default function EarningsTableToolbar({
             ))}
           </Select>
           </FormControl> */}
-        <FormControl
-          sx={{
-            flexShrink: 0,
-            width: { xs: 1, md: 180 },
-          }}
-        >
-          <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
-          <Select value={type} onChange={handleTypeChange}>
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <Stack lg={3} sx={{width:'100%'}}>
+          <FormControl
+          // sx={{
+          //   flexShrink: 0,
+          //   width: { xs: 1, md: '100%'},
+          // }}
+          >
+            <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
+            <Select value={type} onChange={handleTypeChange}>
+              {statusOptions.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Stack>
         {/* <DatePicker
           label="Start date"
           value={filters.startDate}
@@ -151,7 +153,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row">
+        <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -185,12 +187,19 @@ export default function EarningsTableToolbar({
         </Stack>
 
         {isSearchAvailable && (
-          <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={2}
+            flexGrow={1}
+            sx={{ width: 1 }}
+            lg={3}
+          >
             <TextField
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search .."
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

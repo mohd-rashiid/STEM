@@ -74,9 +74,8 @@ export default function EarningsTableToolbar({
       page: 1,
       search: searchValue,
       limit: 10,
-      school:'',
+      school: '',
       dispatch,
-
     };
     console.log('Credentials:', credentials);
     dispatch(getAllLabModel(credentials));
@@ -97,38 +96,40 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Autocomplete
-          id="country-select-demo"
-          sx={{ width: 300 }}
-          options={optionLabModel}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          // onChange={(_, newValue) => setSelectedLabModel(newValue?.value || '')}
-          onChange={handleAutocompleteChange}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {/* <img
+        <Stack lg={3}>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: 300 }}
+            options={optionLabModel}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedLabModel(newValue?.value || '')}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {/* <img
             loading="lazy"
             width="20"
             srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
             src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
             alt=""
           /> */}
-              {option.label}
-            </Box>
-          )}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Choose a Lab Model"
-              onChange={handleTextFieldChange}
-              inputProps={{
-                ...params.inputProps,
-                autoComplete: 'new-password', // disable autocomplete and autofill
-              }}
-            />
-          )}
-        />
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Choose a Lab Model"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+        </Stack>
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -171,7 +172,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row">
+        <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -205,7 +206,14 @@ export default function EarningsTableToolbar({
         </Stack>
 
         {isSearchAvailable && (
-          <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={2}
+            flexGrow={1}
+            sx={{ width: '100%' }}
+            lg={3}
+          >
             <TextField
               fullWidth
               value={filters.name}

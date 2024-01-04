@@ -106,17 +106,17 @@ export default function EarningListView() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
+      search: searchText || '',
       limit: table.rowsPerPage,
-      search: '',
-      lab_model: selectedLabModel,
       partner: '',
+      lab_model: selectedLabModel,
       // sale_status: sort,
       // date: sortDate,
-      sort,
+      // sort,
       dispatch,
     };
     dispatch(getAllSchool(credentials));
-  }, [dispatch,selectedLabModel, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, selectedLabModel, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(schoolList?.schools);
@@ -218,7 +218,7 @@ export default function EarningListView() {
         />
 
         <Card>
-          <Tabs
+          {/* <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -238,15 +238,15 @@ export default function EarningListView() {
                     color={tab.color}
                   >
                     {tab.count}
-                  </Label>
+                  </Label> 
                 }
               />
             ))}
-          </Tabs>
+          </Tabs> */}
 
           <SchoolTableToolbar
             filters={sort}
-            isSearchAvailable={false}
+            isSearchAvailable={true}
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             // saleStatus={saleStatus}

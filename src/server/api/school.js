@@ -55,7 +55,7 @@ export const createSchool = createAsyncThunk(
 
 export const getAllSchool = createAsyncThunk(
   'school/list',
-  async ({ page, search, dispatch, limit, partner, lab_model }) => {
+  async ({ page, search, limit, partner, lab_model,dispatch }) => {
     try {
       const URL = `/school/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit

@@ -99,17 +99,17 @@ export default function EarningListView() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
+      search: searchText || '',
       limit: table.rowsPerPage,
-      search: searchText,
       partner: '',
       sale_status: sort,
-      type:type,
+      type: type,
       // date: sortDate,
       // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch,type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -228,7 +228,7 @@ export default function EarningListView() {
 
           <SaleTableToolbar
             filters={sort}
-            isSearchAvailable={false}
+            isSearchAvailable={true}
             type={type}
             setType={setType}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

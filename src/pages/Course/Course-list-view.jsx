@@ -58,6 +58,8 @@ export default function EarningListView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
+  // lab model
+  const [selectedSchool, setSelectedSchool] = useState('');
 
   const { loading, courseList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -97,11 +99,14 @@ export default function EarningListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
+  console.log(searchText);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       limit: table.rowsPerPage,
-      search: '',
+      search: searchText || '',
+      school: selectedSchool,
+
       // partner: '',
       // sale_status: sort,
       // date: sortDate,
@@ -109,7 +114,7 @@ export default function EarningListView() {
       dispatch,
     };
     dispatch(getAllCourses(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, selectedSchool, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(courseList?.courses);
@@ -200,7 +205,7 @@ export default function EarningListView() {
         />
 
         <Card>
-          <Tabs
+          {/* <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -224,11 +229,13 @@ export default function EarningListView() {
                 }
               />
             ))}
-          </Tabs>
+          </Tabs> */}
 
           <CourseTableToolbar
             filters={sort}
-            isSearchAvailable={false}
+            isSearchAvailable={true}
+            selectedSchool={selectedSchool}
+            setSelectedSchool={setSelectedSchool}
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

@@ -124,7 +124,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row">
+        <Stack flexDirection="row" lg={6} sx={{ width: '100%' }}>
           <TextField
             name="date"
             label="From Date"
@@ -158,7 +158,14 @@ export default function EarningsTableToolbar({
         </Stack>
 
         {isSearchAvailable && (
-          <Stack direction="row" alignItems="center" spacing={2} flexGrow={1} sx={{ width: 1 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={2}
+            flexGrow={1}
+            sx={{ width: 1 }}
+            lg={6}
+          >
             <TextField
               fullWidth
               value={filters.name}
