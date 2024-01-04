@@ -18,6 +18,9 @@ import { useMockedUser } from 'src/hooks/use-mocked-user';
 
 import { varHover } from 'src/components/animate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { useEffect } from 'react';
+import { getAuthenticatedUserApi } from 'src/server/api/auth';
+import { useDispatch, useSelector } from 'react-redux';
 
 // ----------------------------------------------------------------------
 
@@ -40,12 +43,14 @@ const OPTIONS = [
 
 export default function AccountPopover() {
   const router = useRouter();
+  const dispatch = useDispatch();
   const navigate = useNavigate();
-  // const { account } = useSelector((state) => ({
-  //   account: state.auth.user,
-  // }));
+  const { account } = useSelector((state) => ({
+    account: state.auth.user,
+  }));
 
   const { user } = useMockedUser();
+  console.log(account);
 
   const popover = usePopover();
 
@@ -53,6 +58,20 @@ export default function AccountPopover() {
     popover.onClose();
     navigate(paths.auth.logout);
   };
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     dispatch,
+  //   };
+
+  //   dispatch(getAuthenticatedUserApi(credentials));
+  // }, []);
+  // useEffect(() => {
+  //   const credentials = {
+  //     dispatch,
+  //   };
+  //   dispatch(getAuthenticatedUserApi(credentials));
+  // }, [dispatch]);
 
   const logout = () => {
     popover.onClose();

@@ -41,6 +41,7 @@ const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
+const PartnerSchoolPage= lazy(() => import('src/pages/School/partnerSchool'));
 
 const publicRoutes = [
   {
@@ -227,8 +228,8 @@ const partnerRoutes = [
     element: <EarningPage />,
   },
   {
-    path: 'school',
-    element: <SchoolPage />,
+    path: 'partner-school',
+    element: <PartnerSchoolPage />,
   },
   {
     path: 'course',

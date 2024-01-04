@@ -86,7 +86,7 @@ const partnerSideBarData = [
         path: `user`,
         icon: icon('ic_user'),
         children: [
-          { title: 'school', path: paths.dashboard.school },
+          { title: 'school', path: paths.dashboard.partner_school },
           { title: 'course', path: paths.dashboard.course },
           { title: 'kit', path: paths.dashboard.kit },
         ],

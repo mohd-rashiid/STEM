@@ -88,7 +88,7 @@ export const registerApi = createAsyncThunk(
       if (response) {
         dispatch(activeSnack({ type: 'success', message: response.message }));
         navigate(paths.auth.login, { replace: true });
-        return response?.user; 
+        return response?.user;
       }
 
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -99,7 +99,20 @@ export const registerApi = createAsyncThunk(
   }
 );
 
-export const getAuthenticatedUserApi = createAsyncThunk('auth/profile', async (dispatch) => {
+// export const getAuthenticatedUserApi = createAsyncThunk('user', async () => {
+//   try {
+//     const response = await get('/user');
+//     // if (response) {
+//     return response;
+//     // }
+//     // return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+//   } catch (error) {
+//     // dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+//     throw error?.response?.data?.message;
+//   }
+// });
+
+export const getAuthenticatedUserApi = createAsyncThunk('user', async ({ dispatch }) => {
   try {
     const response = await get('/user');
     if (response) {

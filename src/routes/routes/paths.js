@@ -48,6 +48,7 @@ export const paths = {
     schoolOld: `${ROOTS.DASHBOARD}/schoolOld`,
     school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
     school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
+    partner_school: `${ROOTS.DASHBOARD}/partner-school`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,
