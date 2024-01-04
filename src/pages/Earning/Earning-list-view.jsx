@@ -80,9 +80,9 @@ export default function EarningListView() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      // search: searchText,
-      date: sortDate,
       sort,
+      date: sortDate,
+      search: searchText || '',
       limit: table.rowsPerPage,
       dispatch,
     };
@@ -206,7 +206,7 @@ export default function EarningListView() {
 
           <EarningsTableToolbar
             filters={sort}
-            isSearchAvailable={false}
+            isSearchAvailable
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}

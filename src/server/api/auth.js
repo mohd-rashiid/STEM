@@ -88,7 +88,7 @@ export const registerApi = createAsyncThunk(
       if (response) {
         dispatch(activeSnack({ type: 'success', message: response.message }));
         navigate(paths.auth.login, { replace: true });
-        return response?.user;
+        return response?.user; 
       }
 
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

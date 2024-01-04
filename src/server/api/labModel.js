@@ -25,15 +25,11 @@ export const createLabModel = createAsyncThunk(
 
 export const getAllLabModel = createAsyncThunk(
   'lab-model/list',
-  async ({ page, search, dispatch, limit, school }) => {
+  async ({ page, search, limit, school,dispatch }) => {
     try {
-      const URL = `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
+      const response = await get(`/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&school=${school || ''}`;
-
-      const URL_DROPDOWN = `/lab-model/admin/all`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      }&school=${school || ''}`);
       console.log(response);
       if (response) {
         return {

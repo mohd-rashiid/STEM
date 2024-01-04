@@ -38,7 +38,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { createdAt, name, email, lab_model, partner, _id } = row;
+  const { createdAt, title, description, updatedAt, partner, _id } = row;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -104,7 +104,7 @@ export default function EarningTableRow({
 
           <TableCell>
             <ListItemText
-              primary={name}
+              primary={title}
               // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
@@ -127,26 +127,37 @@ export default function EarningTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell align="center">{email}</TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {lab_model?.name}
-            </Typography>
+          <TableCell>
+            <ListItemText
+              primary={description}
+              // secondary={total_price}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+
+          <TableCell>
+            <ListItemText
+              primary={fDate(updatedAt)}
+              secondary={fTime(updatedAt)}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
           </TableCell>
           {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-
-              <TableCell align="right" sx={{ px: 1 }}>
+            <TableCell align="right" sx={{ px: 1 }}>
                 <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
                   <Iconify icon="eva:more-vertical-fill" />
                 </IconButton>
               </TableCell>
-            </>
           )}
         </TableRow>
       )}
