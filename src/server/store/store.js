@@ -21,6 +21,7 @@ import schoolClassReducer from './schoolClass';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
 import partnerCommissionReducer from './partnerCommission';
+import addressReducer from './address';
 
 export default configureStore({
   reducer: {
@@ -45,5 +46,6 @@ export default configureStore({
     schoolCourse: schoolCourseReducer,
     schoolDivision: schoolDivisionReducer,
     earning: earningReducer,
+    address:addressReducer,
   },
 });

@@ -18,18 +18,22 @@ import Iconify from 'src/components/iconify';
 import { varFade, MotionViewport } from 'src/components/animate';
 import { paths } from 'src/routes/routes/paths';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import CopyToClipboard from 'react-copy-to-clipboard';
+import school1 from 'src/assets/other/school1.jpg';
+import school2 from 'src/assets/other/school2.jpg';
 // ----------------------------------------------------------------------
 
 export const SKILLS = [...Array(3)].map((_, index) => ({
   label: ['Development', 'Design', 'Marketing'][index],
   value: [20, 40, 60][index],
 }));
-
+import { useSnackbar } from 'notistack';
 // ----------------------------------------------------------------------
 
 export default function PartnerSchoolWhat() {
   const theme = useTheme();
-
+  const { enqueueSnackbar } = useSnackbar();
   const mdUp = useResponsive('up', 'md');
 
   const lightMode = theme.palette.mode === 'light';
@@ -38,6 +42,11 @@ export default function PartnerSchoolWhat() {
     lightMode ? theme.palette.grey[500] : theme.palette.common.black,
     0.24
   )}`;
+  const handleCopy = () => {
+    // You can add any additional logic here when the link is copied
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
 
   return (
     <Container
@@ -54,7 +63,7 @@ export default function PartnerSchoolWhat() {
               <m.div variants={varFade().inUp}>
                 <Image
                   alt="our office 2"
-                  src="/assets/images/about/what_2.png"
+                  src={school2}
                   ratio="1/1"
                   sx={{ borderRadius: 3, boxShadow: shadow }}
                 />
@@ -65,7 +74,7 @@ export default function PartnerSchoolWhat() {
               <m.div variants={varFade().inUp}>
                 <Image
                   alt="our office 1"
-                  src="/assets/images/about/what_1.png"
+                  src={school1}
                   ratio="3/4"
                   sx={{ borderRadius: 3, boxShadow: shadow }}
                 />
@@ -131,7 +140,7 @@ export default function PartnerSchoolWhat() {
             >
               Register Now
             </Button>
-            <Button
+            {/* <Button
               component={Link}
               to={`${paths.auth.school_registration}?ref='12344`}
               variant="outlined"
@@ -140,7 +149,20 @@ export default function PartnerSchoolWhat() {
               endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
             >
               Copy Link
-            </Button>
+            </Button> */}
+            <CopyToClipboard
+              text={`${paths.auth.school_registration}?ref='12344`}
+              onCopy={handleCopy}
+            >
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="large"
+                endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
+              >
+                Copy Link
+              </Button>
+            </CopyToClipboard>
           </m.div>
         </Grid>
       </Grid>

@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
-import { useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
+import { useMemo, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -18,9 +18,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { registerSchool } from 'src/server/api/school';
+import { getAllDistrict, getAllState } from 'src/server/api/address';
+import { getAllCountries } from 'src/server/api/country';
 
 import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFAutocomplete, RHFTextField } from 'src/components/hook-form';
+import { Autocomplete, Box, TextField } from '@mui/material';
+import { useState } from 'react';
+import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
@@ -29,23 +34,30 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
 
-  const { error, loading, labModelList } = useSelector((state) => ({
+  const { error, loading, countryList, districtList, stateList } = useSelector((state) => ({
     error: state.partner.error,
     loading: state.partner.loading,
+    countryList: state.country.country,
     labModelList: state.labModel.labModel,
+    stateList: state.address.state,
+    districtList: state.address.district,
   }));
+  console.log(stateList);
+  // country
+  const [selectedCountry, setSelectedCountry] = useState('');
+  const [searchValue, setSearchValue] = useState('');
+  // state
+  const [selectedState, setSelectedState] = useState('');
+  const [searchValueState, setSearchValueSate] = useState('');
+
+  // district
+  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string(),
     email: Yup.string().email().required('Email is required'),
-
-    lab_model: Yup.object().shape({
-      value: Yup.string(),
-      label: Yup.string(),
-    }),
-    installation_date: Yup.string(),
-    partner_code: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
@@ -61,13 +73,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
       name: '',
       phone: '',
       email: '',
-
-      lab_model: {
-        value: '',
-        label: '',
-      },
-      installation_date: '',
-      partner_code: '',
       address: {
         address_line1: '',
         address_line2: '',
@@ -97,7 +102,12 @@ export default function SchoolRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
-        lab_model: data.lab_model.value,
+        address: {
+          ...data?.address,
+          country: selectedCountry,
+          state: selectedState,
+          district: selectedDistrict,
+        },
       },
       reset,
       enqueueSnackbar,
@@ -186,106 +196,84 @@ export default function SchoolRegistrationForm({ openDialog }) {
       </Grid>
     </>
   );
+  console.log('Selected Lab Model:', selectedCountry);
+  console.log('search Lab Model:', searchValue);
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: '',
-  //     search: '',
-  //     limit: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getAllPartner(credentials));
-  // }, [dispatch]);
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      dispatch,
+      limit: 10,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchValue]);
 
-  // const PARTNER_OPTIONS = partnersList?.partners?.map((item) => ({
-  //   value: item?._id,
-  //   label: item?.name,
-  // }));
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: '',
-  //     search: '',
-  //     limit: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getAllLabModel(credentials));
-  // }, [dispatch]);
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedCountry(newValue?.value || '');
+  };
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+  };
 
-  // const Lab_Model_OPTIONS = labModelList?.labModels?.map((item) => ({
-  //   value: item?._id,
-  //   label: item?.title,
-  // }));
-
-  // const renderPartner = (
-  //   <>
-  //     {mdUp && (
-  //       <Grid md={4}>
-  //         <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-  //           School Lab Model
-  //         </Typography>
-  //         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-  //           Discover our cutting-edge school lab, enhancing student learning experiences
-  //         </Typography>
-  //         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-  //           Passionate about STEM? Dive into the future with our school lab, igniting curiosity for
-  //           innovative education
-  //         </Typography>
-  //       </Grid>
-  //     )}
-
-  //     <Grid xs={12} md={8}>
-  //       <Card>
-  //         {!mdUp && <CardHeader title="Properties" />}
-
-  //         <Stack spacing={3} sx={{ p: 3 }}>
-  //           {/* <RHFAutocomplete
-  //             name="partner"
-  //             label="Partner"
-  //             options={PARTNER_OPTIONS || []}
-  //             getOptionLabel={(option) => option.label}
-  //             isOptionEqualToValue={(option, value) => option.value === value.value}
-  //             renderOption={(props, option) => (
-  //               <li {...props} key={option.value} id={option.value}>
-  //                 {option.label}
-  //               </li>
-  //             )}
-  //             placeholder="select country"
-  //           /> */}
-  //           <RHFAutocomplete
-  //             name="lab_model"
-  //             label="Lab Model"
-  //             options={Lab_Model_OPTIONS || []}
-  //             getOptionLabel={(option) => option.label}
-  //             isOptionEqualToValue={(option, value) => option.value === value.value}
-  //             renderOption={(props, option) => (
-  //               <li {...props} key={option.value} id={option.value}>
-  //                 {option.label}
-  //               </li>
-  //             )}
-  //             placeholder="select Lab Model"
-  //           />
-
-  //           <Stack spacing={1.5}>
-  //             <Typography variant="subtitle2">Installation Date</Typography>
-  //             <RHFTextField
-  //               name="installation_date"
-  //               placeholder="10-12-2024"
-  //               type="date"
-  //               InputProps={{
-  //                 startAdornment: (
-  //                   <InputAdornment position="start">
-  //                     {/* <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}></Box> */}
-  //                   </InputAdornment>
-  //                 ),
-  //               }}
-  //             />
-  //           </Stack>
-  //         </Stack>
-  //       </Card>
-  //     </Grid>
-  //   </>
-  // );
-
+  // state
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueState,
+      limit: 10,
+      dispatch,
+      countryId: selectedCountry,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllState(credentials));
+  }, [dispatch, searchValueState, selectedCountry]);
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedState(newValue?.value || '');
+  };
+  const handleTextFieldChangeState = (event) => {
+    setSearchValueSate(event.target.value);
+  };
+  const optionState = [
+    { label: 'All', value: '' },
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: 10,
+      dispatch,
+      stateId: selectedState,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState]);
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
+    setSelectedDistrict(newValue?.value || '');
+  };
+  const handleTextFieldChangeDistrict = (event) => {
+    setSearchValueDistrict(event.target.value);
+  };
+  const optionDistrict = [
+    { label: 'All', value: '' },
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
   const renderAddress = (
     <>
       {mdUp && (
@@ -307,19 +295,11 @@ export default function SchoolRegistrationForm({ openDialog }) {
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Address Line 1</Typography>
-              <RHFTextField
-                name="address.address_line1"
-                placeholder="Enter your address"
-                type="textarea"
-              />
+              <RHFTextField name="address.address_line1" placeholder="Enter your address" type="textarea" />
             </Stack>
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Address Line 2</Typography>
-              <RHFTextField
-                name="address.address_line2"
-                type="textarea"
-                placeholder="Enter your address"
-              />
+              <RHFTextField name="address.address_line2" type="textarea" placeholder="Enter your address" />
             </Stack>
 
             <Stack spacing={1.5}>
@@ -331,17 +311,87 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 placeholder="Enter your pincode"
               />
             </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">State</Typography>
-              <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
+            <Stack>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: '100%' }}
+                options={optionCountry}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+                onChange={handleAutocompleteChange}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Choose a Country"
+                    onChange={handleTextFieldChange}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
             </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">District</Typography>
-              <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
+            <Stack>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: '100%' }}
+                options={optionState}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+                onChange={handleAutocompleteChangeState}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Choose a State"
+                    onChange={handleTextFieldChangeState}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
             </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Country</Typography>
-              <RHFTextField name="address.country" type="text" placeholder="Enter your country" />
+
+            <Stack>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: '100%' }}
+                options={optionDistrict}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+                onChange={handleAutocompleteChangeDistrict}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Choose a District"
+                    onChange={handleTextFieldChangeDistrict}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
             </Stack>
           </Stack>
         </Card>

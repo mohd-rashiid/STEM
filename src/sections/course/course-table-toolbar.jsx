@@ -1,4 +1,7 @@
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -10,12 +13,15 @@ import InputAdornment from '@mui/material/InputAdornment';
 import {
   Autocomplete,
   Box,
+  Button,
   Checkbox,
   FormControl,
   InputLabel,
   OutlinedInput,
   Select,
 } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { getAllSchool } from 'src/server/api/school';
 import { getAllLabModel } from 'src/server/api/labModel';
@@ -38,7 +44,7 @@ export default function EarningsTableToolbar({
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
-
+  const { enqueueSnackbar } = useSnackbar();
   const { sate, setSate } = dateFilter;
   // LabModel
   const [searchValue, setSearchValue] = useState('');
@@ -116,8 +122,14 @@ export default function EarningsTableToolbar({
   // const handleSaleStatusChange = (event) => {
   //   setSaleStatus(event.target.value);
   // };
+  const handleCopy = () => {
+    // You can add any additional logic here when the link is copied
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   return (
     <>
+     
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}

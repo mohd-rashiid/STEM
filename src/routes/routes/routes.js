@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
 import MainLayout from 'src/layouts/main';
-import picBg from 'src/assets/other/pic.png';
+import picBg from 'src/assets/other/pic.jpg';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import SimpleLayout from 'src/layouts/auth/simple';
 import roleBg from 'src/assets/other/set-role1.jpg';
@@ -10,7 +10,8 @@ import partnerBg from 'src/assets/other/partner.jpg';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-
+import schoolLogin from 'src/assets/other/schoolLogin.jpg';
+import partnerLogin from 'src/assets/other/partnerLogin.jpg';
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
@@ -41,7 +42,7 @@ const Page404 = lazy(() => import('src/pages/404'));
 const LoginPage = lazy(() => import('src/pages/auth/login'));
 const RegisterPage = lazy(() => import('src/pages/auth/register'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
-const PartnerSchoolPage= lazy(() => import('src/pages/School/partnerSchool'));
+const PartnerSchoolPage = lazy(() => import('src/pages/School/partnerSchool'));
 
 const publicRoutes = [
   {
@@ -95,7 +96,7 @@ const authRoutes = [
           {
             path: 'partner',
             element: (
-              <AuthClassicLayout title="Authenticate as an partner" userRole="partner">
+              <AuthClassicLayout image={partnerLogin} title="Authenticate as an partner" userRole="partner">
                 <LoginPage />
               </AuthClassicLayout>
             ),
@@ -103,7 +104,11 @@ const authRoutes = [
           {
             path: 'school',
             element: (
-              <AuthClassicLayout title="Authenticate as an school admin" userRole="school">
+              <AuthClassicLayout
+                image={schoolLogin}
+                title="Authenticate as an school admin"
+                userRole="school"
+              >
                 <LoginPage />
               </AuthClassicLayout>
             ),

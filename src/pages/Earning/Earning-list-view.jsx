@@ -160,7 +160,6 @@ export default function EarningListView() {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="List"
           links={[
             {
               name: 'Dashboard',
