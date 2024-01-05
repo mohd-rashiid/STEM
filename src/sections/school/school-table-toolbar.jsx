@@ -46,11 +46,6 @@ export default function EarningsTableToolbar({
   };
   const handleTextFieldChange = (event) => {
     setSearchValue(event.target.value);
-
-    // You can also call the existing onSearchProp if needed
-    // if (onSearchProp) {
-    //   onSearchProp(event);
-    // }
   };
   const handleFilterName = useCallback(
     (event) => {

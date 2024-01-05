@@ -27,13 +27,9 @@ export const getAllCountry = createAsyncThunk(
   'country/list',
   async ({ page, search, dispatch, limit }) => {
     try {
-      const URL = `/country/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }`;
-
-      const URL_DROPDOWN = `/country/admin/all`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(
+        `/country/admin/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`
+      );
       console.log(response);
       if (response) {
         return {

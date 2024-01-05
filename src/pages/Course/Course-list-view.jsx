@@ -43,7 +43,9 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import { getAllCourses } from 'src/server/api/Courses';
+import { getAllCourses } from 'src/server/api/courses';
+import { Box } from '@mui/material';
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 // ----------------------------------------------------------------------
 
@@ -58,6 +60,7 @@ export default function EarningListView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
+
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
@@ -94,7 +97,8 @@ export default function EarningListView() {
     { id: 'createDate', label: 'Create' },
     { id: 'title', label: 'Title ' },
     { id: 'description', label: 'description' },
-    { id: 'updatedAt', label: 'Update', align: 'center' },
+    { id: 'updatedAt', label: 'Update' },
+    { id: '' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -182,27 +186,51 @@ export default function EarningListView() {
     },
     [router]
   );
-
+  const handleCopy = () => {
+    // You can add any additional logic here when the link is copied
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <CustomBreadcrumbs
-          heading="List"
-          links={[
-            {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
+        <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Box lg={6}>
+            <CustomBreadcrumbs
+              links={[
+                {
+                  name: 'Dashboard',
+                  href: paths.dashboard.root,
+                },
 
-            {
-              name: 'Course',
-            },
-          ]}
-          action="" // add create button here
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
-        />
+                {
+                  name: 'Course',
+                },
+              ]}
+              action="" // add create button here
+              sx={{
+                mb: { xs: 3, md: 5 },
+              }}
+            />
+          </Box>
+          <Box lg={6}>
+            {' '}
+            <CopyToClipboard
+              text={`${paths.auth.course}?ref='12344`}
+              onCopy={handleCopy}
+              sx={{ width: '100%' }}
+            >
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="small"
+                endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
+              >
+                Share All Courses
+              </Button>
+            </CopyToClipboard>
+          </Box>
+        </Stack>
 
         <Card>
           {/* <Tabs

@@ -25,6 +25,9 @@ import { deleteSale } from 'src/server/api/sale';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import { useSnackbar } from 'notistack';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 // ----------------------------------------------------------------------
 
@@ -45,6 +48,7 @@ export default function EarningTableRow({
   const popover = usePopover();
   const { role } = useGetRoles();
   const router = useRouter();
+  const { enqueueSnackbar } = useSnackbar();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
@@ -75,6 +79,11 @@ export default function EarningTableRow({
 
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
+  };
+  const handleCopy = () => {
+    // You can add any additional logic here when the link is copied
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   return (
     <>
@@ -151,6 +160,21 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
+          </TableCell> 
+          <TableCell>
+          <CopyToClipboard
+              text={`${paths.auth.course}?ref='12344`}
+              onCopy={handleCopy}
+            >
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="small"
+                endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
+              >
+                Share Course
+              </Button>
+            </CopyToClipboard>
           </TableCell>
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>

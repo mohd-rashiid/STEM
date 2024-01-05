@@ -7,7 +7,7 @@ import {
   deletePartner,
   getPartnerDetails,
   updatePartnerDetails,
-} from '../api/Class';
+} from '../api/class';
 
 export const coursesSlice = createSlice({
   name: 'class',
