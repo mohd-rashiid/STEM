@@ -22,7 +22,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllCourses } from 'src/server/api/Courses';
+import { getAllCourses } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
