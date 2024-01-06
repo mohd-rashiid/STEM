@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -22,7 +23,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-export default function LoginView() {
+export default function LoginView({role}) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -63,9 +64,11 @@ export default function LoginView() {
   });
 
   const renderHead = (
-    <Stack spacing={2} sx={{ mb: 5 }}>
-      <Typography variant="h4">Sign in to {CLIENT_NAME}</Typography>
-
+    <Stack spacing={2} sx={{ mb: 2 }}>
+      <Typography variant="h4">{role} Login</Typography>
+      <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
+        Please provide your credentials
+      </Typography>
       <Stack direction="row" spacing={0.5}>
         {/* <Typography variant="body2">Continue as a Administrator</Typography> */}
         {/* <Link component={RouterLink} href="/auth/register" variant="subtitle2">
@@ -94,13 +97,13 @@ export default function LoginView() {
         }}
       />
 
-      <Link variant="body2" color="inherit" underline="always" sx={{ alignSelf: 'flex-end' }}>
+      <Link variant="body2" underline="always" sx={{ alignSelf: 'flex-end', color: '#00A76F' }}>
         Forgot password?
       </Link>
 
       <LoadingButton
+        sx={{ backgroundColor: '#F49935', color: 'black' }}
         fullWidth
-        color="inherit"
         size="large"
         type="submit"
         variant="contained"
@@ -113,17 +116,24 @@ export default function LoginView() {
 
   return (
     <>
-      {renderHead}
+      <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ',
+    }}>
+        {renderHead}
 
-      {error?.message && (
-        <Alert severity="error" sx={{ mb: 3 }}>
-          {error?.message}
-        </Alert>
-      )}
+        {error?.message && (
+          <Alert severity="error" sx={{ mb: 3 }}>
+            {error?.message}
+          </Alert>
+        )}
 
-      <FormProvider methods={methods} onSubmit={onSubmit}>
-        {renderForm}
-      </FormProvider>
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          {renderForm}
+        </FormProvider>
+      </Stack>
     </>
   );
 }
+LoginView.propTypes = {
+ 
+  role: PropTypes.string,
+};
