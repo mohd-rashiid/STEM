@@ -88,7 +88,7 @@ const partnerSideBarData = [
         children: [
           { title: 'school', path: paths.dashboard.partner_school },
           { title: 'course', path: paths.dashboard.course },
-          { title: 'kit', path: paths.dashboard.kit },
+          // { title: 'kit', path: paths.dashboard.kit },
         ],
       },
     ],

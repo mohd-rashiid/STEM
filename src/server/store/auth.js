@@ -1,11 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { loginApi, logoutApi, registerApi, getAuthenticatedUserApi } from '../api/auth';
+import { loginApi, logoutApi, registerApi, getUserProfile } from '../api/auth';
 
 export const authSlice = createSlice({
   name: 'auth',
   initialState: {
     loading: false,
+    loginLoading: false,
     error: {},
     user: {
       email: '',
@@ -17,15 +18,15 @@ export const authSlice = createSlice({
   extraReducers: {
     // login
     [loginApi.pending]: (state) => {
-      state.loading = true;
+      state.loginLoading = true;
     },
     [loginApi.fulfilled]: (state, action) => {
-      state.loading = false;
+      state.loginLoading = false;
       state.user = action.payload;
       state.error = {};
     },
     [loginApi.rejected]: (state, action) => {
-      state.loading = false;
+      state.loginLoading = false;
       state.error = action.error;
     },
 
@@ -33,28 +34,28 @@ export const authSlice = createSlice({
 
     // register
     [registerApi.pending]: (state) => {
-      state.loading = true;
+      state.loginLoading = true;
     },
     [registerApi.fulfilled]: (state, action) => {
-      state.loading = false;
+      state.loginLoading = false;
       state.user = action.payload;
       state.error = {};
     },
     [registerApi.rejected]: (state, action) => {
-      state.loading = false;
+      state.loginLoading = false;
       state.error = action.error;
     },
 
-    // get authenticated user
-    [getAuthenticatedUserApi.pending]: (state) => {
+    // profile
+    [getUserProfile.pending]: (state) => {
       state.loading = true;
     },
-    [getAuthenticatedUserApi.fulfilled]: (state, action) => {
+    [getUserProfile.fulfilled]: (state, action) => {
       state.loading = false;
       state.user = action.payload;
       state.error = {};
     },
-    [getAuthenticatedUserApi.rejected]: (state, action) => {
+    [getUserProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

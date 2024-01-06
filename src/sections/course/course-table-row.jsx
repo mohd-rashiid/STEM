@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -8,9 +11,9 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
+import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -25,9 +28,6 @@ import { deleteSale } from 'src/server/api/sale';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { useSnackbar } from 'notistack';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import CopyToClipboard from 'react-copy-to-clipboard';
 
 // ----------------------------------------------------------------------
 
@@ -160,12 +160,9 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell> 
+          </TableCell>
           <TableCell>
-          <CopyToClipboard
-              text={`${paths.auth.course}?ref='12344`}
-              onCopy={handleCopy}
-            >
+            <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
               <Button
                 variant="outlined"
                 color="inherit"
@@ -178,10 +175,10 @@ export default function EarningTableRow({
           </TableCell>
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
           )}
         </TableRow>
       )}

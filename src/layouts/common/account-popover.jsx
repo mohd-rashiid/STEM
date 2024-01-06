@@ -1,41 +1,44 @@
 import { m } from 'framer-motion';
+import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { Tooltip } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
+import { Chip, Tooltip } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import VerifiedIcon from '@mui/icons-material/Verified';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { useMockedUser } from 'src/hooks/use-mocked-user';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { varHover } from 'src/components/animate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { useEffect } from 'react';
-import { getAuthenticatedUserApi } from 'src/server/api/auth';
-import { useDispatch, useSelector } from 'react-redux';
 
 // ----------------------------------------------------------------------
 
 const OPTIONS = [
   {
     label: 'Home',
-    linkTo: '/',
+    linkTo: paths.dashboard.root,
   },
   {
-    label: 'Profile',
-    linkTo: '/#1',
+    label: 'Profile Edit',
+    linkTo: paths.dashboard.profile,
+  },
+  {
+    label: 'Change Role',
+    linkTo: paths.dashboard.profile,
   },
   {
     label: 'Settings',
-    linkTo: '/#2',
+    linkTo: paths.dashboard.profile,
   },
 ];
 
@@ -43,13 +46,14 @@ const OPTIONS = [
 
 export default function AccountPopover() {
   const router = useRouter();
-  const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const { account } = useSelector((state) => ({
     account: state.auth.user,
   }));
 
-  const { user } = useMockedUser();
+  const { role } = useGetRoles();
+
   console.log(account);
 
   const popover = usePopover();
@@ -58,20 +62,6 @@ export default function AccountPopover() {
     popover.onClose();
     navigate(paths.auth.logout);
   };
-
-  // useEffect(() => {
-  //   const credentials = {
-  //     dispatch,
-  //   };
-
-  //   dispatch(getAuthenticatedUserApi(credentials));
-  // }, []);
-  // useEffect(() => {
-  //   const credentials = {
-  //     dispatch,
-  //   };
-  //   dispatch(getAuthenticatedUserApi(credentials));
-  // }, [dispatch]);
 
   const logout = () => {
     popover.onClose();
@@ -103,28 +93,55 @@ export default function AccountPopover() {
         }}
       >
         <Avatar
-          src={user?.photoURL}
-          alt={user?.displayName}
+          src={account?.photoURL}
+          alt={account?.name}
           sx={{
             width: 36,
             height: 36,
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         >
-          {user?.displayName?.charAt(0).toUpperCase()}
+          {account?.name?.charAt(0).toUpperCase()}
         </Avatar>
       </IconButton>
 
       <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 200, p: 0 }}>
-        <Box sx={{ p: 2, pb: 1.5 }}>
-          <Typography variant="subtitle2" noWrap>
-            {user?.displayName}
-          </Typography>
+        <Stack sx={{ position: 'relative' }}>
+          <Box sx={{ p: 2, pb: 1.5 }}>
+            <Typography
+              variant="subtitle2"
+              noWrap
+              sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
+            >
+              {account?.name}{' '}
+              <Chip sx={{ ml: 1 }} label={role} variant="outlined" color="warning" size="small" />
+            </Typography>
 
-          <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-            {user?.email}
-          </Typography>
-        </Box>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
+              {account?.email}
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
+              {account?.phone}
+            </Typography>
+          </Box>
+          {account?.is_guest && (
+            <Chip
+              sx={{ position: 'absolute', top: 10, right: 10 }}
+              size="small"
+              color="warning"
+              label="Guest"
+            />
+          )}
+          {account?.is_verified && (
+            <Chip
+              sx={{ position: 'absolute', top: 10, right: 10, fontSize: '12px' }}
+              size="small"
+              color="success"
+              label="Verified"
+              icon={<VerifiedIcon fontSize="small" />}
+            />
+          )}
+        </Stack>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -138,14 +155,19 @@ export default function AccountPopover() {
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        <MenuItem sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }} onClick={logout}>
-          Logout
-        </MenuItem>
-        <Tooltip title="Logout from all device">
-          <MenuItem id="signOffId" onClick={signOff} sx={{ m: 1 }}>
-            Sign Off
+        <Stack>
+          <MenuItem
+            sx={{ m: 1, fontWeight: 'fontWeightBold', color: 'error.main' }}
+            onClick={logout}
+          >
+            Logout
           </MenuItem>
-        </Tooltip>
+          <Tooltip title="Logout from all device">
+            <MenuItem id="signOffId" onClick={signOff} sx={{ m: 1 }}>
+              Sign Off
+            </MenuItem>
+          </Tooltip>
+        </Stack>
       </CustomPopover>
     </>
   );

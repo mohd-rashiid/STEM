@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useMemo, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,19 +13,17 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { Box, TextField, Autocomplete } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { registerSchool } from 'src/server/api/school';
-import { getAllDistrict, getAllState } from 'src/server/api/address';
 import { getAllCountries } from 'src/server/api/country';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFAutocomplete, RHFTextField } from 'src/components/hook-form';
-import { Autocomplete, Box, TextField } from '@mui/material';
-import { useState } from 'react';
-import { getAllLabModel } from 'src/server/api/labModel';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -295,11 +293,19 @@ export default function SchoolRegistrationForm({ openDialog }) {
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Address Line 1</Typography>
-              <RHFTextField name="address.address_line1" placeholder="Enter your address" type="textarea" />
+              <RHFTextField
+                name="address.address_line1"
+                placeholder="Enter your address"
+                type="textarea"
+              />
             </Stack>
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">Address Line 2</Typography>
-              <RHFTextField name="address.address_line2" type="textarea" placeholder="Enter your address" />
+              <RHFTextField
+                name="address.address_line2"
+                type="textarea"
+                placeholder="Enter your address"
+              />
             </Stack>
 
             <Stack spacing={1.5}>

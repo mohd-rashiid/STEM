@@ -9,15 +9,16 @@ import roleBg from 'src/assets/other/set-role1.jpg';
 import partnerBg from 'src/assets/other/partner.jpg';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
-import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import schoolLogin from 'src/assets/other/schoolLogin.jpg';
 import partnerLogin from 'src/assets/other/partnerLogin.jpg';
+import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
+
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
 
-const NewPasswordPage = lazy(() => import('src/pages/auth/newPassword'));
-const ConfirmRole = lazy(() => import('src/pages/auth/confirmRole'));
+const NewPasswordPage = lazy(() => import('src/pages/auth/NewPassword'));
+const ConfirmRole = lazy(() => import('src/pages/auth/ConfirmRole'));
 const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
 const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/LandingWeb/LandingPage'));
@@ -25,7 +26,7 @@ const SalePage = lazy(() => import('src/pages/Sale/sale-list-view'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const CoursePage = lazy(() => import('src/pages/Course/Course-list-view'));
 const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
-const LogoutPage = lazy(() => import('src/pages/auth/logoutPage'));
+const LogoutPage = lazy(() => import('src/pages/auth/LogoutPage'));
 const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
 const CountryPage = lazy(() => import('src/pages/Country/CountryPage'));
 const LabModelPage = lazy(() => import('src/pages/LabModel/LabModelPage'));
@@ -39,8 +40,8 @@ const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
 const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
-const LoginPage = lazy(() => import('src/pages/auth/login'));
-const RegisterPage = lazy(() => import('src/pages/auth/register'));
+const LoginPage = lazy(() => import('src/pages/auth/Login'));
+const RegisterPage = lazy(() => import('src/pages/auth/Register'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const PartnerSchoolPage = lazy(() => import('src/pages/School/partnerSchool'));
 
@@ -96,7 +97,11 @@ const authRoutes = [
           {
             path: 'partner',
             element: (
-              <AuthClassicLayout image={partnerLogin} title="Authenticate as an partner" userRole="partner">
+              <AuthClassicLayout
+                image={partnerLogin}
+                title="Authenticate as an partner"
+                userRole="partner"
+              >
                 <LoginPage />
               </AuthClassicLayout>
             ),
