@@ -13,7 +13,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
 import { _userAbout, _userFeeds } from 'src/_mock';
-import { getPartnerDetails } from 'src/server/api/courses';
+import { getPartnerDetails } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';

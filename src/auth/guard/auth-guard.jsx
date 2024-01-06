@@ -13,7 +13,7 @@ import { SplashScreen } from 'src/components/loading-screen';
 
 export default function AuthGuard({ children }) {
   const { loading } = useSelector((state) => ({
-    loading: state.auth.loading,
+    loading: state.auth.loginLoading,
   }));
 
   return <>{loading ? <SplashScreen /> : <Container> {children}</Container>}</>;
@@ -32,7 +32,6 @@ function Container({ children }) {
 
   const check = useCallback(() => {
     if (!token) {
-      // router.replace(paths.auth.login);
       router.replace(paths.public.landing);
     } else {
       setChecked(true);

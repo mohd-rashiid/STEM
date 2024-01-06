@@ -1,8 +1,8 @@
+import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
+import { Box } from '@mui/material';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
@@ -10,8 +10,8 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 
 import { useRouter } from 'src/routes/hooks';
@@ -22,9 +22,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { deleteSale, getAllSale } from 'src/server/api/sale';
+import { getAllCourses } from 'src/server/api/Courses';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -43,9 +42,6 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import { getAllCourses } from 'src/server/api/courses';
-import { Box } from '@mui/material';
-import CopyToClipboard from 'react-copy-to-clipboard';
 
 // ----------------------------------------------------------------------
 
@@ -261,7 +257,7 @@ export default function EarningListView() {
 
           <CourseTableToolbar
             filters={sort}
-            isSearchAvailable={true}
+            isSearchAvailable
             selectedSchool={selectedSchool}
             setSelectedSchool={setSelectedSchool}
             // saleStatus={saleStatus}

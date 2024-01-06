@@ -22,7 +22,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { deleteSale, getAllSale } from 'src/server/api/sale';
+import { getAllSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -103,7 +103,7 @@ export default function EarningListView() {
       limit: table.rowsPerPage,
       partner: '',
       sale_status: sort,
-      type: type,
+      type,
       // date: sortDate,
       // sort,.
       dispatch,
@@ -227,7 +227,7 @@ export default function EarningListView() {
 
           <SaleTableToolbar
             filters={sort}
-            isSearchAvailable={true}
+            isSearchAvailable
             type={type}
             setType={setType}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

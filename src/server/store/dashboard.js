@@ -1,6 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getDashboardData } from '../api/dashboard';
+import {
+  getDashboardData,
+  getPartnerSalesChartData,
+  getPartnerEarningChartData,
+} from '../api/dashboard';
 
 export const dashboardSlice = createSlice({
   name: 'dashboard',
@@ -8,6 +12,8 @@ export const dashboardSlice = createSlice({
     error: {},
     loading: false,
     dashboardData: {},
+    earningsChart: [],
+    salesChart: [],
   },
   reducers: {
     clearDashboardError: (state) => {
@@ -24,6 +30,30 @@ export const dashboardSlice = createSlice({
       state.error = {};
     },
     [getDashboardData.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [getPartnerEarningChartData.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerEarningChartData.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.earningsChart = action.payload;
+      state.error = {};
+    },
+    [getPartnerEarningChartData.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [getPartnerSalesChartData.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerSalesChartData.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.salesChart = action.payload;
+      state.error = {};
+    },
+    [getPartnerSalesChartData.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

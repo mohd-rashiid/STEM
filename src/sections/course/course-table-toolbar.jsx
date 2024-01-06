@@ -1,30 +1,17 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
-import { useCallback, useEffect, useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
+import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
-import {
-  Autocomplete,
-  Box,
-  Button,
-  Checkbox,
-  FormControl,
-  InputLabel,
-  OutlinedInput,
-  Select,
-} from '@mui/material';
-
-import { paths } from 'src/routes/routes/paths';
 
 import { getAllSchool } from 'src/server/api/school';
-import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -129,7 +116,6 @@ export default function EarningsTableToolbar({
   };
   return (
     <>
-     
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}

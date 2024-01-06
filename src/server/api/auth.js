@@ -78,7 +78,6 @@ export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navi
 });
 
 // the following api call are not used
-
 export const registerApi = createAsyncThunk(
   'auth/register',
   async ({ state, dispatch, navigate }) => {
@@ -99,28 +98,15 @@ export const registerApi = createAsyncThunk(
   }
 );
 
-// export const getAuthenticatedUserApi = createAsyncThunk('user', async () => {
-//   try {
-//     const response = await get('/user');
-//     // if (response) {
-//     return response;
-//     // }
-//     // return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-//   } catch (error) {
-//     // dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-//     throw error?.response?.data?.message;
-//   }
-// });
-
-export const getAuthenticatedUserApi = createAsyncThunk('user', async ({ dispatch }) => {
+export const getUserProfile = createAsyncThunk('user/profile', async ({ enqueueSnackbar }) => {
   try {
-    const response = await get('/user');
-    if (response) {
+    const response = await get(`/user`);
+    if (response?._id) {
       return response;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    return enqueueSnackbar('something went wrong', { variant: 'error' });
   } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
     throw error?.response?.data?.message;
   }
 });

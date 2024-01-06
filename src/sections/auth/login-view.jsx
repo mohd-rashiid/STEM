@@ -28,7 +28,7 @@ export default function LoginView() {
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
-    loading: state.auth.loading,
+    loading: state.auth.loginLoading,
   }));
 
   const password = useBoolean();

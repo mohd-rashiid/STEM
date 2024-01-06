@@ -3,11 +3,14 @@ import { Outlet, Navigate, useRoutes } from 'react-router-dom';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import AccountView from 'src/pages/auth/profile';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
 // eslint-disable-next-line import/no-unresolved
 import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Dashboard/DashboardSchoolApp';
+import DashboardPartnerApp from 'src/pages/Dashboard/DashboardPartnerApp';
+
 import { LoadingScreen } from 'src/components/loading-screen';
 
 import { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes } from './routes';
@@ -24,7 +27,7 @@ export default function Router() {
       case 'super_admin':
         return <DashboardAdminApp />;
       case 'partner':
-        return 'Partner Dashboard';
+        return <DashboardPartnerApp />;
       case 'school_user':
         return <DashboardSchoolApp />;
       default:
@@ -47,7 +50,7 @@ export default function Router() {
       children: [
         { element: <Navigate to="/dashboard/app" />, index: true },
         { path: 'app', element: handleDashboardApp() },
-        { path: 'profile', element: 'Profile' },
+        { path: 'profile', element: <AccountView /> },
 
         // other routes are listed here with their roles
         { path: '404', element: <Page404 /> },

@@ -27,7 +27,7 @@ export default function ConfirmRoleView() {
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
-    loading: state.auth.loading,
+    loading: state.auth.loginLoading,
   }));
 
   const [currentRole, setCurrentRole] = useState();

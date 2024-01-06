@@ -8,7 +8,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
-import DashboardContent from 'src/sections/app/DashboardContent';
+import DashboardContent from 'src/sections/app/admin';
 
 // components
 
