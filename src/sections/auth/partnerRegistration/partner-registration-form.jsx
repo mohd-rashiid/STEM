@@ -28,6 +28,9 @@ import FormProvider, {
   RHFRadioGroup,
   RHFAutocomplete,
 } from 'src/components/hook-form';
+import { Autocomplete, Checkbox, TextField } from '@mui/material';
+import { useState } from 'react';
+import { getAllDistrict, getAllState } from 'src/server/api/address';
 
 // ----------------------------------------------------------------------
 
@@ -36,22 +39,35 @@ export default function PartnerRegistrationForm({ openDialog }) {
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
 
-  const { error, loading, countryList } = useSelector((state) => ({
+  const { error, loading, countryList, stateList, districtList } = useSelector((state) => ({
     error: state.partner.error,
     loading: state.partner.loading,
     countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
   }));
+  // country
+  const [selectedCountry, setSelectedCountry] = useState('');
+  const [searchValue, setSearchValue] = useState('');
+  // state
+  const [selectedState, setSelectedState] = useState('');
+  const [searchValueState, setSearchValueSate] = useState('');
+
+  // district
+  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
   const RegisterPartnerSchema = Yup.object().shape({
-    name: Yup.string().required('Title is required'),
-    phone: Yup.string(),
+    name: Yup.string().required('Name is required'),
+    phone: Yup.string().required('Phone is required'),
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),
-    country: Yup.object().shape({
-      value: Yup.string(),
-      label: Yup.string(),
-    }),
+    // country: Yup.object().shape({
+    //   value: Yup.string(),
+    //   label: Yup.string(),
+    // }),
+    country: Yup.string(),
     partner_code: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
@@ -69,10 +85,11 @@ export default function PartnerRegistrationForm({ openDialog }) {
       email: '',
       qualification: '',
       type: '',
-      country: {
-        value: '',
-        label: '',
-      },
+      // country: {
+      //   value: '',
+      //   label: '',
+      // },
+      country: '',
       partner_code: '',
       address: {
         address_line1: '',
@@ -102,7 +119,12 @@ export default function PartnerRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
-        country: data.country.value,
+        country: selectedCountry,
+        address: {
+          ...data?.address,
+          state: selectedState,
+          district: selectedDistrict,
+        },
       },
       reset,
       enqueueSnackbar,
@@ -111,9 +133,91 @@ export default function PartnerRegistrationForm({ openDialog }) {
     dispatch(registerPartner(credentials));
   });
 
+  const PARTNER_TYPE_OPTIONS = [
+    { value: 'affiliate', label: 'Affiliate' },
+    { value: 'franchise', label: 'Franchise' },
+    { value: 'country_head', label: 'Country Head' },
+  ];
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      dispatch,
+      limit: 10,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchValue]);
+
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedCountry(newValue?.value || '');
+  };
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+  };
+
+  // state
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueState,
+      limit: 10,
+      dispatch,
+      countryId: selectedCountry,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllState(credentials));
+  }, [dispatch, searchValueState, selectedCountry]);
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedState(newValue?.value || '');
+  };
+  const handleTextFieldChangeState = (event) => {
+    setSearchValueSate(event.target.value);
+  };
+  const optionState = [
+    { label: 'All', value: '' },
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: 10,
+      dispatch,
+      stateId: selectedState,
+    };
+    console.log('Credentials:', credentials);
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState]);
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
+    setSelectedDistrict(newValue?.value || '');
+  };
+  const handleTextFieldChangeDistrict = (event) => {
+    setSearchValueDistrict(event.target.value);
+  };
+  const optionDistrict = [
+    { label: 'All', value: '' },
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
   const renderProfile = (
     <>
-      {mdUp && (
+      {/* {mdUp && (
         <Grid md={4}>
           <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
             Profile
@@ -126,252 +230,208 @@ export default function PartnerRegistrationForm({ openDialog }) {
             provide profile information in this section.
           </Typography>
         </Grid>
-      )}
+      )} */}
 
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
+      {/* <Grid xs={12} md={8} sx={{display:'flex',justifyContent:'center'}}> */}
+      <Card sx={{ mb: 20 }}>
+        {!mdUp && <CardHeader title="Details" />}
 
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">
-                Name <span className="color-danger">*</span>
-              </Typography>
-              <RHFTextField required name="name" placeholder="Enter your full name" />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Phone</Typography>
-              <RHFTextField name="phone" type="number" placeholder="Enter your phone number" />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">
-                Email <span className="color-danger">*</span>
-              </Typography>
-              <RHFTextField
-                required
-                name="email"
-                type="email"
-                placeholder="Enter your email address"
-              />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Qualification</Typography>
-              <RHFTextField
-                name="qualification"
-                type="text"
-                placeholder="Enter your qualifications"
-              />
-            </Stack>
+        <Stack spacing={3} sx={{ p: 3 }}>
+          <Stack>
+            <Typography variant="subtitle2" fontWeight="600">
+              Profile
+            </Typography>
+          </Stack>
+          <Stack spacing={1.5}>
+            {/* <Typography variant="subtitle2">
+              Name <span className="color-danger">*</span>
+            </Typography> */}
+            <RHFTextField required name="name" placeholder="Name" />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField required name="phone" type="number" placeholder="Phone" />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField required name="email" type="email" placeholder="Email" />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField name="qualification" type="text" placeholder="Qualifications" />
+          </Stack>
+          <Stack spacing={1}>
+            <Typography variant="subtitle2">Affiliate Partner</Typography>
+            <RHFRadioGroup
+              row
+              spacing={4}
+              id="partner-type-id"
+              name="type"
+              options={PARTNER_TYPE_OPTIONS}
+            />
+          </Stack>
 
-            {/* <Stack spacing={1.5}>
+          <Stack>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionCountry}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="partner_code"
+              placeholder="Partner Code"
+              type="text"
+              // InputProps={{
+              //   startAdornment: (
+              //     <InputAdornment position="start">
+              //       <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>#</Box>
+              //     </InputAdornment>
+              //   ),
+              // }}
+            />
+          </Stack>
+          <Stack>
+            <Typography variant="subtitle2" fontWeight="600">
+              Address
+            </Typography>
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="address.address_line1"
+              placeholder="Address Line 1"
+              type="textarea"
+            />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="address.address_line2"
+              type="textarea"
+              placeholder="Address Line 2"
+            />
+          </Stack>
+
+          <Stack spacing={1.5}>
+            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
+          </Stack>
+          {/* <Stack spacing={1.5}>
+            <Typography variant="subtitle2">State</Typography>
+            <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
+          </Stack> */}
+          <Stack>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          {/* <Stack spacing={1.5}>
+            <Typography variant="subtitle2">District</Typography>
+            <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
+          </Stack> */}
+          <Stack>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionDistrict}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeDistrict}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="District"
+                  onChange={handleTextFieldChangeDistrict}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
               <RHFEditor simple name="content" />
             </Stack> */}
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
-
-  const PARTNER_TYPE_OPTIONS = [
-    { value: 'affiliate', label: 'Affiliate' },
-    { value: 'franchise', label: 'Franchise' },
-    { value: 'country_head', label: 'Country Head' },
-  ];
-
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: '',
-      limit: '',
-      dispatch,
-    };
-    dispatch(getAllCountries(credentials));
-  }, [dispatch]);
-
-  const COUNTRY_OPTIONS = countryList?.countries?.map((item) => ({
-    value: item?._id,
-    label: item?.name,
-  }));
-
-  const renderPartner = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-            Affiliate Partner
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Join our partner network and boost your income!.
-          </Typography>
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            Are you passionate about STEM education and inspiring kids to pursue STEM careers? Do
-            you dream of owning your own business & boost your income? Join our partner program
-          </Typography>
-        </Grid>
-      )}
-
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Properties" />}
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1}>
-              <Typography variant="subtitle2">Partner Type</Typography>
-              <RHFRadioGroup
-                row
-                spacing={4}
-                id="partner-type-id"
-                name="type"
-                options={PARTNER_TYPE_OPTIONS}
-              />
-            </Stack>
-
-            <RHFAutocomplete
-              name="country"
-              label="Country"
-              options={COUNTRY_OPTIONS || []}
-              getOptionLabel={(option) => option.label}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => (
-                <li {...props} key={option.value} id={option.value}>
-                  {option.label}
-                </li>
-              )}
-              placeholder="select country"
+          {mdUp && <Grid md={4} />}
+          <Grid
+            xs={12}
+            md={8}
+            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <FormControlLabel
+              control={<Checkbox defaultChecked />}
+              label="Agree to terms and conditions"
+              sx={{ flexGrow: 1, pl: 3 }}
             />
 
-            {/* <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Country</Typography>
-              <RHFAutocomplete
-                name="country"
-                autoHighlight
-                options={countryList?.countries?.map((option) => option)}
-                getOptionLabel={(option) => option?.name}
-                renderOption={(props, option) => (
-                  <li {...props} key={option?._id}>
-                    {option?.name}
-                  </li>
-                )}
-                placeholder="select country"
-              />
-            </Stack> */}
-
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Partner Code</Typography>
-              <RHFTextField
-                name="partner_code"
-                placeholder="P023"
-                type="text"
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>#</Box>
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
+            <Grid>
+              <LoadingButton
+                type="submit"
+                variant="contained"
+                size="large"
+                loading={isSubmitting || loading}
+                sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
+              >
+                Submit Form
+              </LoadingButton>
+            </Grid>
+          </Grid>
+        </Stack>
+      </Card>
+      {/* </Grid> */}
     </>
   );
 
-  const renderAddress = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-            Address
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Please provide your address details in the designated fields in order for us to gather
-            information about you.
-          </Typography>
-        </Grid>
-      )}
-
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Address Line 1</Typography>
-              <RHFTextField
-                name="address.address_line1"
-                placeholder="Enter your address"
-                type="textarea"
-              />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Address Line 2</Typography>
-              <RHFTextField
-                name="address.address_line2"
-                type="textarea"
-                placeholder="Enter your address"
-              />
-            </Stack>
-
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Pincode</Typography>
-              <RHFTextField
-                required
-                name="address.pincode"
-                type="number"
-                placeholder="Enter your pincode"
-              />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">State</Typography>
-              <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">District</Typography>
-              <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
-
-  const renderActions = (
-    <>
-      {mdUp && <Grid md={4} />}
-      <Grid xs={12} md={8} sx={{ display: 'flex', alignItems: 'center' }}>
-        <FormControlLabel
-          control={<Switch defaultChecked />}
-          label="Agree to terms and conditions"
-          sx={{ flexGrow: 1, pl: 3 }}
-        />
-
-        <LoadingButton
-          type="submit"
-          variant="contained"
-          size="large"
-          loading={isSubmitting || loading}
-          sx={{ ml: 2, px: 10 }}
-          color="success"
-        >
-          Submit
-        </LoadingButton>
-      </Grid>
-    </>
-  );
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3} sx={{ mb: 10 }}>
-        {renderProfile}
-
-        {renderPartner}
-
-        {renderAddress}
-
-        {renderActions}
-      </Grid>
+      {renderProfile}
     </FormProvider>
   );
 }

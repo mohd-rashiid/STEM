@@ -32,10 +32,17 @@ export default function PartnerRegistrationView({ id }) {
   };
 
   return (
-    <Container>
+    // <Container >
+    // sx={{ position: 'absolute' }}
+    <>
       <PartnerRegistrationSuccessDialog open={openDialogBool.value} onClose={closeDialogFun} />
-      <PartnerRegistrationForm currentJob={currentJob} openDialog={openDialogFun} />
-    </Container>
+      <PartnerRegistrationForm
+        // sx={{ position: 'relative', top: '5rem' }}
+        currentJob={currentJob}
+        openDialog={openDialogFun}
+      />
+    </>
+    // </Container>
   );
 }
 

@@ -13,7 +13,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, TextField, Autocomplete } from '@mui/material';
+import { Box, TextField, Autocomplete, Checkbox } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -113,87 +113,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
     };
     dispatch(registerSchool(credentials));
   });
-
-  const renderProfile = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-            School Admin
-          </Typography>
-
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Please provide the contact information for your school administrator so that we can keep
-            you updated with our latest information.
-          </Typography>
-        </Grid>
-      )}
-
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Phone</Typography>
-              <RHFTextField name="phone" type="number" placeholder="Enter your phone number" />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">
-                Email <span className="color-danger">*</span>
-              </Typography>
-              <RHFTextField
-                required
-                name="email"
-                type="email"
-                placeholder="Enter your email address"
-              />
-            </Stack>
-
-            {/* <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="content" />
-            </Stack> */}
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
-
-  const renderSchoolDetails = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-            School Details
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            provide your school information in this section.
-          </Typography>
-        </Grid>
-      )}
-
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
-
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">
-                School Name <span className="color-danger">*</span>
-              </Typography>
-              <RHFTextField required name="name" placeholder="Enter your full name" />
-            </Stack>
-
-            {/* <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Content</Typography>
-              <RHFEditor simple name="content" />
-            </Stack> */}
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
   console.log('Selected Lab Model:', selectedCountry);
   console.log('search Lab Model:', searchValue);
   const optionCountry = [
@@ -272,173 +191,158 @@ export default function SchoolRegistrationForm({ openDialog }) {
       value: results?._id,
     })),
   ];
-  const renderAddress = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" color={orange[500]} sx={{ mb: 0.5 }}>
-            Address
+
+  const renderSchoolDetails = (
+    <Card>
+      {!mdUp && <CardHeader title="Details" />}
+
+      <Stack spacing={3} sx={{ p: 3 }}>
+        <Stack>
+          <Typography variant="subtitle2" fontWeight="600">
+            School Details
           </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Please provide your school address details in the designated fields in order for us to
-            gather information about you.
+        </Stack>
+        <Stack spacing={1.5}>
+          <RHFTextField required name="name" placeholder="School Name" />
+        </Stack>
+
+        <Stack>
+          <Typography variant="subtitle2" fontWeight="600">
+            School Address
           </Typography>
-        </Grid>
-      )}
+        </Stack>
+        <Stack spacing={1.5}>
+          <RHFTextField name="address.address_line1" placeholder="Address Line 1" type="textarea" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <RHFTextField name="address.address_line2" type="textarea" placeholder="Address Line 2" />
+        </Stack>
 
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
+        <Stack spacing={1.5}>
+          <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
+        </Stack>
+        <Stack>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionCountry}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Country"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+        </Stack>
+        <Stack>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionState}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+            onChange={handleAutocompleteChangeState}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="State"
+                onChange={handleTextFieldChangeState}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+        </Stack>
 
-          <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Address Line 1</Typography>
-              <RHFTextField
-                name="address.address_line1"
-                placeholder="Enter your address"
-                type="textarea"
+        <Stack>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionDistrict}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+            onChange={handleAutocompleteChangeDistrict}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="District"
+                onChange={handleTextFieldChangeDistrict}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
               />
-            </Stack>
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Address Line 2</Typography>
-              <RHFTextField
-                name="address.address_line2"
-                type="textarea"
-                placeholder="Enter your address"
-              />
-            </Stack>
-
-            <Stack spacing={1.5}>
-              <Typography variant="subtitle2">Pincode</Typography>
-              <RHFTextField
-                required
-                name="address.pincode"
-                type="number"
-                placeholder="Enter your pincode"
-              />
-            </Stack>
-            <Stack>
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionCountry}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-                onChange={handleAutocompleteChange}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Choose a Country"
-                    onChange={handleTextFieldChange}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            </Stack>
-            <Stack>
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionState}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-                onChange={handleAutocompleteChangeState}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Choose a State"
-                    onChange={handleTextFieldChangeState}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            </Stack>
-
-            <Stack>
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionDistrict}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-                onChange={handleAutocompleteChangeDistrict}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Choose a District"
-                    onChange={handleTextFieldChangeDistrict}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
-
-  const renderActions = (
-    <>
-      {mdUp && <Grid md={4} />}
-      <Grid xs={12} md={8} sx={{ display: 'flex', alignItems: 'center' }}>
-        <FormControlLabel
-          control={<Switch defaultChecked />}
-          label="Agree to terms and conditions"
-          sx={{ flexGrow: 1, pl: 3 }}
-        />
-
-        <LoadingButton
-          type="submit"
-          variant="contained"
-          size="large"
-          loading={isSubmitting || loading}
-          sx={{ ml: 2, px: 10 }}
-          color="success"
+            )}
+          />
+        </Stack>
+        <Stack>
+          <Typography variant="subtitle2" fontWeight="600">
+            School Admin
+          </Typography>
+        </Stack>
+        <Stack spacing={1.5}>
+          <RHFTextField name="phone" type="number" placeholder="Phone" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <RHFTextField required name="email" type="email" placeholder="Email Address" />
+        </Stack>
+        <Grid
+          xs={12}
+          md={8}
+          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
         >
-          Submit
-        </LoadingButton>
-      </Grid>
-    </>
+          <FormControlLabel
+            control={<Checkbox defaultChecked />}
+            label="Agree to terms and conditions"
+            sx={{ flexGrow: 1, pl: 3 }}
+          />
+
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            size="large"
+            loading={isSubmitting || loading}
+            sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
+            color="success"
+          >
+            Submit Form
+          </LoadingButton>
+        </Grid>
+      </Stack>
+    </Card>
   );
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3} sx={{ mb: 10 }}>
-        {renderSchoolDetails}
-        {renderAddress}
-
-        {renderProfile}
-
-        {renderActions}
-      </Grid>
+      {renderSchoolDetails}
     </FormProvider>
   );
 }
