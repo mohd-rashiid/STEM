@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { varHover } from 'src/components/animate';
+import TextTruncate from 'src/components/Typography/TextTruncate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
@@ -30,15 +31,15 @@ const OPTIONS = [
   },
   {
     label: 'Profile Edit',
-    linkTo: paths.dashboard.profile,
+    linkTo: `${paths.dashboard.profile}#general`,
   },
   {
     label: 'Change Role',
-    linkTo: paths.dashboard.profile,
+    linkTo: `${paths.dashboard.profile}#security`,
   },
   {
     label: 'Settings',
-    linkTo: paths.dashboard.profile,
+    linkTo: `${paths.dashboard.profile}#security`,
   },
 ];
 
@@ -113,7 +114,7 @@ export default function AccountPopover() {
               noWrap
               sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
-              {account?.name}{' '}
+              <TextTruncate text={account?.name} width={97} />
               <Chip sx={{ ml: 1 }} label={role} variant="outlined" color="warning" size="small" />
             </Typography>
 

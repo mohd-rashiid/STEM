@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import { useRouter } from 'src/routes/hooks';
@@ -8,6 +9,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
+import { getUserProfile } from 'src/server/api/auth';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -27,6 +29,9 @@ AuthGuard.propTypes = {
 
 function Container({ children }) {
   const router = useRouter();
+  const dispatch = useDispatch();
+  const { enqueueSnackbar } = useSnackbar();
+
   const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
 
@@ -35,8 +40,12 @@ function Container({ children }) {
       router.replace(paths.public.landing);
     } else {
       setChecked(true);
+      const credentials = {
+        enqueueSnackbar,
+      };
+      dispatch(getUserProfile(credentials));
     }
-  }, [router, token]);
+  }, [dispatch, enqueueSnackbar, router, token]);
 
   useEffect(() => {
     check();

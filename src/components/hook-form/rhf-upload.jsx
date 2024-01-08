@@ -7,7 +7,7 @@ import { Upload, UploadBox, UploadAvatar } from '../upload';
 
 // ----------------------------------------------------------------------
 
-export function RHFUploadAvatar({ name, ...other }) {
+export function RHFUploadAvatar({ name, handleRemoveImage, imagesPreview, ...other }) {
   const { control } = useFormContext();
 
   return (
@@ -16,8 +16,13 @@ export function RHFUploadAvatar({ name, ...other }) {
       control={control}
       render={({ field, fieldState: { error } }) => (
         <div>
-          <UploadAvatar error={!!error} file={field.value} {...other} />
-
+          <UploadAvatar
+            handleRemoveImage={handleRemoveImage}
+            imagesPreview={imagesPreview}
+            error={!!error}
+            file={field.value}
+            {...other}
+          />
           {!!error && (
             <FormHelperText error sx={{ px: 2, textAlign: 'center' }}>
               {error.message}
@@ -31,6 +36,8 @@ export function RHFUploadAvatar({ name, ...other }) {
 
 RHFUploadAvatar.propTypes = {
   name: PropTypes.string,
+  imagesPreview: PropTypes.any,
+  handleRemoveImage: PropTypes.func,
 };
 
 // ----------------------------------------------------------------------

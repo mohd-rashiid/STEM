@@ -27,7 +27,7 @@ import { colors } from 'src/theme/colors';
 import { createSale } from 'src/server/api/sale';
 // components
 import { getAllCountry } from 'src/server/api/country';
-import { getAllCourses } from 'src/server/api/Courses';
+import { getAllCourses } from 'src/server/api/courses';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';

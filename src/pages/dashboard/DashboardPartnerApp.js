@@ -5,7 +5,6 @@ import { useDispatch, useSelector } from 'react-redux';
 // @mui
 import { Container } from '@mui/material';
 
-import { getUserProfile } from 'src/server/api/auth';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import {
   getDashboardData,
@@ -41,7 +40,6 @@ export default function DashboardPartnerApp() {
     dispatch(getDashboardData(credentials));
     dispatch(getPartnerEarningChartData(credentials));
     dispatch(getPartnerSalesChartData(credentials));
-    dispatch(getUserProfile(credentials));
   }, [dispatch, enqueueSnackbar]);
 
   const settings = useSettingsContext();

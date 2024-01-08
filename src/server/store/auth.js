@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { loginApi, logoutApi, registerApi, getUserProfile } from '../api/auth';
+import { loginApi, logoutApi, registerApi, getUserProfile, updateUserProfile } from '../api/auth';
 
 export const authSlice = createSlice({
   name: 'auth',
@@ -56,6 +56,19 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [getUserProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update profile
+    [updateUserProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateUserProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [updateUserProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

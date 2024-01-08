@@ -1,6 +1,7 @@
 import { map } from 'lodash';
-import { useState } from 'react';
+import PropType from 'prop-types';
 import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Alert from '@mui/material/Alert';
@@ -10,24 +11,46 @@ import { Avatar, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import SchoolIcon from '@mui/icons-material/School';
+import PersonIcon from '@mui/icons-material/Person';
 import HandshakeIcon from '@mui/icons-material/Handshake';
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
+import CastForEducationIcon from '@mui/icons-material/CastForEducation';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetRole } from 'src/hooks/useHandleSessions';
+import { useSetRole, useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { CLIENT_NAME } from 'src/config-global';
 import { activeSnack } from 'src/server/store/common';
 
+export const handleIcons = (role) => {
+  switch (role) {
+    case 'school_user':
+      return <SchoolIcon />;
+    case 'partner':
+      return <HandshakeIcon />;
+    case 'teacher':
+      return <CastForEducationIcon />;
+    case 'instructor':
+      return <ManageAccountsIcon />;
+    case 'student':
+      return <PersonIcon />;
+
+    default:
+      return '';
+  }
+};
 // ----------------------------------------------------------------------
 
-export default function ConfirmRoleView() {
+export default function ConfirmRoleView({ minimal }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { role: selectedRole } = useGetRoles();
 
-  const { error, loading } = useSelector((state) => ({
+  const { error, loading, account } = useSelector((state) => ({
     error: state.auth.error,
     loading: state.auth.loginLoading,
+    account: state.auth.user,
   }));
 
   const [currentRole, setCurrentRole] = useState();
@@ -48,21 +71,6 @@ export default function ConfirmRoleView() {
     </Stack>
   );
 
-  const userRoles = [
-    {
-      role: 'school_user',
-      label: 'School User',
-      id: '01',
-      icon: <SchoolIcon />,
-    },
-    {
-      role: 'partner',
-      label: 'Partner',
-      id: '02',
-      icon: <HandshakeIcon />,
-    },
-  ];
-
   const handleSetRole = () => {
     if (!currentRole) {
       dispatch(activeSnack({ type: 'error', message: 'Please select any role to continue' }));
@@ -73,10 +81,29 @@ export default function ConfirmRoleView() {
     }
   };
 
+  const availableUserRoles = account?.user_roles?.map((item, key) => ({
+    role: item,
+    label: item?.replace('_', ' '),
+    id: key,
+    icon: handleIcons(item),
+  }));
+
+  useEffect(() => {
+    if (selectedRole) {
+      setCurrentRole(selectedRole);
+    }
+  }, [selectedRole]);
+
+  const handleChangeRole = () => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    useSetRole(currentRole);
+    navigate(paths.dashboard.root);
+  };
+
   const renderForm = (
     <Stack spacing={2.5}>
       <Stack flexDirection="row" spacing={2}>
-        {map(userRoles, (role, key) => (
+        {map(availableUserRoles, (role, key) => (
           <Button
             onClick={() => setCurrentRole(role?.role)}
             variant="outlined"
@@ -97,28 +124,44 @@ export default function ConfirmRoleView() {
             <Avatar sx={{ bgcolor: orange[500], mb: 1 }} variant="rounded">
               {role.icon}
             </Avatar>
-            <Typography variant="subtitle2">{role?.label}</Typography>
+            <Typography variant="subtitle2" sx={{ textTransform: 'capitalize' }}>
+              {role?.label}
+            </Typography>
           </Button>
         ))}
       </Stack>
 
-      <LoadingButton
-        fullWidth
-        color="inherit"
-        size="large"
-        type="button"
-        variant="contained"
-        loading={loading}
-        onClick={() => handleSetRole()}
-      >
-        Continue
-      </LoadingButton>
+      {minimal ? (
+        <LoadingButton
+          fullWidth
+          color="inherit"
+          size="small"
+          type="button"
+          variant="contained"
+          loading={loading}
+          onClick={() => handleChangeRole()}
+        >
+          Change
+        </LoadingButton>
+      ) : (
+        <LoadingButton
+          fullWidth
+          color="inherit"
+          size="large"
+          type="button"
+          variant="contained"
+          loading={loading}
+          onClick={() => handleSetRole()}
+        >
+          Continue
+        </LoadingButton>
+      )}
     </Stack>
   );
 
   return (
     <>
-      {renderHead}
+      {!minimal && renderHead}
 
       {error?.message && (
         <Alert severity="error" sx={{ mb: 3 }}>
@@ -130,3 +173,7 @@ export default function ConfirmRoleView() {
     </>
   );
 }
+
+ConfirmRoleView.propTypes = {
+  minimal: PropType.bool,
+};

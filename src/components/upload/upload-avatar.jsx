@@ -12,7 +12,17 @@ import RejectionFiles from './errors-rejection-files';
 
 // ----------------------------------------------------------------------
 
-export default function UploadAvatar({ error, file, disabled, helperText, sx, ...other }) {
+export default function UploadAvatar({
+  error,
+  imagesPreview,
+  file,
+  disabled,
+  helperText,
+  handleRemoveImage,
+  readOnly,
+  sx,
+  ...other
+}) {
   const { getRootProps, getInputProps, isDragActive, isDragReject, fileRejections } = useDropzone({
     multiple: false,
     disabled,
@@ -28,7 +38,19 @@ export default function UploadAvatar({ error, file, disabled, helperText, sx, ..
 
   const imgUrl = typeof file === 'string' ? file : file?.preview;
 
-  const renderPreview = hasFile && (
+  const renderServerImage = (
+    <Image
+      alt="avatar"
+      src={imagesPreview[0]?.url}
+      sx={{
+        width: 1,
+        height: 1,
+        borderRadius: '50%',
+      }}
+    />
+  );
+
+  const renderPreview = (
     <Image
       alt="avatar"
       src={imgUrl}
@@ -81,6 +103,48 @@ export default function UploadAvatar({ error, file, disabled, helperText, sx, ..
     </Stack>
   );
 
+  const renderServerPlaceholder = (
+    <Stack
+      onClick={handleRemoveImage}
+      alignItems="center"
+      justifyContent="center"
+      spacing={1}
+      className="upload-placeholder"
+      sx={{
+        top: 0,
+        left: 0,
+        width: 1,
+        height: 1,
+        zIndex: 9,
+        borderRadius: '50%',
+        position: 'absolute',
+        color: 'text.disabled',
+        bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
+        transition: (theme) =>
+          theme.transitions.create(['opacity'], {
+            duration: theme.transitions.duration.shorter,
+          }),
+        '&:hover': {
+          opacity: 0.72,
+        },
+        ...(hasError && {
+          color: 'error.main',
+          bgcolor: (theme) => alpha(theme.palette.error.main, 0.08),
+        }),
+        ...(hasFile && {
+          zIndex: 9,
+          opacity: 0,
+          color: 'error.light',
+          bgcolor: (theme) => alpha(theme.palette.grey[900], 0.64),
+        }),
+      }}
+    >
+      <Iconify icon="iconoir:trash-solid" width={28} />
+
+      <Typography variant="caption">Remove pic</Typography>
+    </Stack>
+  );
+
   const renderContent = (
     <Box
       sx={{
@@ -93,6 +157,21 @@ export default function UploadAvatar({ error, file, disabled, helperText, sx, ..
     >
       {renderPreview}
       {renderPlaceholder}
+    </Box>
+  );
+
+  const renderServerContent = (
+    <Box
+      sx={{
+        width: 1,
+        height: 1,
+        overflow: 'hidden',
+        borderRadius: '50%',
+        position: 'relative',
+      }}
+    >
+      {renderServerImage}
+      {renderServerPlaceholder}
     </Box>
   );
 
@@ -132,7 +211,7 @@ export default function UploadAvatar({ error, file, disabled, helperText, sx, ..
       >
         <input {...getInputProps()} />
 
-        {renderContent}
+        {imagesPreview?.length >= 1 ? renderServerContent : renderContent}
       </Box>
 
       {helperText && helperText}
@@ -148,4 +227,7 @@ UploadAvatar.propTypes = {
   file: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   helperText: PropTypes.object,
   sx: PropTypes.object,
+  imagesPreview: PropTypes.any,
+  handleRemoveImage: PropTypes.func,
+  readOnly: PropTypes.bool,
 };

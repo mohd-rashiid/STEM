@@ -26,7 +26,7 @@ import {
 import { colors } from 'src/theme/colors';
 // components
 import { getAllCountry } from 'src/server/api/country';
-import { getAllCourses } from 'src/server/api/Courses';
+import { getAllCourses } from 'src/server/api/courses';
 import { createSaleItem } from 'src/server/api/saleItem';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 

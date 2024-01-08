@@ -4,9 +4,12 @@ import { useDispatch } from 'react-redux';
 import { useDropzone } from 'react-dropzone';
 
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Chip, Stack, Button, IconButton, CircularProgress } from '@mui/material';
+import { Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
+
+import { fData } from 'src/utils/format-number';
 
 import { post } from '../../server/api/http';
+import { RHFUploadAvatar } from '../hook-form';
 import { activeSnack } from '../../server/store/common';
 
 export const FileUploadCustom = ({
@@ -16,6 +19,7 @@ export const FileUploadCustom = ({
   setImagesPreview,
   imagesPreview,
   isMultiple,
+  theme,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/image/admin/upload${uploadUrl}`;
@@ -29,22 +33,22 @@ export const FileUploadCustom = ({
   });
   const [uploadLoad, setUploadLoad] = useState(false);
 
+  // size of the file
+  function bytesToSize(bytes) {
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    const i = parseInt(Math.floor(Math.log(bytes) / Math.log(1024)), 10);
+    if (bytes === 0) return '0 Byte';
+    return {
+      size: `${Math.round(bytes / 1024 ** i, 2)} ${sizes[i]}`,
+      sizeInKb: Math.round(bytes / 1024),
+    };
+  }
+
   // Function to handle file selection
   const handleFileSelect = (acceptedFiles) => {
     setUploadLoad(true);
 
     const files = acceptedFiles;
-
-    // size of the file
-    function bytesToSize(bytes) {
-      const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-      const i = parseInt(Math.floor(Math.log(bytes) / Math.log(1024)), 10);
-      if (bytes === 0) return '0 Byte';
-      return {
-        size: `${Math.round(bytes / 1024 ** i, 2)} ${sizes[i]}`,
-        sizeInKb: Math.round(bytes / 1024),
-      };
-    }
 
     const { size, sizeInKb } = bytesToSize(files[0]?.size);
 
@@ -52,32 +56,36 @@ export const FileUploadCustom = ({
       setFileSizeIssue(`${size} file size is too large - Max Limit ${imageSize}MB`);
     } else {
       setFileSizeIssue('');
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = async () => {
-          if (reader.readyState === 2) {
-            try {
-              setUploadLoad(true);
-
-              const res = await post(uploadBaseUrl, { image: reader.result });
-              console.log(res);
-              if (res) {
-                setImagesPreview([...imagesPreview, res]);
-                dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
-                setUploadLoad(false);
-              }
-            } catch (error) {
-              setUploadLoad(false);
-              dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
-            }
-          }
-        };
-
-        reader.readAsDataURL(file);
-      });
+      uploadingImage(files);
     }
 
     setUploadLoad(false);
+  };
+
+  const uploadingImage = (files) => {
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        if (reader.readyState === 2) {
+          try {
+            setUploadLoad(true);
+
+            const res = await post(uploadBaseUrl, { image: reader.result });
+
+            if (res) {
+              setImagesPreview([...imagesPreview, res]);
+              dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
+              setUploadLoad(false);
+            }
+          } catch (error) {
+            setUploadLoad(false);
+            dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
+          }
+        }
+      };
+
+      reader.readAsDataURL(file);
+    });
   };
 
   // Hook for handling file drop and selection
@@ -115,24 +123,60 @@ export const FileUploadCustom = ({
     }
   };
 
+  const handleDropNewFile = (file) => {
+    handleFileSelect(file);
+    theme?.handleDrop(file);
+  };
+
   return (
     <div>
       {!isMultiple && imagesPreview?.length >= 1 ? (
         ''
       ) : (
-        <div {...getRootProps()}>
-          <input {...getInputProps()} />
-          <Stack flexDirection="row" alignItems="center">
-            <Button variant="outlined" color="inherit" sx={{ color: 'gray' }}>
-              {title || 'Select File'} {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
-            </Button>
-            {fileSizeIssue && (
-              <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
-            )}
-          </Stack>
-        </div>
+        <>
+          {theme?.type === 'standard' && (
+            <RHFUploadAvatar
+              handleRemoveImage={() => handleRemove(imagesPreview[0]?.public_id)}
+              imagesPreview={imagesPreview}
+              name=""
+              maxSize={imageSize * 1024 * 1024}
+              onDrop={handleDropNewFile}
+              helperText={
+                <Typography
+                  variant="caption"
+                  sx={{
+                    mt: 3,
+                    mx: 'auto',
+                    display: 'block',
+                    textAlign: 'center',
+                    color: 'text.disabled',
+                  }}
+                >
+                  Allowed *.jpeg, *.jpg, *.png, *.gif
+                  <br /> max size of {fData(imageSize * 1024 * 1024)}
+                </Typography>
+              }
+            />
+          )}
+
+          {theme?.type === 'basic' && (
+            <div {...getRootProps()}>
+              <input {...getInputProps()} />
+              <Stack flexDirection="row" alignItems="center">
+                <Button variant="outlined" color="inherit" sx={{ color: 'gray' }}>
+                  {title || 'Select File'}{' '}
+                  {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
+                </Button>
+                {fileSizeIssue && (
+                  <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
+                )}
+              </Stack>
+            </div>
+          )}
+        </>
       )}
-      {imagesPreview?.length >= 1 && (
+
+      {theme?.type === 'basic' && imagesPreview?.length >= 1 && (
         <Stack flexDirection="row">
           {imagesPreview?.map((img, key) => (
             <Stack
@@ -179,9 +223,20 @@ export const FileUploadCustom = ({
 
 FileUploadCustom.propTypes = {
   title: PropTypes.string,
+  theme: PropTypes.shape({
+    type: PropTypes.string,
+    name: PropTypes.string,
+    handleDrop: PropTypes.func,
+  }),
   uploadUrl: PropTypes.string,
   deleteUrl: PropTypes.string,
   setImagesPreview: PropTypes.func,
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
+};
+
+FileUploadCustom.defaultProps = {
+  theme: {
+    type: 'basic',
+  },
 };

@@ -4,8 +4,26 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
 
-import { get, post } from './http';
+import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
+
+export const updatePassword = createAsyncThunk(
+  'auth/password/update',
+  async ({ state, enqueueSnackbar }) => {
+    try {
+      const response = await post(`password/update`, state);
+      if (response) {
+        enqueueSnackbar('Password Updated Successfully!');
+        useSetToken(response?.token);
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 export const passwordReset = createAsyncThunk(
   'auth/password/reset',
@@ -110,3 +128,20 @@ export const getUserProfile = createAsyncThunk('user/profile', async ({ enqueueS
     throw error?.response?.data?.message;
   }
 });
+
+export const updateUserProfile = createAsyncThunk(
+  'user/profile/update',
+  async ({ enqueueSnackbar, state }) => {
+    try {
+      const response = await put(`/user/update`, state);
+      if (response?._id) {
+        enqueueSnackbar('Profile Updated Successfully');
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);

@@ -1,4 +1,5 @@
-import { useState, useCallback } from 'react';
+import { useLocation } from 'react-router';
+import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -32,6 +33,7 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function AccountView() {
+  const location = useLocation();
   const settings = useSettingsContext();
 
   const [currentTab, setCurrentTab] = useState('general');
@@ -39,6 +41,15 @@ export default function AccountView() {
   const handleChangeTab = useCallback((event, newValue) => {
     setCurrentTab(newValue);
   }, []);
+
+  useEffect(() => {
+    if (location?.hash) {
+      const hash = location?.hash?.split('#')[1];
+      setCurrentTab(hash);
+    }
+  }, [location?.hash]);
+
+  console.log(currentTab);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
