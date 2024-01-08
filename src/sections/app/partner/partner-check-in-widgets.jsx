@@ -10,7 +10,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fNumber } from 'src/utils/format-number';
 
-import Chart, { useChart } from 'src/components/chart';
+import { useChart } from 'src/components/chart';
 
 // ----------------------------------------------------------------------
 
@@ -106,7 +106,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               px: { xs: 3, sm: 0 },
             }}
           >
-            <Stack justifyContent="center" alignItems="center">
+            {/* <Stack justifyContent="center" alignItems="center">
               <Chart
                 dir="ltr"
                 type="radialBar"
@@ -118,7 +118,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               <Typography variant="body2" sx={{ opacity: 0.72 }}>
                 Average {item.label1}
               </Typography>
-            </Stack>
+            </Stack> */}
 
             <div>
               <Typography variant="h4" sx={{ mb: 0.5 }}>

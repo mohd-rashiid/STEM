@@ -135,3 +135,20 @@ export const deletePartner = createAsyncThunk(
     }
   }
 );
+
+// partner profile
+export const getPartnerProfile = createAsyncThunk(
+  'partner/profile',
+  async ({ enqueueSnackbar }) => {
+    try {
+      const response = await get(`/partner`);
+      if (response?._id) {
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);

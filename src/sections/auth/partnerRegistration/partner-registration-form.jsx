@@ -1,36 +1,28 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useMemo, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
-import { orange } from '@mui/material/colors';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { Checkbox, TextField, Autocomplete } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getAllCountries } from 'src/server/api/country';
 import { registerPartner } from 'src/server/api/partner';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, {
-  RHFTextField,
-  RHFRadioGroup,
-  RHFAutocomplete,
-} from 'src/components/hook-form';
-import { Autocomplete, Checkbox, TextField } from '@mui/material';
-import { useState } from 'react';
-import { getAllDistrict, getAllState } from 'src/server/api/address';
+import FormProvider, { RHFTextField, RHFRadioGroup } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -427,7 +419,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
       {/* </Grid> */}
     </>
   );
-
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>

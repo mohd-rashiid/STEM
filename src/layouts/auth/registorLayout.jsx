@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
-import Link from '@mui/material/Link';
 
-import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { alpha, useTheme } from '@mui/material/styles';
-import { Button, Grid, Typography } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
+import { Grid, Button, Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
@@ -12,10 +11,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { bgGradient } from 'src/theme/css';
-import { CLIENT_NAME } from 'src/config-global';
-
 import Logo from 'src/components/logo';
+
 export default function RegisterLayout({ children, image, name, text, route }) {
   const theme = useTheme();
 

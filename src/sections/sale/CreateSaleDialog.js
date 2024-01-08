@@ -52,6 +52,7 @@ export default function CreateSaleDialog({ open, setOpen }) {
   }));
 
   console.log(countryList);
+
   const [imagesPreview, setImagesPreview] = useState([]);
   // country
   const [country, setCountry] = useState('Search Country');
@@ -194,6 +195,7 @@ export default function CreateSaleDialog({ open, setOpen }) {
     };
     dispatch(getAllCourses(credentials));
   }, [dispatch, coursesSearchText]);
+
   return (
     <div>
       <Dialog

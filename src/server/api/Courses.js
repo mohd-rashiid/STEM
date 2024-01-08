@@ -32,16 +32,7 @@ export const getAllCourses = createAsyncThunk(
           sort && sort
         }&school=${school && school}`
       );
-      console.log(response);
-      if (response) {
-        return {
-          // response,
-          courses: response?.courses,
-          total: response?.total,
-          page: response?.page,
-        };
-      }
-      return activeSnack({ type: 'error', message: 'something went wrong' });
+      return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;

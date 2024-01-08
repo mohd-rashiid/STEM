@@ -1,8 +1,8 @@
-import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { Box } from '@mui/material';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
@@ -10,8 +10,8 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
+import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 
 import { useRouter } from 'src/routes/hooks';
@@ -22,8 +22,9 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllCourses } from 'src/server/api/courses';
+import { getAllSale } from 'src/server/api/sale';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -40,14 +41,14 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import CourseTableRow from 'src/sections/course/course-table-row';
-import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
+import SaleTableRow from 'src/sections/sale/sale-table-row';
+import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
 
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
-export default function EarningListView() {
+export default function SaleListView() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -57,26 +58,23 @@ export default function EarningListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  // lab model
-  const [selectedSchool, setSelectedSchool] = useState('');
-
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, earningList, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-    courseList: state.Course.courses,
+    saleList: state.sale.sale,
   }));
-  console.log(courseList);
-  // const [saleStatus, setSaleStatus] = useState('');
+  console.log(saleList);
+  const [type, setType] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
-  // console.log(saleStatus);
+  console.log(type);
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
   // };
 
   // Pass the selected values to the SecondModel as a prop
   // const propsForSecondModel = {
-  //   saleStatus,
+  //   type,
   //   selectedServices,
   // };
 
@@ -88,37 +86,34 @@ export default function EarningListView() {
   const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = courseList?.total;
+  const totalPage = saleList?.total;
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
-    { id: 'title', label: 'Title ' },
-    { id: 'description', label: 'description' },
-    { id: 'updatedAt', label: 'Update' },
-    { id: '' },
+    { id: 'total_price', label: 'Price ' },
+    { id: 'sale_status', label: 'Status' },
+    { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
-  console.log(searchText);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      limit: table.rowsPerPage,
       search: searchText || '',
-      school: selectedSchool,
-
-      // partner: '',
-      // sale_status: sort,
+      limit: table.rowsPerPage,
+      partner: '',
+      sale_status: sort,
+      type,
       // date: sortDate,
-      sort,
+      // sort,.
       dispatch,
     };
-    dispatch(getAllCourses(credentials));
-  }, [dispatch, selectedSchool, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+    dispatch(getAllSale(credentials));
+  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(courseList?.courses);
-  }, [courseList]);
+    setTableData(saleList?.sales);
+  }, [saleList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
@@ -182,54 +177,29 @@ export default function EarningListView() {
     },
     [router]
   );
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Box lg={6}>
-            <CustomBreadcrumbs
-              links={[
-                {
-                  name: 'Dashboard',
-                  href: paths.dashboard.root,
-                },
+        <CustomBreadcrumbs
+          links={[
+            {
+              name: 'Dashboard',
+              href: paths.dashboard.root,
+            },
 
-                {
-                  name: 'Course',
-                },
-              ]}
-              action="" // add create button here
-              sx={{
-                mb: { xs: 3, md: 5 },
-              }}
-            />
-          </Box>
-          <Box lg={6}>
-            {' '}
-            <CopyToClipboard
-              text={`${paths.auth.course}?ref='12344`}
-              onCopy={handleCopy}
-              sx={{ width: '100%' }}
-            >
-              <Button
-                variant="outlined"
-                color="inherit"
-                size="small"
-                endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
-              >
-                Share All Courses
-              </Button>
-            </CopyToClipboard>
-          </Box>
-        </Stack>
+            {
+              name: 'Sale',
+            },
+          ]}
+          action="" // add create button here
+          sx={{
+            mb: { xs: 3, md: 5 },
+          }}
+        />
 
         <Card>
-          {/* <Tabs
+          <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -253,15 +223,13 @@ export default function EarningListView() {
                 }
               />
             ))}
-          </Tabs> */}
+          </Tabs>
 
-          <CourseTableToolbar
+          <SaleTableToolbar
             filters={sort}
             isSearchAvailable
-            selectedSchool={selectedSchool}
-            setSelectedSchool={setSelectedSchool}
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
+            type={type}
+            setType={setType}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
@@ -327,7 +295,7 @@ export default function EarningListView() {
 
                 <TableBody>
                   {(tableData || []).map((row) => (
-                    <CourseTableRow
+                    <SaleTableRow
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

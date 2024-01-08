@@ -6,10 +6,11 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import { getUserProfile } from 'src/server/api/auth';
+import { getPartnerProfile } from 'src/server/api/partner';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -31,6 +32,7 @@ function Container({ children }) {
   const router = useRouter();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
+  const { role, successRole } = useGetRoles();
 
   const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
@@ -44,8 +46,12 @@ function Container({ children }) {
         enqueueSnackbar,
       };
       dispatch(getUserProfile(credentials));
+
+      if (role === 'partner' && successRole) {
+        dispatch(getPartnerProfile(credentials));
+      }
     }
-  }, [dispatch, enqueueSnackbar, router, token]);
+  }, [dispatch, enqueueSnackbar, role, router, successRole, token]);
 
   useEffect(() => {
     check();

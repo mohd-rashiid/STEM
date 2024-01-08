@@ -84,6 +84,8 @@ export default function AccountGeneral() {
     });
   }, [reset, account]);
 
+  console.log(account);
+
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>

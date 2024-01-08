@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
@@ -6,7 +7,9 @@ import SchoolIcon from '@mui/icons-material/School';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
@@ -72,7 +75,12 @@ const partnerSideBarData = [
     subheader: 'Dashboard',
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Earnings ', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
+      { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
+      {
+        title: 'Schools in Partnership',
+        path: paths.dashboard.partnership_schools,
+        icon: <ApartmentOutlinedIcon />,
+      },
     ],
   },
 
@@ -80,17 +88,37 @@ const partnerSideBarData = [
     subheader: 'Sale',
     items: [
       { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
+      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <AutoStoriesIcon /> },
 
-      {
-        title: 'Sale Items',
-        path: `user`,
-        icon: icon('ic_user'),
-        children: [
-          { title: 'school', path: paths.dashboard.partner_school },
-          { title: 'course', path: paths.dashboard.course },
-          // { title: 'kit', path: paths.dashboard.kit },
-        ],
-      },
+      // {
+      //   title: 'Sale Items',
+      //   path: `user`,
+      //   icon: icon('ic_user'),
+      //   children: [
+      //     { title: 'school', path: paths.dashboard.root },
+      //     { title: 'course', path: paths.dashboard.course },
+      //     // { title: 'kit', path: paths.dashboard.kit },
+      //   ],
+      // },
+    ],
+  },
+
+  {
+    subheader: 'Extra',
+    isCountryHead: true,
+    items: [
+      { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
+      { title: 'Partner Commission', path: paths.dashboard.sale, icon: <FlagIcon /> },
+      // {
+      //   title: 'Sale Items',
+      //   path: `user`,
+      //   icon: icon('ic_user'),
+      //   children: [
+      //     { title: 'school', path: paths.dashboard.root },
+      //     { title: 'course', path: paths.dashboard.course },
+      //     // { title: 'kit', path: paths.dashboard.kit },
+      //   ],
+      // },
     ],
   },
 ];
@@ -112,8 +140,11 @@ const schoolSideBarData = [
 
 export function useNavData() {
   const { role } = useGetRoles();
+  const { loading, courseList } = useSelector((state) => ({
+    loading: state.partner.loading,
+    courseList: state.partner.courses,
+  }));
 
-  console.log(role);
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
       switch (role) {

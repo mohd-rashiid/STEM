@@ -140,7 +140,7 @@ export default function EarningTableRow({
             <ListItemText
               primary={description}
               // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
               secondaryTypographyProps={{
                 mt: 0.5,
                 component: 'span',
@@ -168,6 +168,7 @@ export default function EarningTableRow({
                 color="inherit"
                 size="small"
                 endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
+                style={{ whiteSpace: 'nowrap' }}
               >
                 Share Course
               </Button>

@@ -7,6 +7,7 @@ import {
   deletePartner,
   registerPartner,
   getPartnerDetails,
+  getPartnerProfile,
   updatePartnerDetails,
 } from '../api/partner';
 
@@ -19,6 +20,7 @@ export const partnerSlice = createSlice({
     partner: {},
     staffDropList: [],
     partnerDetails: {},
+    profile: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -26,6 +28,20 @@ export const partnerSlice = createSlice({
     },
   },
   extraReducers: {
+    // get single partner profile
+    [getPartnerProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.profile = action.payload;
+      state.error = {};
+    },
+    [getPartnerProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // register partner details
     [registerPartner.pending]: (state) => {
       state.loading = true;

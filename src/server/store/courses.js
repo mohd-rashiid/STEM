@@ -1,5 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+import { getAllCourses } from '../api/courses';
+
 // import {
 //   createPartner,
 //   getAllCourses,
@@ -49,18 +51,18 @@ export const coursesSlice = createSlice({
     //   state.error = action.error;
     // },
     // // get all courses
-    // [getAllCourses.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [getAllCourses.fulfilled]: (state, action) => {
-    //   state.loading = false;
-    //   state.courses = action.payload;
-    //   state.error = {};
-    // },
-    // [getAllCourses.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+    [getAllCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.courses = action.payload;
+      state.error = {};
+    },
+    [getAllCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // // get single courses details
     // [getPartnerDetails.pending]: (state) => {
     //   state.loading = true;

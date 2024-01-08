@@ -1,37 +1,40 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
+import { paths } from 'src/routes/routes/paths';
+
 import MainLayout from 'src/layouts/main';
-import picBg from 'src/assets/other/pic.jpg';
 import AuthGuard from 'src/auth/guard/auth-guard';
-import SimpleLayout from 'src/layouts/auth/simple';
-import RegisterLayout from 'src/layouts/auth/registorLayout';
+import LoginAdminPage from 'src/pages/auth/Login';
+import RegisterPage from 'src/pages/auth/Register';
+import LogoutPage from 'src/pages/auth/LogoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
+import SaleItemsListView from 'src/pages/SaleItems';
 import AuthLayout from 'src/layouts/auth/authLayout';
+import SchoolBg from 'src/assets/other/schoolBg.png';
+import ConfirmRole from 'src/pages/auth/ConfirmRole';
+import AuthRoleLayout from 'src/layouts/auth/setRole';
 // import partnerBg from 'src/assets/other/partner.jpg';
 import PartnerBg from 'src/assets/other/partnerBg.png';
-import SchoolBg from 'src/assets/other/schoolBg.png';
-import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
-import LoginSchool from 'src/assets/other/LoginSchool.png';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
+import NewPasswordPage from 'src/pages/auth/NewPassword';
+import LoginSchool from 'src/assets/other/LoginSchool.png';
+import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-import { paths } from 'src/routes/routes/paths';
+
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
 
-const NewPasswordPage = lazy(() => import('src/pages/auth/newPassword'));
-const ConfirmRole = lazy(() => import('src/pages/auth/confirmRole'));
 const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
 const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/LandingWeb/LandingPage'));
-const SalePage = lazy(() => import('src/pages/Sale/sale-list-view'));
+const SalePage = lazy(() => import('src/pages/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
-const CoursePage = lazy(() => import('src/pages/Course/Course-list-view'));
+const CoursePage = lazy(() => import('src/pages/SaleItems/CourseListView'));
 const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
-const LogoutPage = lazy(() => import('src/pages/auth/logoutPage'));
 const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
 const CountryPage = lazy(() => import('src/pages/Country/CountryPage'));
 const LabModelPage = lazy(() => import('src/pages/LabModel/LabModelPage'));
@@ -45,10 +48,7 @@ const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
 const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
-const LoginPage = lazy(() => import('src/pages/auth/login'));
-const RegisterPage = lazy(() => import('src/pages/auth/register'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
-const PartnerSchoolPage = lazy(() => import('src/pages/School/partnerSchool'));
 
 const publicRoutes = [
   {
@@ -77,6 +77,10 @@ const publicRoutes = [
   },
 ];
 
+const admin = 'Admin';
+const partner = 'Partner';
+const school = 'School';
+
 const authRoutes = [
   {
     path: 'auth',
@@ -99,7 +103,7 @@ const authRoutes = [
                 title="Authenticate as an administrator"
                 userRole="admin"
               >
-                <LoginPage role="Admin" />
+                <LoginAdminPage role={admin} />
               </AuthLayout>
             ),
           },
@@ -111,7 +115,7 @@ const authRoutes = [
                 title="Authenticate as an partner"
                 userRole="partner"
               >
-                <LoginPage role="Partner" />
+                <LoginAdminPage role={partner} />
               </AuthLayout>
             ),
           },
@@ -123,7 +127,7 @@ const authRoutes = [
                 title="Authenticate as an school admin"
                 userRole="school"
               >
-                <LoginPage role="School" />
+                <LoginAdminPage role={school} />
               </AuthLayout>
             ),
           },
@@ -211,7 +215,6 @@ const adminRoutes = [
     path: 'partner-type',
     element: <PartnerTypePage />,
   },
-
   // partner
   {
     path: 'partner',
@@ -253,22 +256,21 @@ const partnerRoutes = [
     path: 'sale',
     element: <SalePage />,
   },
+  { path: 'sale/:id', element: <SaleDetailsPage /> },
+
   {
     path: 'earnings',
     element: <EarningPage />,
   },
+
   {
-    path: 'partner-school',
-    element: <PartnerSchoolPage />,
+    path: 'partnership-schools',
+    element: <EarningPage />,
   },
+
   {
-    path: 'course',
-    element: <CoursePage />,
-  },
-  { path: 'sale/:id', element: <SaleDetailsPage /> },
-  {
-    path: 'kit',
-    element: 'kit all list',
+    path: 'sale-items',
+    element: <SaleItemsListView />,
   },
 ];
 

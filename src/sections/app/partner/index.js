@@ -22,15 +22,12 @@ export default function OverviewBookingView() {
     salesChart: state.dashboard.salesChart,
   }));
 
-  const averageSales =
-    dashboardData?.totalSalesCount && dashboardData?.totalSalesValue
-      ? dashboardData.totalSalesValue / dashboardData.totalSalesCount
-      : 0;
+  const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
+    dashboardData;
 
-  const averageEarnings =
-    dashboardData?.totalEarningsCount && dashboardData?.totalEarningsValue
-      ? dashboardData.totalEarningsValue / dashboardData.totalEarningsCount
-      : 0;
+  const averageSales = totalSalesValue / totalSalesCount;
+
+  const averageEarnings = totalEarningsValue / totalEarningsCount;
 
   console.log(earningsChartData);
 
@@ -45,13 +42,13 @@ export default function OverviewBookingView() {
                   {
                     label: 'Total Sales',
                     label1: 'Sales',
-                    percent: averageSales / 100,
+                    percent: averageSales,
                     total: dashboardData?.totalSalesValue,
                   },
                   {
                     label: 'Total Earnings',
                     label1: 'Earnings',
-                    percent: averageEarnings / 100,
+                    percent: averageEarnings,
                     total: dashboardData?.totalEarningsValue,
                   },
                 ],
