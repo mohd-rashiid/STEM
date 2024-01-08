@@ -20,7 +20,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
-
+  const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
     // <Stack>
     //   <Grid>
@@ -119,7 +119,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
             fontWeight: '500',
             lineHeight: '32px',
             color: 'rgba(255, 255, 255, 0.50)',
-            mx: '15rem',
+            // mx: mdUp ? '15rem' : '1rem',
+            mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
             my: '1rem',
             textAlign: 'center',
           }}
@@ -149,17 +150,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
         {mdUp && renderSection}
       </Stack>
-      <Stack
-        sx={{
-          position: 'relative',
-          width: '647px',
-          top: '65rem',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-        }}
-      >
-        {renderContent}
-      </Stack>
+      <Stack>{renderContent}</Stack>
     </Stack>
   );
 }

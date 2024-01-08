@@ -53,11 +53,11 @@ const PartnerSchoolPage = lazy(() => import('src/pages/School/partnerSchool'));
 const publicRoutes = [
   {
     element: (
-      <MainLayout>
-        <Suspense fallback={<SplashScreen />}>
-          <Outlet />
-        </Suspense>
-      </MainLayout>
+      // <MainLayout>
+      <Suspense fallback={<SplashScreen />}>
+        <Outlet />
+      </Suspense>
+      // </MainLayout>
     ),
     children: [{ path: 'landing', element: <LandingPage /> }],
   },

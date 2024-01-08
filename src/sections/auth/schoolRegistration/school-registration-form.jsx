@@ -193,7 +193,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   ];
 
   const renderSchoolDetails = (
-    <Card>
+    <Card sx={{ mb: 20 }}>
       {!mdUp && <CardHeader title="Details" />}
 
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -331,7 +331,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
             size="large"
             loading={isSubmitting || loading}
             sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
-            color="success"
+            // color="success"
           >
             Submit Form
           </LoadingButton>
