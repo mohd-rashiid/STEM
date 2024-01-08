@@ -5,16 +5,19 @@ import MainLayout from 'src/layouts/main';
 import picBg from 'src/assets/other/pic.jpg';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import SimpleLayout from 'src/layouts/auth/simple';
+import RegisterLayout from 'src/layouts/auth/registorLayout';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import AuthLayout from 'src/layouts/auth/authLayout';
-import partnerBg from 'src/assets/other/partner.jpg';
+// import partnerBg from 'src/assets/other/partner.jpg';
+import PartnerBg from 'src/assets/other/partnerBg.png';
+import SchoolBg from 'src/assets/other/schoolBg.png';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-
+import { paths } from 'src/routes/routes/paths';
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
@@ -164,17 +167,28 @@ const authRoutes = [
       {
         path: 'partner-registration',
         element: (
-          <SimpleLayout name="Partner" image={partnerBg}>
+          <RegisterLayout
+            name="Partner"
+            image={PartnerBg}
+            text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+            route={paths.auth.login_partner}
+          >
             <PartnerRegistration />
-          </SimpleLayout>
+          </RegisterLayout>
         ),
       },
       {
         path: 'school-registration',
         element: (
-          <SimpleLayout name="School" image={picBg}>
+          // <SimpleLayout name="School" image={picBg}>
+          <RegisterLayout
+            name="School"
+            image={SchoolBg}
+            text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
+            route={paths.auth.login_school}
+          >
             <SchoolRegistration />
-          </SimpleLayout>
+          </RegisterLayout>
         ),
       },
       {

@@ -32,10 +32,10 @@ export default function SchoolRegistrationView({ id }) {
   };
 
   return (
-    <Container>
+    <>
       <SchoolRegistrationSuccessDialog open={openDialogBool.value} onClose={closeDialogFun} />
       <SchoolRegistrationForm currentJob={currentJob} openDialog={openDialogFun} />
-    </Container>
+    </>
   );
 }
 
