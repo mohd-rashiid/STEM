@@ -38,7 +38,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { createdAt, total_price, sale_status, commission_amount, partner, _id } = row;
+  const { createdAt, total_price, status, commission_amount, partner, _id } = row;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -111,16 +111,23 @@ export default function EarningTableRow({
             <Label
               variant="soft"
               color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
+                (status === 'approved' && 'success') ||
+                (status === 'processing' && 'warning') ||
+                (status === 'overdue' && 'rejected') ||
                 'default'
               }
             >
-              {sale_status}
+              {status}
             </Label>
           </TableCell>
           <TableCell align="center">{commission_amount}</TableCell>
+          <TableCell>
+            <Iconify
+              icon="solar:eye-bold"
+              onClick={() => handleEditClick(_id)}
+              sx={{ cursor: 'pointer' }}
+            />
+          </TableCell>
           {role === 'super_admin' && (
             <>
               <TableCell align="left">

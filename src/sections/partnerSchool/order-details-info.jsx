@@ -15,7 +15,14 @@ import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function OrderDetailsInfo({ customer, delivery, payment, shippingAddress }) {
+export default function OrderDetailsInfo({
+  partnerSchoolDetails,
+  customer,
+  delivery,
+  payment,
+  shippingAddress,
+}) {
+  console.log(partnerSchoolDetails);
   const renderCustomer = (
     <>
       <CardHeader
@@ -28,20 +35,20 @@ export default function OrderDetailsInfo({ customer, delivery, payment, shipping
       />
       <Stack direction="row" sx={{ p: 3 }}>
         <Avatar
-          alt={customer.name}
-          src={customer.avatarUrl}
+          alt="name"
+          // src={avatarUrl}
           sx={{ width: 48, height: 48, mr: 2 }}
         />
 
         <Stack spacing={0.5} alignItems="flex-start" sx={{ typography: 'body2' }}>
-          <Typography variant="subtitle2">{customer.name}</Typography>
+          <Typography variant="subtitle2">'name'</Typography>
 
-          <Box sx={{ color: 'text.secondary' }}>{customer.email}</Box>
+          <Box sx={{ color: 'text.secondary' }}>'email</Box>
 
           <Box>
             IP Address:
             <Box component="span" sx={{ color: 'text.secondary', ml: 0.25 }}>
-              {customer.ipAddress}
+              ipaddrs
             </Box>
           </Box>
 
@@ -73,20 +80,20 @@ export default function OrderDetailsInfo({ customer, delivery, payment, shipping
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             Ship by
           </Box>
-          {delivery.shipBy}
+          jhghjk
         </Stack>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             Speedy
           </Box>
-          {delivery.speedy}
+          speedy
         </Stack>
         <Stack direction="row" alignItems="center">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             Tracking No.
           </Box>
           <Link underline="always" color="inherit">
-            {delivery.trackingNumber}
+            8526463
           </Link>
         </Stack>
       </Stack>
@@ -108,14 +115,38 @@ export default function OrderDetailsInfo({ customer, delivery, payment, shipping
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             Address
           </Box>
-          {shippingAddress.fullAddress}
+          {partnerSchoolDetails?.address?.address_line1} <br />
+          {partnerSchoolDetails?.address?.address_line2}
         </Stack>
-
+        <Stack direction="row">
+          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+            Country
+          </Box>
+          {partnerSchoolDetails?.address?.country}
+        </Stack>
+        <Stack direction="row">
+          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+            District
+          </Box>
+          {partnerSchoolDetails?.address?.district}
+        </Stack>
+        <Stack direction="row">
+          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+            Pincode
+          </Box>
+          {partnerSchoolDetails?.address?.pincode}
+        </Stack>
+        <Stack direction="row">
+          <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+            State
+          </Box>
+          {partnerSchoolDetails?.address?.state}
+        </Stack>
         <Stack direction="row">
           <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
             Phone number
           </Box>
-          {shippingAddress.phoneNumber}
+          {partnerSchoolDetails?.phone}
         </Stack>
       </Stack>
     </>
@@ -135,8 +166,7 @@ export default function OrderDetailsInfo({ customer, delivery, payment, shipping
         <Box component="span" sx={{ color: 'text.secondary', flexGrow: 1 }}>
           Phone number
         </Box>
-
-        {payment.cardNumber}
+        /7456652485
         <Iconify icon="logos:mastercard" width={24} sx={{ ml: 0.5 }} />
       </Stack>
     </>
@@ -166,4 +196,5 @@ OrderDetailsInfo.propTypes = {
   delivery: PropTypes.object,
   payment: PropTypes.object,
   shippingAddress: PropTypes.object,
+  partnerSchoolDetails: PropTypes.any,
 };

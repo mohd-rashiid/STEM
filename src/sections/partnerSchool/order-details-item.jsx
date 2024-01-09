@@ -22,6 +22,7 @@ export default function OrderDetailsItems({
   discount,
   subTotal,
   totalAmount,
+  partnerSchoolDetails,
 }) {
   const renderTotal = (
     <Stack
@@ -69,16 +70,16 @@ export default function OrderDetailsItems({
       </Stack>
     </Stack>
   );
-
+  console.log(items);
   return (
-    <Card>
+    <Card sx={{ marginTop: '1rem' }}>
       <CardHeader
-        title="Details"
-        action={
-          <IconButton>
-            <Iconify icon="solar:pen-bold" />
-          </IconButton>
-        }
+        title="  Partnered School Details"
+        // action={
+        //   <IconButton>
+        //     <Iconify icon="solar:pen-bold" />
+        //   </IconButton>
+        // }
       />
 
       <Stack
@@ -87,7 +88,64 @@ export default function OrderDetailsItems({
         }}
       >
         <Scrollbar>
-          {items.map((item) => (
+          <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around' }}>
+            <Stack>
+              <ListItemText
+                primary={partnerSchoolDetails?.name}
+                secondary={partnerSchoolDetails?.email}
+                // secondary={partnerSchoolDetails?.phone}
+                primaryTypographyProps={{
+                  typography: 'body2',
+                  mt: 1,
+                }}
+                secondaryTypographyProps={{
+                  component: 'span',
+                  color: 'text.disabled',
+                  mt: 0.5,
+                }}
+              />
+            </Stack>
+            <Stack spacing={1.5} sx={{ p: 3, typography: 'body2' }}>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  Address
+                </Box>
+                {partnerSchoolDetails?.address?.address_line1} <br />
+                {partnerSchoolDetails?.address?.address_line2}
+              </Stack>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  Country
+                </Box>
+                {partnerSchoolDetails?.address?.country}
+              </Stack>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  District
+                </Box>
+                {partnerSchoolDetails?.address?.district}
+              </Stack>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  Pincode
+                </Box>
+                {partnerSchoolDetails?.address?.pincode}
+              </Stack>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  State
+                </Box>
+                {partnerSchoolDetails?.address?.state}
+              </Stack>
+              <Stack direction="row">
+                <Box component="span" sx={{ color: 'text.secondary', width: 120, flexShrink: 0 }}>
+                  Phone number
+                </Box>
+                {partnerSchoolDetails?.phone}
+              </Stack>
+            </Stack>
+          </Stack>
+          {/* {items.map((item) => (
             <Stack
               key={item.id}
               direction="row"
@@ -119,10 +177,10 @@ export default function OrderDetailsItems({
                 {fCurrency(item.price)}
               </Box>
             </Stack>
-          ))}
+          ))} */}
         </Scrollbar>
 
-        {renderTotal}
+        {/* {renderTotal} */}
       </Stack>
     </Card>
   );
@@ -130,9 +188,10 @@ export default function OrderDetailsItems({
 
 OrderDetailsItems.propTypes = {
   discount: PropTypes.number,
-  items: PropTypes.array,
+  items: PropTypes.any,
   shipping: PropTypes.number,
   subTotal: PropTypes.number,
   taxes: PropTypes.number,
   totalAmount: PropTypes.number,
+  partnerSchoolDetails: PropTypes.any,
 };

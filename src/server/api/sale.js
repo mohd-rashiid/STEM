@@ -37,10 +37,10 @@ export const getAllSale = createAsyncThunk(
       console.log(response);
       if (response) {
         return {
-          // response,
-          sales: response?.sales,
-          total: response?.total,
-          page: response?.page,
+          response,
+          // sales: response?.sales,
+          // total: response?.total,
+          // page: response?.page,
         };
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

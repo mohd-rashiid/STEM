@@ -65,7 +65,7 @@ export default function PartnerSaleListView() {
   }));
   console.log(saleList);
   const [type, setType] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([]);
+  // const [selectedServices, setSelectedServices] = useState([] );
 
   console.log(type);
   // const handleServiceChange = (selected) => {
@@ -86,12 +86,13 @@ export default function PartnerSaleListView() {
   const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = saleList?.total;
+  const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
     { id: 'total_price', label: 'Price ' },
     { id: 'sale_status', label: 'Status' },
     { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
+    { id: '' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -112,7 +113,7 @@ export default function PartnerSaleListView() {
   }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(saleList?.sales);
+    setTableData(saleList?.response?.sales);
   }, [saleList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
@@ -126,20 +127,20 @@ export default function PartnerSaleListView() {
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-
+  console.log(saleList);
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
+    { value: 'all', label: 'All', color: 'default', count: saleList?.response?.total },
     {
       value: 'pending',
       label: 'Pending',
       color: 'info',
-      count: 0,
+      count: saleList?.response?.count?.processing,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: 0,
+      count: saleList?.response?.count?.approved,
     },
     // {
     //   value: 'rejected',
