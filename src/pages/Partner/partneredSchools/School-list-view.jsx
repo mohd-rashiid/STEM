@@ -38,9 +38,10 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import SchoolTableRow from 'src/sections/school/school-table-row';
+import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
 import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
-import SchoolTableToolbar from 'src/sections/school/school-table-toolbar';
+import PartnerSchoolTableToolbar from 'src/sections/partnerSchool/partnerSchool-table-toolbar';
+import { getAllPartnerSchool } from 'src/server/api/partner';
 
 // ----------------------------------------------------------------------
 
@@ -56,13 +57,12 @@ export default function PartneredSchools() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, schoolList } = useSelector((state) => ({
+  const { loading, partnerSchoolList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-
-    schoolList: state.school.school,
+    partnerSchoolList: state.partner.partnerSchool.response,
   }));
-  console.log(schoolList);
+  console.log(partnerSchoolList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -88,17 +88,18 @@ export default function PartneredSchools() {
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = schoolList?.total;
+  const totalPage = partnerSchoolList?.total;
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
     { id: 'name', label: 'Name ' },
     { id: 'phone', label: 'Phone ' },
     { id: 'email', label: 'Email' },
-    { id: 'lab_model', label: 'Lab Model', align: 'center' },
+    { id: 'partner_code', label: 'Partner Code ' },
+    { id: '' },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
+  // if (role === 'super_admin') {
+  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  // }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -106,17 +107,18 @@ export default function PartneredSchools() {
       limit: table.rowsPerPage,
       partner: '',
       lab_model: selectedLabModel,
+      // lab_model: selectedLabModel,
       // sale_status: sort,
       // date: sortDate,
       // sort,
       dispatch,
     };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, selectedLabModel, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+    dispatch(getAllPartnerSchool(credentials));
+  }, [dispatch, searchText, sort, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(schoolList?.schools);
-  }, [schoolList]);
+    setTableData(partnerSchoolList?.schools);
+  }, [partnerSchoolList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
@@ -188,7 +190,7 @@ export default function PartneredSchools() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="List"
+          // heading="List"
           links={[
             {
               name: 'Dashboard',
@@ -196,7 +198,7 @@ export default function PartneredSchools() {
             },
 
             {
-              name: 'School',
+              name: ' Partnered School',
             },
           ]}
           action={
@@ -240,7 +242,7 @@ export default function PartneredSchools() {
             ))}
           </Tabs> */}
 
-          <SchoolTableToolbar
+          <PartnerSchoolTableToolbar
             filters={sort}
             isSearchAvailable
             selectedLabModel={selectedLabModel}
@@ -312,7 +314,7 @@ export default function PartneredSchools() {
 
                 <TableBody>
                   {(tableData || []).map((row) => (
-                    <SchoolTableRow
+                    <PartnerSchoolTableRow
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

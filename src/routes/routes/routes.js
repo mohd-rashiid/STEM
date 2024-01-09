@@ -24,7 +24,7 @@ import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
 import PartneredSchools from 'src/pages/Partner/partneredSchools/School-list-view';
-
+import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView'
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
@@ -258,6 +258,10 @@ const partnerRoutes = [
   {
     path: 'partnership-schools',
     element: <PartneredSchools />,
+  },
+  {
+    path: 'partnership-schools/:id',
+    element: <PartneredSchoolsDetailsPage />,
   },
   {
     path: 'sale',

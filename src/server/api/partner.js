@@ -152,3 +152,45 @@ export const getPartnerProfile = createAsyncThunk(
     }
   }
 );
+// PartnerShool all list
+export const getAllPartnerSchool = createAsyncThunk(
+  'partner-school/list',
+  async ({ page, search, dispatch, limit, type, partner, lab_model }) => {
+    try {
+      const response = await get(
+        `/school/partner/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&partner=${partner || ''}&lab_model=${lab_model || ''}`
+      );
+      console.log(response);
+      if (response) {
+        return {
+          response,
+          // schools: response?.schools,
+          // total: response?.total,
+          // page: response?.page,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+// partner school single view
+export const getPartnerSchoolDetails = createAsyncThunk(
+  'Partner/single',
+  async ({ partnerSchoolId, dispatch }) => {
+    try {
+      const response = await get(`/school/partner/${partnerSchoolId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
