@@ -52,6 +52,7 @@ export const paths = {
 
     sale_items: `${ROOTS.DASHBOARD}/sale-items`,
     partnership_schools: `${ROOTS.DASHBOARD}/partnership-schools`,
+    partner_commission: `${ROOTS.DASHBOARD}/partner-commission`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,

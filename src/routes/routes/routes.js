@@ -3,13 +3,11 @@ import { Outlet, Navigate } from 'react-router-dom';
 
 import { paths } from 'src/routes/routes/paths';
 
-import MainLayout from 'src/layouts/main';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import LoginAdminPage from 'src/pages/auth/Login';
 import RegisterPage from 'src/pages/auth/Register';
 import LogoutPage from 'src/pages/auth/LogoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
-import SaleItemsListView from 'src/pages/SaleItems';
 import AuthLayout from 'src/layouts/auth/authLayout';
 import SchoolBg from 'src/assets/other/schoolBg.png';
 import ConfirmRole from 'src/pages/auth/ConfirmRole';
@@ -19,10 +17,13 @@ import PartnerBg from 'src/assets/other/partnerBg.png';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
 import NewPasswordPage from 'src/pages/auth/NewPassword';
+import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
+import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
+import PartneredSchools from 'src/pages/Partner/partneredSchools/School-list-view';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -30,21 +31,20 @@ import CreatePassword from 'src/sections/auth/new-password-view';
 
 const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
 const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
-const LandingPage = lazy(() => import('src/pages/LandingWeb/LandingPage'));
-const SalePage = lazy(() => import('src/pages/Sale/SaleListView'));
+const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
+const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
-const CoursePage = lazy(() => import('src/pages/SaleItems/CourseListView'));
 const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
 const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
-const CountryPage = lazy(() => import('src/pages/Country/CountryPage'));
-const LabModelPage = lazy(() => import('src/pages/LabModel/LabModelPage'));
-const SaleDetailsPage = lazy(() => import('src/pages/Sale/SaleUpdatePage'));
-const SchoolUserPage = lazy(() => import('src/pages/SchoolUser/SchoolUserPage'));
+const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
+const LabModelPage = lazy(() => import('src/pages/School/LabModel/LabModelPage'));
+const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
+const SchoolUserPage = lazy(() => import('src/pages/School/SchoolUser/SchoolUserPage'));
 const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage'));
-const PartnerTypePage = lazy(() => import('src/pages/PartnerType/PartnerTypePage'));
+const PartnerTypePage = lazy(() => import('src/pages/Admin/PartnerType/PartnerTypePage'));
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/PartnerProfileView'));
-const EarningPage = lazy(() => import('src/pages/Earning/Earning-list-view'));
+const EarningPage = lazy(() => import('src/pages/Partner/earning/Earning-list-view'));
 const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
@@ -184,7 +184,6 @@ const authRoutes = [
       {
         path: 'school-registration',
         element: (
-          // <SimpleLayout name="School" image={picBg}>
           <RegisterLayout
             name="School"
             image={SchoolBg}
@@ -253,24 +252,31 @@ const adminRoutes = [
 // partner
 const partnerRoutes = [
   {
+    path: 'earnings',
+    element: <EarningPage />,
+  },
+  {
+    path: 'partnership-schools',
+    element: <PartneredSchools />,
+  },
+  {
     path: 'sale',
-    element: <SalePage />,
+    element: <PartnerSaleListView />,
   },
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
   {
-    path: 'earnings',
-    element: <EarningPage />,
-  },
-
-  {
-    path: 'partnership-schools',
-    element: <EarningPage />,
-  },
-
-  {
     path: 'sale-items',
     element: <SaleItemsListView />,
+  },
+  {
+    path: 'partner',
+    element: <PartnerPage />,
+  },
+  { path: 'partner/:id', element: <PartnerProfileView /> },
+  {
+    path: 'partner-commission',
+    element: 'partner-commission',
   },
 ];
 

@@ -14,12 +14,7 @@ export const getAllEarning = createAsyncThunk(
       );
       console.log(response);
       if (response) {
-        return {
-          // response,
-          earnings: response?.earnings,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

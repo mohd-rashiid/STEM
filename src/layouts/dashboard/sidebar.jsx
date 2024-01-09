@@ -77,7 +77,7 @@ const partnerSideBarData = [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
       { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
       {
-        title: 'Schools in Partnership',
+        title: 'Partnered Schools',
         path: paths.dashboard.partnership_schools,
         icon: <ApartmentOutlinedIcon />,
       },
@@ -108,17 +108,7 @@ const partnerSideBarData = [
     isCountryHead: true,
     items: [
       { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
-      { title: 'Partner Commission', path: paths.dashboard.sale, icon: <FlagIcon /> },
-      // {
-      //   title: 'Sale Items',
-      //   path: `user`,
-      //   icon: icon('ic_user'),
-      //   children: [
-      //     { title: 'school', path: paths.dashboard.root },
-      //     { title: 'course', path: paths.dashboard.course },
-      //     // { title: 'kit', path: paths.dashboard.kit },
-      //   ],
-      // },
+      { title: 'Partner Commission', path: paths.dashboard.partner_commission, icon: <FlagIcon /> },
     ],
   },
 ];

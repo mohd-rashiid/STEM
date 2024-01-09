@@ -1,12 +1,15 @@
 import React from 'react';
-import Container from '@mui/material/Container';
-import { Grid, Box, Typography, ListItem, List, ListItemText, Stack } from '@mui/material';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import { Link } from 'react-router-dom';
-import Logo from 'src/components/logo';
+
+import Container from '@mui/material/Container';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
+
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import Logo from 'src/components/logo';
 // import { useDevice } from '../../hooks/useResponsive';
 // import MobileFooter from './MobileFooter';
 
@@ -100,13 +103,13 @@ const Footer = () => {
                         sx={{ color: '#A9A9A9' }}
                         textAlign={mdUp ? 'flex-start' : 'center'}
                       >
-                        {'+91 9400 451 133'}
+                        +91 9400 451 133
                       </Typography>
                       <Typography
                         sx={{ color: '#A9A9A9', fontSize: '12px' }}
                         textAlign={mdUp ? 'flex-start' : 'center'}
                       >
-                        {'contact@stem-xpert.com'}
+                        contact@stem-xpert.com
                       </Typography>
                     </ul>
                   </Box>

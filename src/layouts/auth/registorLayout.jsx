@@ -84,6 +84,16 @@ export default function RegisterLayout({ children, image, name, text, route }) {
     </Stack>
   );
 
+  const handleWindowSize = () => {
+    if (screen1024Up) {
+      return '5rem';
+    }
+    if (mdUp) {
+      return '15rem';
+    }
+    return '1rem';
+  };
+
   const renderSection = (
     <Stack
       // flexGrow={1}
@@ -117,7 +127,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
             lineHeight: '32px',
             color: 'rgba(255, 255, 255, 0.50)',
             // mx: mdUp ? '15rem' : '1rem',
-            mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
+            // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
+            mx: handleWindowSize(),
             my: '1rem',
             textAlign: 'center',
           }}

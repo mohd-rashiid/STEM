@@ -1,31 +1,31 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllEarning } from 'src/server/api/earning';
+import { getAllSchool } from 'src/server/api/school';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
+import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
@@ -38,22 +38,15 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import EarningTableRow from 'src/sections/earning/earning-table-row';
-import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
+import SchoolTableRow from 'src/sections/school/school-table-row';
+import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
+import SchoolTableToolbar from 'src/sections/school/school-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { id: 'createDate', label: 'Create' },
-  { id: 'commission', label: 'Commission ' },
-  { id: 'sale_type', label: 'Sale' },
-  { id: 'total_price', label: 'Total price', align: 'center' },
-  { id: 'status', label: 'Status' },
-];
-
 // ----------------------------------------------------------------------
 
-export default function EarningListView() {
+export default function PartneredSchools() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -61,11 +54,29 @@ export default function EarningListView() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const { role } = useGetRoles();
 
-  const { loading, earningList } = useSelector((state) => ({
+  const { loading, schoolList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
+
+    schoolList: state.school.school,
   }));
+  console.log(schoolList);
+  // const [saleStatus, setSaleStatus] = useState('');
+  // const [selectedServices, setSelectedServices] = useState([]);
+
+  // console.log(saleStatus);
+  // const handleServiceChange = (selected) => {
+  //   setSelectedServices(selected);
+  // };
+
+  // Pass the selected values to the SecondModel as a prop
+  // const propsForSecondModel = {
+  //   saleStatus,
+  //   selectedServices,
+  // };
+  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -73,25 +84,39 @@ export default function EarningListView() {
     to: '',
   });
   const [sort, setSort] = useState('all');
+  // lab model
+  const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = earningList?.total;
-
+  const totalPage = schoolList?.total;
+  const TABLE_HEAD = [
+    { id: 'createDate', label: 'Create' },
+    { id: 'name', label: 'Name ' },
+    { id: 'phone', label: 'Phone ' },
+    { id: 'email', label: 'Email' },
+    { id: 'lab_model', label: 'Lab Model', align: 'center' },
+  ];
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      sort,
-      date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
+      partner: '',
+      lab_model: selectedLabModel,
+      // sale_status: sort,
+      // date: sortDate,
+      // sort,
       dispatch,
     };
-    dispatch(getAllEarning(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+    dispatch(getAllSchool(credentials));
+  }, [dispatch, selectedLabModel, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(earningList?.earnings);
-  }, [earningList]);
+    setTableData(schoolList?.schools);
+  }, [schoolList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
@@ -119,12 +144,12 @@ export default function EarningListView() {
       color: 'success',
       count: 0,
     },
-    {
-      value: 'rejected',
-      label: 'Rejected',
-      color: 'error',
-      count: 0,
-    },
+    // {
+    //   value: 'rejected',
+    //   label: 'Rejected',
+    //   color: 'error',
+    //   count: 0,
+    // },
   ];
 
   const handleDeleteRow = useCallback(
@@ -158,8 +183,12 @@ export default function EarningListView() {
 
   return (
     <>
+      {openCreateSchoolDialog && (
+        <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
+      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
+          heading="List"
           links={[
             {
               name: 'Dashboard',
@@ -167,17 +196,25 @@ export default function EarningListView() {
             },
 
             {
-              name: 'Earning',
+              name: 'School',
             },
           ]}
-          action="" // add create button here
+          action={
+            <Button
+              onClick={() => setOpenCreateSchoolDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="mingcute:add-line" />}
+            >
+              New School
+            </Button>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
 
         <Card>
-          <Tabs
+          {/* <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -197,15 +234,19 @@ export default function EarningListView() {
                     color={tab.color}
                   >
                     {tab.count}
-                  </Label>
+                  </Label> 
                 }
               />
             ))}
-          </Tabs>
+          </Tabs> */}
 
-          <EarningsTableToolbar
+          <SchoolTableToolbar
             filters={sort}
             isSearchAvailable
+            selectedLabModel={selectedLabModel}
+            setSelectedLabModel={setSelectedLabModel}
+            // saleStatus={saleStatus}
+            // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
@@ -271,7 +312,7 @@ export default function EarningListView() {
 
                 <TableBody>
                   {(tableData || []).map((row) => (
-                    <EarningTableRow
+                    <SchoolTableRow
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}
@@ -306,7 +347,7 @@ export default function EarningListView() {
         </Card>
       </Container>
 
-      {/* <ConfirmDialog
+      <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
@@ -327,7 +368,7 @@ export default function EarningListView() {
             Delete
           </Button>
         }
-      /> */}
+      />
     </>
   );
 }
