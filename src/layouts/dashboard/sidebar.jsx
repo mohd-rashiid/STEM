@@ -89,29 +89,10 @@ const partnerSideBarData = [
     items: [
       { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
       { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <AutoStoriesIcon /> },
-
-      // {
-      //   title: 'Sale Items',
-      //   path: `user`,
-      //   icon: icon('ic_user'),
-      //   children: [
-      //     { title: 'school', path: paths.dashboard.root },
-      //     { title: 'course', path: paths.dashboard.course },
-      //     // { title: 'kit', path: paths.dashboard.kit },
-      //   ],
-      // },
-    ],
-  },
-
-  {
-    subheader: 'Extra',
-    isCountryHead: true,
-    items: [
-      { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
-      { title: 'Partner Commission', path: paths.dashboard.partner_commission, icon: <FlagIcon /> },
     ],
   },
 ];
+
 const schoolSideBarData = [
   {
     subheader: 'Dashboard',
@@ -130,10 +111,12 @@ const schoolSideBarData = [
 
 export function useNavData() {
   const { role } = useGetRoles();
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, profile } = useSelector((state) => ({
     loading: state.partner.loading,
-    courseList: state.partner.courses,
+    profile: state.partner.profile,
   }));
+
+  console.log(profile);
 
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
@@ -141,7 +124,44 @@ export function useNavData() {
         case 'super_admin':
           return adminSideBarData;
         case 'partner':
-          return partnerSideBarData;
+          switch (profile?.type) {
+            case 'country_head':
+              return [
+                ...partnerSideBarData,
+                {
+                  subheader: 'Extra',
+                  isCountryHead: true,
+                  items: [
+                    { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
+                    {
+                      title: 'Partner Type',
+                      path: paths.dashboard.partner_type,
+                      icon: <AutoStoriesIcon />,
+                    },
+                    {
+                      title: 'Partner Commission',
+                      path: paths.dashboard.partner_commission,
+                      icon: <FlagIcon />,
+                    },
+                  ],
+                },
+              ];
+
+            case 'sub_head':
+              return [
+                ...partnerSideBarData,
+                {
+                  subheader: 'Extra',
+                  isCountryHead: true,
+                  items: [
+                    { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
+                  ],
+                },
+              ];
+
+            default:
+              return partnerSideBarData;
+          }
         case 'school_user':
           return schoolSideBarData;
         default:
@@ -150,7 +170,7 @@ export function useNavData() {
     };
 
     return handleSideBarDataWithRole();
-  }, [role]);
+  }, [profile?.type, role]);
 
   return data;
 }
