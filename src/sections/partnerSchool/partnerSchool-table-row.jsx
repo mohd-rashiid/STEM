@@ -28,7 +28,7 @@ import { deleteSale } from 'src/server/api/sale';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableRow({
+export default function PartnerSchoolTableRow({
   row,
   selected,
   onSelectRow,
@@ -37,6 +37,7 @@ export default function EarningTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  
 }) {
   const { createdAt, name, email, phone, partner, _id, partner_code } = row;
   const navigate = useNavigate();
@@ -166,7 +167,7 @@ export default function EarningTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleEditClick(_id)}
+          // onClick={() => handleEditClick(_id)}
           // onClick={() => {
           //   onViewRow();
           //   popover.onClose();
@@ -216,7 +217,7 @@ export default function EarningTableRow({
   );
 }
 
-EarningTableRow.propTypes = {
+PartnerSchoolTableRow.propTypes = {
   onDeleteRow: PropTypes.func,
   onEditRow: PropTypes.func,
   onSelectRow: PropTypes.func,
@@ -225,4 +226,5 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  
 };

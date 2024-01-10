@@ -16,7 +16,7 @@ import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function PartnerSchoolTableToolbar({
   filters,
   onFilters,
   setSelectedLabModelId,
@@ -267,7 +267,7 @@ export default function EarningsTableToolbar({
   );
 }
 
-EarningsTableToolbar.propTypes = {
+PartnerSchoolTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
