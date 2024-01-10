@@ -29,13 +29,15 @@ import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
 
-const PartnerRegistration = lazy(() => import('src/pages/Partner/PartnerRegistration'));
+const PartnerRegistration = lazy(
+  () => import('src/pages/Partner/partner-list/PartnerRegistration')
+);
 const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
-const PartnerPage = lazy(() => import('src/pages/Partner/Partner'));
+const PartnerPage = lazy(() => import('src/pages/Partner/partner-list/Partner'));
 const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
 const LabModelPage = lazy(() => import('src/pages/School/LabModel/LabModelPage'));
 const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
@@ -43,7 +45,7 @@ const SchoolUserPage = lazy(() => import('src/pages/School/SchoolUser/SchoolUser
 const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage'));
 const PartnerTypePage = lazy(() => import('src/pages/Admin/PartnerType/PartnerTypePage'));
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
-const PartnerProfileView = lazy(() => import('src/pages/Partner/PartnerProfileView'));
+const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-list/PartnerProfileView'));
 const EarningPage = lazy(() => import('src/pages/Partner/earning/Earning-list-view'));
 const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));

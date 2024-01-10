@@ -169,6 +169,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
     console.log('Credentials:', credentials);
     dispatch(getAllState(credentials));
   }, [dispatch, searchValueState, selectedCountry]);
+
   const handleAutocompleteChangeState = (_, newValue) => {
     setSelectedState(newValue?.value || '');
   };
@@ -194,12 +195,14 @@ export default function PartnerRegistrationForm({ openDialog }) {
     console.log('Credentials:', credentials);
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchValueDistrict, selectedState]);
+
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrict(newValue?.value || '');
   };
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
+
   const optionDistrict = [
     { label: 'All', value: '' },
     ...(districtList?.districts || []).map((results) => ({
@@ -207,6 +210,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       value: results?._id,
     })),
   ];
+
   const renderProfile = (
     <>
       {/* {mdUp && (

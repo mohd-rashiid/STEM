@@ -44,12 +44,7 @@ export const getAllPartnerType = createAsyncThunk(
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);
       if (response) {
-        return {
-          response,
-          // partnerTypes: response?.partnertypes,
-          // total: response?.total,
-          // page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

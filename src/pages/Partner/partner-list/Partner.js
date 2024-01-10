@@ -17,7 +17,6 @@ import {
   MenuItem,
   TableBody,
   TableCell,
-  TextField,
   Typography,
   IconButton,
   TableContainer,
@@ -87,7 +86,7 @@ export default function PartnerPage() {
     tab: 0,
     label: 'all',
   });
-  console.log();
+
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
     _id: '',
@@ -258,6 +257,7 @@ export default function PartnerPage() {
     { label: 'Franchise', value: 'franchise' },
     { label: 'Country Head', value: 'country_head' },
   ];
+
   return (
     <>
       <MetaHelmet title="Partners" />
@@ -293,7 +293,7 @@ export default function PartnerPage() {
             sx={{
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-around',
+              justifyContent: 'start',
               marginTop: '10px',
             }}
           >
@@ -313,8 +313,8 @@ export default function PartnerPage() {
                 }}
               />
             </Stack>
-            <Stack sx={{ marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
+            <Stack sx={{ marginTop: '-4rem', mr: 3 }}>
+              <Typography gutterBottom sx={{ fontSize: '12px' }}>
                 Select Country
               </Typography>
               <ReactSelect
@@ -339,7 +339,7 @@ export default function PartnerPage() {
                 }}
               />
             </Stack>
-            <Stack sx={{ marginLeft: '3px', marginTop: '-4rem' }}>
+            <Stack sx={{ marginTop: '-4rem' }}>
               <Typography gutterBottom sx={{ fontSize: '12px' }}>
                 Select Partner Type
               </Typography>
@@ -365,7 +365,7 @@ export default function PartnerPage() {
                 }}
               />
             </Stack>
-
+            {/* 
             <Stack sx={{ paddingRight: '3px', marginTop: '-2.4rem' }}>
               <TextField
                 sx={{ width: 180 }}
@@ -391,7 +391,7 @@ export default function PartnerPage() {
                   </MenuItem>
                 ))}
               </TextField>
-            </Stack>
+            </Stack> */}
           </Stack>
         </Stack>
 
