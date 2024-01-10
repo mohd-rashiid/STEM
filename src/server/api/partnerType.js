@@ -45,10 +45,10 @@ export const getAllPartnerType = createAsyncThunk(
       console.log(response);
       if (response) {
         return {
-          // response,
-          partnerTypes: response?.partnertypes,
-          total: response?.total,
-          page: response?.page,
+          response,
+          // partnerTypes: response?.partnertypes,
+          // total: response?.total,
+          // page: response?.page,
         };
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

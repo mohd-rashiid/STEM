@@ -49,6 +49,7 @@ const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
+const PartnerCommissionListView = lazy(()=> import ('src/pages/Partner/partnerCommission/PartnerCommission-list'))
 
 const publicRoutes = [
   {
@@ -280,7 +281,7 @@ const partnerRoutes = [
   { path: 'partner/:id', element: <PartnerProfileView /> },
   {
     path: 'partner-commission',
-    element: 'partner-commission',
+    element: <PartnerCommissionListView />,
   },
 ];
 

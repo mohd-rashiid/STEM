@@ -30,7 +30,7 @@ export const countrySlice = createSlice({
       state.loading = true;
     },
     [createCountry.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.country;
+      const jsonState = covertToJSON(state)?.country; 
       const newCountrysList = jsonState?.countries;
 
       const modifiedCountryList = {

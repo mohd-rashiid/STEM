@@ -201,15 +201,15 @@ export default function PartneredSchools() {
               name: ' Partnered School',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreateSchoolDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New School
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateSchoolDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New School
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -315,6 +315,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row) => (
                     <PartnerSchoolTableRow
+                    
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

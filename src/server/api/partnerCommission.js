@@ -27,7 +27,7 @@ export const createPartnerCommission = createAsyncThunk(
 
 export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
-  async ({ page, search, dispatch, limit }) => {
+  async ({ page, search, limit, dispatch }) => {
     try {
       const URL = `/partner-commission/admin/all?page=${page && page}&search=${
         search && search
@@ -39,10 +39,7 @@ export const getAllPartnerCommission = createAsyncThunk(
       console.log(response);
       if (response) {
         return {
-          // response,
-          countries: response?.countries,
-          total: response?.total,
-          page: response?.page,
+          response,
         };
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
