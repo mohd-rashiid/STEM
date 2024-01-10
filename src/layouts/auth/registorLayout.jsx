@@ -86,12 +86,9 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
   const handleWindowSize = () => {
     if (screen1024Up) {
-      return '5rem';
-    }
-    if (mdUp) {
       return '15rem';
     }
-    return '1rem';
+    return '5rem';
   };
 
   const renderSection = (

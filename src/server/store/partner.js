@@ -9,6 +9,8 @@ import {
   getPartnerDetails,
   getPartnerProfile,
   updatePartnerDetails,
+  getAllPartnerSchool,
+  getPartnerSchoolDetails,
 } from '../api/partner';
 
 export const partnerSlice = createSlice({
@@ -21,6 +23,8 @@ export const partnerSlice = createSlice({
     staffDropList: [],
     partnerDetails: {},
     profile: {},
+    partnerSchool: {},
+    partnerSchoolDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -134,6 +138,32 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [deletePartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // get all partner school
+    [getAllPartnerSchool.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerSchool.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerSchool = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // partner school single view
+    [getPartnerSchoolDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerSchoolDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerSchoolDetails = action.payload;
+      state.error = {};
+    },
+    [getPartnerSchoolDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
