@@ -4,10 +4,13 @@ import { useSelector } from 'react-redux';
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
 import SchoolIcon from '@mui/icons-material/School';
+import PeopleIcon from '@mui/icons-material/People';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import InventoryIcon from '@mui/icons-material/Inventory';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
+import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
@@ -88,7 +91,7 @@ const partnerSideBarData = [
     subheader: 'Sale',
     items: [
       { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
-      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <AutoStoriesIcon /> },
+      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <InventoryIcon /> },
     ],
   },
 ];
@@ -132,16 +135,16 @@ export function useNavData() {
                   subheader: 'Extra',
                   isCountryHead: true,
                   items: [
-                    { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
+                    { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
                     {
                       title: 'Partner Type',
                       path: paths.dashboard.partner_type,
-                      icon: <AutoStoriesIcon />,
+                      icon: <PeopleIcon />,
                     },
                     {
                       title: 'Partner Commission',
                       path: paths.dashboard.partner_commission,
-                      icon: <FlagIcon />,
+                      icon: <ChecklistRtlIcon />,
                     },
                   ],
                 },

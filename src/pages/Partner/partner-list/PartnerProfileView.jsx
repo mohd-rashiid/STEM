@@ -22,6 +22,7 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import ProfileHome from 'src/sections/partner/profile-home';
 import ProfileCover from 'src/sections/partner/profile-cover';
 
+import PartnerSaleListView from '../sale/SaleListView';
 import PartnerUpdatePage from './PartnerUpdateViewPage';
 
 // ----------------------------------------------------------------------
@@ -126,7 +127,8 @@ export default function PartnerProfileView() {
       </Card>
 
       {currentTab === 'profile' && <ProfileHome info={_userAbout} posts={_userFeeds} />}
-      {currentTab === 'update' && <PartnerUpdatePage />}
+      {currentTab === 'sales' && <PartnerSaleListView minimal partnerId={partnerId} />}
+      {currentTab === 'update' && <PartnerUpdatePage setCurrentTab={setCurrentTab} />}
     </Container>
   );
 }

@@ -1,48 +1,40 @@
-import PropTypes from 'prop-types';
 import * as Yup from 'yup';
-
+import { parseInt } from 'lodash';
+import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useState, useEffect, useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { yupResolver } from '@hookform/resolvers/yup';
 // @mui
 import {
-  Stack,
-  Alert,
-  Dialog,
-  TextField,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Typography,
-  Autocomplete,
-  Card,
   Box,
-  FormControl,
-  InputLabel,
+  Stack,
+  Dialog,
   Select,
+  TextField,
+  InputLabel,
+  DialogTitle,
+  FormControl,
+  Autocomplete,
+  DialogContent,
 } from '@mui/material';
-import MenuItem from '@mui/material/MenuItem';
-// components
-import { colors } from 'src/theme/colors';
-import { clearEnquiryError } from 'src/server/store/enquiry';
-import { createCountry, getAllCountries, updateCountryDetails } from 'src/server/api/country';
-import { useSnackbar } from 'src/components/snackbar';
 
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+// components
+import { getAllCountries } from 'src/server/api/country';
+import { clearEnquiryError } from 'src/server/store/enquiry';
+import { getAllPartnerType } from 'src/server/api/partnerType';
 import {
   createPartnerCommission,
   updatePartnerCommissionDetails,
 } from 'src/server/api/partnerCommission';
+
+import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { getAllState } from 'src/server/api/address';
-import { getAllPartnerType } from 'src/server/api/partnerType';
-import { parseInt } from 'lodash';
 
 CreatePartnerCommissionDialog.propTypes = {
   open: PropTypes.bool,
@@ -67,7 +59,7 @@ export default function CreatePartnerCommissionDialog({
   };
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
-  const { loading, error, countryList, stateList, partnerTypesList } = useSelector((state) => ({
+  const { loading, countryList, partnerTypesList } = useSelector((state) => ({
     loading: state.country.loading,
     countryList: state.country.country,
     error: state.country.error,
@@ -193,7 +185,6 @@ export default function CreatePartnerCommissionDialog({
   //   }),
   //   []
   // );
-  console.log(isUpdate?.type);
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
@@ -204,13 +195,13 @@ export default function CreatePartnerCommissionDialog({
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
       };
-    } else
-      return {
-        partner_type: {},
-        country: {},
-        commission_percentage: '',
-        type: '',
-      };
+    }
+    return {
+      partner_type: {},
+      country: {},
+      commission_percentage: '',
+      type: '',
+    };
   }, [
     defaultCountry,
     defaultPartnertype,
@@ -224,7 +215,7 @@ export default function CreatePartnerCommissionDialog({
       setSelectedCountry(isUpdate?.country?._id);
       setSelectedPartnerType(isUpdate?.district?._id);
       setType(isUpdate?.type);
-    }else{
+    } else {
       setSelectedCountry('');
       setSelectedPartnerType('');
     }
@@ -243,8 +234,6 @@ export default function CreatePartnerCommissionDialog({
 
   const {
     reset,
-    control,
-    watch,
     handleSubmit,
     formState: { isSubmitting, errors },
   } = methods;
@@ -278,7 +267,7 @@ export default function CreatePartnerCommissionDialog({
         // ...data,
         country: selectedCountry,
         partner_type: selectedPartnerType,
-        type: type,
+        type,
         commission_percentage: parseInt(data?.commission_percentage),
       },
       reset,
@@ -290,7 +279,7 @@ export default function CreatePartnerCommissionDialog({
         // ...data,
         country: selectedCountry,
         partner_type: selectedPartnerType,
-        type: type,
+        type,
         commission_percentage: parseInt(data?.commission_percentage),
       },
       partnerCommissionId: isUpdate?._id,
@@ -488,7 +477,7 @@ export default function CreatePartnerCommissionDialog({
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
-      > 
+      >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Partner Commission' : 'Create Partner Commission'}
         </DialogTitle>

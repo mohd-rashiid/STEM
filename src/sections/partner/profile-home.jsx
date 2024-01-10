@@ -13,12 +13,12 @@ import { alpha } from '@mui/material/styles';
 import InputBase from '@mui/material/InputBase';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
+import { Chip, Tooltip, Typography } from '@mui/material';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 
-import { _socials } from 'src/_mock';
+import { fDate } from 'src/utils/format-time';
 
 import Iconify from 'src/components/iconify';
-
-import ProfilePostItem from './profile-post-item';
 
 // ----------------------------------------------------------------------
 
@@ -40,7 +40,7 @@ export default function ProfileHome({ info, posts }) {
         direction="row"
         divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
       >
-        <Stack width={1}>
+        <Stack width={1} sx={{ textTransform: 'capitalize' }}>
           {partnerDetails?.head_partner?.name}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
             Head Partner
@@ -57,49 +57,47 @@ export default function ProfileHome({ info, posts }) {
     </Card>
   );
 
+  console.log(partnerDetails);
   const renderAbout = (
     <Card>
-      <CardHeader title="About" />
+      <Stack
+        sx={{ p: 2, pb: 0 }}
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+      >
+        <Typography variant="subtitle1">About</Typography>
+        <Chip color="warning" label={partnerDetails?.partner_type?.title} />
+      </Stack>
 
       <Stack spacing={2} sx={{ p: 3 }}>
-        <Box sx={{ typography: 'body2' }}>{info.quote}</Box>
+        <Box sx={{ typography: 'body2', maxWidth: 500 }}>
+          {partnerDetails?.name} is a {partnerDetails?.type?.replace('_', ' ')} partner under{' '}
+          {partnerDetails?.head_partner?.name}, the head partner, and he joined on{' '}
+          {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
+        </Box>
 
-        <Stack direction="row" spacing={2}>
+        <Stack direction="row" alignItems="center" spacing={2}>
           <Iconify icon="mingcute:location-fill" width={24} />
 
           <Box sx={{ typography: 'body2' }}>
             {`Live at `}
             <Link variant="subtitle2" color="inherit">
-              {info.country}
+              {partnerDetails?.country?.name}
             </Link>
           </Box>
         </Stack>
 
-        <Stack direction="row" sx={{ typography: 'body2' }}>
-          <Iconify icon="fluent:mail-24-filled" width={24} sx={{ mr: 2 }} />
-          {info.email}
+        <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
+          <Iconify icon="fluent:phone-24-filled" width={24} sx={{ mr: 2 }} />
+          {partnerDetails.phone}
         </Stack>
 
-        <Stack direction="row" spacing={2}>
+        <Stack direction="row" alignItems="center" spacing={2}>
           <Iconify icon="ic:round-business-center" width={24} />
-
-          <Box sx={{ typography: 'body2' }}>
-            {info.role} {`at `}
-            <Link variant="subtitle2" color="inherit">
-              {info.company}
-            </Link>
-          </Box>
-        </Stack>
-
-        <Stack direction="row" spacing={2}>
-          <Iconify icon="ic:round-business-center" width={24} />
-
-          <Box sx={{ typography: 'body2' }}>
-            {`Studied at `}
-            <Link variant="subtitle2" color="inherit">
-              {info.school}
-            </Link>
-          </Box>
+          <Tooltip title="Qualification">
+            <Box sx={{ typography: 'body2' }}>{partnerDetails.qualification}</Box>
+          </Tooltip>
         </Stack>
       </Stack>
     </Card>
@@ -140,34 +138,26 @@ export default function ProfileHome({ info, posts }) {
     </Card>
   );
 
+  const address = partnerDetails?.address;
+
   const renderSocials = (
     <Card>
-      <CardHeader title="Social" />
+      <CardHeader title="Address" />
 
-      <Stack spacing={2} sx={{ p: 3 }}>
-        {_socials.map((link) => (
-          <Stack
-            key={link.name}
-            spacing={2}
-            direction="row"
-            sx={{ wordBreak: 'break-all', typography: 'body2' }}
-          >
-            <Iconify
-              icon={link.icon}
-              width={24}
-              sx={{
-                flexShrink: 0,
-                color: link.color,
-              }}
-            />
-            <Link color="inherit">
-              {link.value === 'facebook' && info.socialLinks.facebook}
-              {link.value === 'instagram' && info.socialLinks.instagram}
-              {link.value === 'linkedin' && info.socialLinks.linkedin}
-              {link.value === 'twitter' && info.socialLinks.twitter}
-            </Link>
-          </Stack>
-        ))}
+      <Stack spacing={2} sx={{ p: 3, pt: 0 }}>
+        <Stack spacing={0} direction="column" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
+          <Typography variant="body2">{address?.address_line1}</Typography>
+          <Typography variant="body2">{address?.address_line2}</Typography>
+          <Typography variant="body2">{address?.pincode}</Typography>
+        </Stack>
+        <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
+          <LocationOnIcon />
+          Sate : {address?.state?.name}
+        </Stack>
+        <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
+          <LocationOnIcon />
+          District : {address?.district?.name}
+        </Stack>
       </Stack>
     </Card>
   );
@@ -178,20 +168,12 @@ export default function ProfileHome({ info, posts }) {
         <Stack spacing={3}>
           {renderFollows}
 
-          {renderAbout}
-
           {renderSocials}
         </Stack>
       </Grid>
 
       <Grid xs={12} md={8}>
-        <Stack spacing={3}>
-          {renderPostInput}
-
-          {posts.map((post) => (
-            <ProfilePostItem key={post.id} post={post} />
-          ))}
-        </Stack>
+        <Stack spacing={3}>{renderAbout}</Stack>
       </Grid>
     </Grid>
   );

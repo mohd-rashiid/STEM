@@ -81,7 +81,7 @@ export const getAllPartner = createAsyncThunk(
 );
 
 export const getPartnerDetails = createAsyncThunk(
-  'Partner/single',
+  'partner/single',
   async ({ partnerId, dispatch }) => {
     try {
       const response = await get(`/partner/admin/${partnerId}/`);
@@ -97,17 +97,20 @@ export const getPartnerDetails = createAsyncThunk(
 );
 
 export const updatePartnerDetails = createAsyncThunk(
-  'Partner/update',
-  async ({ state, partnerId, dispatch, navigate }) => {
+  'partner/update',
+  async ({ state, partnerId, dispatch, navigate, tabChange }) => {
     try {
       const URL = `/partner/admin/${partnerId}`;
 
       const response = await put(URL, state);
       if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'partner updated Successfully' }));
         if (navigate) {
           navigate();
         }
-        dispatch(activeSnack({ type: 'success', message: 'partner updated Successfully' }));
+        if (tabChange) {
+          tabChange();
+        }
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

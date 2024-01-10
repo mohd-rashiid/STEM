@@ -6,7 +6,7 @@ import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 // apply base url for axios
 export const TOKEN_PREFIX = 'token';
 
-export const DEV_BASE_URL = 'http://192.168.1.37:4000';
+export const DEV_BASE_URL = 'http://192.168.1.52:4000';
 export const PRO_BASE_URL = 'http://35.154.251.110:4000/';
 // export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 

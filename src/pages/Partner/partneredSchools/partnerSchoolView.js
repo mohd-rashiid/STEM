@@ -1,75 +1,20 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
-import { useState, useEffect, useCallback } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
-import List from '@mui/material/List';
-import { LoadingButton } from '@mui/lab';
-import ListItem from '@mui/material/ListItem';
-import Typography from '@mui/material/Typography';
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import { KeyboardBackspace } from '@mui/icons-material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import HomeTwoToneIcon from '@mui/icons-material/HomeTwoTone';
-import FlagTwoToneIcon from '@mui/icons-material/FlagTwoTone';
-import PinchTwoToneIcon from '@mui/icons-material/PinchTwoTone';
-import SchoolTwoToneIcon from '@mui/icons-material/SchoolTwoTone';
-import PublicTwoToneIcon from '@mui/icons-material/PublicTwoTone';
-import HandshakeTwoToneIcon from '@mui/icons-material/HandshakeTwoTone';
-import HouseboatTwoToneIcon from '@mui/icons-material/HouseboatTwoTone';
-import GroupWorkTwoToneIcon from '@mui/icons-material/GroupWorkTwoTone';
-import HistoryEduTwoToneIcon from '@mui/icons-material/HistoryEduTwoTone';
-import LocationCityTwoToneIcon from '@mui/icons-material/LocationCityTwoTone';
-import SupportAgentTwoToneIcon from '@mui/icons-material/SupportAgentTwoTone';
-import AccountCircleTwoToneIcon from '@mui/icons-material/AccountCircleTwoTone';
-import CurrencyRupeeTwoToneIcon from '@mui/icons-material/CurrencyRupeeTwoTone';
 // @mui
-import {
-  Box,
-  Card,
-  Grid,
-  Stack,
-  Badge,
-  Alert,
-  Button,
-  Select,
-  MenuItem,
-  Container,
-  TextField,
-  Accordion,
-  CardMedia,
-  InputLabel,
-  FormControl,
-  CardContent,
-  AccordionSummary,
-  AccordionDetails,
-} from '@mui/material';
+import { Grid, Stack, Container } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
-import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { _orders, ORDER_STATUS_OPTIONS } from 'src/_mock';
 import { getPartnerSchoolDetails } from 'src/server/api/partner';
-import PartnerSchoolBg from 'src/assets/other/PartnerSchool.jpg';
 
-import { useSettingsContext } from 'src/components/settings';
 // components
-import Iconify from 'src/components/iconify';
+import { useSettingsContext } from 'src/components/settings';
 
-import OrderDetailsInfo from 'src/sections/partnerSchool/order-details-info';
 import OrderDetailsItems from 'src/sections/partnerSchool/order-details-item';
-import OrderDetailsToolbar from 'src/sections/partnerSchool/order-details-toolbar';
-import OrderDetailsHistory from 'src/sections/partnerSchool/order-details-history';
 
-export default function partnersSchoolDetailsPage({ id }) {
+export default function PartnersSchoolDetailsPage({ id }) {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
@@ -84,7 +29,7 @@ export default function partnersSchoolDetailsPage({ id }) {
   // const currentOrder = _orders.filter((order) => order.id === id)[0];
   // const statues = currentOrder?.status || '';
   // const [status, setStatus] = useState(statues);
-  console.log(status);
+  // console.log(status);
   // const handleChangeStatus = useCallback((newValue) => {
   //   setStatus(newValue);
   // }, []);
@@ -197,7 +142,7 @@ export default function partnersSchoolDetailsPage({ id }) {
   );
 }
 
-partnersSchoolDetailsPage.propTypes = {
+PartnersSchoolDetailsPage.propTypes = {
   id: PropTypes.string,
 };
 //

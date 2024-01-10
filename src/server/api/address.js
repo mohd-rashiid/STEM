@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { del, get, put, post } from './http';
+import { get } from './http';
 import { activeSnack } from '../store/common';
 
 export const getAllState = createAsyncThunk(
@@ -8,9 +8,9 @@ export const getAllState = createAsyncThunk(
   async ({ page, search, limit, dispatch, countryId }) => {
     try {
       const response = await get(
-        `/state/all/${countryId}?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }`
+        `/state/all?country=${countryId && countryId}&page=${page && page}&search=${
+          search && search
+        }&limit=${limit && limit}`
       );
       console.log(response);
       if (response) {
@@ -34,9 +34,9 @@ export const getAllDistrict = createAsyncThunk(
   async ({ page, search, limit, dispatch, stateId }) => {
     try {
       const response = await get(
-        `/district/all/${stateId}?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }`
+        `/district/all?state=${stateId && stateId}?page=${page && page}&search=${
+          search && search
+        }&limit=${limit && limit}`
       );
       console.log(response);
       if (response) {

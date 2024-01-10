@@ -20,7 +20,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllSchool } from 'src/server/api/school';
+import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -39,11 +39,8 @@ import {
 } from 'src/components/table';
 
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
-import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
-import { getAllPartnerSchool } from 'src/server/api/partner';
-import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
+import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -211,7 +208,7 @@ export default function PartneredSchools() {
             },
 
             {
-              name: ' Partnered Commission',
+              name: ' Partner Commission',
             },
           ]}
           action={

@@ -8,8 +8,8 @@ import {
   registerPartner,
   getPartnerDetails,
   getPartnerProfile,
-  updatePartnerDetails,
   getAllPartnerSchool,
+  updatePartnerDetails,
   getPartnerSchoolDetails,
 } from '../api/partner';
 

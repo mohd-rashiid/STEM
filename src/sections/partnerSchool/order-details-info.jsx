@@ -41,9 +41,9 @@ export default function OrderDetailsInfo({
         />
 
         <Stack spacing={0.5} alignItems="flex-start" sx={{ typography: 'body2' }}>
-          <Typography variant="subtitle2">'name'</Typography>
+          <Typography variant="subtitle2">name</Typography>
 
-          <Box sx={{ color: 'text.secondary' }}>'email</Box>
+          <Box sx={{ color: 'text.secondary' }}>email</Box>
 
           <Box>
             IP Address:

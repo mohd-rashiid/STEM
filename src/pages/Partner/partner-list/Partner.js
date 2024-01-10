@@ -8,6 +8,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
   Card,
+  Chip,
   Table,
   Stack,
   Paper,
@@ -46,8 +47,6 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  // { _id: 'auto_id', label: 'Sl no', alignRight: false },
-  // { _id: 'created_on', label: 'Created On', alignRight: false },
   { _id: 'name', label: 'name', alignRight: false },
   { _id: 'phone', label: 'Phone', alignRight: false },
 
@@ -486,8 +485,20 @@ export default function PartnerPage() {
                             </Stack>
                           </TableCell>
                           <TableCell align="left">{phone}</TableCell>
-                          <TableCell align="left">{type}</TableCell>
-                          <TableCell align="left">{partner_type?.type}</TableCell>
+                          <TableCell align="left">
+                            <Chip
+                              color="default"
+                              variant="outlined"
+                              size="small"
+                              label={type?.replace('_', ' ')}
+                              sx={{
+                                textTransform: 'capitalize',
+                              }}
+                            />
+                          </TableCell>
+                          <TableCell align="left">
+                            <Chip label={partner_type?.title} color="warning" size="small" />
+                          </TableCell>
                           <TableCell align="left">{head_partner?.name}</TableCell>
 
                           <TableCell align="left">{country?.name}</TableCell>

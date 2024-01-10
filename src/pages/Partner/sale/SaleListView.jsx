@@ -1,3 +1,4 @@
+import PropType from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -43,12 +44,11 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
-
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
-export default function PartnerSaleListView() {
+export default function PartnerSaleListView({ minimal, partnerId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -102,7 +102,7 @@ export default function PartnerSaleListView() {
       page: table.page + 1,
       search: searchText || '',
       limit: table.rowsPerPage,
-      partner: '',
+      partner: partnerId || '',
       sale_status: sort,
       type,
       // date: sortDate,
@@ -110,7 +110,7 @@ export default function PartnerSaleListView() {
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId]);
 
   useEffect(() => {
     setTableData(saleList?.response?.sales);
@@ -182,22 +182,24 @@ export default function PartnerSaleListView() {
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <CustomBreadcrumbs
-          links={[
-            {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
+        {!minimal && (
+          <CustomBreadcrumbs
+            links={[
+              {
+                name: 'Dashboard',
+                href: paths.dashboard.root,
+              },
 
-            {
-              name: 'Sale',
-            },
-          ]}
-          action="" // add create button here
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
-        />
+              {
+                name: 'Sale',
+              },
+            ]}
+            action=""
+            sx={{
+              mb: { xs: 3, md: 5 },
+            }}
+          />
+        )}
 
         <Card>
           <Tabs
@@ -356,3 +358,8 @@ export default function PartnerSaleListView() {
     </>
   );
 }
+
+PartnerSaleListView.propTypes = {
+  minimal: PropType.bool,
+  partnerId: PropType.string,
+};

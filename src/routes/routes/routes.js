@@ -24,7 +24,9 @@ import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
 import PartneredSchools from 'src/pages/Partner/partneredSchools/School-list-view';
-import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView'
+import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
+import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView';
+
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
@@ -51,7 +53,9 @@ const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
-const PartnerCommissionListView = lazy(()=> import ('src/pages/Partner/partnerCommission/PartnerCommission-list'))
+const PartnerCommissionListView = lazy(
+  () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
+);
 
 const publicRoutes = [
   {
@@ -284,6 +288,11 @@ const partnerRoutes = [
   {
     path: 'partner-commission',
     element: <PartnerCommissionListView />,
+  },
+
+  {
+    path: 'partner-type',
+    element: <PartnerTypePartnerView />,
   },
 ];
 

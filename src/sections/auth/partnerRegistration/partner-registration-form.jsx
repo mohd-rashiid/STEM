@@ -132,7 +132,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
   ];
 
   const optionCountry = [
-    { label: 'All', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -334,7 +333,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
           </Stack> */}
           <Stack>
             <Autocomplete
-              id="country-select-demo"
+              id="state-select-demo"
               sx={{ width: '100%' }}
               options={optionState}
               autoHighlight

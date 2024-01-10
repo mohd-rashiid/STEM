@@ -17,14 +17,17 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { getAllCountries } from 'src/server/api/country';
+import { updatePartnerDetails } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-export default function JobNewEditForm({ currentJob }) {
+export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -32,16 +35,59 @@ export default function JobNewEditForm({ currentJob }) {
 
   const { enqueueSnackbar } = useSnackbar();
 
-  const { partnerDetails, partnerTypesList } = useSelector((state) => ({
-    partnerDetails: state.partner.partnerDetails,
-    partnerTypesList: state.partnerType.partnerType,
-  }));
+  const { partnerDetails, partnerTypesList, loading, countryList, stateList, districtList } =
+    useSelector((state) => ({
+      partnerDetails: state.partner.partnerDetails,
+      loading: state.partner.loading,
+      partnerTypesList: state.partnerType.partnerType,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+    }));
 
   const [searchPartnerTypeText, setSearchPartnerTypeText] = useState('');
-  const [selectedPartnerType, setSelectedPartnerType] = useState({
-    label: '',
-    value: '',
-  });
+  const [searchCountryText, setSearchCountryText] = useState('');
+  const [selectedCountryId, setSelectedCountryId] = useState('');
+  const [searchValueState, setSearchValueSate] = useState('');
+  const [selectedStateId, setSelectedStateId] = useState('');
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const defaultPartnertype = useMemo(
+    () => ({
+      label: partnerDetails?.partner_type?.title,
+      value: partnerDetails?.partner_type?._id,
+    }),
+    [partnerDetails]
+  );
+
+  const defaultCountry = useMemo(
+    () => ({
+      label: partnerDetails?.country?.name,
+      value: partnerDetails?.country?._id,
+    }),
+    [partnerDetails]
+  );
+
+  const defaultState = useMemo(
+    () => ({
+      label: partnerDetails?.address?.state?.name,
+      value: partnerDetails?.address?.state?._id,
+    }),
+    [partnerDetails]
+  );
+
+  const defaultDistrict = useMemo(
+    () => ({
+      label: partnerDetails?.address?.district?.name,
+      value: partnerDetails?.address?.district?._id,
+    }),
+    [partnerDetails]
+  );
+
+  useEffect(() => {
+    setSelectedCountryId(partnerDetails?.country?._id);
+    setSelectedStateId(partnerDetails?.district?._id);
+  }, [partnerDetails]);
 
   useEffect(() => {
     const credentials = {
@@ -53,11 +99,38 @@ export default function JobNewEditForm({ currentJob }) {
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, searchPartnerTypeText]);
 
-  console.log(partnerDetails);
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchCountryText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchCountryText]);
 
   useEffect(() => {
-    setSelectedPartnerType(partnerDetails?.partner_type);
-  }, [partnerDetails]);
+    const credentials = {
+      page: 1,
+      search: searchValueState,
+      limit: 10,
+      dispatch,
+      countryId: selectedCountryId,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, searchValueState, selectedCountryId]);
+
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: 10,
+      dispatch,
+      stateId: selectedStateId,
+    };
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedStateId]);
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
@@ -67,13 +140,14 @@ export default function JobNewEditForm({ currentJob }) {
       address_line1: Yup.string(),
       address_line2: Yup.string(),
       pincode: Yup.number(),
-      state: Yup.string(),
-      district: Yup.string(),
+      state: Yup.object(),
+      district: Yup.object(),
     }),
-    partner_type: Yup.object().shape({
-      label: Yup.string,
-      value: Yup.string,
-    }),
+    partner_type: Yup.object(),
+    // partner_type: Yup.object().shape({
+    //   label: Yup.string,
+    //   value: Yup.string,
+    // }),
   });
 
   const defaultValues = useMemo(
@@ -85,12 +159,13 @@ export default function JobNewEditForm({ currentJob }) {
         address_line1: partnerDetails?.address?.address_line1,
         address_line2: partnerDetails?.address?.address_line2,
         pincode: partnerDetails?.address?.pincode,
-        state: '',
-        district: '',
+        state: defaultState || {},
+        district: defaultDistrict || {},
       },
-      partner_type: partnerDetails?.partner_type || '',
+      partner_type: defaultPartnertype || {},
+      country: defaultCountry || {},
     }),
-    [partnerDetails]
+    [partnerDetails, defaultPartnertype, defaultDistrict, defaultCountry, defaultState]
   );
 
   const methods = useForm({
@@ -102,30 +177,73 @@ export default function JobNewEditForm({ currentJob }) {
     reset,
     control,
     setValue,
+    watch,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
 
   useEffect(() => {
     if (partnerDetails) {
       reset(defaultValues);
-      setValue('partner_type', partnerDetails?.partner_type);
+      setValue('partner_type', defaultPartnertype);
     }
-  }, [partnerDetails, defaultValues, reset, setValue]);
+  }, [partnerDetails, defaultValues, reset, setValue, defaultPartnertype]);
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
+    const partnerId = partnerDetails?._id;
+    const modifiedData = {
+      ...data,
+      address: {
+        ...data.address,
+        district: data?.address?.district?.value,
+        state: data?.address?.state?.value,
+      },
+      phone: data?.phone?.toString(),
+      country: data?.country?.value,
+      partner_type: data?.partner_type?.value,
+    };
+
+    const credentials = {
+      state: modifiedData,
+      partnerId,
+      dispatch,
+      router,
+      tabChange: setCurrentTab('profile'),
+    };
+
+    dispatch(updatePartnerDetails(credentials));
   });
 
   const optionPartnerType = [
-    { label: 'All', value: '' },
     ...(partnerTypesList?.partnerTypes || []).map((results) => ({
       label: results?.title,
       value: results?._id,
     })),
   ];
 
-  console.log(partnerTypesList);
+  // country
+  const optionCountry = [
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  // sate
+  const optionState = [
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  // district
+  const optionDistrict = [
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
 
   const basicDetails = (
     <>
@@ -135,7 +253,7 @@ export default function JobNewEditForm({ currentJob }) {
             Partner Details
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Title, short description, image...
+            Modify the details of the partner in this section
           </Typography>
         </Grid>
       )}
@@ -152,10 +270,8 @@ export default function JobNewEditForm({ currentJob }) {
                 options={optionPartnerType}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
-                onChange={(e, selectedValue) => {
-                  setSelectedPartnerType(selectedValue);
-                }}
-                defaultValue={partnerDetails?.partner_type}
+                defaultValue={defaultPartnertype}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
                 renderOption={(props, option) => (
                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                     {option?.label}
@@ -165,12 +281,10 @@ export default function JobNewEditForm({ currentJob }) {
                   <TextField
                     {...params}
                     label="Partner Type"
-                    value="All"
                     name="partner_type"
                     onChange={(e) => setSearchPartnerTypeText(e.target.value)}
                     inputProps={{
                       ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
                     }}
                   />
                 )}
@@ -199,10 +313,10 @@ export default function JobNewEditForm({ currentJob }) {
       {mdUp && (
         <Grid md={4}>
           <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Partner Details
+            Address
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Title, short description, image...
+            Modify the address information if necessary.
           </Typography>
         </Grid>
       )}
@@ -235,6 +349,92 @@ export default function JobNewEditForm({ currentJob }) {
 
               <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
             </Stack>
+
+            <Stack>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: '100%' }}
+                options={optionCountry}
+                autoHighlight
+                onChange={(e, v) => setSelectedCountryId(v?.value)}
+                getOptionLabel={(option) => option.label}
+                defaultValue={defaultCountry}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Country"
+                    name="country"
+                    onChange={(e) => setSearchCountryText(e.target.value)}
+                    inputProps={{
+                      ...params.inputProps,
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+
+            <Stack>
+              <Autocomplete
+                id="state-select-demo"
+                sx={{ width: '100%' }}
+                options={optionState}
+                autoHighlight
+                onChange={(e, v) => setSelectedStateId(v?.value)}
+                getOptionLabel={(option) => option.label}
+                defaultValue={defaultState}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="State"
+                    name="state"
+                    onChange={(e) => setSearchValueSate(e.target.value)}
+                    inputProps={{
+                      ...params.inputProps,
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+
+            <Stack>
+              <Autocomplete
+                id="district-select-demo"
+                sx={{ width: '100%' }}
+                options={optionDistrict}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                defaultValue={defaultDistrict}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="District"
+                    name="district"
+                    onChange={(e) => setSearchValueDistrict(e.target.value)}
+                    inputProps={{
+                      ...params.inputProps,
+                    }}
+                  />
+                )}
+              />
+            </Stack>
           </Stack>
         </Card>
       </Grid>
@@ -250,10 +450,10 @@ export default function JobNewEditForm({ currentJob }) {
           type="submit"
           variant="contained"
           size="large"
-          loading={isSubmitting}
+          loading={isSubmitting || loading}
           sx={{ ml: 2, width: '150px' }}
         >
-          {!currentJob ? 'Create Job' : 'Save Changes'}
+          Save Changes
         </LoadingButton>
       </Grid>
     </>
@@ -272,6 +472,6 @@ export default function JobNewEditForm({ currentJob }) {
   );
 }
 
-JobNewEditForm.propTypes = {
-  currentJob: PropTypes.object,
+UpdatePartnerProfileEditForm.propTypes = {
+  setCurrentTab: PropTypes.func,
 };
