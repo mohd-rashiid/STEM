@@ -1,0 +1,132 @@
+import { useParams } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
+
+import Tab from '@mui/material/Tab';
+import Card from '@mui/material/Card';
+import Container from '@mui/material/Container';
+import Tabs, { tabsClasses } from '@mui/material/Tabs';
+import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
+
+import { paths } from 'src/routes/routes/paths';
+
+import { useMockedUser } from 'src/hooks/use-mocked-user';
+
+import { _userAbout, _userFeeds } from 'src/_mock';
+import { getPartnerDetails } from 'src/server/api/partner';
+
+import Iconify from 'src/components/iconify';
+import { useSettingsContext } from 'src/components/settings';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+
+import ProfileHome from 'src/sections/partner/profile-home';
+import ProfileCover from 'src/sections/partner/profile-cover';
+
+import PartnerUpdatePage from './PartnerUpdateViewPage';
+
+// ----------------------------------------------------------------------
+
+const TABS = [
+  {
+    value: 'profile',
+    label: 'Profile',
+    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+  },
+  {
+    value: 'sales',
+    label: 'Sales',
+    icon: <MonetizationOnIcon />,
+  },
+  {
+    value: 'update',
+    label: 'Update Details',
+    icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
+  },
+];
+
+// ----------------------------------------------------------------------
+
+export default function PartnerProfileView() {
+  const settings = useSettingsContext();
+  const { user } = useMockedUser();
+  const params = useParams();
+  const dispatch = useDispatch();
+  const partnerId = params.id;
+
+  const { partnerDetails } = useSelector((state) => ({
+    partnerDetails: state.partner.partnerDetails,
+  }));
+
+  const [currentTab, setCurrentTab] = useState('profile');
+  const handleChangeTab = useCallback((event, newValue) => {
+    setCurrentTab(newValue);
+  }, []);
+
+  useEffect(() => {
+    const credentials = {
+      partnerId,
+      dispatch,
+    };
+    dispatch(getPartnerDetails(credentials));
+  }, [dispatch, partnerId]);
+
+  console.log(partnerDetails);
+
+  const email = <>{partnerDetails?.email}</>;
+
+  return (
+    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <CustomBreadcrumbs
+        heading="Partner Details"
+        links={[
+          { name: 'Dashboard', href: paths.dashboard.root },
+          { name: 'Partners', href: paths.dashboard.partner },
+          { name: user?.displayName },
+        ]}
+        sx={{
+          mb: { xs: 3, md: 5 },
+        }}
+      />
+
+      <Card
+        sx={{
+          mb: 3,
+          height: 170,
+        }}
+      >
+        <ProfileCover
+          role={email}
+          name={`${partnerDetails?.name} (${partnerDetails?.partner_code})`}
+          avatarUrl=""
+          coverUrl={_userAbout.coverUrl}
+        />
+
+        <Tabs
+          value={currentTab}
+          onChange={handleChangeTab}
+          sx={{
+            width: 1,
+            bottom: 0,
+            zIndex: 9,
+            position: 'absolute',
+            bgcolor: 'background.paper',
+            [`& .${tabsClasses.flexContainer}`]: {
+              pr: { md: 3 },
+              justifyContent: {
+                sm: 'center',
+                md: 'flex-end',
+              },
+            },
+          }}
+        >
+          {TABS.map((tab) => (
+            <Tab key={tab.value} value={tab.value} icon={tab.icon} label={tab.label} />
+          ))}
+        </Tabs>
+      </Card>
+
+      {currentTab === 'profile' && <ProfileHome info={_userAbout} posts={_userFeeds} />}
+      {currentTab === 'update' && <PartnerUpdatePage />}
+    </Container>
+  );
+}

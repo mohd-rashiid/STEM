@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
@@ -13,19 +14,19 @@ import InputBase from '@mui/material/InputBase';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 
-import { fNumber } from 'src/utils/format-number';
-
 import { _socials } from 'src/_mock';
 
 import Iconify from 'src/components/iconify';
 
 import ProfilePostItem from './profile-post-item';
 
-
 // ----------------------------------------------------------------------
 
 export default function ProfileHome({ info, posts }) {
   const fileRef = useRef(null);
+  const { partnerDetails } = useSelector((state) => ({
+    partnerDetails: state.partner.partnerDetails,
+  }));
 
   const handleAttach = () => {
     if (fileRef.current) {
@@ -40,16 +41,16 @@ export default function ProfileHome({ info, posts }) {
         divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
       >
         <Stack width={1}>
-          {fNumber(info.totalFollowers)}
+          {partnerDetails?.head_partner?.name}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
-            Follower
+            Head Partner
           </Box>
         </Stack>
 
         <Stack width={1}>
-          {fNumber(info.totalFollowing)}
+          {partnerDetails?.partner_code}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
-            Following
+            Partner Code
           </Box>
         </Stack>
       </Stack>

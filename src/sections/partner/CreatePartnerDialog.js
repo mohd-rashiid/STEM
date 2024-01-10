@@ -30,8 +30,10 @@ import {
   DialogContent,
 } from '@mui/material';
 
-import { colors } from 'src/theme/colors';
 // import HorizontalNonLinearStepper from './Stepper';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
+import { colors } from 'src/theme/colors';
 // components
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -46,6 +48,7 @@ const steps = ['Partner ', 'Profile ', 'Address '];
 export default function CreatePartnerDialog({ open, setOpen }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const { role } = useGetRoles;
 
   const dispatch = useDispatch();
 
@@ -148,6 +151,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     setPartnerType(event.label);
     setSelectedPartnerTypeId(event.value);
   }
+
   const optionPartnerType = [
     {
       options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
@@ -168,6 +172,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       limit: '',
       sort: '',
     };
+
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
 
@@ -176,6 +181,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     setPartner(event.label);
     setSelectedPartnerId(event.value);
   }
+
+  console.log(partnersList);
   const optionPartner = [
     {
       options: (partnersList?.partners || [])?.map((results) => ({
@@ -188,6 +195,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
   const handleEntersPartner = (textEntered) => {
     setPartnerSearchText(textEntered);
   };
+
   useEffect(() => {
     const credentials = {
       page: '',
@@ -197,7 +205,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       sort: '',
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+  }, [dispatch, partnerSearchText, role]);
+
   // partner-type
   useEffect(() => {
     const credentials = {
