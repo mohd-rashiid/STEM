@@ -181,7 +181,7 @@ export default function OverviewBookingView() {
                 </Stack>
               }
             />
-            lkjhjk
+            {/* lkjhjk */}
             {/* <EarnReward /> */}
           </Grid>
           <Grid xs={4.5}>
