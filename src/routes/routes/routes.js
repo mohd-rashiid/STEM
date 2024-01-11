@@ -16,7 +16,7 @@ import AuthRoleLayout from 'src/layouts/auth/setRole';
 import PartnerBg from 'src/assets/other/partnerBg.png';
 import AuthClassicLayout from 'src/layouts/auth/classic';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
-import NewPasswordPage from 'src/pages/auth/NewPassword';
+import NewPasswordPage from 'src/pages/Auth/NewPassword';
 import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
