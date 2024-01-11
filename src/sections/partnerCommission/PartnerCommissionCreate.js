@@ -270,8 +270,9 @@ export default function CreatePartnerCommissionDialog({
         type,
         commission_percentage: parseInt(data?.commission_percentage),
       },
-      reset,
-      enqueueSnackbar,
+      dispatch,
+      handleClose,
+      handleClear,
       // openDialog,
     };
     const UpdateCredentials = {
@@ -283,8 +284,9 @@ export default function CreatePartnerCommissionDialog({
         commission_percentage: parseInt(data?.commission_percentage),
       },
       partnerCommissionId: isUpdate?._id,
-      reset,
-      enqueueSnackbar,
+      dispatch,
+      handleClose,
+      handleClear,
       // openDialog,
     };
 
