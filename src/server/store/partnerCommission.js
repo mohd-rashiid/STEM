@@ -87,17 +87,23 @@ export const partnerCommissionSlice = createSlice({
     //   state.error = {};
     // },
     [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
+      console.log(action.payload);
       const jsonState = covertToJSON(state)?.partnerCommission;
+      console.log(jsonState);
       const modifiedPartnerCommissionList = {
         ...jsonState,
-        partnerCommissions: jsonState.partnerCommissions?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
-        ),
+        response: {
+          ...jsonState.response,
+          partnerCommissions: jsonState.response?.partnerCommissions?.map((i) =>
+            i._id === action.payload._id ? { ...i, ...action?.payload } : i
+          ),
+        },
       };
+      console.log(modifiedPartnerCommissionList);
 
       state.loading = false;
       // state.partnerCommission = modifiedPartnerCommissionList;
-      state.partnerCommissionDetails = action.payload;
+      // state.partnerCommissionDetails = action.payload;
       state.partnerCommission = modifiedPartnerCommissionList;
       state.error = {};
     },
@@ -125,12 +131,22 @@ export const partnerCommissionSlice = createSlice({
     },
     [deletePartnerCommission.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.partnerCommission;
+      console.log(jsonState);
       const modifiedPartnerCommissionList = {
         ...jsonState,
-        countries: jsonState.countries?.filter(
-          (partnerCommission) => partnerCommission._id !== action.payload
-        ),
+        response: {
+          ...jsonState.response,
+          partnerCommissions: jsonState.response?.partnerCommissions?.filter(
+            (partnerCommission) => partnerCommission._id !== action.payload
+          ),
+        },
+        // partnerCommission: jsonState.response?.partnerCommissions?.filter(
+        //   (partnerCommission) => partnerCommission._id !== action.payload
+        // ),
       };
+
+      console.log(action.payload);
+      console.log(modifiedPartnerCommissionList);
       state.loading = false;
       state.partnerCommission = modifiedPartnerCommissionList;
       state.error = {};

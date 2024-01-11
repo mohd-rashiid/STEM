@@ -75,8 +75,9 @@ export default function PartnerCommissionTableRow({
   // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      dispatch,
       partnerCommissionId: id,
+      dispatch,
+      // confirm.onFalse,
       // Add other necessary properties if needed
     };
 
