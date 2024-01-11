@@ -3,7 +3,7 @@ import { Outlet, Navigate, useRoutes } from 'react-router-dom';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import AccountView from 'src/pages/auth/profile';
+import AccountView from 'src/pages/Auth/profile';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
 // eslint-disable-next-line import/no-unresolved
