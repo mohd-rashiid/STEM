@@ -25,6 +25,7 @@ import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 import { deleteSale } from 'src/server/api/sale';
+import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
 // ----------------------------------------------------------------------
 
@@ -75,14 +76,12 @@ export default function PartnerCommissionTableRow({
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
-      saleId: id,
+      partnerCommissionId: id,
       // Add other necessary properties if needed
     };
 
-    dispatch(deleteSale(credentials));
-
-    // Optionally, close the delete dialog if needed
-    // handleCloseDeleteDialog();
+    dispatch(deletePartnerCommission(credentials));
+    confirm.onFalse();
   };
   return (
     <>
@@ -145,8 +144,16 @@ export default function PartnerCommissionTableRow({
           <TableCell align="left">
             <Iconify
               icon="solar:pen-bold"
+              style={{ cursor: 'pointer', marginRight: '8px' }}
+              onClick={() => handleEditClick(row)}
+            />
+            <Iconify
+              icon="solar:trash-bin-trash-bold"
               style={{ cursor: 'pointer' }}
-              onClick={()=>handleEditClick(row)}
+              onClick={() => {
+                confirm.onTrue();
+                popover.onClose();
+              }}
             />
           </TableCell>
           {role === 'super_admin' && (
@@ -208,7 +215,7 @@ export default function PartnerCommissionTableRow({
         // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
-        // content={`Are you sure want to delete '${total_price}' ?`}
+        content={`Are you sure want to delete '${type}' ?`}
         action={
           <Button
             variant="contained"
