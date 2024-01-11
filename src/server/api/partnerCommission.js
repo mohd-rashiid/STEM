@@ -29,13 +29,11 @@ export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
   async ({ page, search, limit, dispatch }) => {
     try {
-      const URL = `/partner-commission/admin/all?page=${page && page}&search=${
+  
+
+      const response = await get(`/partner-commission/admin/all?page=${page && page}&search=${
         search && search
-      }&limit=${limit && limit}`;
-
-      const URL_DROPDOWN = `/partner-commission/admin/all`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      }&limit=${limit && limit}`);
       console.log(response);
       if (response) {
         return {
