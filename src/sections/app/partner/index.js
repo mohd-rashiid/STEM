@@ -1,14 +1,21 @@
 import { useSelector } from 'react-redux';
 
+import { Button, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 
+import bag from 'src/assets/Dashboard/stack.png';
+import kit from 'src/assets/Dashboard/ic-glass-buy.png';
 import { BookingIllustration, CheckInIllustration } from 'src/assets/illustrations';
-
+import { SeoIllustration } from 'src/assets/illustrations';
+import ActiveUsers from './active-users';
 import PartnerStatistics from './partner-statistics';
 import PartnerWidgetSummary from './partner-widget-summary';
 import PartnerCheckInWidgets from './partner-check-in-widgets';
-
+import BalanceView from './balance-view';
+import EarnReward from './earn-reward';
+import EarnCourse from './earn-course';
+import { _appFeatured } from 'src/_mock';
 // ----------------------------------------------------------------------
 
 const SPACING = 3;
@@ -34,29 +41,58 @@ export default function OverviewBookingView() {
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid container xs={12}>
-        <Grid container xs={12} md={8}>
+        <Grid container xs={12} md={12}>
+          <Grid>
+            <Typography sx={{ fontWeight: '800', fontSize: '24px' }}>
+              Hi, Welcome Back 👋
+            </Typography>
+          </Grid>
           <Grid xs={12}>
             <PartnerCheckInWidgets
               chart={{
                 series: [
                   {
-                    label: 'Total Sales',
-                    label1: 'Sales',
+                    label: 'Total Sales 🤑',
+                    label1: 'Today Sales',
                     percent: averageSales,
-                    total: dashboardData?.totalSalesValue,
+                    total: dashboardData?.totalSalesCount,
+                    today: dashboardData?.todaySalesCount,
                   },
                   {
-                    label: 'Total Earnings',
-                    label1: 'Earnings',
+                    label: 'Total Earnings 💰',
+                    label1: 'Today Earnings',
                     percent: averageEarnings,
+                    total: dashboardData?.totalEarningsCount,
+                    today: dashboardData?.todayEarningsCount,
+                  },
+                ],
+              }}
+            />
+          </Grid>
+          <Grid xs={12}>
+            <ActiveUsers
+              chart={{
+                series: [
+                  {
+                    img: bag,
+                    label: 'Total Sales Value',
+                    total: dashboardData?.totalSalesValue,
+                    background:
+                      'linear-gradient(135deg, rgba(244, 153, 53, 0.8) 0%, rgba(238, 130, 54, 0.16) 100%)',
+                  },
+                  {
+                    img: kit,
+                    label: 'Total Earnings Value',
                     total: dashboardData?.totalEarningsValue,
+                    background:
+                      'linear-gradient(135deg, rgba(255, 214, 102, 0.8) 0%, rgba(255, 171, 0, 0.16) 100%)',
                   },
                 ],
               }}
             />
           </Grid>
           {earningsChartData && salesChart && (
-            <Grid xs={12}>
+            <Grid xs={8}>
               <PartnerStatistics
                 title="Statistics"
                 subheader="Statistics on sales and earnings for the current year"
@@ -95,8 +131,63 @@ export default function OverviewBookingView() {
               />
             </Grid>
           )}
+          <Grid xs={4}>
+            <BalanceView
+              chart={{
+                series: [
+                  {
+                    img: bag,
+                    label: 'Total Sales Value',
+                    total: dashboardData?.totalSalesValue,
+                    background:
+                      'linear-gradient(135deg, rgba(244, 153, 53, 0.8) 0%, rgba(238, 130, 54, 0.16) 100%)',
+                  },
+                  {
+                    img: kit,
+                    label: 'Total Earnings Value',
+                    total: dashboardData?.totalEarningsValue,
+                    background:
+                      'linear-gradient(135deg, rgba(255, 214, 102, 0.8) 0%, rgba(255, 171, 0, 0.16) 100%)',
+                  },
+                ],
+              }}
+            />
+          </Grid>
+          <Grid xs={7.5}>
+            <EarnReward
+              title={`Earn Rewards for School Registrations!  `}
+              description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
+              img={<SeoIllustration />}
+              action={
+                <Stack sx={{ flexDirection: 'row' }}>
+                  <Grid>
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      sx={{ fontSize: '14px', paddingX: '10px' }}
+                    >
+                      Register School
+                    </Button>
+                  </Grid>
+                  <Grid>
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      sx={{ fontSize: '14px', paddingX: '10px' }}
+                    >
+                      Copy Url
+                    </Button>
+                  </Grid>
+                </Stack>
+              }
+            />
+            {/* <EarnReward /> */}
+          </Grid>
+          <Grid xs={4.5}>
+            <EarnCourse />
+          </Grid>
         </Grid>
-        <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>
+        {/* <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>
           <Grid xs={12} md={12} mb={3}>
             <PartnerWidgetSummary
               title="Today Sales"
@@ -116,7 +207,7 @@ export default function OverviewBookingView() {
               icon={<CheckInIllustration />}
             />
           </Grid>
-        </Grid>
+        </Grid> */}
       </Grid>
     </Grid>
   );
