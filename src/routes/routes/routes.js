@@ -4,13 +4,13 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { paths } from 'src/routes/routes/paths';
 
 import AuthGuard from 'src/auth/guard/auth-guard';
-import LoginAdminPage from 'src/pages/auth/Login';
-import RegisterPage from 'src/pages/auth/Register';
-import LogoutPage from 'src/pages/auth/LogoutPage';
+import LoginAdminPage from 'src/pages/Auth/Login';
+import RegisterPage from 'src/pages/Auth/Register';
+import LogoutPage from 'src/pages/Auth/LogoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import AuthLayout from 'src/layouts/auth/authLayout';
 import SchoolBg from 'src/assets/other/schoolBg.png';
-import ConfirmRole from 'src/pages/auth/ConfirmRole';
+import ConfirmRole from 'src/pages/Auth/ConfirmRole';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 // import partnerBg from 'src/assets/other/partner.jpg';
 import PartnerBg from 'src/assets/other/partnerBg.png';
