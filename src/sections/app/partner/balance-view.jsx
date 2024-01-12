@@ -92,7 +92,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               // px: { xs: 3, sm: 0 },
             }}
           >
-            <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
+            <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
                 <Typography sx={{ fontSize: '12px', fontWeight: '600', color: 'black' }}>
                   Increment in Balance
@@ -117,10 +117,10 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               </Grid>
             </Stack>
             <Stack>
-              <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '400', display: 'flex' }}>
                 <div
                   style={{
-                    display: 'inline-block',
+                    display: 'flex',
                     backgroundColor: 'rgba(34, 197, 94, 0.16)',
                     borderRadius: '50%',
                     marginRight: '5px',

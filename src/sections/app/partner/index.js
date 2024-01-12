@@ -16,6 +16,8 @@ import BalanceView from './balance-view';
 import EarnReward from './earn-reward';
 import EarnCourse from './earn-course';
 import { _appFeatured } from 'src/_mock';
+import AppAreaInstalled from './app-area-installed';
+import AllCourseShare from './all-course-share'
 // ----------------------------------------------------------------------
 
 const SPACING = 3;
@@ -37,7 +39,7 @@ export default function OverviewBookingView() {
   const averageEarnings = totalEarningsValue / totalEarningsCount;
 
   console.log(earningsChartData);
-
+console.log(salesChart)
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid container xs={12}>
@@ -93,7 +95,7 @@ export default function OverviewBookingView() {
           </Grid>
           {earningsChartData && salesChart && (
             <Grid xs={8}>
-              <PartnerStatistics
+              {/* <PartnerStatistics
                 title="Statistics"
                 subheader="Statistics on sales and earnings for the current year"
                 chart={{
@@ -123,6 +125,54 @@ export default function OverviewBookingView() {
                         {
                           name: 'Earnings',
                           data: salesChart || [],
+                        },
+                      ],
+                    },
+                  ],
+                }}
+              /> */}
+              <AppAreaInstalled
+                title="Area Installed"
+                subheader="(+43%) than last year"
+                chart={{
+                  categories: [
+                    'Jan',
+                    'Feb',
+                    'Mar',
+                    'Apr',
+                    'May',
+                    'Jun',
+                    'Jul',
+                    'Aug',
+                    'Sep',
+                    'Oct',
+                    'Nov',
+                    'Dec',
+                  ],
+                  series: [
+                    {
+                      year: '2019',
+                      data: [
+                        {
+                          name: 'Total Sales',
+                          data: earningsChartData || [],
+                        },
+                        {
+                          name: 'Total Earnings',
+                          data:salesChart || [],
+                        },
+                      ],
+                    },
+                    {
+                      year: '2020',
+                      data: [
+                        {
+                          name: 'Asia',
+                          data: [51, 35, 41, 10, 91, 69, 62, 148, 91, 69, 62, 49],
+                        },
+                        {
+                          name: 'America',
+                          data: [56, 13, 34, 10, 77, 99, 88, 45, 77, 99, 88, 77],
                         },
                       ],
                     },
@@ -159,21 +209,26 @@ export default function OverviewBookingView() {
               description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
               img={<SeoIllustration />}
               action={
-                <Stack sx={{ flexDirection: 'row' }}>
-                  <Grid>
+                <Stack sx={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+                  <Grid sx={{ padding: '0' }}>
                     <Button
                       variant="contained"
                       color="primary"
-                      sx={{ fontSize: '14px', paddingX: '10px' }}
+                      sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
                     >
                       Register School
                     </Button>
                   </Grid>
-                  <Grid>
+                  <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                     <Button
                       variant="contained"
                       color="primary"
-                      sx={{ fontSize: '14px', paddingX: '10px' }}
+                      sx={{
+                        fontSize: '14px',
+                        paddingX: '10px',
+                        backgroundColor: '#00A76F',
+                        color: 'white',
+                      }}
                     >
                       Copy Url
                     </Button>
@@ -186,6 +241,9 @@ export default function OverviewBookingView() {
           </Grid>
           <Grid xs={4.5}>
             <EarnCourse />
+          </Grid>
+          <Grid xs={12}>
+            <AllCourseShare/>
           </Grid>
         </Grid>
         {/* <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>

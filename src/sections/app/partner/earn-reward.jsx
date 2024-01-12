@@ -62,7 +62,7 @@ export default function AppWelcome({
         >
           {description}
         </Typography>
-        <Typography
+        {/* <Typography
           variant="body2"
           sx={{
             opacity: 0.8,
@@ -71,17 +71,17 @@ export default function AppWelcome({
           }}
         >
           {address}
-        </Typography>
-        <Typography
+        </Typography> */}
+        {/* <Typography
           variant="body2"
           sx={{
             opacity: 0.8,
             maxWidth: 360,
-            mb: { xs: 3, xl: 5 },
+            mb: { xs: 3, xl: 0 },
           }}
         >
           {details}
-        </Typography>
+        </Typography> */}
         {action && action}
       </Stack>
 
