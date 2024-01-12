@@ -1,25 +1,17 @@
-import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
-import CopyToClipboard from 'react-copy-to-clipboard';
 
 import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 import { Button, Stack, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
 import { _appFeatured } from 'src/_mock';
 import bag from 'src/assets/Dashboard/stack.png';
 import kit from 'src/assets/Dashboard/ic-glass-buy.png';
-import { SeoIllustration } from 'src/assets/illustrations';
-import { BookingIllustration, CheckInIllustration } from 'src/assets/illustrations';
+import ShareLinkAllCourse from 'src/pages/Common/ShareLinkAllCourse/shareLinkAllCourse';
 
-import EarnReward from './earn-reward';
-import EarnCourse from './earn-course';
 import ActiveUsers from './active-users';
 import BalanceView from './balance-view';
-import AllCourseShare from './all-course-share';
 import AppAreaInstalled from './app-area-installed';
 import PartnerStatistics from './partner-statistics';
 import PartnerWidgetSummary from './partner-widget-summary';
@@ -212,54 +204,9 @@ export default function OverviewBookingView() {
               }}
             />
           </Grid>
-          <Grid xs={7.5}>
-            <EarnReward
-              title={`Earn Rewards for School Registrations!  `}
-              description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
-              img={<SeoIllustration />}
-              action={
-                <Stack sx={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                  <Grid sx={{ padding: '0' }}>
-                    <Button
-                      variant="contained"
-                      component={Link}
-                      to={`${paths.auth.school_registration}`}
-                      color="primary"
-                      sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
-                    >
-                      Register School
-                    </Button>
-                  </Grid>
-                  <Grid sx={{ padding: '0', marginLeft: '6px' }}>
-                    <CopyToClipboard
-                      text={`${paths.auth.school_registration}?ref='12344`}
-                      onCopy={handleCopy}
-                    >
-                      <Button
-                        variant="contained"
-                        color="primary"
-                        sx={{
-                          fontSize: '14px',
-                          paddingX: '10px',
-                          backgroundColor: '#00A76F',
-                          color: 'white',
-                        }}
-                      >
-                        Copy Url
-                      </Button>
-                    </CopyToClipboard>
-                  </Grid>
-                </Stack>
-              }
-            />
-            {/* lkjhjk */}
-            {/* <EarnReward /> */}
-          </Grid>
-          <Grid xs={4.5}>
-            <EarnCourse />
-          </Grid>
-          <Grid xs={12}>
-            <AllCourseShare />
+
+          <Grid>
+            <ShareLinkAllCourse />
           </Grid>
         </Grid>
         {/* <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>

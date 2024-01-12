@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
-import { Chip } from '@mui/material';
+import { Chip, Typography } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -206,7 +206,7 @@ export default function EarningListView() {
               color="success"
               variant="filled"
               size="small"
-              sx={{ mr: 2, textTransform: 'capitalize' }}
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
               label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount} `}
             />
           </Stack>

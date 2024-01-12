@@ -170,7 +170,7 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search for a Earning"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
