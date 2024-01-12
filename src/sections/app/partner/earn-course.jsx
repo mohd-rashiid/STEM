@@ -1,12 +1,12 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
-
+import { paths } from 'src/routes/routes/paths';
+import { Link } from 'react-router-dom';
 import cover from 'src/assets/Dashboard/cover.png';
 
 import Image from 'src/components/image';
@@ -52,28 +52,31 @@ export default function AppFeatured({ ...other }) {
             p: 3,
           }}
         >
-          {/* <m.div variants={varFade().inRight}> */}
           <Typography
             variant="overline"
             sx={{ color: 'white', fontSize: '20px', fontWeight: '700', marginBottom: '2rem' }}
           >
             Earn with Courses!
           </Typography>
-          {/* </m.div> */}
 
-          {/* <m.div variants={varFade().inRight}> */}
-          <Link color="white" underline="none">
-            <Typography Wrap sx={{ fontSize: '14px', fontWeight: '400', lineHeight: '22px' }}>
-              Earn by sharing all our courses with a single click ! Share to start earning now.
-            </Typography>
-          </Link>
-          {/* </m.div> */}
+          <Typography Wrap sx={{ fontSize: '14px', fontWeight: '400', lineHeight: '22px' }}>
+            Earn by sharing all our courses with a single click ! Share to start earning now.
+          </Typography>
 
-          {/* <m.div variants={varFade().inRight}> */}
           <Button
+            component={Link}
+            to={`${paths.auth.school_registration}`}
             variant="contained"
             color="primary"
-            sx={{ fontSize: '13px', width: '143px', marginY: '1rem' }}
+            sx={{
+              fontSize: '13px',
+              width: '143px',
+              color: 'white',
+              marginY: '1rem',
+              '&:hover': {
+                boxShadow: 'none',
+              },
+            }}
           >
             Share All Courses
           </Button>

@@ -15,6 +15,9 @@ import product from 'src/assets/Dashboard/product.png';
 import { getAllCourses } from 'src/server/api/courses';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import { useState } from 'react';
+import CourseTableToolbar from './course-table-toolbar';
+
 // ----------------------------------------------------------------------
 
 export default function AppWelcome({
@@ -34,6 +37,7 @@ export default function AppWelcome({
     loading: state.Course.loading,
     courseList: state.Course.courses,
   }));
+  const [searchText, setSearchText] = useState();
   console.log(courseList);
   const handleCopy = () => {
     // You can add any additional logic here when the link is copied
@@ -44,12 +48,12 @@ export default function AppWelcome({
     const credentials = {
       page: '',
       limit: 5,
-      search: '',
+      search: searchText || '',
       school: '',
       dispatch,
     };
     dispatch(getAllCourses(credentials));
-  }, [dispatch]);
+  }, [dispatch, searchText]);
 
   return (
     <Card sx={{ width: '100%' }}>
@@ -61,11 +65,24 @@ export default function AppWelcome({
             padding: '1rem',
           }}
         >
-          <Typography
-            sx={{ color: 'black', fontSize: '18px', fontWeight: '700', marginBottom: '2rem' }}
-          >
-            All Courses
-          </Typography>
+          <Stack sx={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+            <Grid sx={{ display: 'flex', alignItems: 'center' }}>
+              <Typography
+                sx={{ color: 'black', fontSize: '18px', fontWeight: '700', marginBottom: '2rem' }}
+              >
+                All Courses
+              </Typography>
+            </Grid>
+            <Grid>
+              <CourseTableToolbar
+                filters=""
+                isSearchAvailable
+                onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+                dateFilter=""
+              />
+            </Grid>
+          </Stack>
+
           {courseList?.courses &&
             courseList.courses.map((course, index) => (
               <Stack

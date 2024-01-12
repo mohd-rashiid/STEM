@@ -1,23 +1,29 @@
+import { Link } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
+import CopyToClipboard from 'react-copy-to-clipboard';
 
-import { Button, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
+import { Button, Stack, Typography } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
+import { _appFeatured } from 'src/_mock';
 import bag from 'src/assets/Dashboard/stack.png';
 import kit from 'src/assets/Dashboard/ic-glass-buy.png';
-import { BookingIllustration, CheckInIllustration } from 'src/assets/illustrations';
 import { SeoIllustration } from 'src/assets/illustrations';
+import { BookingIllustration, CheckInIllustration } from 'src/assets/illustrations';
+
+import EarnReward from './earn-reward';
+import EarnCourse from './earn-course';
 import ActiveUsers from './active-users';
+import BalanceView from './balance-view';
+import AllCourseShare from './all-course-share';
+import AppAreaInstalled from './app-area-installed';
 import PartnerStatistics from './partner-statistics';
 import PartnerWidgetSummary from './partner-widget-summary';
 import PartnerCheckInWidgets from './partner-check-in-widgets';
-import BalanceView from './balance-view';
-import EarnReward from './earn-reward';
-import EarnCourse from './earn-course';
-import { _appFeatured } from 'src/_mock';
-import AppAreaInstalled from './app-area-installed';
-import AllCourseShare from './all-course-share'
 // ----------------------------------------------------------------------
 
 const SPACING = 3;
@@ -30,7 +36,7 @@ export default function OverviewBookingView() {
     earningsChartData: state.dashboard.earningsChart,
     salesChart: state.dashboard.salesChart,
   }));
-
+  const { enqueueSnackbar } = useSnackbar();
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
 
@@ -39,7 +45,10 @@ export default function OverviewBookingView() {
   const averageEarnings = totalEarningsValue / totalEarningsCount;
 
   console.log(earningsChartData);
-console.log(salesChart)
+  console.log(salesChart);
+  const handleCopy = () => {
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid container xs={12}>
@@ -159,7 +168,7 @@ console.log(salesChart)
                         },
                         {
                           name: 'Total Earnings',
-                          data:salesChart || [],
+                          data: salesChart || [],
                         },
                       ],
                     },
@@ -213,6 +222,8 @@ console.log(salesChart)
                   <Grid sx={{ padding: '0' }}>
                     <Button
                       variant="contained"
+                      component={Link}
+                      to={`${paths.auth.school_registration}`}
                       color="primary"
                       sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
                     >
@@ -220,18 +231,23 @@ console.log(salesChart)
                     </Button>
                   </Grid>
                   <Grid sx={{ padding: '0', marginLeft: '6px' }}>
-                    <Button
-                      variant="contained"
-                      color="primary"
-                      sx={{
-                        fontSize: '14px',
-                        paddingX: '10px',
-                        backgroundColor: '#00A76F',
-                        color: 'white',
-                      }}
+                    <CopyToClipboard
+                      text={`${paths.auth.school_registration}?ref='12344`}
+                      onCopy={handleCopy}
                     >
-                      Copy Url
-                    </Button>
+                      <Button
+                        variant="contained"
+                        color="primary"
+                        sx={{
+                          fontSize: '14px',
+                          paddingX: '10px',
+                          backgroundColor: '#00A76F',
+                          color: 'white',
+                        }}
+                      >
+                        Copy Url
+                      </Button>
+                    </CopyToClipboard>
                   </Grid>
                 </Stack>
               }
@@ -243,7 +259,7 @@ console.log(salesChart)
             <EarnCourse />
           </Grid>
           <Grid xs={12}>
-            <AllCourseShare/>
+            <AllCourseShare />
           </Grid>
         </Grid>
         {/* <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>
