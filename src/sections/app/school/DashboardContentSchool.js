@@ -1,5 +1,3 @@
-import { useState, useEffect } from 'react';
-
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
@@ -10,7 +8,7 @@ import { useMockedUser } from 'src/hooks/use-mocked-user';
 import { SeoIllustration } from 'src/assets/illustrations';
 import { _appAuthors, _appRelated, _appFeatured, _appInvoices, _appInstalled } from 'src/_mock';
 
-import UpdateSchoolDialog from 'src/sections/school/UpdateSchoolDialog';
+// import UpdateSchoolDialog from 'src/sections/school/UpdateSchoolDialog';
 
 import AppWidget from '../app-widget';
 import AppWelcome from '../app-welcome';
@@ -28,20 +26,18 @@ export default function OverviewAppView() {
   const { user } = useMockedUser();
 
   const theme = useTheme();
-  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
-  useEffect(() => {
-    setOpenCreateSchoolDialog(true);
-  }, []);
+  // const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
+  // useEffect(() => {
+  //   setOpenCreateSchoolDialog(true);
+  // }, []);
   return (
     <>
-      {openCreateSchoolDialog && (
+      {/* {openCreateSchoolDialog && (
         <UpdateSchoolDialog
           setOpen={setOpenCreateSchoolDialog}
           open={openCreateSchoolDialog}
-          // isUpdate={openCountryId}
-          // setOpenCountryId={setOpenCountryId}
         />
-      )}
+      )} */}
       <Grid container spacing={3}>
         <Grid xs={12} md={8}>
           <AppWelcome

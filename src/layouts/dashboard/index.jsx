@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
+// import { useActivateSchool } from 'src/hooks/useActivateSchool';
 
 import { useSettingsContext } from 'src/components/settings';
 
@@ -17,6 +18,7 @@ import NavHorizontal from './nav-horizontal';
 
 export default function DashboardLayout({ children }) {
   const settings = useSettingsContext();
+  // const isActive =useActivateSchool()
 
   const lgUp = useResponsive('up', 'lg');
 

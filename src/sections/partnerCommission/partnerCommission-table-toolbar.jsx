@@ -208,6 +208,6 @@ PartnerCommissionTableToolbar.propTypes = {
   setSaleStatus: PropTypes.any,
   setSelectedLabModelId: PropTypes.any,
   selectedLabModelId: PropTypes.any,
-  setSelectedLabModel: PropTypes.any,
-  selectedLabModel: PropTypes.any,
+  // setSelectedLabModel: PropTypes.any,
+  // selectedLabModel: PropTypes.any,
 };

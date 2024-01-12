@@ -30,7 +30,7 @@ axios.interceptors.request.use(
         case 'partner':
           return 'partner';
         case 'school_user':
-          return 'school';
+          return 'school-user';
         default:
           return '';
       }
