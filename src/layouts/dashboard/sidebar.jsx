@@ -35,14 +35,21 @@ const adminSideBarData = [
     subheader: 'Dashboard',
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Sales ', path: paths.dashboard.sale, icon: <FlightClassTwoToneIcon /> },
+      { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
+      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <InventoryIcon /> },
     ],
   },
   {
     subheader: 'PARTNER',
     items: [
-      { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
       { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
+      { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
+      {
+        title: 'Partner Commission',
+        path: paths.dashboard.partner_commission,
+        icon: <ChecklistRtlIcon />,
+      },
+      { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
     ],
   },
   {
@@ -50,8 +57,12 @@ const adminSideBarData = [
     items: [
       { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
       { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
-      { title: 'Schools Old', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
       { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
+      { title: 'Course', path: paths.dashboard.course, icon: <PortraitIcon /> },
+      { title: 'Exams', path: paths.dashboard.exams, icon: <PortraitIcon /> },
+      { title: 'Student', path: paths.dashboard.students, icon: <PortraitIcon /> },
+      { title: 'Certificate', path: paths.dashboard.certificates, icon: <PortraitIcon /> },
+      { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },
     ],
   },
 
@@ -59,6 +70,8 @@ const adminSideBarData = [
     subheader: 'SETTINGS',
     items: [
       { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
+      { title: 'Settings', path: paths.dashboard.country, icon: <FlagIcon /> },
+      { title: 'User', path: paths.dashboard.country, icon: <FlagIcon /> },
 
       // {
       //   title: 'users',
