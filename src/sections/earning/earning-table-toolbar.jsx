@@ -10,6 +10,10 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+import AdapterDateFns from '@mui/lab/AdapterDateFns';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import DatePicker from '@mui/lab/DatePicker';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +22,8 @@ export default function EarningsTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  dateFilter,
+  // dateFilter,
+  dateFilter = { sate: { from: null, to: null }, setSate: () => {} },
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -170,7 +175,7 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search for a Earning"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

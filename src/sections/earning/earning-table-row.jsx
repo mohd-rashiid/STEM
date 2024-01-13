@@ -162,3 +162,4 @@ EarningTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
 };
+ 
