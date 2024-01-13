@@ -16,6 +16,7 @@ import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import PartnerDashboardContent from 'src/sections/app/partner';
+import { useState } from 'react';
 
 // components
 
@@ -28,7 +29,7 @@ import PartnerDashboardContent from 'src/sections/app/partner';
 export default function DashboardPartnerApp() {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
-
+  const [selectedYear, setSelectedYear] = useState('2023');
   const { dashLoading } = useSelector((state) => ({
     dashLoading: state.dashboard.loading,
   }));
@@ -37,10 +38,14 @@ export default function DashboardPartnerApp() {
     const credentials = {
       enqueueSnackbar,
     };
+    const credentialsYear = {
+      enqueueSnackbar,
+      year: selectedYear,
+    };
     dispatch(getDashboardData(credentials));
-    dispatch(getPartnerEarningChartData(credentials));
-    dispatch(getPartnerSalesChartData(credentials));
-  }, [dispatch, enqueueSnackbar]);
+    dispatch(getPartnerEarningChartData(credentialsYear));
+    dispatch(getPartnerSalesChartData(credentialsYear));
+  }, [dispatch, enqueueSnackbar, selectedYear]);
 
   const settings = useSettingsContext();
 
@@ -49,7 +54,11 @@ export default function DashboardPartnerApp() {
       <MetaHelmet title="Dashboard" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'} sx={{ mt: 4 }}>
-        {!dashLoading ? <PartnerDashboardContent /> : <DashboardLoading />}
+        {!dashLoading ? (
+          <PartnerDashboardContent setSelectedYear={setSelectedYear} selectedYear={selectedYear} />
+        ) : (
+          <DashboardLoading />
+        )}
       </Container>
     </>
   );

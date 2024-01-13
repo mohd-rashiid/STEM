@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 
+import { Box } from '@mui/joy';
+import Select from '@mui/material/Select';
 import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 import { Button, Stack, Typography } from '@mui/material';
@@ -16,11 +20,13 @@ import AppAreaInstalled from './app-area-installed';
 import PartnerStatistics from './partner-statistics';
 import PartnerWidgetSummary from './partner-widget-summary';
 import PartnerCheckInWidgets from './partner-check-in-widgets';
+import MenuItem from '@mui/material/MenuItem';
+
 // ----------------------------------------------------------------------
 
 const SPACING = 3;
 
-export default function OverviewBookingView() {
+export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const theme = useTheme();
   const { loading, dashboardData, earningsChartData, salesChart } = useSelector((state) => ({
     dashboardData: state.dashboard.dashboardData,
@@ -35,12 +41,18 @@ export default function OverviewBookingView() {
   const averageSales = totalSalesValue / totalSalesCount;
 
   const averageEarnings = totalEarningsValue / totalEarningsCount;
-
+  // Initial selected year
+ 
+  // console.log(selectedYear);
+  const handleYearChange = (event) => {
+    const newYear = event.target.value;
+    setSelectedYear(newYear);
+    // Optionally, you can send the selected year to the backend here
+    // by making a request to update the data based on the selected year.
+  };
   console.log(earningsChartData);
   console.log(salesChart);
-  const handleCopy = () => {
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  console.log(selectedYear);
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid container xs={12}>
@@ -95,95 +107,62 @@ export default function OverviewBookingView() {
             />
           </Grid>
           {earningsChartData && salesChart && (
-            <Grid xs={8}>
-              {/* <PartnerStatistics
-                title="Statistics"
-                subheader="Statistics on sales and earnings for the current year"
-                chart={{
-                  colors: [theme.palette.warning.light, theme.palette.success.main],
-                  categories: [
-                    'Jan',
-                    'Feb',
-                    'Mar',
-                    'Apr',
-                    'May',
-                    'Jun',
-                    'Jul',
-                    'Aug',
-                    'Sep',
-                    'Oct',
-                    'Nov',
-                    'Dec',
-                  ],
-                  series: [
-                    {
-                      type: 'Month',
-                      data: [
-                        {
-                          name: 'Sales',
-                          data: earningsChartData || [],
-                        },
-                        {
-                          name: 'Earnings',
-                          data: salesChart || [],
-                        },
-                      ],
-                    },
-                  ],
-                }}
-              /> */}
-              <AppAreaInstalled
-                title="Area Installed"
-                subheader="(+43%) than last year"
-                chart={{
-                  categories: [
-                    'Jan',
-                    'Feb',
-                    'Mar',
-                    'Apr',
-                    'May',
-                    'Jun',
-                    'Jul',
-                    'Aug',
-                    'Sep',
-                    'Oct',
-                    'Nov',
-                    'Dec',
-                  ],
-                  series: [
-                    {
-                      year: '2019',
-                      data: [
-                        {
-                          name: 'Total Sales',
-                          data: earningsChartData || [],
-                        },
-                        {
-                          name: 'Total Earnings',
-                          data: salesChart || [],
-                        },
-                      ],
-                    },
-                    {
-                      year: '2020',
-                      data: [
-                        {
-                          name: 'Asia',
-                          data: [51, 35, 41, 10, 91, 69, 62, 148, 91, 69, 62, 49],
-                        },
-                        {
-                          name: 'America',
-                          data: [56, 13, 34, 10, 77, 99, 88, 45, 77, 99, 88, 77],
-                        },
-                      ],
-                    },
-                  ],
-                }}
-              />
-            </Grid>
+            <>
+              {/* <Grid item xs={12}>
+                <Box sx={{ mb: 2 }}>
+                  <Typography variant="h6">Select Year:</Typography>
+                  <Select value={selectedYear} onChange={handleYearChange}>
+                    {availableYears.map((year) => (
+                      <MenuItem key={year} value={year}>
+                        {year}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </Box>
+              </Grid> */}
+              <Grid item xs={8}>
+                <AppAreaInstalled selectedYear={selectedYear}  handleYearChange={handleYearChange}
+                  title="Area Installed"
+                  subheader={`(+43%) than last year (${selectedYear})`}
+                  chart={{
+                    categories: [
+                      'Jan',
+                      'Feb',
+                      'Mar',
+                      'Apr',
+                      'May',
+                      'Jun',
+                      'Jul',
+                      'Aug',
+                      'Sep',
+                      'Oct',
+                      'Nov',
+                      'Dec',
+                    ],
+                    series: [
+                      {
+                        year: selectedYear,
+                        data: [
+                          {
+                            name: 'Total Sales',
+                            data: earningsChartData || [],
+                          },
+                          {
+                            name: 'Total Earnings',
+                            data: salesChart || [],
+                          },
+                        ],
+                      },
+                      // Add more series as needed
+                    ],
+                  }}
+                />
+              </Grid>
+            </>
           )}
+
           <Grid xs={4}>
-            <BalanceView
+            <BalanceView earningsChartData={earningsChartData}
               chart={{
                 series: [
                   {
@@ -234,3 +213,8 @@ export default function OverviewBookingView() {
     </Grid>
   );
 }
+
+OverviewBookingView.propTypes = {
+  setSelectedYear: PropTypes.any,
+  selectedYear: PropTypes.any,
+};

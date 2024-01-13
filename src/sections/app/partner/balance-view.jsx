@@ -14,9 +14,10 @@ import { useChart } from 'src/components/chart';
 import { Grid } from '@mui/material';
 import spark from 'src/assets/Dashboard/Spark.png';
 import trading from 'src/assets/Dashboard/ic-eva_trending-up-fill.png';
+import EcommerceWidgetSummary from './ecommerce-widget-summary';
 // ----------------------------------------------------------------------
 
-export default function PartnerCheckInWidgets({ chart, ...other }) {
+export default function PartnerCheckInWidgets({ earningsChartData, chart, ...other }) {
   const theme = useTheme();
 
   const smUp = useResponsive('up', 'sm');
@@ -113,7 +114,12 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                 </Typography>
               </Grid>
               <Grid>
-                <img src={spark} alt="spark" />
+                {/* <img src={spark} alt="spark" /> */}
+                <EcommerceWidgetSummary
+                  chart={{
+                    series: earningsChartData,
+                  }}
+                />
               </Grid>
             </Stack>
             <Stack>
@@ -144,4 +150,5 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
 
 PartnerCheckInWidgets.propTypes = {
   chart: PropTypes.object,
+  earningsChartData: PropTypes.any,
 };

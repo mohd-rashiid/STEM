@@ -199,7 +199,7 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search .."
+              placeholder="Search for a sale"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
