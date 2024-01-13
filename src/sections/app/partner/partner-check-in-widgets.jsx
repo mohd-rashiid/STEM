@@ -30,11 +30,11 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
   } = chart;
 
   return (
-    <Stack sx={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
+    <Stack direction={{ xs: 'column', md: 'row' }} sx={{ display: 'flex', gap: '1rem' }}>
       {series.map((item, index) => (
         <Card {...other} key={item.label} sx={{ width: '100%' }}>
           <Stack
-            direction={{ xs: 'column', sm: 'column' }}
+            direction={{ xs: 'row', md: 'column' }}
             // divider={
             //   <Divider
             //     orientation={smUp ? 'vertical' : 'horizontal'}
@@ -45,7 +45,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
           >
             <Stack
               spacing={3}
-              direction="row"
+              direction={{ md: 'row' }}
               // alignItems="center"
               justifyContent={{ sm: 'space-between' }}
               sx={{

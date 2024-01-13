@@ -42,7 +42,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
 
   const averageEarnings = totalEarningsValue / totalEarningsCount;
   // Initial selected year
- 
+
   // console.log(selectedYear);
   const handleYearChange = (event) => {
     const newYear = event.target.value;
@@ -120,8 +120,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                   </Select>
                 </Box>
               </Grid> */}
-              <Grid item xs={8}>
-                <AppAreaInstalled selectedYear={selectedYear}  handleYearChange={handleYearChange}
+              <Grid item md={8} xs={12}>
+                <AppAreaInstalled
+                  selectedYear={selectedYear}
+                  handleYearChange={handleYearChange}
                   title="Area Installed"
                   subheader={`(+43%) than last year (${selectedYear})`}
                   chart={{
@@ -161,8 +163,11 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
             </>
           )}
 
-          <Grid xs={4}>
-            <BalanceView earningsChartData={earningsChartData}
+          <Grid md={4} xs={12}>
+            <BalanceView
+              earningsChartData={earningsChartData}
+              percentageIncrement={dashboardData?.percentageIncrement}
+              incrementBalance={dashboardData?.incrementBalance}
               chart={{
                 series: [
                   {
