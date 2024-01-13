@@ -211,15 +211,15 @@ export default function PartneredSchools() {
               name: ' Partner Commission',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreatePartnerCommissionDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Partner Commission
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreatePartnerCommissionDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Partner Commission
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
