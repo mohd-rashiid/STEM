@@ -30,6 +30,9 @@ import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/part
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
+import Footer from 'src/layouts/main/Footer';
+import { Stack } from '@mui/material';
+import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 
 const PartnerRegistration = lazy(
   () => import('src/pages/Partner/partner-list/PartnerRegistration')
@@ -164,6 +167,10 @@ const authRoutes = [
         path: 'logout',
         element: <LogoutPage />,
       },
+      {
+        path: 'forgot-password',
+        element: <ForgotPasswordPage />,
+      },
 
       {
         path: 'create-password/:type/:token',
@@ -173,7 +180,14 @@ const authRoutes = [
           </AuthModernCompactLayout>
         ),
       },
-
+      {
+        path: 'password/reset/:token',
+        element: (
+          <AuthModernCompactLayout>
+            <NewPasswordPage />
+          </AuthModernCompactLayout>
+        ),
+      },
       {
         path: 'partner-registration',
         element: (

@@ -11,6 +11,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import trading from 'src/assets/Dashboard/ic-eva_trending-up-fill.png';
 
 import EcommerceWidgetSummary from './ecommerce-widget-summary';
+import MovingIcon from '@mui/icons-material/Moving';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({
@@ -61,35 +62,35 @@ export default function PartnerCheckInWidgets({
             <Stack direction="column" alignItems="left" justifyContent={{ sm: 'center' }}>
               {/* <img src={item.img} alt="value" /> */}
               <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', color: 'black' }}>
-                Your Current Balance
+                Total Product Sold
               </Typography>
               <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: '#A5471E' }}>
-                ₹18,765
+                1765
               </Typography>
             </Stack>
             <Stack>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  Order Total
+                  Courses
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  ₹ 28,765
+                  765
                 </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  Earning
+                  School
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  ₹ 2,765
+                  125
                 </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  Credited
+                  Products
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  ₹ 765
+                  875
                 </Typography>
               </Grid>
             </Stack>
@@ -148,7 +149,8 @@ export default function PartnerCheckInWidgets({
                     height: '16px',
                   }}
                 >
-                  <img src={trading} alt="spark" style={{ borderRadius: '50%' }} />
+                  <MovingIcon sx={{ width: '16px', height: '16px' }} />
+                  {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
                 <span style={{ color: 'black' }}>{formattedPercentage}</span> than last month
               </Typography>

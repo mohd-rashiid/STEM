@@ -10,8 +10,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Logo from 'src/components/logo';
+import Footer from 'src/layouts/main/Footer';
 
+import Logo from 'src/components/logo';
 export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
@@ -58,23 +59,24 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
   const renderContent = (
     <Stack
-      sx={
-        {
-          // ...bgGradient({
-          //   color: alpha(
-          //     theme.palette.background.default,
-          //     theme.palette.mode === 'light' ? 0.88 : 0.94
-          //   ),
-          //   imgUrl: '/assets/background/overlay_2.jpg',
-          // }),
-          // width: 1,
-          // mx: 'auto',
-          // maxWidth: 480,
-          // px: { xs: 2, md: 8 },
-          // pt: { xs: 15, md: 20 },
-          // pb: { xs: 15, md: 0 },
-        }
-      }
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        // ...bgGradient({
+        //   color: alpha(
+        //     theme.palette.background.default,
+        //     theme.palette.mode === 'light' ? 0.88 : 0.94
+        //   ),
+        //   imgUrl: '/assets/background/overlay_2.jpg',
+        // }),
+        // width: 1,
+        // mx: 'auto',
+        // maxWidth: 480,
+        // px: { xs: 2, md: 8 },
+        // pt: { xs: 15, md: 20 },
+        // pb: { xs: 15, md: 0 },
+      }}
     >
       {children}
     </Stack>
@@ -103,7 +105,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack>
         <Typography
           sx={{
-            fontSize: '34px',
+            fontSize: mdUp ? '42px' : '32px',
             fontWeight: '600',
             letterSpacing: '-0.4px',
             color: 'white',
@@ -112,43 +114,49 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         >
           Register as a {name}
         </Typography>
-        <Typography
-          sx={{
-            fontSize: '18px',
-            // mx: mdUp ? '15rem' : '1rem',
-            // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
-            mx: handleWindowSize(),
-            my: '1rem',
-            textAlign: 'center',
-          }}
-          color="white"
-        >
-          {/* Join us in our mission to empower future innovators and technologists. As a partner,
+        {mdUp && (
+          <Typography
+            sx={{
+              fontSize: '22px',
+              fontWeight: '500',
+              lineHeight: '32px',
+              color: 'rgba(255, 255, 255, 0.50)',
+              // mx: mdUp ? '15rem' : '1rem',
+              // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
+              mx: handleWindowSize(),
+              my: '1rem',
+              textAlign: 'center',
+            }}
+          >
+            {/* Join us in our mission to empower future innovators and technologists. As a partner,
           you'll have the opportunity to collaborate, contribute, and make a meaningful impact in
           the world of coding, robotics, and technology education. Together, we can shape the
           future. */}
-          {text}
-        </Typography>
+            {text}
+          </Typography>
+        )}
       </Stack>
     </Stack>
   );
 
   return (
-    <Stack component="main" direction="row">
+    <Stack component="main" direction="column">
       <Stack
         sx={{
           minHeight: '110vh',
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',
-          position: 'absolute',
+          // position: 'absolute',
         }}
       >
         {renderLogo}
-
-        {mdUp && renderSection}
+        {renderSection}
+        {/* {mdUp && renderSection} */}
       </Stack>
-      <Stack>{renderContent}</Stack>
+
+      {renderContent}
+      <Footer />
     </Stack>
   );
 }

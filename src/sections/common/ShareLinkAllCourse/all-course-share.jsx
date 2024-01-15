@@ -32,9 +32,10 @@ export default function AppWelcome({
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
 
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, courseList, partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.courses,
+    partnerDetails: state.partner.profile,
   }));
   const [searchText, setSearchText] = useState();
   console.log(courseList);
@@ -55,6 +56,7 @@ export default function AppWelcome({
   }, [dispatch, searchText]);
   const canReset = false;
   const notFound = (!courseList?.courses?.length && canReset) || !courseList?.courses?.length;
+  console.log(partnerDetails?.partner_code);
   return (
     <Card sx={{ width: '100%' }}>
       <Grid sx={{ position: 'relative' }}>
@@ -70,7 +72,7 @@ export default function AppWelcome({
               <Typography
                 sx={{ color: 'black', fontSize: '18px', fontWeight: '700', marginBottom: '2rem' }}
               >
-                All Courses
+                Latest Courses
               </Typography>
             </Grid>
             <Grid>
@@ -87,7 +89,11 @@ export default function AppWelcome({
             courseList.courses.map((course, index) => (
               <Stack
                 key={index}
-                sx={{ justifyContent: 'space-between', flexDirection: 'row', marginBottom: '1rem' }}
+                sx={{
+                  justifyContent: 'space-between',
+                  flexDirection: 'row',
+                  marginBottom: '1.7rem',
+                }}
               >
                 <Grid sx={{ display: 'flex', flexDirection: 'row' }}>
                   <Grid>
@@ -120,14 +126,13 @@ export default function AppWelcome({
                 </Grid>
                 <Grid>
                   <CopyToClipboard
-                    text={`${paths.auth.course}?ref=${course?._id}`}
+                    text={`${partnerDetails?.partner_code}?ref=${course?._id}`}
                     onCopy={handleCopy}
                   >
                     <Button
                       variant="outlined"
                       color="inherit"
                       size="small"
-                      endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
                       style={{ whiteSpace: 'nowrap' }}
                     >
                       Share Course

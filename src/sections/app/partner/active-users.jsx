@@ -29,8 +29,6 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
     options,
   } = chart;
 
-  
-  
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
       {series.map((item, index) => (
@@ -68,7 +66,11 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               </Typography>
             </Stack> */}
               <Stack direction="column" alignItems="center" justifyContent={{ sm: 'center' }}>
-                <img src={item.img} alt="value" />
+                <img
+                  src={item.img}
+                  alt="value"
+                  style={{ width: '60px', height: '40px', objectFit: 'cover' }}
+                />
                 <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: '#A75A24' }}>
                   ₹ {fNumber(item.total)}
                 </Typography>

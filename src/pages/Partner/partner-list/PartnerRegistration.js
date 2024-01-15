@@ -11,11 +11,11 @@ function PartnerRegistration() {
   return (
     <Stack
       sx={{
-        position: 'absolute',
-        maxWidth: '647px',
-        top: mdUp ? '65rem' : '56rem',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
+        display: 'flex',
+
+        marginTop: mdUp ? '-300px' : '-411px',
+
+        maxWidth: mdUp ? '53.92%' : '89.92%',
       }}
     >
       <PartnerRegistrationView />
