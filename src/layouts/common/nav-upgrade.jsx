@@ -1,11 +1,7 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-
 // ----------------------------------------------------------------------
-
-
-
 
 export default function NavUpgrade() {
   return (
@@ -45,8 +41,7 @@ export default function NavUpgrade() {
           </Typography>
 
           <Typography variant="body2" noWrap sx={{ color: 'text.disabled' }}>
-            {/* {user?.email} */}
-            version 1.2.0
+            version 1.3.0
           </Typography>
         </Stack>
 

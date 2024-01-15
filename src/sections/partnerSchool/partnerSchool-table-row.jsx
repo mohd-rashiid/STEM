@@ -125,13 +125,15 @@ export default function PartnerSchoolTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{phone}</TableCell>
-          <TableCell>{email}</TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {partner_code}
             </Typography>
           </TableCell>
+
+          <TableCell>{phone}</TableCell>
+          <TableCell>{email}</TableCell>
+
           <TableCell align="left">
             <Iconify
               icon="solar:eye-bold"

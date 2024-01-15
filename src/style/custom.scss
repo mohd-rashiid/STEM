@@ -1,3 +1,16 @@
+.small-select {
+  .css-4odwut-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root {
+    height: 43px;
+  }
+  .css-1qv85oo-MuiInputBase-root-MuiOutlinedInput-root {
+    height: 43px;
+  }
+  .MuiFormControl-root {
+    .css-ssonly-MuiInputBase-root-MuiOutlinedInput-root {
+      height: 43px !important;
+    }
+  }
+}
 .chart-dropdown {
   .css-12geyt-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.MuiSelect-select {
     width: 35px;

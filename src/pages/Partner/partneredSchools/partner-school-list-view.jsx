@@ -8,7 +8,6 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -16,11 +15,10 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllSchool } from 'src/server/api/school';
+import { getAllPartnerSchool } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -38,10 +36,10 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
 import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
+import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
 import PartnerSchoolTableToolbar from 'src/sections/partnerSchool/partnerSchool-table-toolbar';
-import { getAllPartnerSchool } from 'src/server/api/partner';
+import PartnerTableFiltersResult from 'src/sections/partnerSchool/partner-school-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -50,32 +48,17 @@ import { getAllPartnerSchool } from 'src/server/api/partner';
 export default function PartneredSchools() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
 
   const { loading, partnerSchoolList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
     partnerSchoolList: state.partner.partnerSchool.response,
   }));
-  console.log(partnerSchoolList);
-  // const [saleStatus, setSaleStatus] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([]);
 
-  // console.log(saleStatus);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   saleStatus,
-  //   selectedServices,
-  // };
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
 
   const [searchText, setSearchText] = useState();
@@ -83,7 +66,6 @@ export default function PartneredSchools() {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
@@ -92,9 +74,9 @@ export default function PartneredSchools() {
   const TABLE_HEAD = [
     { id: 'createDate', label: 'Create' },
     { id: 'name', label: 'Name ' },
+    { id: 'partner_code', label: 'Partner Code ' },
     { id: 'phone', label: 'Phone ' },
     { id: 'email', label: 'Email' },
-    { id: 'partner_code', label: 'Partner Code ' },
     { id: '' },
   ];
   // if (role === 'super_admin') {
@@ -106,23 +88,17 @@ export default function PartneredSchools() {
       search: searchText || '',
       limit: table.rowsPerPage,
       partner: '',
-      lab_model: selectedLabModel,
-      // lab_model: selectedLabModel,
-      // sale_status: sort,
-      // date: sortDate,
-      // sort,
+      lab_model: selectedLabModel?.value,
       dispatch,
     };
     dispatch(getAllPartnerSchool(credentials));
-  }, [dispatch, searchText, sort, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(partnerSchoolList?.schools);
   }, [partnerSchoolList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
 
   const dataInPage = [];
 
@@ -131,28 +107,6 @@ export default function PartneredSchools() {
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-
-  const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
-    {
-      value: 'pending',
-      label: 'Pending',
-      color: 'info',
-      count: 0,
-    },
-    {
-      value: 'approved',
-      label: 'Approved',
-      color: 'success',
-      count: 0,
-    },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
-  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -183,6 +137,35 @@ export default function PartneredSchools() {
     [router]
   );
 
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'LabModel':
+        setSelectedLabModel();
+        break;
+      case 'Reset':
+        setSelectedLabModel();
+        setSearchText();
+        setSortDate({
+          from: '',
+          to: '',
+        });
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
   return (
     <>
       {openCreateSchoolDialog && (
@@ -190,7 +173,7 @@ export default function PartneredSchools() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          // heading="List"
+          heading="Partnered School"
           links={[
             {
               name: 'Dashboard',
@@ -216,44 +199,37 @@ export default function PartneredSchools() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label> 
-                }
-              />
-            ))}
-          </Tabs> */}
-
           <PartnerSchoolTableToolbar
-            filters={sort}
+            filters=""
             isSearchAvailable
-            selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
           />
+
+          {!table?.dense && (
+            <PartnerTableFiltersResult
+              filters={[
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+                {
+                  title: 'LabModel',
+                  value: selectedLabModel?.label,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -315,7 +291,6 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row) => (
                     <PartnerSchoolTableRow
-                    
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

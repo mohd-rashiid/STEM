@@ -23,8 +23,8 @@ import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
-import PartneredSchools from 'src/pages/Partner/partneredSchools/School-list-view';
 import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
+import PartneredSchools from 'src/pages/Partner/partneredSchools/partner-school-list-view';
 import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView';
 
 import { SplashScreen } from 'src/components/loading-screen';

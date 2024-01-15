@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
@@ -18,7 +17,7 @@ import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import SvgColor from 'src/components/svg-color';
 
@@ -127,12 +126,7 @@ const schoolSideBarData = [
 
 export function useNavData() {
   const { role } = useGetRoles();
-  const { loading, profile } = useSelector((state) => ({
-    loading: state.partner.loading,
-    profile: state.partner.profile,
-  }));
-
-  console.log(profile);
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
@@ -140,7 +134,7 @@ export function useNavData() {
         case 'super_admin':
           return adminSideBarData;
         case 'partner':
-          switch (profile?.type) {
+          switch (partnerType) {
             case 'country_head':
               return [
                 ...partnerSideBarData,
@@ -186,7 +180,7 @@ export function useNavData() {
     };
 
     return handleSideBarDataWithRole();
-  }, [profile?.type, role]);
+  }, [role, partnerType]);
 
   return data;
 }
