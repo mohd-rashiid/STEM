@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import { Grid, Button, Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
@@ -11,11 +10,10 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Logo from 'src/components/logo';
 import Footer from 'src/layouts/main/Footer';
-export default function RegisterLayout({ children, image, name, text, route }) {
-  const theme = useTheme();
 
+import Logo from 'src/components/logo';
+export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
@@ -38,7 +36,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         <Logo
           sx={{
             zIndex: 9,
-            // No need for absolute positioning here
             m: { xs: 2, md: 5 },
           }}
         />
@@ -113,7 +110,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
-            // fontFamily: 'DM Sans',
           }}
         >
           Register as a {name}

@@ -55,7 +55,6 @@ const EarningPage = lazy(() => import('src/pages/Partner/earning/Earning-list-vi
 const Page500 = lazy(() => import('src/pages/500'));
 const Page403 = lazy(() => import('src/pages/403'));
 const Page404 = lazy(() => import('src/pages/404'));
-const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
@@ -227,21 +226,30 @@ const authRoutes = [
 
 // super admin
 const adminRoutes = [
+  // common
   {
     path: 'country',
     element: <CountryPage />,
   },
-  {
-    path: 'partner-type',
-    element: <PartnerTypePage />,
-  },
+
   // partner
   {
     path: 'partner',
     element: <PartnerPage />,
   },
   { path: 'partner/:id', element: <PartnerProfileView /> },
-
+  {
+    path: 'partner-type',
+    element: <PartnerTypePage />,
+  },
+  {
+    path: 'partner-commission',
+    element: <PartnerCommissionListView />,
+  },
+  {
+    path: 'earnings',
+    element: <EarningPage />,
+  },
   {
     path: 'sale',
     element: <SalePage />,
@@ -249,25 +257,27 @@ const adminRoutes = [
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
   {
-    path: 'labModel',
-    element: <LabModelPage />,
+    path: 'sale-items',
+    element: <SaleItemsListView />,
   },
 
-  // school
+  // School
   {
     path: 'school',
     element: <SchoolPage />,
   },
-  {
-    path: 'schoolOld',
-    element: <SchoolOldPage />,
-  },
+  { path: 'school/update/:id', element: <SchoolDetailsPage /> },
+  { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
+
   {
     path: 'schoolUser',
     element: <SchoolUserPage />,
   },
-  { path: 'school/update/:id', element: <SchoolDetailsPage /> },
-  { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
+
+  {
+    path: 'labModel',
+    element: <LabModelPage />,
+  },
 ];
 
 // partner

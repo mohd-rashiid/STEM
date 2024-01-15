@@ -61,6 +61,10 @@ export const paths = {
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,
 
     class: `${ROOTS.DASHBOARD}/class`,
+    exams: `${ROOTS.DASHBOARD}/exam`,
+    students: `${ROOTS.DASHBOARD}/students`,
+    certificates: `${ROOTS.DASHBOARD}/certificates`,
+    course_orders: `${ROOTS.DASHBOARD}/course-orders`,
 
     course: `${ROOTS.DASHBOARD}/course`,
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,

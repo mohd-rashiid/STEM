@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
@@ -16,7 +16,6 @@ import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import PartnerDashboardContent from 'src/sections/app/partner';
-import { useState } from 'react';
 
 // components
 

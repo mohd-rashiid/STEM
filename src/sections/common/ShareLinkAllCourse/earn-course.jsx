@@ -61,23 +61,33 @@ export default function AppFeatured({ ...other }) {
           <Typography Wrap sx={{ fontSize: '13px', fontWeight: '400', lineHeight: '22px' }}>
             Earn by sharing all our courses with <br /> a single click ! Share to start earning now.
           </Typography>
-
-          <Button
-            component={Link}
-            to={`${paths.auth.school_registration}`}
-            variant="contained"
-            color="primary"
-            sx={{
-              fontSize: '13px',
-              width: '143px',
-              marginY: '1rem',
-              '&:hover': {
-                boxShadow: 'none',
-              },
-            }}
-          >
-            Share All Courses
-          </Button>
+          <Stack sx={{ flexDirection: 'row', alignItem: 'center', justifyContent: 'center' }}>
+            <Button
+              component={Link}
+              to={`${paths.auth.school_registration}`}
+              variant="contained"
+              color="primary"
+              sx={{
+                color: 'white',
+                fontSize: '13px',
+                width: '143px',
+                marginY: '1rem',
+                '&:hover': {
+                  boxShadow: 'none',
+                },
+              }}
+            >
+              Share All Courses
+            </Button>
+            <Button
+              variant="outlined"
+              color="inherit"
+              size="small"
+              style={{ whiteSpace: 'nowrap', fontSize: '12px' }}
+            >
+              View All
+            </Button>
+          </Stack>
           {/* </m.div> */}
         </Grid>
 
