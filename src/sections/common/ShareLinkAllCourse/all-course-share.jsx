@@ -72,9 +72,8 @@ export default function AppWelcome({
               <Typography
                 sx={{ color: 'black', fontSize: '18px', fontWeight: '700', marginBottom: '2rem' }}
               >
-                Share All Courses
+                Latest Courses
               </Typography>
-            
             </Grid>
             <Grid>
               <CourseTableToolbar
@@ -90,7 +89,11 @@ export default function AppWelcome({
             courseList.courses.map((course, index) => (
               <Stack
                 key={index}
-                sx={{ justifyContent: 'space-between', flexDirection: 'row', marginBottom: '1rem' }}
+                sx={{
+                  justifyContent: 'space-between',
+                  flexDirection: 'row',
+                  marginBottom: '1.7rem',
+                }}
               >
                 <Grid sx={{ display: 'flex', flexDirection: 'row' }}>
                   <Grid>
@@ -130,7 +133,6 @@ export default function AppWelcome({
                       variant="outlined"
                       color="inherit"
                       size="small"
-                      endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
                       style={{ whiteSpace: 'nowrap' }}
                     >
                       Share Course

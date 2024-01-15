@@ -61,17 +61,25 @@ export default function AppFeatured({ ...other }) {
           <Typography Wrap sx={{ fontSize: '13px', fontWeight: '400', lineHeight: '22px' }}>
             Earn by sharing all our courses with <br /> a single click ! Share to start earning now.
           </Typography>
-          <Stack sx={{ flexDirection: 'row', alignItem: 'center', justifyContent: 'center' }}>
+          <Stack
+            sx={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'left',
+              marginTop: '5px',
+            }}
+          >
             <Button
               component={Link}
               to={`${paths.auth.school_registration}`}
               variant="contained"
               color="primary"
+              size="small"
               sx={{
                 color: 'white',
                 fontSize: '13px',
                 width: '143px',
-                marginY: '1rem',
+                // marginY: '1rem',
                 '&:hover': {
                   boxShadow: 'none',
                 },
@@ -83,7 +91,7 @@ export default function AppFeatured({ ...other }) {
               variant="outlined"
               color="inherit"
               size="small"
-              style={{ whiteSpace: 'nowrap', fontSize: '12px' }}
+              style={{ whiteSpace: 'nowrap', fontSize: '12px', marginLeft: '5px' }}
             >
               View All
             </Button>
