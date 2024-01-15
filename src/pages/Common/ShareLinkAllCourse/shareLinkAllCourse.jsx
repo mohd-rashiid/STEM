@@ -13,8 +13,15 @@ import { SeoIllustration } from 'src/assets/illustrations';
 import { Link } from 'react-router-dom';
 import CopyToClipboard from 'react-copy-to-clipboard';
 import { useSnackbar } from 'notistack';
+import { useSelector } from 'react-redux';
 
 export default function ShareLinkAllCourse() {
+  const { loading, courseList, partnerDetails } = useSelector((state) => ({
+    loading: state.Course.loading,
+    courseList: state.Course.courses,
+    partnerDetails: state.partner.profile,
+  }));
+
   const theme = useTheme();
   const settings = useSettingsContext();
   const { enqueueSnackbar } = useSnackbar();
@@ -34,7 +41,7 @@ export default function ShareLinkAllCourse() {
           },
         }}
       >
-        <Grid xs={3} md={7.5}>
+        <Grid xs={3} md={6}>
           <EarnReward
             title={`Earn Rewards for School Registrations!  `}
             description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
@@ -54,7 +61,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${paths.auth.school_registration}?ref='12344`}
+                    text={`${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
@@ -75,7 +82,7 @@ export default function ShareLinkAllCourse() {
             }
           />
         </Grid>
-        <Grid md={4.5} xs={12}>
+        <Grid xs={12} md={6}>
           <EarnCourse />
         </Grid>
       </Stack>

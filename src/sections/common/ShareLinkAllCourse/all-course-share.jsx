@@ -126,7 +126,7 @@ export default function AppWelcome({
                 </Grid>
                 <Grid>
                   <CopyToClipboard
-                    text={`${partnerDetails?.partner_code}?ref=${course?._id}`}
+                    text={`${course?._id}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button

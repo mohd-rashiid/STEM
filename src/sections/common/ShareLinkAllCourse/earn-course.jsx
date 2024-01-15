@@ -43,7 +43,7 @@ export default function AppFeatured({ ...other }) {
             top: '5rem',
             left: 0,
             // width: '100%',
-            width: '310px',
+            width: '234px',
             // height: '100%',
             zIndex: 9,
             textAlign: 'left',
@@ -59,7 +59,7 @@ export default function AppFeatured({ ...other }) {
           </Typography>
 
           <Typography Wrap sx={{ fontSize: '13px', fontWeight: '400', lineHeight: '22px' }}>
-            Earn by sharing all our courses with <br /> a single click ! Share to start earning now.
+            Earn by sharing all our courses with a single click ! Share to start earning now.
           </Typography>
           <Stack
             sx={{
@@ -70,8 +70,8 @@ export default function AppFeatured({ ...other }) {
             }}
           >
             <Button
-              component={Link}
-              to={`${paths.auth.school_registration}`}
+              // component={Link}
+              // to={`${paths.auth.school_registration}`}
               variant="contained"
               color="primary"
               size="small"

@@ -36,6 +36,7 @@ export default function EarningTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  handleEditClick,
 }) {
   const { createdAt, total_price, status, type, partner, _id } = row;
   const navigate = useNavigate();
@@ -45,12 +46,6 @@ export default function EarningTableRow({
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   console.log(partnerType === 'country_head');
-
-  const handleEditClick = (id) => {
-    navigate(paths.dashboard.sale_view(id), {
-      state: id,
-    });
-  };
 
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
@@ -119,13 +114,7 @@ export default function EarningTableRow({
               {status}
             </Label>
           </TableCell>
-          {/* <TableCell>
-            <Iconify
-              icon="solar:eye-bold"
-              onClick={() => handleEditClick(_id)}
-              sx={{ cursor: 'pointer' }}
-            />
-          </TableCell> */}
+
           {partnerType === 'country_head' && (
             <>
               <TableCell align="left">
@@ -137,6 +126,14 @@ export default function EarningTableRow({
                 <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
                   {partner?.name}
                 </Typography>
+              </TableCell>
+
+              <TableCell>
+                <Iconify
+                  icon="solar:eye-bold"
+                  onClick={() => handleEditClick(row)}
+                  sx={{ cursor: 'pointer' }}
+                />
               </TableCell>
             </>
           )}
@@ -209,4 +206,5 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  handleEditClick: PropTypes.any,
 };
