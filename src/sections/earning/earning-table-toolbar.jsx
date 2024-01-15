@@ -4,17 +4,18 @@ import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
-import TextField from '@mui/material/TextField';
+
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import DatePicker from '@mui/lab/DatePicker';
+import TextField from '@mui/material/TextField';
 import AdapterDateFns from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
-import DatePicker from '@mui/lab/DatePicker';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-
 // ----------------------------------------------------------------------
 
 export default function EarningsTableToolbar({
@@ -60,6 +61,20 @@ export default function EarningsTableToolbar({
   //   },
   //   [onFilters]
   // );
+
+  const handleFromDateChange = (date) => {
+    setSate((prevSate) => ({
+      ...prevSate,
+      from: date,
+    }));
+  };
+
+  const handleToDateChange = (date) => {
+    setSate((prevSate) => ({
+      ...prevSate,
+      to: date,
+    }));
+  };
 
   return (
     <>
@@ -161,7 +176,7 @@ export default function EarningsTableToolbar({
             }
           />
         </Stack>
-
+      
         {isSearchAvailable && (
           <Stack
             direction="row"

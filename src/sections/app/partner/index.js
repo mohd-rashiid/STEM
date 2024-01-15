@@ -21,7 +21,8 @@ import PartnerStatistics from './partner-statistics';
 import PartnerWidgetSummary from './partner-widget-summary';
 import PartnerCheckInWidgets from './partner-check-in-widgets';
 import MenuItem from '@mui/material/MenuItem';
-
+import coin from 'src/assets/Dashboard/Coin Bag-small.png';
+import desktop from 'src/assets/Dashboard/Desktop computer graph-small.png';
 // ----------------------------------------------------------------------
 
 const SPACING = 3;
@@ -72,6 +73,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                     percent: averageSales,
                     total: dashboardData?.totalSalesCount,
                     today: dashboardData?.todaySalesCount,
+                    img: desktop,
                   },
                   {
                     label: 'Total Earnings 💰',
@@ -79,6 +81,8 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                     percent: averageEarnings,
                     total: dashboardData?.totalEarningsCount,
                     today: dashboardData?.todayEarningsCount,
+
+                    img: coin,
                   },
                 ],
               }}

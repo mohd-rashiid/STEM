@@ -6,7 +6,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { useSnackbar } from 'notistack';
 
 import { bgGradient } from 'src/theme/css';
-import { Button, Card, Grid } from '@mui/material';
+import { Box, Button, Card, Grid } from '@mui/material';
 import { Link } from 'react-router-dom';
 import CopyToClipboard from 'react-copy-to-clipboard';
 import { paths } from 'src/routes/routes/paths';
@@ -17,7 +17,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import CourseTableToolbar from './course-table-toolbar';
-
+import { TableNoData } from 'src/components/table';
+import noImage from 'src/assets/other/noImage.png';
 // ----------------------------------------------------------------------
 
 export default function AppWelcome({
@@ -54,7 +55,8 @@ export default function AppWelcome({
     };
     dispatch(getAllCourses(credentials));
   }, [dispatch, searchText]);
-
+  const canReset = false;
+  const notFound = (!courseList?.courses?.length && canReset) || !courseList?.courses?.length;
   return (
     <Card sx={{ width: '100%' }}>
       <Grid sx={{ position: 'relative' }}>
@@ -91,7 +93,20 @@ export default function AppWelcome({
               >
                 <Grid sx={{ display: 'flex', flexDirection: 'row' }}>
                   <Grid>
-                    <img src={product} alt="course img" />
+                    {/* <img src={product} alt="course img" /> */}
+                    {course?.images && course.images.length > 0 ? (
+                      <img
+                        style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                        src={course.images[0].url}
+                        alt="course img"
+                      />
+                    ) : (
+                      <img
+                        style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                        src={noImage} // Replace with the path to your default image
+                        alt="default img"
+                      />
+                    )}
                   </Grid>
                   <Grid sx={{ ml: '10px', display: 'flex', alignItems: 'center' }}>
                     <Typography
@@ -123,6 +138,25 @@ export default function AppWelcome({
                 </Grid>
               </Stack>
             ))}
+          {notFound && (
+            <Stack sx={{ alignItems: 'center', justifyContent: 'center' }}>
+              {/* <TableNoData sx={{ width: '100%' }} notFound={notFound} /> */}
+              <Box
+                // notFound={notFound}
+                component="img"
+                alt="empty content"
+                src={'/assets/icons/empty/ic_content.svg'}
+                sx={{ width: 1, maxWidth: 160 }}
+              />
+              <Typography
+                variant="h6"
+                component="span"
+                sx={{ mt: 1, color: 'text.disabled', textAlign: 'center' }}
+              >
+                No Data
+              </Typography>
+            </Stack>
+          )}
         </Grid>
       </Grid>
     </Card>

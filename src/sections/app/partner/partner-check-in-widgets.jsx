@@ -84,7 +84,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                 </Typography>
               </Grid>
               <Grid lg={6} sx={{ display: 'flex', alignItems: 'center' }}>
-                <img src={sparkline} alt="sparklin" />
+                <img src={item.img} alt="sparklin" />
               </Grid>
             </Stack>
           </Stack>
