@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getClasses } from '../api/Class';
+import { getClasses, createClass } from '../api/Class';
 
 export const classesSlice = createSlice({
   name: 'class',
@@ -15,6 +15,28 @@ export const classesSlice = createSlice({
     },
   },
   extraReducers: {
+    // create class
+    [createClass.pending]: (state) => {
+      state.loading = true;
+    },
+    [createClass.fulfilled]: (state, action) => {
+      // const jsonState = covertToJSON(state)?.country;
+      // const newCountrysList = jsonState?.countries;
+
+      // const modifiedCountryList = {
+      //   ...jsonState,
+      //   countries: Array.isArray(newCountrysList)
+      //     ? [action.payload, ...newCountrysList]
+      //     : [action.payload],
+      // };
+      state.loading = false;
+      state.classes = action.payload;
+      state.error = {};
+    },
+    [createClass.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // // get all classes
     [getClasses.pending]: (state) => {
       state.loading = true;
