@@ -44,6 +44,7 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -237,6 +238,30 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+          />
+ <SaleTableFiltersResult
+            filters={[
+              {
+                title: 'Status',
+                value: sort,
+              },
+              {
+                title: 'Date',
+                value: sortDate,
+              },
+              {
+                title: 'Search',
+                value: searchText,
+              },
+              {
+                title: 'Sale Type',
+                value: type,
+              },
+            ]}
+            // onFilters={handleFilters}
+            // onResetFilters={handleResetFilters}
+            results={tableData?.length}
+            sx={{ p: 2.5, pt: 0 }}
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>

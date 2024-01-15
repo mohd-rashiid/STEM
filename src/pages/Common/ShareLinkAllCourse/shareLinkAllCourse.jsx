@@ -25,8 +25,16 @@ export default function ShareLinkAllCourse() {
   const SPACING = 3;
   return (
     <>
-      <Stack sx={{ flexDirection: 'row', gap: '1rem' }}>
-        <Stack lg={7.5} sm={3}>
+      <Stack
+        sx={{
+          flexDirection: 'row',
+          gap: '1rem',
+          '@media (max-width: 600px)': {
+            flexDirection: 'column',
+          },
+        }}
+      >
+        <Grid xs={3} md={7.5}>
           <EarnReward
             title={`Earn Rewards for School Registrations!  `}
             description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
@@ -66,10 +74,10 @@ export default function ShareLinkAllCourse() {
               </Stack>
             }
           />
-        </Stack>
-        <Stack lg={4.5} sm={12}>
+        </Grid>
+        <Grid md={4.5} xs={12}>
           <EarnCourse />
-        </Stack>
+        </Grid>
       </Stack>
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
         <AllCourseShare />

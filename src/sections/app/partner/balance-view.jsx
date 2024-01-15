@@ -17,7 +17,13 @@ import trading from 'src/assets/Dashboard/ic-eva_trending-up-fill.png';
 import EcommerceWidgetSummary from './ecommerce-widget-summary';
 // ----------------------------------------------------------------------
 
-export default function PartnerCheckInWidgets({ earningsChartData, chart, ...other }) {
+export default function PartnerCheckInWidgets({
+  earningsChartData,
+  percentageIncrement,
+  incrementBalance,
+  chart,
+  ...other
+}) {
   const theme = useTheme();
 
   const smUp = useResponsive('up', 'sm');
@@ -30,7 +36,8 @@ export default function PartnerCheckInWidgets({ earningsChartData, chart, ...oth
     series,
     options,
   } = chart;
-
+  const roundedPercentage = Math.abs(percentageIncrement).toFixed(2);
+  const formattedPercentage = (percentageIncrement >= 0 ? '+' : '-') + roundedPercentage + '%';
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Card {...other} sx={{ width: '100%' }}>
@@ -110,7 +117,7 @@ export default function PartnerCheckInWidgets({ earningsChartData, chart, ...oth
                   (Monthly)
                 </Typography>
                 <Typography sx={{ color: '#22C55E', fontSize: '24px', fontWeight: '700' }}>
-                  +281.00
+                  {incrementBalance}
                 </Typography>
               </Grid>
               <Grid>
@@ -138,7 +145,7 @@ export default function PartnerCheckInWidgets({ earningsChartData, chart, ...oth
                 >
                   <img src={trading} alt="spark" style={{ borderRadius: '50%' }} />
                 </div>
-                <span style={{ color: 'black' }}>+9.4%</span> than last month
+                <span style={{ color: 'black' }}>+{formattedPercentage}</span> than last month
               </Typography>
             </Stack>
           </Stack>
@@ -151,4 +158,6 @@ export default function PartnerCheckInWidgets({ earningsChartData, chart, ...oth
 PartnerCheckInWidgets.propTypes = {
   chart: PropTypes.object,
   earningsChartData: PropTypes.any,
+  incrementBalance: PropTypes.any,
+  percentageIncrement: PropTypes.any,
 };

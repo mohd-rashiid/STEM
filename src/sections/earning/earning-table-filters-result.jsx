@@ -174,19 +174,19 @@ Block.propTypes = {
   sx: PropTypes.object,
 };
 
-// <EarningTableFiltersResult
-// filters={[
-//   {
-//     title: 'Status',
-//     value: sort,
-//   },
-//   {
-//     title: 'Date',
-//     value: sortDate,
-//   },
-// ]}
-// // onFilters={handleFilters}
-// // onResetFilters={handleResetFilters}
-// results={tableData?.length}
-// sx={{ p: 2.5, pt: 0 }}
-// />
+{/* <EarningTableFiltersResult
+filters={[
+  {
+    title: 'Status',
+    value: sort,
+  },
+  {
+    title: 'Date',
+    value: sortDate,
+  },
+]}
+// onFilters={handleFilters}
+// onResetFilters={handleResetFilters}
+results={tableData?.length}
+sx={{ p: 2.5, pt: 0 }}
+/> */}

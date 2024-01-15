@@ -41,6 +41,7 @@ import {
 
 import EarningTableRow from 'src/sections/earning/earning-table-row';
 import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
+import EarningTableFiltersResult from 'src/sections/earning/earning-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -218,6 +219,26 @@ export default function EarningListView() {
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+          />
+          <EarningTableFiltersResult
+            filters={[
+              {
+                title: 'Status',
+                value: sort,
+              },
+              {
+                title: 'Date',
+                value: sortDate,
+              },
+              {
+                title: 'Search',
+                value: searchText,
+              },
+            ]}
+            // onFilters={handleFilters}
+            // onResetFilters={handleResetFilters}
+            results={tableData?.length}
+            sx={{ p: 2.5, pt: 0 }}
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
