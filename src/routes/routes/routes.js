@@ -30,6 +30,9 @@ import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/part
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
+import Footer from 'src/layouts/main/Footer';
+import { Stack } from '@mui/material';
+import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 
 const PartnerRegistration = lazy(
   () => import('src/pages/Partner/partner-list/PartnerRegistration')
@@ -56,9 +59,6 @@ const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
-import Footer from 'src/layouts/main/Footer';
-import { Stack } from '@mui/material';
-import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 
 const publicRoutes = [
   {
@@ -181,18 +181,25 @@ const authRoutes = [
           </AuthModernCompactLayout>
         ),
       },
-
+      {
+        path: 'password/reset/:token',
+        element: (
+          <AuthModernCompactLayout>
+            <NewPasswordPage />
+          </AuthModernCompactLayout>
+        ),
+      },
       {
         path: 'partner-registration',
         element: (
           <RegisterLayout
-              name="Partner"
-              image={PartnerBg}
-              text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-              route={paths.auth.login_partner}
-            >
-              <PartnerRegistration />
-            </RegisterLayout>
+            name="Partner"
+            image={PartnerBg}
+            text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+            route={paths.auth.login_partner}
+          >
+            <PartnerRegistration />
+          </RegisterLayout>
         ),
       },
       {

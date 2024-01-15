@@ -27,7 +27,8 @@ export const paths = {
     school_registration: `${ROOTS.AUTH}/school-registration`,
 
     create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
-    forgot_password:`${ROOTS.AUTH}/forgot-password`,
+    forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,
+    forgot_password: `${ROOTS.AUTH}/forgot-password`,
   },
   // DASHBOARD
   dashboard: {
