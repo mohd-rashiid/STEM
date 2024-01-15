@@ -19,7 +19,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -57,28 +57,14 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, earningList, saleList } = useSelector((state) => ({
+  const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
-  const [type, setType] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([] );
-
-  console.log(type);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   type,
-  //   selectedServices,
-  // };
-
+  const [saleType, setSaleType] = useState('');
+  const [saleTypeLabel, setSaleTypeLabel] = useState('');
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -89,14 +75,14 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
-    { id: 'createDate', label: 'Create' },
-    { id: 'total_price', label: 'Price ' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'saleType', label: 'Sale Type' },
+    { id: 'total_price', label: 'Total Price ' },
     { id: 'sale_status', label: 'Status' },
-    { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
-    { id: '' },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  if (partnerType === 'country_head') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
+    TABLE_HEAD.push({ id: 'partner_type', label: 'Partner Type' });
   }
   useEffect(() => {
     const credentials = {
@@ -105,21 +91,19 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       limit: table.rowsPerPage,
       partner: partnerId || '',
       sale_status: sort,
-      type,
+      type: saleType,
       // date: sortDate,
       // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId]);
+  }, [dispatch, saleType, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId]);
 
   useEffect(() => {
     setTableData(saleList?.response?.sales);
   }, [saleList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
 
   const dataInPage = [];
 
@@ -128,7 +112,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-  console.log(saleList);
+
   const TABS = [
     { value: 'all', label: 'All', color: 'default', count: saleList?.response?.total },
     {
@@ -180,17 +164,52 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [router]
   );
 
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'Sale Type':
+        setSaleType();
+        setSaleTypeLabel();
+        break;
+      case 'Status':
+        setSort();
+        break;
+
+      case 'Reset':
+        setSaleTypeLabel();
+        setSaleType();
+        setSearchText();
+        setSortDate({
+          from: '',
+          to: '',
+        });
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         {!minimal && (
           <CustomBreadcrumbs
+            heading="Sales"
             links={[
               {
                 name: 'Dashboard',
                 href: paths.dashboard.root,
               },
-
               {
                 name: 'Sale',
               },
@@ -232,37 +251,41 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
-            type={type}
-            setType={setType}
+            type={saleType}
+            setType={setSaleType}
+            setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
- <SaleTableFiltersResult
-            filters={[
-              {
-                title: 'Status',
-                value: sort,
-              },
-              {
-                title: 'Date',
-                value: sortDate,
-              },
-              {
-                title: 'Search',
-                value: searchText,
-              },
-              {
-                title: 'Sale Type',
-                value: type,
-              },
-            ]}
-            // onFilters={handleFilters}
-            // onResetFilters={handleResetFilters}
-            results={tableData?.length}
-            sx={{ p: 2.5, pt: 0 }}
-          />
+
+          {!table?.dense && (
+            <SaleTableFiltersResult
+              filters={[
+                {
+                  title: 'Sale Type',
+                  value: saleTypeLabel,
+                },
+                {
+                  title: 'Status',
+                  value: sort,
+                },
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction

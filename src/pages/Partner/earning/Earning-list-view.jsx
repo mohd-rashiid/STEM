@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
-import { Chip, Typography } from '@mui/material';
+import { Chip } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -46,10 +46,10 @@ import EarningTableFiltersResult from 'src/sections/earning/earning-table-filter
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: 'createDate', label: 'Create' },
+  { id: 'createDate', label: 'Date' },
+  { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },
-  { id: 'sale_type', label: 'Sale' },
-  { id: 'total_price', label: 'Total price', align: 'center' },
+  // { id: 'total_price', label: 'Total price', align: 'center' },
   { id: 'status', label: 'Status' },
 ];
 
@@ -62,6 +62,7 @@ export default function EarningListView() {
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
+
   const confirm = useBoolean();
 
   const { loading, earningList } = useSelector((state) => ({
@@ -96,8 +97,6 @@ export default function EarningListView() {
   }, [earningList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(earningList);
 
   const dataInPage = [];
 
@@ -156,21 +155,50 @@ export default function EarningListView() {
     [router]
   );
 
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Status':
+        setSort('all');
+        break;
+      case 'Date':
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'Reset':
+        setSearchText();
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        setSort('all');
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
+          heading="Earnings"
           links={[
             {
               name: 'Dashboard',
               href: paths.dashboard.root,
             },
-
             {
-              name: 'Earning',
+              name: 'Earnings',
             },
           ]}
-          action="" // add create button here
+          action=""
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -203,6 +231,7 @@ export default function EarningListView() {
                 />
               ))}
             </Tabs>
+
             <Chip
               color="success"
               variant="filled"
@@ -220,27 +249,28 @@ export default function EarningListView() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
-          <EarningTableFiltersResult
-            filters={[
-              {
-                title: 'Status',
-                value: sort,
-              },
-              {
-                title: 'Date',
-                value: sortDate,
-              },
-              {
-                title: 'Search',
-                value: searchText,
-              },
-            ]}
-            // onFilters={handleFilters}
-            // onResetFilters={handleResetFilters}
-            results={tableData?.length}
-            sx={{ p: 2.5, pt: 0 }}
-          />
-
+          {!table?.dense && (
+            <EarningTableFiltersResult
+              filters={[
+                {
+                  title: 'Status',
+                  value: sort,
+                },
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -313,6 +343,7 @@ export default function EarningListView() {
                     />
                   ))}
                 </TableBody>
+
                 <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}

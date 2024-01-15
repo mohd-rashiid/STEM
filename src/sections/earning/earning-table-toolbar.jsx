@@ -4,18 +4,12 @@ import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
-
+import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import DatePicker from '@mui/lab/DatePicker';
-import TextField from '@mui/material/TextField';
-import AdapterDateFns from '@mui/lab/AdapterDateFns';
-import LocalizationProvider from '@mui/lab/LocalizationProvider';
 // ----------------------------------------------------------------------
 
 export default function EarningsTableToolbar({
@@ -62,19 +56,19 @@ export default function EarningsTableToolbar({
   //   [onFilters]
   // );
 
-  const handleFromDateChange = (date) => {
-    setSate((prevSate) => ({
-      ...prevSate,
-      from: date,
-    }));
-  };
+  // const handleFromDateChange = (date) => {
+  //   setSate((prevSate) => ({
+  //     ...prevSate,
+  //     from: date,
+  //   }));
+  // };
 
-  const handleToDateChange = (date) => {
-    setSate((prevSate) => ({
-      ...prevSate,
-      to: date,
-    }));
-  };
+  // const handleToDateChange = (date) => {
+  //   setSate((prevSate) => ({
+  //     ...prevSate,
+  //     to: date,
+  //   }));
+  // };
 
   return (
     <>
@@ -151,7 +145,7 @@ export default function EarningsTableToolbar({
             sx={{ width: '100%', mr: 2 }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -166,7 +160,7 @@ export default function EarningsTableToolbar({
             sx={{ width: '100%' }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -176,7 +170,7 @@ export default function EarningsTableToolbar({
             }
           />
         </Stack>
-      
+
         {isSearchAvailable && (
           <Stack
             direction="row"
@@ -191,6 +185,8 @@ export default function EarningsTableToolbar({
               value={filters.name}
               onChange={handleFilterName}
               placeholder="Search for a Earning"
+              size="small"
+              className="small-select"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

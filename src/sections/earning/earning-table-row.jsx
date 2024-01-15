@@ -45,36 +45,40 @@ export default function EarningTableRow({
           </TableCell>
           <TableCell>
             <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
+              primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
+              // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
-
-          <TableCell>
-            <ListItemText
-              primary={commission_amount}
-              secondary={`${commission_percentage}%`}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
 
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {sale?.type}
+              ₹ {total_price}
             </Typography>
           </TableCell>
-          <TableCell align="center">{total_price}</TableCell>
+
+          <TableCell>
+            <ListItemText
+              primary={
+                <>
+                  {commission_amount}&nbsp;
+                  <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
+                </>
+              }
+              // secondary={`${commission_percentage}%`}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
+            />
+          </TableCell>
 
           <TableCell>
             <Label
@@ -162,4 +166,3 @@ EarningTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
 };
- 

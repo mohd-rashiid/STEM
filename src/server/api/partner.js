@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -146,6 +148,7 @@ export const getPartnerProfile = createAsyncThunk(
     try {
       const response = await get(`/partner`);
       if (response?._id) {
+        useSetEncryptLocalData('partnerType', response?.type);
         return response;
       }
       return enqueueSnackbar('something went wrong', { variant: 'error' });
