@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 
+import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
@@ -10,9 +10,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fNumber } from 'src/utils/format-number';
 
-import { useChart } from 'src/components/chart';
-import { Grid } from '@mui/material';
-import sparkline from 'src/assets/Dashboard/Sparkline.png';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
@@ -49,7 +46,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
               // alignItems="center"
               justifyContent={{ sm: 'space-between' }}
               sx={{
-                py: 5,
+                py: 2,
                 px: 2,
                 width: 1,
                 // px: { xs: 3, sm: 0 },
@@ -84,7 +81,11 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                 </Typography>
               </Grid>
               <Grid lg={6} sx={{ display: 'flex', alignItems: 'center' }}>
-                <img src={item.img} alt="sparklin" />
+                <img
+                  src={item.img}
+                  alt="sparklin"
+                  style={{ objectFit: 'contain', width: '100px', height: '100px' }}
+                />
               </Grid>
             </Stack>
           </Stack>

@@ -1,19 +1,15 @@
 import PropTypes from 'prop-types';
 
+import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { fNumber } from 'src/utils/format-number';
-
-import { useChart } from 'src/components/chart';
-import { Grid } from '@mui/material';
-import spark from 'src/assets/Dashboard/Spark.png';
 import trading from 'src/assets/Dashboard/ic-eva_trending-up-fill.png';
+
 import EcommerceWidgetSummary from './ecommerce-widget-summary';
 // ----------------------------------------------------------------------
 
@@ -37,7 +33,18 @@ export default function PartnerCheckInWidgets({
     options,
   } = chart;
   const roundedPercentage = Math.abs(percentageIncrement).toFixed(2);
-  const formattedPercentage = (percentageIncrement >= 0 ? '+' : '-') + roundedPercentage + '%';
+  const formattedPercentage = `${(percentageIncrement >= 0 ? '+' : '-') + roundedPercentage}%`;
+
+  function checkSign(number) {
+    if (number > 0) {
+      return `+ ${number}`;
+    }
+    if (number < 0) {
+      return `- ${number}`;
+    }
+    return number;
+  }
+
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Card {...other} sx={{ width: '100%' }}>
@@ -97,7 +104,6 @@ export default function PartnerCheckInWidgets({
               py: 3,
               px: 2,
               width: 1,
-              // px: { xs: 3, sm: 0 },
             }}
           >
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -117,11 +123,10 @@ export default function PartnerCheckInWidgets({
                   (Monthly)
                 </Typography>
                 <Typography sx={{ color: '#22C55E', fontSize: '24px', fontWeight: '700' }}>
-                  {incrementBalance}
+                  {checkSign(incrementBalance)}
                 </Typography>
               </Grid>
               <Grid>
-                {/* <img src={spark} alt="spark" /> */}
                 <EcommerceWidgetSummary
                   chart={{
                     series: earningsChartData,
@@ -145,7 +150,7 @@ export default function PartnerCheckInWidgets({
                 >
                   <img src={trading} alt="spark" style={{ borderRadius: '50%' }} />
                 </div>
-                <span style={{ color: 'black' }}>+{formattedPercentage}</span> than last month
+                <span style={{ color: 'black' }}>{formattedPercentage}</span> than last month
               </Typography>
             </Stack>
           </Stack>

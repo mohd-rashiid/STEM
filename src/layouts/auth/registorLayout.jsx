@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import { Grid, Button, Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
@@ -14,8 +13,6 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import Logo from 'src/components/logo';
 
 export default function RegisterLayout({ children, image, name, text, route }) {
-  const theme = useTheme();
-
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
@@ -38,7 +35,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         <Logo
           sx={{
             zIndex: 9,
-            // No need for absolute positioning here
             m: { xs: 2, md: 5 },
           }}
         />
@@ -107,28 +103,25 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack>
         <Typography
           sx={{
-            fontSize: '42px',
+            fontSize: '34px',
             fontWeight: '600',
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
-            // fontFamily: 'DM Sans',
           }}
         >
           Register as a {name}
         </Typography>
         <Typography
           sx={{
-            fontSize: '22px',
-            fontWeight: '500',
-            lineHeight: '32px',
-            color: 'rgba(255, 255, 255, 0.50)',
+            fontSize: '18px',
             // mx: mdUp ? '15rem' : '1rem',
             // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
             mx: handleWindowSize(),
             my: '1rem',
             textAlign: 'center',
           }}
+          color="white"
         >
           {/* Join us in our mission to empower future innovators and technologists. As a partner,
           you'll have the opportunity to collaborate, contribute, and make a meaningful impact in

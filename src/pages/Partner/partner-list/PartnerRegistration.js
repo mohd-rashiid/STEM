@@ -13,7 +13,6 @@ function PartnerRegistration() {
       sx={{
         position: 'absolute',
         maxWidth: '647px',
-        // top: '65rem',
         top: mdUp ? '65rem' : '56rem',
         left: '50%',
         transform: 'translate(-50%, -50%)',

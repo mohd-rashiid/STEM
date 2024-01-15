@@ -1,24 +1,22 @@
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
+import { useState, useEffect } from 'react';
+import CopyToClipboard from 'react-copy-to-clipboard';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
-import { useSnackbar } from 'notistack';
+import { Box, Card, Grid, Button } from '@mui/material';
 
-import { bgGradient } from 'src/theme/css';
-import { Box, Button, Card, Grid } from '@mui/material';
-import { Link } from 'react-router-dom';
-import CopyToClipboard from 'react-copy-to-clipboard';
 import { paths } from 'src/routes/routes/paths';
-import Iconify from 'src/components/iconify';
-import product from 'src/assets/Dashboard/product.png';
-import { getAllCourses } from 'src/server/api/courses';
-import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
-import { useState } from 'react';
-import CourseTableToolbar from './course-table-toolbar';
-import { TableNoData } from 'src/components/table';
+
 import noImage from 'src/assets/other/noImage.png';
+import { getAllCourses } from 'src/server/api/courses';
+
+import Iconify from 'src/components/iconify';
+
+import CourseTableToolbar from './course-table-toolbar';
 // ----------------------------------------------------------------------
 
 export default function AppWelcome({
@@ -145,7 +143,7 @@ export default function AppWelcome({
                 // notFound={notFound}
                 component="img"
                 alt="empty content"
-                src={'/assets/icons/empty/ic_content.svg'}
+                src="/assets/icons/empty/ic_content.svg"
                 sx={{ width: 1, maxWidth: 160 }}
               />
               <Typography
