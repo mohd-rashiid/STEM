@@ -13,6 +13,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import Footer from 'src/layouts/main/Footer';
 
 import Logo from 'src/components/logo';
+
 export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);

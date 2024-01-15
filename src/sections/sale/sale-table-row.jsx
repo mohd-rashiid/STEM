@@ -37,7 +37,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { createdAt, total_price, status, type, partner, _id } = row;
+  const { createdAt, total_price, status, type, partner, partner_type, _id } = row;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -135,7 +135,7 @@ export default function EarningTableRow({
               </TableCell>
               <TableCell align="left">
                 <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
+                  {partner_type?.title}
                 </Typography>
               </TableCell>
             </>

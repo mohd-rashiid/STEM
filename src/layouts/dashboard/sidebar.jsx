@@ -19,13 +19,11 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import SvgColor from 'src/components/svg-color';
-
 // ----------------------------------------------------------------------
 
-const icon = (name) => (
-  <SvgColor src={`/assets/icons/navbar/${name}.svg`} sx={{ width: 1, height: 1 }} />
-);
+// const icon = (name) => (
+//   <SvgColor src={`/assets/icons/navbar/${name}.svg`} sx={{ width: 1, height: 1 }} />
+// );
 
 // ----------------------------------------------------------------------
 

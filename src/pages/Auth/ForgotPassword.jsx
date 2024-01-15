@@ -1,6 +1,6 @@
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import ForgotPassward from 'src/sections/auth/forgot-password';
 
+import ForgotPassward from 'src/sections/auth/forgot-password';
 
 // ----------------------------------------------------------------------
 

@@ -2,31 +2,24 @@ import PropTypes from 'prop-types';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Divider from '@mui/material/Divider';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-
-import { useResponsive } from 'src/hooks/use-responsive';
 
 import { fNumber } from 'src/utils/format-number';
 
-import { useChart } from 'src/components/chart';
-import { Grid } from '@mui/material';
-import sparkline from 'src/assets/Dashboard/Sparkline.png';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
-  const theme = useTheme();
+  // const theme = useTheme();
 
-  const smUp = useResponsive('up', 'sm');
+  // const smUp = useResponsive('up', 'sm');
 
   const {
-    colors = [
-      [theme.palette.primary.light, theme.palette.primary.main],
-      [theme.palette.warning.light, theme.palette.warning.main],
-    ],
+    // colors = [
+    //   [theme.palette.primary.light, theme.palette.primary.main],
+    //   [theme.palette.warning.light, theme.palette.warning.main],
+    // ],
     series,
-    options,
+    // options,
   } = chart;
 
   return (

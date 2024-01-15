@@ -1,9 +1,7 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 
 import { Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import Grid from '@mui/material/Unstable_Grid2';
 
 import bag from 'src/assets/Dashboard/stack.png';
@@ -21,14 +19,14 @@ import PartnerCheckInWidgets from './partner-check-in-widgets';
 const SPACING = 2;
 
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
-  const theme = useTheme();
-  const { loading, dashboardData, earningsChartData, salesChart } = useSelector((state) => ({
+  // const theme = useTheme();
+  const { dashboardData, earningsChartData, salesChart } = useSelector((state) => ({
     dashboardData: state.dashboard.dashboardData,
     loading: state.dashboard.loading,
     earningsChartData: state.dashboard.earningsChart,
     salesChart: state.dashboard.salesChart,
   }));
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
 

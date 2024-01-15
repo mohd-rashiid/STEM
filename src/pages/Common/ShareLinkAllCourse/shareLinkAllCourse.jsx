@@ -1,28 +1,26 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
+import CopyToClipboard from 'react-copy-to-clipboard';
 
-import { alpha, useTheme } from '@mui/material/styles';
+import { Grid, Stack, Button } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
-import { useSettingsContext } from 'src/components/settings';
 
-import { Button, ButtonBase, Grid, Stack } from '@mui/material';
-import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
-import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
-import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import { SeoIllustration } from 'src/assets/illustrations';
-import { Link } from 'react-router-dom';
-import CopyToClipboard from 'react-copy-to-clipboard';
-import { useSnackbar } from 'notistack';
+
+import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
+import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
+import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 
 export default function ShareLinkAllCourse() {
-  const theme = useTheme();
-  const settings = useSettingsContext();
+  // const theme = useTheme();
+  // const settings = useSettingsContext();
   const { enqueueSnackbar } = useSnackbar();
-  const [sort, setSort] = useState('school');
+  // const [sort, setSort] = useState('school');
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
-  const SPACING = 3;
+  // const SPACING = 3;
   return (
     <>
       <Stack

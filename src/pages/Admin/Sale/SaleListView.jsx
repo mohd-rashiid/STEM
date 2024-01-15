@@ -58,9 +58,8 @@ export default function SaleListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, earningList, saleList } = useSelector((state) => ({
+  const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
     saleList: state.sale.sale,
   }));
   console.log(saleList);

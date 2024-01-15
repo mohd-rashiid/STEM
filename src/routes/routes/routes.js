@@ -21,6 +21,7 @@ import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
+import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
 import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
@@ -30,9 +31,6 @@ import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/part
 import { SplashScreen } from 'src/components/loading-screen';
 
 import CreatePassword from 'src/sections/auth/new-password-view';
-import Footer from 'src/layouts/main/Footer';
-import { Stack } from '@mui/material';
-import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 
 const PartnerRegistration = lazy(
   () => import('src/pages/Partner/partner-list/PartnerRegistration')

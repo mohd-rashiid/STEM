@@ -1,24 +1,22 @@
 import * as Yup from 'yup';
+import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import InputAdornment from '@mui/material/InputAdornment';
 
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useSnackbar } from 'notistack';
-import { useDispatch } from 'react-redux';
 import { forgotPassword } from 'src/server/api/auth';
+
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -45,14 +43,12 @@ export default function ForgotPassward() {
     formState: { isSubmitting },
   } = methods;
 
-
   const onSubmit = handleSubmit(async (data) => {
     console.log(data);
 
     const credentials = {
       state: data,
       enqueueSnackbar,
-      
     };
     dispatch(forgotPassword(credentials));
   });
