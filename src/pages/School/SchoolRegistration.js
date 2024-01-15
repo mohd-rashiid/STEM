@@ -12,12 +12,11 @@ function SchoolRegistration() {
   return (
     <Stack
       sx={{
-        position: 'absolute',
-        maxWidth: '647px',
-        // width: screen425Up ? '348px' : '647px',
-        top: mdUp ? '56rem' : '46rem',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
+        display: 'flex',
+
+        marginTop: mdUp ? '-300px' : '-411px',
+
+        maxWidth: mdUp ? '53.92%' : '89.92%',
       }}
     >
       <SchoolRegistrationView />

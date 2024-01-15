@@ -5,18 +5,19 @@ import { Stack } from '@mui/material';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import PartnerRegistrationView from '../../../sections/auth/partnerRegistration/partner-registration-view';
-
+import Footer from 'src/layouts/main/Footer';
 function PartnerRegistration() {
   const mdUp = useResponsive('up', 'md');
   return (
     <Stack
       sx={{
-        position: 'absolute',
-        maxWidth: '647px',
-        // top: '65rem',
-        top: mdUp ? '65rem' : '56rem',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
+    
+        display: 'flex',
+       
+        marginTop: mdUp ? '-300px' : '-411px',
+       
+        maxWidth: mdUp ? '53.92%' : '89.92%',
+       
       }}
     >
       <PartnerRegistrationView />

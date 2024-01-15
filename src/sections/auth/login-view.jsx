@@ -20,10 +20,10 @@ import { CLIENT_NAME } from 'src/config-global';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-
+import { paths } from 'src/routes/routes/paths';
 // ----------------------------------------------------------------------
 
-export default function LoginView({role}) {
+export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -64,7 +64,7 @@ export default function LoginView({role}) {
   });
 
   const renderHead = (
-    <Stack spacing={2} sx={{ mb: 2 }}>
+    <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
@@ -97,7 +97,12 @@ export default function LoginView({role}) {
         }}
       />
 
-      <Link variant="body2" underline="always" sx={{ alignSelf: 'flex-end', color: '#00A76F' }}>
+      <Link
+        href={`${paths.auth.forgot_password}`}
+        variant="body2"
+        underline="always"
+        sx={{ alignSelf: 'flex-end', color: '#00A76F', cursor: 'pointer' }}
+      >
         Forgot password?
       </Link>
 
@@ -116,8 +121,7 @@ export default function LoginView({role}) {
 
   return (
     <>
-      <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ',
-    }}>
+      <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ' }}>
         {renderHead}
 
         {error?.message && (
@@ -134,6 +138,5 @@ export default function LoginView({role}) {
   );
 }
 LoginView.propTypes = {
- 
   role: PropTypes.string,
 };

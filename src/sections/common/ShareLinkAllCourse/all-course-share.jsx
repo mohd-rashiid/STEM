@@ -34,9 +34,10 @@ export default function AppWelcome({
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
 
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, courseList, partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.courses,
+    partnerDetails: state.partner.profile,
   }));
   const [searchText, setSearchText] = useState();
   console.log(courseList);
@@ -57,6 +58,7 @@ export default function AppWelcome({
   }, [dispatch, searchText]);
   const canReset = false;
   const notFound = (!courseList?.courses?.length && canReset) || !courseList?.courses?.length;
+  console.log(partnerDetails?.partner_code);
   return (
     <Card sx={{ width: '100%' }}>
       <Grid sx={{ position: 'relative' }}>
@@ -122,7 +124,7 @@ export default function AppWelcome({
                 </Grid>
                 <Grid>
                   <CopyToClipboard
-                    text={`${paths.auth.course}?ref=${course?._id}`}
+                    text={`${partnerDetails?.partner_code}?ref=${course?._id}`}
                     onCopy={handleCopy}
                   >
                     <Button

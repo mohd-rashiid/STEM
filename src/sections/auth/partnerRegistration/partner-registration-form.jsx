@@ -228,7 +228,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       )} */}
 
       {/* <Grid xs={12} md={8} sx={{display:'flex',justifyContent:'center'}}> */}
-      <Card sx={{ mb: 20 }}>
+      <Card sx={{ mb: 5 }}>
         {!mdUp && <CardHeader title="Details" />}
 
         <Stack spacing={3} sx={{ p: 3 }}>
@@ -411,7 +411,14 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 variant="contained"
                 size="large"
                 loading={isSubmitting || loading}
-                sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
+                sx={{
+                  ml: mdUp ? 2 : 2,
+                  px: mdUp ? 5 : 3,
+                  mr: mdUp ? 2 : 5,
+                  color: 'black',
+                  backgroundColor: '#F49935',
+                  fontSize: mdUp ? '16px' : '12px',
+                }}
               >
                 Submit Form
               </LoadingButton>

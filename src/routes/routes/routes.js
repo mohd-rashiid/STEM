@@ -56,6 +56,9 @@ const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
+import Footer from 'src/layouts/main/Footer';
+import { Stack } from '@mui/material';
+import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
 
 const publicRoutes = [
   {
@@ -165,6 +168,10 @@ const authRoutes = [
         path: 'logout',
         element: <LogoutPage />,
       },
+      {
+        path: 'forgot-password',
+        element: <ForgotPasswordPage />,
+      },
 
       {
         path: 'create-password/:type/:token',
@@ -179,13 +186,13 @@ const authRoutes = [
         path: 'partner-registration',
         element: (
           <RegisterLayout
-            name="Partner"
-            image={PartnerBg}
-            text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-            route={paths.auth.login_partner}
-          >
-            <PartnerRegistration />
-          </RegisterLayout>
+              name="Partner"
+              image={PartnerBg}
+              text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+              route={paths.auth.login_partner}
+            >
+              <PartnerRegistration />
+            </RegisterLayout>
         ),
       },
       {

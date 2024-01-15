@@ -193,7 +193,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   ];
 
   const renderSchoolDetails = (
-    <Card sx={{ mb: 20 }}>
+    <Card sx={{ mb: 5 }}>
       {!mdUp && <CardHeader title="Details" />}
 
       <Stack spacing={3} sx={{ p: 3 }}>
