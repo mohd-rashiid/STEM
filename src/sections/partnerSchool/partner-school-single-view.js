@@ -95,7 +95,7 @@ export default function PartnerSchoolSingleViewDialog({
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title">
+        <DialogTitle id="responsive-dialog-title" sx={{ padding: '0px', paddingTop: '1rem' }}>
           <IconButton
             edge="end"
             color="inherit"

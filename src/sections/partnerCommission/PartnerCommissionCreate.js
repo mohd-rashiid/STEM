@@ -367,7 +367,7 @@ export default function CreatePartnerCommissionDialog({
   };
   console.log(isUpdate?.country?.name);
   const renderSchoolDetails = (
-    <Stack spacing={3} sx={{ p: 3 }}>
+    <Stack spacing={3} sx={{ p: 1 }}>
       <Stack>
         <Autocomplete
           id="country-select-demo"

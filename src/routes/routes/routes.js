@@ -178,7 +178,7 @@ const authRoutes = [
         path: 'create-password/:type/:token',
         element: (
           <AuthModernCompactLayout>
-            <NewPasswordPage />
+            <NewPasswordPage type='create'/>
           </AuthModernCompactLayout>
         ),
       },
@@ -186,7 +186,7 @@ const authRoutes = [
         path: 'password/reset/:token',
         element: (
           <AuthModernCompactLayout>
-            <NewPasswordPage />
+            <NewPasswordPage type='reset'/>
           </AuthModernCompactLayout>
         ),
       },

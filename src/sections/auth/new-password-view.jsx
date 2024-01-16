@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
@@ -26,7 +27,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-export default function NewPasswordView() {
+export default function NewPasswordView({ type }) {
   const password = useBoolean();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -110,7 +111,7 @@ export default function NewPasswordView() {
         variant="contained"
         loading={isSubmitting}
       >
-        Create Password
+        {type === 'create' ? 'Create Password' : 'Reset Password'}
       </LoadingButton>
 
       <Link
@@ -135,7 +136,7 @@ export default function NewPasswordView() {
 
       <Stack spacing={1} sx={{ mt: 3, mb: 5 }}>
         <Typography variant="h4">
-          Create password for
+          {type === 'create' ? 'Create ' : 'Reset'} password for
           <br /> your account
         </Typography>
 
@@ -143,7 +144,7 @@ export default function NewPasswordView() {
           Email verification has been successfully completed.
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          You are now able to create a password for your account.
+          You are now able to {type === 'create' ? 'create' : 'reset'} a password for your account.
           <br />
           Please ensure that your password is unique and strong.
         </Typography>
@@ -159,3 +160,7 @@ export default function NewPasswordView() {
     </FormProvider>
   );
 }
+
+NewPasswordView.propTypes = {
+  type: PropTypes.any,
+};
