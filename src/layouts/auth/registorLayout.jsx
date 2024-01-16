@@ -13,6 +13,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import Footer from 'src/layouts/main/Footer';
 
 import Logo from 'src/components/logo';
+import bgImage from 'src/assets/Dashboard/img.png';
 export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
@@ -63,6 +64,22 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        // backgroundImage: `url(${bgImage})`,
+        position: 'relative',
+        backgroundSize: 'cover',
+        backgroundColor: 'rgba(255, 255, 255, 0.25)',
+        '&::before': {
+          width: 1,
+          height: 1,
+          zIndex: -1,
+          content: "''",
+          opacity: 0.24,
+          position: 'absolute',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center center',
+          backgroundImage: 'url(/assets/background/overlay_4.jpg)', // Set the desired opacity (0.25 in this case)
+        },
         // ...bgGradient({
         //   color: alpha(
         //     theme.palette.background.default,

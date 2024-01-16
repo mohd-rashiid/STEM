@@ -133,7 +133,15 @@ export default function AppWelcome({
                       variant="outlined"
                       color="inherit"
                       size="small"
-                      style={{ whiteSpace: 'nowrap' }}
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        borderRadius: '500px',
+                        '&:hover': {
+                          backgroundColor: 'rgba(5, 153, 64, 0.09)',
+                          border: '1px solid rgba(5, 153, 64, 0.32)',
+                          color: '#059940',
+                        },
+                      }}
                     >
                       Share Course
                     </Button>

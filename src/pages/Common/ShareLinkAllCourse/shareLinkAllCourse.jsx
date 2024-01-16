@@ -5,7 +5,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import { paths } from 'src/routes/routes/paths';
 import { useSettingsContext } from 'src/components/settings';
 
-import { Button, ButtonBase, Grid, Stack } from '@mui/material';
+import { Box, Button, ButtonBase, Grid, Stack } from '@mui/material';
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import CopyToClipboard from 'react-copy-to-clipboard';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
+import { useResponsive } from 'src/hooks/use-responsive';
 
 export default function ShareLinkAllCourse() {
   const { loading, courseList, partnerDetails } = useSelector((state) => ({
@@ -21,7 +22,7 @@ export default function ShareLinkAllCourse() {
     courseList: state.Course.courses,
     partnerDetails: state.partner.profile,
   }));
-
+  const mdUp = useResponsive('up', 'md');
   const theme = useTheme();
   const settings = useSettingsContext();
   const { enqueueSnackbar } = useSnackbar();
@@ -41,7 +42,7 @@ export default function ShareLinkAllCourse() {
           },
         }}
       >
-        <Grid xs={3} md={6}>
+        <Box sx={{ width: mdUp ? '63%' : '100%' }}>
           <EarnReward
             title={`Earn Rewards for School Registrations!  `}
             description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
@@ -81,10 +82,10 @@ export default function ShareLinkAllCourse() {
               </Stack>
             }
           />
-        </Grid>
-        <Grid xs={12} md={6}>
+        </Box>
+        <Box sx={{ width: mdUp ? '37%' : '100%' }}>
           <EarnCourse />
-        </Grid>
+        </Box>
       </Stack>
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
         <AllCourseShare />

@@ -18,6 +18,10 @@ export default function PartnerCheckInWidgets({
   earningsChartData,
   percentageIncrement,
   incrementBalance,
+  totalSold,
+  totalProduct,
+  totalCourse,
+  totalSchool,
   chart,
   ...other
 }) {
@@ -65,7 +69,7 @@ export default function PartnerCheckInWidgets({
                 Total Product Sold
               </Typography>
               <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: '#A5471E' }}>
-                1765
+                {totalSold}
               </Typography>
             </Stack>
             <Stack>
@@ -74,7 +78,7 @@ export default function PartnerCheckInWidgets({
                   Courses
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  765
+                  {totalCourse}
                 </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
@@ -82,7 +86,7 @@ export default function PartnerCheckInWidgets({
                   School
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  125
+                  {totalSchool}
                 </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -90,7 +94,7 @@ export default function PartnerCheckInWidgets({
                   Products
                 </Typography>
                 <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
-                  875
+                  {totalProduct}
                 </Typography>
               </Grid>
             </Stack>
@@ -110,7 +114,7 @@ export default function PartnerCheckInWidgets({
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
                 <Typography sx={{ fontSize: '12px', fontWeight: '600', color: 'black' }}>
-                  Increment in Balance
+                  Progress in Balance
                 </Typography>
                 <Typography
                   sx={{
@@ -167,4 +171,8 @@ PartnerCheckInWidgets.propTypes = {
   earningsChartData: PropTypes.any,
   incrementBalance: PropTypes.any,
   percentageIncrement: PropTypes.any,
+  totalSold: PropTypes.any,
+  totalCourse: PropTypes.any,
+  totalSchool: PropTypes.any,
+  totalProduct: PropTypes.any,
 };

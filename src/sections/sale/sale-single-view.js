@@ -41,6 +41,8 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import product from 'src/assets/Dashboard/product.png';
+import noImage from 'src/assets/other/noImage.png';
+
 SaleSingleViewDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -81,13 +83,38 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
       >
         <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
           <Grid item>
-            <img src={product} alt="product" />
+            {/* <img src={product} alt="product" /> */}
+            {isUpdate?.sale_item?.course?.images &&
+            isUpdate?.sale_item?.course?.images.length > 0 ? (
+              <img
+                style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                src={isUpdate?.sale_item?.course?.images[0].url}
+                alt="course img"
+              />
+            ) : (
+              <img
+                style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                src={noImage} // Replace with the path to your default image
+                alt="default img"
+              />
+            )}
           </Grid>
           <Grid item sx={{ display: 'flex', flexDirection: 'column', marginLeft: '1rem' }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>name</Typography>
-            <Typography sx={{ color: '#919EAB', fontSize: '14px', fontWeight: '400' }}>
-              product
-            </Typography>
+            {isUpdate?.sale_item?.course?.title ? (
+              <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                {isUpdate?.sale_item?.course?.title}
+              </Typography>
+            ) : null}
+            {isUpdate?.sale_item?.school?.name ? (
+              <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+                {isUpdate?.sale_item?.school?.name}
+              </Typography>
+            ) : null}
+            {isUpdate?.sale_item?.school?.email ? (
+              <Typography sx={{ color: '#919EAB', fontSize: '14px', fontWeight: '400' }}>
+                {isUpdate?.sale_item?.school?.email}
+              </Typography>
+            ) : null}
           </Grid>
         </Stack>
         <Stack sx={{ flexDirection: 'row' }}>
@@ -95,43 +122,18 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
             <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>x1</Typography>
           </Grid>
           <Grid item sx={{}}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>$578</Typography>
-          </Grid>
-        </Stack>
-      </Stack>
-      <Stack
-        sx={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          borderBottom: '1px dotted #ccc',
-          paddingBottom: '1.5rem',
-        }}
-      >
-        <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
-          <Grid item>
-            <img src={product} alt="product" />
-          </Grid>
-          <Grid item sx={{ display: 'flex', flexDirection: 'column', marginLeft: '1rem' }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>name</Typography>
-            <Typography sx={{ color: '#919EAB', fontSize: '14px', fontWeight: '400' }}>
-              product
+            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+              {' '}
+              ₹{isUpdate?.item_price}
             </Typography>
           </Grid>
         </Stack>
-        <Stack sx={{ flexDirection: 'row' }}>
-          <Grid item sx={{ mx: '5rem' }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>x1</Typography>
-          </Grid>
-          <Grid item sx={{}}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>₹578</Typography>
-          </Grid>
-        </Stack>
       </Stack>
+
       {/* total */}
       <Stack sx={{ justifyContent: 'space-between' }}>
         <Stack sx={{ flexDirection: 'column', marginLeft: 'auto' }}>
-          <Grid
+          {/* <Grid
             sx={{
               display: 'flex',
               flexDirection: 'row',
@@ -151,7 +153,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
                 ₹5622
               </Typography>
             </Grid>
-          </Grid>
+          </Grid> */}
 
           <Grid
             sx={{
@@ -164,35 +166,13 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
           >
             <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
               <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#919EAB' }}>
-                Offer Price
+                Discount
               </Typography>
             </Grid>
             <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
               {' '}
               <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#22C55E' }}>
-                ₹68
-              </Typography>
-            </Grid>
-          </Grid>
-
-          <Grid
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '8px',
-            }}
-          >
-            <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#919EAB' }}>
-                Taxes
-              </Typography>
-            </Grid>
-            <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-              {' '}
-              <Typography sx={{ fontSize: '14px', fontWeight: '400', color: 'black' }}>
-                ₹68468
+                ₹{isUpdate?.discount}
               </Typography>
             </Grid>
           </Grid>
@@ -213,7 +193,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
             <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
               {' '}
               <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
-                ₹6658
+                ₹{isUpdate?.total_price}
               </Typography>
             </Grid>
           </Grid>

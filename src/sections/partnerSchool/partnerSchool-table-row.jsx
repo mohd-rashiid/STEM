@@ -36,6 +36,7 @@ export default function PartnerSchoolTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  handleEditClick,
 }) {
   const { createdAt, name, email, phone, partner, _id, partner_code } = row;
   const dispatch = useDispatch();
@@ -49,12 +50,12 @@ export default function PartnerSchoolTableRow({
   //   });
   // };
   // eslint-disable-next-line no-shadow
-  const handleViewClick = (_id) => {
-    router.push({
-      pathname: paths.dashboard.partnership_schools_view(_id),
-      query: { state: _id }, // Using query for state information
-    });
-  };
+  // const handleViewClick = (_id) => {
+  //   router.push({
+  //     pathname: paths.dashboard.partnership_schools_view(_id),
+  //     query: { state: _id }, // Using query for state information
+  //   });
+  // };
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
   //     dispatch,
@@ -138,7 +139,7 @@ export default function PartnerSchoolTableRow({
             <Iconify
               icon="solar:eye-bold"
               style={{ cursor: 'pointer' }}
-              onClick={() => handleViewClick(_id)}
+              onClick={() => handleEditClick(row)}
             />
           </TableCell>
           {role === 'super_admin' && (
@@ -225,4 +226,5 @@ PartnerSchoolTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  handleEditClick: PropTypes.any,
 };

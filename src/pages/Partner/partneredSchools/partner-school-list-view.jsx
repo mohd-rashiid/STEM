@@ -40,6 +40,7 @@ import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
 import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
 import PartnerSchoolTableToolbar from 'src/sections/partnerSchool/partnerSchool-table-toolbar';
 import PartnerTableFiltersResult from 'src/sections/partnerSchool/partner-school-table-filters-result';
+import PartnerSchoolSingleViewDialog from 'src/sections/partnerSchool/partner-school-single-view';
 
 // ----------------------------------------------------------------------
 
@@ -66,6 +67,10 @@ export default function PartneredSchools() {
     from: '',
     to: '',
   });
+
+  const [partnerSchoolSingleViewDialog, setPartnerSchoolSingleViewDialog] = useState(false);
+  const [partnerSchoolId, setPartnerSchoolId] = useState({});
+
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
@@ -82,6 +87,13 @@ export default function PartneredSchools() {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
+  const handleEditClick = (row) => {
+    // console.log(row);
+    if (row) {
+      setPartnerSchoolId(row);
+    }
+    setPartnerSchoolSingleViewDialog(true);
+  };
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -170,6 +182,14 @@ export default function PartneredSchools() {
     <>
       {openCreateSchoolDialog && (
         <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
+      )}
+       {partnerSchoolSingleViewDialog && (
+        <PartnerSchoolSingleViewDialog
+          isUpdate={partnerSchoolId}
+          setPartnerSchoolId={setPartnerSchoolId}
+          setOpen={setPartnerSchoolSingleViewDialog}
+          open={partnerSchoolSingleViewDialog}
+        />
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
@@ -291,6 +311,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row) => (
                     <PartnerSchoolTableRow
+                    handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

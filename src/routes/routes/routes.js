@@ -169,7 +169,11 @@ const authRoutes = [
       },
       {
         path: 'forgot-password',
-        element: <ForgotPasswordPage />,
+        element: (
+          <AuthModernCompactLayout>
+            <ForgotPasswordPage />,
+          </AuthModernCompactLayout>
+        ),
       },
 
       {

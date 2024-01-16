@@ -40,10 +40,10 @@ export default function AppFeatured({ ...other }) {
           sx={{
             backgroundColor: 'transparent',
             position: 'absolute',
-            top: '5rem',
+            top: '6.5rem',
             left: 0,
             // width: '100%',
-            width: '234px',
+            width: '274px',
             // height: '100%',
             zIndex: 9,
             textAlign: 'left',

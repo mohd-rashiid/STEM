@@ -263,46 +263,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
-          <Stack>
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '100%' }}
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  onChange={handleTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-          </Stack>
           <Stack spacing={1.5}>
-            <RHFTextField
-              name="partner_code"
-              placeholder="Partner Code"
-              type="text"
-              // InputProps={{
-              //   startAdornment: (
-              //     <InputAdornment position="start">
-              //       <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>#</Box>
-              //     </InputAdornment>
-              //   ),
-              // }}
-            />
+            <RHFTextField name="partner_code" placeholder="Partner Code" type="text" />
           </Stack>
           <Stack>
             <Typography variant="subtitle2" fontWeight="600">
@@ -324,14 +286,11 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
-          <Stack spacing={1.5}>
-            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
-          </Stack>
           {/* <Stack spacing={1.5}>
             <Typography variant="subtitle2">State</Typography>
             <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
           </Stack> */}
-          <Stack>
+          {/* <Stack>
             <Autocomplete
               id="state-select-demo"
               sx={{ width: '100%' }}
@@ -357,15 +316,15 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 />
               )}
             />
-          </Stack>
+          </Stack> */}
           {/* <Stack spacing={1.5}>
             <Typography variant="subtitle2">District</Typography>
             <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
           </Stack> */}
-          <Stack>
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
             <Autocomplete
               id="country-select-demo"
-              sx={{ width: '100%' }}
+              sx={{ width: '50%' }}
               options={optionDistrict}
               autoHighlight
               getOptionLabel={(option) => option.label}
@@ -388,6 +347,59 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 />
               )}
             />
+            <Autocomplete
+              id="state-select-demo"
+              sx={{ width: '50%' }}
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionCountry}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
           </Stack>
           {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
@@ -415,12 +427,12 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   ml: mdUp ? 2 : 2,
                   px: mdUp ? 5 : 3,
                   mr: mdUp ? 2 : 5,
-                  color: 'black',
                   backgroundColor: '#F49935',
                   fontSize: mdUp ? '16px' : '12px',
+                  color: 'white',
                 }}
               >
-                Submit Form
+                Register
               </LoadingButton>
             </Grid>
           </Grid>
