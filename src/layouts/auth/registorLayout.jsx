@@ -123,7 +123,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         <Typography
           sx={{
             fontSize: mdUp ? '34px' : '28px',
-            // fontWeight: '600',
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
@@ -134,14 +133,14 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         {mdUp && (
           <Typography
             sx={{
-              fontSize: '20px',
-              fontWeight: '500',
+              fontSize: '18px',
               lineHeight: '32px',
-              color: 'rgba(255, 255, 255, 0.50)',
               mx: handleWindowSize(),
               my: '1rem',
               textAlign: 'center',
+              maxWidth: '750px',
             }}
+            color="white"
           >
             {text}
           </Typography>

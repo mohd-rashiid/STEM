@@ -178,6 +178,13 @@ export default function PartneredSchools() {
     }
   };
 
+  const handleShowFilter = () => {
+    if (selectedLabModel?.label) return true;
+    if (sortDate?.from && sortDate?.to) return true;
+    if (searchText) return true;
+    return false;
+  };
+
   return (
     <>
       {openCreateSchoolDialog && (
@@ -228,9 +235,13 @@ export default function PartneredSchools() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
           />
 
-          {!table?.dense && (
+          {!table?.dense && handleShowFilter() && (
             <PartnerTableFiltersResult
               filters={[
+                {
+                  title: 'LabModel',
+                  value: selectedLabModel?.label,
+                },
                 {
                   title: 'Date',
                   value: sortDate,
@@ -238,10 +249,6 @@ export default function PartneredSchools() {
                 {
                   title: 'Search',
                   value: searchText,
-                },
-                {
-                  title: 'LabModel',
-                  value: selectedLabModel?.label,
                 },
               ]}
               onFilters={handleFilters}

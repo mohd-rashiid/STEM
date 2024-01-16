@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import MovingIcon from '@mui/icons-material/Moving';
 
-import EcommerceWidgetSummary from './ecommerce-widget-summary';
+import PartnerWidgetSummary from './partner-widget-summary2';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({
@@ -127,7 +127,7 @@ export default function PartnerCheckInWidgets({
                 </Typography>
               </Grid>
               <Grid>
-                <EcommerceWidgetSummary
+                <PartnerWidgetSummary
                   chart={{
                     series: earningsChartData,
                   }}

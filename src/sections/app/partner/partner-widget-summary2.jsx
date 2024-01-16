@@ -8,7 +8,7 @@ import Chart, { useChart } from 'src/components/chart';
 
 // ----------------------------------------------------------------------
 
-export default function EcommerceWidgetSummary({ title, percent, total, chart, sx, ...other }) {
+export default function PartnerWidgetSummary({ title, percent, total, chart, sx, ...other }) {
   const theme = useTheme();
 
   const {
@@ -52,40 +52,7 @@ export default function EcommerceWidgetSummary({ title, percent, total, chart, s
     },
     ...options,
   });
-
-  // const renderTrending = (
-  //   <Stack direction="row" alignItems="center" sx={{ mt: 2, mb: 1 }}>
-  //     <Iconify
-  //       icon={percent < 0 ? 'eva:trending-down-fill' : 'eva:trending-up-fill'}
-  //       sx={{
-  //         mr: 1,
-  //         p: 0.5,
-  //         width: 24,
-  //         height: 24,
-  //         borderRadius: '50%',
-  //         color: 'success.main',
-  //         bgcolor: alpha(theme.palette.success.main, 0.16),
-  //         ...(percent < 0 && {
-  //           color: 'error.main',
-  //           bgcolor: alpha(theme.palette.error.main, 0.16),
-  //         }),
-  //       }}
-  //     />
-
-  //     <Typography variant="subtitle2" component="div" noWrap>
-  //       {percent > 0 && '+'}
-
-  //       {fPercent(percent)}
-
-  //       <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
-  //         {' than last week'}
-  //       </Box>
-  //     </Typography>
-  //   </Stack>
-  // );
-
   return (
-    // <Card sx={{ display: 'flex', alignItems: 'center', p: 3, ...sx }} {...other}>
     <Chart
       dir="ltr"
       type="line"
@@ -94,11 +61,10 @@ export default function EcommerceWidgetSummary({ title, percent, total, chart, s
       width={96}
       height={64}
     />
-    // </Card>
   );
 }
 
-EcommerceWidgetSummary.propTypes = {
+PartnerWidgetSummary.propTypes = {
   chart: PropTypes.object,
   percent: PropTypes.number,
   sx: PropTypes.object,

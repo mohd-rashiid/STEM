@@ -33,7 +33,7 @@ import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 // import { IconButton } from 'yet-another-react-lightbox';
 import Scrollbar from 'src/components/scrollbar';
 
-import AppWelcome from 'src/sections/app/app-welcome';
+import AppWelcome from 'src/sections/app/admin/app-welcome';
 import InvoiceAnalytic from 'src/sections/invoice/invoice-analytic';
 import ProfileCover from 'src/sections/user/profile-cover-modified';
 import BookingWidgetSummary from 'src/sections/overview/booking/booking-widget-summary';

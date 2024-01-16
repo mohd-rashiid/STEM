@@ -124,7 +124,7 @@ export default function LoginView({ role }) {
       <Typography
         sx={{ fontWeight: '600', color: '#767676', fontSize: '14px', textAlign: 'center' }}
       >
-        Don’t have an account?
+        Don’t have an account? &nbsp;
         <Link
           href={`${paths.auth.register}`}
           variant="body2"

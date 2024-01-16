@@ -3,19 +3,18 @@ import { Outlet, Navigate, useRoutes } from 'react-router-dom';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import AccountView from 'src/pages/Auth/profile';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
-// eslint-disable-next-line import/no-unresolved
-import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
-import DashboardSchoolApp from 'src/pages/Dashboard/DashboardSchoolApp';
-import DashboardPartnerApp from 'src/pages/Dashboard/DashboardPartnerApp';
+import AccountView from 'src/pages/Common/Auth/profile';
+import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
+import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
+import DashboardPartnerApp from 'src/pages/Common/Dashboard/DashboardPartnerApp';
 
 import { LoadingScreen } from 'src/components/loading-screen';
 
 import { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes } from './routes';
 
-const Page404 = lazy(() => import('src/pages/404'));
+const Page404 = lazy(() => import('src/pages/Common/Static/404'));
 
 // ----------------------------------------------------------------------
 

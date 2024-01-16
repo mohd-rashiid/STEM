@@ -12,7 +12,7 @@ import ShareLinkAllCourse from 'src/pages/Common/ShareLinkAllCourse/shareLinkAll
 
 import ActiveUsers from './active-users';
 import BalanceView from './balance-view';
-import AppAreaInstalled from './app-area-installed';
+import SalesEarningChart from './sales-earning-chart';
 import PartnerCheckInWidgets from './partner-check-in-widgets';
 // ----------------------------------------------------------------------
 
@@ -35,14 +35,15 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const averageEarnings = totalEarningsValue / totalEarningsCount;
   // Initial selected year
 
-  // console.log(selectedYear);
   const handleYearChange = (event) => {
     const newYear = event.target.value;
     setSelectedYear(newYear);
   };
-  const totalSold = (dashboardData?.totalSoldCount?.totalSchoolSoldCount ?? 0) +
-  (dashboardData?.totalSoldCount?.totalCourseSoldCount ?? 0) +
-  (dashboardData?.totalSoldCount?.totalProductSoldCount ?? 0);  return (
+  const totalSold =
+    (dashboardData?.totalSoldCount?.totalSchoolSoldCount ?? 0) +
+    (dashboardData?.totalSoldCount?.totalCourseSoldCount ?? 0) +
+    (dashboardData?.totalSoldCount?.totalProductSoldCount ?? 0);
+  return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid>
         <Typography sx={{ fontWeight: '800', fontSize: '24px' }}>Hi, Welcome Back 👋</Typography>
@@ -95,59 +96,45 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         />
       </Grid>
       {earningsChartData && salesChart && (
-        <>
-          {/* <Grid item xs={12}>
-                <Box sx={{ mb: 2 }}>
-                  <Typography variant="h6">Select Year:</Typography>
-                  <Select value={selectedYear} onChange={handleYearChange}>
-                    {availableYears.map((year) => (
-                      <MenuItem key={year} value={year}>
-                        {year}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </Box>
-              </Grid> */}
-          <Grid item md={8} xs={12}>
-            <AppAreaInstalled
-              selectedYear={selectedYear}
-              handleYearChange={handleYearChange}
-              title="Yearly Sales & Earnings"
-              subheader={`sales & earnings of the year ${selectedYear}`}
-              chart={{
-                categories: [
-                  'Jan',
-                  'Feb',
-                  'Mar',
-                  'Apr',
-                  'May',
-                  'Jun',
-                  'Jul',
-                  'Aug',
-                  'Sep',
-                  'Oct',
-                  'Nov',
-                  'Dec',
-                ],
-                series: [
-                  {
-                    year: selectedYear,
-                    data: [
-                      {
-                        name: 'Total Sales',
-                        data: earningsChartData || [],
-                      },
-                      {
-                        name: 'Total Earnings',
-                        data: salesChart || [],
-                      },
-                    ],
-                  },
-                ],
-              }}
-            />
-          </Grid>
-        </>
+        <Grid item md={8} xs={12}>
+          <SalesEarningChart
+            selectedYear={selectedYear}
+            handleYearChange={handleYearChange}
+            title="Yearly Sales & Earnings"
+            subheader={`sales & earnings of the year ${selectedYear}`}
+            chart={{
+              categories: [
+                'Jan',
+                'Feb',
+                'Mar',
+                'Apr',
+                'May',
+                'Jun',
+                'Jul',
+                'Aug',
+                'Sep',
+                'Oct',
+                'Nov',
+                'Dec',
+              ],
+              series: [
+                {
+                  year: selectedYear,
+                  data: [
+                    {
+                      name: 'Total Sales',
+                      data: earningsChartData || [],
+                    },
+                    {
+                      name: 'Total Earnings',
+                      data: salesChart || [],
+                    },
+                  ],
+                },
+              ],
+            }}
+          />
+        </Grid>
       )}
 
       <Grid md={4} xs={12}>
@@ -183,27 +170,6 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
       <Grid>
         <ShareLinkAllCourse />
       </Grid>
-      {/* <Grid justifyContent="space-between" alignItems="start" xs={12} md={4}>
-          <Grid xs={12} md={12} mb={3}>
-            <PartnerWidgetSummary
-              title="Today Sales"
-              subTitle="Total"
-              today={dashboardData?.todaySalesCount}
-              total={dashboardData?.totalSalesCount}
-              icon={<BookingIllustration />}
-            />
-          </Grid>
-
-          <Grid xs={12} md={12}>
-            <PartnerWidgetSummary
-              title="Today Earnings"
-              today={dashboardData?.todayEarningsCount}
-              subTitle="Total"
-              total={dashboardData?.totalEarningsCount}
-              icon={<CheckInIllustration />}
-            />
-          </Grid>
-        </Grid> */}
     </Grid>
   );
 }

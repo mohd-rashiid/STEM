@@ -12,7 +12,7 @@ import Chart, { useChart } from 'src/components/chart';
 
 // ----------------------------------------------------------------------
 
-export default function AppAreaInstalled({
+export default function SalesEarningChart({
   selectedYear,
   handleYearChange,
 
@@ -89,7 +89,7 @@ export default function AppAreaInstalled({
   );
 }
 
-AppAreaInstalled.propTypes = {
+SalesEarningChart.propTypes = {
   chart: PropTypes.object,
   subheader: PropTypes.string,
   title: PropTypes.string,

@@ -4,22 +4,22 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { paths } from 'src/routes/routes/paths';
 
 import AuthGuard from 'src/auth/guard/auth-guard';
-import LoginAdminPage from 'src/pages/Auth/Login';
-import LogoutPage from 'src/pages/Auth/LogoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import AuthLayout from 'src/layouts/auth/authLayout';
 import SchoolBg from 'src/assets/other/schoolBg.png';
-import ConfirmRole from 'src/pages/Auth/ConfirmRole';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 // import partnerBg from 'src/assets/other/partner.jpg';
 import PartnerBg from 'src/assets/other/partnerBg.png';
+import LoginAdminPage from 'src/pages/Common/Auth/Login';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
-import NewPasswordPage from 'src/pages/Auth/NewPassword';
+import LogoutPage from 'src/pages/Common/Auth/LogoutPage';
 import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
+import ConfirmRole from 'src/pages/Common/Auth/ConfirmRole';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
-import ForgotPasswordPage from 'src/pages/Auth/ForgotPassword';
+import NewPasswordPage from 'src/pages/Common/Auth/NewPassword';
+import ForgotPasswordPage from 'src/pages/Common/Auth/ForgotPassword';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
 import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
@@ -48,9 +48,9 @@ const PartnerTypePage = lazy(() => import('src/pages/Admin/PartnerType/PartnerTy
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-list/PartnerProfileView'));
 const EarningPage = lazy(() => import('src/pages/Partner/earning/Earning-list-view'));
-const Page500 = lazy(() => import('src/pages/500'));
-const Page403 = lazy(() => import('src/pages/403'));
-const Page404 = lazy(() => import('src/pages/404'));
+const Page500 = lazy(() => import('src/pages/Common/Static/500'));
+const Page403 = lazy(() => import('src/pages/Common/Static/403'));
+const Page404 = lazy(() => import('src/pages/Common/Static/404'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
@@ -176,7 +176,7 @@ const authRoutes = [
         path: 'create-password/:type/:token',
         element: (
           <AuthModernCompactLayout>
-            <NewPasswordPage type='create'/>
+            <NewPasswordPage type="create" />
           </AuthModernCompactLayout>
         ),
       },
@@ -185,7 +185,7 @@ const authRoutes = [
         path: 'password/reset/:token',
         element: (
           <AuthModernCompactLayout>
-            <NewPasswordPage type='reset'/>
+            <NewPasswordPage type="reset" />
           </AuthModernCompactLayout>
         ),
       },
