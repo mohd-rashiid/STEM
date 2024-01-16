@@ -39,8 +39,8 @@ import {
 import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
 import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
 import PartnerSchoolTableToolbar from 'src/sections/partnerSchool/partnerSchool-table-toolbar';
-import PartnerTableFiltersResult from 'src/sections/partnerSchool/partner-school-table-filters-result';
 import PartnerSchoolSingleViewDialog from 'src/sections/partnerSchool/partner-school-single-view';
+import PartnerTableFiltersResult from 'src/sections/partnerSchool/partner-school-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -183,7 +183,7 @@ export default function PartneredSchools() {
       {openCreateSchoolDialog && (
         <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
       )}
-       {partnerSchoolSingleViewDialog && (
+      {partnerSchoolSingleViewDialog && (
         <PartnerSchoolSingleViewDialog
           isUpdate={partnerSchoolId}
           setPartnerSchoolId={setPartnerSchoolId}
@@ -311,7 +311,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row) => (
                     <PartnerSchoolTableRow
-                    handleEditClick={handleEditClick}
+                      handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

@@ -44,8 +44,8 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
-import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
+import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------

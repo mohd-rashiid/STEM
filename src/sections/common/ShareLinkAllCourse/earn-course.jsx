@@ -1,12 +1,8 @@
-import { Link } from 'react-router-dom';
-
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import { Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
-
-import { paths } from 'src/routes/routes/paths';
 
 import cover from 'src/assets/Dashboard/cover.png';
 

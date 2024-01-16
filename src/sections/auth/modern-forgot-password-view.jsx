@@ -1,5 +1,7 @@
 import * as Yup from 'yup';
+import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import Link from '@mui/material/Link';
@@ -11,12 +13,10 @@ import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import { PasswordIcon } from 'src/assets/icons';
+import { forgotPassword } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useDispatch } from 'react-redux';
-import { useSnackbar } from 'notistack';
-import { forgotPassword } from 'src/server/api/auth';
 
 // ----------------------------------------------------------------------
 
@@ -47,7 +47,6 @@ export default function ModernForgotPasswordView() {
     const credentials = {
       state: data,
       enqueueSnackbar,
-      
     };
     dispatch(forgotPassword(credentials));
   });

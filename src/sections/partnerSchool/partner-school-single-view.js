@@ -1,46 +1,18 @@
-import * as Yup from 'yup';
-import { parseInt } from 'lodash';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
-import { useMemo, useState, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
-import { LoadingButton } from '@mui/lab';
-import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
-import useMediaQuery from '@mui/material/useMediaQuery';
-// @mui
-import {
-  Box,
-  Stack,
-  Dialog,
-  Select,
-  TextField,
-  InputLabel,
-  DialogTitle,
-  FormControl,
-  Autocomplete,
-  DialogContent,
-  Grid,
-  Typography,
-} from '@mui/material';
-import Label from 'src/components/label';
-
-// components
-import { getAllCountries } from 'src/server/api/country';
-import { clearEnquiryError } from 'src/server/store/enquiry';
-import { getAllPartnerType } from 'src/server/api/partnerType';
-import {
-  createPartnerCommission,
-  updatePartnerCommissionDetails,
-} from 'src/server/api/partnerCommission';
-
-import { useSnackbar } from 'src/components/snackbar';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import product from 'src/assets/Dashboard/product.png';
+import useMediaQuery from '@mui/material/useMediaQuery';
+// @mui
+import { Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
+
+// components
+import { clearEnquiryError } from 'src/server/store/enquiry';
+
+import FormProvider from 'src/components/hook-form';
+
 PartnerSchoolSingleViewDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -63,15 +35,6 @@ export default function PartnerSchoolSingleViewDialog({
     dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-  const { loading, countryList, partnerTypesList } = useSelector((state) => ({
-    loading: state.country.loading,
-    countryList: state.country.country,
-    error: state.country.error,
-    stateList: state.address.state,
-    partnerTypesList: state.partnerType.partnerType.response,
-  }));
-  console.log(partnerTypesList);
 
   const renderSaleDetails = (
     <Stack spacing={1} sx={{ p: 1 }}>
