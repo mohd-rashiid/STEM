@@ -214,7 +214,11 @@ const authRoutes = [
       },
       {
         path: 'create-password/:id',
-        element: <CreatePassword />,
+        element: (
+          <AuthModernCompactLayout>
+            <CreatePassword />
+          </AuthModernCompactLayout>
+        ),
       },
       { path: '404', element: <Page404 isInner /> },
       { path: '*', element: <Navigate to="/404" /> },
