@@ -14,7 +14,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v1
         with:
-          node-version: '14'
+          node-version: '16.18.1'
       - name: Remove node modules 
         run: rm -rf node_modules
       - name: Install npm dependencies
