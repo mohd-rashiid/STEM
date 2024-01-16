@@ -122,8 +122,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack>
         <Typography
           sx={{
-            fontSize: mdUp ? '42px' : '32px',
-            fontWeight: '600',
+            fontSize: mdUp ? '34px' : '28px',
+            // fontWeight: '600',
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
@@ -134,21 +134,15 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         {mdUp && (
           <Typography
             sx={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: '500',
               lineHeight: '32px',
               color: 'rgba(255, 255, 255, 0.50)',
-              // mx: mdUp ? '15rem' : '1rem',
-              // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
               mx: handleWindowSize(),
               my: '1rem',
               textAlign: 'center',
             }}
           >
-            {/* Join us in our mission to empower future innovators and technologists. As a partner,
-          you'll have the opportunity to collaborate, contribute, and make a meaningful impact in
-          the world of coding, robotics, and technology education. Together, we can shape the
-          future. */}
             {text}
           </Typography>
         )}

@@ -5,7 +5,6 @@ import { paths } from 'src/routes/routes/paths';
 
 import AuthGuard from 'src/auth/guard/auth-guard';
 import LoginAdminPage from 'src/pages/Auth/Login';
-import RegisterPage from 'src/pages/Auth/Register';
 import LogoutPage from 'src/pages/Auth/LogoutPage';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import AuthLayout from 'src/layouts/auth/authLayout';
@@ -14,7 +13,6 @@ import ConfirmRole from 'src/pages/Auth/ConfirmRole';
 import AuthRoleLayout from 'src/layouts/auth/setRole';
 // import partnerBg from 'src/assets/other/partner.jpg';
 import PartnerBg from 'src/assets/other/partnerBg.png';
-import AuthClassicLayout from 'src/layouts/auth/classic';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
 import NewPasswordPage from 'src/pages/Auth/NewPassword';
 import SaleItemsListView from 'src/pages/Admin/SaleItems';
@@ -152,14 +150,14 @@ const authRoutes = [
         ),
       },
 
-      {
-        path: 'register',
-        element: (
-          <AuthClassicLayout title="">
-            <RegisterPage />
-          </AuthClassicLayout>
-        ),
-      },
+      // {
+      //   path: 'register',
+      //   element: (
+      //     <AuthClassicLayout title="">
+      //       <RegisterPage />
+      //     </AuthClassicLayout>
+      //   ),
+      // },
 
       {
         path: 'logout',
@@ -182,6 +180,7 @@ const authRoutes = [
           </AuthModernCompactLayout>
         ),
       },
+
       {
         path: 'password/reset/:token',
         element: (

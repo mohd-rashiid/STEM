@@ -2,24 +2,20 @@ import React from 'react';
 
 import { Stack } from '@mui/material';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import PartnerRegistrationView from '../../../sections/auth/partnerRegistration/partner-registration-view';
 
 function PartnerRegistration() {
-  const mdUp = useResponsive('up', 'md');
   return (
-    <Stack
-      sx={{
-        display: 'flex',
-
-        marginTop: mdUp ? '-25%' : '-41.1%',
-
-        maxWidth: mdUp ? '53.92%' : '89.92%',
-      }}
-    >
-      <PartnerRegistrationView />
-    </Stack>
+    <div className="partner-register-container">
+      <Stack
+        className="partner-register"
+        sx={{
+          display: 'flex',
+        }}
+      >
+        <PartnerRegistrationView />
+      </Stack>
+    </div>
   );
 }
 
