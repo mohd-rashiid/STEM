@@ -15,9 +15,12 @@ jobs:
         uses: actions/setup-node@v1
         with:
           node-version: '14'
+      - name: Remove node modules 
+        run: rm -rf node_modules
       - name: Install npm dependencies
-        run: npm install      
-
+        run: npm i --force
+      - name: Clean Cache
+        run: npm cache clean --force 
         
       - name: Run build task
         run: npm run build
