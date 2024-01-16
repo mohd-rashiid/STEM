@@ -5,9 +5,9 @@ import {
   createSchool,
   getAllSchool,
   deleteSchool,
+  registerSchool,
   getSchoolDetails,
   updateSchoolDetails,
-  registerSchool,
 } from '../api/school';
 
 export const schoolSlice = createSlice({

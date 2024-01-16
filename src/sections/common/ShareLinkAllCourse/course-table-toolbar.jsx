@@ -1,14 +1,11 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { getAllSchool } from 'src/server/api/school';
@@ -24,17 +21,15 @@ export default function EarningsTableToolbar({
   //
   isSearchAvailable,
   dateFilter,
-  saleStatus,
-  setSaleStatus,
-  selectedSchool,
+
   setSelectedSchool,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-  const { sate, setSate } = dateFilter;
+  // const { enqueueSnackbar } = useSnackbar();
+  // const { sate, setSate } = dateFilter;
   // LabModel
-  const [searchValue, setSearchValue] = useState('');
+  const [searchValue] = useState('');
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -42,30 +37,28 @@ export default function EarningsTableToolbar({
     [onFilters]
   );
   console.log(onFilters);
-  const { schoolList } = useSelector((state) => ({
-    loading: state.school.loading,
+  // const { schoolList } = useSelector((state) => ({
+  //   schoolList: state.school.school,
+  // }));
 
-    schoolList: state.school.school,
-  }));
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // const handleAutocompleteChange = (_, newValue) => {
+  //   setSelectedSchool(newValue?.value || '');
+  // };
+  // const handleTextFieldChange = (event) => {
+  //   setSearchValue(event.target.value);
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedSchool(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-
-    // You can also call the existing onSearchProp if needed
-    // if (onSearchProp) {
-    //   onSearchProp(event);
-    // }
-  };
+  //   // You can also call the existing onSearchProp if needed
+  //   if (onSearchProp) {
+  //     onSearchProp(event);
+  //   }
+  // };
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -109,11 +102,11 @@ export default function EarningsTableToolbar({
   // const handleSaleStatusChange = (event) => {
   //   setSaleStatus(event.target.value);
   // };
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       <Stack
@@ -197,8 +190,5 @@ EarningsTableToolbar.propTypes = {
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
   setSelectedSchool: PropTypes.any,
-  selectedSchool: PropTypes.any,
 };

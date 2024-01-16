@@ -53,7 +53,6 @@ export default function AccountChangePassword() {
   });
 
   const {
-    reset,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;

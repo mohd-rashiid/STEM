@@ -21,7 +21,7 @@ import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const { account, loading } = useSelector((state) => ({
+  const { account } = useSelector((state) => ({
     account: state.auth.user,
     loading: state.auth.loading,
   }));
@@ -45,7 +45,6 @@ export default function AccountGeneral() {
 
   const {
     setValue,
-    watch,
     reset,
     handleSubmit,
     formState: { isSubmitting },

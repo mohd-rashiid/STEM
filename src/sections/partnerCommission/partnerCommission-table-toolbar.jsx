@@ -1,39 +1,27 @@
 import PropTypes from 'prop-types';
-import { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import Autocomplete from '@mui/material/Autocomplete';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Box, Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
-import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
 export default function PartnerCommissionTableToolbar({
   filters,
   onFilters,
-  setSelectedLabModelId,
-  selectedLabModelId,
   //
   isSearchAvailable,
   dateFilter,
-  saleStatus,
-  setSaleStatus,
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
-  const { labModelList } = useSelector((state) => ({
-    loading: state.partner.loading,
-  }));
 
   const handleFilterName = useCallback(
     (event) => {
@@ -204,10 +192,4 @@ PartnerCommissionTableToolbar.propTypes = {
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
-  setSelectedLabModelId: PropTypes.any,
-  selectedLabModelId: PropTypes.any,
-  setSelectedLabModel: PropTypes.any,
-  selectedLabModel: PropTypes.any,
 };

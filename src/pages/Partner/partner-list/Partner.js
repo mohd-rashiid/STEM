@@ -74,7 +74,7 @@ export default function PartnerPage() {
   const [selectedCountryId, setSelectedCountryId] = useState();
   const [countrySearchText, setCountrySearchText] = useState('');
 
-  const [saleItemType, setSaleItemType] = useState('');
+  const [saleItemType] = useState('');
 
   // partner type
   const [partnerType, setPartnerType] = useState('Search ');
@@ -103,9 +103,9 @@ export default function PartnerPage() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnersList?.total;
-  const handleSaleItemTypeChange = (event) => {
-    setSaleItemType(event.target.value);
-  };
+  // const handleSaleItemTypeChange = (event) => {
+  //   setSaleItemType(event.target.value);
+  // };
   useEffect(() => {
     const credentials = {
       page: page + 1,
@@ -250,12 +250,12 @@ export default function PartnerPage() {
     });
   };
 
-  const statusOptions = [
-    { label: 'All', value: '' },
-    { label: 'Affiliate', value: 'affiliate' },
-    { label: 'Franchise', value: 'franchise' },
-    { label: 'Country Head', value: 'country_head' },
-  ];
+  // const statusOptions = [
+  //   { label: 'All', value: '' },
+  //   { label: 'Affiliate', value: 'affiliate' },
+  //   { label: 'Franchise', value: 'franchise' },
+  //   { label: 'Country Head', value: 'country_head' },
+  // ];
 
   return (
     <>

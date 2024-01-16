@@ -12,8 +12,6 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-
 import { forgotPassword } from 'src/server/api/auth';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -21,7 +19,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function ForgotPassward() {
-  const password = useBoolean();
+  // const password = useBoolean();
   const dispatch = useDispatch();
 
   const { enqueueSnackbar } = useSnackbar();

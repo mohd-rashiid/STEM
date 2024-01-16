@@ -22,7 +22,6 @@ import { updatePartnerDetails } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
-import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -33,7 +32,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
 
   const { partnerDetails, partnerTypesList, loading, countryList, stateList, districtList } =
     useSelector((state) => ({
@@ -175,11 +174,9 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const {
     reset,
-    control,
     setValue,
-    watch,
     handleSubmit,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
   useEffect(() => {

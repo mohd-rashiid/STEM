@@ -7,14 +7,12 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
-import { orange } from '@mui/material/colors';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, TextField, Autocomplete, Checkbox } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { Box, Checkbox, TextField, Autocomplete } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -32,8 +30,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
 
-  const { error, loading, countryList, districtList, stateList } = useSelector((state) => ({
-    error: state.partner.error,
+  const { loading, countryList, districtList, stateList } = useSelector((state) => ({
     loading: state.partner.loading,
     countryList: state.country.country,
     labModelList: state.labModel.labModel,
@@ -90,8 +87,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
 
   const {
     reset,
-    control,
-    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;

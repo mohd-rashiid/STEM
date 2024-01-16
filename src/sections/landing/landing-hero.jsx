@@ -2,21 +2,21 @@ import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import { Button, Fab, Grid } from '@mui/material';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import Container from '@mui/material/Container';
+import { Fab, Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
+import { RouterLink } from 'src/routes/components';
 
 import { bgGradient } from 'src/theme/css';
 import landingBg from 'src/assets/other/Landing.png';
-import { varFade, varBounce, MotionContainer } from 'src/components/animate';
+
 import Logo from 'src/components/logo';
-import Link from '@mui/material/Link';
-import { RouterLink } from 'src/routes/components';
+import { varFade, varBounce } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 

@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { covertToJSON } from '../../utils/stateToJson';
-import { getAllDistrict, getAllState } from '../api/address';
+import { getAllState, getAllDistrict } from '../api/address';
 
 export const AddressSlice = createSlice({
   name: 'address',

@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -12,20 +11,16 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
-import { paths } from 'src/routes/routes/paths';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
+import { deletePartnerCommission } from 'src/server/api/partnerCommission';
+
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { deleteSale } from 'src/server/api/sale';
-import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
 // ----------------------------------------------------------------------
 
@@ -41,12 +36,12 @@ export default function PartnerCommissionTableRow({
   handleEditClick,
 }) {
   const { createdAt, country, partner_type, commission_percentage, partner, _id, type } = row;
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
+  // const router = useRouter();
   console.log(row);
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {

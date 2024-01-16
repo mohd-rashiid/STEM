@@ -5,16 +5,11 @@ import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import { Box, Card, Grid, Button } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
 import noImage from 'src/assets/other/noImage.png';
 import { getAllCourses } from 'src/server/api/courses';
-
-import Iconify from 'src/components/iconify';
 
 import CourseTableToolbar from './course-table-toolbar';
 // ----------------------------------------------------------------------
@@ -28,12 +23,11 @@ export default function AppWelcome({
   img,
   ...other
 }) {
-  const theme = useTheme();
+  // const theme = useTheme();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
 
-  const { loading, courseList, partnerDetails } = useSelector((state) => ({
-    loading: state.Course.loading,
+  const { courseList, partnerDetails } = useSelector((state) => ({
     courseList: state.Course.courses,
     partnerDetails: state.partner.profile,
   }));
