@@ -1,6 +1,7 @@
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import ForgotPassward from 'src/sections/auth/modern-forgot-password-view';
+
 import { Helmet } from 'react-helmet-async';
+
+import ForgotPassward from 'src/sections/auth/modern-forgot-password-view';
 
 export default function ForgotPasswordPage() {
   return (

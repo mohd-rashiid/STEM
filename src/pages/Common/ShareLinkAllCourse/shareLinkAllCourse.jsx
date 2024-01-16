@@ -1,30 +1,28 @@
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
+import { useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
-import { Grid, Stack, Button,Box } from '@mui/material';
+import { Box, Grid, Stack, Button } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
+
+import { useResponsive } from 'src/hooks/use-responsive';
 
 import { SeoIllustration } from 'src/assets/illustrations';
 
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
-import { useTheme } from '@emotion/react';
-import { useSettingsContext } from 'src/components/settings';
-import { useSelector } from 'react-redux';
-import { useResponsive } from 'src/hooks/use-responsive';
 
 export default function ShareLinkAllCourse() {
-  const { loading, courseList, partnerDetails } = useSelector((state) => ({
+  const { partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.courses,
     partnerDetails: state.partner.profile,
   }));
   const mdUp = useResponsive('up', 'md');
-  const theme = useTheme();
-  const settings = useSettingsContext();
+
   const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
   const handleCopy = () => {
