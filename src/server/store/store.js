@@ -12,6 +12,7 @@ import enquiryReducer from './enquiry';
 import CountryReducer from './country';
 import partnerReducer from './partner';
 import earningReducer from './earning';
+import addressReducer from './address';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
@@ -21,7 +22,6 @@ import schoolClassReducer from './schoolClass';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
 import partnerCommissionReducer from './partnerCommission';
-import addressReducer from './address';
 
 export default configureStore({
   reducer: {
@@ -46,6 +46,6 @@ export default configureStore({
     schoolCourse: schoolCourseReducer,
     schoolDivision: schoolDivisionReducer,
     earning: earningReducer,
-    address:addressReducer,
+    address: addressReducer,
   },
 });

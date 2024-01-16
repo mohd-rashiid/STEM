@@ -8,7 +8,7 @@ import SchoolRegistrationView from '../../sections/auth/schoolRegistration/schoo
 
 function SchoolRegistration() {
   const mdUp = useResponsive('up', 'md');
-  const screenSize = useResponsive('width');
+  // const screenSize = useResponsive('width');
   return (
     <Stack
       sx={{

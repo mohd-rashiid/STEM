@@ -3,15 +3,10 @@ import PropTypes from 'prop-types';
 import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import trading from 'src/assets/Dashboard/ic-eva_trending-up-fill.png';
+import MovingIcon from '@mui/icons-material/Moving';
 
 import EcommerceWidgetSummary from './ecommerce-widget-summary';
-import MovingIcon from '@mui/icons-material/Moving';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({
@@ -25,18 +20,18 @@ export default function PartnerCheckInWidgets({
   chart,
   ...other
 }) {
-  const theme = useTheme();
+  // const theme = useTheme();
 
-  const smUp = useResponsive('up', 'sm');
+  // const smUp = useResponsive('up', 'sm');
 
-  const {
-    colors = [
-      [theme.palette.primary.light, theme.palette.primary.main],
-      [theme.palette.warning.light, theme.palette.warning.main],
-    ],
-    series,
-    options,
-  } = chart;
+  // const {
+  //   colors = [
+  //     [theme.palette.primary.light, theme.palette.primary.main],
+  //     [theme.palette.warning.light, theme.palette.warning.main],
+  //   ],
+  //   series,
+  //   options,
+  // } = chart;
   const roundedPercentage = Math.abs(percentageIncrement).toFixed(2);
   const formattedPercentage = `${(percentageIncrement >= 0 ? '+' : '-') + roundedPercentage}%`;
 

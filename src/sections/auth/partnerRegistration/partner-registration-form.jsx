@@ -31,7 +31,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
 
-  const { error, loading, countryList, stateList, districtList } = useSelector((state) => ({
+  const { loading, countryList, stateList, districtList } = useSelector((state) => ({
     error: state.partner.error,
     loading: state.partner.loading,
     countryList: state.country.country,
@@ -101,8 +101,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
 
   const {
     reset,
-    control,
-    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;

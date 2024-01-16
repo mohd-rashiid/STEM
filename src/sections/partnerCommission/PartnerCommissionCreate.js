@@ -33,7 +33,6 @@ import {
   updatePartnerCommissionDetails,
 } from 'src/server/api/partnerCommission';
 
-import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 CreatePartnerCommissionDialog.propTypes = {
@@ -58,7 +57,7 @@ export default function CreatePartnerCommissionDialog({
     dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const { loading, countryList, partnerTypesList } = useSelector((state) => ({
     loading: state.country.loading,
     countryList: state.country.country,

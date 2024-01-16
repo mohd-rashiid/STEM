@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
@@ -21,7 +20,7 @@ export default function EarningsTableToolbar({
   dateFilter = { sate: { from: null, to: null }, setSate: () => {} },
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
 

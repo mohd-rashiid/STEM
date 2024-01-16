@@ -6,12 +6,9 @@ import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-
 import { fDate, fTime } from 'src/utils/format-time';
 
 import Label from 'src/components/label';
-import { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -25,10 +22,10 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { commission_percentage, total_price, createdAt, sale, status, commission_amount } = row;
+  const { commission_percentage, total_price, createdAt, status, commission_amount } = row;
 
-  const confirm = useBoolean();
-  const popover = usePopover();
+  // const confirm = useBoolean();
+  // const popover = usePopover();
 
   return (
     <>

@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
+import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -13,14 +13,14 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { loginApi } from 'src/server/api/auth';
-import { CLIENT_NAME } from 'src/config-global';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { paths } from 'src/routes/routes/paths';
 // ----------------------------------------------------------------------
 
 export default function LoginView({ role }) {
@@ -145,21 +145,19 @@ export default function LoginView({ role }) {
   );
 
   return (
-    <>
-      <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ' }}>
-        {renderHead}
+    <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ' }}>
+      {renderHead}
 
-        {error?.message && (
-          <Alert severity="error" sx={{ mb: 3 }}>
-            {error?.message}
-          </Alert>
-        )}
+      {error?.message && (
+        <Alert severity="error" sx={{ mb: 3 }}>
+          {error?.message}
+        </Alert>
+      )}
 
-        <FormProvider methods={methods} onSubmit={onSubmit}>
-          {renderForm}
-        </FormProvider>
-      </Stack>
-    </>
+      <FormProvider methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </FormProvider>
+    </Stack>
   );
 }
 LoginView.propTypes = {

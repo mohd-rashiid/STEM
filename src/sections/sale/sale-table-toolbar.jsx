@@ -1,20 +1,24 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Select, InputLabel, FormControl } from '@mui/material';
+import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
+
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
+import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function SalesTableToolbar({
   filters,
   onFilters,
   //
@@ -23,11 +27,18 @@ export default function EarningsTableToolbar({
   type,
   setType,
   setSaleTypeLabel,
+  setSelectedPartnerType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
+  const { data: currentPartnerType } = useGetEncryptLocalData('partnerType');
 
+  const { partnerType } = useSelector((state) => ({
+    partnerType: state.partnerType.partnerType,
+  }));
   const { sate, setSate } = dateFilter;
+
+  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   const handleFilterName = useCallback(
     (event) => {
@@ -46,6 +57,33 @@ export default function EarningsTableToolbar({
     setType(event.target.value);
     setSaleTypeLabel(event?.target.value);
   };
+
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: partnerTypeSearchText,
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllPartnerType(credentials));
+  }, [dispatch, partnerTypeSearchText]);
+
   return (
     <>
       <Stack
@@ -105,6 +143,36 @@ export default function EarningsTableToolbar({
             </Select>
           </FormControl>
         </Stack>
+        {currentPartnerType === 'country_head' && (
+          <Stack lg={3}>
+            <Autocomplete
+              id="partnerType-select-demo"
+              sx={{ width: 300 }}
+              options={optionPartnerType}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner Type"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
         {isSearchAvailable && (
           <Stack
@@ -175,7 +243,7 @@ export default function EarningsTableToolbar({
   );
 }
 
-EarningsTableToolbar.propTypes = {
+SalesTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
@@ -183,4 +251,5 @@ EarningsTableToolbar.propTypes = {
   type: PropTypes.any,
   setType: PropTypes.any,
   setSaleTypeLabel: PropTypes.any,
+  setSelectedPartnerType: PropTypes.any,
 };

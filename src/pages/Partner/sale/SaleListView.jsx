@@ -65,7 +65,8 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     saleList: state.sale.sale,
   }));
   const [saleType, setSaleType] = useState('');
-  const [saleTypeLabel, setSaleTypeLabel] = useState('');
+  const [saleTypeLabel, setSaleTypeLabel] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -102,12 +103,21 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       partner: partnerId || '',
       sale_status: sort,
       type: saleType,
-      // date: sortDate,
-      // sort,.
+      partnerType: selectedPartnerType?.value,
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, saleType, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId]);
+  }, [
+    dispatch,
+    saleType,
+    searchText,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+    partnerId,
+    selectedPartnerType,
+  ]);
 
   useEffect(() => {
     setTableData(saleList?.response?.sales);
@@ -184,6 +194,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         break;
       case 'Search':
         setSearchText();
+        break;
+      case 'Partner Type':
+        setSelectedPartnerType();
         break;
       case 'Sale Type':
         setSaleType();
@@ -276,6 +289,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
           />
 
           {!table?.dense && (
@@ -284,6 +298,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 {
                   title: 'Sale Type',
                   value: saleTypeLabel,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
                 },
                 {
                   title: 'Status',

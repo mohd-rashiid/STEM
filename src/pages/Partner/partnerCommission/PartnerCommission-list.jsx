@@ -8,7 +8,6 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -16,7 +15,6 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -49,17 +47,15 @@ import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partne
 export default function PartneredSchools() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
+  // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
 
-  const { loading, partnerSchoolList, partnerCommissionList } = useSelector((state) => ({
+  const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
-    partnerSchoolList: state.partner.partnerSchool.response,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
   console.log(partnerCommissionList);
@@ -83,7 +79,7 @@ export default function PartneredSchools() {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
@@ -131,27 +127,27 @@ export default function PartneredSchools() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
-    {
-      value: 'pending',
-      label: 'Pending',
-      color: 'info',
-      count: 0,
-    },
-    {
-      value: 'approved',
-      label: 'Approved',
-      color: 'success',
-      count: 0,
-    },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
-  ];
+  // const TABS = [
+  //   { value: 'all', label: 'All', color: 'default', count: 0 },
+  //   {
+  //     value: 'pending',
+  //     label: 'Pending',
+  //     color: 'info',
+  //     count: 0,
+  //   },
+  //   {
+  //     value: 'approved',
+  //     label: 'Approved',
+  //     color: 'success',
+  //     count: 0,
+  //   },
+  //   // {
+  //   //   value: 'rejected',
+  //   //   label: 'Rejected',
+  //   //   color: 'error',
+  //   //   count: 0,
+  //   // },
+  // ];
 
   const handleDeleteRow = useCallback(
     (id) => {

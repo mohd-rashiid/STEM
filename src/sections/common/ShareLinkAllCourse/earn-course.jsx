@@ -1,18 +1,16 @@
-import { m } from 'framer-motion';
-import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import { Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+
 import { paths } from 'src/routes/routes/paths';
-import { Link } from 'react-router-dom';
+
 import cover from 'src/assets/Dashboard/cover.png';
 
 import Image from 'src/components/image';
-import { varFade, MotionContainer } from 'src/components/animate';
-import Carousel, { useCarousel, CarouselDots, CarouselArrows } from 'src/components/carousel';
-import { Button, Grid } from '@mui/material';
 // ----------------------------------------------------------------------
 
 export default function AppFeatured({ ...other }) {

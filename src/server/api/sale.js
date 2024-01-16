@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const createSale = createAsyncThunk(
   'sale/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, partnerType }) => {
     try {
       const URL = `/sale/admin/new`;
       const response = await post(URL, state);
@@ -20,16 +20,18 @@ export const createSale = createAsyncThunk(
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
-  } 
+  }
 );
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, limit, partner, sale_status,type,dispatch }) => {
+  async ({ page, search, limit, partner, sale_status, type, dispatch, partnerType }) => {
     try {
       const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner ?? ''}&sale_status=${sale_status || ''}&type=${type || ''}`;
+      }&partner=${partner ?? ''}&sale_status=${sale_status || ''}&type=${type || ''}&partner_type=${
+        partnerType || ''
+      }`;
 
       const URL_DROPDOWN = `/sale/admin/all`;
 
