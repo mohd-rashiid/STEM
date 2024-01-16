@@ -13,7 +13,7 @@ function PartnerRegistration() {
       sx={{
         display: 'flex',
 
-        marginTop: mdUp ? '-300px' : '-411px',
+        marginTop: mdUp ? '-25%' : '-41.1%',
 
         maxWidth: mdUp ? '53.92%' : '89.92%',
       }}

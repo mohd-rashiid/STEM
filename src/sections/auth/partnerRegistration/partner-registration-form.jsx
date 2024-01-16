@@ -174,7 +174,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'All', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -201,7 +200,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
   };
 
   const optionDistrict = [
-    { label: 'All', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -320,58 +318,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
             <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
           </Stack> */}
           <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '50%' }}
-              options={optionDistrict}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeDistrict}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="District"
-                  onChange={handleTextFieldChangeDistrict}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-            <Autocomplete
-              id="state-select-demo"
-              sx={{ width: '50%' }}
-              options={optionState}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeState}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="State"
-                  onChange={handleTextFieldChangeState}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-          </Stack>
-          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
             <Autocomplete
               id="country-select-demo"
               sx={{ width: '100%' }}
@@ -397,8 +344,60 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 />
               )}
             />
-            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
           </Stack>
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            <Autocomplete
+              id="state-select-demo"
+              sx={{ width: '50%' }}
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '50%' }}
+              options={optionDistrict}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeDistrict}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="District"
+                  onChange={handleTextFieldChangeDistrict}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+
           {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
               <RHFEditor simple name="content" />

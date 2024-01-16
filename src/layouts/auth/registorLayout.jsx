@@ -161,6 +161,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack
         sx={{
           minHeight: '110vh',
+          // minHeight: '100%',
+
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',
