@@ -174,7 +174,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'All', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -201,7 +200,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
   };
 
   const optionDistrict = [
-    { label: 'All', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -261,7 +259,66 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
+          <Stack spacing={1.5}>
+            <RHFTextField name="partner_code" placeholder="Partner Code" type="text" />
+          </Stack>
           <Stack>
+            <Typography variant="subtitle2" fontWeight="600">
+              Address
+            </Typography>
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="address.address_line1"
+              placeholder="Address Line 1"
+              type="textarea"
+            />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="address.address_line2"
+              type="textarea"
+              placeholder="Address Line 2"
+            />
+          </Stack>
+
+          {/* <Stack spacing={1.5}>
+            <Typography variant="subtitle2">State</Typography>
+            <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
+          </Stack> */}
+          {/* <Stack>
+            <Autocomplete
+              id="state-select-demo"
+              sx={{ width: '100%' }}
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack> */}
+          {/* <Stack spacing={1.5}>
+            <Typography variant="subtitle2">District</Typography>
+            <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
+          </Stack> */}
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
             <Autocomplete
               id="country-select-demo"
               sx={{ width: '100%' }}
@@ -288,51 +345,10 @@ export default function PartnerRegistrationForm({ openDialog }) {
               )}
             />
           </Stack>
-          <Stack spacing={1.5}>
-            <RHFTextField
-              name="partner_code"
-              placeholder="Partner Code"
-              type="text"
-              // InputProps={{
-              //   startAdornment: (
-              //     <InputAdornment position="start">
-              //       <Box sx={{ typography: 'subtitle2', color: 'text.disabled' }}>#</Box>
-              //     </InputAdornment>
-              //   ),
-              // }}
-            />
-          </Stack>
-          <Stack>
-            <Typography variant="subtitle2" fontWeight="600">
-              Address
-            </Typography>
-          </Stack>
-          <Stack spacing={1.5}>
-            <RHFTextField
-              name="address.address_line1"
-              placeholder="Address Line 1"
-              type="textarea"
-            />
-          </Stack>
-          <Stack spacing={1.5}>
-            <RHFTextField
-              name="address.address_line2"
-              type="textarea"
-              placeholder="Address Line 2"
-            />
-          </Stack>
-
-          <Stack spacing={1.5}>
-            <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
-          </Stack>
-          {/* <Stack spacing={1.5}>
-            <Typography variant="subtitle2">State</Typography>
-            <RHFTextField name="address.state" type="text" placeholder="Enter your state" />
-          </Stack> */}
-          <Stack>
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
             <Autocomplete
               id="state-select-demo"
-              sx={{ width: '100%' }}
+              sx={{ width: '50%' }}
               options={optionState}
               autoHighlight
               getOptionLabel={(option) => option.label}
@@ -355,15 +371,9 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 />
               )}
             />
-          </Stack>
-          {/* <Stack spacing={1.5}>
-            <Typography variant="subtitle2">District</Typography>
-            <RHFTextField name="address.district" type="text" placeholder="Enter your district" />
-          </Stack> */}
-          <Stack>
             <Autocomplete
               id="country-select-demo"
-              sx={{ width: '100%' }}
+              sx={{ width: '50%' }}
               options={optionDistrict}
               autoHighlight
               getOptionLabel={(option) => option.label}
@@ -387,6 +397,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
               )}
             />
           </Stack>
+
           {/* <Stack spacing={1.5}>
               <Typography variant="subtitle2">Content</Typography>
               <RHFEditor simple name="content" />
@@ -413,12 +424,12 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   ml: mdUp ? 2 : 2,
                   px: mdUp ? 5 : 3,
                   mr: mdUp ? 2 : 5,
-                  color: 'black',
                   backgroundColor: '#F49935',
                   fontSize: mdUp ? '16px' : '12px',
+                  color: 'white',
                 }}
               >
-                Submit Form
+                Register
               </LoadingButton>
             </Grid>
           </Grid>

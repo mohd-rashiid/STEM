@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -10,8 +9,6 @@ import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
-
-import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
@@ -36,21 +33,16 @@ export default function EarningTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  handleEditClick,
 }) {
   const { createdAt, total_price, status, type, partner, partner_type, _id } = row;
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   console.log(partnerType === 'country_head');
-
-  const handleEditClick = (id) => {
-    navigate(paths.dashboard.sale_view(id), {
-      state: id,
-    });
-  };
 
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
@@ -119,13 +111,7 @@ export default function EarningTableRow({
               {status}
             </Label>
           </TableCell>
-          {/* <TableCell>
-            <Iconify
-              icon="solar:eye-bold"
-              onClick={() => handleEditClick(_id)}
-              sx={{ cursor: 'pointer' }}
-            />
-          </TableCell> */}
+
           {partnerType === 'country_head' && (
             <>
               <TableCell align="left">
@@ -137,6 +123,14 @@ export default function EarningTableRow({
                 <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
                   {partner_type?.title}
                 </Typography>
+              </TableCell>
+
+              <TableCell>
+                <Iconify
+                  icon="solar:eye-bold"
+                  onClick={() => handleEditClick(row)}
+                  sx={{ cursor: 'pointer' }}
+                />
               </TableCell>
             </>
           )}
@@ -209,4 +203,5 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  handleEditClick: PropTypes.any,
 };

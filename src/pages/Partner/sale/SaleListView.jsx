@@ -44,6 +44,7 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
 import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 // ----------------------------------------------------------------------
 
@@ -72,7 +73,8 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     to: '',
   });
   const [sort, setSort] = useState('all');
-
+  const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
+  const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
@@ -84,7 +86,15 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   if (partnerType === 'country_head') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
     TABLE_HEAD.push({ id: 'partner_type', label: 'Partner Type' });
+    TABLE_HEAD.push({ id: '' });
   }
+  const handleEditClick = (row) => {
+    // console.log(row);
+    if (row) {
+      setSaleId(row);
+    }
+    setSaleSingleViewDialog(true);
+  };
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -214,6 +224,14 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   return (
     <>
+      {saleSingleViewDialog && (
+        <SaleSingleViewDialogDialog
+          isUpdate={saleId}
+          setSaleId={setSaleId}
+          setOpen={setSaleSingleViewDialog}
+          open={saleSingleViewDialog}
+        />
+      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         {!minimal && (
           <CustomBreadcrumbs
@@ -365,6 +383,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 <TableBody>
                   {(tableData || []).map((row) => (
                     <SaleTableRow
+                      handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

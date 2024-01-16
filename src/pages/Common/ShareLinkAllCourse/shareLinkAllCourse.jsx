@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
+import { useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
-import { Grid, Stack, Button } from '@mui/material';
+import { Box, Grid, Stack, Button } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
+
+import { useResponsive } from 'src/hooks/use-responsive';
 
 import { SeoIllustration } from 'src/assets/illustrations';
 
@@ -13,8 +16,13 @@ import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 
 export default function ShareLinkAllCourse() {
-  // const theme = useTheme();
-  // const settings = useSettingsContext();
+  const { partnerDetails } = useSelector((state) => ({
+    loading: state.Course.loading,
+    courseList: state.Course.courses,
+    partnerDetails: state.partner.profile,
+  }));
+  const mdUp = useResponsive('up', 'md');
+
   const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
   const handleCopy = () => {
@@ -32,7 +40,7 @@ export default function ShareLinkAllCourse() {
           },
         }}
       >
-        <Grid xs={3} md={7.5}>
+        <Box sx={{ width: mdUp ? '63%' : '100%' }}>
           <EarnReward
             title={`Earn Rewards for School Registrations!  `}
             description="Register a school directly or share your unique URL to earn rewards for each school that signs up through your link."
@@ -52,7 +60,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${paths.auth.school_registration}?ref='12344`}
+                    text={`${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
@@ -72,10 +80,10 @@ export default function ShareLinkAllCourse() {
               </Stack>
             }
           />
-        </Grid>
-        <Grid md={4.5} xs={12}>
+        </Box>
+        <Box sx={{ width: mdUp ? '37%' : '100%' }}>
           <EarnCourse />
-        </Grid>
+        </Box>
       </Stack>
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
         <AllCourseShare />

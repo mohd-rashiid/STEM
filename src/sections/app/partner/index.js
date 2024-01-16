@@ -40,8 +40,9 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     const newYear = event.target.value;
     setSelectedYear(newYear);
   };
-
-  return (
+  const totalSold = (dashboardData?.totalSoldCount?.totalSchoolSoldCount ?? 0) +
+  (dashboardData?.totalSoldCount?.totalCourseSoldCount ?? 0) +
+  (dashboardData?.totalSoldCount?.totalProductSoldCount ?? 0);  return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid>
         <Typography sx={{ fontWeight: '800', fontSize: '24px' }}>Hi, Welcome Back 👋</Typography>
@@ -154,6 +155,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           earningsChartData={earningsChartData}
           percentageIncrement={dashboardData?.percentageIncrement}
           incrementBalance={dashboardData?.incrementBalance}
+          totalProduct={dashboardData?.totalSoldCount?.totalProductSoldCount}
+          totalCourse={dashboardData?.totalSoldCount?.totalCourseSoldCount}
+          totalSchool={dashboardData?.totalSoldCount?.totalSchoolSoldCount}
+          totalSold={totalSold}
           chart={{
             series: [
               {

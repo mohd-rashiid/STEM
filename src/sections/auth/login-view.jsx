@@ -101,21 +101,46 @@ export default function LoginView({ role }) {
         href={`${paths.auth.forgot_password}`}
         variant="body2"
         underline="always"
-        sx={{ alignSelf: 'flex-end', color: '#00A76F', cursor: 'pointer' }}
+        sx={{
+          alignSelf: 'flex-end',
+          color: '#767676',
+          cursor: 'pointer',
+          textDecorationColor: '#767676',
+        }}
       >
         Forgot password?
       </Link>
 
       <LoadingButton
-        sx={{ backgroundColor: '#F49935', color: 'black' }}
+        sx={{ backgroundColor: '#F49935', color: 'white' }}
         fullWidth
         size="large"
         type="submit"
         variant="contained"
         loading={isSubmitting || loading}
       >
-        Login
+        Login to Account
       </LoadingButton>
+      <Typography
+        sx={{ fontWeight: '600', color: '#767676', fontSize: '14px', textAlign: 'center' }}
+      >
+        Don’t have an account?
+        <Link
+          href={`${paths.auth.register}`}
+          variant="body2"
+          underline="always"
+          sx={{
+            alignSelf: 'flex-end',
+            color: '#00A76F',
+            fontSize: '14px',
+            cursor: 'pointer',
+            fontWeight: '700',
+            textDecorationColor: '#00A76F',
+          }}
+        >
+          Register
+        </Link>
+      </Typography>
     </Stack>
   );
 

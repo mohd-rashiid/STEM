@@ -120,14 +120,22 @@ export default function AppWelcome({
                 </Grid>
                 <Grid>
                   <CopyToClipboard
-                    text={`${partnerDetails?.partner_code}?ref=${course?._id}`}
+                    text={`${course?._id}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
                       variant="outlined"
                       color="inherit"
                       size="small"
-                      style={{ whiteSpace: 'nowrap' }}
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        borderRadius: '500px',
+                        '&:hover': {
+                          backgroundColor: 'rgba(5, 153, 64, 0.09)',
+                          border: '1px solid rgba(5, 153, 64, 0.32)',
+                          color: '#059940',
+                        },
+                      }}
                     >
                       Share Course
                     </Button>

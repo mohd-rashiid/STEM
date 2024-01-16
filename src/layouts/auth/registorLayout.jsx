@@ -64,6 +64,22 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        // backgroundImage: `url(${bgImage})`,
+        position: 'relative',
+        backgroundSize: 'cover',
+        backgroundColor: 'rgba(255, 255, 255, 0.25)',
+        '&::before': {
+          width: 1,
+          height: 1,
+          zIndex: -1,
+          content: "''",
+          opacity: 0.24,
+          position: 'absolute',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center center',
+          backgroundImage: 'url(/assets/background/overlay_4.jpg)', // Set the desired opacity (0.25 in this case)
+        },
         // ...bgGradient({
         //   color: alpha(
         //     theme.palette.background.default,
@@ -106,8 +122,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack>
         <Typography
           sx={{
-            fontSize: mdUp ? '42px' : '32px',
-            fontWeight: '600',
+            fontSize: mdUp ? '34px' : '28px',
+            // fontWeight: '600',
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
@@ -118,21 +134,15 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         {mdUp && (
           <Typography
             sx={{
-              fontSize: '22px',
+              fontSize: '20px',
               fontWeight: '500',
               lineHeight: '32px',
               color: 'rgba(255, 255, 255, 0.50)',
-              // mx: mdUp ? '15rem' : '1rem',
-              // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
               mx: handleWindowSize(),
               my: '1rem',
               textAlign: 'center',
             }}
           >
-            {/* Join us in our mission to empower future innovators and technologists. As a partner,
-          you'll have the opportunity to collaborate, contribute, and make a meaningful impact in
-          the world of coding, robotics, and technology education. Together, we can shape the
-          future. */}
             {text}
           </Typography>
         )}
@@ -145,6 +155,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       <Stack
         sx={{
           minHeight: '110vh',
+          // minHeight: '100%',
+
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',

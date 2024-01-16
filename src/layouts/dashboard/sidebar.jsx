@@ -85,9 +85,9 @@ const adminSideBarData = [
 
 const partnerSideBarData = [
   {
-    subheader: 'Dashboard',
+    subheader: 'OverView',
     items: [
-      { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
       { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
       {
         title: 'Partnered Schools',

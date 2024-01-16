@@ -12,6 +12,8 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+// import { useResponsive } from 'src/hooks/use-responsive';
+
 import { bgGradient } from 'src/theme/css';
 import landingBg from 'src/assets/other/Landing.png';
 
@@ -70,7 +72,7 @@ const REGISTER_DATA = [
 export default function LandingHero() {
   const theme = useTheme();
   const route = useRouter();
-
+  // const mdUp = useResponsive('up', 'md');
   return (
     <Box
       sx={{
