@@ -20,10 +20,13 @@ export default function EarningTableRow({
   onEditRow,
   onDeleteRow,
   loading,
+  index,
   colSpan,
+  page,
+  rowsPerPage,
 }) {
   const { commission_percentage, total_price, createdAt, status, commission_amount } = row;
-
+  console.log(index);
   // const confirm = useBoolean();
   // const popover = usePopover();
 
@@ -39,6 +42,12 @@ export default function EarningTableRow({
         <TableRow hover selected={selected}>
           <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -162,4 +171,7 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

@@ -46,6 +46,7 @@ import EarningTableFiltersResult from 'src/sections/earning/earning-table-filter
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
+  { id: '', label: 'Index' },
   { id: 'createDate', label: 'Date' },
   { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },
@@ -154,7 +155,8 @@ export default function EarningListView() {
     },
     [router]
   );
-
+  console.log(table.rowsPerPage);
+  console.log(table.page);
   const handleFilters = (type) => {
     switch (type) {
       case 'Status':
@@ -329,10 +331,13 @@ export default function EarningListView() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row, index) => (
                     <EarningTableRow
                       key={row.id}
+                      index={index}
                       row={row}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}

@@ -94,19 +94,19 @@ export default function AppWelcome({
                     {/* <img src={product} alt="course img" /> */}
                     {course?.images && course.images.length > 0 ? (
                       <img
-                        style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                        style={{ width: '48px', height: '48px', borderRadius: '8px' }}
                         src={course.images[0].url}
                         alt="course img"
                       />
                     ) : (
                       <img
-                        style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                        style={{ width: '48px', height: '48px', borderRadius: '8px' }}
                         src={noImage} // Replace with the path to your default image
                         alt="default img"
                       />
                     )}
                   </Grid>
-                  <Grid sx={{ ml: '10px', display: 'flex', alignItems: 'center' }}>
+                  <Grid sx={{ ml: '16px', display: 'flex', alignItems: 'center' }}>
                     <Typography
                       sx={{
                         fontSize: '14px',

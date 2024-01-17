@@ -129,7 +129,7 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack lg={3}>
+        {/* <Stack lg={3}>
           <Autocomplete
             id="country-select-demo"
             sx={{ width: 300 }}
@@ -155,7 +155,7 @@ export default function EarningsTableToolbar({
               />
             )}
           />
-        </Stack>
+        </Stack> */}
         {/* <FormControl
           sx={{
             flexShrink: 0,
@@ -222,7 +222,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6}>
+        {/* <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -253,7 +253,7 @@ export default function EarningsTableToolbar({
               })
             }
           />
-        </Stack>
+        </Stack> */}
 
         {isSearchAvailable && (
           <Stack
@@ -268,7 +268,7 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search For a item."
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -278,9 +278,9 @@ export default function EarningsTableToolbar({
               }}
             />
 
-            <IconButton onClick={popover.onOpen}>
+            {/* <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+            </IconButton> */}
           </Stack>
         )}
       </Stack>

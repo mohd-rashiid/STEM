@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
@@ -15,6 +15,7 @@ import { SeoIllustration } from 'src/assets/illustrations';
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
+import CourseListView from 'src/pages/Admin/SaleItems/CourseListView';
 
 export default function ShareLinkAllCourse() {
   const { partnerDetails } = useSelector((state) => ({
@@ -23,13 +24,14 @@ export default function ShareLinkAllCourse() {
     partnerDetails: state.partner.profile,
   }));
   const mdUp = useResponsive('up', 'md');
-
+  const location = useLocation();
   const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   // const SPACING = 3;
+  console.log(location);
   return (
     <>
       <Stack
@@ -86,8 +88,9 @@ export default function ShareLinkAllCourse() {
           <EarnCourse />
         </Box>
       </Stack>
+
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
-        <AllCourseShare />
+        {location?.pathname === '/dashboard/sale-items' ? <CourseListView /> : <AllCourseShare />}
       </Stack>
     </>
   );
