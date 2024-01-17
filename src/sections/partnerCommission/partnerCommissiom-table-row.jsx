@@ -34,6 +34,9 @@ export default function PartnerCommissionTableRow({
   loading,
   colSpan,
   handleEditClick,
+  index,
+  page,
+  rowsPerPage,
 }) {
   const { createdAt, country, partner_type, commission_percentage, partner, _id, type } = row;
   // const navigate = useNavigate();
@@ -91,6 +94,12 @@ export default function PartnerCommissionTableRow({
         <TableRow hover selected={selected}>
           <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -237,4 +246,7 @@ PartnerCommissionTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   handleEditClick: PropTypes.any,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

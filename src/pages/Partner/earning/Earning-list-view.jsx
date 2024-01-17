@@ -334,8 +334,8 @@ export default function EarningListView() {
                   {(tableData || []).map((row, index) => (
                     <EarningTableRow
                       key={row.id}
-                      index={index}
                       row={row}
+                      index={index} 
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}
                       selected={table?.selected?.includes(row.id)}

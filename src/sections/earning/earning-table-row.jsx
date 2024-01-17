@@ -20,8 +20,8 @@ export default function EarningTableRow({
   onEditRow,
   onDeleteRow,
   loading,
-  index,
   colSpan,
+  index,
   page,
   rowsPerPage,
 }) {

@@ -85,6 +85,7 @@ export default function PartneredSchools() {
   const totalPage = partnerCommissionList?.response?.total;
   console.log(totalPage);
   const TABLE_HEAD = [
+    { id: '', label: 'Index' },
     { id: 'createDate', label: 'Create' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
@@ -317,10 +318,13 @@ export default function PartneredSchools() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row,index) => (
                     <PartnerCommissionTableRow
                       // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
                       // setOpenCountryId={setOpenCountryId}
+                      index={index} 
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}

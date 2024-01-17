@@ -34,6 +34,9 @@ export default function EarningTableRow({
   loading,
   colSpan,
   handleEditClick,
+  index,
+  page,
+  rowsPerPage,
 }) {
   const { createdAt, total_price, status, type, partner, partner_type, _id } = row;
   // const navigate = useNavigate();
@@ -75,6 +78,12 @@ export default function EarningTableRow({
         <TableRow hover selected={selected}>
           <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -204,4 +213,7 @@ EarningTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   handleEditClick: PropTypes.any,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

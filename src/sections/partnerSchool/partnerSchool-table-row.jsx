@@ -34,6 +34,9 @@ export default function PartnerSchoolTableRow({
   loading,
   colSpan,
   handleEditClick,
+  page,
+  rowsPerPage,
+  index,
 }) {
   const { createdAt, name, email, phone, partner, _id, partner_code } = row;
   const dispatch = useDispatch();
@@ -84,6 +87,12 @@ export default function PartnerSchoolTableRow({
         <TableRow hover selected={selected}>
           <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -224,4 +233,7 @@ PartnerSchoolTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   handleEditClick: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
+  index: PropTypes.any,
 };

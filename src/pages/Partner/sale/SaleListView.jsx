@@ -78,6 +78,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
+    { id: '', label: 'Index' },
     { id: 'createDate', label: 'Date' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
@@ -381,8 +382,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row,index) => (
                     <SaleTableRow
+                    index={index} 
+                    page={table.page + 1}
+                    rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
