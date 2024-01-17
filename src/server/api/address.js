@@ -34,7 +34,7 @@ export const getAllDistrict = createAsyncThunk(
   async ({ page, search, limit, dispatch, stateId }) => {
     try {
       const response = await get(
-        `/district/all?state=${stateId && stateId}?page=${page && page}&search=${
+        `/district/all?state=${stateId && stateId}&page=${page && page}&search=${
           search && search
         }&limit=${limit && limit}`
       );

@@ -35,16 +35,16 @@ export default function NewPasswordView({ type }) {
   const { enqueueSnackbar } = useSnackbar();
 
   const NewPasswordSchema = Yup.object().shape({
-    password: Yup.string()
+    newPassword: Yup.string()
       .min(6, 'Password must be at least 6 characters')
       .required('Password is required'),
     confirmPassword: Yup.string()
       .required('Confirm password is required')
-      .oneOf([Yup.ref('password')], 'Passwords must match'),
+      .oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
 
   const defaultValues = {
-    password: '',
+    newPassword: '',
     confirmPassword: '',
   };
 
@@ -75,7 +75,7 @@ export default function NewPasswordView({ type }) {
   const renderForm = (
     <Stack spacing={3} alignItems="center">
       <RHFTextField
-        name="password"
+        name="newPassword"
         label="Password"
         type={password.value ? 'text' : 'password'}
         InputProps={{
