@@ -117,7 +117,13 @@ const Footer = () => {
               </Grid>
 
               {/* Quick Links */}
-              <Grid item xs={12} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
+              {/* <Stack
+                sx={{
+                  flexDirection: mdUp ? '' : 'row',
+                  justifyContent: mdUp ? '' : 'center',
+                }}
+              > */}
+              <Grid item xs={6} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
                 <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
@@ -154,7 +160,7 @@ const Footer = () => {
                   </List>
                 </ul>
               </Grid>
-              <Grid item xs={12} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
+              <Grid item xs={6} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
                 <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
@@ -186,7 +192,7 @@ const Footer = () => {
                   </List>
                 </ul>
               </Grid>
-
+              {/* </Stack> */}
               {/* Social Links */}
               <Grid item sx={{ marginTop: mdUp ? '3rem' : '0.5rem' }} xs={12} md={2}>
                 <Typography

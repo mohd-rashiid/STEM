@@ -11,8 +11,9 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, Stack } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
+import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
 
 import { useRouter } from 'src/routes/hooks';
@@ -24,6 +25,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteSale } from 'src/server/api/sale';
+import noImage from 'src/assets/other/noImage.png';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -41,7 +43,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { createdAt, title, description, updatedAt, partner, _id } = row;
+  const { createdAt, title, description, updatedAt, partner, images, _id } = row;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -94,11 +96,11 @@ export default function EarningTableRow({
           </TableCell>
         </TableRow>
       ) : (
-        <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+        <TableRow hover selected={selected} >
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
-          <TableCell>
+          </TableCell> */}
+          {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -109,8 +111,34 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
+          </TableCell> */}
+          <TableCell>
+            <Stack sx={{ width: '50px', height: '50px' }}>
+              {images.length > 0 ? (
+                <img
+                  src={images[0].url}
+                  alt={images[0].alt}
+                  style={{
+                    width: '50px',
+                    height: '50px',
+                    objectFit: 'cover',
+                    borderRadius: '8px',
+                  }}
+                />
+              ) : (
+                <img
+                  style={{
+                    width: '50px',
+                    height: '50px',
+                    objectFit: 'cover',
+                    borderRadius: '8px',
+                  }}
+                  src={noImage} // Replace with the path to your default image
+                  alt="default img"
+                />
+              )}
+            </Stack>
           </TableCell>
-
           <TableCell>
             <ListItemText
               primary={title}
@@ -149,7 +177,7 @@ export default function EarningTableRow({
             />
           </TableCell>
 
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(updatedAt)}
               secondary={fTime(updatedAt)}
@@ -160,8 +188,28 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
+          </TableCell> */}
+          <TableCell>
+            <Iconify
+              icon="solar:eye-bold"
+              // onClick={() => handleEditClick(row)}
+              sx={{ cursor: 'pointer' }}
+            />
           </TableCell>
           <TableCell>
+            <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="small"
+                startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
+                style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
+              >
+                Share
+              </Button>
+            </CopyToClipboard>
+          </TableCell>
+          {/* <TableCell>
             <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
               <Button
                 variant="outlined"
@@ -173,7 +221,8 @@ export default function EarningTableRow({
                 Share Course
               </Button>
             </CopyToClipboard>
-          </TableCell>
+          </TableCell> */}
+
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
               <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>

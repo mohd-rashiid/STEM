@@ -24,6 +24,7 @@ export default function SaleItemsListView() {
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <CustomBreadcrumbs
+        heading="Sale Item"
         links={[
           {
             name: 'Dashboard',

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
@@ -9,11 +9,13 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { frontEndUrl } from 'src/server/api/http';
 import { SeoIllustration } from 'src/assets/illustrations';
 
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
+import CourseListView from 'src/pages/Admin/SaleItems/CourseListView';
 
 export default function ShareLinkAllCourse() {
   const { partnerDetails } = useSelector((state) => ({
@@ -22,13 +24,14 @@ export default function ShareLinkAllCourse() {
     partnerDetails: state.partner.profile,
   }));
   const mdUp = useResponsive('up', 'md');
-
+  const location = useLocation();
   const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   // const SPACING = 3;
+  console.log(location);
   return (
     <>
       <Stack
@@ -60,7 +63,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
+                    text={`${frontEndUrl}${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
@@ -85,8 +88,9 @@ export default function ShareLinkAllCourse() {
           <EarnCourse />
         </Box>
       </Stack>
+
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
-        <AllCourseShare />
+        {location?.pathname === '/dashboard/sale-items' ? <CourseListView /> : <AllCourseShare />}
       </Stack>
     </>
   );

@@ -383,6 +383,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 <LoadingButton
                   sx={{
                     padding: '8px 25px',
+                    color: 'white',
                   }}
                   size="medium"
                   type="submit"

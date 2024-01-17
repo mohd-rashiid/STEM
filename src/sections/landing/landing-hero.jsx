@@ -106,6 +106,7 @@ export default function LandingHero() {
                 borderRadius: '100px',
                 padding: '7px 25px',
                 color: 'white',
+                textDecoration: 'none',
               }}
             >
               Log in

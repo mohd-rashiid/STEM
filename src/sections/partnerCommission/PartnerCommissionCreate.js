@@ -452,7 +452,7 @@ export default function CreatePartnerCommissionDialog({
           </Select>
         </FormControl>
       </Stack>
-      <Stack>
+      <Stack sx={{ marginBottom: '1rem' }}>
         <LoadingButton
           type="submit"
           variant="contained"

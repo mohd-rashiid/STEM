@@ -72,16 +72,17 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
+    { id: '', label: 'Index' },
     { id: 'createDate', label: 'Date' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'sale_status', label: 'Status' },
+    { id: 'status', label: 'Status' },
   ];
   if (partnerType === 'country_head') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
@@ -101,7 +102,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       search: searchText || '',
       limit: table.rowsPerPage,
       partner: partnerId || '',
-      sale_status: sort,
+      status: sort,
       type: saleType,
       partnerType: selectedPartnerType?.value,
       dispatch,
@@ -134,10 +135,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: saleList?.response?.total },
+    { value: '', label: 'All', color: 'default', count: saleList?.response?.total },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'processing',
+      label: 'Processing',
       color: 'info',
       count: saleList?.response?.count?.processing,
     },
@@ -147,12 +148,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       color: 'success',
       count: saleList?.response?.count?.approved,
     },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
+    {
+      value: 'rejected',
+      label: 'Rejected',
+      color: 'error',
+      count: 0,
+    },
   ];
 
   const handleDeleteRow = useCallback(
@@ -381,8 +382,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row, index) => (
                     <SaleTableRow
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -396,10 +400,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
                 <TableNoData notFound={notFound} />
               </Table>

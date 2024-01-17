@@ -25,11 +25,11 @@ export const createSale = createAsyncThunk(
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, limit, partner, sale_status, type, dispatch, partnerType }) => {
+  async ({ page, search, limit, partner, status, type, dispatch, partnerType }) => {
     try {
       const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner ?? ''}&sale_status=${sale_status || ''}&type=${type || ''}&partner_type=${
+      }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
         partnerType || ''
       }`;
 

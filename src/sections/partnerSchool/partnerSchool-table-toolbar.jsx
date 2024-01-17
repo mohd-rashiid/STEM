@@ -160,7 +160,7 @@ export default function PartnerSchoolTableToolbar({
               className="small-select"
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search School"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -170,9 +170,9 @@ export default function PartnerSchoolTableToolbar({
               }}
             />
 
-            <IconButton onClick={popover.onOpen}>
+            {/* <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+            </IconButton> */}
           </Stack>
         )}
       </Stack>

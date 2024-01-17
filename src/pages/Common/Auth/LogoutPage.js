@@ -11,7 +11,7 @@ import { useGetToken } from 'src/hooks/useHandleSessions';
 import { logoutApi } from 'src/server/api/auth';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-
+import { paths } from 'src/routes/routes/paths';
 // ----------------------------------------------------------------------
 
 const StyledContent = styled('div')(({ theme }) => ({
@@ -41,7 +41,7 @@ export default function LogoutPage() {
 
   useEffect(() => {
     if (isSuccess && !token) {
-      navigate('/');
+      navigate(paths.landing);
       sessionStorage.clear();
     }
   }, [isSuccess, token, navigate]);
