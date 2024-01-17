@@ -335,10 +335,10 @@ export default function PartneredSchools() {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
                 <TableNoData notFound={notFound} />
               </Table>

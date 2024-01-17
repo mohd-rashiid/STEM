@@ -335,7 +335,7 @@ export default function EarningListView() {
                     <EarningTableRow
                       key={row.id}
                       row={row}
-                      index={index} 
+                      index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}
                       selected={table?.selected?.includes(row.id)}
@@ -349,10 +349,10 @@ export default function EarningListView() {
                   ))}
                 </TableBody>
 
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
                 <TableNoData notFound={notFound} />
               </Table>

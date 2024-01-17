@@ -318,11 +318,11 @@ export default function PartneredSchools() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row,index) => (
+                  {(tableData || []).map((row, index) => (
                     <PartnerCommissionTableRow
                       // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
                       // setOpenCountryId={setOpenCountryId}
-                      index={index} 
+                      index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
@@ -338,10 +338,10 @@ export default function PartneredSchools() {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
                 <TableNoData notFound={notFound} />
               </Table>

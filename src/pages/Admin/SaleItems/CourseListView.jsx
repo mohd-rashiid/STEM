@@ -258,7 +258,7 @@ export default function CourseListView({ minimal }) {
               // }
             />
 
-            <TableBody>
+            <TableBody className="course-table">
               {(tableData || []).map((row) => (
                 <CourseTableRow
                   key={row.id}
@@ -273,10 +273,10 @@ export default function CourseListView({ minimal }) {
                 />
               ))}
             </TableBody>
-            <TableEmptyRows
+            {/* <TableEmptyRows
               height={denseHeight}
               emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-            />
+            /> */}
 
             <TableNoData notFound={notFound} />
           </Table>

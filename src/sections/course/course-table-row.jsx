@@ -96,7 +96,7 @@ export default function EarningTableRow({
           </TableCell>
         </TableRow>
       ) : (
-        <TableRow hover selected={selected}>
+        <TableRow hover selected={selected} >
           {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}

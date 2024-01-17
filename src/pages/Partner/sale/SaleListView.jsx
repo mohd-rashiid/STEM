@@ -382,11 +382,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row,index) => (
+                  {(tableData || []).map((row, index) => (
                     <SaleTableRow
-                    index={index} 
-                    page={table.page + 1}
-                    rowsPerPage={table.rowsPerPage}
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -400,10 +400,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
                 <TableNoData notFound={notFound} />
               </Table>
