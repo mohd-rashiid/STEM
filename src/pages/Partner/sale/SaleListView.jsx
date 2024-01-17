@@ -72,7 +72,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
@@ -81,7 +81,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: 'createDate', label: 'Date' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'sale_status', label: 'Status' },
+    { id: 'status', label: 'Status' },
   ];
   if (partnerType === 'country_head') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
@@ -101,7 +101,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       search: searchText || '',
       limit: table.rowsPerPage,
       partner: partnerId || '',
-      sale_status: sort,
+      status: sort,
       type: saleType,
       partnerType: selectedPartnerType?.value,
       dispatch,
@@ -134,10 +134,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: saleList?.response?.total },
+    { value: '', label: 'All', color: 'default', count: saleList?.response?.total },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'processing',
+      label: 'Processing',
       color: 'info',
       count: saleList?.response?.count?.processing,
     },
@@ -147,12 +147,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       color: 'success',
       count: saleList?.response?.count?.approved,
     },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
+    {
+      value: 'rejected',
+      label: 'Rejected',
+      color: 'error',
+      count: 0,
+    },
   ];
 
   const handleDeleteRow = useCallback(

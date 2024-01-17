@@ -9,6 +9,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { frontEndUrl } from 'src/server/api/http';
 import { SeoIllustration } from 'src/assets/illustrations';
 
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
@@ -60,7 +61,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
+                    text={`${frontEndUrl}${paths.auth.school_registration}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button

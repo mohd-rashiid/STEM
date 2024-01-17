@@ -64,7 +64,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
           </Grid>
           <Grid item sx={{ display: 'flex', flexDirection: 'column', marginLeft: '1rem' }}>
             {isUpdate?.sale_item?.course?.title ? (
-              <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+              <Typography sx={{ fontSize: '14px', fontWeight: '400', marginTop: '1rem' }}>
                 {isUpdate?.sale_item?.course?.title}
               </Typography>
             ) : null}

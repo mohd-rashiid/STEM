@@ -73,17 +73,16 @@ export default function SalesTableToolbar({
   const handleTextFieldChange = (event) => {
     setPartnerTypeSearchText(event.target.value);
   };
-
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: partnerTypeSearchText,
-      limit: 10,
-      dispatch,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
-
+    if (currentPartnerType === 'country_head') {
+      const credentials = {
+        page: 1,
+        search: partnerTypeSearchText,
+        limit: 10,
+      };
+      dispatch(getAllPartnerType(credentials));
+    }
+  }, [dispatch, currentPartnerType, partnerTypeSearchText])
   return (
     <>
       <Stack
@@ -199,9 +198,9 @@ export default function SalesTableToolbar({
               }}
             />
 
-            <IconButton onClick={popover.onOpen}>
+            {/* <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+            </IconButton> */}
           </Stack>
         )}
       </Stack>
