@@ -12,7 +12,7 @@ export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 
 
 const axios = axiosApi.create({
-  baseURL: PRO_BASE_URL,
+  baseURL: DEV_BASE_URL,
 });
 
 axios.interceptors.request.use(

@@ -62,8 +62,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    saleList: state.sale.sale,
+    saleList: state.sale.sale.response,
   }));
+  console.log(saleList?.response?.sales);
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');

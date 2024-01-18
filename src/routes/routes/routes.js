@@ -13,6 +13,9 @@ import LoginPartner from 'src/assets/other/LoginPartner.png';
 // const SplashScreen = lazy(() => import('src/components/loading-screen'));
 import { SplashScreen } from 'src/components/loading-screen';
 
+const AdminPartnerCommissionListView = lazy(
+  () => import('src/pages/Admin/partnerCommission/PartnerCommission-list')
+);
 const AuthGuard = lazy(() => import('src/auth/guard/auth-guard'));
 const AuthLayout = lazy(() => import('src/layouts/auth/authLayout'));
 const AuthRoleLayout = lazy(() => import('src/layouts/auth/setRole'));
@@ -254,7 +257,7 @@ const adminRoutes = [
   },
   {
     path: 'partner-commission',
-    element: <PartnerCommissionListView />,
+    element: <AdminPartnerCommissionListView />,
   },
   {
     path: 'earnings',

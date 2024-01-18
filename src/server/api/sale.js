@@ -35,7 +35,13 @@ export const getAllSale = createAsyncThunk(
 
       const URL_DROPDOWN = `/sale/admin/all`;
 
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(
+        `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
+          partnerType || ''
+        }`
+      );
       console.log(response);
       if (response) {
         return {

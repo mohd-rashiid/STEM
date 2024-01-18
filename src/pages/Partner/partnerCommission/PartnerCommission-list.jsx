@@ -15,6 +15,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -39,6 +40,7 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
+import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/PartnerCommission-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -52,7 +54,7 @@ export default function PartneredSchools() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  // const { role } = useGetRoles();
+  const { role } = useGetRoles();
 
   const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -91,11 +93,13 @@ export default function PartneredSchools() {
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'commission_percentage', label: 'Commission Percentage' },
     { id: 'type', label: 'Type ' },
-    { id: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  }
+  if (role === 'partner') {
+    TABLE_HEAD.push({ id: '' });
+  }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -185,6 +189,30 @@ export default function PartneredSchools() {
     }
     setOpenCreatePartnerCommissionDialog(true);
   };
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'Reset':
+        setSearchText();
+        setSortDate({
+          from: '',
+          to: '',
+        });
+
+        break;
+
+      default:
+        break;
+    }
+  };
   return (
     <>
       {openCreatePartnerCommissionDialog && (
@@ -259,7 +287,24 @@ export default function PartneredSchools() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
-
+          {!table?.dense && (
+            <PartnerCommissionFiltersResult
+              filters={[
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
