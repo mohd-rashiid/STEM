@@ -6,12 +6,13 @@ import { useNavigate } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import { Container, CircularProgress } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { logoutApi } from 'src/server/api/auth';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { paths } from 'src/routes/routes/paths';
 // ----------------------------------------------------------------------
 
 const StyledContent = styled('div')(({ theme }) => ({

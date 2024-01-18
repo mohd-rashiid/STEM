@@ -31,9 +31,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
   TableNoData,
-  TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -101,7 +99,7 @@ export default function EarningListView() {
 
   const dataInPage = [];
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
+  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 

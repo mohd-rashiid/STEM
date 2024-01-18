@@ -1,17 +1,17 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
+// import { useSnackbar } from 'notistack';
+import { useCallback } from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
+import { useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import { Box, Autocomplete } from '@mui/material';
+// import IconButton from '@mui/material/IconButton';
+// import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { getAllSchool } from 'src/server/api/school';
+// import { getAllSchool } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -23,18 +23,18 @@ export default function EarningsTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  dateFilter,
-  saleStatus,
-  setSaleStatus,
-  selectedSchool,
+  // dateFilter,
+  // saleStatus,
+  // setSaleStatus,
+  // selectedSchool,
   setSelectedSchool,
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-  const { sate, setSate } = dateFilter;
+  // const dispatch = useDispatch();
+  // const { enqueueSnackbar } = useSnackbar();
+  // const { sate, setSate } = dateFilter;
   // LabModel
-  const [searchValue, setSearchValue] = useState('');
+  // const [searchValue, setSearchValue] = useState('');
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -47,37 +47,32 @@ export default function EarningsTableToolbar({
 
     schoolList: state.school.school,
   }));
-
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedSchool(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-
-    // You can also call the existing onSearchProp if needed
-    // if (onSearchProp) {
-    //   onSearchProp(event);
-    // }
-  };
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValue,
-      limit: 10,
-      partner: '',
-      lab_model: '',
-      dispatch,
-    };
-    console.log('Credentials:', credentials);
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, searchValue]);
+  console.log(schoolList);
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // const handleAutocompleteChange = (_, newValue) => {
+  //   setSelectedSchool(newValue?.value || '');
+  // };
+  // const handleTextFieldChange = (event) => {
+  //   setSearchValue(event.target.value);
+  // };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchValue,
+  //     limit: 10,
+  //     partner: '',
+  //     lab_model: '',
+  //     dispatch,
+  //   };
+  //   console.log('Credentials:', credentials);
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, searchValue]);
 
   // const handleFilterService = useCallback(
   //   (event) => {
@@ -109,11 +104,11 @@ export default function EarningsTableToolbar({
   // const handleSaleStatusChange = (event) => {
   //   setSaleStatus(event.target.value);
   // };
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       <Stack
@@ -325,10 +320,10 @@ export default function EarningsTableToolbar({
 EarningsTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
-  dateFilter: PropTypes.object,
+  // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
+  // saleStatus: PropTypes.any,
+  // setSaleStatus: PropTypes.any,
   setSelectedSchool: PropTypes.any,
-  selectedSchool: PropTypes.any,
+  // selectedSchool: PropTypes.any,
 };

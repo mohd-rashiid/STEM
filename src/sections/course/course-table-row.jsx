@@ -1,28 +1,28 @@
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
+// import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
+// import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { CircularProgress, Stack } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
+import { Stack, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
+import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { fDate, fTime } from 'src/utils/format-time';
+// import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteSale } from 'src/server/api/sale';
 import noImage from 'src/assets/other/noImage.png';
@@ -43,13 +43,13 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { createdAt, title, description, updatedAt, partner, images, _id } = row;
-  const navigate = useNavigate();
+  const { title, description,  images, _id } = row;
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
+  const router = hooks.useRouter();
   const { enqueueSnackbar } = useSnackbar();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {

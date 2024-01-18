@@ -1,6 +1,6 @@
-import { Link, useLocation } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
+import { Link, useLocation } from 'react-router-dom';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import { Box, Grid, Stack, Button } from '@mui/material';
@@ -11,11 +11,11 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { frontEndUrl } from 'src/server/api/http';
 import { SeoIllustration } from 'src/assets/illustrations';
+import CourseListView from 'src/pages/Admin/SaleItems/CourseListView';
 
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
-import CourseListView from 'src/pages/Admin/SaleItems/CourseListView';
 
 export default function ShareLinkAllCourse() {
   const { partnerDetails } = useSelector((state) => ({
