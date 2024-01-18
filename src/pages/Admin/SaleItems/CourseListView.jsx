@@ -1,9 +1,8 @@
 import PropTypes from 'prop-types';
-import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { Box, Card } from '@mui/material';
+import { Card } from '@mui/material';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -26,12 +25,9 @@ import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
   TableNoData,
-  TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -107,7 +103,7 @@ export default function CourseListView({ minimal }) {
 
   const dataInPage = [];
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
+  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -141,9 +137,9 @@ export default function CourseListView({ minimal }) {
     },
     [router]
   );
-  const handleCopy = () => {
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <Card>
       {/* <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>

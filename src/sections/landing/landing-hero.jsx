@@ -4,9 +4,9 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { Fab, Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+import { Fab, Grid, Button, Container } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -18,7 +18,7 @@ import { bgGradient } from 'src/theme/css';
 import landingBg from 'src/assets/other/Landing.png';
 
 import Logo from 'src/components/logo';
-import { varFade, varBounce } from 'src/components/animate';
+import { varFade, varBounce, MotionContainer } from 'src/components/animate';
 
 // ----------------------------------------------------------------------
 
@@ -182,100 +182,115 @@ export default function LandingHero() {
       </Container> */}
       <Grid>
         <Stack>
-          <Box
-            sx={{
-              marginTop: '2.5rem',
-              // bottom: { md: 80 },
-              // position: { md: 'absolute' },
-              textAlign: { xs: 'center', md: 'center' },
-            }}
+          <Container
+            component={MotionContainer}
+            sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}
           >
-            <TextAnimate
-              text="STEM-XPERT"
-              sx={{ color: 'common.white', fontWeight: '500', fontSize: '58px' }}
-              variants={varFade().inRight}
-            />
-            <br />
+            <Box
+              sx={{
+                marginTop: '2.5rem',
+                // bottom: { md: 80 },
+                // position: { md: 'absolute' },
+                textAlign: { xs: 'center', md: 'center' },
+              }}
+            >
+              <TextAnimate
+                text="STEM-XPERT"
+                sx={{ color: 'common.white', fontWeight: '500', fontSize: '58px' }}
+                variants={varFade().inRight}
+              />
+              <br />
 
-            <Stack spacing={2} display="inline-flex" direction="row" sx={{ color: 'common.white' }}>
-              <TextAnimate sx={{ fontWeight: '500' }} text="to" />
-              <TextAnimate sx={{ fontWeight: '500' }} text="join" />
-              <TextAnimate sx={{ fontWeight: '500' }} text="our" />
-              <TextAnimate sx={{ fontWeight: '500' }} text="team" />
-            </Stack>
-          </Box>
+              <Stack
+                spacing={2}
+                display="inline-flex"
+                direction="row"
+                sx={{ color: 'common.white' }}
+              >
+                <TextAnimate sx={{ fontWeight: '500' }} text="to" />
+                <TextAnimate sx={{ fontWeight: '500' }} text="join" />
+                <TextAnimate sx={{ fontWeight: '500' }} text="our" />
+                <TextAnimate sx={{ fontWeight: '500' }} text="team" />
+              </Stack>
+            </Box>
+          </Container>
         </Stack>
       </Grid>
-      <Grid>
-        <Box>
-          <Stack
-            spacing={5}
-            alignItems={{ xs: 'center', md: 'center' }}
-            justifyContent="space-evenly"
-            direction={{ xs: 'column', md: 'row' }}
-            sx={{ mt: '4rem', color: 'common.white' }}
-          >
-            {REGISTER_DATA.map((contact) => (
-              <Stack key={contact.title} sx={{ maxWidth: 250 }}>
-                <m.div variants={varFade().in}>
-                  <Typography variant="h6" gutterBottom sx={{ fontWeight: '500' }}>
-                    {contact.title}
-                  </Typography>
-                </m.div>
+      <Container
+        component={MotionContainer}
+        sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around' }}
+      >
+        <Grid>
+          <Box>
+            <Stack
+              spacing={{ xs: 10, md: 35 }}
+              alignItems={{ xs: 'center', md: 'center' }}
+              justifyContent="space-evenly"
+              direction={{ xs: 'column', md: 'row' }}
+              sx={{ mt: '4rem', color: 'common.white' }}
+            >
+              {REGISTER_DATA.map((contact) => (
+                <Stack key={contact.title} sx={{ maxWidth: 250 }}>
+                  <m.div variants={varFade().in}>
+                    <Typography variant="h6" gutterBottom sx={{ fontWeight: '500' }}>
+                      {contact.title}
+                    </Typography>
+                  </m.div>
 
-                <m.div variants={varFade().inRight}>
-                  <Typography
-                    variant="body2"
-                    sx={{ opacity: 0.7, lineHeight: '26px', fontWeight: '400' }}
-                  >
-                    {contact.description}
-                  </Typography>
-                </m.div>
-                <Stack sx={{ flexDirection: 'row' }}>
-                  {contact?.buttons?.map((item, key) => (
-                    <m.div
-                      key={key}
-                      variants={varBounce().inLeft}
-                      transition={{
-                        mass: 400,
-                        stiffness: 400,
-                      }}
+                  <m.div variants={varFade().inRight}>
+                    <Typography
+                      variant="body2"
+                      sx={{ opacity: 0.7, lineHeight: '26px', fontWeight: '400' }}
                     >
-                      <Fab
-                        sx={{
-                          mt: 3,
-                          mr: 3,
-                          py: 1,
-                          px: 3,
-                          boxShadow: 'none',
-                          // second btn
-                          ...(key === 1 && {
-                            border: '1px solid rgba(255, 255, 255, 0.3)',
-                            backgroundColor: 'transparent',
-                            color: 'white',
-                            '&:hover': {
-                              backgroundColor: 'rgba(145, 158, 171, 0.08)',
-                            },
-                          }),
-                          ...(key === 0 && {
-                            backgroundColor: '#F49935',
-                            color: 'white',
-                          }),
+                      {contact.description}
+                    </Typography>
+                  </m.div>
+                  <Stack sx={{ flexDirection: 'row' }}>
+                    {contact?.buttons?.map((item, key) => (
+                      <m.div
+                        key={key}
+                        variants={varBounce().inLeft}
+                        transition={{
+                          mass: 400,
+                          stiffness: 400,
                         }}
-                        onClick={() => route.push(item.link)}
-                        color={item.theme}
-                        variant="extended"
                       >
-                        {item?.text}
-                      </Fab>
-                    </m.div>
-                  ))}
+                        <Fab
+                          sx={{
+                            mt: 3,
+                            mr: 3,
+                            py: 1,
+                            px: 3,
+                            boxShadow: 'none',
+                            // second btn
+                            ...(key === 1 && {
+                              border: '1px solid rgba(255, 255, 255, 0.3)',
+                              backgroundColor: 'transparent',
+                              color: 'white',
+                              '&:hover': {
+                                backgroundColor: 'rgba(145, 158, 171, 0.08)',
+                              },
+                            }),
+                            ...(key === 0 && {
+                              backgroundColor: '#F49935',
+                              color: 'white',
+                            }),
+                          }}
+                          onClick={() => route.push(item.link)}
+                          color={item.theme}
+                          variant="extended"
+                        >
+                          {item?.text}
+                        </Fab>
+                      </m.div>
+                    ))}
+                  </Stack>
                 </Stack>
-              </Stack>
-            ))}
-          </Stack>
-        </Box>
-      </Grid>
+              ))}
+            </Stack>
+          </Box>
+        </Grid>
+      </Container>
     </Box>
   );
 }

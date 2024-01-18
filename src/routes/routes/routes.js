@@ -3,32 +3,37 @@ import { Outlet, Navigate } from 'react-router-dom';
 
 import { paths } from 'src/routes/routes/paths';
 
-import AuthGuard from 'src/auth/guard/auth-guard';
 import roleBg from 'src/assets/other/set-role1.jpg';
-import AuthLayout from 'src/layouts/auth/authLayout';
 import SchoolBg from 'src/assets/other/schoolBg.png';
-import AuthRoleLayout from 'src/layouts/auth/setRole';
-// import partnerBg from 'src/assets/other/partner.jpg';
 import PartnerBg from 'src/assets/other/partnerBg.png';
-import LoginAdminPage from 'src/pages/Common/Auth/Login';
 import LoginAdmin from 'src/assets/other/LoginAdmin.png';
-import LogoutPage from 'src/pages/Common/Auth/LogoutPage';
-import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
-import ConfirmRole from 'src/pages/Common/Auth/ConfirmRole';
-import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
-import NewPasswordPage from 'src/pages/Common/Auth/NewPassword';
-import ForgotPasswordPage from 'src/pages/Common/Auth/ForgotPassword';
-import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
-import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
-import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
-import PartneredSchools from 'src/pages/Partner/partneredSchools/partner-school-list-view';
-import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView';
 
+// const SplashScreen = lazy(() => import('src/components/loading-screen'));
 import { SplashScreen } from 'src/components/loading-screen';
 
-import CreatePassword from 'src/sections/auth/new-password-view';
+const AuthGuard = lazy(() => import('src/auth/guard/auth-guard'));
+const AuthLayout = lazy(() => import('src/layouts/auth/authLayout'));
+const AuthRoleLayout = lazy(() => import('src/layouts/auth/setRole'));
+const LogoutPage = lazy(() => import('src/pages/Common/Auth/LogoutPage'));
+const SaleItemsListView = lazy(() => import('src/pages/Admin/SaleItems'));
+const LoginAdminPage = lazy(() => import('src/pages/Common/Auth/Login'));
+const ConfirmRole = lazy(() => import('src/pages/Common/Auth/ConfirmRole'));
+const RegisterLayout = lazy(() => import('src/layouts/auth/registorLayout'));
+
+const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
+const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
+const AuthModernCompactLayout = lazy(() => import('src/layouts/auth/modern-compact'));
+const PartnerSaleListView = lazy(() => import('src/pages/Partner/sale/SaleListView'));
+const PartnerTypePartnerView = lazy(() => import('src/pages/Partner/partnerType/PartnerTypePage'));
+const PartneredSchools = lazy(
+  () => import('src/pages/Partner/partneredSchools/partner-school-list-view')
+);
+const PartneredSchoolsDetailsPage = lazy(
+  () => import('src/pages/Partner/partneredSchools/partnerSchoolView')
+);
+const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
 const PartnerRegistration = lazy(
   () => import('src/pages/Partner/partner-list/PartnerRegistration')
