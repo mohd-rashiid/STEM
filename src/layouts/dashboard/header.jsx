@@ -1,10 +1,14 @@
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
+import { Container } from '@mui/material';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
+import WbSunnyIcon from '@mui/icons-material/WbSunny';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -14,17 +18,19 @@ import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo';
 import SvgColor from 'src/components/svg-color';
 import { useSettingsContext } from 'src/components/settings';
+import { varBounce, MotionContainer } from 'src/components/animate';
 
 import Searchbar from '../common/searchbar';
 import { NAV, HEADER } from '../config-layout';
 import AccountPopover from '../common/account-popover';
-
 // ----------------------------------------------------------------------
 
 export default function Header({ onOpenNav }) {
   const theme = useTheme();
 
   const settings = useSettingsContext();
+
+  console.log(settings);
 
   const isNavHorizontal = settings.themeLayout === 'horizontal';
 
@@ -35,6 +41,10 @@ export default function Header({ onOpenNav }) {
   const offset = useOffSetTop(HEADER.H_DESKTOP);
 
   const offsetTop = offset && !isNavHorizontal;
+
+  const changeTheme = (currentTheme) => {
+    settings.onUpdate('themeMode', currentTheme);
+  };
 
   const renderContent = (
     <>
@@ -62,6 +72,29 @@ export default function Header({ onOpenNav }) {
         {/* <ContactsPopover /> */}
 
         {/* <SettingsButton /> */}
+        <Stack>
+          <Container
+            component={MotionContainer}
+            className="padding-0-container"
+            sx={{ m: 0, p: 0 }}
+          >
+            <Stack flexDirection="row" alignItems="center">
+              {settings?.themeMode === 'dark' ? (
+                <m.div
+                  variants={varBounce().inDown}
+                  transition={{
+                    mass: 400,
+                    stiffness: 400,
+                  }}
+                >
+                  <WbSunnyIcon sx={{ cursor: 'pointer' }} onClick={() => changeTheme('light')} />
+                </m.div>
+              ) : (
+                <DarkModeIcon sx={{ cursor: 'pointer' }} onClick={() => changeTheme('dark')} />
+              )}
+            </Stack>
+          </Container>
+        </Stack>
 
         <AccountPopover />
       </Stack>
