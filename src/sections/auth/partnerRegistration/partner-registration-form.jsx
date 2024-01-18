@@ -206,6 +206,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
     })),
   ];
 
+  const [terms, setTerms] = useState(false);
+
   const renderProfile = (
     <>
       {/* {mdUp && (
@@ -346,56 +348,59 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
           <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-            <Autocomplete
-              id="state-select-demo"
-              sx={{ width: '50%' }}
-              options={optionState}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeState}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="State"
-                  onChange={handleTextFieldChangeState}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '50%' }}
-              options={optionDistrict}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeDistrict}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="District"
-                  onChange={handleTextFieldChangeDistrict}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
+            {selectedCountry && (
+              <Autocomplete
+                id="state-select-demo"
+                sx={{ width: '50%' }}
+                options={optionState}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeState}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="State"
+                    onChange={handleTextFieldChangeState}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
+            )}
+            {selectedState && (
+              <Autocomplete
+                id="district-select-demo"
+                sx={{ width: '50%' }}
+                options={optionDistrict}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+                onChange={handleAutocompleteChangeDistrict}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="District"
+                    onChange={handleTextFieldChangeDistrict}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
+            )}
           </Stack>
 
           {/* <Stack spacing={1.5}>
@@ -409,7 +414,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
             sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
           >
             <FormControlLabel
-              control={<Checkbox defaultChecked />}
+              control={
+                <Checkbox
+                  defaultChecked
+                  checked={terms}
+                  onChange={(e) => setTerms(e.target.checked)}
+                />
+              }
               label="Agree to terms and conditions"
               sx={{ flexGrow: 1, pl: 3 }}
             />
@@ -428,6 +439,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   fontSize: mdUp ? '16px' : '12px',
                   color: 'white',
                 }}
+                disabled={!terms}
               >
                 Register
               </LoadingButton>
