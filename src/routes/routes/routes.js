@@ -3,20 +3,25 @@ import { Outlet, Navigate } from 'react-router-dom';
 
 import { paths } from 'src/routes/routes/paths';
 
+import roleBg from 'src/assets/other/set-role1.jpg';
+import SchoolBg from 'src/assets/other/schoolBg.png';
+import PartnerBg from 'src/assets/other/partnerBg.png';
+import LoginAdmin from 'src/assets/other/LoginAdmin.png';
+import LoginSchool from 'src/assets/other/LoginSchool.png';
+import LoginPartner from 'src/assets/other/LoginPartner.png';
+
+// const SplashScreen = lazy(() => import('src/components/loading-screen'));
+import { SplashScreen } from 'src/components/loading-screen';
+
 const AuthGuard = lazy(() => import('src/auth/guard/auth-guard'));
-const roleBg = lazy(() => import('src/assets/other/set-role1.jpg'));
 const AuthLayout = lazy(() => import('src/layouts/auth/authLayout'));
-const SchoolBg = lazy(() => import('src/assets/other/schoolBg.png'));
 const AuthRoleLayout = lazy(() => import('src/layouts/auth/setRole'));
-const PartnerBg = lazy(() => import('src/assets/other/partnerBg.png'));
-const LoginAdminPage = lazy(() => import('src/pages/Common/Auth/Login'));
-const LoginAdmin = lazy(() => import('src/assets/other/LoginAdmin.png'));
 const LogoutPage = lazy(() => import('src/pages/Common/Auth/LogoutPage'));
 const SaleItemsListView = lazy(() => import('src/pages/Admin/SaleItems'));
-const LoginSchool = lazy(() => import('src/assets/other/LoginSchool.png'));
+const LoginAdminPage = lazy(() => import('src/pages/Common/Auth/Login'));
 const ConfirmRole = lazy(() => import('src/pages/Common/Auth/ConfirmRole'));
 const RegisterLayout = lazy(() => import('src/layouts/auth/registorLayout'));
-const LoginPartner = lazy(() => import('src/assets/other/LoginPartner.png'));
+
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
 const AuthModernCompactLayout = lazy(() => import('src/layouts/auth/modern-compact'));
@@ -28,7 +33,6 @@ const PartneredSchools = lazy(
 const PartneredSchoolsDetailsPage = lazy(
   () => import('src/pages/Partner/partneredSchools/partnerSchoolView')
 );
-const SplashScreen = lazy(() => import('src/components/loading-screen'));
 const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
 const PartnerRegistration = lazy(
