@@ -132,7 +132,6 @@ export function useNavData() {
 
   const type = partnerType || profile?.type;
 
-  console.log(type);
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
       switch (role) {

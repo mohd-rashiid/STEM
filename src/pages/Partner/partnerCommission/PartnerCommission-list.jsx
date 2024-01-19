@@ -22,6 +22,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -41,7 +42,8 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/PartnerCommission-table-filters-result';
+import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
+
 
 // ----------------------------------------------------------------------
 
@@ -55,13 +57,15 @@ export default function PartneredCommission() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('');
+  
   const { role } = useGetRoles();
-
   const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
-  console.log(partnerCommissionList);
+  console.log(partnerCommissionList?.response?.count);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -82,7 +86,8 @@ export default function PartneredCommission() {
   //   from: '',
   //   to: '',
   // });
-  const [type, setType] = useState('all');
+  const [type, setType] = useState('');
+  const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
@@ -105,8 +110,10 @@ export default function PartneredCommission() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      date: sortDate,
+      sort,
       limit: table.rowsPerPage,
+      partnerType: selectedPartnerType?.value,
+      country: selectedCountry?.value,
       // partner: '',
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
@@ -115,7 +122,17 @@ export default function PartneredCommission() {
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
-  }, [dispatch, searchText, type, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    sort,
+    searchText,
+    type,
+    table.page,
+    table.rowsPerPage,
+    selectedPartnerType?.value,
+    selectedCountry?.value,
+  ]);
+
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
@@ -132,32 +149,41 @@ export default function PartneredCommission() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
+    {
+      value: 'all',
+      label: 'All',
+      color: 'default',
+      count: partnerCommissionList?.total,
+    },
+
     {
       value: 'school',
       label: 'School',
       color: 'info',
-      count: 10,
+      count: partnerCommissionList?.response?.count?.totalSchoolCount,
+
     },
     {
       value: 'course',
       label: 'Course',
       color: 'success',
-      count: 0,
+      count: partnerCommissionList?.response?.count?.totalCourseCount,
     },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: 0,
-    // },
+    {
+      value: 'product',
+      label: 'Product',
+      color: 'info',
+      count: partnerCommissionList?.response?.count?.totalProductCount,
+    },
+
     {
       value: 'other',
       label: 'Other',
       color: 'error',
-      count: 0,
+      count: partnerCommissionList?.response?.count?.totalOtherCount,
     },
   ];
+  console.log(partnerCommissionList?.response?.count?.totalProductCount);
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -190,23 +216,19 @@ export default function PartneredCommission() {
     }
     setOpenCreatePartnerCommissionDialog(true);
   };
-  const handleFilters = (type) => {
-    switch (type) {
-      case 'Date':
-        setSortDate({
-          from: '',
-          to: '',
-        });
+  const handleFilters = (Type) => {
+    switch (Type) {
+      case 'Status':
+        setSort('all');
+
         break;
       case 'Search':
         setSearchText();
         break;
       case 'Reset':
         setSearchText();
-        setSortDate({
-          from: '',
-          to: '',
-        });
+        setSort('all');
+
 
         break;
 
@@ -253,8 +275,8 @@ export default function PartneredCommission() {
 
         <Card>
           <Tabs
-            value={type}
-            onChange={(e, newValue) => setType(newValue)}
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
             sx={{
               px: 2.5,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -284,13 +306,24 @@ export default function PartneredCommission() {
             // dateError={dateError}
             // dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedCountry={setSelectedCountry}
           />
           {!table?.dense && (
-            <PartnerCommissionFiltersResult
+            <PartnerCommissionTableFiltersResult
               filters={[
                 {
-                  title: 'Date',
-                  value: sortDate,
+                  title: 'Status',
+                  value: sort,
+                },
+                {
+                  title: 'Country',
+                  value: selectedCountry?.label,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
+
                 },
                 {
                   title: 'Search',

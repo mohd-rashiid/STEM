@@ -228,7 +228,7 @@ export default function EarningListView() {
                       {tab.count}
                     </Label>
                   }
-                />
+                /> 
               ))}
             </Tabs>
 
