@@ -1,3 +1,4 @@
+import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -8,6 +9,7 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -16,10 +18,9 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { isAfter } from 'src/utils/format-time';
-
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -39,6 +40,7 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
+import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -47,18 +49,19 @@ import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partne
 export default function PartneredCommission() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
+  const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   // const { role } = useGetRoles();
-
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('');
   const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
-  console.log(partnerCommissionList);
+  console.log(partnerCommissionList?.response?.count);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -75,12 +78,12 @@ export default function PartneredCommission() {
   const [openCreatePartnerCommissionDialog, setOpenCreatePartnerCommissionDialog] = useState(false);
   const [openCountryId, setOpenCountryId] = useState({});
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const [sort] = useState('all');
-
+  // const [sortDate, setSortDate] = useState({
+  //   from: '',
+  //   to: '',
+  // });
+  const [type, setType] = useState('');
+  const [sort, setSort] = useState('all');
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
   console.log(totalPage);
@@ -100,25 +103,35 @@ export default function PartneredCommission() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      date: sortDate,
+      sort,
       limit: table.rowsPerPage,
+      partnerType: selectedPartnerType?.value,
+      country: selectedCountry?.value,
       // partner: '',
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
       // sale_status: sort,
-      // sort,
+      // date: sortDate,
+      type,
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    sort,
+    searchText,
+    type,
+    table.page,
+    table.rowsPerPage,
+    selectedPartnerType?.value,
+    selectedCountry?.value,
+  ]);
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
   }, [partnerCommissionList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
+  // const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
 
@@ -128,36 +141,44 @@ export default function PartneredCommission() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   { value: 'all', label: 'All', color: 'default', count: 0 },
-  //   {
-  //     value: 'pending',
-  //     label: 'Pending',
-  //     color: 'info',
-  //     count: 0,
-  //   },
-  //   {
-  //     value: 'approved',
-  //     label: 'Approved',
-  //     color: 'success',
-  //     count: 0,
-  //   },
-  //   // {
-  //   //   value: 'rejected',
-  //   //   label: 'Rejected',
-  //   //   color: 'error',
-  //   //   count: 0,
-  //   // },
-  // ];
-
+  const TABS = [
+    {
+      value: 'all',
+      label: 'All',
+      color: 'default',
+      count: partnerCommissionList?.total,
+    },
+    {
+      value: 'school',
+      label: 'School',
+      color: 'info',
+      count: partnerCommissionList?.response?.count?.totalSchoolCount,
+    },
+    {
+      value: 'course',
+      label: 'Course',
+      color: 'success',
+      count: partnerCommissionList?.response?.count?.totalCourseCount,
+    },
+    {
+      value: 'product',
+      label: 'Product',
+      color: 'info',
+      count: partnerCommissionList?.response?.count?.totalProductCount,
+    },
+    {
+      value: 'other',
+      label: 'Other',
+      color: 'error',
+      count: partnerCommissionList?.response?.count?.totalOtherCount,
+    },
+  ];
+  console.log(partnerCommissionList?.response?.count?.totalProductCount);
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
-
       enqueueSnackbar('Delete success!');
-
       setTableData(deleteRow);
-
       table.onUpdatePageDeleteRow(dataInPage?.length);
     },
     [dataInPage?.length, enqueueSnackbar, table, tableData]
@@ -179,11 +200,29 @@ export default function PartneredCommission() {
     [router]
   );
   const handleEditClick = (row) => {
-    // console.log(row);
     if (row) {
       setOpenCountryId(row);
     }
     setOpenCreatePartnerCommissionDialog(true);
+  };
+  const handleFilters = (Type) => {
+    switch (Type) {
+      case 'Status':
+        setSort('all');
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'Reset':
+        setSearchText();
+
+        setSort('all');
+
+        break;
+
+      default:
+        break;
+    }
   };
   return (
     <>
@@ -197,7 +236,7 @@ export default function PartneredCommission() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          // heading="List"
+          heading="Commission"
           links={[
             {
               name: 'Dashboard',
@@ -205,7 +244,7 @@ export default function PartneredCommission() {
             },
 
             {
-              name: ' Partner Commission',
+              name: 'Partner Commission',
             },
           ]}
           // action={
@@ -224,6 +263,28 @@ export default function PartneredCommission() {
 
         <Card>
           {/* <Tabs
+            value={type}
+            onChange={(e, newValue) => setType(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label variant="soft" color={tab.color}>
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs> */}
+          <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -243,23 +304,49 @@ export default function PartneredCommission() {
                     color={tab.color}
                   >
                     {tab.count}
-                  </Label> 
+                  </Label>
                 }
               />
             ))}
-          </Tabs> */}
-
+          </Tabs>
           <PartnerCommissionTableToolbar
-            filters={sort}
+            filters={type}
             isSearchAvailable
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+            // dateError={dateError}
+            // dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedCountry={setSelectedCountry}
           />
-
+          {!table?.dense && (
+            <PartnerCommissionTableFiltersResult
+              filters={[
+                {
+                  title: 'Status',
+                  value: sort,
+                },
+                {
+                  title: 'Country',
+                  value: selectedCountry?.label,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}

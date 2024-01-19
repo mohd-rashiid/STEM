@@ -27,12 +27,14 @@ export const createPartnerCommission = createAsyncThunk(
 
 export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
-  async ({ page, search,date, limit, dispatch }) => {
+  async ({ page, search, sort, limit, partnerType, country, dispatch, type }) => {
     try {
       const response = await get(
         `/partner-commission/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&dateFrom=${date.from}&dateTo=${date.to}`
+        }&type=${type && type}&partner_type=${partnerType || ''}&country=${country || ''}&sort=${
+          sort && sort
+        }`
       );
       console.log(response);
       if (response) {
@@ -104,7 +106,6 @@ export const deletePartnerCommission = createAsyncThunk(
     try {
       const response = await del(`/partner-commission/admin/${partnerCommissionId}/`);
       if (response) {
-        // handleCloseDeleteDialog();
         dispatch(
           activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
         );

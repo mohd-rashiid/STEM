@@ -126,6 +126,7 @@ export function useNavData() {
   const { role } = useGetRoles();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
+  console.log(partnerType);
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
       switch (role) {
