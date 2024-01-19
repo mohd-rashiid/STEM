@@ -5,7 +5,10 @@ import { useDispatch, useSelector } from 'react-redux';
 // @mui
 import { Container } from '@mui/material';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getPartnerProfile } from 'src/server/api/partner';
 import {
   getDashboardData,
   getPartnerSalesChartData,
@@ -29,6 +32,8 @@ export default function DashboardPartnerApp() {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const [selectedYear, setSelectedYear] = useState('2023');
+  const { role } = useGetRoles();
+
   const { dashLoading } = useSelector((state) => ({
     dashLoading: state.dashboard.loading,
   }));
@@ -37,16 +42,29 @@ export default function DashboardPartnerApp() {
     const credentials = {
       enqueueSnackbar,
     };
+    dispatch(getDashboardData(credentials));
+  }, [dispatch, enqueueSnackbar]);
+
+  useEffect(() => {
     const credentialsYear = {
       enqueueSnackbar,
       year: selectedYear,
     };
-    dispatch(getDashboardData(credentials));
+
     dispatch(getPartnerEarningChartData(credentialsYear));
     dispatch(getPartnerSalesChartData(credentialsYear));
   }, [dispatch, enqueueSnackbar, selectedYear]);
 
   const settings = useSettingsContext();
+
+  useEffect(() => {
+    const credentials = {
+      enqueueSnackbar,
+    };
+    if (role === 'partner') {
+      dispatch(getPartnerProfile(credentials));
+    }
+  }, [dispatch, enqueueSnackbar, role]);
 
   return (
     <>

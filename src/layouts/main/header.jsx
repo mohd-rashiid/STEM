@@ -72,7 +72,7 @@ export default function Header() {
                 sx={{ ml: 1 }}
               >
                 <Label color="info" sx={{ textTransform: 'unset', height: 22, px: 0.5 }}>
-                  v1.2.0
+                  v1.3.0
                 </Label>
               </Link>
             }

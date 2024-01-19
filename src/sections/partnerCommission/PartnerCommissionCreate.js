@@ -375,7 +375,6 @@ export default function CreatePartnerCommissionDialog({
           options={optionCountry}
           autoHighlight
           getOptionLabel={(option) => option.label}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           defaultValue={defaultCountry}
           isOptionEqualToValue={(option, value) => option.value === value.value}
           onChange={handleAutocompleteChange}
@@ -391,7 +390,7 @@ export default function CreatePartnerCommissionDialog({
               onChange={handleTextFieldChange}
               inputProps={{
                 ...params.inputProps,
-                autoComplete: 'new-password', // disable autocomplete and autofill
+                autoComplete: 'new-password',
               }}
             />
           )}
@@ -406,7 +405,6 @@ export default function CreatePartnerCommissionDialog({
           getOptionLabel={(option) => option.label}
           defaultValue={defaultPartnertype}
           isOptionEqualToValue={(option, value) => option.value === value.value}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangePartnerType}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -434,14 +432,7 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
-        <FormControl
-          required
-          name="type"
-          // sx={{
-          //   flexShrink: 0,
-          //   width: { xs: 1, md: '100%'},
-          // }}
-        >
+        <FormControl required name="type">
           <InputLabel sx={{ backgroundColor: 'white' }}>Partner Commission Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
