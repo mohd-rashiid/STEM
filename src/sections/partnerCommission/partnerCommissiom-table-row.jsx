@@ -146,21 +146,23 @@ export default function PartnerCommissionTableRow({
               {type}
             </Typography>
           </TableCell>
-          <TableCell align="left">
-            <Iconify
-              icon="solar:pen-bold"
-              style={{ cursor: 'pointer', marginRight: '8px' }}
-              onClick={() => handleEditClick(row)}
-            />
-            <Iconify
-              icon="solar:trash-bin-trash-bold"
-              style={{ cursor: 'pointer' }}
-              onClick={() => {
-                confirm.onTrue();
-                popover.onClose();
-              }}
-            />
-          </TableCell>
+          {role === 'partner' && (
+            <TableCell align="left">
+              <Iconify
+                icon="solar:pen-bold"
+                style={{ cursor: 'pointer', marginRight: '8px' }}
+                onClick={() => handleEditClick(row)}
+              />
+              <Iconify
+                icon="solar:trash-bin-trash-bold"
+                style={{ cursor: 'pointer' }}
+                onClick={() => {
+                  confirm.onTrue();
+                  popover.onClose();
+                }}
+              />
+            </TableCell>
+          )}
           {role === 'super_admin' && (
             <>
               <TableCell align="left">
@@ -197,7 +199,7 @@ export default function PartnerCommissionTableRow({
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon="solar:pen-bold" />
+          <Iconify icon="solar:pen-bold" onClick={() => handleEditClick(row)} />
           Edit
         </MenuItem>
 
