@@ -19,8 +19,10 @@ export const useSetRole = (role, name) => {
 
   const encryptedRole = useEncryptData(currentRole);
 
-  sessionStorage.setItem('currentRole', encryptedRole);
-  sessionStorage.setItem('user', name);
+  if (currentRole) {
+    sessionStorage.setItem('currentRole', encryptedRole);
+    sessionStorage.setItem('user', name);
+  }
 };
 
 export const useGetUser = () => {

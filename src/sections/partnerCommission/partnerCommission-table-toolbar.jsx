@@ -24,6 +24,7 @@ export default function PartnerCommissionTableToolbar({
   isSearchAvailable,
   setSelectedPartnerType,
   setSelectedCountry,
+
   // dateFilter,
 }) {
   const popover = usePopover();
@@ -37,6 +38,7 @@ export default function PartnerCommissionTableToolbar({
     partnerType: state.partnerType.partnerType,
     countryList: state.country.country,
   }));
+
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);

@@ -7,6 +7,7 @@ import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
+import { Label } from '@mui/icons-material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import { Tab, Tabs, alpha } from '@mui/material';
@@ -17,6 +18,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -42,6 +44,7 @@ import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/Partne
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
 import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
 
+
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -54,9 +57,10 @@ export default function PartneredCommission() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  // const { role } = useGetRoles();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
+  
+  const { role } = useGetRoles();
   const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
@@ -84,6 +88,7 @@ export default function PartneredCommission() {
   // });
   const [type, setType] = useState('');
   const [sort, setSort] = useState('all');
+
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
   console.log(totalPage);
@@ -94,11 +99,13 @@ export default function PartneredCommission() {
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'type', label: 'Type ' },
-    { id: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  }
+  if (role === 'partner') {
+    TABLE_HEAD.push({ id: '' });
+  }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -111,7 +118,6 @@ export default function PartneredCommission() {
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
       // sale_status: sort,
-      // date: sortDate,
       type,
       dispatch,
     };
@@ -126,6 +132,7 @@ export default function PartneredCommission() {
     selectedPartnerType?.value,
     selectedCountry?.value,
   ]);
+
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
@@ -148,11 +155,13 @@ export default function PartneredCommission() {
       color: 'default',
       count: partnerCommissionList?.total,
     },
+
     {
       value: 'school',
       label: 'School',
       color: 'info',
       count: partnerCommissionList?.response?.count?.totalSchoolCount,
+
     },
     {
       value: 'course',
@@ -166,6 +175,7 @@ export default function PartneredCommission() {
       color: 'info',
       count: partnerCommissionList?.response?.count?.totalProductCount,
     },
+
     {
       value: 'other',
       label: 'Other',
@@ -174,6 +184,7 @@ export default function PartneredCommission() {
     },
   ];
   console.log(partnerCommissionList?.response?.count?.totalProductCount);
+
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
@@ -209,14 +220,15 @@ export default function PartneredCommission() {
     switch (Type) {
       case 'Status':
         setSort('all');
+
         break;
       case 'Search':
         setSearchText();
         break;
       case 'Reset':
         setSearchText();
-
         setSort('all');
+
 
         break;
 
@@ -262,9 +274,9 @@ export default function PartneredCommission() {
         />
 
         <Card>
-          {/* <Tabs
-            value={type}
-            onChange={(e, newValue) => setType(newValue)}
+          <Tabs
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
             sx={{
               px: 2.5,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -283,32 +295,8 @@ export default function PartneredCommission() {
                 }
               />
             ))}
-          </Tabs> */}
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
           </Tabs>
+
           <PartnerCommissionTableToolbar
             filters={type}
             isSearchAvailable
@@ -335,6 +323,7 @@ export default function PartneredCommission() {
                 {
                   title: 'Partner Type',
                   value: selectedPartnerType?.label,
+
                 },
                 {
                   title: 'Search',

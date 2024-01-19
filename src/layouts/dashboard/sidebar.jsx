@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
@@ -125,15 +126,19 @@ const schoolSideBarData = [
 export function useNavData() {
   const { role } = useGetRoles();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  const { profile } = useSelector((state) => ({
+    profile: state.partner.profile,
+  }));
 
-  console.log(partnerType);
+  const type = partnerType || profile?.type;
+
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
       switch (role) {
         case 'super_admin':
           return adminSideBarData;
         case 'partner':
-          switch (partnerType) {
+          switch (type) {
             case 'country_head':
               return [
                 ...partnerSideBarData,
@@ -179,7 +184,7 @@ export function useNavData() {
     };
 
     return handleSideBarDataWithRole();
-  }, [role, partnerType]);
+  }, [role, type]);
 
   return data;
 }
