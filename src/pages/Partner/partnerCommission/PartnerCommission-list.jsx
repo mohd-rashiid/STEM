@@ -22,7 +22,6 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -44,7 +43,6 @@ import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/Partne
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
 import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
 
-
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -59,13 +57,12 @@ export default function PartneredCommission() {
   const confirm = useBoolean();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
-  
+
   const { role } = useGetRoles();
   const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
-  console.log(partnerCommissionList?.response?.count);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -86,7 +83,7 @@ export default function PartneredCommission() {
   //   from: '',
   //   to: '',
   // });
-  const [type, setType] = useState('');
+  const [type] = useState('');
   const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
@@ -133,7 +130,6 @@ export default function PartneredCommission() {
     selectedCountry?.value,
   ]);
 
-
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
   }, [partnerCommissionList]);
@@ -161,7 +157,6 @@ export default function PartneredCommission() {
       label: 'School',
       color: 'info',
       count: partnerCommissionList?.response?.count?.totalSchoolCount,
-
     },
     {
       value: 'course',
@@ -228,7 +223,6 @@ export default function PartneredCommission() {
       case 'Reset':
         setSearchText();
         setSort('all');
-
 
         break;
 
@@ -323,7 +317,6 @@ export default function PartneredCommission() {
                 {
                   title: 'Partner Type',
                   value: selectedPartnerType?.label,
-
                 },
                 {
                   title: 'Search',

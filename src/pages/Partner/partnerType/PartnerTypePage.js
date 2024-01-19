@@ -240,16 +240,7 @@ export default function PartnerTypePartnerView() {
                   />
                   <TableBody>
                     {partnerTypesList?.partnerTypes?.map((item, key) => {
-                      const {
-                        _id,
-                        title,
-                        description,
-                        head_partner_type,
-                        type,
-                        country,
-                        priority,
-                        createdAt,
-                      } = item;
+                      const { _id, title, head_partner_type, country, priority, createdAt } = item;
                       const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
                       return (
                         <TableRow

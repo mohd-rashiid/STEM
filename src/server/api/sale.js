@@ -25,15 +25,15 @@ export const createSale = createAsyncThunk(
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search,date, limit, partner, status, type, dispatch, partnerType }) => {
+  async ({ page, search, date, limit, partner, status, type, dispatch, partnerType }) => {
     try {
-      const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
-        partnerType || ''
-      }&dateFrom=${date.from}&dateTo=${date.to}`;
+      // const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
+      //   limit && limit
+      // }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
+      //   partnerType || ''
+      // }&dateFrom=${date.from}&dateTo=${date.to}`;
 
-      const URL_DROPDOWN = `/sale/admin/all`;
+      // const URL_DROPDOWN = `/sale/admin/all`;
 
       const response = await get(
         `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
@@ -42,13 +42,9 @@ export const getAllSale = createAsyncThunk(
           partnerType || ''
         }`
       );
-      console.log(response);
       if (response) {
         return {
           response,
-          // sales: response?.sales,
-          // total: response?.total,
-          // page: response?.page,
         };
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

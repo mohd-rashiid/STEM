@@ -8,7 +8,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Radio from '@mui/material/Radio';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
@@ -264,7 +263,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
               options={PARTNER_TYPE_OPTIONS}
             />
           </Stack>
-
 
           <Stack spacing={1.5}>
             <RHFTextField
