@@ -38,7 +38,7 @@ export default function PartnerCommissionTableRow({
   page,
   rowsPerPage,
 }) {
-  const { createdAt, country, partner_type, commission_percentage, partner, _id, type } = row;
+  const { createdAt, country, partner_type, direct_commission, partner, _id, type } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -140,27 +140,31 @@ export default function PartnerCommissionTableRow({
             </Label>
           </TableCell> */}
           <TableCell>{partner_type?.title}</TableCell>
-          <TableCell>{commission_percentage}</TableCell>
+          <TableCell sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Typography variant="caption">{direct_commission}</Typography>
+          </TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {type}
             </Typography>
           </TableCell>
-          <TableCell align="left">
-            <Iconify
-              icon="solar:pen-bold"
-              style={{ cursor: 'pointer', marginRight: '8px' }}
-              onClick={() => handleEditClick(row)}
-            />
-            <Iconify
-              icon="solar:trash-bin-trash-bold"
-              style={{ cursor: 'pointer' }}
-              onClick={() => {
-                confirm.onTrue();
-                popover.onClose();
-              }}
-            />
-          </TableCell>
+          {role === 'partner' && (
+            <TableCell align="left">
+              <Iconify
+                icon="solar:pen-bold"
+                style={{ cursor: 'pointer', marginRight: '8px' }}
+                onClick={() => handleEditClick(row)}
+              />
+              <Iconify
+                icon="solar:trash-bin-trash-bold"
+                style={{ cursor: 'pointer' }}
+                onClick={() => {
+                  confirm.onTrue();
+                  popover.onClose();
+                }}
+              />
+            </TableCell>
+          )}
           {role === 'super_admin' && (
             <>
               <TableCell align="left">
@@ -197,7 +201,7 @@ export default function PartnerCommissionTableRow({
         </MenuItem>
 
         <MenuItem>
-          <Iconify icon="solar:pen-bold" />
+          <Iconify icon="solar:pen-bold" onClick={() => handleEditClick(row)} />
           Edit
         </MenuItem>
 

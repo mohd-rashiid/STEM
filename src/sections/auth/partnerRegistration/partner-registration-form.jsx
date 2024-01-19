@@ -248,7 +248,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
           <Stack spacing={1.5}>
             <RHFTextField name="qualification" type="text" placeholder="Qualifications" />
           </Stack>
-          <Stack spacing={1}>
+          {/* <Stack spacing={1}>
             <Typography variant="subtitle2">Affiliate Partner</Typography>
             <RHFRadioGroup
               row
@@ -257,7 +257,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
               name="type"
               options={PARTNER_TYPE_OPTIONS}
             />
-          </Stack>
+          </Stack> */}
 
           <Stack spacing={1.5}>
             <RHFTextField name="partner_code" placeholder="Partner Code" type="text" />

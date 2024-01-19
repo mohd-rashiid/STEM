@@ -9,7 +9,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import TableContainer from '@mui/material/TableContainer'; 
+import TableContainer from '@mui/material/TableContainer';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -44,7 +44,7 @@ import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partne
 
 // ----------------------------------------------------------------------
 
-export default function PartneredSchools() {
+export default function PartneredCommission() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   // const theme = useTheme();
@@ -89,7 +89,7 @@ export default function PartneredSchools() {
     { id: 'createDate', label: 'Create' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
-    { id: 'commission_percentage', label: 'Commission Percentage' },
+    { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'type', label: 'Type ' },
     { id: '' },
   ];

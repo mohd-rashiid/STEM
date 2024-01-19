@@ -127,6 +127,21 @@ export default function NewPasswordView({ type }) {
         <Iconify icon="eva:arrow-ios-back-fill" width={16} />
         Return to sign in
       </Link>
+      <Link
+        component={RouterLink}
+        href={paths.auth.forgot_password}
+        color="inherit"
+        variant="subtitle2"
+        sx={{
+          alignItems: 'center',
+          display: 'inline-flex',
+          textDecoration: 'underline',
+          color: '#00A76F',
+        }}
+      >
+        {/* <Iconify icon="eva:arrow-ios-back-fill" width={16} /> */}
+        Reset Verification
+      </Link>
     </Stack>
   );
 
