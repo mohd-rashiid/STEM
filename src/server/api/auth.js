@@ -79,6 +79,7 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
       useSetToken(response?.token);
       if (response?.role === 'user' && response?.user_roles?.length >= 2) {
         navigate(paths.auth.set_role, { replace: true });
+        useSetRole(response?.user_roles[0]);
       } else {
         useSetRole(response?.role);
         navigate(paths.dashboard.root, { replace: true });

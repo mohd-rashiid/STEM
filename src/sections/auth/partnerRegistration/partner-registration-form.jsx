@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import Radio from '@mui/material/Radio';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
@@ -38,6 +39,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
     stateList: state.address.state,
     districtList: state.address.district,
   }));
+
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [searchValue, setSearchValue] = useState('');
@@ -54,13 +56,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
     phone: Yup.string().required('Phone is required'),
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
-
+    type: Yup.string(),
     // country: Yup.object().shape({
     //   value: Yup.string(),
     //   label: Yup.string(),
     // }),
     country: Yup.string(),
-    partner_code: Yup.string(),
+    // partner_code: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
@@ -76,13 +78,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
       phone: '',
       email: '',
       qualification: '',
-
+      type: 'affiliate',
       // country: {
       //   value: '',
       //   label: '',
       // },
       country: '',
-      partner_code: '',
+      // partner_code: '',
       address: {
         address_line1: '',
         address_line2: '',
@@ -239,7 +241,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
             {/* <Typography variant="subtitle2">
               Name <span className="color-danger">*</span>
             </Typography> */}
-            <RHFTextField required name="name" placeholder="Name" />
+            
+            <RHFTextField  required name="name" placeholder="Name" />
           </Stack>
           <Stack spacing={1.5}>
             <RHFTextField required name="phone" type="number" placeholder="Phone" />
@@ -250,8 +253,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
           <Stack spacing={1.5}>
             <RHFTextField name="qualification" type="text" placeholder="Qualifications" />
           </Stack>
-          {/* <Stack spacing={1}>
-            <Typography variant="subtitle2">Affiliate Partner</Typography>
+          <Stack spacing={1}>
+            <Typography variant="subtitle2">Partner Type</Typography>
             <RHFRadioGroup
               row
               spacing={4}
@@ -259,11 +262,11 @@ export default function PartnerRegistrationForm({ openDialog }) {
               name="type"
               options={PARTNER_TYPE_OPTIONS}
             />
-          </Stack> */}
-
-          <Stack spacing={1.5}>
-            <RHFTextField name="partner_code" placeholder="Partner Code" type="text" />
           </Stack>
+
+          {/* <Stack spacing={1.5}>
+            <RHFTextField name="partner_code" placeholder="Partner Code" type="text" />
+          </Stack> */}
           <Stack>
             <Typography variant="subtitle2" fontWeight="600">
               Address
