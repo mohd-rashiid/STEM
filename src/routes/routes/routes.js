@@ -288,7 +288,7 @@ const adminRoutes = [
   },
 
   {
-    path: 'labModel',
+    path: 'labModel',  git add 
     element: <LabModelPage />,
   },
 ];
