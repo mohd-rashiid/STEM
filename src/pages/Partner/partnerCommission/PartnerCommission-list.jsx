@@ -9,7 +9,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import TableContainer from '@mui/material/TableContainer';
+import TableContainer from '@mui/material/TableContainer'; 
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -100,12 +100,12 @@ export default function PartneredSchools() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       // partner: '',
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
       // sale_status: sort,
-      // date: sortDate,
       // sort,
       dispatch,
     };

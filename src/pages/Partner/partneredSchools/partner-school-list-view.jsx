@@ -99,6 +99,7 @@ export default function PartneredSchools() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       partner: '',
       lab_model: selectedLabModel?.value,

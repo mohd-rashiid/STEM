@@ -27,12 +27,12 @@ export const createPartnerCommission = createAsyncThunk(
 
 export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search,date, limit, dispatch }) => {
     try {
       const response = await get(
         `/partner-commission/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }`
+        }&dateFrom=${date.from}&dateTo=${date.to}`
       );
       console.log(response);
       if (response) {

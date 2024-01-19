@@ -161,12 +161,12 @@ export const getPartnerProfile = createAsyncThunk(
 // PartnerShool all list
 export const getAllPartnerSchool = createAsyncThunk(
   'partner-school/list',
-  async ({ page, search, dispatch, limit, type, partner, lab_model }) => {
+  async ({ page, search,date, limit, partner, lab_model,dispatch }) => {
     try {
       const response = await get(
         `/school/partner/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&partner=${partner || ''}&lab_model=${lab_model || ''}`
+        }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${date.to}`
       );
       console.log(response);
       if (response) {
