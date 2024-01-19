@@ -11,6 +11,7 @@ export const dashboardSlice = createSlice({
   initialState: {
     error: {},
     loading: false,
+    chartLoading: false,
     dashboardData: {},
     earningsChart: [],
     salesChart: [],
@@ -34,27 +35,27 @@ export const dashboardSlice = createSlice({
       state.error = action.error;
     },
     [getPartnerEarningChartData.pending]: (state) => {
-      state.loading = true;
+      state.chartLoading = true;
     },
     [getPartnerEarningChartData.fulfilled]: (state, action) => {
-      state.loading = false;
+      state.chartLoading = false;
       state.earningsChart = action.payload;
       state.error = {};
     },
     [getPartnerEarningChartData.rejected]: (state, action) => {
-      state.loading = false;
+      state.chartLoading = false;
       state.error = action.error;
     },
     [getPartnerSalesChartData.pending]: (state) => {
-      state.loading = true;
+      state.chartLoading = true;
     },
     [getPartnerSalesChartData.fulfilled]: (state, action) => {
-      state.loading = false;
+      state.chartLoading = false;
       state.salesChart = action.payload;
       state.error = {};
     },
     [getPartnerSalesChartData.rejected]: (state, action) => {
-      state.loading = false;
+      state.chartLoading = false;
       state.error = action.error;
     },
   },

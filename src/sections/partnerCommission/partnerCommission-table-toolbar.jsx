@@ -16,12 +16,12 @@ export default function PartnerCommissionTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  dateFilter,
+  // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
 
-  const { sate, setSate } = dateFilter;
+  // const { sate, setSate } = dateFilter;
 
   const handleFilterName = useCallback(
     (event) => {
@@ -87,7 +87,7 @@ export default function PartnerCommissionTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6}>
+        {/* <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -118,7 +118,7 @@ export default function PartnerCommissionTableToolbar({
               })
             }
           />
-        </Stack>
+        </Stack> */}
 
         {isSearchAvailable && (
           <Stack
@@ -190,6 +190,6 @@ export default function PartnerCommissionTableToolbar({
 PartnerCommissionTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
-  dateFilter: PropTypes.object,
+  // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
 };

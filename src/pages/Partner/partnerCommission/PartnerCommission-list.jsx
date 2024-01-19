@@ -1,3 +1,4 @@
+import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -6,8 +7,10 @@ import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
+import { Label } from '@mui/icons-material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -15,8 +18,6 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-
-import { isAfter } from 'src/utils/format-time';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -47,7 +48,7 @@ import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partne
 export default function PartneredSchools() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
+  const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
@@ -75,11 +76,11 @@ export default function PartneredSchools() {
   const [openCreatePartnerCommissionDialog, setOpenCreatePartnerCommissionDialog] = useState(false);
   const [openCountryId, setOpenCountryId] = useState({});
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const [sort] = useState('all');
+  // const [sortDate, setSortDate] = useState({
+  //   from: '',
+  //   to: '',
+  // });
+  const [type, setType] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
@@ -106,19 +107,17 @@ export default function PartneredSchools() {
       // lab_model: selectedLabModel,
       // sale_status: sort,
       // date: sortDate,
-      // sort,
+      type,
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, type, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
   }, [partnerCommissionList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
+  // const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
 
@@ -128,36 +127,39 @@ export default function PartneredSchools() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   { value: 'all', label: 'All', color: 'default', count: 0 },
-  //   {
-  //     value: 'pending',
-  //     label: 'Pending',
-  //     color: 'info',
-  //     count: 0,
-  //   },
-  //   {
-  //     value: 'approved',
-  //     label: 'Approved',
-  //     color: 'success',
-  //     count: 0,
-  //   },
-  //   // {
-  //   //   value: 'rejected',
-  //   //   label: 'Rejected',
-  //   //   color: 'error',
-  //   //   count: 0,
-  //   // },
-  // ];
+  const TABS = [
+    { value: 'all', label: 'All', color: 'default', count: 0 },
+    {
+      value: 'school',
+      label: 'School',
+      color: 'info',
+      count: 10,
+    },
+    {
+      value: 'course',
+      label: 'Course',
+      color: 'success',
+      count: 0,
+    },
+    // {
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'info',
+    //   count: 0,
+    // },
+    {
+      value: 'other',
+      label: 'Other',
+      color: 'error',
+      count: 0,
+    },
+  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
-
       enqueueSnackbar('Delete success!');
-
       setTableData(deleteRow);
-
       table.onUpdatePageDeleteRow(dataInPage?.length);
     },
     [dataInPage?.length, enqueueSnackbar, table, tableData]
@@ -179,7 +181,6 @@ export default function PartneredSchools() {
     [router]
   );
   const handleEditClick = (row) => {
-    // console.log(row);
     if (row) {
       setOpenCountryId(row);
     }
@@ -197,7 +198,7 @@ export default function PartneredSchools() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          // heading="List"
+          heading="Commission"
           links={[
             {
               name: 'Dashboard',
@@ -205,7 +206,7 @@ export default function PartneredSchools() {
             },
 
             {
-              name: ' Partner Commission',
+              name: 'Partner Commission',
             },
           ]}
           // action={
@@ -223,9 +224,9 @@ export default function PartneredSchools() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
+          <Tabs
+            value={type}
+            onChange={(e, newValue) => setType(newValue)}
             sx={{
               px: 2.5,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -238,25 +239,22 @@ export default function PartneredSchools() {
                 label={tab.label}
                 iconPosition="end"
                 icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
+                  <Label variant="soft" color={tab.color}>
                     {tab.count}
-                  </Label> 
+                  </Label>
                 }
               />
             ))}
-          </Tabs> */}
+          </Tabs>
 
           <PartnerCommissionTableToolbar
-            filters={sort}
+            filters={type}
             isSearchAvailable
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+            // dateError={dateError}
+            // dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
 
