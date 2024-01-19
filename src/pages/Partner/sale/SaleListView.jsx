@@ -101,6 +101,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       partner: partnerId || '',
       status: sort,

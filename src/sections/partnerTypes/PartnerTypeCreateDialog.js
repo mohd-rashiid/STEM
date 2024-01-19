@@ -180,6 +180,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         description: '',
         head_partner_type: partnerType,
         title: '',
+        priority: '',
         // type: '',
       });
     } else {
@@ -188,6 +189,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         description: '',
         head_partner_type: '',
         title: '',
+        priority: '',
         // status: '',
         // type: '',
       });
@@ -211,6 +213,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       description: isUpdate?.description,
       head_partner_type: isUpdate?.head_partner_type,
       title: isUpdate?.title,
+      priority: isUpdate?.priority,
       // type: isUpdate?.type,
     });
   }, [isUpdate, reset]);
@@ -225,6 +228,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         // type: formData.affiliateType,
         head_partner_type: selectedPartnerTypeId,
         country: selectedCountryId,
+        priority: parseInt(formData?.priority, 10),
       },
       dispatch,
       handleClose,
@@ -235,6 +239,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       const updateCredentials = {
         state: { ...isUpdate, ...formData, head_partner_type: selectedPartnerTypeId },
         partnerTypeId: isUpdate?._id,
+        priority: parseInt(formData?.priority, 10),
 
         dispatch,
         handleClose,
@@ -345,6 +350,26 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   helperText={errors?.title?.message}
                   size="small"
                   type="text"
+                />
+              </Stack>
+              <Stack spacing={2} direction="row" sx={{ mt: 2 }}>
+                <TextField
+                  name="priority"
+                  label="Priority"
+                  {...register('priority', {
+                    required: {
+                      value: false,
+                      message: 'priority is required',
+                    },
+                  })}
+                  sx={{
+                    width: '100%',
+                  }}
+                  className="placeholder-sm"
+                  error={!!errors?.priority}
+                  helperText={errors?.priority?.message}
+                  size="small"
+                  type="number"
                 />
               </Stack>
               <Stack spacing={2} direction="row" sx={{ marginBottom: '10px', marginTop: '1rem' }}>

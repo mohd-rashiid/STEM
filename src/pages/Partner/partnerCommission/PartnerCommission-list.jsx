@@ -47,7 +47,7 @@ import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/Partn
 
 // ----------------------------------------------------------------------
 
-export default function PartneredSchools() {
+export default function PartneredCommission() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -92,7 +92,7 @@ export default function PartneredSchools() {
     { id: 'createDate', label: 'Create' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
-    { id: 'commission_percentage', label: 'Commission Percentage' },
+    { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'type', label: 'Type ' },
   ];
   if (role === 'super_admin') {
@@ -105,12 +105,12 @@ export default function PartneredSchools() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       // partner: '',
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
       // sale_status: sort,
-      // date: sortDate,
       type,
       dispatch,
     };

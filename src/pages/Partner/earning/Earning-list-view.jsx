@@ -78,7 +78,7 @@ export default function EarningListView() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
-
+ 
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
