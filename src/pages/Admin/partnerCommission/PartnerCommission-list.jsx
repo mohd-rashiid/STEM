@@ -40,7 +40,7 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/PartnerCommission-table-filters-result';
+import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -288,7 +288,7 @@ export default function AdminPartnerCommissionListView() {
             // add other filters dropdown
           />
           {!table?.dense && (
-            <PartnerCommissionFiltersResult
+            <PartnerCommissionTableFiltersResult
               filters={[
                 {
                   title: 'Date',

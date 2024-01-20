@@ -28,8 +28,10 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
+  emptyRows,
   // emptyRows,
   TableNoData,
+  TableEmptyRows,
   // TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
@@ -336,10 +338,10 @@ export default function PartneredSchools() {
                     />
                   ))}
                 </TableBody>
-                {/* <TableEmptyRows
-                  height={denseHeight}
+                <TableEmptyRows
+                  height="500px"
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                /> */}
+                />
 
                 <TableNoData notFound={notFound} />
               </Table>

@@ -88,7 +88,11 @@ const partnerSideBarData = [
   {
     subheader: 'OverView',
     items: [
-      { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      {
+        title: 'Dashboard',
+        path: `${paths.dashboard.root}/app`,
+        icon: <DashboardIcon />,
+      },
       { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
       {
         title: 'Partnered Schools',

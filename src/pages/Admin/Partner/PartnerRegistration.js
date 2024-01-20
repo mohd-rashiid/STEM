@@ -1,8 +1,10 @@
 import React from 'react';
+
 import { Stack } from '@mui/material';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import PartnerRegistrationView from '../../sections/auth/partnerRegistration/partner-registration-view';
+import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
 
 function PartnerRegistration() {
   const mdUp = useResponsive('up', 'md');

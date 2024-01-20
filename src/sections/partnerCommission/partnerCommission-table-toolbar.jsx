@@ -9,6 +9,8 @@ import TextField from '@mui/material/TextField';
 import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 
@@ -32,7 +34,9 @@ export default function PartnerCommissionTableToolbar({
   const [countrySearchText, setCountrySearchText] = useState('');
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const dispatch = useDispatch();
+  const { data: userType } = useGetEncryptLocalData('partnerType');
 
+  console.log(userType);
   // const { sate, setSate } = dateFilter;
   const { partnerType, countryList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
@@ -113,34 +117,37 @@ export default function PartnerCommissionTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack lg={3}>
-          <Autocomplete
-            id="partnerType-select-demo"
-            sx={{ width: 300 }}
-            options={optionCountry}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChangeCountry}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Country"
-                onChange={handleTextFieldChangeCountry}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Stack>
+        {userType === 'country_head' && (
+          <Stack lg={3}>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: 300 }}
+              options={optionCountry}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeCountry}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleTextFieldChangeCountry}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
+
         <Stack lg={3}>
           <Autocomplete
             id="partnerType-select-demo"
@@ -266,10 +273,6 @@ export default function PartnerCommissionTableToolbar({
                 ),
               }}
             />
-
-            {/* <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
           </Stack>
         )}
       </Stack>

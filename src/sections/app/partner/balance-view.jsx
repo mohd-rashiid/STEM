@@ -60,7 +60,7 @@ export default function PartnerCheckInWidgets({
           >
             <Stack direction="column" alignItems="left" justifyContent={{ sm: 'center' }}>
               {/* <img src={item.img} alt="value" /> */}
-              <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', color: 'black' }}>
+              <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600' }}>
                 Total Product Sold
               </Typography>
               <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: '#A5471E' }}>

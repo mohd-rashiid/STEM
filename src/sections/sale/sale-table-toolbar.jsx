@@ -82,7 +82,7 @@ export default function SalesTableToolbar({
       };
       dispatch(getAllPartnerType(credentials));
     }
-  }, [dispatch, currentPartnerType, partnerTypeSearchText])
+  }, [dispatch, currentPartnerType, partnerTypeSearchText]);
   return (
     <>
       <Stack

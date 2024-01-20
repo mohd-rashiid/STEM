@@ -20,6 +20,8 @@ import {
   DialogActions,
 } from '@mui/material';
 
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { getAllCountry } from 'src/server/api/country';
 import { clearEnquiryError } from 'src/server/store/enquiry';
 import {
@@ -40,6 +42,7 @@ CreatePartnerTypeDialog.propTypes = {
 export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const { data: userType } = useGetEncryptLocalData('partnerType');
 
   const handleClose = () => {
     setOpen(false);
@@ -270,36 +273,42 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
 
-              <Stack
-                direction="row"
-                display="flex"
-                sx={{ marginBottom: '10px', flexDirection: 'column' }}
-              >
-                <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                  Select Country
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersCountry}
-                  placeholder={selectedCountry}
-                  value={selectedCountry}
-                  options={optionSession}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueSession(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
-                />
-              </Stack>
+              {userType === 'country_head' && (
+                <Stack
+                  direction="row"
+                  display="flex"
+                  sx={{ marginBottom: '10px', flexDirection: 'column' }}
+                >
+                  <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
+                    Select Country
+                  </Typography>
+                  <ReactSelect
+                    onInputChange={handleEntersCountry}
+                    placeholder={selectedCountry}
+                    value={selectedCountry}
+                    options={optionSession}
+                    classNamePrefix="select2-selection"
+                    onChange={(e) => handlerFinalValueSession(e)}
+                    type="text"
+                    isLoading={loading}
+                    menuPortalTarget={document.body}
+                    styles={{
+                      container: (base) => ({
+                        ...base,
+                        width: '100%',
+                        marginLeft: '0px !important',
+                      }),
+                      valueContainer: (base) => ({ ...base, width: '100%' }),
+                      menuPortal: (base) => ({
+                        ...base,
+                        // Set the width to 100%
+                        borderRadius: '4px',
+                        zIndex: 9999,
+                      }),
+                    }}
+                  />
+                </Stack>
+              )}
 
               <Stack
                 direction="row"

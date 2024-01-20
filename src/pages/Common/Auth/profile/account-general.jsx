@@ -25,6 +25,7 @@ export default function AccountGeneral() {
     account: state.auth.user,
     loading: state.auth.loading,
   }));
+  const [flagImagePreview, setFlagImagePreview] = useState([]);
 
   const UpdateUserSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
@@ -52,7 +53,10 @@ export default function AccountGeneral() {
 
   const onSubmit = handleSubmit(async (data) => {
     const credentials = {
-      state: data,
+      state: {
+        ...data,
+        image: flagImagePreview,
+      },
       enqueueSnackbar,
     };
     dispatch(updateUserProfile(credentials));
@@ -73,8 +77,6 @@ export default function AccountGeneral() {
     [setValue]
   );
 
-  const [flagImagePreview, setFlagImagePreview] = useState([]);
-
   useEffect(() => {
     reset({
       name: account?.name,
@@ -83,7 +85,11 @@ export default function AccountGeneral() {
     });
   }, [reset, account]);
 
-  console.log(account);
+  useEffect(() => {
+    if (account?.image?.length >= 0) {
+      setFlagImagePreview(account?.image);
+    }
+  }, [account]);
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -96,7 +102,6 @@ export default function AccountGeneral() {
               imagesPreview={flagImagePreview}
               title="Upload Image"
               isMultiple
-              // isLogo={true}
               imageSize={4}
               theme={{
                 type: 'standard',

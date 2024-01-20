@@ -30,7 +30,7 @@ const OPTIONS = [
     linkTo: paths.dashboard.root,
   },
   {
-    label: 'Profile Edit',
+    label: 'Profile',
     linkTo: `${paths.dashboard.profile}#general`,
   },
   {
@@ -54,9 +54,6 @@ export default function AccountPopover() {
   }));
 
   const { role } = useGetRoles();
-
-  console.log(account);
-
   const popover = usePopover();
 
   const signOff = async () => {
