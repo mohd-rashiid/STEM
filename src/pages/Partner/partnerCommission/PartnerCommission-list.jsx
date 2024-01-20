@@ -7,12 +7,12 @@ import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
-import { Label } from '@mui/icons-material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import Label from 'src/components/label';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -268,6 +268,28 @@ export default function PartneredCommission() {
         />
 
         <Card>
+          {/* <Tabs
+            value={type}
+            onChange={(e, newValue) => setType(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label   variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'} color={tab.color}>
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs> */}
           <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
@@ -283,14 +305,16 @@ export default function PartneredCommission() {
                 label={tab.label}
                 iconPosition="end"
                 icon={
-                  <Label variant="soft" color={tab.color}>
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
                     {tab.count}
                   </Label>
                 }
               />
             ))}
           </Tabs>
-
           <PartnerCommissionTableToolbar
             filters={type}
             isSearchAvailable
@@ -410,7 +434,7 @@ export default function PartneredCommission() {
                 {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                /> */}
+                />  */}
 
                 <TableNoData notFound={notFound} />
               </Table>
