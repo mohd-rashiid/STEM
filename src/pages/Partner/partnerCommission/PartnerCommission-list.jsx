@@ -41,7 +41,7 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionTableFiltersResult from 'src/sections/partnerCommission/partnerCommission-table-filters-result';
+import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/partnerCommission-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -316,7 +316,7 @@ export default function PartneredCommission() {
             setSelectedCountry={setSelectedCountry}
           />
           {!table?.dense && (
-            <PartnerCommissionTableFiltersResult
+            <PartnerCommissionFiltersResult
               filters={[
                 {
                   title: 'Country',
