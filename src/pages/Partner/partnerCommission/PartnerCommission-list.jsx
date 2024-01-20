@@ -220,8 +220,17 @@ export default function PartneredCommission() {
       case 'Search':
         setSearchText();
         break;
+      case 'Partner Type':
+        setSelectedPartnerType();
+        break;
+      case 'Country':
+        setSelectedCountry();
+        break;
+
       case 'Reset':
         setSearchText();
+        setSelectedPartnerType();
+        setSelectedCountry();
         setSort('all');
 
         break;
