@@ -7,6 +7,7 @@ import ClassReducer from './class';
 import commonReducer from './common';
 import schoolReducer from './school';
 import CourseReducer from './courses';
+import sessionReducer from './session';
 import holidayReducer from './holiday';
 import enquiryReducer from './enquiry';
 import CountryReducer from './country';
@@ -47,5 +48,6 @@ export default configureStore({
     schoolDivision: schoolDivisionReducer,
     earning: earningReducer,
     address: addressReducer,
+    session: sessionReducer,
   },
 });

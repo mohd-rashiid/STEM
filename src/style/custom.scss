@@ -211,3 +211,16 @@ input {
   z-index: 99;
   position: absolute;
 }
+.next-button.css-1umjv0b-MuiButtonBase-root-MuiButton-root.Mui-disabled{
+color: #fff !important;
+} 
+.div-chip{
+  .div-delete{
+    color: #CC3C1B !important;
+    opacity: 1 !important;
+    // &:hover{
+    //   opacity: 1 !important;
+    //   color: #CC3C1B !important;
+    // }
+  }
+}

@@ -5,12 +5,12 @@ import { activeSnack } from '../store/common';
 
 export const getClasses = createAsyncThunk(
   'class/school-user/all',
-  async ({ page, search, limit, labModel, dispatch }) => {
+  async ({ page, search, limit, labModel, session, dispatch }) => {
     try {
       const response = await get(
-        `/class/school-user/all?lab_model=${labModel ?? ''}&page=${page ?? 1}&search=${
-          search ?? ''
-        }&limit=${limit ?? 10}`
+        `/class/school-user/all?lab_model=${labModel ?? ''}&session=${session ?? ''}&page=${
+          page ?? 1
+        }&search=${search ?? ''}&limit=${limit ?? 10}`
       );
       if (response) {
         return response;
