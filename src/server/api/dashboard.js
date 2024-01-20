@@ -19,7 +19,7 @@ export const getDashboardData = createAsyncThunk(
 // partner charts
 export const getPartnerEarningChartData = createAsyncThunk(
   'earning/partner',
-  async ({ enqueueSnackbar, year  }) => {
+  async ({ enqueueSnackbar, year }) => {
     try {
       const response = await get(`earning/partner/graph/monthly?&year=${year || ''}`);
       return response;
@@ -35,6 +35,18 @@ export const getPartnerSalesChartData = createAsyncThunk(
   async ({ enqueueSnackbar, year }) => {
     try {
       const response = await get(`sale/partner/graph/monthly?&year=${year || ''}`);
+      return response;
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+export const getPartnerBalanceChartData = createAsyncThunk(
+  'earning/partner/increment',
+  async ({ enqueueSnackbar, year }) => {
+    try {
+      const response = await get(`/earning/partner/increment/graph/monthly?&year=${year || ''}`);
       return response;
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });

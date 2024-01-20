@@ -4,6 +4,7 @@ import {
   getDashboardData,
   getPartnerSalesChartData,
   getPartnerEarningChartData,
+  getPartnerBalanceChartData,
 } from '../api/dashboard';
 
 export const dashboardSlice = createSlice({
@@ -15,6 +16,7 @@ export const dashboardSlice = createSlice({
     dashboardData: {},
     earningsChart: [],
     salesChart: [],
+    balanceChart:[],
   },
   reducers: {
     clearDashboardError: (state) => {
@@ -55,6 +57,19 @@ export const dashboardSlice = createSlice({
       state.error = {};
     },
     [getPartnerSalesChartData.rejected]: (state, action) => {
+      state.chartLoading = false;
+      state.error = action.error;
+    },
+
+    [getPartnerBalanceChartData.pending]: (state) => {
+      state.chartLoading = true;
+    },
+    [getPartnerBalanceChartData.fulfilled]: (state, action) => {
+      state.chartLoading = false;
+      state.balanceChart = action.payload;
+      state.error = {};
+    },
+    [getPartnerBalanceChartData.rejected]: (state, action) => {
       state.chartLoading = false;
       state.error = action.error;
     },

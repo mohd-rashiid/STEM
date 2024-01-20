@@ -90,7 +90,7 @@ export default function PartneredCommission() {
   const totalPage = partnerCommissionList?.response?.total;
   console.log(totalPage);
   const TABLE_HEAD = [
-    { id: '', label: 'Index' },
+    { id: '', label: 'Number' },
     { id: 'createDate', label: 'Create' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
@@ -107,7 +107,7 @@ export default function PartneredCommission() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      sort,
+      type,
       limit: table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
       country: selectedCountry?.value,
@@ -115,13 +115,12 @@ export default function PartneredCommission() {
       // lab_model: selectedLabModel,
       // lab_model: selectedLabModel,
       // sale_status: sort,
-      type,
+
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
   }, [
     dispatch,
-    sort,
     searchText,
     type,
     table.page,
@@ -146,13 +145,6 @@ export default function PartneredCommission() {
 
   const TABS = [
     {
-      value: 'all',
-      label: 'All',
-      color: 'default',
-      count: partnerCommissionList?.total,
-    },
-
-    {
       value: 'school',
       label: 'School',
       color: 'info',
@@ -164,12 +156,12 @@ export default function PartneredCommission() {
       color: 'success',
       count: partnerCommissionList?.response?.count?.totalCourseCount,
     },
-    {
-      value: 'product',
-      label: 'Product',
-      color: 'info',
-      count: partnerCommissionList?.response?.count?.totalProductCount,
-    },
+    // {
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'info',
+    //   count: partnerCommissionList?.response?.count?.totalProductCount,
+    // },
 
     {
       value: 'other',
@@ -214,12 +206,8 @@ export default function PartneredCommission() {
   const handleFilters = (Type) => {
     switch (Type) {
       case 'Status':
-        setSort('all');
+        break;
 
-        break;
-      case 'Search':
-        setSearchText();
-        break;
       case 'Partner Type':
         setSelectedPartnerType();
         break;
@@ -228,10 +216,8 @@ export default function PartneredCommission() {
         break;
 
       case 'Reset':
-        setSearchText();
         setSelectedPartnerType();
         setSelectedCountry();
-        setSort('all');
 
         break;
 
@@ -300,7 +286,7 @@ export default function PartneredCommission() {
             ))}
           </Tabs> */}
           <Tabs
-            value={sort}
+            value={type}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
               px: 2.5,
@@ -313,14 +299,7 @@ export default function PartneredCommission() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
+                icon={<Label color={tab.color}>{tab.count}</Label>}
               />
             ))}
           </Tabs>
@@ -340,20 +319,12 @@ export default function PartneredCommission() {
             <PartnerCommissionTableFiltersResult
               filters={[
                 {
-                  title: 'Status',
-                  value: sort,
-                },
-                {
                   title: 'Country',
                   value: selectedCountry?.label,
                 },
                 {
                   title: 'Partner Type',
                   value: selectedPartnerType?.label,
-                },
-                {
-                  title: 'Search',
-                  value: searchText,
                 },
               ]}
               onFilters={handleFilters}

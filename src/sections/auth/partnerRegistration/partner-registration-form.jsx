@@ -240,7 +240,23 @@ export default function PartnerRegistrationForm({ openDialog }) {
             <RHFTextField required name="name" placeholder="Name" label="Name" />
           </Stack>
           <Stack spacing={1.5}>
-            <RHFTextField required name="phone" type="number" placeholder="Phone" label="Phone" />
+            <RHFTextField
+              required
+              name="phone"
+              type="number"
+              placeholder="Phone"
+              label="Phone"
+              onInput={(e) => {
+                // Remove non-numeric characters
+                const input = e.target.value.replace(/\D/g, '');
+
+                // Limit to 10 digits
+                const limitedInput = input.slice(0, 10);
+
+                // Update the input field value
+                e.target.value = limitedInput;
+              }}
+            />
           </Stack>
           <Stack spacing={1.5}>
             <RHFTextField required name="email" type="email" placeholder="Email" label="Email" />
@@ -264,14 +280,14 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
-          <Stack spacing={1.5}>
+          {/* <Stack spacing={1.5}>
             <RHFTextField
               label="Partner Code"
               name="partner_code"
               placeholder="Partner Code"
               type="text"
             />
-          </Stack>
+          </Stack> */}
           <Stack>
             <Typography variant="subtitle2" fontWeight="600">
               Address

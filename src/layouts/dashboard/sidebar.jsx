@@ -11,6 +11,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
+// import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import ApartmentOutlinedIcon from '@mui/icons-material/ApartmentOutlined';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
@@ -20,11 +21,13 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import SvgColor from 'src/components/svg-color';
+
 // ----------------------------------------------------------------------
 
-// const icon = (name) => (
-//   <SvgColor src={`/assets/icons/navbar/${name}.svg`} sx={{ width: 1, height: 1 }} />
-// );
+const icon = (name) => (
+  <SvgColor src={`/assets/icons/navbar/${name}.svg`} sx={{ width: 1, height: 1 }} />
+);
 
 // ----------------------------------------------------------------------
 
@@ -86,23 +89,16 @@ const adminSideBarData = [
 
 const partnerSideBarData = [
   {
-    subheader: 'OverView',
     items: [
       { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
+      { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
+      { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
+      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
       {
         title: 'Partnered Schools',
         path: paths.dashboard.partnership_schools,
-        icon: <ApartmentOutlinedIcon />,
+        icon: icon('ic_banking'),
       },
-    ],
-  },
-
-  {
-    subheader: 'Sale',
-    items: [
-      { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
-      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <InventoryIcon /> },
     ],
   },
 ];

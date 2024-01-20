@@ -44,7 +44,7 @@ import EarningTableFiltersResult from 'src/sections/earning/earning-table-filter
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: '', label: 'Index' },
+  { id: '', label: 'Number' },
   { id: 'createDate', label: 'Date' },
   { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },
@@ -78,7 +78,7 @@ export default function EarningListView() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
- 
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -155,34 +155,34 @@ export default function EarningListView() {
   );
   console.log(table.rowsPerPage);
   console.log(table.page);
-  const handleFilters = (type) => {
-    switch (type) {
-      case 'Status':
-        setSort('all');
-        break;
-      case 'Date':
-        setSortDate({
-          from: '',
-          to: '',
-        });
-        break;
-      case 'Search':
-        setSearchText();
-        break;
-      case 'Reset':
-        setSearchText();
-        setSortDate({
-          from: '',
-          to: '',
-        });
-        setSort('all');
+  // const handleFilters = (type) => {
+  //   switch (type) {
+  //     case 'Status':
+  //       setSort('all');
+  //       break;
+  //     case 'Date':
+  //       setSortDate({
+  //         from: '',
+  //         to: '',
+  //       });
+  //       break;
+  //     case 'Search':
+  //       setSearchText();
+  //       break;
+  //     case 'Reset':
+  //       setSearchText();
+  //       setSortDate({
+  //         from: '',
+  //         to: '',
+  //       });
+  //       setSort('all');
 
-        break;
+  //       break;
 
-      default:
-        break;
-    }
-  };
+  //     default:
+  //       break;
+  //   }
+  // };
 
   return (
     <>
@@ -228,7 +228,7 @@ export default function EarningListView() {
                       {tab.count}
                     </Label>
                   }
-                /> 
+                />
               ))}
             </Tabs>
 
@@ -249,7 +249,7 @@ export default function EarningListView() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
-          {!table?.dense && (
+          {/* {!table?.dense && (
             <EarningTableFiltersResult
               filters={[
                 {
@@ -270,7 +270,7 @@ export default function EarningListView() {
               results={tableData?.length}
               sx={{ p: 2.5, pt: 0 }}
             />
-          )}
+          )} */}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -352,7 +352,7 @@ export default function EarningListView() {
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 /> */}
 
-                <TableNoData notFound={notFound} />
+                <TableNoData title="Earnings" notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>

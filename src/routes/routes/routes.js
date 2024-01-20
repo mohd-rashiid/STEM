@@ -4,11 +4,11 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { paths } from 'src/routes/routes/paths';
 
 import roleBg from 'src/assets/other/set-role1.jpg';
-import SchoolBg from 'src/assets/other/schoolBg.png';
-import PartnerBg from 'src/assets/other/partnerBg.png';
-import LoginAdmin from 'src/assets/other/LoginAdmin.png';
-import LoginSchool from 'src/assets/other/LoginSchool.png';
-import LoginPartner from 'src/assets/other/LoginPartner.png';
+import SchoolBg from 'src/assets/other/schoolBg.jpeg';
+import PartnerBg from 'src/assets/other/partnerBg.jpeg';
+import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
+import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
+import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 
 // const SplashScreen = lazy(() => import('src/components/loading-screen'));
 import { SplashScreen } from 'src/components/loading-screen';

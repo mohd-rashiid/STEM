@@ -43,7 +43,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { title, description,  images, _id } = row;
+  const { title, description, images, _id } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -96,7 +96,7 @@ export default function EarningTableRow({
           </TableCell>
         </TableRow>
       ) : (
-        <TableRow hover selected={selected} >
+        <TableRow hover selected={selected}>
           {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
@@ -197,17 +197,17 @@ export default function EarningTableRow({
             />
           </TableCell>
           <TableCell>
-            <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
-              <Button
-                variant="outlined"
-                color="inherit"
-                size="small"
-                startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
-                style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
-              >
-                Share
-              </Button>
-            </CopyToClipboard>
+            {/* <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}> */}
+            <Button
+              variant="outlined"
+              color="inherit"
+              size="small"
+              startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
+              style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
+            >
+              Share
+            </Button>
+            {/* </CopyToClipboard> */}
           </TableCell>
           {/* <TableCell>
             <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>

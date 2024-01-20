@@ -293,7 +293,7 @@ export default function SaleListView() {
                   }
                 />
 
-                <TableBody>
+                <TableBody >
                   {(tableData || []).map((row) => (
                     <SaleTableRow
                       key={row.id}

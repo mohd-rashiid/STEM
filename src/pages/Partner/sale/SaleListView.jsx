@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
+import { Chip } from '@mui/material';
+
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -64,7 +66,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     saleList: state.sale.sale.response,
   }));
-  console.log(saleList?.response?.sales);
+  console.log(saleList);
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
@@ -79,8 +81,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.response?.total;
   const TABLE_HEAD = [
-    { id: '', label: 'Index' },
+    { id: '', label: 'Number' },
     { id: 'createDate', label: 'Date' },
+    { id: 'sale_item', label: 'Sale Item' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
@@ -123,7 +126,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   ]);
 
   useEffect(() => {
-    setTableData(saleList?.response?.sales);
+    setTableData(saleList?.sales);
   }, [saleList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
@@ -137,24 +140,24 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: saleList?.response?.total },
+    { value: '', label: 'All', color: 'default', count: saleList?.total },
     {
       value: 'processing',
       label: 'Processing',
       color: 'info',
-      count: saleList?.response?.count?.processing,
+      count: saleList?.count?.processing,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: saleList?.response?.count?.approved,
+      count: saleList?.count?.approved,
     },
     {
       value: 'rejected',
       label: 'Rejected',
       color: 'error',
-      count: 0,
+      count: saleList?.count?.rejected,
     },
   ];
 
@@ -256,32 +259,40 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         )}
 
         <Card>
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
-          </Tabs>
-
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={
+                    <Label
+                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      color={tab.color}
+                    >
+                      {tab.count}
+                    </Label>
+                  }
+                />
+              ))}
+            </Tabs>
+            <Chip
+              color="success"
+              variant="filled"
+              size="small"
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              label={`Total Amount of ${sort} earnings : ₹ ${saleList?.totalSalesAmount} `}
+            />
+          </Stack>
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
@@ -306,10 +317,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   title: 'Partner Type',
                   value: selectedPartnerType?.label,
                 },
-                {
-                  title: 'Status',
-                  value: sort,
-                },
+
                 {
                   title: 'Date',
                   value: sortDate,
@@ -383,7 +391,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   }
                 />
 
-                <TableBody>
+                <TableBody sx={{ minHeight: '500px' }}>
                   {(tableData || []).map((row, index) => (
                     <SaleTableRow
                       index={index}
@@ -407,7 +415,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 /> */}
 
-                <TableNoData notFound={notFound} />
+                <TableNoData title="Sales" notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>
