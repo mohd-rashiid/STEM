@@ -47,8 +47,6 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  // { _id: 'auto_id', label: 'Sl no', alignRight: false },
-  // { _id: 'created_on', label: 'Created On', alignRight: false },
   { _id: 'name', label: 'name', alignRight: false },
   { _id: 'phone', label: 'Phone', alignRight: false },
 
@@ -99,7 +97,7 @@ export default function PartnerPage() {
 
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
-  console.log(sortBy);
+
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
@@ -299,20 +297,18 @@ export default function PartnerPage() {
           >
             <Stack>
               <ListToolbar
-                // style={{ paddingTop: '25px' }}
                 numSelected={selectedStaffIds.length}
                 filterName={searchText}
                 onFilterName={handleFilterByName}
                 setType={setStaffType}
                 type={staffType}
-                // handleDelete={}
-                // tabs={[]}
                 heading={{
                   title: 'Partner  list',
                   subTitle: `Total ${partnersList?.total} Partner `,
                 }}
               />
             </Stack>
+
             <Stack sx={{ marginTop: '-4rem' }}>
               <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
                 Select Country
@@ -339,6 +335,7 @@ export default function PartnerPage() {
                 }}
               />
             </Stack>
+
             <Stack sx={{ marginLeft: '3px', marginTop: '-4rem' }}>
               <Typography gutterBottom sx={{ fontSize: '12px' }}>
                 Select Partner Type

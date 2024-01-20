@@ -7,10 +7,9 @@ import Card from '@mui/material/Card';
 import Container from '@mui/material/Container';
 import Tabs, { tabsClasses } from '@mui/material/Tabs';
 import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 import { paths } from 'src/routes/routes/paths';
-
-import { useMockedUser } from 'src/hooks/use-mocked-user';
 
 import { _userAbout, _userFeeds } from 'src/_mock';
 import { getPartnerDetails } from 'src/server/api/partner';
@@ -24,6 +23,7 @@ import ProfileCover from 'src/sections/partner/profile-cover';
 
 import PartnerSaleListView from '../sale/SaleListView';
 import PartnerUpdatePage from './PartnerUpdateViewPage';
+import EarningListView from '../earning/Earning-list-view';
 
 // ----------------------------------------------------------------------
 
@@ -39,6 +39,11 @@ const TABS = [
     icon: <MonetizationOnIcon />,
   },
   {
+    value: 'earning',
+    label: 'Earning',
+    icon: <AccountBalanceWalletIcon />,
+  },
+  {
     value: 'update',
     label: 'Update Details',
     icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
@@ -49,7 +54,6 @@ const TABS = [
 
 export default function PartnerProfileView() {
   const settings = useSettingsContext();
-  const { user } = useMockedUser();
   const params = useParams();
   const dispatch = useDispatch();
   const partnerId = params.id;
@@ -71,8 +75,6 @@ export default function PartnerProfileView() {
     dispatch(getPartnerDetails(credentials));
   }, [dispatch, partnerId]);
 
-  console.log(partnerDetails);
-
   const email = <>{partnerDetails?.email}</>;
 
   return (
@@ -82,7 +84,7 @@ export default function PartnerProfileView() {
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
           { name: 'Partners', href: paths.dashboard.partner },
-          { name: user?.displayName },
+          { name: partnerDetails?.name },
         ]}
         sx={{
           mb: { xs: 3, md: 5 },
@@ -97,7 +99,7 @@ export default function PartnerProfileView() {
       >
         <ProfileCover
           role={email}
-          name={`${partnerDetails?.name} (${partnerDetails?.partner_code})`}
+          name={`${partnerDetails?.name}`}
           avatarUrl=""
           coverUrl={_userAbout.coverUrl}
         />
@@ -128,6 +130,7 @@ export default function PartnerProfileView() {
 
       {currentTab === 'profile' && <ProfileHome info={_userAbout} posts={_userFeeds} />}
       {currentTab === 'sales' && <PartnerSaleListView minimal partnerId={partnerId} />}
+      {currentTab === 'earning' && <EarningListView minimal partnerId={partnerId} />}
       {currentTab === 'update' && <PartnerUpdatePage setCurrentTab={setCurrentTab} />}
     </Container>
   );

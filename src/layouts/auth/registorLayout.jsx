@@ -64,8 +64,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        // backgroundImage: `url(${bgImage})`,
-        position: 'relative',
         backgroundSize: 'cover',
         backgroundColor: 'rgba(255, 255, 255, 0.25)',
         '&::before': {
@@ -150,16 +148,19 @@ export default function RegisterLayout({ children, image, name, text, route }) {
   );
 
   return (
-    <Stack component="main" direction="column">
+    <Stack
+      component="main"
+      direction="column"
+      sx={{
+        position: 'relative',
+      }}
+    >
       <Stack
         sx={{
           minHeight: '110vh',
-          // minHeight: '100%',
-
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',
-          // position: 'absolute',
         }}
       >
         {renderLogo}

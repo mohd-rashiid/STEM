@@ -23,3 +23,24 @@ export const getAllEarning = createAsyncThunk(
     }
   }
 );
+
+export const getSinglePartnerEarning = createAsyncThunk(
+  'earning/list',
+  async ({ page, sort, date, search, limit, dispatch, partner }) => {
+    try {
+      const response = await get(
+        `/earning/country-head/all/${partner}?page=${page || 1}&search=${search || ''}&limit=${
+          limit || 10
+        }&sort=${sort && sort}&dateFrom=${date.from}&dateTo=${date.to}`
+      );
+      console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

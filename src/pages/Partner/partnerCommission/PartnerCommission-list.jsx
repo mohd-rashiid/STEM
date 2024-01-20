@@ -83,12 +83,11 @@ export default function PartneredCommission() {
   //   from: '',
   //   to: '',
   // });
-  const [type] = useState('');
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-  console.log(totalPage);
+
   const TABLE_HEAD = [
     { id: '', label: 'Number' },
     { id: 'createDate', label: 'Create' },
@@ -107,37 +106,28 @@ export default function PartneredCommission() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      type,
+      type: sort,
       limit: table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
       country: selectedCountry?.value,
-      // partner: '',
-      // lab_model: selectedLabModel,
-      // lab_model: selectedLabModel,
-      // sale_status: sort,
-
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
   }, [
     dispatch,
     searchText,
-    type,
     table.page,
     table.rowsPerPage,
     selectedPartnerType?.value,
     selectedCountry?.value,
+    sort
   ]);
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
   }, [partnerCommissionList]);
 
-  // const dateError = isAfter(sortDate.from, sortDate.to);
-
   const dataInPage = [];
-
-  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -170,7 +160,6 @@ export default function PartneredCommission() {
       count: partnerCommissionList?.response?.count?.totalOtherCount,
     },
   ];
-  console.log(partnerCommissionList?.response?.count?.totalProductCount);
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -182,7 +171,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -286,7 +275,7 @@ export default function PartneredCommission() {
             ))}
           </Tabs> */}
           <Tabs
-            value={type}
+            value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
               px: 2.5,
@@ -304,14 +293,8 @@ export default function PartneredCommission() {
             ))}
           </Tabs>
           <PartnerCommissionTableToolbar
-            filters={type}
-            isSearchAvailable
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
+            filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            // dateError={dateError}
-            // dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedCountry={setSelectedCountry}
           />

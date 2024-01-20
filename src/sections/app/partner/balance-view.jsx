@@ -141,7 +141,7 @@ export default function PartnerCheckInWidgets({
                   (Monthly)
                 </Typography>
 
-                <Typography
+                {/* <Typography
                   sx={{
                     color:
                       incrementBalance > 0 ? '#22C55E' : incrementBalance < 0 ? 'red' : 'inherit',
@@ -149,13 +149,12 @@ export default function PartnerCheckInWidgets({
                     fontWeight: '700',
                   }}
                 >
-                  {/* {checkSign(incrementBalance)} */}
                   {incrementBalance > 0
                     ? `+ ${incrementBalance}`
                     : incrementBalance < 0
                       ? `- ${Math.abs(incrementBalance)}`
                       : '0'}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid>
                 <PartnerWidgetSummary

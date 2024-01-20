@@ -90,7 +90,11 @@ const adminSideBarData = [
 const partnerSideBarData = [
   {
     items: [
-      { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      {
+        title: 'Dashboard',
+        path: `${paths.dashboard.root}/app`,
+        icon: <DashboardIcon />,
+      },
       { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
       { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
       { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },

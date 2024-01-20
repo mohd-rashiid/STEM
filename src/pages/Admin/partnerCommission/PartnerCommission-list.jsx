@@ -40,7 +40,7 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/partnerCommission-filters-result';
+import PartnerCommissionFilters from 'src/sections/partnerCommission/partnerCommission-filter';
 
 // ----------------------------------------------------------------------
 
@@ -167,7 +167,7 @@ export default function AdminPartnerCommissionListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -285,10 +285,10 @@ export default function AdminPartnerCommissionListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
           {!table?.dense && (
-            <PartnerCommissionFiltersResult
+            <PartnerCommissionFilters
               filters={[
                 {
                   title: 'Date',

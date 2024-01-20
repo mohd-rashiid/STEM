@@ -1,7 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
-import { createSale, getAllSale, deleteSale, getSaleDetails, updateSaleDetails } from '../api/sale';
+import {
+  createSale,
+  getAllSale,
+  deleteSale,
+  getSaleDetails,
+  updateSaleDetails,
+  getSinglePartnerSale,
+} from '../api/sale';
 
 export const saleSlice = createSlice({
   name: 'sale',
@@ -51,6 +58,20 @@ export const saleSlice = createSlice({
       state.error = {};
     },
     [getAllSale.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // single partner sale
+    [getSinglePartnerSale.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSinglePartnerSale.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.sale = action.payload;
+      state.error = {};
+    },
+    [getSinglePartnerSale.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

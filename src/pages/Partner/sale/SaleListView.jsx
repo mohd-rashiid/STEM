@@ -25,7 +25,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllSale } from 'src/server/api/sale';
+import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -36,9 +36,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  // emptyRows,
   TableNoData,
-  // TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -64,7 +62,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    saleList: state.sale.sale.response,
+    saleList: state.sale.sale,
   }));
   console.log(saleList);
   const [saleType, setSaleType] = useState('');
@@ -79,7 +77,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
-  const totalPage = saleList?.response?.total;
+  const totalPage = saleList?.total;
   const TABLE_HEAD = [
     { id: '', label: 'Number' },
     { id: 'createDate', label: 'Date' },
@@ -112,7 +110,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       partnerType: selectedPartnerType?.value,
       dispatch,
     };
-    dispatch(getAllSale(credentials));
+    if (partnerType === 'country_head') {
+      dispatch(getSinglePartnerSale(credentials));
+    } else {
+      dispatch(getAllSale(credentials));
+    }
   }, [
     dispatch,
     saleType,
@@ -123,6 +125,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     table.rowsPerPage,
     partnerId,
     selectedPartnerType,
+    partnerType,
   ]);
 
   useEffect(() => {
@@ -132,8 +135,6 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
-
-  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -174,7 +175,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {

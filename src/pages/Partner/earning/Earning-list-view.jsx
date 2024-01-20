@@ -1,3 +1,4 @@
+import PropType from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -18,10 +19,11 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllEarning } from 'src/server/api/earning';
+import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -54,13 +56,14 @@ const TABLE_HEAD = [
 
 // ----------------------------------------------------------------------
 
-export default function EarningListView() {
+export default function EarningListView({ minimal, partnerId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   const confirm = useBoolean();
 
@@ -86,10 +89,15 @@ export default function EarningListView() {
       date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
+      partner: partnerId,
       dispatch,
     };
-    dispatch(getAllEarning(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+    if (partnerType === 'country_head') {
+      dispatch(getSinglePartnerEarning(credentials));
+    } else {
+      dispatch(getAllEarning(credentials));
+    }
+  }, [dispatch, partnerId, partnerType, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -98,8 +106,6 @@ export default function EarningListView() {
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
-
-  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -187,22 +193,24 @@ export default function EarningListView() {
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <CustomBreadcrumbs
-          heading="Earnings"
-          links={[
-            {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
-            {
-              name: 'Earnings',
-            },
-          ]}
-          action=""
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
-        />
+        {!minimal && (
+          <CustomBreadcrumbs
+            heading="Earnings"
+            links={[
+              {
+                name: 'Dashboard',
+                href: paths.dashboard.root,
+              },
+              {
+                name: 'Earnings',
+              },
+            ]}
+            action=""
+            sx={{
+              mb: { xs: 3, md: 5 },
+            }}
+          />
+        )}
 
         <Card>
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
@@ -247,7 +255,7 @@ export default function EarningListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -394,3 +402,8 @@ export default function EarningListView() {
     </>
   );
 }
+
+EarningListView.propTypes = {
+  minimal: PropType.bool,
+  partnerId: PropType.string,
+};

@@ -241,10 +241,10 @@ export default function EarningTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

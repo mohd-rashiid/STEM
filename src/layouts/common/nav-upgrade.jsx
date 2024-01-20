@@ -35,19 +35,24 @@ export default function NavUpgrade() {
         </Box> */}
 
         <Stack spacing={0} sx={{ mb: 2, mt: 1.5, width: 1 }}>
-          <Typography variant="subtitle2" noWrap sx={{ color: '#1881bb' }}>
-            {/* {user?.displayName} */}
-            from osperb
-          </Typography>
-
+          <Stack
+            flexDirection="row"
+            alignItems="center"
+            justifyContent="center"
+            sx={{ width: '100%' }}
+          >
+            <Typography variant="subtitle2" noWrap>
+              from
+            </Typography>
+            &nbsp;
+            <Typography variant="subtitle2" noWrap sx={{ color: '#1881bb' }}>
+              osperb
+            </Typography>
+          </Stack>
           <Typography variant="body2" noWrap sx={{ color: 'text.disabled' }}>
             version 1.3.0
           </Typography>
         </Stack>
-
-        {/* <Button variant="contained" href='/' target="_blank" rel="noopener">
-          Upgrade to Pro
-        </Button> */}
       </Stack>
     </Stack>
   );

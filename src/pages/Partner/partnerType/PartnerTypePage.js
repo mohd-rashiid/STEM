@@ -1,4 +1,3 @@
-import moment from 'moment';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -36,7 +35,7 @@ import CreatePartnerTypeDialog from 'src/sections/partnerTypes/PartnerTypeCreate
 
 const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
-  { _id: 'created_on', label: 'Created On', alignRight: false },
+  // { _id: 'created_on', label: 'Created On', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
 
   { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },
@@ -240,7 +239,7 @@ export default function PartnerTypePartnerView() {
                   />
                   <TableBody>
                     {partnerTypesList?.partnerTypes?.map((item, key) => {
-                      const { _id, title, head_partner_type, country, priority, createdAt } = item;
+                      const { _id, title, head_partner_type, country, priority } = item;
                       const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -250,7 +249,7 @@ export default function PartnerTypePartnerView() {
                           role="checkbox"
                           selected={selectedEnquiry}
                         >
-                          <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                          {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell> */}
 
                           <TableCell align="left">
                             <Stack

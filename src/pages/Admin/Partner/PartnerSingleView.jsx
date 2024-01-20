@@ -10,8 +10,6 @@ import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useMockedUser } from 'src/hooks/use-mocked-user';
-
 import { _userAbout, _userFeeds } from 'src/_mock';
 import { getPartnerDetails } from 'src/server/api/partner';
 
@@ -44,9 +42,8 @@ const TABS = [
 
 // ----------------------------------------------------------------------
 
-export default function PartnerProfileView() {
+export default function PartnerSingleView() {
   const settings = useSettingsContext();
-  const { user } = useMockedUser();
   const params = useParams();
   const dispatch = useDispatch();
   const partnerId = params.id;
@@ -68,8 +65,6 @@ export default function PartnerProfileView() {
     dispatch(getPartnerDetails(credentials));
   }, [dispatch, partnerId]);
 
-  console.log(partnerDetails);
-
   const role = 'Partner';
 
   return (
@@ -79,7 +74,7 @@ export default function PartnerProfileView() {
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
           { name: 'Partners', href: paths.dashboard.partner },
-          { name: user?.displayName },
+          { name: partnerDetails?.name },
         ]}
         sx={{
           mb: { xs: 3, md: 5 },

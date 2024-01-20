@@ -1,30 +1,56 @@
+.hover-show-container {
+  .hover-show {
+    opacity: 0;
+    visibility: hidden;
+  }
+  &:hover {
+    .hover-show {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
 .padding-0-container {
   padding: 0 10px !important;
 }
+
 .partner-register-container {
+  // position: relative;
   padding: 0 25px;
   .partner-register {
-    margin-top: -30rem;
-    width: 600px;
-    margin-bottom: 100px;
-    @media screen and (max-width: 1060px) {
-      margin-top: -24rem;
-    }
-    @media screen and (max-width: 996px) {
-      margin-top: -32rem;
-    }
-    @media screen and (max-width: 899px) {
-      margin-top: -43rem;
-    }
-    @media screen and (max-width: 768px) {
-      margin-top: -43rem;
-      width: 100%;
-    }
-
-    @media screen and (max-width: 375px) {
-      margin-top: -38rem;
+    .register-view-container {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      @media screen and (max-width: 996px) {
+        top: 10%;
+      }
     }
   }
+  // .partner-register {
+  //   margin-top: -30rem;
+  //   width: 600px;
+  //   margin-bottom: 100px;
+  //   @media screen and (max-width: 1060px) {
+  //     margin-top: -24rem;
+  //   }
+  //   @media screen and (max-width: 996px) {
+  //     margin-top: -32rem;
+  //   }
+  //   @media screen and (max-width: 899px) {
+  //     margin-top: -43rem;
+  //   }
+  //   @media screen and (max-width: 768px) {
+  //     margin-top: -43rem;
+  //     width: 100%;
+  //   }
+
+  //   @media screen and (max-width: 375px) {
+  //     margin-top: -38rem;
+  //   }
+  // }
 }
 
 .small-select {
