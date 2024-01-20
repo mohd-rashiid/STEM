@@ -15,7 +15,7 @@ import { RouterLink } from 'src/routes/components';
 // import { useResponsive } from 'src/hooks/use-responsive';
 
 import { bgGradient } from 'src/theme/css';
-import landingBg from 'src/assets/other/Landing.png';
+import landingBg from 'src/assets/other/Landing.jpeg';
 
 import Logo from 'src/components/logo';
 import { varFade, varBounce, MotionContainer } from 'src/components/animate';

@@ -60,7 +60,7 @@ export default function AppFeatured({ ...other }) {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'left',
-              marginTop: '5px',
+              marginTop: '10px',
             }}
           >
             <Button
@@ -71,9 +71,10 @@ export default function AppFeatured({ ...other }) {
               size="small"
               sx={{
                 color: 'white',
-                fontSize: '13px',
+                padding: '6px 10px',
                 width: '143px',
                 // marginY: '1rem',
+                fontSize: '14px',
                 '&:hover': {
                   boxShadow: 'none',
                 },
@@ -85,7 +86,12 @@ export default function AppFeatured({ ...other }) {
               variant="outlined"
               color="inherit"
               size="small"
-              style={{ whiteSpace: 'nowrap', fontSize: '12px', marginLeft: '5px' }}
+              style={{
+                whiteSpace: 'nowrap',
+                padding: '6px 10px',
+                fontSize: '14px',
+                marginLeft: '5px',
+              }}
             >
               View All
             </Button>

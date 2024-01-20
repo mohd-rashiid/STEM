@@ -1,17 +1,22 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import MovingIcon from '@mui/icons-material/Moving';
+import TrendingDownIcon from '@mui/icons-material/TrendingDown';
+
+import { getPartnerBalanceChartData } from 'src/server/api/dashboard';
 
 import PartnerWidgetSummary from './partner-widget-summary2';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({
-  earningsChartData,
-  percentageIncrement,
+  // percentageIncrement,
   incrementBalance,
   totalSold,
   totalProduct,
@@ -21,7 +26,13 @@ export default function PartnerCheckInWidgets({
   ...other
 }) {
   // const theme = useTheme();
-
+  const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
+  const { balanceChartData } = useSelector((state) => ({
+    loading: state.dashboard.loading,
+    balanceChartData: state.dashboard.balanceChart,
+  }));
+  console.log(balanceChartData);
   // const smUp = useResponsive('up', 'sm');
 
   // const {
@@ -32,8 +43,6 @@ export default function PartnerCheckInWidgets({
   //   series,
   //   options,
   // } = chart;
-  const roundedPercentage = Math.abs(percentageIncrement).toFixed(2);
-  const formattedPercentage = `${(percentageIncrement >= 0 ? '+' : '-') + roundedPercentage}%`;
 
   function checkSign(number) {
     if (number > 0) {
@@ -45,6 +54,15 @@ export default function PartnerCheckInWidgets({
     return number;
   }
 
+  useEffect(() => {
+    const credentialsYear = {
+      enqueueSnackbar,
+      year: 2023,
+    };
+
+    dispatch(getPartnerBalanceChartData(credentialsYear));
+  }, [dispatch, enqueueSnackbar]);
+  const percentageIncrement = 25;
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Card {...other} sx={{ width: '100%' }}>
@@ -109,7 +127,7 @@ export default function PartnerCheckInWidgets({
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
                 <Typography sx={{ fontSize: '12px', fontWeight: '600', color: 'black' }}>
-                  Progress in Balance
+                  Progress
                 </Typography>
                 <Typography
                   sx={{
@@ -122,14 +140,26 @@ export default function PartnerCheckInWidgets({
                 >
                   (Monthly)
                 </Typography>
-                <Typography sx={{ color: '#22C55E', fontSize: '24px', fontWeight: '700' }}>
-                  {checkSign(incrementBalance)}
-                </Typography>
+
+                {/* <Typography
+                  sx={{
+                    color:
+                      incrementBalance > 0 ? '#22C55E' : incrementBalance < 0 ? 'red' : 'inherit',
+                    fontSize: '24px',
+                    fontWeight: '700',
+                  }}
+                >
+                  {incrementBalance > 0
+                    ? `+ ${incrementBalance}`
+                    : incrementBalance < 0
+                      ? `- ${Math.abs(incrementBalance)}`
+                      : '0'}
+                </Typography> */}
               </Grid>
               <Grid>
                 <PartnerWidgetSummary
                   chart={{
-                    series: earningsChartData,
+                    series: balanceChartData || [],
                   }}
                 />
               </Grid>
@@ -139,19 +169,29 @@ export default function PartnerCheckInWidgets({
                 <div
                   style={{
                     display: 'flex',
-                    backgroundColor: 'rgba(34, 197, 94, 0.16)',
+                    backgroundColor:
+                      percentageIncrement > 0 ? 'rgba(34, 197, 94, 0.16)' : 'rgba(255, 0, 0, 0.16)',
                     borderRadius: '50%',
                     marginRight: '5px',
                     alignItems: 'center',
                     justifyContent: 'center',
                     width: '16px',
                     height: '16px',
+                    padding: '5px',
                   }}
                 >
-                  <MovingIcon sx={{ width: '16px', height: '16px' }} />
+                  {/* <MovingIcon sx={{ width: '10px', height: '10px' }} /> */}
+                  {percentageIncrement > 0 ? (
+                    <MovingIcon sx={{ width: '10px', height: '10px', color: '#22C55E' }} />
+                  ) : (
+                    <TrendingDownIcon sx={{ width: '10px', height: '10px', color: 'red' }} />
+                  )}
                   {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
-                <span style={{ color: 'black' }}>{formattedPercentage}</span> than last month
+                <span style={{ color: 'black', fontWeight: '700' }}>
+                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`} %
+                </span>{' '}
+                than last month
               </Typography>
             </Stack>
           </Stack>
@@ -163,7 +203,7 @@ export default function PartnerCheckInWidgets({
 
 PartnerCheckInWidgets.propTypes = {
   chart: PropTypes.object,
-  earningsChartData: PropTypes.any,
+
   incrementBalance: PropTypes.any,
   percentageIncrement: PropTypes.any,
   totalSold: PropTypes.any,

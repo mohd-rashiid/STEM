@@ -71,7 +71,7 @@ export default function CourseListView({ minimal }) {
   const TABLE_HEAD = [
     { id: 'images', label: '' },
     { id: 'title', label: 'Title ' },
-    { id: 'description', label: 'description' },
+    { id: 'description', label: 'Description' },
     // { id: 'updatedAt', label: 'Update' },
     { id: 'action', label: '' },
     { id: '', label: '' },
@@ -254,7 +254,7 @@ export default function CourseListView({ minimal }) {
               // }
             />
 
-            <TableBody className="course-table">
+            <TableBody className="course-table" sx={{ minHeight: '500px' }}>
               {(tableData || []).map((row) => (
                 <CourseTableRow
                   key={row.id}
@@ -274,7 +274,7 @@ export default function CourseListView({ minimal }) {
               emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
             /> */}
 
-            <TableNoData notFound={notFound} />
+            <TableNoData title="Course" notFound={notFound} />
           </Table>
         </Scrollbar>
       </TableContainer>

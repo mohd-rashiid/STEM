@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import { Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 
+import { paths } from 'src/routes/routes/paths';
+
 import bag from 'src/assets/Dashboard/stack.png';
 import kit from 'src/assets/Dashboard/ic-glass-buy.png';
 import coin from 'src/assets/Dashboard/Coin Bag-small.png';
@@ -29,7 +31,8 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   // const { enqueueSnackbar } = useSnackbar();
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
-
+  console.log(salesChart);
+  console.log(earningsChartData);
   const averageSales = totalSalesValue / totalSalesCount;
 
   const averageEarnings = totalEarningsValue / totalEarningsCount;
@@ -59,6 +62,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                 total: dashboardData?.totalSalesCount,
                 today: dashboardData?.todaySalesCount,
                 img: desktop,
+                link: paths.dashboard.sale,
               },
               {
                 label: 'Total Earnings',
@@ -66,7 +70,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                 percent: averageEarnings,
                 total: dashboardData?.totalEarningsCount,
                 today: dashboardData?.todayEarningsCount,
-
+                link: paths.dashboard.earnings,
                 img: coin,
               },
             ],
@@ -123,11 +127,11 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                   data: [
                     {
                       name: 'Total Sales',
-                      data: earningsChartData || [],
+                      data: salesChart || [],
                     },
                     {
                       name: 'Total Earnings',
-                      data: salesChart || [],
+                      data: earningsChartData || [],
                     },
                   ],
                 },
@@ -139,7 +143,6 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
 
       <Grid md={4} xs={12}>
         <BalanceView
-          earningsChartData={earningsChartData}
           percentageIncrement={dashboardData?.percentageIncrement}
           incrementBalance={dashboardData?.incrementBalance}
           totalProduct={dashboardData?.totalSoldCount?.totalProductSoldCount}

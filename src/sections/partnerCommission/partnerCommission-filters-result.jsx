@@ -11,7 +11,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function PartnerCommissionTableFiltersResult({
+export default function PartnerCommissionFiltersResult({
   filters,
   onFilters,
   //
@@ -20,29 +20,9 @@ export default function PartnerCommissionTableFiltersResult({
   results,
   ...other
 }) {
-  // const handleRemoveKeyword = useCallback(() => {
-  //   onFilters('name', '');
-  // }, [onFilters]);
-
-  // const handleRemoveService = useCallback(
-  //   (inputValue) => {
-  //     const newValue = filters.service.filter((item) => item !== inputValue);
-
-  //     onFilters('service', newValue);
-  //   },
-  //   [filters.service, onFilters]
-  // );
-
   const handleRemoveStatus = (type) => {
     onFilters(type);
   };
-
-  // const handleRemoveDate = useCallback(() => {
-  //   onFilters('startDate', null);
-  //   onFilters('endDate', null);
-  // }, [onFilters]);
-
-  // const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
 
   return (
     <Stack spacing={1.5} {...other}>
@@ -129,7 +109,7 @@ export default function PartnerCommissionTableFiltersResult({
   );
 }
 
-PartnerCommissionTableFiltersResult.propTypes = {
+PartnerCommissionFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,

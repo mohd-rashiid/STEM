@@ -38,7 +38,7 @@ export default function EarningTableRow({
   page,
   rowsPerPage,
 }) {
-  const { createdAt, total_price, status, type, partner, partner_type, _id } = row;
+  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -97,6 +97,17 @@ export default function EarningTableRow({
               }}
             />
           </TableCell>
+          {sale_item?.course && (
+            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+              {sale_item?.course?.title}
+            </TableCell>
+          )}
+          {sale_item?.school && (
+            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+              {sale_item?.school?.name}
+            </TableCell>
+          )}
+
           <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
             {type}
           </TableCell>

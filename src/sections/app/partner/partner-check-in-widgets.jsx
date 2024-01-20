@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Link as RouterLink } from 'react-router-dom';
 
 import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
@@ -28,7 +29,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
       {series.map((item, index) => (
         <Card {...other} key={item.label} sx={{ width: '100%' }}>
           <Stack
-            direction={{ xs: 'row', md: 'column' }}
+            direction={{ xs: 'column', md: 'column' }}
             // divider={
             //   <Divider
             //     orientation={smUp ? 'vertical' : 'horizontal'}
@@ -38,41 +39,31 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
             // }
           >
             <Stack
+              component={RouterLink} // Use RouterLink for navigation
+              to={item.link}
               spacing={3}
-              direction={{ md: 'row' }}
+              direction={{ md: 'row', xs: 'row' }}
               // alignItems="center"
-              justifyContent={{ sm: 'space-between' }}
+              justifyContent={{ sm: 'space-between', xs: 'space-around' }}
               sx={{
                 py: 2,
                 px: 2,
                 width: 1,
+                flexDirection: '',
+                textDecoration: 'none',
                 // px: { xs: 3, sm: 0 },
               }}
             >
-              {/* <Stack justifyContent="center" alignItems="center">
-              <Chart
-                dir="ltr"
-                type="radialBar"
-                series={[item.percent]}
-                options={index === 1 ? chartOptionsCheckout : chartOptionsCheckIn}
-                width={106}
-                height={106}
-              />
-              <Typography variant="body2" sx={{ opacity: 0.72 }}>
-                Average {item.label1}
-              </Typography>
-            </Stack> */}
-
               <Grid lg={6}>
-                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600' }}>
+                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', color: 'black' }}>
                   {' '}
                   {item.label}
                 </Typography>
-                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700' }}>
+                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: 'black' }}>
                   {fNumber(item.total)}
                 </Typography>
 
-                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px' }}>
+                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px', color: 'black' }}>
                   {/* {item.label} */}
                   {item.label1} : {fNumber(item.today)}
                 </Typography>

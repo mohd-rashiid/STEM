@@ -48,10 +48,10 @@ export default function SalesTableToolbar({
   );
 
   const statusOptions = [
-    { label: 'SCHOOL', value: 'school' },
-    { label: 'COURSE', value: 'course' },
-    { label: 'PRODUCT', value: 'product' },
-    { label: 'OTHER', value: 'other' },
+    { label: 'School', value: 'school' },
+    { label: 'Course', value: 'course' },
+    { label: 'Product', value: 'product' },
+    { label: 'Other', value: 'other' },
   ];
   const handleTypeChange = (event) => {
     setType(event.target.value);
@@ -173,7 +173,7 @@ export default function SalesTableToolbar({
           </Stack>
         )}
 
-        {isSearchAvailable && (
+        {/* {isSearchAvailable && (
           <Stack
             direction="row"
             alignItems="center"
@@ -198,11 +198,9 @@ export default function SalesTableToolbar({
               }}
             />
 
-            {/* <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
+           
           </Stack>
-        )}
+        )} */}
       </Stack>
 
       <CustomPopover

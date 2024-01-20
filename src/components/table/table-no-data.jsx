@@ -5,17 +5,16 @@ import TableCell from '@mui/material/TableCell';
 
 import EmptyContent from '../empty-content/empty-content';
 
-
 // ----------------------------------------------------------------------
 
-export default function TableNoData({ notFound, sx }) {
+export default function TableNoData({ notFound, sx, title }) {
   return (
     <TableRow>
       {notFound ? (
         <TableCell colSpan={12}>
           <EmptyContent
             filled
-            title="No Data"
+            title={title ? `No ${title}` : 'No Data'}
             sx={{
               py: 10,
               ...sx,
@@ -32,4 +31,5 @@ export default function TableNoData({ notFound, sx }) {
 TableNoData.propTypes = {
   notFound: PropTypes.bool,
   sx: PropTypes.object,
+  title: PropTypes.string,
 };

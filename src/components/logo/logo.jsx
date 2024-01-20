@@ -35,7 +35,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image alt="logo" src={logoSmDarkPng} />
+          <Image alt="logo" src={logoWhitePng} />
         </Box>
       ) : (
         <Box
@@ -49,7 +49,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image objectFit="contain" alt="logo" src={logoDarkPng} />
+          <Image objectFit="contain" alt="logo" src={logoWhitePng} />
         </Box>
       )}
     </>

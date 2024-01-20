@@ -137,7 +137,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6} sx={{ width: '100%' }}>
+        <Stack flexDirection="row" lg={4}>
           <TextField
             name="date"
             label="From Date"
@@ -170,7 +170,7 @@ export default function EarningsTableToolbar({
           />
         </Stack>
 
-        {isSearchAvailable && (
+        {/* {isSearchAvailable && (
           <Stack
             direction="row"
             alignItems="center"
@@ -195,11 +195,9 @@ export default function EarningsTableToolbar({
               }}
             />
 
-            {/* <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
+         
           </Stack>
-        )}
+        )} */}
       </Stack>
 
       <CustomPopover

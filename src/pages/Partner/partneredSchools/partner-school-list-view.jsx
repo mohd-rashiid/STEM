@@ -79,7 +79,7 @@ export default function PartneredSchools() {
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerSchoolList?.total;
   const TABLE_HEAD = [
-    { id: '', label: 'Index' },
+    { id: '', label: 'Number' },
     { id: 'createDate', label: 'Create' },
     { id: 'name', label: 'Name ' },
     { id: 'partner_code', label: 'Partner Code ' },
