@@ -1,11 +1,9 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 // import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -17,19 +15,19 @@ export default function EarningsTableToolbar({
   //
   isSearchAvailable,
   // dateFilter,
-  dateFilter = { sate: { from: null, to: null }, setSate: () => {} },
+  dateFilter = { sate: { from: null, to: null }, setSate: () => { } },
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
 
-  const handleFilterName = useCallback(
-    (event) => {
-      onFilters('name', event.target.value);
-    },
-    [onFilters]
-  );
+  // const handleFilterName = useCallback(
+  //   (event) => {
+  //     onFilters('name', event.target.value);
+  //   },
+  //   [onFilters]
+  // );
 
   // const handleFilterService = useCallback(
   //   (event) => {

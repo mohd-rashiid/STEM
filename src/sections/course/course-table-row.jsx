@@ -1,9 +1,7 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
 // import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -50,7 +48,7 @@ export default function EarningTableRow({
   const popover = usePopover();
   const { role } = useGetRoles();
   const router = hooks.useRouter();
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
@@ -82,11 +80,11 @@ export default function EarningTableRow({
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
   };
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       {loading ? (

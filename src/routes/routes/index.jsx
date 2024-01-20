@@ -74,9 +74,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...adminRoutes],
-              }
+              ...route,
+              children: [...route.children, ...adminRoutes],
+            }
             : route
         );
         return modifiedRoute;
@@ -85,9 +85,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...partnerRoutes],
-              }
+              ...route,
+              children: [...route.children, ...partnerRoutes],
+            }
             : route
         );
         return modifiedRoute;
@@ -96,9 +96,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...schoolUserRoutes],
-              }
+              ...route,
+              children: [...route.children, ...schoolUserRoutes],
+            }
             : route
         );
 

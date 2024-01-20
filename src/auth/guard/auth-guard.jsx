@@ -37,6 +37,8 @@ function Container({ children }) {
   const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
 
+  console.log(token);
+
   const check = useCallback(() => {
     if (!token) {
       router.replace(paths.public.landing);
@@ -46,7 +48,6 @@ function Container({ children }) {
         enqueueSnackbar,
       };
       dispatch(getUserProfile(credentials));
-
       if (role === 'partner' && successRole) {
         dispatch(getPartnerProfile(credentials));
       }

@@ -1,12 +1,11 @@
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 // import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
@@ -40,12 +39,12 @@ export default function SalesTableToolbar({
 
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
-  const handleFilterName = useCallback(
-    (event) => {
-      onFilters('name', event.target.value);
-    },
-    [onFilters]
-  );
+  // const handleFilterName = useCallback(
+  //   (event) => {
+  //     onFilters('name', event.target.value);
+  //   },
+  //   [onFilters]
+  // );
 
   const statusOptions = [
     { label: 'School', value: 'school' },

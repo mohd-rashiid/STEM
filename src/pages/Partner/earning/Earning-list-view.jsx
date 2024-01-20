@@ -41,7 +41,6 @@ import {
 
 import EarningTableRow from 'src/sections/earning/earning-table-row';
 import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
-import EarningTableFiltersResult from 'src/sections/earning/earning-table-filters-result';
 
 // ----------------------------------------------------------------------
 

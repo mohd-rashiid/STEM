@@ -44,14 +44,23 @@ export default function PartnerCheckInWidgets({
   //   options,
   // } = chart;
 
-  function checkSign(number) {
-    if (number > 0) {
-      return `+ ${number}`;
+  function checkSignTheme() {
+    if (incrementBalance > 0) {
+      return '#22C55E'
     }
-    if (number < 0) {
-      return `- ${number}`;
+    if (incrementBalance < 0) {
+      return 'red'
     }
-    return number;
+    return 'inherit'
+  }
+  function checkSign() {
+    if (incrementBalance > 0) {
+      return `+ ${incrementBalance} `;
+    }
+    if (incrementBalance < 0) {
+      return `- ${Math.abs(incrementBalance)} `
+    }
+    return incrementBalance || '0 ';
   }
 
   useEffect(() => {
@@ -63,6 +72,7 @@ export default function PartnerCheckInWidgets({
     dispatch(getPartnerBalanceChartData(credentialsYear));
   }, [dispatch, enqueueSnackbar]);
   const percentageIncrement = 25;
+
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Card {...other} sx={{ width: '100%' }}>
@@ -141,20 +151,16 @@ export default function PartnerCheckInWidgets({
                   (Monthly)
                 </Typography>
 
-                {/* <Typography
+                <Typography
                   sx={{
-                    color:
-                      incrementBalance > 0 ? '#22C55E' : incrementBalance < 0 ? 'red' : 'inherit',
+                    color: { checkSignTheme },
                     fontSize: '24px',
                     fontWeight: '700',
                   }}
                 >
-                  {incrementBalance > 0
-                    ? `+ ${incrementBalance}`
-                    : incrementBalance < 0
-                      ? `- ${Math.abs(incrementBalance)}`
-                      : '0'}
-                </Typography> */}
+
+                  {checkSign}
+                </Typography>
               </Grid>
               <Grid>
                 <PartnerWidgetSummary
@@ -189,7 +195,7 @@ export default function PartnerCheckInWidgets({
                   {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
                 <span style={{ color: 'black', fontWeight: '700' }}>
-                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`} %
+                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`} %&nbsp;&nbsp;
                 </span>{' '}
                 than last month
               </Typography>

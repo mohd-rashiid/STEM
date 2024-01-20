@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
 // import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
@@ -26,7 +25,7 @@ export default function AppWelcome({
   ...other
 }) {
   // const theme = useTheme();
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { courseList, partnerDetails } = useSelector((state) => ({
@@ -35,11 +34,11 @@ export default function AppWelcome({
   }));
   const [searchText, setSearchText] = useState();
   console.log(courseList);
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   useEffect(() => {
     const credentials = {
       page: '',
