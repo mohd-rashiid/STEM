@@ -13,6 +13,7 @@ import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -38,14 +39,23 @@ export default function PartnerCommissionTableRow({
   page,
   rowsPerPage,
 }) {
-  const { createdAt, country, partner_type, direct_commission, partner, _id, type } = row;
+  const {
+    createdAt,
+    country,
+    partner_type,
+    hierarchy_commission,
+    direct_commission,
+    partner,
+    _id,
+    type,
+  } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
   // const router = useRouter();
-  console.log(row);
+  // console.log(row);
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
@@ -82,6 +92,7 @@ export default function PartnerCommissionTableRow({
     dispatch(deletePartnerCommission(credentials));
     confirm.onFalse();
   };
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
       {loading ? (
@@ -113,7 +124,7 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell>
-
+       
           <TableCell>
             <ListItemText
               primary={country?.name}
@@ -140,8 +151,13 @@ export default function PartnerCommissionTableRow({
             </Label>
           </TableCell> */}
           <TableCell>{partner_type?.title}</TableCell>
-          <TableCell sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <TableCell align="center">
             <Typography variant="caption">{direct_commission}</Typography>
+          </TableCell>
+          <TableCell align="center">
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {hierarchy_commission}
+            </Typography>
           </TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">

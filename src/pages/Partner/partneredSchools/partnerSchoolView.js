@@ -25,7 +25,7 @@ export default function PartnersSchoolDetailsPage({ id }) {
     partnerSchoolDetails: state.partner.partnerSchoolDetails,
   }));
   const settings = useSettingsContext();
-  console.log(partnerSchoolDetails);
+  // console.log(partnerSchoolDetails);
   // const currentOrder = _orders.filter((order) => order.id === id)[0];
   // const statues = currentOrder?.status || '';
   // const [status, setStatus] = useState(statues);
@@ -33,9 +33,9 @@ export default function PartnersSchoolDetailsPage({ id }) {
   // const handleChangeStatus = useCallback((newValue) => {
   //   setStatus(newValue);
   // }, []);
-  console.log(partnerSchoolDetails);
+  // console.log(partnerSchoolDetails);
   const Id = params.id;
-  console.log(params.id);
+  // console.log(params.id);
   // const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
   const currentOrder = [
     {

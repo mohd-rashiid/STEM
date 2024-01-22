@@ -144,7 +144,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       dispatch,
       limit: 10,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
 
@@ -164,7 +164,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       dispatch,
       countryId: selectedCountry,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllState(credentials));
   }, [dispatch, searchValueState, selectedCountry]);
 
@@ -189,7 +189,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       dispatch,
       stateId: selectedState,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchValueDistrict, selectedState]);
 

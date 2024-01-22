@@ -45,7 +45,7 @@ export default function EarningTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  console.log(partnerType === 'country_head');
+  // console.log(partnerType === 'country_head');
 
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
@@ -80,11 +80,29 @@ export default function EarningTableRow({
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell>
           <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            <Typography
+              sx={{ textTransform: 'capitalize', marginLeft: '5px', cursor: 'pointer' }}
+              variant="caption"
+              onClick={() => handleEditClick(row)}
+            >
               {/* {index + 1}    */}
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
+          {partnerType === 'country_head' && (
+            <>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner?.name}
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner_type?.title}
+                </Typography>
+              </TableCell>
+            </>
+          )}
           <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
@@ -131,28 +149,14 @@ export default function EarningTableRow({
               {status}
             </Label>
           </TableCell>
-
           {partnerType === 'country_head' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner_type?.title}
-                </Typography>
-              </TableCell>
-
-              <TableCell>
-                <Iconify
-                  icon="solar:eye-bold"
-                  onClick={() => handleEditClick(row)}
-                  sx={{ cursor: 'pointer' }}
-                />
-              </TableCell>
-            </>
+            <TableCell>
+              <Iconify
+                icon="solar:eye-bold"
+                onClick={() => handleEditClick(row)}
+                sx={{ cursor: 'pointer' }}
+              />
+            </TableCell>
           )}
         </TableRow>
       )}

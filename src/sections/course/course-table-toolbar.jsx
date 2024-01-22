@@ -41,13 +41,13 @@ export default function EarningsTableToolbar({
     },
     [onFilters]
   );
-  console.log(onFilters);
+  // console.log(onFilters);
   const { schoolList } = useSelector((state) => ({
     loading: state.school.loading,
 
     schoolList: state.school.school,
   }));
-  console.log(schoolList);
+  // console.log(schoolList);
   // const optionSchool = [
   //   { label: 'All', value: '' },
   //   ...(schoolList?.schools || []).map((results) => ({

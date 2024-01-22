@@ -46,7 +46,7 @@ export default function PartnerSchoolWhat() {
   )}`;
   const handleCopy = () => {
     // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
+    // console.log('Link copied to clipboard');
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
 

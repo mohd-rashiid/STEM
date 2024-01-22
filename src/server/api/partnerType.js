@@ -42,7 +42,7 @@ export const getAllPartnerType = createAsyncThunk(
       const URL_DROPDOWN = `/partner-type/admin/all`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      // console.log(response);
       if (response) {
         return response;
       }

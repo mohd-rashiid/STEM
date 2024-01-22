@@ -42,7 +42,7 @@ export default function ForgotPassward() {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
+    // console.log(data);
 
     const credentials = {
       state: data,

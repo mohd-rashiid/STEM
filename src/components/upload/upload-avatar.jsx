@@ -109,7 +109,7 @@ export default function UploadAvatar({
       alignItems="center"
       justifyContent="center"
       spacing={1}
-      className="upload-placeholder hover-show"
+      className="upload-placeholder"
       sx={{
         top: 0,
         left: 0,
@@ -208,7 +208,6 @@ export default function UploadAvatar({
           }),
           ...sx,
         }}
-        className="hover-show-container"
       >
         <input {...getInputProps()} />
 

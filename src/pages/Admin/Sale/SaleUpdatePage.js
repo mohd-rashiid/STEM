@@ -79,8 +79,8 @@ export default function SaleDetailsPage() {
       saleItemList: state.saleItem.saleItem,
     })
   );
-  console.log(schoolList);
-  console.log(saleDetails);
+  // console.log(schoolList);
+  // console.log(saleDetails);
   const Id = location.state;
 
   const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
@@ -145,7 +145,7 @@ export default function SaleDetailsPage() {
     setPartner(saleDetails?.partner?.name);
     setSchool(saleDetails?.school?.name);
   }, [saleDetails]);
-  console.log(saleDetails);
+  // console.log(saleDetails);
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
     const credentials = {

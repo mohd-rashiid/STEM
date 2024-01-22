@@ -31,6 +31,7 @@ export default function AuthClassicLayout({ children, image, title, role }) {
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
         <Logo
+          color="light"
           sx={{
             zIndex: 9,
             // No need for absolute positioning here

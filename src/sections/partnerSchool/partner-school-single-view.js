@@ -28,7 +28,7 @@ export default function PartnerSchoolSingleViewDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(isUpdate);
+  // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setPartnerSchoolId({});

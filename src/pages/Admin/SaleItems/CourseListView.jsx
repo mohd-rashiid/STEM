@@ -55,7 +55,7 @@ export default function CourseListView({ minimal }) {
     courseList: state.Course.courses,
   }));
 
-  console.log(courseList);
+  // console.log(courseList);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -65,7 +65,7 @@ export default function CourseListView({ minimal }) {
 
   const [tableData, setTableData] = useState([]);
 
-  console.log(tableData);
+  // console.log(tableData);
 
   const totalPage = courseList?.total;
   const TABLE_HEAD = [
@@ -95,11 +95,11 @@ export default function CourseListView({ minimal }) {
     setTableData(courseList?.courses);
   }, [courseList?.courses]);
 
-  console.log(courseList);
+  // console.log(courseList);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(dateError);
+  // console.log(dateError);
 
   const dataInPage = [];
 

@@ -90,7 +90,7 @@ export default function LandingHero() {
     >
       <Grid container spacing={2} alignItems="center" justifyContent="space-between">
         <Grid item>
-          <Logo
+          <Logo color="light"
             sx={{
               zIndex: 9,
               // No need for absolute positioning here

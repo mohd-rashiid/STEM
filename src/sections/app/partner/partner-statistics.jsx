@@ -17,7 +17,7 @@ export default function PartnerStatistics({ title, subheader, chart, ...other })
   const popover = usePopover();
 
   const [seriesData, setSeriesData] = useState('Month');
-  console.log(seriesData);
+  // console.log(seriesData);
 
   const chartOptions = useChart({
     colors,

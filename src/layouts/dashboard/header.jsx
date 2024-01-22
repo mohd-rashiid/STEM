@@ -36,8 +36,8 @@ export default function Header({ onOpenNav }) {
     account: state.auth.user,
   }));
 
-  console.log(settings);
-
+  // console.log(settings);
+  const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
 
   const isNavMini = settings.themeLayout === 'mini';
@@ -63,7 +63,17 @@ export default function Header({ onOpenNav }) {
       )}
 
       <Searchbar />
-
+      <Stack>
+        {!mdUp && (
+          <Logo
+            sx={{
+              zIndex: 9,
+              // No need for absolute positioning here
+              m: { xs: 2, md: 5 },
+            }}
+          />
+        )}
+      </Stack>
       <Stack
         flexGrow={1}
         direction="row"
@@ -104,15 +114,16 @@ export default function Header({ onOpenNav }) {
         </Stack>
 
         <AccountPopover />
-
-        <Stack alignItems="center" px={2}>
-          <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
-            {account?.name}
-          </Typography>
-          <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-            {userType?.replace('_', ' ')}
-          </Typography>
-        </Stack>
+        {mdUp && (
+          <Stack alignItems="center" px={2}>
+            <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
+              {account?.name}
+            </Typography>
+            <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
+              {userType?.replace('_', ' ')}
+            </Typography>
+          </Stack>
+        )}
       </Stack>
     </>
   );

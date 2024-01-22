@@ -49,7 +49,7 @@ export default function AccountView() {
     }
   }, [location?.hash]);
 
-  console.log(currentTab);
+  // console.log(currentTab);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>

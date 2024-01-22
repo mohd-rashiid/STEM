@@ -41,7 +41,7 @@ export default function EarningsTableToolbar({
     },
     [onFilters]
   );
-  console.log(onFilters);
+  // console.log(onFilters);
   const { schoolList } = useSelector((state) => ({
     loading: state.school.loading,
 
@@ -75,7 +75,7 @@ export default function EarningsTableToolbar({
       lab_model: '',
       dispatch,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllSchool(credentials));
   }, [dispatch, searchValue]);
 
@@ -111,7 +111,7 @@ export default function EarningsTableToolbar({
   // };
   const handleCopy = () => {
     // You can add any additional logic here when the link is copied
-    console.log('Link copied to clipboard');
+    // console.log('Link copied to clipboard');
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   return (

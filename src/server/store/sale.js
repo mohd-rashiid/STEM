@@ -107,9 +107,9 @@ export const saleSlice = createSlice({
       state.loading = true;
     },
     [deleteSale.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
+      // console.log('Action Payload:', action.payload);
       const jsonState = covertToJSON(state)?.sales;
-      console.log('JSON State :', jsonState);
+      // console.log('JSON State :', jsonState);
 
       const modifiedSaleItemList = {
         ...jsonState,

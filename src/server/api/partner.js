@@ -65,7 +65,7 @@ export const getAllPartner = createAsyncThunk(
       const URL_DROPDOWN = `/partner/admin/all`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      // console.log(response);
       if (response) {
         return {
           // response,
@@ -168,7 +168,7 @@ export const getAllPartnerSchool = createAsyncThunk(
           limit && limit
         }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${date.to}`
       );
-      console.log(response);
+      // console.log(response);
       if (response) {
         return {
           response,

@@ -36,7 +36,7 @@ export default function EarningsTableToolbar({
     },
     [onFilters]
   );
-  console.log(onFilters);
+  // console.log(onFilters);
   // const { schoolList } = useSelector((state) => ({
   //   schoolList: state.school.school,
   // }));
@@ -68,7 +68,7 @@ export default function EarningsTableToolbar({
       lab_model: '',
       dispatch,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllSchool(credentials));
   }, [dispatch, searchValue]);
 

@@ -25,7 +25,7 @@ SaleSingleViewDialog.propTypes = {
 export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(isUpdate);
+  // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setSaleId({});
@@ -50,13 +50,13 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
             {isUpdate?.sale_item?.course?.images &&
             isUpdate?.sale_item?.course?.images.length > 0 ? (
               <img
-                style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                style={{ width: '48px', height: '48px', borderRadius: '12px' }}
                 src={isUpdate?.sale_item?.course?.images[0].url}
                 alt="course img"
               />
             ) : (
               <img
-                style={{ width: '48px', height: '48px', borderRadius: '15px' }}
+                style={{ width: '48px', height: '48px', borderRadius: '12px' }}
                 src={noImage} // Replace with the path to your default image
                 alt="default img"
               />
@@ -87,7 +87,8 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
           <Grid item sx={{}}>
             <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
               {' '}
-              ₹{isUpdate?.item_price}
+              {/* ₹{isUpdate?.item_price} */}
+              ₹150
             </Typography>
           </Grid>
         </Stack>
@@ -139,7 +140,26 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               </Typography>
             </Grid>
           </Grid>
-
+          <Grid
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
+              <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
+                Sub Total
+              </Typography>
+            </Grid>
+            <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
+              {' '}
+              <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
+                ₹{isUpdate?.total_price}
+              </Typography>
+            </Grid>
+          </Grid>
           <Grid
             sx={{
               display: 'flex',

@@ -6,6 +6,8 @@ import Grid from '@mui/material/Unstable_Grid2';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import bag from 'src/assets/Dashboard/stack.png';
 import kit from 'src/assets/Dashboard/ic-glass-buy.png';
 import coin from 'src/assets/Dashboard/Coin Bag-small.png';
@@ -22,6 +24,7 @@ const SPACING = 2;
 
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   // const theme = useTheme();
+  const mdUp = useResponsive('up', 'md');
   const { dashboardData, earningsChartData, salesChart } = useSelector((state) => ({
     dashboardData: state.dashboard.dashboardData,
     loading: state.dashboard.loading,
@@ -31,8 +34,8 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   // const { enqueueSnackbar } = useSnackbar();
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
-  console.log(salesChart);
-  console.log(earningsChartData);
+  // console.log(salesChart);
+  // console.log(earningsChartData);
   const averageSales = totalSalesValue / totalSalesCount;
 
   const averageEarnings = totalEarningsValue / totalEarningsCount;
@@ -46,10 +49,13 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     (dashboardData?.totalSoldCount?.totalSchoolSoldCount ?? 0) +
     (dashboardData?.totalSoldCount?.totalCourseSoldCount ?? 0) +
     (dashboardData?.totalSoldCount?.totalProductSoldCount ?? 0);
+
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
       <Grid>
-        <Typography sx={{ fontWeight: '800', fontSize: '24px' }}>Hi, Welcome Back 👋</Typography>
+        <Typography sx={{ fontWeight: '800', fontSize: mdUp ? '24px' : '15px' }}>
+          Hi, Welcome Back 👋
+        </Typography>
       </Grid>
       <Grid xs={12}>
         <PartnerCheckInWidgets

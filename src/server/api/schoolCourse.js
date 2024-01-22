@@ -46,7 +46,7 @@ export const getAllSchoolCourse = createAsyncThunk(
       const URL_DROPDOWN = `/school-course/admin/all`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      // console.log(response);
       if (response) {
         return {
           // response,

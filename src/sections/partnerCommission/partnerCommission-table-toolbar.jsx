@@ -36,7 +36,7 @@ export default function PartnerCommissionTableToolbar({
   const dispatch = useDispatch();
   const { data: userType } = useGetEncryptLocalData('partnerType');
 
-  console.log(userType);
+  // console.log(userType);
   // const { sate, setSate } = dateFilter;
   const { partnerType, countryList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
