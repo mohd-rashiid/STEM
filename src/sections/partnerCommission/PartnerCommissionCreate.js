@@ -50,7 +50,7 @@ export default function CreatePartnerCommissionDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(isUpdate);
+  // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setOpenCountryId({});
@@ -65,7 +65,7 @@ export default function CreatePartnerCommissionDialog({
     stateList: state.address.state,
     partnerTypesList: state.partnerType.partnerType.response,
   }));
-  console.log(partnerTypesList);
+  // console.log(partnerTypesList);
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [searchValue, setSearchValue] = useState('');
@@ -74,10 +74,10 @@ export default function CreatePartnerCommissionDialog({
   const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
 
   const [type, setType] = useState('');
-  console.log(selectedCountry);
-  console.log(searchValue);
-  console.log(selectedPartnerType);
-  console.log(searchValuePartnerType);
+  // console.log(selectedCountry);
+  // console.log(searchValue);
+  // console.log(selectedPartnerType);
+  // console.log(searchValuePartnerType);
   const defaultPartnertype = useMemo(
     () => ({
       label: isUpdate?.partner_type?.title,
@@ -292,7 +292,7 @@ export default function CreatePartnerCommissionDialog({
     if (isUpdate?._id) {
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
     } else {
-      console.log('Creating with:', CreateCredentials);
+      // console.log('Creating with:', CreateCredentials);
       dispatch(createPartnerCommission(CreateCredentials));
     }
 
@@ -321,7 +321,7 @@ export default function CreatePartnerCommissionDialog({
       dispatch,
       limit: 10,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
 
@@ -341,7 +341,7 @@ export default function CreatePartnerCommissionDialog({
       dispatch,
       // countryId: selectedCountry,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, searchValuePartnerType]);
   const handleAutocompleteChangePartnerType = (_, newValue) => {
@@ -365,7 +365,7 @@ export default function CreatePartnerCommissionDialog({
   const handleTypeChange = (event) => {
     setType(event.target.value);
   };
-  console.log(isUpdate?.country?.name);
+  // console.log(isUpdate?.country?.name);
   const renderSchoolDetails = (
     <Stack spacing={3} sx={{ p: 1 }}>
       <Stack>

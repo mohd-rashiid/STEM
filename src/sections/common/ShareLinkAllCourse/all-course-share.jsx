@@ -33,7 +33,7 @@ export default function AppWelcome({
     partnerDetails: state.partner.profile,
   }));
   const [searchText, setSearchText] = useState();
-  console.log(courseList);
+  // console.log(courseList);
   // const handleCopy = () => {
   //   // You can add any additional logic here when the link is copied
   //   console.log('Link copied to clipboard');
@@ -51,7 +51,7 @@ export default function AppWelcome({
   }, [dispatch, searchText]);
   const canReset = false;
   const notFound = (!courseList?.courses?.length && canReset) || !courseList?.courses?.length;
-  console.log(partnerDetails?.partner_code);
+  // console.log(partnerDetails?.partner_code);
   return (
     <Card sx={{ width: '100%' }}>
       <Grid sx={{ position: 'relative' }}>

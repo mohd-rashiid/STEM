@@ -58,7 +58,7 @@ export default function AccountChangePassword() {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
+    // console.log(data);
     const credentials = {
       enqueueSnackbar,
       state: data,

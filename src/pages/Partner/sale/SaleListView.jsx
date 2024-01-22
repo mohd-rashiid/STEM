@@ -63,7 +63,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
+  // console.log(saleList);
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
@@ -77,6 +77,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
+
   const TABLE_HEAD = [
     { id: '', label: 'Number' },
     { id: 'createDate', label: 'Date' },
@@ -85,11 +86,19 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
   ];
-  if (partnerType === 'country_head') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
-    TABLE_HEAD.push({ id: 'partner_type', label: 'Partner Type' });
-    TABLE_HEAD.push({ id: '' });
-  }
+
+  const TABLE_HEAD_COUNTRY = [
+    { id: '', label: 'Number' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'partner', label: 'Partner' },
+    { id: 'partner_type', label: 'Partner Type' },
+    { id: 'sale_item', label: 'Sale Item' },
+    { id: 'saleType', label: 'Sale Type' },
+    { id: 'total_price', label: 'Total Price ' },
+    { id: 'status', label: 'Status' },
+    { id: '' },
+  ];
+
   const handleEditClick = (row) => {
     // console.log(row);
     if (row) {
@@ -109,7 +118,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       partnerType: selectedPartnerType?.value,
       dispatch,
     };
-    if (partnerType === 'country_head') {
+    if (partnerType === 'country_head' && partnerId) {
       dispatch(getSinglePartnerSale(credentials));
     } else {
       dispatch(getAllSale(credentials));
@@ -174,7 +183,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -228,6 +237,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     }
   };
 
+  const denseHeight = table.dense ? 56 : 56 + 20;
   return (
     <>
       {saleSingleViewDialog && (
@@ -379,7 +389,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
+                  headLabel={partnerType === 'country_head' ? TABLE_HEAD_COUNTRY : TABLE_HEAD}
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}

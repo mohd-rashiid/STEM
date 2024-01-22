@@ -51,7 +51,7 @@ export default function SchoolDetailsPage() {
     labModelList: state.labModel.labModel,
     partnersList: state.partner.partner,
   }));
-  console.log(schoolDetails);
+  // console.log(schoolDetails);
   const Id = location.state;
 
   const [isSaved, setIsSaved] = useState(false);
@@ -109,14 +109,14 @@ export default function SchoolDetailsPage() {
       country: schoolDetails?.address?.country,
     });
   }, [formattedInstallationDate, reset, schoolDetails]);
-  console.log(moment(schoolDetails?.installation_date || null).format('DD-MM-YYYY'));
+  // console.log(moment(schoolDetails?.installation_date || null).format('DD-MM-YYYY'));
   useEffect(() => {
     // setFormattedDate(moment(schoolDetails?.installation_date).format('DD-MM-YYYY'));
 
     setPartner(schoolDetails?.partner?.name);
     setLabModel(schoolDetails?.lab_model?.title);
   }, [schoolDetails]);
-  console.log(schoolDetails);
+  // console.log(schoolDetails);
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
     const credentials = {

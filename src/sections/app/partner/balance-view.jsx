@@ -32,7 +32,7 @@ export default function PartnerCheckInWidgets({
     loading: state.dashboard.loading,
     balanceChartData: state.dashboard.balanceChart,
   }));
-  console.log(balanceChartData);
+  // console.log(balanceChartData);
   // const smUp = useResponsive('up', 'sm');
 
   // const {
@@ -46,19 +46,19 @@ export default function PartnerCheckInWidgets({
 
   function checkSignTheme() {
     if (incrementBalance > 0) {
-      return '#22C55E'
+      return '#22C55E';
     }
     if (incrementBalance < 0) {
-      return 'red'
+      return 'red';
     }
-    return 'inherit'
+    return 'inherit';
   }
   function checkSign() {
     if (incrementBalance > 0) {
       return `+ ${incrementBalance} `;
     }
     if (incrementBalance < 0) {
-      return `- ${Math.abs(incrementBalance)} `
+      return `- ${Math.abs(incrementBalance)} `;
     }
     return incrementBalance || '0 ';
   }
@@ -158,7 +158,6 @@ export default function PartnerCheckInWidgets({
                     fontWeight: '700',
                   }}
                 >
-
                   {checkSign}
                 </Typography>
               </Grid>
@@ -195,7 +194,8 @@ export default function PartnerCheckInWidgets({
                   {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
                 <span style={{ color: 'black', fontWeight: '700' }}>
-                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`} %&nbsp;&nbsp;
+                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}
+                  %&nbsp;&nbsp;
                 </span>{' '}
                 than last month
               </Typography>

@@ -87,9 +87,9 @@ export const partnerCommissionSlice = createSlice({
     //   state.error = {};
     // },
     [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
-      console.log(action.payload);
+      // console.log(action.payload);
       const jsonState = covertToJSON(state)?.partnerCommission;
-      console.log(jsonState);
+      // console.log(jsonState);
       const modifiedPartnerCommissionList = {
         ...jsonState,
         response: {
@@ -99,7 +99,7 @@ export const partnerCommissionSlice = createSlice({
           ),
         },
       };
-      console.log(modifiedPartnerCommissionList);
+      // console.log(modifiedPartnerCommissionList);
 
       state.loading = false;
       // state.partnerCommission = modifiedPartnerCommissionList;
@@ -131,7 +131,7 @@ export const partnerCommissionSlice = createSlice({
     },
     [deletePartnerCommission.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.partnerCommission;
-      console.log(jsonState);
+      // console.log(jsonState);
       const modifiedPartnerCommissionList = {
         ...jsonState,
         response: {
@@ -145,8 +145,8 @@ export const partnerCommissionSlice = createSlice({
         // ),
       };
 
-      console.log(action.payload);
-      console.log(modifiedPartnerCommissionList);
+      // console.log(action.payload);
+      // console.log(modifiedPartnerCommissionList);
       state.loading = false;
       state.partnerCommission = modifiedPartnerCommissionList;
       state.error = {};

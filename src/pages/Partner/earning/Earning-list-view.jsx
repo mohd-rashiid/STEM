@@ -91,7 +91,7 @@ export default function EarningListView({ minimal, partnerId }) {
       partner: partnerId,
       dispatch,
     };
-    if (partnerType === 'country_head') {
+    if (partnerType === 'country_head' && partnerId) {
       dispatch(getSinglePartnerEarning(credentials));
     } else {
       dispatch(getAllEarning(credentials));
@@ -158,8 +158,8 @@ export default function EarningListView({ minimal, partnerId }) {
     },
     [router]
   );
-  console.log(table.rowsPerPage);
-  console.log(table.page);
+  // console.log(table.rowsPerPage);
+  // console.log(table.page);
   // const handleFilters = (type) => {
   //   switch (type) {
   //     case 'Status':
@@ -254,7 +254,7 @@ export default function EarningListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult

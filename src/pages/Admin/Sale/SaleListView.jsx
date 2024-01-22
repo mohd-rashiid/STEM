@@ -62,11 +62,11 @@ export default function SaleListView() {
     loading: state.enquiry.loading,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
+  // console.log(saleList);
   const [type, setType] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
-  console.log(type);
+  // console.log(type);
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
   // };
@@ -116,7 +116,7 @@ export default function SaleListView() {
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(dateError);
+  // console.log(dateError);
 
   const dataInPage = [];
 

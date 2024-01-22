@@ -6,6 +6,7 @@ import Link from '@mui/material/Link';
 
 import { RouterLink } from 'src/routes/components';
 
+import logoDarkPng from 'src/assets/logo/logo_dark.png';
 import logoWhitePng from 'src/assets/logo/logo_white.png';
 import logoSmWhitePng from 'src/assets/logo/logo_sm_white.png';
 
@@ -14,8 +15,9 @@ import { useSettingsContext } from '../settings';
 
 // ----------------------------------------------------------------------
 
-const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
+const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
+  const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
   const logo = (
     <>
@@ -33,7 +35,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image alt="logo" src={logoWhitePng} />
+          <Image alt="logo" src={selectedLogo} />
         </Box>
       ) : (
         <Box
@@ -47,7 +49,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image objectFit="contain" alt="logo" src={logoWhitePng} />
+          <Image objectFit="contain" alt="logo" src={selectedLogo} />
         </Box>
       )}
     </>
@@ -103,6 +105,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
 Logo.propTypes = {
   disabledLink: PropTypes.bool,
   sx: PropTypes.object,
+  color: PropTypes.any,
 };
 
 export default Logo;

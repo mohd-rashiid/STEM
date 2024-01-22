@@ -73,7 +73,7 @@ export default function SalePage() {
     partnersList: state.partner.partner,
     saleItemList: state.saleItem.saleItem,
   }));
-  console.log(saleList);
+  // console.log(saleList);
   // saleItem
   const [saleItem, setSaleItem] = useState('Search saleItem');
   const [selectedSaleItemId, setSelectedSaleItemId] = useState();
@@ -90,7 +90,7 @@ export default function SalePage() {
     tab: 0,
     label: 'all',
   });
-  console.log();
+  // console.log();
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
     _id: '',
@@ -104,7 +104,7 @@ export default function SalePage() {
 
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
-  console.log(sortBy);
+  // console.log(sortBy);
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);

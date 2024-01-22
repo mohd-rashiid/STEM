@@ -34,7 +34,7 @@ export const getAllPartnerCommission = createAsyncThunk(
           limit && limit
         }&type=${type && type}&partner_type=${partnerType || ''}&country=${country || ''}`
       );
-      console.log(response);
+      // console.log(response);
       if (response) {
         return {
           response,
@@ -52,7 +52,7 @@ export const getPartnerCommissionDetails = createAsyncThunk(
   'partner-commission/single',
   async ({ partnerCommissionId, dispatch }) => {
     try {
-      console.log('ID:', partnerCommissionId);
+      // console.log('ID:', partnerCommissionId);
       const response = await get(`/partner-commission/admin/${partnerCommissionId}`);
       if (response) {
         return response;

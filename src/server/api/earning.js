@@ -12,7 +12,7 @@ export const getAllEarning = createAsyncThunk(
           sort && sort
         }&dateFrom=${date.from}&dateTo=${date.to}`
       );
-      console.log(response);
+      // console.log(response);
       if (response) {
         return response;
       }
@@ -33,7 +33,7 @@ export const getSinglePartnerEarning = createAsyncThunk(
           limit || 10
         }&sort=${sort && sort}&dateFrom=${date.from}&dateTo=${date.to}`
       );
-      console.log(response);
+      // console.log(response);
       if (response) {
         return response;
       }

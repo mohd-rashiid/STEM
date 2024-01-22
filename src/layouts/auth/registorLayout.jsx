@@ -35,6 +35,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
         <Logo
+          color="light"
           sx={{
             zIndex: 9,
             m: { xs: 2, md: 5 },

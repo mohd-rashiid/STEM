@@ -31,7 +31,7 @@ export default function ShareLinkAllCourse() {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   // const SPACING = 3;
-  console.log(location);
+  // console.log(location);
   return (
     <>
       <Stack

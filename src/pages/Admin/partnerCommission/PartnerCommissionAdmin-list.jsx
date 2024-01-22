@@ -58,7 +58,7 @@ export default function PartnerCommissionAdmin() {
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
-  console.log(partnerCommissionList);
+  // console.log(partnerCommissionList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -83,7 +83,7 @@ export default function PartnerCommissionAdmin() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-  console.log(totalPage);
+  // console.log(totalPage);
   const TABLE_HEAD = [
     { id: '', label: 'Index' },
     { id: 'createDate', label: 'Create' },
@@ -116,7 +116,7 @@ export default function PartnerCommissionAdmin() {
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(dateError);
+  // console.log(dateError);
 
   const dataInPage = [];
 

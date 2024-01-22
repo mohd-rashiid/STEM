@@ -61,7 +61,7 @@ export default function EarningListView() {
 
     schoolList: state.school.school,
   }));
-  console.log(schoolList);
+  // console.log(schoolList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
