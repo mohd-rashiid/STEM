@@ -6,6 +6,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import AccountView from 'src/pages/Auth/profile';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
+import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
 // eslint-disable-next-line import/no-unresolved
 import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Dashboard/DashboardSchoolApp';
@@ -37,6 +38,20 @@ export default function Router() {
 
   const mainRouteContainer = [
     {
+      path: '/on-boarding',
+      element: (
+        <AuthGuard>
+           {/* // new layout */}
+          {/* <DashboardLayout > */}
+            <Suspense fallback={<LoadingScreen />}>
+              <OnBoarding />
+            </Suspense>
+          {/* </DashboardLayout> */}
+        </AuthGuard>
+      ),
+    },
+    {
+
       path: '/dashboard',
       element: (
         <AuthGuard>
@@ -56,8 +71,9 @@ export default function Router() {
         { path: '404', element: <Page404 /> },
         { path: '*', element: <Navigate to="/dashboard/404" /> },
       ],
-    },
 
+    },
+ 
     // handle notfound routes
     {
       path: '/',

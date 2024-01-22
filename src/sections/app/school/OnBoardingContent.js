@@ -21,28 +21,30 @@ import labModel1 from '../../../assets/labModel/img1.png';
 import classIcon from '../../../assets/labModel/file.png';
 import session from '../../../assets/labModel/session.png';
 
-export default function OnBoardingContent({
-  activeStep,
-  setSelectedLabModel,
-  selectedLabModel,
-  setSelectedClasses,
-  selectedClasses,
-  setSchoolClassDivisions,
-  schoolClassDivisions,
-  setSelectedSession,
-  selectedSession,
-  labModel,
-  classes,
-  schoolClasses,
-  sessions,
-  schoolId,
-}) {
-  const handleLabModel = (labModelName) => {
-    setSelectedLabModel(labModelName);
+export default function OnBoardingContent({ onBoardingData }) {
+  const {
+    activeStep,
+    setSelectedLabModel,
+    selectedLabModel,
+    setSelectedClasses,
+    selectedClasses,
+    setSchoolClassDivisions,
+    schoolClassDivisions,
+    setSelectedSession,
+    selectedSession,
+    labModel,
+    classes,
+    schoolClassList,
+    sessions,
+    schoolId,
+  } = onBoardingData;
+
+  const handleLabModel = (labModelData) => {
+    setSelectedLabModel({ ...selectedLabModel, title: labModelData?.title, id: labModelData?._id });
   };
 
-  const handleSession = (sessionName) => {
-    setSelectedSession(sessionName);
+  const handleSession = (sessionData) => {
+    setSelectedSession({ ...selectedSession, count: sessionData?.count, id: sessionData?._id });
   };
 
   const handleClasses = (classDetails) => {
@@ -74,7 +76,8 @@ export default function OnBoardingContent({
         ...division,
         {
           school: item?.school?._id,
-          school_class: item?.class?._id,
+          school_class: item?._id,
+          course: item?.class?.course,
           title: e.target.value,
           description: '',
         },
@@ -126,11 +129,11 @@ export default function OnBoardingContent({
           </Typography>
           <Stack direction="row" spacing={1} my={4}>
             {labModel?.labModels?.map((item, key) => (
-              <Card sx={{ maxWidth: 345, marginRight: '24px' }}>
+              <Card key={key} sx={{ maxWidth: 368, marginRight: '24px' }}>
                 <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
                 <CardContent>
                   <Typography fontSize={15} fontWeight={600} component="div">
-                    The Power of Positive Thinking: Transform Your Mindset
+                    {item?.title}
                   </Typography>
                   <Typography
                     fontSize={13}
@@ -145,15 +148,19 @@ export default function OnBoardingContent({
                     <Button
                       size="medium"
                       sx={{
-                        color: selectedLabModel === item?._id ? 'white' : "'#212B36'",
+                        color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
                         borderRadius: '50px',
-                        border: '1px solid grey',
-                        backgroundColor: selectedLabModel === item?._id && '#007867',
+                        border: selectedLabModel?.id === item?._id ? 'none' : '1px solid grey',
+                        backgroundColor: selectedLabModel?.id === item?._id && '#007867',
+                        '&:hover': {
+                          backgroundColor: selectedLabModel?.id === item?._id && '#007867',
+                          color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
+                        },
                       }}
-                      onClick={() => handleLabModel(item?._id)}
+                      onClick={() => handleLabModel(item)}
                     >
-                      {selectedLabModel === item?._id && <CheckIcon />}
-                      {selectedLabModel === item?._id ? 'Selected' : 'Select'}
+                      {selectedLabModel?.id === item?._id && <CheckIcon />}
+                      {selectedLabModel?.id === item?._id ? 'Selected' : 'Select'}
                     </Button>
                   </Box>
                 </CardContent>
@@ -197,19 +204,23 @@ export default function OnBoardingContent({
                         </Stack>
                       </Box>
                       <Button
-                        onClick={() => handleSession(item?._id)}
+                        onClick={() => handleSession(item)}
                         sx={{
-                          border: selectedSession !== item?._id && '1px solid #919EAB52',
+                          border: selectedSession?.id !== item?._id && '1px solid #919EAB52',
                           borderRadius: '50px',
                           px: '15px',
-                          backgroundColor: selectedSession === item?._id && '#00A76F14',
-                          color: selectedSession === item?._id ? '#007867' : '#212B36',
+                          backgroundColor: selectedSession?.id === item?._id && '#00A76F14',
+                          color: selectedSession?.id === item?._id ? '#007867' : '#212B36',
+                          '&:hover': {
+                            backgroundColor: selectedSession?.id === item?._id && '#00A76F14',
+                            color: selectedSession?.id === item?._id ? '#007867' : '#212B36',
+                          },
                         }}
                       >
-                        {selectedSession === item?._id && (
+                        {selectedSession?.id === item?._id && (
                           <CheckIcon fontSize="small" sx={{ mr: 1 }} />
                         )}
-                        {selectedSession === item?._id ? 'Selected' : 'Select'}
+                        {selectedSession?.id === item?._id ? 'Selected' : 'Select'}
                       </Button>
                     </Grid>
                   </CardContent>
@@ -297,7 +308,7 @@ export default function OnBoardingContent({
             Test description test description hjghdrtsdesa gcfsser
           </Typography>
           <Stack mt="40px">
-            {schoolClasses?.schoolClasses?.map((item, key) => (
+            {schoolClassList?.schoolClasses?.map((item, key) => (
               <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
                 <Chip
                   label={`Class ${item?.title}`}
@@ -316,7 +327,7 @@ export default function OnBoardingContent({
                 <Typography fontSize="14px" fontWeight={700} pl="12px">
                   :
                 </Typography>
-                {FilteredDivisions(item?.class?._id)?.map((div, index) => (
+                {FilteredDivisions(item?._id)?.map((div, index) => (
                   <Chip
                     label={div?.title}
                     className="div-chip"
@@ -369,6 +380,99 @@ export default function OnBoardingContent({
           <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography>
+          <Box display="flex">
+            <Card
+              variant="outlined"
+              sx={{
+                minWidth: 348,
+                minHeight: 90,
+                marginRight: '24px',
+                marginTop: '40px',
+                boxShadow: 'none',
+                padding: '20px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={600} color="#00A76F">
+                Lab Model
+              </Typography>
+              <Typography pt="10px" fontSize={20} fontWeight={700} color="#212B36">
+                {selectedLabModel?.title}
+              </Typography>
+            </Card>
+            <Card
+              variant="outlined"
+              sx={{
+                minWidth: 144,
+                minHeight: 90,
+                marginRight: '24px',
+                marginTop: '40px',
+                boxShadow: 'none',
+                padding: '20px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={600} color="#00A76F">
+                Sessions
+              </Typography>
+              <Typography pt="10px" fontSize={20} fontWeight={700} color="#5119B7">
+                {selectedSession?.count} Sessions
+              </Typography>
+            </Card>
+          </Box>
+          <Card
+            variant="outlined"
+            sx={{
+              marginRight: '24px',
+              marginTop: '40px',
+              boxShadow: 'none',
+              padding: '28px',
+            }}
+          >
+            <Typography fontSize={14} fontWeight={600} color="#00A76F">
+              Class and divisions
+            </Typography>
+            <Stack mt="20px">
+              {schoolClassList?.schoolClasses?.map((item, key) => (
+                <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
+                  <Chip
+                    label={`Class ${item?.title}`}
+                    sx={{
+                      width: 'max-content',
+                      height: '40px',
+                      borderRadius: '50px',
+                      color: 'white',
+                      backgroundColor: '#007867',
+                      fontSize: '14px',
+                      fontWeight: 700,
+                    }}
+                  />
+                  <Typography fontSize="14px" fontWeight={700} pl="12px">
+                    :
+                  </Typography>
+                  {FilteredDivisions(item?._id)?.map((div, index) => (
+                    <Chip
+                      label={div?.title}
+                      className="div-chip"
+                      key={index}
+                      sx={{
+                        width: 'max-content',
+                        height: '40px',
+                        borderRadius: '50px',
+                        color: '#212B36',
+                        backgroundColor: 'white',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        border: '1px solid #919EAB52',
+                        marginLeft: '12px',
+                        '&:hover': {
+                          backgroundColor: 'white',
+                        },
+                      }}
+                    />
+                  ))}
+                </Stack>
+              ))}
+            </Stack>
+          </Card>
         </Box>
       )}
     </>
@@ -376,18 +480,5 @@ export default function OnBoardingContent({
 }
 
 OnBoardingContent.propTypes = {
-  activeStep: PropTypes.any,
-  setSelectedLabModel: PropTypes.any,
-  selectedLabModel: PropTypes.any,
-  setSelectedClasses: PropTypes.any,
-  selectedClasses: PropTypes.any,
-  setSchoolClassDivisions: PropTypes.any,
-  schoolClassDivisions: PropTypes.any,
-  setSelectedSession: PropTypes.any,
-  selectedSession: PropTypes.any,
-  labModel: PropTypes.any,
-  classes: PropTypes.any,
-  schoolClasses: PropTypes.any,
-  sessions: PropTypes.any,
-  schoolId: PropTypes.any,
+  onBoardingData: PropTypes.any,
 };

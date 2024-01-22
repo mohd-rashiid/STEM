@@ -1,30 +1,21 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
-export const createSchoolCourse= createAsyncThunk(
+export const createSchoolCourse = createAsyncThunk(
   'school-course/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ dispatch, navigate }) => {
     try {
       const URL = `/school-course/admin/new`;
-      const response = await post(URL, state);
+      const response = await post(URL);
       if (response) {
-        handleClose();
-        handleClear();
-        dispatch(
-          getAllSchoolCourse({
-            page: 1,
-            search: '',
-            dispatch,
-            limit: 10,
-            partner: '',
-            lab_model: '',
-          })
-        );
         dispatch(
           activeSnack({ type: 'success', message: 'School-course Item created successfully' })
         );
+        navigate(paths.dashboard.root);
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
