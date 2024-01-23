@@ -87,10 +87,11 @@ export default function SaleListView() {
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
   const TABLE_HEAD = [
+    { id: '', label: 'Number' },
     { id: 'createDate', label: 'Create' },
     { id: 'total_price', label: 'Price ' },
-    { id: 'sale_status', label: 'Status' },
     { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
+    { id: 'sale_status', label: 'Status' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -181,7 +182,6 @@ export default function SaleListView() {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-        
           links={[
             {
               name: 'Dashboard',
@@ -293,9 +293,11 @@ export default function SaleListView() {
                   }
                 />
 
-                <TableBody >
+                <TableBody>
                   {(tableData || []).map((row) => (
                     <SaleTableRow
+                    page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

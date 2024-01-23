@@ -13,7 +13,7 @@ import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -92,7 +92,7 @@ export default function PartnerCommissionTableRow({
     dispatch(deletePartnerCommission(credentials));
     confirm.onFalse();
   };
-  const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
       {loading ? (
@@ -124,7 +124,7 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell>
-       
+
           <TableCell>
             <ListItemText
               primary={country?.name}
