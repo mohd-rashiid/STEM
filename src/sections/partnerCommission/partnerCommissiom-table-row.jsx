@@ -164,6 +164,7 @@ export default function PartnerCommissionTableRow({
               {type}
             </Typography>
           </TableCell>
+
           {role === 'partner' && (
             <TableCell align="left">
               <Iconify
@@ -182,19 +183,11 @@ export default function PartnerCommissionTableRow({
             </TableCell>
           )}
           {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
           )}
         </TableRow>
       )}
@@ -216,8 +209,8 @@ export default function PartnerCommissionTableRow({
           View
         </MenuItem>
 
-        <MenuItem>
-          <Iconify icon="solar:pen-bold" onClick={() => handleEditClick(row)} />
+        <MenuItem onClick={() => handleEditClick(row)}>
+          <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
 

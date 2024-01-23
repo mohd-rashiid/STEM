@@ -25,7 +25,7 @@ SaleSingleViewDialog.propTypes = {
 export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  // console.log(isUpdate);
+  console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setSaleId({});
@@ -118,68 +118,73 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               </Typography>
             </Grid>
           </Grid> */}
-
-          <Grid
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '8px',
-            }}
-          >
-            <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-              <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#919EAB' }}>
-                Discount
-              </Typography>
+          {isUpdate?.discount  && (
+            <Grid
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '8px',
+              }}
+            >
+              <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
+                <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#919EAB' }}>
+                  Discount
+                </Typography>
+              </Grid>
+              <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
+                {' '}
+                <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#22C55E' }}>
+                  ₹{isUpdate?.discount}
+                </Typography>
+              </Grid>
             </Grid>
-            <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-              {' '}
-              <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#22C55E' }}>
-                ₹{isUpdate?.discount}
-              </Typography>
+          )}
+          {isUpdate?.item_price && (
+            <Grid
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
+                  Sub Total
+                </Typography>
+              </Grid>
+              <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
+                {' '}
+                <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
+                  ₹{isUpdate?.item_price}
+                </Typography>
+              </Grid>
             </Grid>
-          </Grid>
-          <Grid
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-              <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
-                Sub Total
-              </Typography>
+          )}
+          {isUpdate?.total_price && (
+            <Grid
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
+                <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
+                  Total
+                </Typography>
+              </Grid>
+              <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
+                {' '}
+                <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
+                  ₹{isUpdate?.total_price}
+                </Typography>
+              </Grid>
             </Grid>
-            <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-              {' '}
-              <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
-                ₹{isUpdate?.total_price}
-              </Typography>
-            </Grid>
-          </Grid>
-          <Grid
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-              <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
-                Total
-              </Typography>
-            </Grid>
-            <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-              {' '}
-              <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
-                ₹{isUpdate?.total_price}
-              </Typography>
-            </Grid>
-          </Grid>
+          )}
         </Stack>
       </Stack>
     </Stack>
@@ -194,18 +199,20 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
       >
         <DialogTitle id="responsive-dialog-title">
           Sale Items Details
-          <Label
-            variant="soft"
-            color={
-              (isUpdate?.status === 'approved' && 'success') ||
-              (isUpdate?.status === 'processing' && 'warning') ||
-              (isUpdate?.status === 'overdue' && 'rejected') ||
-              'default'
-            }
-            sx={{ marginLeft: 2 }}
-          >
-            {isUpdate?.status}
-          </Label>
+          {isUpdate?.status && (
+            <Label
+              variant="soft"
+              color={
+                (isUpdate?.status === 'approved' && 'success') ||
+                (isUpdate?.status === 'processing' && 'warning') ||
+                (isUpdate?.status === 'overdue' && 'rejected') ||
+                'default'
+              }
+              sx={{ marginLeft: 2 }}
+            >
+              {isUpdate?.status}
+            </Label>
+          )}
           <IconButton
             edge="end"
             color="inherit"

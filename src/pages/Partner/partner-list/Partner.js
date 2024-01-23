@@ -49,14 +49,14 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { _id: 'name', label: 'name', alignRight: false },
+  { _id: 'name', label: 'Name', alignRight: false },
   { _id: 'phone', label: 'Phone', alignRight: false },
 
   { _id: 'type', label: 'Type', alignRight: false },
   { _id: 'partner_type', label: 'Partner Type', alignRight: false },
   { _id: 'head_partner', label: 'Head Partner', alignRight: false },
 
-  { _id: 'country', label: 'country', alignRight: false },
+  { _id: 'country', label: 'Country', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
 

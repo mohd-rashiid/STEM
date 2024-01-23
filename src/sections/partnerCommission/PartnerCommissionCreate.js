@@ -63,9 +63,9 @@ export default function CreatePartnerCommissionDialog({
     countryList: state.country.country,
     error: state.country.error,
     stateList: state.address.state,
-    partnerTypesList: state.partnerType.partnerType.response,
+    partnerTypesList: state.partnerType.partnerType,
   }));
-  // console.log(partnerTypesList);
+  console.log(partnerTypesList);
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [searchValue, setSearchValue] = useState('');
@@ -80,16 +80,16 @@ export default function CreatePartnerCommissionDialog({
   // console.log(searchValuePartnerType);
   const defaultPartnertype = useMemo(
     () => ({
-      label: isUpdate?.partner_type?.title,
-      value: isUpdate?.partner_type?._id,
+      label: isUpdate?.partner_type?.title || '',
+      value: isUpdate?.partner_type?._id || '',
     }),
     [isUpdate]
   );
 
   const defaultCountry = useMemo(
     () => ({
-      label: isUpdate?.country?.name,
-      value: isUpdate?.country?._id,
+      label: isUpdate?.country?.name || '',
+      value: isUpdate?.country?._id || '',
     }),
     [isUpdate]
   );
@@ -171,7 +171,8 @@ export default function CreatePartnerCommissionDialog({
   const RegisterSchoolSchema = Yup.object().shape({
     country: Yup.object(),
     partner_type: Yup.object(),
-    commission_percentage: Yup.string(),
+    direct_commission: Yup.string(),
+    hierarchy_commission: Yup.string(),
     type: Yup.string(),
   });
 
@@ -189,7 +190,8 @@ export default function CreatePartnerCommissionDialog({
       return {
         // country: isUpdate?.country_code || '',
         // partner_type: isUpdate?.partner_type || '',
-        commission_percentage: isUpdate?.commission_percentage || '',
+        direct_commission: isUpdate?.direct_commission || '',
+        hierarchy_commission: isUpdate?.hierarchy_commission || '',
         setType: isUpdate?.type || '',
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
@@ -198,14 +200,16 @@ export default function CreatePartnerCommissionDialog({
     return {
       partner_type: {},
       country: {},
-      commission_percentage: '',
+      direct_commission: '',
+      hierarchy_commission: '',
       type: '',
     };
   }, [
     defaultCountry,
     defaultPartnertype,
     isUpdate?._id,
-    isUpdate?.commission_percentage,
+    isUpdate?.direct_commission,
+    isUpdate?.hierarchy_commission,
     isUpdate?.type,
   ]);
 
@@ -267,7 +271,8 @@ export default function CreatePartnerCommissionDialog({
         country: selectedCountry,
         partner_type: selectedPartnerType,
         type,
-        commission_percentage: parseInt(data?.commission_percentage),
+        direct_commission: parseInt(data?.direct_commission),
+        hierarchy_commission: parseInt(data?.hierarchy_commission),
       },
       dispatch,
       handleClose,
@@ -280,7 +285,8 @@ export default function CreatePartnerCommissionDialog({
         country: selectedCountry,
         partner_type: selectedPartnerType,
         type,
-        commission_percentage: parseInt(data?.commission_percentage),
+        direct_commission: parseInt(data?.direct_commission),
+        hierarchy_commission: parseInt(data?.hierarchy_commission),
       },
       partnerCommissionId: isUpdate?._id,
       dispatch,
@@ -425,10 +431,13 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Stack spacing={1.5}>
+        <RHFTextField name="direct_commission" type="number" placeholder="Direct Commission" />
+      </Stack>
+      <Stack spacing={1.5}>
         <RHFTextField
-          name="commission_percentage"
+          name="hierarchy_commission"
           type="number"
-          placeholder="Commission Percentage"
+          placeholder="Hierarchy Commission"
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>

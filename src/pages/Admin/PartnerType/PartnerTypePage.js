@@ -38,11 +38,11 @@ const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
   { _id: 'created_on', label: 'Created On', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
-  { _id: 'type', label: 'Type', alignRight: false },
+
   { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },
   { _id: 'country', label: 'Country', alignRight: false },
-  { _id: 'description', label: 'Description', alignRight: false },
-
+  // { _id: 'description', label: 'Description', alignRight: false },
+  { _id: 'priority', label: 'Priority', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
 
@@ -246,7 +246,7 @@ export default function PartnerType() {
                         title,
                         description,
                         head_partner_type,
-                        type,
+                        priority,
                         country,
                         createdAt,
                       } = item;
@@ -272,7 +272,7 @@ export default function PartnerType() {
                               {title}
                             </Stack>
                           </TableCell>
-                          <TableCell align="left">{type}</TableCell>
+                          <TableCell align="left">{priority}</TableCell>
                           <TableCell align="left">{head_partner_type?.title}</TableCell>
                           <TableCell align="left">{country?.name}</TableCell>
                           <TableCell align="left">{description}</TableCell>

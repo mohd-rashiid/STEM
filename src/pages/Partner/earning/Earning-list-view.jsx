@@ -45,7 +45,7 @@ import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: '', label: 'Number' },
+  { id: '', label: 'No.' },
   { id: 'createDate', label: 'Date' },
   { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },

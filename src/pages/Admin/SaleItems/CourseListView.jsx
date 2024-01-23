@@ -76,9 +76,9 @@ export default function CourseListView({ minimal }) {
     { id: 'action', label: '' },
     { id: '', label: '' },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
+  // if (role === 'super_admin') {
+  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  // }
 
   useEffect(() => {
     const credentials = {

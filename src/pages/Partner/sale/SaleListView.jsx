@@ -79,7 +79,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const totalPage = saleList?.total;
 
   const TABLE_HEAD = [
-    { id: '', label: 'Number' },
+    { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
     { id: 'saleType', label: 'Sale Type' },
@@ -88,7 +88,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   ];
 
   const TABLE_HEAD_COUNTRY = [
-    { id: '', label: 'Number' },
+    { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'partner', label: 'Partner' },
     { id: 'partner_type', label: 'Partner Type' },
@@ -210,7 +210,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       case 'Search':
         setSearchText();
         break;
-      case 'Partner Type':
+      case 'Partner Type': 
         setSelectedPartnerType();
         break;
       case 'Sale Type':
