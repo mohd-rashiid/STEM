@@ -19,6 +19,7 @@ import LoginAdmin from 'src/assets/other/LoginAdmin.png';
 import NewPasswordPage from 'src/pages/Auth/NewPassword';
 import SaleItemsListView from 'src/pages/Admin/SaleItems';
 import LoginSchool from 'src/assets/other/LoginSchool.png';
+import SchoolProfile from 'src/pages/School/SchoolProfile';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
@@ -300,16 +301,16 @@ const partnerRoutes = [
 // school user (school admin)
 const schoolUserRoutes = [
   {
+    path: 'school-profile',
+    element: <SchoolProfile />,
+  },
+  {
     path: 'course',
-    element: 'all course of this school',
+    element: 'My Course!!!',
   },
   {
-    path: 'course/:id',
-    element: 'single view of this course like udemy',
-  },
-  {
-    path: 'class',
-    element: 'class all list with table',
+    path: 'lab',
+    element: 'Lab Details!!!',
   },
 ];
 

@@ -80,12 +80,12 @@ export default function ConfirmRoleView({ minimal }) {
       useSetRole(currentRole); // neverdelete
       console.log(currentRole); // neverdelete
       console.log(schoolUserProfile?.is_on_boarding); 
-      if (currentRole === 'school_user' && schoolUserProfile?.is_on_boarding){
+      if (currentRole === 'school_user' && !schoolUserProfile?.is_on_boarding){
         navigate(paths.dashboard.onBoarding)
       } else if(currentRole === 'partner'){
         navigate(paths.dashboard.root)
       }else{
-        navigate(paths.public.landing)
+        navigate(paths.dashboard.root)
       }
     }
   };

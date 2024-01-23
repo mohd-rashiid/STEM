@@ -101,15 +101,16 @@ const schoolSideBarData = [
     subheader: 'Dashboard',
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'School Details', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Classes ', path: paths.dashboard.class, icon: <FlightClassTwoToneIcon /> },
+      { title: 'School Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking')},
+      { title: 'My Course', path: paths.dashboard.course, icon: icon('ic_order')},
+      { title: 'Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce')},
     ],
   },
 
-  {
-    subheader: 'LMS',
-    items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
-  },
+  // {
+  //   subheader: 'LMS',
+  //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
+  // },
 ];
 
 export function useNavData() {

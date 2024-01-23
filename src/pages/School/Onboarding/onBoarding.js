@@ -41,7 +41,8 @@ export default function OnBoarding() {
     })
   );
 
-  const schoolId = schoolUserProfile?.school?._id;
+  const schoolId = schoolUserProfile;
+  console.log(schoolId);
   const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
   const [selectedSession, setSelectedSession] = useState({ count: '', id: '' });
   const [selectedClasses, setSelectedClasses] = useState([]);

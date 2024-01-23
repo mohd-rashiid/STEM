@@ -58,12 +58,13 @@ export const paths = {
     partner_commission: `${ROOTS.DASHBOARD}/partner-commission`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
+    school_profile: `${ROOTS.DASHBOARD}/school-profile`,
+    course: `${ROOTS.DASHBOARD}/course`,
+    lab: `${ROOTS.DASHBOARD}/lab`,
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,
 
     class: `${ROOTS.DASHBOARD}/class`,
-
-    course: `${ROOTS.DASHBOARD}/course`,
-    course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
+    // course_view: `${ROOTS.DASHBOARD}/course`,
 
     kit: `${ROOTS.DASHBOARD}/kit`,
 
