@@ -11,10 +11,10 @@ import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { getAllLabModel } from 'src/server/api/labModel';
+import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { getAllPartnerType } from 'src/server/api/partnerType';
 
 // ----------------------------------------------------------------------
 
@@ -35,8 +35,8 @@ export default function EarningsTableToolbar({
   const popover = usePopover();
   const dispatch = useDispatch();
 
-  const { sate, setSate } = dateFilter;
-  const { labModelList,partnerType } = useSelector((state) => ({
+  // const { sate, setSate } = dateFilter;
+  const { labModelList, partnerType } = useSelector((state) => ({
     loading: state.partner.loading,
     partnerType: state.partnerType.partnerType,
     labModelList: state.labModel.labModel,
@@ -57,7 +57,6 @@ export default function EarningsTableToolbar({
     },
     [onFilters]
   );
-
 
   const optionLabModel = [
     { label: 'All', value: '' },
@@ -86,7 +85,7 @@ export default function EarningsTableToolbar({
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
-  
+
   const optionPartnerType = [
     { label: 'All', value: '' },
     ...(partnerType?.partnerTypes || []).map((results) => ({
@@ -152,33 +151,33 @@ export default function EarningsTableToolbar({
           />
         </Stack>
         <Stack lg={3}>
-            <Autocomplete
-              id="partnerType-select-demo"
-              sx={{ width: 300 }}
-              options={optionPartnerType}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handlePartnerAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Partner Type"
-                  onChange={handlePartnerTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 300 }}
+            options={optionPartnerType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handlePartnerAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handlePartnerTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -332,5 +331,5 @@ EarningsTableToolbar.propTypes = {
   selectedLabModelId: PropTypes.any,
   setSelectedLabModel: PropTypes.any,
   selectedLabModel: PropTypes.any,
-  setSelectedPartnerType:PropTypes.any,
+  setSelectedPartnerType: PropTypes.any,
 };

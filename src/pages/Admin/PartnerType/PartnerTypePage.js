@@ -244,7 +244,7 @@ export default function PartnerType() {
                       const {
                         _id,
                         title,
-                        description,
+
                         head_partner_type,
                         priority,
                         country,
