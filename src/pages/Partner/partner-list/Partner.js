@@ -34,7 +34,7 @@ import Scrollbar from 'src/components/scrollbar';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -47,18 +47,6 @@ import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 
 // ----------------------------------------------------------------------
-
-const TABLE_HEAD = [
-  { _id: 'name', label: 'Name', alignRight: false },
-  { _id: 'phone', label: 'Phone', alignRight: false },
-
-  { _id: 'type', label: 'Type', alignRight: false },
-  { _id: 'partner_type', label: 'Partner Type', alignRight: false },
-  { _id: 'head_partner', label: 'Head Partner', alignRight: false },
-
-  { _id: 'country', label: 'Country', alignRight: false },
-  { _id: '', label: 'Action', alignRight: true },
-];
 
 export default function PartnerPage() {
   const dispatch = useDispatch();
@@ -105,6 +93,27 @@ export default function PartnerPage() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnersList?.total;
+  const { role } = useGetRoles();
+  const TABLE_HEAD = [
+    { _id: 'name', label: 'Name', alignRight: false },
+    { _id: 'phone', label: 'Phone', alignRight: false },
+
+    { _id: 'type', label: 'Type', alignRight: false },
+    { _id: 'partner_type', label: 'Partner Type', alignRight: false },
+    { _id: 'head_partner', label: 'Head Partner', alignRight: false },
+  ];
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  }
+  if (role === 'partner' && userType !== 'country_head') {
+    TABLE_HEAD.push(
+      { _id: 'country', label: 'Country', alignRight: false },
+      { _id: '', label: 'Action', alignRight: true }
+    );
+  }
+  if (role === 'partner' && userType === 'country_head') {
+    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  }
   // const handleSaleItemTypeChange = (event) => {
   //   setSaleItemType(event.target.value);
   // };
@@ -508,8 +517,9 @@ export default function PartnerPage() {
                             )}
                           </TableCell>
                           <TableCell align="left">{head_partner?.name}</TableCell>
-
-                          <TableCell align="left">{country?.name}</TableCell>
+                          {userType !== 'country_head' && (
+                            <TableCell align="left">{country?.name}</TableCell>
+                          )}
                           <TableCell align="right">
                             {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />

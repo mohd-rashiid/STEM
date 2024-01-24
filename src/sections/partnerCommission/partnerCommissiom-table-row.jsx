@@ -12,7 +12,7 @@ import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
@@ -54,6 +54,7 @@ export default function PartnerCommissionTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
+  const { data: userType } = useGetEncryptLocalData('partnerType');
   // const router = useRouter();
   // console.log(row);
   // const handleEditClick = (_id) => {
@@ -125,18 +126,6 @@ export default function PartnerCommissionTableRow({
             />
           </TableCell>
 
-          <TableCell>
-            <ListItemText
-              primary={country?.name}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
           {/* <TableCell>
             <Label
               variant="soft"
@@ -164,7 +153,20 @@ export default function PartnerCommissionTableRow({
               {type}
             </Typography>
           </TableCell>
-
+          {userType !== 'country_head' && (
+            <TableCell>
+              <ListItemText
+                primary={country?.name}
+                // secondary={total_price}
+                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+                secondaryTypographyProps={{
+                  mt: 0.5,
+                  component: 'span',
+                  typography: 'caption',
+                }}
+              />
+            </TableCell>
+          )}
           {role === 'partner' && (
             <TableCell align="left">
               <Iconify

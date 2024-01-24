@@ -36,7 +36,7 @@ export default function PartnerCommissionTableToolbar({
   const dispatch = useDispatch();
   const { data: userType } = useGetEncryptLocalData('partnerType');
 
-  // console.log(userType);
+  console.log(userType);
   // const { sate, setSate } = dateFilter;
   const { partnerType, countryList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
@@ -117,7 +117,7 @@ export default function PartnerCommissionTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {userType === 'country_head' && (
+        {!userType === 'country_head' && (
           <Stack lg={3}>
             <Autocomplete
               id="country-select-demo"
