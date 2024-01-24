@@ -300,7 +300,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${saleList?.totalSalesAmount} `}
+              label={`Total Amount of ${sort} sales : ₹ ${saleList?.totalSalesAmount || 0} `}
             />
           </Stack>
           <SaleTableToolbar
