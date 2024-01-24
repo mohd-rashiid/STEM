@@ -17,7 +17,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -57,7 +57,6 @@ export default function PartneredCommission() {
   const confirm = useBoolean();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
-  const { data: userType } = useGetEncryptLocalData('partnerType');
 
   const { role } = useGetRoles();
   const { loading, partnerCommissionList } = useSelector((state) => ({
