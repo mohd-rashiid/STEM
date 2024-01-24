@@ -33,7 +33,7 @@ export default function AppWelcome({
     partnerDetails: state.partner.profile,
   }));
   const [searchText, setSearchText] = useState();
-  // console.log(courseList);
+  console.log(partnerDetails);
   // const handleCopy = () => {
   //   // You can add any additional logic here when the link is copied
   //   console.log('Link copied to clipboard');

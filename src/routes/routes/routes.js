@@ -63,6 +63,7 @@ const Page404 = lazy(() => import('src/pages/Common/Static/404'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
+const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 
 const publicRoutes = [
   {
@@ -280,6 +281,7 @@ const adminRoutes = [
     path: 'school',
     element: <SchoolPage />,
   },
+  { path: 'oldSchool', element: <SchoolOldPage /> },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 

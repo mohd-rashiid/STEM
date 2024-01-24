@@ -47,7 +47,7 @@ export default function EarningsTableToolbar({
 
     schoolList: state.school.school,
   }));
-  // console.log(schoolList);
+  console.log(schoolList);
   // const optionSchool = [
   //   { label: 'All', value: '' },
   //   ...(schoolList?.schools || []).map((results) => ({

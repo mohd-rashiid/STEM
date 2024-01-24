@@ -58,9 +58,9 @@ export default function SchoolDetailsPage() {
     classList: state.class.classes,
   }));
 
-  // console.log(schoolCourseList);
-  // console.log(schoolClassList);
-  // console.log(schoolDivisionList);
+  console.log(schoolCourseList);
+  console.log(schoolClassList);
+  console.log(schoolDivisionList);
   const Id = location.state;
 
   useEffect(() => {
