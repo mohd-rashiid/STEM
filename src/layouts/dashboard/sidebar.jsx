@@ -8,13 +8,11 @@ import PeopleIcon from '@mui/icons-material/People';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import InventoryIcon from '@mui/icons-material/Inventory';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 // import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
-import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -35,21 +33,21 @@ const adminSideBarData = [
     subheader: 'Dashboard',
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Sales', path: paths.dashboard.sale, icon: <FlagIcon /> },
-      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: <InventoryIcon /> },
+      { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
+      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
     ],
   },
   {
     subheader: 'PARTNER',
     items: [
-      { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
+      { title: 'Partners', path: paths.dashboard.partner, icon: icon('ic_user') },
       { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
       {
         title: 'Partner Commission',
         path: paths.dashboard.partner_commission,
         icon: <ChecklistRtlIcon />,
       },
-      { title: 'Earnings', path: paths.dashboard.earnings, icon: <AccountBalanceWalletIcon /> },
+      { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
     ],
   },
   {
@@ -57,6 +55,7 @@ const adminSideBarData = [
     items: [
       { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
       { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
+      { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
       { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
       { title: 'Course', path: paths.dashboard.course, icon: <PortraitIcon /> },
       { title: 'Exams', path: paths.dashboard.exams, icon: <PortraitIcon /> },

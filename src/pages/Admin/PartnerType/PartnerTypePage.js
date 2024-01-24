@@ -272,10 +272,10 @@ export default function PartnerType() {
                               {title}
                             </Stack>
                           </TableCell>
-                          <TableCell align="left">{priority}</TableCell>
                           <TableCell align="left">{head_partner_type?.title}</TableCell>
                           <TableCell align="left">{country?.name}</TableCell>
-                          <TableCell align="left">{description}</TableCell>
+                          <TableCell align="left">{priority}</TableCell>
+                          {/* <TableCell align="left">{description}</TableCell> */}
 
                           {/* <TableCell align="left" sx={{ textDecoration: 'none' }}>
                             <Label color={hanldeStatusColors(status)}>{status}</Label>

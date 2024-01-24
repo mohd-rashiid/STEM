@@ -45,7 +45,7 @@ export default function PartnerCommissionTableRow({
     partner_type,
     hierarchy_commission,
     direct_commission,
-    partner,
+
     _id,
     type,
   } = row;

@@ -103,7 +103,7 @@ export default function SchoolPage() {
   const [limit, setLimit] = useState(10);
   const total = schoolList?.total;
 
-  useEffect(() => {
+  useEffect(() => { 
     const credentials = {
       page: page + 1,
       limit,
