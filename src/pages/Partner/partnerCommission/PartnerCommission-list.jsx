@@ -99,12 +99,14 @@ export default function PartneredCommission() {
     { id: 'type', label: 'Type ' },
   ];
   if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+    TABLE_HEAD.push(
+      { id: 'partner', label: 'Partner' },
+      { id: 'country', label: 'Country ' },
+      { id: '' }
+    );
   }
-  if (role === 'partner' && userType !== 'country_head') {
-    TABLE_HEAD.push({ id: 'country', label: 'Country ' }, { id: '' });
-  }
-  if (role === 'partner' && userType === 'country_head') {
+
+  if (role === 'partner') {
     TABLE_HEAD.push({ id: '' });
   }
   // if (!userType === 'country_head') {
