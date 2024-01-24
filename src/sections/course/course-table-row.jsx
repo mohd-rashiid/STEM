@@ -187,26 +187,30 @@ export default function EarningTableRow({
               }}
             />
           </TableCell> */}
-          <TableCell>
-            <Iconify
-              icon="solar:eye-bold"
-              // onClick={() => handleEditClick(row)}
-              sx={{ cursor: 'pointer' }}
-            />
-          </TableCell>
-          <TableCell>
-            {/* <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}> */}
-            <Button
-              variant="outlined"
-              color="inherit"
-              size="small"
-              startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
-              style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
-            >
-              Share
-            </Button>
-            {/* </CopyToClipboard> */}
-          </TableCell>
+          {role === 'partner' && (
+            <>
+              <TableCell>
+                <Iconify
+                  icon="solar:eye-bold"
+                  // onClick={() => handleEditClick(row)}
+                  sx={{ cursor: 'pointer' }}
+                />
+              </TableCell>
+              <TableCell>
+                {/* <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}> */}
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  size="small"
+                  startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
+                  style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
+                >
+                  Share
+                </Button>
+                {/* </CopyToClipboard> */}
+              </TableCell>
+            </>
+          )}
           {/* <TableCell>
             <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
               <Button
@@ -239,10 +243,10 @@ export default function EarningTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

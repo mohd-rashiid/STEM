@@ -13,7 +13,7 @@ import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -92,7 +92,7 @@ export default function PartnerCommissionTableRow({
     dispatch(deletePartnerCommission(credentials));
     confirm.onFalse();
   };
-  const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
       {loading ? (
@@ -124,7 +124,7 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell>
-       
+
           <TableCell>
             <ListItemText
               primary={country?.name}
@@ -164,6 +164,7 @@ export default function PartnerCommissionTableRow({
               {type}
             </Typography>
           </TableCell>
+
           {role === 'partner' && (
             <TableCell align="left">
               <Iconify
@@ -182,19 +183,11 @@ export default function PartnerCommissionTableRow({
             </TableCell>
           )}
           {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
           )}
         </TableRow>
       )}
@@ -216,8 +209,8 @@ export default function PartnerCommissionTableRow({
           View
         </MenuItem>
 
-        <MenuItem>
-          <Iconify icon="solar:pen-bold" onClick={() => handleEditClick(row)} />
+        <MenuItem onClick={() => handleEditClick(row)}>
+          <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
 

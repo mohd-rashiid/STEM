@@ -14,7 +14,7 @@ import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 import { SplashScreen } from 'src/components/loading-screen';
 
 const PartnerCommissionAdmin = lazy(
-  () => import('src/pages/Admin/partnerCommission/PartnerCommissionAdmin-list')
+  () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
 );
 const AuthGuard = lazy(() => import('src/auth/guard/auth-guard'));
 const AuthLayout = lazy(() => import('src/layouts/auth/authLayout'));
@@ -56,6 +56,7 @@ const PartnerTypePage = lazy(() => import('src/pages/Admin/PartnerType/PartnerTy
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
 const PartnerProfileView = lazy(() => import('src/pages/Partner/partner-list/PartnerProfileView'));
 const EarningPage = lazy(() => import('src/pages/Partner/earning/Earning-list-view'));
+const EarningAdminPage = lazy(() => import('src/pages/Admin/earning/Earning-list-view'));
 const Page500 = lazy(() => import('src/pages/Common/Static/500'));
 const Page403 = lazy(() => import('src/pages/Common/Static/403'));
 const Page404 = lazy(() => import('src/pages/Common/Static/404'));
@@ -261,7 +262,7 @@ const adminRoutes = [
   },
   {
     path: 'earnings',
-    element: <EarningPage />,
+    element: <EarningAdminPage />,
   },
   {
     path: 'sale',

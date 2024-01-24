@@ -89,8 +89,8 @@ export default function PartneredCommission() {
   const totalPage = partnerCommissionList?.response?.total;
 
   const TABLE_HEAD = [
-    { id: '', label: 'Number' },
-    { id: 'createDate', label: 'Create' },
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Joined On' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },

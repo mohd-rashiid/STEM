@@ -8,10 +8,10 @@ import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
+import { Typography, IconButton, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -44,7 +44,7 @@ export default function EarningTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
-
+  const { role } = useGetRoles();
   // console.log(partnerType === 'country_head');
 
   // const handleDeleteConfirmClick = (_id) => {
@@ -66,6 +66,7 @@ export default function EarningTableRow({
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
   };
+
   return (
     <>
       {loading ? (
@@ -85,9 +86,20 @@ export default function EarningTableRow({
               variant="caption"
               onClick={() => handleEditClick(row)}
             >
-              {/* {index + 1}    */}
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
+          </TableCell>
+          <TableCell>
+            <ListItemText
+              primary={fDate(createdAt)}
+              secondary={fTime(createdAt)}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
           </TableCell>
           {partnerType === 'country_head' && (
             <>
@@ -103,18 +115,7 @@ export default function EarningTableRow({
               </TableCell>
             </>
           )}
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+
           {sale_item?.course && (
             <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
               {sale_item?.course?.title}
@@ -149,6 +150,13 @@ export default function EarningTableRow({
               {status}
             </Label>
           </TableCell>
+          {role === 'super_admin' && (
+            <TableCell align="left">
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {partner?.name}
+              </Typography>
+            </TableCell>
+          )}
           {partnerType === 'country_head' && (
             <TableCell>
               <Iconify
@@ -156,6 +164,13 @@ export default function EarningTableRow({
                 onClick={() => handleEditClick(row)}
                 sx={{ cursor: 'pointer' }}
               />
+            </TableCell>
+          )}
+          {role === 'super_admin' && (
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
             </TableCell>
           )}
         </TableRow>
@@ -168,7 +183,7 @@ export default function EarningTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleEditClick(_id)}
+          onClick={() => handleEditClick(row)}
           // onClick={() => {
           //   onViewRow();
           //   popover.onClose();
