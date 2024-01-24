@@ -237,7 +237,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     }
   };
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
+  // const denseHeight = table.dense ? 56 : 56 + 20;
   return (
     <>
       {saleSingleViewDialog && (
