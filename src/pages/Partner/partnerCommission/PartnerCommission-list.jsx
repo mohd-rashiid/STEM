@@ -17,7 +17,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -57,6 +57,7 @@ export default function PartneredCommission() {
   const confirm = useBoolean();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
+  const { data: userType } = useGetEncryptLocalData('partnerType');
 
   const { role } = useGetRoles();
   const { loading, partnerCommissionList } = useSelector((state) => ({
@@ -91,7 +92,7 @@ export default function PartneredCommission() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Joined On' },
-    { id: 'country', label: 'Country ' },
+
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
@@ -100,9 +101,15 @@ export default function PartneredCommission() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
-  if (role === 'partner') {
+  if (role === 'partner' && userType !== 'country_head') {
+    TABLE_HEAD.push({ id: 'country', label: 'Country ' }, { id: '' });
+  }
+  if (role === 'partner' && userType === 'country_head') {
     TABLE_HEAD.push({ id: '' });
   }
+  // if (!userType === 'country_head') {
+  //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
+  // }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
