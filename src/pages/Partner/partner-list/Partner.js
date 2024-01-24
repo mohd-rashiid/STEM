@@ -461,7 +461,7 @@ export default function PartnerPage() {
                   />
                   <TableBody>
                     {partnersList?.partners?.map((item) => {
-                      const { _id, name, type, head_partner, phone, partner_type, country } = item;
+                      const { _id, name, type, head_partner, phone, partner_type } = item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
