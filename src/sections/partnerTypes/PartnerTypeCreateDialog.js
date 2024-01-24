@@ -20,7 +20,7 @@ import {
   DialogActions,
 } from '@mui/material';
 
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCountry } from 'src/server/api/country';
 import { clearEnquiryError } from 'src/server/store/enquiry';
@@ -42,8 +42,7 @@ CreatePartnerTypeDialog.propTypes = {
 export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { data: userType } = useGetEncryptLocalData('partnerType');
-
+  console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setOpenPartnerTypeId({});
@@ -51,16 +50,19 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   };
   const dispatch = useDispatch();
 
-  const { loading, error, partnerTypesList, countryList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
-    error: state.enquiry.error,
-    countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
-  }));
+  const { loading, error, partnerTypesList, countryList, partnerDetails } = useSelector(
+    (state) => ({
+      loading: state.enquiry.loading,
+      error: state.enquiry.error,
+      countryList: state.country.country,
+      partnerTypesList: state.partnerType.partnerType,
+      partnerDetails: state.partner.profile,
+    })
+  );
   // country
   // const [country, setSelectedCountry] = useState('Search Country');
   const [selectedCountry, setSelectedCountry] = useState('Search Country');
-
+  const { role } = useGetRoles();
   const [selectedCountryId, setSelectedCountryId] = useState();
   const [countrySearchText, setCountrySearchText] = useState('');
 
@@ -179,11 +181,11 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   useEffect(() => {
     if (isUpdate?._id) {
       reset({
-        country: selectedCountry,
-        description: '',
+        country: selectedCountry || isUpdate?.country?.name,
+        description: isUpdate?.description,
         head_partner_type: partnerType,
-        title: '',
-        priority: '',
+        title: isUpdate?.title,
+        priority: isUpdate?.priority,
         // type: '',
       });
     } else {
@@ -230,7 +232,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         ...formData,
         // type: formData.affiliateType,
         head_partner_type: selectedPartnerTypeId,
-        country: selectedCountryId,
+        country: selectedCountryId || partnerDetails?.country?._id,
         priority: parseInt(formData?.priority, 10),
       },
       dispatch,
@@ -242,6 +244,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       const updateCredentials = {
         state: { ...isUpdate, ...formData, head_partner_type: selectedPartnerTypeId },
         partnerTypeId: isUpdate?._id,
+        country: selectedCountryId || partnerDetails?.country?._id,
         priority: parseInt(formData?.priority, 10),
 
         dispatch,
@@ -273,7 +276,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
 
-              {userType === 'country_head' && (
+              {role === 'super_admin' && (
                 <Stack
                   direction="row"
                   display="flex"

@@ -64,7 +64,7 @@ const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
-
+const AdminPartnerList=lazy(() => import('src/pages/Admin/Partner/Partner'));
 const publicRoutes = [
   {
     element: (
@@ -250,7 +250,7 @@ const adminRoutes = [
   // partner
   {
     path: 'partner',
-    element: <PartnerPage />,
+    element: <AdminPartnerList />,
   },
   { path: 'partner/:id', element: <PartnerProfileView /> },
   {

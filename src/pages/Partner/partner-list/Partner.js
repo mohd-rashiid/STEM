@@ -101,19 +101,20 @@ export default function PartnerPage() {
     { _id: 'type', label: 'Type', alignRight: false },
     { _id: 'partner_type', label: 'Partner Type', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
+    { _id: '', label: 'Action', alignRight: true },
   ];
   if (role === 'super_admin') {
-    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+    TABLE_HEAD.push({ _id: '' });
   }
-  if (role === 'partner' && userType !== 'country_head') {
-    TABLE_HEAD.push(
-      { _id: 'country', label: 'Country', alignRight: false },
-      { _id: '', label: 'Action', alignRight: true }
-    );
-  }
-  if (role === 'partner' && userType === 'country_head') {
-    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
-  }
+  // if (role === 'partner' && userType !== 'country_head') {
+  //   TABLE_HEAD.push(
+  //     { _id: 'country', label: 'Country', alignRight: false },
+  //     { _id: '', label: 'Action', alignRight: true }
+  //   );
+  // }
+  // if (role === 'partner' && userType === 'country_head') {
+  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  // }
   // const handleSaleItemTypeChange = (event) => {
   //   setSaleItemType(event.target.value);
   // };
@@ -517,9 +518,7 @@ export default function PartnerPage() {
                             )}
                           </TableCell>
                           <TableCell align="left">{head_partner?.name}</TableCell>
-                          {userType !== 'country_head' && (
-                            <TableCell align="left">{country?.name}</TableCell>
-                          )}
+
                           <TableCell align="right">
                             {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />

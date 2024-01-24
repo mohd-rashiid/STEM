@@ -9,7 +9,7 @@ import TextField from '@mui/material/TextField';
 import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -34,15 +34,13 @@ export default function PartnerCommissionTableToolbar({
   const [countrySearchText, setCountrySearchText] = useState('');
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const dispatch = useDispatch();
-  const { data: userType } = useGetEncryptLocalData('partnerType');
-
-  console.log(userType);
+  
   // const { sate, setSate } = dateFilter;
   const { partnerType, countryList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
     countryList: state.country.country,
   }));
-
+  const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -117,7 +115,7 @@ export default function PartnerCommissionTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {!userType === 'country_head' && (
+        {role === 'super_admin' && (
           <Stack lg={3}>
             <Autocomplete
               id="country-select-demo"
