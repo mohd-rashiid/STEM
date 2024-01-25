@@ -6,13 +6,13 @@ import Typography from '@mui/material/Typography';
 
 import { fNumber } from 'src/utils/format-number';
 
+import { useSettingsContext } from 'src/components/settings';
+
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
-  // const theme = useTheme();
-
+  const settings = useSettingsContext
   // const smUp = useResponsive('up', 'sm');
-
   const {
     // colors = [
     //   [theme.palette.primary.light, theme.palette.primary.main],
@@ -25,16 +25,16 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
       {series.map((item, index) => (
-        <Card {...other} key={item.label} sx={{ width: '100%', backgroundImage: item.background }}>
+        <Card {...other} key={item.label} sx={{ width: '100%', backgroundImage: settings.themeMode === 'light' ? item.background : "" }}>
           <Stack
             direction={{ xs: 'column', sm: 'column' }}
-            // divider={
-            //   <Divider
-            //     orientation={smUp ? 'vertical' : 'horizontal'}
-            //     flexItem
-            //     sx={{ borderStyle: 'dashed' }}
-            //   />
-            // }
+          // divider={
+          //   <Divider
+          //     orientation={smUp ? 'vertical' : 'horizontal'}
+          //     flexItem
+          //     sx={{ borderStyle: 'dashed' }}
+          //   />
+          // }
           >
             <Stack
               spacing={3}

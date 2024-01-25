@@ -328,25 +328,20 @@ export default function SchoolDetailsPage() {
             </Stack>
             <Stack sx={{ marginTop: '1rem' }}>
               <Card sx={{ p: 3 }}>
-                <Typography sx={{ color: 'black', fontSize: '14px', fontWeight: '700' }}>
-                  LabModel
-                </Typography>
+                <Typography sx={{ fontSize: '14px', fontWeight: '700' }}>LabModel</Typography>
                 <Typography
                   sx={{
                     display: 'flex',
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     minWidth: '150px',
-                    color: 'black',
                     fontSize: '12px',
                     fontWeight: '400',
                     marginTop: '5px',
                   }}
                 >
                   Order total
-                  <Typography sx={{ color: 'black', fontSize: '12px', fontWeight: '400' }}>
-                    523
-                  </Typography>
+                  <Typography sx={{ fontSize: '12px', fontWeight: '400' }}>523</Typography>
                 </Typography>
                 <Typography
                   sx={{
@@ -354,16 +349,13 @@ export default function SchoolDetailsPage() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     minWidth: '150px',
-                    color: 'black',
                     fontSize: '12px',
                     fontWeight: '400',
                     marginTop: '5px',
                   }}
                 >
                   Earning
-                  <Typography sx={{ color: 'black', fontSize: '12px', fontWeight: '400' }}>
-                    58456
-                  </Typography>
+                  <Typography sx={{ fontSize: '12px', fontWeight: '400' }}>58456</Typography>
                 </Typography>
                 <Typography
                   sx={{
@@ -371,16 +363,13 @@ export default function SchoolDetailsPage() {
                     flexDirection: 'row',
                     justifyContent: 'space-between',
                     minWidth: '150px',
-                    color: 'black',
                     fontSize: '12px',
                     fontWeight: '400',
                     marginTop: '5px',
                   }}
                 >
                   Refunded
-                  <Typography sx={{ color: 'black', fontSize: '12px', fontWeight: '400' }}>
-                    2364
-                  </Typography>
+                  <Typography sx={{ fontSize: '12px', fontWeight: '400' }}>2364</Typography>
                 </Typography>
               </Card>
             </Stack>

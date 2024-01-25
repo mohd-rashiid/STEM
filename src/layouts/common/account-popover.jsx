@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import PropTypes from "prop-types"
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -9,6 +10,7 @@ import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
 import { Chip, Tooltip } from '@mui/material';
+import { orange } from '@mui/material/colors';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import VerifiedIcon from '@mui/icons-material/Verified';
@@ -16,12 +18,12 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useResponsive } from 'src/hooks/use-responsive';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { varHover } from 'src/components/animate';
 import TextTruncate from 'src/components/Typography/TextTruncate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
 // ----------------------------------------------------------------------
 
 const OPTIONS = [
@@ -45,13 +47,16 @@ const OPTIONS = [
 
 // ----------------------------------------------------------------------
 
-export default function AccountPopover() {
+export default function AccountPopover({ changeTheme }) {
   const router = useRouter();
   const navigate = useNavigate();
+  const mdUp = useResponsive('up', 'md');
 
+  const { data: userType } = useGetEncryptLocalData('partnerType');
   const { account } = useSelector((state) => ({
     account: state.auth.user,
   }));
+
 
   const { role } = useGetRoles();
   const popover = usePopover();
@@ -59,12 +64,15 @@ export default function AccountPopover() {
   const signOff = async () => {
     popover.onClose();
     navigate(paths.auth.logout);
+    changeTheme('light')
   };
 
   const logout = () => {
     popover.onClose();
     navigate(paths.auth.login);
     sessionStorage.clear();
+    changeTheme('light')
+
   };
 
   const handleClickItem = (path) => {
@@ -115,6 +123,19 @@ export default function AccountPopover() {
           {account?.name?.charAt(0).toUpperCase()}
         </Avatar> */}
       </IconButton>
+
+      {mdUp && (
+        <Stack
+          onClick={popover.onOpen}
+          alignItems="center" px={2}>
+          <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
+            {account?.name}
+          </Typography>
+          <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
+            {userType === 'country_head' ? account?.country : ""}  {userType?.replace('_', ' ')}
+          </Typography>
+        </Stack>
+      )}
 
       <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 200, p: 0 }}>
         <Stack sx={{ position: 'relative' }}>
@@ -182,4 +203,8 @@ export default function AccountPopover() {
       </CustomPopover>
     </>
   );
+}
+
+AccountPopover.propTypes = {
+  changeTheme: PropTypes.any
 }

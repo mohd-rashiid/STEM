@@ -1,20 +1,17 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
+import { Container } from '@mui/material';
 import Toolbar from '@mui/material/Toolbar';
-import { orange } from '@mui/material/colors';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import WbSunnyIcon from '@mui/icons-material/WbSunny';
-import { Container, Typography } from '@mui/material';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { bgBlur } from 'src/theme/css';
 
@@ -31,12 +28,7 @@ import AccountPopover from '../common/account-popover';
 export default function Header({ onOpenNav }) {
   const theme = useTheme();
   const settings = useSettingsContext();
-  const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account } = useSelector((state) => ({
-    account: state.auth.user,
-  }));
 
-  console.log(account);
   const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
 
@@ -113,17 +105,9 @@ export default function Header({ onOpenNav }) {
           </Container>
         </Stack>
 
-        <AccountPopover />
-        {mdUp && (
-          <Stack alignItems="center" px={2}>
-            <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
-              {account?.name}
-            </Typography>
-            <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {userType?.replace('_', ' ')}
-            </Typography>
-          </Stack>
-        )}
+        <AccountPopover changeTheme={changeTheme} />
+
+
       </Stack>
     </>
   );

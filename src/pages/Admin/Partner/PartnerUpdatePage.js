@@ -416,7 +416,7 @@ export default function PartnerDetailsPage() {
                           <Typography
                             sx={{
                               fontSize: '14px',
-                              color: 'black',
+
                               fontWeight: '600',
                               marginBottom: '8px',
                             }}

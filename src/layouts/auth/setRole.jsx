@@ -8,7 +8,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { bgGradient } from 'src/theme/css';
 
-import Logo from 'src/components/logo';
+import LogoLg from 'src/components/logo/logoLg';
 
 // ----------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ export default function AuthRoleLayout({ children, image }) {
   const mdUp = useResponsive('up', 'md');
 
   const renderLogo = (
-    <Logo
+    <LogoLg
       sx={{
         zIndex: 9,
         position: 'absolute',

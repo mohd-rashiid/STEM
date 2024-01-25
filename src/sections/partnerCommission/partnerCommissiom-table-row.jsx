@@ -37,12 +37,10 @@ export default function PartnerCommissionTableRow({
   rowsPerPage,
 }) {
   const {
-    createdAt,
     country,
     partner_type,
     hierarchy_commission,
     direct_commission,
-
     _id,
     type,
   } = row;

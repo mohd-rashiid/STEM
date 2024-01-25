@@ -355,8 +355,8 @@ export default function SchoolRegistrationForm({ openDialog }) {
             variant="contained"
             size="large"
             loading={isSubmitting || loading}
-            sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
-            // color="success"
+            sx={{ ml: 2, px: 5, backgroundColor: '#F49935' }}
+          // color="success"
           >
             Submit Form
           </LoadingButton>

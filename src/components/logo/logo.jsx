@@ -8,6 +8,7 @@ import { RouterLink } from 'src/routes/components';
 
 import logoDarkPng from 'src/assets/logo/logo_dark.png';
 import logoWhitePng from 'src/assets/logo/logo_white.png';
+import logoSmDarkPng from 'src/assets/logo/logo_sm_dark.png';
 import logoSmWhitePng from 'src/assets/logo/logo_sm_white.png';
 
 import Image from '../image';
@@ -19,7 +20,7 @@ const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => 
   const settings = useSettingsContext();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
-  const logo = (
+  const logoLight = (
     <>
       {settings?.themeLayout === 'mini' ? (
         <Box
@@ -35,7 +36,7 @@ const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => 
           }}
           {...other}
         >
-          <Image alt="logo" src={selectedLogo} />
+          <Image alt="logo" src={logoSmDarkPng} />
         </Box>
       ) : (
         <Box
@@ -92,12 +93,12 @@ const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => 
   );
 
   if (disabledLink) {
-    return logo;
+    return logoLight;
   }
 
   return (
     <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-      {settings.themeMode === 'light' ? logo : logoDark}
+      {settings.themeMode === 'light' ? logoLight : logoDark}
     </Link>
   );
 });

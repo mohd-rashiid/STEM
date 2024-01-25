@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import TextField from '@mui/material/TextField';
 // ----------------------------------------------------------------------
 
-export default function RHFTextField({ name, helperText, type, ...other }) {
+export default function RHFTextField({ name, helperText, label, type, ...other }) {
   const { control } = useFormContext();
 
   return (
@@ -17,6 +17,7 @@ export default function RHFTextField({ name, helperText, type, ...other }) {
           fullWidth
           type={type}
           variant="outlined"
+          label={label}
           value={type === 'number' && field.value === 0 ? '' : field.value}
           onChange={(event) => {
             if (type === 'number') {
@@ -38,4 +39,6 @@ RHFTextField.propTypes = {
   helperText: PropTypes.object,
   name: PropTypes.string,
   type: PropTypes.string,
+  label: PropTypes.string,
+
 };

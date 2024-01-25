@@ -100,7 +100,7 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Courses
                 </Typography>
-                <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                   {totalCourse}
                 </Typography>
               </Grid>
@@ -108,7 +108,7 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   School
                 </Typography>
-                <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                   {totalSchool}
                 </Typography>
               </Grid>
@@ -116,7 +116,7 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Products
                 </Typography>
-                <Typography sx={{ color: 'black', fontWeight: '400', fontSize: '14px' }}>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                   {totalProduct}
                 </Typography>
               </Grid>
@@ -136,7 +136,7 @@ export default function PartnerCheckInWidgets({
           >
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
-                <Typography sx={{ fontSize: '12px', fontWeight: '600', color: 'black' }}>
+                <Typography sx={{ fontSize: '12px', fontWeight: '600', }}>
                   Progress
                 </Typography>
                 <Typography
@@ -193,7 +193,7 @@ export default function PartnerCheckInWidgets({
                   )}
                   {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
-                <span style={{ color: 'black', fontWeight: '700' }}>
+                <span style={{ fontWeight: '700' }}>
                   {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}
                   %&nbsp;&nbsp;
                 </span>{' '}

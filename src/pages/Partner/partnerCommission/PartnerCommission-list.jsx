@@ -180,7 +180,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -307,7 +307,8 @@ export default function PartneredCommission() {
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedCountry={setSelectedCountry}
           />
-          {!table?.dense && (
+
+          {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (
             <PartnerCommissionFiltersResult
               filters={[
                 {
@@ -325,6 +326,7 @@ export default function PartneredCommission() {
               sx={{ p: 2.5, pt: 0 }}
             />
           )}
+
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}

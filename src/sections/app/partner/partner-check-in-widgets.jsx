@@ -1,16 +1,18 @@
 import PropTypes from 'prop-types';
-import { Link as RouterLink } from 'react-router-dom';
 
 import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
+import { useRouter } from 'src/routes/hooks';
+
 import { fNumber } from 'src/utils/format-number';
 
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
+  const routes = useRouter()
   // const theme = useTheme();
 
   // const smUp = useResponsive('up', 'sm');
@@ -30,20 +32,20 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
         <Card {...other} key={item.label} sx={{ width: '100%' }}>
           <Stack
             direction={{ xs: 'column', md: 'column' }}
-            // divider={
-            //   <Divider
-            //     orientation={smUp ? 'vertical' : 'horizontal'}
-            //     flexItem
-            //     sx={{ borderStyle: 'dashed' }}
-            //   />
-            // }
+          // divider={
+          //   <Divider
+          //     orientation={smUp ? 'vertical' : 'horizontal'}
+          //     flexItem
+          //     sx={{ borderStyle: 'dashed' }}
+          //   />
+          // }
           >
             <Stack
-              component={RouterLink} // Use RouterLink for navigation
-              to={item.link}
+              onClick={() => routes?.push(item.link)}
+
+              // to={item.link}
               spacing={3}
               direction={{ md: 'row', xs: 'row' }}
-              // alignItems="center"
               justifyContent={{ sm: 'space-between', xs: 'space-around' }}
               sx={{
                 py: 2,
@@ -51,20 +53,18 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                 width: 1,
                 flexDirection: '',
                 textDecoration: 'none',
-                // px: { xs: 3, sm: 0 },
+                cursor: 'pointer'
               }}
             >
               <Grid lg={6}>
-                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', color: 'black' }}>
-                  {' '}
+                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', }}>
                   {item.label}
                 </Typography>
-                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: 'black' }}>
+                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', }}>
                   {fNumber(item.total)}
                 </Typography>
 
-                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px', color: 'black' }}>
-                  {/* {item.label} */}
+                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px', }}>
                   {item.label1} : {fNumber(item.today)}
                 </Typography>
               </Grid>

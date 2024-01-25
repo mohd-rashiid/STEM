@@ -68,7 +68,6 @@ export default function AppWelcome({
             <Grid sx={{ display: 'flex', alignItems: 'center' }}>
               <Typography
                 sx={{
-                  color: 'black',
                   fontSize: mdUp ? '18px' : '14px',
                   fontWeight: '700',
                   marginBottom: mdUp ? '2rem' : '0rem',
@@ -131,7 +130,6 @@ export default function AppWelcome({
                           fontSize: mdUp ? '14px' : '10px',
 
                           fontWeight: '600',
-                          color: 'black',
                         }}
                       >
                         {course?.title}

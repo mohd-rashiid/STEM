@@ -68,10 +68,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
+  const [sortDate, setSortDate] = useState();
   const [sort, setSort] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
@@ -140,7 +137,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     setTableData(saleList?.sales);
   }, [saleList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
+  const dateError = isAfter(sortDate?.from, sortDate?.to);
 
   const dataInPage = [];
 
@@ -183,7 +180,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -202,15 +199,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const handleFilters = (type) => {
     switch (type) {
       case 'Date':
-        setSortDate({
-          from: '',
-          to: '',
-        });
+        setSortDate();
         break;
       case 'Search':
         setSearchText();
         break;
-      case 'Partner Type': 
+      case 'Partner Type':
         setSelectedPartnerType();
         break;
       case 'Sale Type':
@@ -225,10 +219,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         setSaleTypeLabel();
         setSaleType();
         setSearchText();
-        setSortDate({
-          from: '',
-          to: '',
-        });
+        setSortDate();
 
         break;
 
@@ -316,7 +307,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             setSelectedPartnerType={setSelectedPartnerType}
           />
 
-          {!table?.dense && (
+          {!table?.dense && (selectedPartnerType?.label || saleTypeLabel || sortDate || searchText) && (
             <SaleTableFiltersResult
               filters={[
                 {

@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Logo from 'src/components/logo';
+import LogoLg from 'src/components/logo/logoLg';
 
 // ----------------------------------------------------------------------
 
@@ -30,11 +30,10 @@ export default function AuthClassicLayout({ children, image, title, role }) {
   const logo = (
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
-        <Logo
+        <LogoLg
           color="light"
           sx={{
             zIndex: 9,
-            // No need for absolute positioning here
             m: { xs: 2, md: 5 },
           }}
         />
