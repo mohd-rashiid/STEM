@@ -36,7 +36,7 @@ export default function Header({ onOpenNav }) {
     account: state.auth.user,
   }));
 
-  // console.log(settings);
+  console.log(account);
   const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
 

@@ -87,9 +87,9 @@ export const partnerCommissionSlice = createSlice({
     //   state.error = {};
     // },
     [updatePartnerCommissionDetails.fulfilled]: (state, action) => {
-      // console.log(action.payload);
+      console.log(action.payload);
       const jsonState = covertToJSON(state)?.partnerCommission;
-      // console.log(jsonState);
+      console.log(jsonState);
       const modifiedPartnerCommissionList = {
         ...jsonState,
         response: {

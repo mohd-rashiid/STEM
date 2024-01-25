@@ -8,14 +8,11 @@ import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
-
-import { fDate, fTime } from 'src/utils/format-time';
 
 import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -113,7 +110,7 @@ export default function PartnerCommissionTableRow({
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -124,8 +121,8 @@ export default function PartnerCommissionTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
-          {role === 'super_admin' && (<TableCell>{country?.name}</TableCell>)}
+          </TableCell> */}
+          {role === 'super_admin' && <TableCell>{country?.name}</TableCell>}
           {/* <TableCell>
             <Label
               variant="soft"

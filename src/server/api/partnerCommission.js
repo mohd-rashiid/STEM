@@ -81,7 +81,10 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
           getAllPartnerCommission({
             page: 1,
             search: '',
+            type: 'school',
             limit: 10,
+            partnerType: '',
+            country: '',
             dispatch,
           })
         );

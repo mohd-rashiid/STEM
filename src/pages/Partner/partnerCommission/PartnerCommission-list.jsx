@@ -90,7 +90,7 @@ export default function PartneredCommission() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Joined On' },
+    // { id: 'createDate', label: 'Joined On' },
 
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
