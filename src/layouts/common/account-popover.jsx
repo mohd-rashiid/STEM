@@ -53,10 +53,10 @@ export default function AccountPopover({ changeTheme }) {
   const mdUp = useResponsive('up', 'md');
 
   const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account } = useSelector((state) => ({
+  const { account, partnerProfile } = useSelector((state) => ({
     account: state.auth.user,
+    partnerProfile: state.partner.profile,
   }));
-
 
   const { role } = useGetRoles();
   const popover = usePopover();
@@ -79,6 +79,7 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
+
 
   return (
     <>
@@ -132,7 +133,7 @@ export default function AccountPopover({ changeTheme }) {
             {account?.name}
           </Typography>
           <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-            {userType === 'country_head' ? account?.country : ""}  {userType?.replace('_', ' ')}
+            {userType === 'country_head' ? partnerProfile?.country?.name : ""}  {userType?.replace('_', ' ')}
           </Typography>
         </Stack>
       )}
