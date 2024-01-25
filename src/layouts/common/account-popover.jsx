@@ -91,7 +91,9 @@ export default function AccountPopover() {
         }}
       >
         <Avatar
-          src={account?.photoURL}
+          src={
+            account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
+          }
           alt={account?.name}
           sx={{
             width: 36,
@@ -101,6 +103,17 @@ export default function AccountPopover() {
         >
           {account?.name?.charAt(0).toUpperCase()}
         </Avatar>
+        {/* <Avatar
+          src={account?.photoURL}
+          alt={account?.name}
+          sx={{
+            width: 36,
+            height: 36,
+            border: (theme) => `solid 2px ${theme.palette.background.default}`,
+          }}
+        >
+          {account?.name?.charAt(0).toUpperCase()}
+        </Avatar> */}
       </IconButton>
 
       <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 200, p: 0 }}>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 
 import SchoolRegistrationView from '../../sections/auth/schoolRegistration/school-registration-view';
 
@@ -13,7 +13,11 @@ function SchoolRegistration() {
           display: 'flex',
         }}
       >
-        <SchoolRegistrationView />
+        {/* <SchoolRegistrationView /> */}
+        <div className="register-view-container">
+          <SchoolRegistrationView />
+        </div>
+        <Box sx={{ minHeight: '550px' }} />
       </Stack>
     </div>
   );

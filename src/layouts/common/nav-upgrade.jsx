@@ -35,7 +35,7 @@ export default function NavUpgrade() {
         </Box> */}
 
         <Stack spacing={0} sx={{ mb: 2, mt: 1.5, width: 1 }}>
-          <Stack
+          {/* <Stack
             flexDirection="row"
             alignItems="center"
             justifyContent="center"
@@ -48,7 +48,7 @@ export default function NavUpgrade() {
             <Typography variant="subtitle2" noWrap sx={{ color: '#1881bb' }}>
               osperb
             </Typography>
-          </Stack>
+          </Stack> */}
           <Typography variant="body2" noWrap sx={{ color: 'text.disabled' }}>
             version 1.3.1
           </Typography>
