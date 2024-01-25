@@ -6,7 +6,7 @@ import PartnerRegistrationView from '../../../sections/auth/partnerRegistration/
 
 function PartnerRegistration() {
   return (
-    <div className="partner-register-container ">
+    <div className="partner-register-container">
       <Stack
         className="partner-register"
         sx={{

@@ -70,8 +70,8 @@ export default function CourseListView({ minimal }) {
   const totalPage = courseList?.total;
   const TABLE_HEAD = [
     { id: 'images', label: '' },
-    { id: 'title', label: 'Title ' },
-    { id: 'description', label: 'Description' },
+    { id: 'title', label: 'Sale Item Name' },
+    // { id: 'description', label: 'Description' },
     // { id: 'updatedAt', label: 'Update' },
     { id: 'action', label: '' },
     { id: '', label: '' },
@@ -122,7 +122,7 @@ export default function CourseListView({ minimal }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -194,7 +194,7 @@ export default function CourseListView({ minimal }) {
         onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
         dateError={dateError}
         dateFilter={{ sate: sortDate, setSate: setSortDate }}
-        // add other filters dropdown
+      // add other filters dropdown
       />
 
       <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -246,12 +246,12 @@ export default function CourseListView({ minimal }) {
               rowCount={tableData?.length}
               numSelected={table.selected?.length}
               onSort={table.onSort}
-              // onSelectAllRows={(checked) =>
-              //   table.onSelectAllRows(
-              //     checked,
-              //     tableData.map((row) => row.id)
-              //   )
-              // }
+            // onSelectAllRows={(checked) =>
+            //   table.onSelectAllRows(
+            //     checked,
+            //     tableData.map((row) => row.id)
+            //   )
+            // }
             />
 
             <TableBody className="course-table" sx={{ minHeight: '500px' }}>

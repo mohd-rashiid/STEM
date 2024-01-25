@@ -29,7 +29,7 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} sx={{ display: 'flex', gap: '1rem' }}>
       {series.map((item, index) => (
-        <Card {...other} key={item.label} sx={{ width: '100%' }}>
+        <Card {...other} key={item.label} sx={{ width: '100%', }}>
           <Stack
             direction={{ xs: 'column', md: 'column' }}
           // divider={
@@ -42,8 +42,6 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
           >
             <Stack
               onClick={() => routes?.push(item.link)}
-
-              // to={item.link}
               spacing={3}
               direction={{ md: 'row', xs: 'row' }}
               justifyContent={{ sm: 'space-between', xs: 'space-around' }}

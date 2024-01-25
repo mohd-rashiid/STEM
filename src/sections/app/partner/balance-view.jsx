@@ -87,7 +87,6 @@ export default function PartnerCheckInWidgets({
             }}
           >
             <Stack direction="column" alignItems="left" justifyContent={{ sm: 'center' }}>
-              {/* <img src={item.img} alt="value" /> */}
               <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600' }}>
                 Total Product Sold
               </Typography>
@@ -182,16 +181,14 @@ export default function PartnerCheckInWidgets({
                     justifyContent: 'center',
                     width: '16px',
                     height: '16px',
-                    padding: '5px',
+                    padding: '10px',
                   }}
                 >
-                  {/* <MovingIcon sx={{ width: '10px', height: '10px' }} /> */}
                   {percentageIncrement > 0 ? (
-                    <MovingIcon sx={{ width: '10px', height: '10px', color: '#22C55E' }} />
+                    <MovingIcon sx={{ width: '13px', height: '13px', color: '#22C55E' }} />
                   ) : (
-                    <TrendingDownIcon sx={{ width: '10px', height: '10px', color: 'red' }} />
+                    <TrendingDownIcon sx={{ width: '13px', height: '13px', color: 'red' }} />
                   )}
-                  {/* <img src={trading} alt="spark" style={{ borderRadius: '50%' }} /> */}
                 </div>
                 <span style={{ fontWeight: '700' }}>
                   {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}

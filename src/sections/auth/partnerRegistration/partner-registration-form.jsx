@@ -56,18 +56,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),
-    // country: Yup.object().shape({
-    //   value: Yup.string(),
-    //   label: Yup.string(),
-    // }),
-    country: Yup.string(),
-    // partner_code: Yup.string(),
+    country: Yup.string().required('Country is required'),
     address: Yup.object().shape({
-      address_line1: Yup.string(),
+      address_line1: Yup.string().required('address is required'),
       address_line2: Yup.string(),
-      pincode: Yup.number(),
-      state: Yup.string(),
-      district: Yup.string(),
+      pincode: Yup.number().required('Pincode is required'),
+      state: Yup.string().required('Sate is required'),
+      district: Yup.string().required('district is required'),
     }),
   });
 
@@ -299,6 +294,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
               placeholder="Address Line 1"
               type="textarea"
               label="Address Line 1"
+              required
             />
           </Stack>
           <Stack spacing={1.5}>
@@ -335,6 +331,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="Country"
+                  required
                   onChange={handleTextFieldChange}
                   inputProps={{
                     ...params.inputProps,
@@ -362,6 +359,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   <TextField
                     {...params}
                     label="State"
+                    required
+
                     onChange={handleTextFieldChangeState}
                     inputProps={{
                       ...params.inputProps,
@@ -389,6 +388,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   <TextField
                     {...params}
                     label="District"
+                    required
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
                       ...params.inputProps,

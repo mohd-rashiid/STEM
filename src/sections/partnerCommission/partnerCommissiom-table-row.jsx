@@ -8,7 +8,7 @@ import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, CircularProgress } from '@mui/material';
+import { Stack, Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -152,20 +152,27 @@ export default function PartnerCommissionTableRow({
 
           {role === 'partner' && (
             <TableCell align="left">
-              <Iconify
-                icon="solar:pen-bold"
-                style={{ cursor: 'pointer', marginRight: '8px' }}
-                onClick={() => handleEditClick(row)}
-              />
 
-              <Iconify
-                icon="solar:trash-bin-trash-bold"
-                style={{ cursor: 'pointer' }}
-                onClick={() => {
-                  confirm.onTrue();
-                  popover.onClose();
-                }}
-              />
+              <Stack direction="row" alignItems="center" justifyContent="end">
+                <IconButton
+                  size="large"
+                  color="inherit"
+                  onClick={() => handleEditClick(row)}
+
+                >
+                  <Iconify icon="eva:edit-fill" />
+                </IconButton>
+                <IconButton
+                  size="large"
+                  color="error"
+                  onClick={() => {
+                    confirm.onTrue();
+                    popover.onClose();
+                  }}
+                >
+                  <Iconify icon="eva:trash-2-outline" />
+                </IconButton>
+              </Stack>
             </TableCell>
           )}
           {role === 'super_admin' && (
@@ -185,11 +192,6 @@ export default function PartnerCommissionTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-        // onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
@@ -216,7 +218,6 @@ export default function PartnerCommissionTableRow({
 
       <ConfirmDialog
         open={confirm.value}
-        // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
         content={`Are you sure want to delete '${type}' ?`}
@@ -224,7 +225,6 @@ export default function PartnerCommissionTableRow({
           <Button
             variant="contained"
             color="error"
-            // onClick={onDeleteRow}
             onClick={() => handleDeleteConfirmClick(_id)}
           >
             Delete

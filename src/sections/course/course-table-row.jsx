@@ -41,7 +41,7 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { title, description, images, _id } = row;
+  const { title, images, _id } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -162,7 +162,7 @@ export default function EarningTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={description}
               // secondary={total_price}
@@ -173,7 +173,7 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
 
           {/* <TableCell>
             <ListItemText
@@ -243,10 +243,10 @@ export default function EarningTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

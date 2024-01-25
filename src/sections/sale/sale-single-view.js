@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Grid, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
+import { Box, Grid, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
 
 import noImage from 'src/assets/other/noImage.png';
 // components
@@ -34,7 +34,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
   const dispatch = useDispatch();
 
   const renderSaleDetails = (
-    <Stack spacing={3} sx={{ p: 3 }}>
+    <Stack spacing={3} sx={{}}>
       <Stack
         sx={{
           flexDirection: 'row',
@@ -57,24 +57,20 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
             ) : (
               <img
                 style={{ width: '48px', height: '48px', borderRadius: '12px' }}
-                src={noImage} // Replace with the path to your default image
+                src={noImage}
                 alt="default img"
               />
             )}
           </Grid>
           <Grid item sx={{ display: 'flex', flexDirection: 'column', marginLeft: '1rem' }}>
             {isUpdate?.sale_item?.course?.title ? (
-              <Typography sx={{ fontSize: '14px', fontWeight: '400', marginTop: '1rem' }}>
-                {isUpdate?.sale_item?.course?.title}
-              </Typography>
+              <Typography variant="body2">{isUpdate?.sale_item?.course?.title}</Typography>
             ) : null}
             {isUpdate?.sale_item?.school?.name ? (
-              <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-                {isUpdate?.sale_item?.school?.name}
-              </Typography>
+              <Typography variant="body2">{isUpdate?.sale_item?.school?.name}</Typography>
             ) : null}
             {isUpdate?.sale_item?.school?.email ? (
-              <Typography sx={{ color: '#919EAB', fontSize: '14px', fontWeight: '400' }}>
+              <Typography variant="body2" sx={{ color: '#919EAB' }}>
                 {isUpdate?.sale_item?.school?.email}
               </Typography>
             ) : null}
@@ -82,14 +78,10 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
         </Stack>
         <Stack sx={{ flexDirection: 'row' }}>
           <Grid item sx={{ mx: '5rem' }}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>x1</Typography>
+            <Typography variant="body2">x1</Typography>
           </Grid>
           <Grid item sx={{}}>
-            <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-              {' '}
-              {/* ₹{isUpdate?.item_price} */}
-              ₹150
-            </Typography>
+            <Typography variant="subtitle2"> ₹150</Typography>
           </Grid>
         </Stack>
       </Stack>
@@ -118,7 +110,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               </Typography>
             </Grid>
           </Grid> */}
-          {isUpdate?.discount  && (
+          {isUpdate?.discount && (
             <Grid
               sx={{
                 display: 'flex',
@@ -129,14 +121,14 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               }}
             >
               <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-                <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#919EAB' }}>
+                <Typography variant="body2" sx={{ color: '#919EAB' }}>
                   Discount
                 </Typography>
               </Grid>
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
                 {' '}
-                <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#22C55E' }}>
-                  ₹{isUpdate?.discount}
+                <Typography variant="subtitle2" sx={{ color: '#22C55E' }}>
+                  ₹ {isUpdate?.discount}
                 </Typography>
               </Grid>
             </Grid>
@@ -148,18 +140,15 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
+                mb: 1,
               }}
             >
               <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
-                  Sub Total
-                </Typography>
+                <Typography variant="body2">Sub Total</Typography>
               </Grid>
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
                 {' '}
-                <Typography sx={{ fontSize: '16px', fontWeight: '400', color: 'black' }}>
-                  ₹{isUpdate?.item_price}
-                </Typography>
+                <Typography variant="subtitle2">₹ {isUpdate?.item_price}</Typography>
               </Grid>
             </Grid>
           )}
@@ -173,15 +162,10 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               }}
             >
               <Grid sx={{ minWidth: '100px', display: 'flex', justifyContent: 'flex-end' }}>
-                <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
-                  Total
-                </Typography>
+                <Typography variant="subtitle2">Total</Typography>
               </Grid>
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-                {' '}
-                <Typography sx={{ fontSize: '16px', fontWeight: '600', color: 'black' }}>
-                  ₹{isUpdate?.total_price}
-                </Typography>
+                <Typography variant="subtitle2">₹ {isUpdate?.total_price}</Typography>
               </Grid>
             </Grid>
           )}
@@ -198,32 +182,50 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">
-          Sale Items Details
-          {isUpdate?.status && (
-            <Label
-              variant="soft"
-              color={
-                (isUpdate?.status === 'approved' && 'success') ||
-                (isUpdate?.status === 'processing' && 'warning') ||
-                (isUpdate?.status === 'overdue' && 'rejected') ||
-                'default'
-              }
-              sx={{ marginLeft: 2 }}
-            >
-              {isUpdate?.status}
-            </Label>
-          )}
-          <IconButton
-            edge="end"
-            color="inherit"
-            onClick={handleClose}
-            aria-label="close"
-            sx={{ position: 'absolute', top: 14, left: '31rem' }}
+          <Stack
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexDirection: 'row',
+            }}
           >
-            <CloseIcon />
-          </IconButton>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+              }}
+            >
+              <Typography variant="subtitle2">Sale Items Details</Typography>
+              {isUpdate?.status && (
+                <Label
+                  variant="soft"
+                  color={
+                    (isUpdate?.status === 'approved' && 'success') ||
+                    (isUpdate?.status === 'processing' && 'warning') ||
+                    (isUpdate?.status === 'overdue' && 'rejected') ||
+                    'default'
+                  }
+                  sx={{ marginLeft: 2 }}
+                >
+                  {isUpdate?.status}
+                </Label>
+              )}
+            </Box>
+            <IconButton
+              edge="end"
+              color="inherit"
+              onClick={handleClose}
+              aria-label="close"
+              sx={{ color: 'gray', mx: 0 }}
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          </Stack>
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '550px' }}>
+        <DialogContent sx={{ minWidth: '550px', px: 2, pb: 4 }}>
           <FormProvider>{renderSaleDetails}</FormProvider>
         </DialogContent>
       </Dialog>

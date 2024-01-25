@@ -37,52 +37,42 @@ export default function PartnerSchoolSingleViewDialog({
   const dispatch = useDispatch();
 
   const renderSaleDetails = (
-    <Stack spacing={1} sx={{ p: 1 }}>
-      <Typography sx={{ fontSize: '12px', fontWeight: '400', color: '#00A76F' }}>
+    <Stack spacing={1} sx={{ px: 1, py: 2 }}>
+      <Typography variant="subtitle2" sx={{ color: '#00A76F' }}>
         Partnered School Details
       </Typography>
-
-      <Typography sx={{ fontSize: '16px', fontWeight: '600' }}>{isUpdate?.name}</Typography>
-
-      <Typography sx={{ fontSize: '12px', fontWeight: '400', color: '#919EAB' }}>
+      <Typography variant="subtitle1">{isUpdate?.name}</Typography>
+      <Typography variant="caption" color="gray">
         {isUpdate?.partner_code}
       </Typography>
 
-      <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '5px' }}>
-        <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#637381' }}>
+      <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Typography color="gray" variant="body2">
           Phone
         </Typography>
-        <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>{isUpdate?.phone}</Typography>
+        <Typography variant="body2">{isUpdate?.phone}</Typography>
       </Stack>
-      <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: '5px' }}>
-        <Typography sx={{ fontSize: '14px', fontWeight: '400', color: '#637381' }}>
+      <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Typography color="gray" variant="body2">
           Email
         </Typography>
-        <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>{isUpdate?.email}</Typography>
+        <Typography variant="body2">{isUpdate?.email}</Typography>
       </Stack>
-      <Stack sx={{ marginBottom: '1rem' }}>
-        <Typography
-          sx={{ fontSize: '14px', fontWeight: '400', color: '#637381', marginBottom: '1rem' }}
-        >
+      <Stack>
+        <Typography color="gray" variant="body2" sx={{ mb: 1 }}>
           School Address :
         </Typography>
-        <div style={{ marginLeft: '5px' }}>
-          <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-            {isUpdate?.address?.address_line1}
-          </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-            {isUpdate?.address?.address_line2}
-          </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
+
+        <div style={{ marginLeft: '15px' }}>
+          <Typography variant="subtitle2">{isUpdate?.address?.address_line1}</Typography>
+          <Typography variant="subtitle2">{isUpdate?.address?.address_line2}</Typography>
+          <Typography variant="subtitle2">
             {isUpdate?.address?.country}, {isUpdate?.address?.pincode}
           </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-            {' '}
+          <Typography variant="subtitle2">
             {isUpdate?.address?.district}, {isUpdate?.address?.state}
           </Typography>
-          <Typography sx={{ fontSize: '14px', fontWeight: '400' }}>
-            {isUpdate?.address?.country}
-          </Typography>
+          <Typography variant="subtitle2">{isUpdate?.address?.country}</Typography>
         </div>
       </Stack>
     </Stack>
@@ -95,18 +85,18 @@ export default function PartnerSchoolSingleViewDialog({
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title" sx={{ padding: '0px', paddingTop: '1rem' }}>
+        <DialogTitle id="responsive-dialog-title" sx={{ paddingTop: 0 }}>
           <IconButton
             edge="end"
             color="inherit"
             onClick={handleClose}
             aria-label="close"
-            sx={{ position: 'absolute', top: 14, left: '18rem' }}
+            sx={{ position: 'absolute', top: 5, right: 15, color: 'gray' }}
           >
             <CloseIcon />
           </IconButton>
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '350px' }}>
+        <DialogContent sx={{ minWidth: '350px', padding: 2 }}>
           <FormProvider>{renderSaleDetails}</FormProvider>
         </DialogContent>
       </Dialog>

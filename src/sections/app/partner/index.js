@@ -91,15 +91,15 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                 img: bag,
                 label: 'Total Sales Value',
                 total: dashboardData?.totalSalesValue,
-                background:
-                  'linear-gradient(135deg, rgba(244, 153, 53, 0.8) 0%, rgba(238, 130, 54, 0.16) 100%)',
+                background: '#fff3da',
+                // 'linear-gradient(135deg, rgba(244, 153, 53, 0.8) 0%, rgba(238, 130, 54, 0.16) 100%)',
               },
               {
                 img: kit,
                 label: 'Total Earnings Value',
                 total: dashboardData?.totalEarningsValue,
-                background:
-                  'linear-gradient(135deg, rgba(255, 214, 102, 0.8) 0%, rgba(255, 171, 0, 0.16) 100%)',
+                background: '#fdecde',
+                // 'linear-gradient(135deg, rgba(255, 214, 102, 0.8) 0%, rgba(255, 171, 0, 0.16) 100%)',
               },
             ],
           }}

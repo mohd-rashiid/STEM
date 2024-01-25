@@ -18,20 +18,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
-    // <Stack>
-    //   <Grid>
-    //     <Logo
-    //       sx={{
-    //         zIndex: 9,
-    //         position: 'absolute',
-    //         m: { xs: 2, md: 5 },
-    //       }}
-    //     />
-    //   </Grid>
-    //   <Grid>
-    //     <Button>Log in</Button>
-    //   </Grid>
-    // </Stack>
+
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
         <Logo
@@ -69,7 +56,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         backgroundColor: 'rgba(255, 255, 255, 0.25)',
         '&::before': {
           width: 1,
-          height: 1,
+          // height: 1,
           zIndex: -1,
           content: "''",
           opacity: 0.24,
@@ -77,21 +64,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
           backgroundSize: 'cover',
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'center center',
-          backgroundImage: 'url(/assets/background/overlay_4.jpg)', // Set the desired opacity (0.25 in this case)
+          backgroundImage: 'url(/assets/background/overlay_4.jpg)',
         },
-        // ...bgGradient({
-        //   color: alpha(
-        //     theme.palette.background.default,
-        //     theme.palette.mode === 'light' ? 0.88 : 0.94
-        //   ),
-        //   imgUrl: '/assets/background/overlay_2.jpg',
-        // }),
-        // width: 1,
-        // mx: 'auto',
-        // maxWidth: 480,
-        // px: { xs: 2, md: 8 },
-        // pt: { xs: 15, md: 20 },
-        // pb: { xs: 15, md: 0 },
       }}
     >
       {children}
@@ -107,15 +81,13 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
   const renderSection = (
     <Stack
-      // flexGrow={1}
       spacing={1}
       alignItems="center"
       justifyContent="center"
       flexDirection="row"
       sx={{
         mt: 5,
-        //   pt: 5,
-        //   pb: 5,
+
       }}
     >
       <Stack>

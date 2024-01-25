@@ -117,13 +117,24 @@ export default function EarningTableRow({
           )}
 
           {sale_item?.course && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
-              {sale_item?.course?.title}
+            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
+              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+                onClick={() => handleEditClick(row)}
+
+              >
+                {sale_item?.course?.title}
+              </Typography>
             </TableCell>
           )}
           {sale_item?.school && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
-              {sale_item?.school?.name}
+            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
+              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+                onClick={() => handleEditClick(row)}
+
+              >
+                {sale_item?.school?.name}
+              </Typography>
+
             </TableCell>
           )}
 
@@ -184,10 +195,10 @@ export default function EarningTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(row)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
