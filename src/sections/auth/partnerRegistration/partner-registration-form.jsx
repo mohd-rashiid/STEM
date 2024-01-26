@@ -56,13 +56,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),
-    country: Yup.string().required('Country is required'),
+    country: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string().required('address is required'),
       address_line2: Yup.string(),
       pincode: Yup.number().required('Pincode is required'),
-      state: Yup.string().required('Sate is required'),
-      district: Yup.string().required('district is required'),
+      state: Yup.string(),
+      district: Yup.string(),
     }),
   });
 
@@ -275,14 +275,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
-          {/* <Stack spacing={1.5}>
-            <RHFTextField
-              label="Partner Code"
-              name="partner_code"
-              placeholder="Partner Code"
-              type="text"
-            />
-          </Stack> */}
           <Stack>
             <Typography variant="subtitle2" fontWeight="600">
               Address
@@ -320,7 +312,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
               options={optionCountry}
               autoHighlight
               getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
               onChange={handleAutocompleteChange}
               renderOption={(props, option) => (
                 <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -332,6 +323,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   {...params}
                   label="Country"
                   required
+                  name="country"
+                  value={selectedCountry}
                   onChange={handleTextFieldChange}
                   inputProps={{
                     ...params.inputProps,
@@ -360,7 +353,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                     {...params}
                     label="State"
                     required
-
+                    name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
                       ...params.inputProps,
@@ -377,7 +370,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 options={optionDistrict}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
                 onChange={handleAutocompleteChangeDistrict}
                 renderOption={(props, option) => (
                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -389,6 +381,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                     {...params}
                     label="District"
                     required
+                    name="address.district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
                       ...params.inputProps,
