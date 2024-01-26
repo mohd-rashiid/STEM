@@ -8,6 +8,7 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { Typography } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
@@ -25,6 +26,7 @@ import { isAfter } from 'src/utils/format-time';
 
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
+import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -43,7 +45,7 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import CourseTableFiltersResult from 'src/sections/course/course-table-filters-result';
+import ClassAndDivisionFilter from 'src/sections/course/class-division-filter';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -58,16 +60,17 @@ export default function CourseListView({ minimal, partnerId }) {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, earningList, schoolCourse } = useSelector((state) => ({
+  const { loading, schoolClassList, schoolCourse, schoolDivision } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
+    schoolClassList: state.schoolClass.schoolClass,
     schoolCourse: state.schoolCourse.schoolCourse,
+    schoolDivision:state.schoolDivision.schoolDivision
   }));
-  console.log(schoolCourse);
-  const [type, setType] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([] );
 
-  console.log(type);
+  const [type, setType] = useState('');
+  const [selectedClass, setSelectedClass] = useState("");
+  const [selectedDivision, setSelectedDivision] = useState("");
+
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
   // };
@@ -83,7 +86,7 @@ export default function CourseListView({ minimal, partnerId }) {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sortValue, setSortValue] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolCourse?.total;
@@ -91,9 +94,7 @@ export default function CourseListView({ minimal, partnerId }) {
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
     { id: 'division_name', label: 'Division' },
-    { id: 'percentage', label: 'Percentage' },
-    { id: 'startedDate', label: 'Started On' },
-    { id: 'completedDate', label: 'Completed On' },
+    { id: 'percentage', label: 'Progress' },
     { id: 'status', label: 'Status' },
     { id: '' },
   ];
@@ -105,12 +106,13 @@ export default function CourseListView({ minimal, partnerId }) {
       page: table.page + 1,
       search: searchText || '',
       limit: table.rowsPerPage,
-      school_class: '',
-      school_division: '',
+      schoolClass: selectedClass,
+      schoolClassDivision: selectedDivision,
+      sort:sortValue,
       dispatch,
     };
     dispatch(getAllSchoolCourse(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, selectedClass, selectedDivision, sortValue, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     const credentials = {
@@ -121,6 +123,17 @@ export default function CourseListView({ minimal, partnerId }) {
     };
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      schoolClass:selectedClass,
+      dispatch,
+    };
+    dispatch(getAllSchoolDivision(credentials));
+  }, [dispatch, selectedClass]);
 
   useEffect(() => {
     setTableData(schoolCourse?.schoolCourses);
@@ -139,18 +152,18 @@ export default function CourseListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   console.log(schoolCourse);
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.response?.total ?? 0 },
+    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.total ?? 0 },
     {
-      value: 'finished',
-      label: 'Finished',
-      color: 'info',
-      count: schoolCourse?.response?.count?.processing ?? 0,
+      value: 'onGoing',
+      label: 'Ongoing',
+      color: 'warning',
+      count: schoolCourse?.coursePendingCount ?? 0,
     },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'completed',
+      label: 'Completed',
       color: 'success',
-      count: schoolCourse?.response?.count?.approved ?? 0,
+      count: schoolCourse?.courseCompletedCount ?? 0,
     },
     // {
     //   value: 'rejected',
@@ -189,6 +202,15 @@ export default function CourseListView({ minimal, partnerId }) {
     [router]
   );
 
+  const filterData = {
+    schoolClassList,
+    selectedClass,
+    setSelectedClass,
+    schoolDivision,
+    selectedDivision,
+    setSelectedDivision
+  }
+
   return (
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
@@ -212,11 +234,14 @@ export default function CourseListView({ minimal, partnerId }) {
             }}
           />
         )}
-
+        <ClassAndDivisionFilter filterData={filterData}/>
+        <Typography fontSize={18} fontWeight={700} py="24px" color="#212B36">
+        Courses
+      </Typography>
         <Card>
           <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
+            value={sortValue}
+            onChange={(e, newValue) => setSortValue(newValue)}
             sx={{
               px: 2.5,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -230,7 +255,7 @@ export default function CourseListView({ minimal, partnerId }) {
                 iconPosition="end"
                 icon={
                   <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                    variant={((tab.value === 'all' || tab.value === sortValue) && 'filled') || 'soft'}
                     color={tab.color}
                   >
                     {tab.count}
@@ -241,7 +266,7 @@ export default function CourseListView({ minimal, partnerId }) {
           </Tabs>
 
           <CourseTableToolbar
-            filters={sort}
+            filters={sortValue}
             isSearchAvailable
             type={type}
             setType={setType}
@@ -251,7 +276,7 @@ export default function CourseListView({ minimal, partnerId }) {
             // add other filters dropdown
           />
 
-          <CourseTableFiltersResult
+          {/* <CourseTableFiltersResult
             filters={[
               {
                 title: 'Status',
@@ -266,7 +291,7 @@ export default function CourseListView({ minimal, partnerId }) {
             // onResetFilters={handleResetFilters}
             results={tableData?.length}
             sx={{ p: 2.5, pt: 0 }}
-          />
+          /> */}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction

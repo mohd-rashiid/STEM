@@ -48,13 +48,7 @@ export const getAllSchoolClass = createAsyncThunk(
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);
       if (response) {
-        return {
-          // response,
-          // eslint-disable-next-line no-undef
-          schoolClasses: response?.schoolClasss,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -105,7 +99,7 @@ export const updateSchoolClassDetails = createAsyncThunk(
   }
 );
 
-export const deleteSchoolClass= createAsyncThunk(
+export const deleteSchoolClass = createAsyncThunk(
   'school-class/delete',
   async ({ schoolClassId, dispatch, handleCloseDeleteDialog }) => {
     try {

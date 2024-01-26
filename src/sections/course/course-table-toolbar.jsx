@@ -247,7 +247,7 @@ export default function CourseTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search For a item."
+              placeholder="Search For a course"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

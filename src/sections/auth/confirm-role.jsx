@@ -78,9 +78,8 @@ export default function ConfirmRoleView({ minimal }) {
     } else {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       useSetRole(currentRole); // neverdelete
-      console.log(currentRole); // neverdelete
       console.log(schoolUserProfile?.is_on_boarding); 
-      if (currentRole === 'school_user' && !schoolUserProfile?.is_on_boarding){
+      if (schoolUserProfile?._id && currentRole === 'school_user' && !schoolUserProfile?.is_on_boarding){
         navigate(paths.dashboard.onBoarding)
       } else if(currentRole === 'partner'){
         navigate(paths.dashboard.root)

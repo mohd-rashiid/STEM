@@ -2,17 +2,14 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
-import { Link } from 'react-router-dom';
-
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
+import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
-import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
-import { Stack, CircularProgress } from '@mui/material';
 
 import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -23,8 +20,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteSale } from 'src/server/api/sale';
-import noImage from 'src/assets/other/noImage.png';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -41,7 +38,16 @@ export default function CourseTableRow({
   loading,
   colSpan,
 }) {
-  const { title, school_class,school_division,percentage, startedDate, completedDate,is_completed, _id } = row;
+  const {
+    title,
+    school_class,
+    school_division,
+    percentage,
+    startedDate,
+    completedDate,
+    is_completed,
+    _id,
+  } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -121,24 +127,11 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
-          {/* <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
-                'default'
-              }
-            >
-              {sale_status}
-            </Label>
-          </TableCell> */}
-          {/* <TableCell>
+          <TableCell>
             <ListItemText
               primary={school_class?.title}
               // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
                 component: 'span',
@@ -146,12 +139,11 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
-
           <TableCell>
             <ListItemText
               primary={school_division?.title}
               // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
                 component: 'span',
@@ -159,50 +151,42 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
-
           <TableCell>
             <ListItemText
-              primary={percentage}
+              primary={school_division?.title}
               // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
                 component: 'span',
                 typography: 'caption',
               }}
             />
-          </TableCell> */}
+          </TableCell>
+          <TableCell>
+            <Label variant="soft" color={is_completed ? 'success' : 'warning'}>
+              {is_completed ? 'Completed' : 'Ongoing'}
+            </Label>
+          </TableCell>
+
+          <TableCell align="left">
+            {/* <Link to={paths?.dashboard?.course_view(_id)}> */}
+            <Button
+              variant="outlined"
+              color="inherit"
+              size="small"
+              sx={{ whiteSpace: 'nowrap', borderRadius:'50px', px:2 }}
+            >
+              Go to Course
+            </Button>
+            {/* </Link> */}
+          </TableCell>
 
           {/* <TableCell>
             <ListItemText
               primary={fDate(startedDate)}
               secondary={fTime(startedDate)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={fDate(completedDate)}
-              secondary={fTime(completedDate)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              // eslint-disable-next-line no-undef
-              primary={is_completed ? 'Completed' : 'Pending'}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
               secondaryTypographyProps={{
                 mt: 0.5,
                 component: 'span',
@@ -246,10 +230,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
