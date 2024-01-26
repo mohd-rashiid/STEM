@@ -21,6 +21,24 @@ export default function ClassAndDivisionFilter({ filterData }) {
         Select Class & Divisions
       </Typography>
       <Stack direction="row" spacing={2}>
+        <Chip
+          label="All"
+          onClick={() => setSelectedClass('')}
+          sx={{
+            width: 'max-content',
+            height: '40px',
+            borderRadius: '50px',
+            color: selectedClass === '' ? 'white' : '#212B36',
+            backgroundColor: selectedClass === '' ? '#007867' : 'white',
+            fontSize: '14px',
+            fontWeight: 700,
+            border: '1px solid #919EAB52',
+            '&:hover': {
+              backgroundColor: selectedClass === '' ? '#007867' : '#00A76F',
+              color: 'white',
+            },
+          }}
+        />
         {schoolClassList?.schoolClasses?.map((item, key) => (
           <Chip
             key={key}

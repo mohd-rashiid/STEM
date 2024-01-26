@@ -1,18 +1,18 @@
 import PropType from 'prop-types';
+import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, Typography } from '@mui/material';
-
-import { paths } from 'src/routes/routes/paths';
+import { Box, Container, CardMedia, Typography } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import courseImage from 'src/assets/labModel/course.png';
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
-import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
+import { getAllSchoolCourse, getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
+import Label from 'src/components/label';
 import { useTable } from 'src/components/table';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import SessionsList from 'src/sections/course/sessionsList';
 // ----------------------------------------------------------------------
@@ -21,6 +21,7 @@ import SessionsList from 'src/sections/course/sessionsList';
 
 export default function CourseSingleView({ minimal }) {
   const dispatch = useDispatch();
+  const params = useParams()
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { role } = useGetRoles();
 
@@ -67,6 +68,14 @@ export default function CourseSingleView({ minimal }) {
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch]);
 
+  useEffect(() => {
+    const credentials = {
+      schoolCourseId:params?.id,
+      dispatch
+    };
+    dispatch(getSchoolCourseDetails(credentials));
+  }, [dispatch, params?.id]);
+
   const cardData = [
     {
       id: 1,
@@ -110,7 +119,7 @@ export default function CourseSingleView({ minimal }) {
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
-        {!minimal && (
+        {/* {!minimal && (
           <CustomBreadcrumbs
             heading="Course Details"
             links={[
@@ -132,23 +141,29 @@ export default function CourseSingleView({ minimal }) {
               mb: { xs: 3, md: 5 },
             }}
           />
-        )}
-        <Box>
-          <Typography fontSize={24} fontWeight={700}>
-            Artificial Intelligence
-          </Typography>
-          <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-            9 Sessions{' '}
-          </Typography>
-          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-            Artificial Intelligence (AI) refers to the development of computer systems that can
-            perform tasks that typically require human intelligence. These tasks include learning,
-            reasoning, problem-solving, perception, speech recognition, and language understanding,
-            among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and
-            General AI (or Strong AI).
-          </Typography>
+        )} */}
+        <Box display="flex" justifyContent="space-between">
+          <Box>
+            <Typography fontSize={24} fontWeight={700}>
+              Artificial Intelligence
+            </Typography>
+            <Label variant="soft" color="success">
+              60% Completed
+            </Label>
+            <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+              9 Sessions{' '}
+            </Typography>
+            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+              Artificial Intelligence (AI) refers to the development of computer systems that can
+              perform tasks that typically require human intelligence. These tasks include learning,
+              reasoning, problem-solving, perception, speech recognition, and language
+              understanding, among others. AI can be broadly categorized into two types: Narrow AI
+              (or Weak AI) and General AI (or Strong AI).
+            </Typography>
+          </Box>
+          <CardMedia component="img" src={courseImage} sx={{ height: '216px', width: '216px' }} />
         </Box>
-       <SessionsList sessionData={cardData}/>
+        <SessionsList sessionData={cardData} />
       </Container>
     </>
   );
