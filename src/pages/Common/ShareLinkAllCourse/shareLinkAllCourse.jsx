@@ -90,7 +90,11 @@ export default function ShareLinkAllCourse() {
       </Stack>
 
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
-        {location?.pathname === '/dashboard/sale-items' ? <CourseListView /> : <AllCourseShare />}
+        {location?.pathname === paths.dashboard.sale_items ? (
+          <CourseListView />
+        ) : (
+          <AllCourseShare />
+        )}
       </Stack>
     </>
   );

@@ -22,7 +22,7 @@ export default function SaleItemsListView() {
   // const SPACING = 3;
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <CustomBreadcrumbs
         heading="Sale Item"
         links={[

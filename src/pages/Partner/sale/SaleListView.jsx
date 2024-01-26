@@ -239,7 +239,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
           open={saleSingleViewDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (
           <CustomBreadcrumbs
             heading="Sales"
