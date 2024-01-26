@@ -22,14 +22,14 @@ export default function SessionView({ minimal }) {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { role } = useGetRoles();
 
-  const { loading, earningList, schoolCourse } = useSelector((state) => ({
+  const { schoolCourse } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
     schoolCourse: state.schoolCourse.schoolCourse,
   }));
   console.log(schoolCourse);
 
-  const [searchText, setSearchText] = useState();
+  const [searchText,] = useState();
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
@@ -65,38 +65,38 @@ export default function SessionView({ minimal }) {
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch]);
 
-  const cardData = [
-    {
-      title: 'Session 1',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      title: 'Session 2',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      title: 'Session 3',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      title: 'Session 4',
-      isCompleted: false,
-      completedPercentage: '80%',
-    },
-    {
-      title: 'Session 5',
-      isCompleted: false,
-      completedPercentage: '0%',
-    },
-    {
-      title: 'Session 6',
-      isCompleted: false,
-      completedPercentage: '0%',
-    },
-  ];
+  // const cardData = [
+  //   {
+  //     title: 'Session 1',
+  //     isCompleted: true,
+  //     completedPercentage: '100%',
+  //   },
+  //   {
+  //     title: 'Session 2',
+  //     isCompleted: true,
+  //     completedPercentage: '100%',
+  //   },
+  //   {
+  //     title: 'Session 3',
+  //     isCompleted: true,
+  //     completedPercentage: '100%',
+  //   },
+  //   {
+  //     title: 'Session 4',
+  //     isCompleted: false,
+  //     completedPercentage: '80%',
+  //   },
+  //   {
+  //     title: 'Session 5',
+  //     isCompleted: false,
+  //     completedPercentage: '0%',
+  //   },
+  //   {
+  //     title: 'Session 6',
+  //     isCompleted: false,
+  //     completedPercentage: '0%',
+  //   },
+  // ];
 
   return (
     <>

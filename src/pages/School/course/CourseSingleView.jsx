@@ -24,14 +24,14 @@ export default function CourseSingleView({ minimal }) {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { role } = useGetRoles();
 
-  const { loading, earningList, schoolCourse } = useSelector((state) => ({
+  const { schoolCourse } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
     schoolCourse: state.schoolCourse.schoolCourse,
   }));
   console.log(schoolCourse);
 
-  const [searchText, setSearchText] = useState();
+  const [searchText,] = useState();
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
@@ -148,7 +148,7 @@ export default function CourseSingleView({ minimal }) {
             General AI (or Strong AI).
           </Typography>
         </Box>
-       <SessionsList sessionData={cardData}/>
+        <SessionsList sessionData={cardData} />
       </Container>
     </>
   );
