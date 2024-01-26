@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const createSale = createAsyncThunk(
   'sale/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, partnerType }) => {
     try {
       const URL = `/sale/admin/new`;
       const response = await post(URL, state);
@@ -20,28 +20,42 @@ export const createSale = createAsyncThunk(
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
-  } 
+  }
 );
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, limit, partner, sale_status,type,dispatch }) => {
+  async ({ page, search, limit, partner, status, type, dispatch, partnerType }) => {
     try {
-      const URL = `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }&partner=${partner ?? ''}&sale_status=${sale_status || ''}&type=${type || ''}`;
-
-      const URL_DROPDOWN = `/sale/admin/all`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      const response = await get(
+        `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
+          partnerType || ''
+        }`
+      );
       if (response) {
-        return {
-          response,
-          // sales: response?.sales,
-          // total: response?.total,
-          // page: response?.page,
-        };
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSinglePartnerSale = createAsyncThunk(
+  'Sale/list',
+  async ({ page, search, limit, partner, status, type, dispatch, partnerType }) => {
+    try {
+      const response = await get(
+        `/sale/country-head/all/${partner}?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&status=${status || ''}&type=${type || ''}&partner_type=${partnerType || ''}`
+      );
+      if (response) {
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

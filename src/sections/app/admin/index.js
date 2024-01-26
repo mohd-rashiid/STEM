@@ -8,16 +8,16 @@ import { useMockedUser } from 'src/hooks/use-mocked-user';
 import { SeoIllustration } from 'src/assets/illustrations';
 import { _appAuthors, _appRelated, _appFeatured, _appInvoices, _appInstalled } from 'src/_mock';
 
-import AppWidget from '../app-widget';
-import AppWelcome from '../app-welcome';
-import AppFeatured from '../app-featured';
-import AppNewInvoice from '../app-new-invoice';
-import AppTopRelated from '../app-top-related';
-import AppTopAuthors from '../app-top-authors';
-import AppWidgetSummary from '../app-widget-summary';
-import AppAreaInstalled from '../app-area-installed';
-import AppCurrentDownload from '../app-current-download';
-import AppTopInstalledCountries from '../app-top-installed-countries';
+import AppWidget from './app-widget';
+import AppWelcome from './app-welcome';
+import AppFeatured from './app-featured';
+import AppNewInvoice from './app-new-invoice';
+import AppTopRelated from './app-top-related';
+import AppTopAuthors from './app-top-authors';
+import AppAreaInstalled from './app-area-installed';
+import AppWidgetSummary from './app-widget-summary';
+import AppCurrentDownload from './app-current-download';
+import AppTopInstalledCountries from './app-top-installed-countries';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +28,7 @@ export default function OverviewAppView() {
 
   return (
     <Grid container spacing={3}>
-      <Grid xs={12} md={8}>
+      <Grid xs={12} md={9}>
         <AppWelcome
           title={`Welcome back 👋 \n ${user?.displayName}`}
           description="If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything."

@@ -1,16 +1,12 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
+// import IconButton from '@mui/material/IconButton';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
 // ----------------------------------------------------------------------
 
 export default function EarningsTableToolbar({
@@ -18,19 +14,20 @@ export default function EarningsTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  dateFilter,
+  // dateFilter,
+  dateFilter = { sate: { from: null, to: null }, setSate: () => { } },
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const { sate, setSate } = dateFilter;
 
-  const handleFilterName = useCallback(
-    (event) => {
-      onFilters('name', event.target.value);
-    },
-    [onFilters]
-  );
+  // const handleFilterName = useCallback(
+  //   (event) => {
+  //     onFilters('name', event.target.value);
+  //   },
+  //   [onFilters]
+  // );
 
   // const handleFilterService = useCallback(
   //   (event) => {
@@ -55,6 +52,20 @@ export default function EarningsTableToolbar({
   //   },
   //   [onFilters]
   // );
+
+  // const handleFromDateChange = (date) => {
+  //   setSate((prevSate) => ({
+  //     ...prevSate,
+  //     from: date,
+  //   }));
+  // };
+
+  // const handleToDateChange = (date) => {
+  //   setSate((prevSate) => ({
+  //     ...prevSate,
+  //     to: date,
+  //   }));
+  // };
 
   return (
     <>
@@ -124,14 +135,14 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6} sx={{ width: '100%' }}>
+        <Stack flexDirection="row" lg={4}>
           <TextField
             name="date"
             label="From Date"
             sx={{ width: '100%', mr: 2 }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -146,7 +157,7 @@ export default function EarningsTableToolbar({
             sx={{ width: '100%' }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -157,7 +168,7 @@ export default function EarningsTableToolbar({
           />
         </Stack>
 
-        {isSearchAvailable && (
+        {/* {isSearchAvailable && (
           <Stack
             direction="row"
             alignItems="center"
@@ -170,7 +181,9 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search for a Earning"
+              size="small"
+              className="small-select"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -180,11 +193,9 @@ export default function EarningsTableToolbar({
               }}
             />
 
-            <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+         
           </Stack>
-        )}
+        )} */}
       </Stack>
 
       <CustomPopover

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
+import { Chip } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -19,11 +20,11 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllSale } from 'src/server/api/sale';
+import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -34,9 +35,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
   TableNoData,
-  TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -44,6 +43,8 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
+import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -56,98 +57,114 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, earningList, saleList } = useSelector((state) => ({
+  const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
-  const [type, setType] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([] );
-
-  console.log(type);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   type,
-  //   selectedServices,
-  // };
-
+  // console.log(saleList);
+  const [saleType, setSaleType] = useState('');
+  const [saleTypeLabel, setSaleTypeLabel] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const [sort, setSort] = useState('all');
-
+  const [sortDate, setSortDate] = useState();
+  const [sort, setSort] = useState('');
+  const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
+  const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
-  const totalPage = saleList?.response?.total;
+  const totalPage = saleList?.total;
+
   const TABLE_HEAD = [
-    { id: 'createDate', label: 'Create' },
-    { id: 'total_price', label: 'Price ' },
-    { id: 'sale_status', label: 'Status' },
-    { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'sale_item', label: 'Sale Item' },
+    { id: 'saleType', label: 'Sale Type' },
+    { id: 'total_price', label: 'Total Price ' },
+    { id: 'status', label: 'Status' },
+  ];
+
+  const TABLE_HEAD_COUNTRY = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'partner', label: 'Partner' },
+    { id: 'partner_type', label: 'Partner Type' },
+    { id: 'sale_item', label: 'Sale Item' },
+    { id: 'saleType', label: 'Sale Type' },
+    { id: 'total_price', label: 'Total Price ' },
+    { id: 'status', label: 'Status' },
     { id: '' },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
+
+  const handleEditClick = (row) => {
+    // console.log(row);
+    if (row) {
+      setSaleId(row);
+    }
+    setSaleSingleViewDialog(true);
+  };
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       partner: partnerId || '',
-      sale_status: sort,
-      type,
-      // date: sortDate,
-      // sort,.
+      status: sort,
+      type: saleType,
+      partnerType: selectedPartnerType?.value,
       dispatch,
     };
-    dispatch(getAllSale(credentials));
-  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId]);
+    if (partnerType === 'country_head' && partnerId) {
+      dispatch(getSinglePartnerSale(credentials));
+    } else {
+      dispatch(getAllSale(credentials));
+    }
+  }, [
+    dispatch,
+    saleType,
+    searchText,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+    partnerId,
+    selectedPartnerType,
+    partnerType,
+  ]);
 
   useEffect(() => {
-    setTableData(saleList?.response?.sales);
+    setTableData(saleList?.sales);
   }, [saleList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
+  const dateError = isAfter(sortDate?.from, sortDate?.to);
 
   const dataInPage = [];
-
-  const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-  console.log(saleList);
+
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: saleList?.response?.total },
+    { value: '', label: 'All', color: 'default', count: saleList?.total },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'processing',
+      label: 'Processing',
       color: 'info',
-      count: saleList?.response?.count?.processing,
+      count: saleList?.count?.processing,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: saleList?.response?.count?.approved,
+      count: saleList?.count?.approved,
     },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
+    {
+      value: 'rejected',
+      label: 'Rejected',
+      color: 'error',
+      count: saleList?.count?.rejected,
+    },
   ];
 
   const handleDeleteRow = useCallback(
@@ -163,7 +180,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -179,17 +196,58 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [router]
   );
 
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate();
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'Partner Type':
+        setSelectedPartnerType();
+        break;
+      case 'Sale Type':
+        setSaleType();
+        setSaleTypeLabel();
+        break;
+      case 'Status':
+        setSort();
+        break;
+
+      case 'Reset':
+        setSaleTypeLabel();
+        setSaleType();
+        setSearchText();
+        setSortDate();
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  // const denseHeight = table.dense ? 56 : 56 + 20;
   return (
     <>
+      {saleSingleViewDialog && (
+        <SaleSingleViewDialogDialog
+          isUpdate={saleId}
+          setSaleId={setSaleId}
+          setOpen={setSaleSingleViewDialog}
+          open={saleSingleViewDialog}
+        />
+      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         {!minimal && (
           <CustomBreadcrumbs
+            heading="Sales"
             links={[
               {
                 name: 'Dashboard',
                 href: paths.dashboard.root,
               },
-
               {
                 name: 'Sale',
               },
@@ -202,42 +260,80 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         )}
 
         <Card>
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
-          </Tabs>
-
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={
+                    <Label
+                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      color={tab.color}
+                    >
+                      {tab.count}
+                    </Label>
+                  }
+                />
+              ))}
+            </Tabs>
+            <Chip
+              color="success"
+              variant="filled"
+              size="small"
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              label={`Total Amount of ${sort} sales : ₹ ${saleList?.totalSalesAmount || 0} `}
+            />
+          </Stack>
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
-            type={type}
-            setType={setType}
+            type={saleType}
+            setType={setSaleType}
+            setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
           />
+
+          {!table?.dense && (selectedPartnerType?.label || saleTypeLabel || sortDate || searchText) && (
+            <SaleTableFiltersResult
+              filters={[
+                {
+                  title: 'Sale Type',
+                  value: saleTypeLabel,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
+                },
+
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -284,7 +380,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
+                  headLabel={partnerType === 'country_head' ? TABLE_HEAD_COUNTRY : TABLE_HEAD}
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
@@ -296,9 +392,13 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   }
                 />
 
-                <TableBody>
-                  {(tableData || []).map((row) => (
+                <TableBody sx={{ minHeight: '500px' }}>
+                  {(tableData || []).map((row, index) => (
                     <SaleTableRow
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
+                      handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}
@@ -311,12 +411,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
-                <TableNoData notFound={notFound} />
+                <TableNoData title="Sales" notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>

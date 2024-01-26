@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import { Grid, Button, Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
@@ -11,34 +10,21 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import Footer from 'src/layouts/main/Footer';
+
 import Logo from 'src/components/logo';
 
 export default function RegisterLayout({ children, image, name, text, route }) {
-  const theme = useTheme();
-
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
-    // <Stack>
-    //   <Grid>
-    //     <Logo
-    //       sx={{
-    //         zIndex: 9,
-    //         position: 'absolute',
-    //         m: { xs: 2, md: 5 },
-    //       }}
-    //     />
-    //   </Grid>
-    //   <Grid>
-    //     <Button>Log in</Button>
-    //   </Grid>
-    // </Stack>
+
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
         <Logo
+          color="light"
           sx={{
             zIndex: 9,
-            // No need for absolute positioning here
             m: { xs: 2, md: 5 },
           }}
         />
@@ -62,23 +48,25 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
   const renderContent = (
     <Stack
-      sx={
-        {
-          // ...bgGradient({
-          //   color: alpha(
-          //     theme.palette.background.default,
-          //     theme.palette.mode === 'light' ? 0.88 : 0.94
-          //   ),
-          //   imgUrl: '/assets/background/overlay_2.jpg',
-          // }),
-          // width: 1,
-          // mx: 'auto',
-          // maxWidth: 480,
-          // px: { xs: 2, md: 8 },
-          // pt: { xs: 15, md: 20 },
-          // pb: { xs: 15, md: 0 },
-        }
-      }
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundSize: 'cover',
+        backgroundColor: 'rgba(255, 255, 255, 0.25)',
+        '&::before': {
+          width: 1,
+          // height: 1,
+          zIndex: -1,
+          content: "''",
+          opacity: 0.24,
+          position: 'absolute',
+          backgroundSize: 'cover',
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'center center',
+          backgroundImage: 'url(/assets/background/overlay_4.jpg)',
+        },
+      }}
     >
       {children}
     </Stack>
@@ -93,69 +81,68 @@ export default function RegisterLayout({ children, image, name, text, route }) {
 
   const renderSection = (
     <Stack
-      // flexGrow={1}
       spacing={1}
       alignItems="center"
       justifyContent="center"
       flexDirection="row"
       sx={{
         mt: 5,
-        //   pt: 5,
-        //   pb: 5,
+
       }}
     >
       <Stack>
         <Typography
           sx={{
-            fontSize: '42px',
-            fontWeight: '600',
+            fontSize: mdUp ? '34px' : '28px',
             letterSpacing: '-0.4px',
             color: 'white',
             textAlign: 'center',
-            // fontFamily: 'DM Sans',
           }}
         >
           Register as a {name}
         </Typography>
-        <Typography
-          sx={{
-            fontSize: '22px',
-            fontWeight: '500',
-            lineHeight: '32px',
-            color: 'rgba(255, 255, 255, 0.50)',
-            // mx: mdUp ? '15rem' : '1rem',
-            // mx: screen1024Up ? '5rem' : mdUp ? '15rem' : '1rem',
-            mx: handleWindowSize(),
-            my: '1rem',
-            textAlign: 'center',
-          }}
-        >
-          {/* Join us in our mission to empower future innovators and technologists. As a partner,
-          you'll have the opportunity to collaborate, contribute, and make a meaningful impact in
-          the world of coding, robotics, and technology education. Together, we can shape the
-          future. */}
-          {text}
-        </Typography>
+        {mdUp && (
+          <Typography
+            sx={{
+              fontSize: '18px',
+              lineHeight: '32px',
+              mx: handleWindowSize(),
+              my: '1rem',
+              textAlign: 'center',
+              maxWidth: '750px',
+            }}
+            color="white"
+          >
+            {text}
+          </Typography>
+        )}
       </Stack>
     </Stack>
   );
 
   return (
-    <Stack component="main" direction="row">
+    <Stack
+      component="main"
+      direction="column"
+      sx={{
+        position: 'relative',
+      }}
+    >
       <Stack
         sx={{
           minHeight: '110vh',
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',
-          position: 'absolute',
         }}
       >
         {renderLogo}
-
-        {mdUp && renderSection}
+        {renderSection}
+        {/* {mdUp && renderSection} */}
       </Stack>
-      <Stack>{renderContent}</Stack>
+
+      {renderContent}
+      <Footer />
     </Stack>
   );
 }

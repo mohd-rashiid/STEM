@@ -60,7 +60,7 @@ export default function PartnerDetailsPage() {
     };
     dispatch(getPartnerDetails(credentials));
   }, [dispatch, Id]);
-  console.log(selectedCountry);
+  // console.log(selectedCountry);
   const {
     register,
     handleSubmit,

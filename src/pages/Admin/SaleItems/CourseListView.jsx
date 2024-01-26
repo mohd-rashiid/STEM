@@ -1,9 +1,8 @@
 import PropTypes from 'prop-types';
-import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { Box } from '@mui/material';
+import { Card } from '@mui/material';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
@@ -16,7 +15,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -26,12 +25,9 @@ import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
   TableNoData,
-  TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -49,7 +45,7 @@ export default function CourseListView({ minimal }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
 
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
@@ -59,7 +55,7 @@ export default function CourseListView({ minimal }) {
     courseList: state.Course.courses,
   }));
 
-  console.log(courseList);
+  // console.log(courseList);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -69,19 +65,20 @@ export default function CourseListView({ minimal }) {
 
   const [tableData, setTableData] = useState([]);
 
-  console.log(tableData);
+  // console.log(tableData);
 
   const totalPage = courseList?.total;
   const TABLE_HEAD = [
-    { id: 'createDate', label: 'Create' },
-    { id: 'title', label: 'Title ' },
-    { id: 'description', label: 'description' },
-    { id: 'updatedAt', label: 'Update' },
-    { id: 'action', label: 'Action' },
+    { id: 'images', label: '' },
+    { id: 'title', label: 'Sale Item Name' },
+    // { id: 'description', label: 'Description' },
+    // { id: 'updatedAt', label: 'Update' },
+    { id: 'action', label: '' },
+    { id: '', label: '' },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
+  // if (role === 'super_admin') {
+  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  // }
 
   useEffect(() => {
     const credentials = {
@@ -98,15 +95,15 @@ export default function CourseListView({ minimal }) {
     setTableData(courseList?.courses);
   }, [courseList?.courses]);
 
-  console.log(courseList);
+  // console.log(courseList);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(dateError);
+  // console.log(dateError);
 
   const dataInPage = [];
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
+  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -125,7 +122,7 @@ export default function CourseListView({ minimal }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -140,25 +137,25 @@ export default function CourseListView({ minimal }) {
     },
     [router]
   );
-  const handleCopy = () => {
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
-    <>
-      <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Card>
+      {/* <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
         {!minimal ? (
           <Box lg={6}>
             <CustomBreadcrumbs
-              links={[
-                {
-                  name: 'Dashboard',
-                  href: paths.dashboard.root,
-                },
+              // links={[
+              //   {
+              //     name: 'Dashboard',
+              //     href: paths.dashboard.root,
+              //   },
 
-                {
-                  name: 'Course',
-                },
-              ]}
+              //   {
+              //     name: 'Course',
+              //   },
+              // ]}
               action="" // add create button here
               sx={{
                 mb: { xs: 3, md: 5 },
@@ -185,7 +182,7 @@ export default function CourseListView({ minimal }) {
             </Button>
           </CopyToClipboard>
         </Box>
-      </Stack>
+      </Stack> */}
 
       <CourseTableToolbar
         filters=""
@@ -197,7 +194,7 @@ export default function CourseListView({ minimal }) {
         onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
         dateError={dateError}
         dateFilter={{ sate: sortDate, setSate: setSortDate }}
-        // add other filters dropdown
+      // add other filters dropdown
       />
 
       <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -249,15 +246,15 @@ export default function CourseListView({ minimal }) {
               rowCount={tableData?.length}
               numSelected={table.selected?.length}
               onSort={table.onSort}
-              onSelectAllRows={(checked) =>
-                table.onSelectAllRows(
-                  checked,
-                  tableData.map((row) => row.id)
-                )
-              }
+            // onSelectAllRows={(checked) =>
+            //   table.onSelectAllRows(
+            //     checked,
+            //     tableData.map((row) => row.id)
+            //   )
+            // }
             />
 
-            <TableBody>
+            <TableBody className="course-table" sx={{ minHeight: '500px' }}>
               {(tableData || []).map((row) => (
                 <CourseTableRow
                   key={row.id}
@@ -272,12 +269,12 @@ export default function CourseListView({ minimal }) {
                 />
               ))}
             </TableBody>
-            <TableEmptyRows
+            {/* <TableEmptyRows
               height={denseHeight}
               emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-            />
+            /> */}
 
-            <TableNoData notFound={notFound} />
+            <TableNoData title="Course" notFound={notFound} />
           </Table>
         </Scrollbar>
       </TableContainer>
@@ -314,7 +311,7 @@ export default function CourseListView({ minimal }) {
           </Button>
         }
       />
-    </>
+    </Card>
   );
 }
 

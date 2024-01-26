@@ -3,14 +3,9 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Avatar from '@mui/material/Avatar';
 import CardHeader from '@mui/material/CardHeader';
-import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 
-import { fCurrency } from 'src/utils/format-number';
-
-import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 
 // ----------------------------------------------------------------------
@@ -24,62 +19,61 @@ export default function OrderDetailsItems({
   totalAmount,
   partnerSchoolDetails,
 }) {
-  const renderTotal = (
-    <Stack
-      spacing={2}
-      alignItems="flex-end"
-      sx={{ my: 3, textAlign: 'right', typography: 'body2' }}
-    >
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Subtotal</Box>
-        <Box sx={{ width: 160, typography: 'subtitle2' }}>{fCurrency(subTotal) || '-'}</Box>
-      </Stack>
+  // const renderTotal = (
+  //   <Stack
+  //     spacing={2}
+  //     alignItems="flex-end"
+  //     sx={{ my: 3, textAlign: 'right', typography: 'body2' }}
+  //   >
+  //     <Stack direction="row">
+  //       <Box sx={{ color: 'text.secondary' }}>Subtotal</Box>
+  //       <Box sx={{ width: 160, typography: 'subtitle2' }}>{fCurrency(subTotal) || '-'}</Box>
+  //     </Stack>
 
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Shipping</Box>
-        <Box
-          sx={{
-            width: 160,
-            ...(shipping && { color: 'error.main' }),
-          }}
-        >
-          {shipping ? `- ${fCurrency(shipping)}` : '-'}
-        </Box>
-      </Stack>
+  //     <Stack direction="row">
+  //       <Box sx={{ color: 'text.secondary' }}>Shipping</Box>
+  //       <Box
+  //         sx={{
+  //           width: 160,
+  //           ...(shipping && { color: 'error.main' }),
+  //         }}
+  //       >
+  //         {shipping ? `- ${fCurrency(shipping)}` : '-'}
+  //       </Box>
+  //     </Stack>
 
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Discount</Box>
-        <Box
-          sx={{
-            width: 160,
-            ...(discount && { color: 'error.main' }),
-          }}
-        >
-          {discount ? `- ${fCurrency(discount)}` : '-'}
-        </Box>
-      </Stack>
+  //     <Stack direction="row">
+  //       <Box sx={{ color: 'text.secondary' }}>Discount</Box>
+  //       <Box
+  //         sx={{
+  //           width: 160,
+  //           ...(discount && { color: 'error.main' }),
+  //         }}
+  //       >
+  //         {discount ? `- ${fCurrency(discount)}` : '-'}
+  //       </Box>
+  //     </Stack>
 
-      <Stack direction="row">
-        <Box sx={{ color: 'text.secondary' }}>Taxes</Box>
-        <Box sx={{ width: 160 }}>{taxes ? fCurrency(taxes) : '-'}</Box>
-      </Stack>
+  //     <Stack direction="row">
+  //       <Box sx={{ color: 'text.secondary' }}>Taxes</Box>
+  //       <Box sx={{ width: 160 }}>{taxes ? fCurrency(taxes) : '-'}</Box>
+  //     </Stack>
 
-      <Stack direction="row" sx={{ typography: 'subtitle1' }}>
-        <Box>Total</Box>
-        <Box sx={{ width: 160 }}>{fCurrency(totalAmount) || '-'}</Box>
-      </Stack>
-    </Stack>
-  );
-  console.log(items);
+  //     <Stack direction="row" sx={{ typography: 'subtitle1' }}>
+  //       <Box>Total</Box>
+  //       <Box sx={{ width: 160 }}>{fCurrency(totalAmount) || '-'}</Box>
+  //     </Stack>
+  //   </Stack>
+  // );
   return (
     <Card sx={{ marginTop: '1rem' }}>
       <CardHeader
-        title="  Partnered School Details"
-        // action={
-        //   <IconButton>
-        //     <Iconify icon="solar:pen-bold" />
-        //   </IconButton>
-        // }
+        title="Partnered School Details"
+      // action={
+      //   <IconButton>
+      //     <Iconify icon="solar:pen-bold" />
+      //   </IconButton>
+      // }
       />
 
       <Stack

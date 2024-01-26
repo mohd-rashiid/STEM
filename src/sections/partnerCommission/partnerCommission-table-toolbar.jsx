@@ -1,47 +1,105 @@
+// eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
-import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
+import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
-import Autocomplete from '@mui/material/Autocomplete';
+
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
+import { getAllCountries } from 'src/server/api/country';
+import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Box, Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
-import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
 export default function PartnerCommissionTableToolbar({
   filters,
   onFilters,
-  setSelectedLabModelId,
-  selectedLabModelId,
   //
   isSearchAvailable,
-  dateFilter,
-  saleStatus,
-  setSaleStatus,
+  setSelectedPartnerType,
+  setSelectedCountry,
+
+  // dateFilter,
 }) {
   const popover = usePopover();
+  // const dispatch = useDispatch();
+  const [countrySearchText, setCountrySearchText] = useState('');
+  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const dispatch = useDispatch();
-
-  const { sate, setSate } = dateFilter;
-  const { labModelList } = useSelector((state) => ({
-    loading: state.partner.loading,
+  
+  // const { sate, setSate } = dateFilter;
+  const { partnerType, countryList } = useSelector((state) => ({
+    partnerType: state.partnerType.partnerType,
+    countryList: state.country.country,
   }));
-
+  const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
     },
     [onFilters]
   );
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
 
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: partnerTypeSearchText,
+      limit: 10,
+      school: '',
+      dispatch,
+    };
+    dispatch(getAllPartnerType(credentials));
+  }, [dispatch, partnerTypeSearchText]);
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeCountry = (e, newValue) => {
+    setSelectedCountry(newValue || '');
+  };
+
+  const handleTextFieldChangeCountry = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: countrySearchText,
+
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, countrySearchText]);
   return (
     <>
       <Stack
@@ -57,6 +115,65 @@ export default function PartnerCommissionTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
+        {role === 'super_admin' && (
+          <Stack lg={3}>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: 300 }}
+              options={optionCountry}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeCountry}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleTextFieldChangeCountry}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
+
+        <Stack lg={3}>
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 300 }}
+            options={optionPartnerType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -99,7 +216,7 @@ export default function PartnerCommissionTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6}>
+        {/* <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -130,7 +247,7 @@ export default function PartnerCommissionTableToolbar({
               })
             }
           />
-        </Stack>
+        </Stack> */}
 
         {isSearchAvailable && (
           <Stack
@@ -154,10 +271,6 @@ export default function PartnerCommissionTableToolbar({
                 ),
               }}
             />
-
-            {/* <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
           </Stack>
         )}
       </Stack>
@@ -202,12 +315,8 @@ export default function PartnerCommissionTableToolbar({
 PartnerCommissionTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
-  dateFilter: PropTypes.object,
+  // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
-  setSelectedLabModelId: PropTypes.any,
-  selectedLabModelId: PropTypes.any,
-  // setSelectedLabModel: PropTypes.any,
-  // selectedLabModel: PropTypes.any,
+  setSelectedPartnerType: PropTypes.any,
+  setSelectedCountry: PropTypes.any,
 };

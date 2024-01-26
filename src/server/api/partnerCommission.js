@@ -27,14 +27,14 @@ export const createPartnerCommission = createAsyncThunk(
 
 export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, type, limit, partnerType, country, dispatch }) => {
     try {
-  
-
-      const response = await get(`/partner-commission/admin/all?page=${page && page}&search=${
-        search && search
-      }&limit=${limit && limit}`);
-      console.log(response);
+      const response = await get(
+        `/partner-commission/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&type=${type && type}&partner_type=${partnerType || ''}&country=${country || ''}`
+      );
+      // console.log(response);
       if (response) {
         return {
           response,
@@ -52,7 +52,7 @@ export const getPartnerCommissionDetails = createAsyncThunk(
   'partner-commission/single',
   async ({ partnerCommissionId, dispatch }) => {
     try {
-      console.log('ID:', partnerCommissionId);
+      // console.log('ID:', partnerCommissionId);
       const response = await get(`/partner-commission/admin/${partnerCommissionId}`);
       if (response) {
         return response;
@@ -78,6 +78,17 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
         //   navigate();
         // }
         dispatch(
+          getAllPartnerCommission({
+            page: 1,
+            search: '',
+            type: 'school',
+            limit: 10,
+            partnerType: '',
+            country: '',
+            dispatch,
+          })
+        );
+        dispatch(
           activeSnack({ type: 'success', message: 'partner-commission updated Successfully' })
         );
         return response;
@@ -92,11 +103,10 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
 
 export const deletePartnerCommission = createAsyncThunk(
   'partner-commission/delete',
-  async ({ partnerCommissionId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ partnerCommissionId, dispatch }) => {
     try {
       const response = await del(`/partner-commission/admin/${partnerCommissionId}/`);
       if (response) {
-        handleCloseDeleteDialog();
         dispatch(
           activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
         );

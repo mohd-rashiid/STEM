@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -9,23 +8,17 @@ import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
-
-import { useRouter } from 'src/routes/hooks';
-import { paths } from 'src/routes/routes/paths';
+import { Stack, Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { fDate, fTime } from 'src/utils/format-time';
+import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { deleteSale } from 'src/server/api/sale';
-import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
 // ----------------------------------------------------------------------
 
@@ -39,15 +32,26 @@ export default function PartnerCommissionTableRow({
   loading,
   colSpan,
   handleEditClick,
+  index,
+  page,
+  rowsPerPage,
 }) {
-  const { createdAt, country, partner_type, commission_percentage, partner, _id, type } = row;
-  const navigate = useNavigate();
+  const {
+    country,
+    partner_type,
+    hierarchy_commission,
+    direct_commission,
+    _id,
+    type,
+  } = row;
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
-  console.log(row);
+
+  // const router = useRouter();
+  // console.log(row);
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
@@ -75,14 +79,16 @@ export default function PartnerCommissionTableRow({
   // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      dispatch,
       partnerCommissionId: id,
+      dispatch,
+      // confirm.onFalse,
       // Add other necessary properties if needed
     };
 
     dispatch(deletePartnerCommission(credentials));
     confirm.onFalse();
   };
+  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
       {loading ? (
@@ -97,6 +103,12 @@ export default function PartnerCommissionTableRow({
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell>
           <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
+          </TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -107,20 +119,8 @@ export default function PartnerCommissionTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
-
-          <TableCell>
-            <ListItemText
-              primary={country?.name}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+          </TableCell> */}
+          {role === 'super_admin' && <TableCell>{country?.name}</TableCell>}
           {/* <TableCell>
             <Label
               variant="soft"
@@ -135,41 +135,52 @@ export default function PartnerCommissionTableRow({
             </Label>
           </TableCell> */}
           <TableCell>{partner_type?.title}</TableCell>
-          <TableCell>{commission_percentage}</TableCell>
+
+          <TableCell align="center">
+            <Typography variant="caption">{direct_commission}</Typography>
+          </TableCell>
+          <TableCell align="center">
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {hierarchy_commission}
+            </Typography>
+          </TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {type}
             </Typography>
           </TableCell>
-          <TableCell align="left">
-            <Iconify
-              icon="solar:pen-bold"
-              style={{ cursor: 'pointer', marginRight: '8px' }}
-              onClick={() => handleEditClick(row)}
-            />
-            <Iconify
-              icon="solar:trash-bin-trash-bold"
-              style={{ cursor: 'pointer' }}
-              onClick={() => {
-                confirm.onTrue();
-                popover.onClose();
-              }}
-            />
-          </TableCell>
-          {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
 
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
+          {role === 'partner' && (
+            <TableCell align="left">
+
+              <Stack direction="row" alignItems="center" justifyContent="end">
+                <IconButton
+                  size="large"
+                  color="inherit"
+                  onClick={() => handleEditClick(row)}
+
+                >
+                  <Iconify icon="eva:edit-fill" />
                 </IconButton>
-              </TableCell>
-            </>
+                <IconButton
+                  size="large"
+                  color="error"
+                  onClick={() => {
+                    confirm.onTrue();
+                    popover.onClose();
+                  }}
+                >
+                  <Iconify icon="eva:trash-2-outline" />
+                </IconButton>
+              </Stack>
+            </TableCell>
+          )}
+          {role === 'super_admin' && (
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
           )}
         </TableRow>
       )}
@@ -181,17 +192,12 @@ export default function PartnerCommissionTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-        // onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>
 
-        <MenuItem>
+        <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
@@ -212,7 +218,6 @@ export default function PartnerCommissionTableRow({
 
       <ConfirmDialog
         open={confirm.value}
-        // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
         content={`Are you sure want to delete '${type}' ?`}
@@ -220,7 +225,6 @@ export default function PartnerCommissionTableRow({
           <Button
             variant="contained"
             color="error"
-            // onClick={onDeleteRow}
             onClick={() => handleDeleteConfirmClick(_id)}
           >
             Delete
@@ -241,4 +245,7 @@ PartnerCommissionTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   handleEditClick: PropTypes.any,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

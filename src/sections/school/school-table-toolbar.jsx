@@ -1,18 +1,20 @@
 import PropTypes from 'prop-types';
-import { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
+import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
 import Autocomplete from '@mui/material/Autocomplete';
+import InputAdornment from '@mui/material/InputAdornment';
+
+import { getAllLabModel } from 'src/server/api/labModel';
+import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Box, Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
-import { getAllLabModel } from 'src/server/api/labModel';
 
 // ----------------------------------------------------------------------
 
@@ -28,19 +30,21 @@ export default function EarningsTableToolbar({
   setSaleStatus,
   selectedLabModel,
   setSelectedLabModel,
+  setSelectedPartnerType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
 
-  const { sate, setSate } = dateFilter;
-  const { labModelList } = useSelector((state) => ({
+  // const { sate, setSate } = dateFilter;
+  const { labModelList, partnerType } = useSelector((state) => ({
     loading: state.partner.loading,
-
+    partnerType: state.partnerType.partnerType,
     labModelList: state.labModel.labModel,
   }));
   // LabModel
   const [searchValue, setSearchValue] = useState('');
 
+  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const handleAutocompleteChange = (_, newValue) => {
     setSelectedLabModel(newValue?.value || '');
   };
@@ -54,8 +58,6 @@ export default function EarningsTableToolbar({
     [onFilters]
   );
 
-  console.log('Selected Lab Model:', selectedLabModel);
-  console.log('search Lab Model:', searchValue);
   const optionLabModel = [
     { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
@@ -75,7 +77,30 @@ export default function EarningsTableToolbar({
     console.log('Credentials:', credentials);
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValue]);
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: partnerTypeSearchText,
+      limit: 10,
+    };
+    dispatch(getAllPartnerType(credentials));
+  }, [dispatch, partnerTypeSearchText]);
 
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+
+  const handlePartnerTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
   return (
     <>
       <Stack
@@ -125,6 +150,34 @@ export default function EarningsTableToolbar({
             )}
           />
         </Stack>
+        <Stack lg={3}>
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 300 }}
+            options={optionPartnerType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handlePartnerAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handlePartnerTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -167,7 +220,7 @@ export default function EarningsTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={6}>
+        {/* <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"
@@ -198,7 +251,7 @@ export default function EarningsTableToolbar({
               })
             }
           />
-        </Stack>
+        </Stack> */}
 
         {isSearchAvailable && (
           <Stack
@@ -278,4 +331,5 @@ EarningsTableToolbar.propTypes = {
   selectedLabModelId: PropTypes.any,
   setSelectedLabModel: PropTypes.any,
   selectedLabModel: PropTypes.any,
+  setSelectedPartnerType: PropTypes.any,
 };

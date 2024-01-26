@@ -7,14 +7,12 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
-import { orange } from '@mui/material/colors';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, TextField, Autocomplete, Checkbox } from '@mui/material';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { Box, Checkbox, TextField, Autocomplete } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -32,8 +30,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
 
-  const { error, loading, countryList, districtList, stateList } = useSelector((state) => ({
-    error: state.partner.error,
+  const { loading, countryList, districtList, stateList } = useSelector((state) => ({
     loading: state.partner.loading,
     countryList: state.country.country,
     labModelList: state.labModel.labModel,
@@ -51,7 +48,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   // district
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
-
+  const [terms, setTerms] = useState(false);
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string(),
@@ -90,8 +87,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
 
   const {
     reset,
-    control,
-    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -116,7 +111,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
   console.log('Selected Lab Model:', selectedCountry);
   console.log('search Lab Model:', searchValue);
   const optionCountry = [
-    { label: 'All', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -160,7 +154,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'All', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -185,7 +178,6 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueDistrict(event.target.value);
   };
   const optionDistrict = [
-    { label: 'All', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -193,7 +185,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   ];
 
   const renderSchoolDetails = (
-    <Card sx={{ mb: 20 }}>
+    <Card sx={{ mb: 5 }}>
       {!mdUp && <CardHeader title="Details" />}
 
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -203,7 +195,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
           </Typography>
         </Stack>
         <Stack spacing={1.5}>
-          <RHFTextField required name="name" placeholder="School Name" />
+          <RHFTextField required name="name" placeholder="School Name" label="School Name" />
         </Stack>
 
         <Stack>
@@ -212,16 +204,30 @@ export default function SchoolRegistrationForm({ openDialog }) {
           </Typography>
         </Stack>
         <Stack spacing={1.5}>
-          <RHFTextField name="address.address_line1" placeholder="Address Line 1" type="textarea" />
+          <RHFTextField
+            name="address.address_line1"
+            placeholder="Address Line 1"
+            type="textarea"
+            label="Address Line 1"
+          />
         </Stack>
         <Stack spacing={1.5}>
-          <RHFTextField name="address.address_line2" type="textarea" placeholder="Address Line 2" />
+          <RHFTextField
+            name="address.address_line2"
+            type="textarea"
+            placeholder="Address Line 2"
+            label="Address Line 2"
+          />
         </Stack>
 
-        <Stack spacing={1.5}>
-          <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
-        </Stack>
-        <Stack>
+        <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+          <RHFTextField
+            required
+            name="address.pincode"
+            type="number"
+            placeholder="Pincode"
+            label="Pincode"
+          />
           <Autocomplete
             id="country-select-demo"
             sx={{ width: '100%' }}
@@ -248,60 +254,62 @@ export default function SchoolRegistrationForm({ openDialog }) {
             )}
           />
         </Stack>
-        <Stack>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: '100%' }}
-            options={optionState}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-            onChange={handleAutocompleteChangeState}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="State"
-                onChange={handleTextFieldChangeState}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
-                }}
-              />
-            )}
-          />
-        </Stack>
 
-        <Stack>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: '100%' }}
-            options={optionDistrict}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-            onChange={handleAutocompleteChangeDistrict}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="District"
-                onChange={handleTextFieldChangeDistrict}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
-                }}
-              />
-            )}
-          />
+        <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+          {selectedCountry && (
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          )}
+          {selectedState && (
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: '100%' }}
+              options={optionDistrict}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeDistrict}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="District"
+                  onChange={handleTextFieldChangeDistrict}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          )}
         </Stack>
         <Stack>
           <Typography variant="subtitle2" fontWeight="600">
@@ -309,12 +317,29 @@ export default function SchoolRegistrationForm({ openDialog }) {
           </Typography>
         </Stack>
         <Stack spacing={1.5}>
-          <RHFTextField name="phone" type="number" placeholder="Phone" />
+          {/* <RHFTextField name="phone" type="number" placeholder="Phone" /> */}
+          <RHFTextField
+            required
+            name="phone"
+            type="number"
+            placeholder="Phone"
+            label="Phone"
+            onInput={(e) => {
+              // Remove non-numeric characters
+              const input = e.target.value.replace(/\D/g, '');
+
+              // Limit to 10 digits
+              const limitedInput = input.slice(0, 10);
+
+              // Update the input field value
+              e.target.value = limitedInput;
+            }}
+          />
         </Stack>
         <Stack spacing={1.5}>
-          <RHFTextField required name="email" type="email" placeholder="Email Address" />
+          <RHFTextField required name="email" type="email" placeholder="Email" label="Email" />
         </Stack>
-        <Grid
+        {/* <Grid
           xs={12}
           md={8}
           sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
@@ -330,11 +355,54 @@ export default function SchoolRegistrationForm({ openDialog }) {
             variant="contained"
             size="large"
             loading={isSubmitting || loading}
-            sx={{ ml: 2, px: 5, color: 'black', backgroundColor: '#F49935' }}
-            // color="success"
+            sx={{ ml: 2, px: 5, backgroundColor: '#F49935' }}
+          // color="success"
           >
             Submit Form
           </LoadingButton>
+        </Grid> */}
+        {mdUp && <Grid md={4} />}
+        <Grid
+          xs={12}
+          md={8}
+          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+        >
+          <Stack flexDirection="column" alignItems="center">
+            <FormControlLabel
+              control={
+                <Checkbox
+                  defaultChecked
+                  checked={terms}
+                  onChange={(e) => setTerms(e.target.checked)}
+                />
+              }
+              label="Agree to terms and conditions"
+              sx={{ flexGrow: 1, pl: 3 }}
+            />
+            <Typography
+              variant="caption"
+              sx={{ ml: -2 }}
+            >{`'*' represent required field`}</Typography>
+          </Stack>
+          <Grid>
+            <LoadingButton
+              type="submit"
+              variant="contained"
+              size="large"
+              loading={isSubmitting || loading}
+              sx={{
+                ml: mdUp ? 2 : 2,
+                px: mdUp ? 5 : 3,
+                mr: mdUp ? 2 : 5,
+                backgroundColor: '#F49935',
+                fontSize: mdUp ? '16px' : '12px',
+                color: 'white',
+              }}
+              disabled={!terms}
+            >
+              Register
+            </LoadingButton>
+          </Grid>
         </Grid>
       </Stack>
     </Card>

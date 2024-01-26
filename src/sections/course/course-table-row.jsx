@@ -9,19 +9,21 @@ import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
+import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
+import { Stack, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
+import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { fDate, fTime } from 'src/utils/format-time';
+// import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteSale } from 'src/server/api/sale';
+import noImage from 'src/assets/other/noImage.png';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -44,7 +46,8 @@ export default function CourseTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
+  const router = hooks.useRouter();
+  // const { enqueueSnackbar } = useSnackbar();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
@@ -76,6 +79,11 @@ export default function CourseTableRow({
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
   };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       {loading ? (
@@ -101,7 +109,6 @@ export default function CourseTableRow({
               }}
             />
           </TableCell> */}
-
           <TableCell>
             <ListItemText
               primary={title}
@@ -127,7 +134,7 @@ export default function CourseTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={school_class?.title}
               // secondary={total_price}
@@ -164,9 +171,9 @@ export default function CourseTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
 
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(startedDate)}
               secondary={fTime(startedDate)}
@@ -239,10 +246,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

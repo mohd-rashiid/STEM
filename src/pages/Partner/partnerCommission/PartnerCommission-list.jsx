@@ -1,3 +1,4 @@
+import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -8,7 +9,7 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { useTheme } from '@mui/material/styles';
+import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -18,10 +19,9 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { isAfter } from 'src/utils/format-time';
-
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -30,9 +30,9 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
+  // emptyRows,
   TableNoData,
-  TableEmptyRows,
+  // TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -41,12 +41,13 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
+import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/partnerCommission-filters-result';
 
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
-export default function PartneredSchools() {
+export default function PartneredCommission() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -54,15 +55,14 @@ export default function PartneredSchools() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('');
 
-  const { loading, partnerSchoolList, partnerCommissionList } = useSelector((state) => ({
+  const { role } = useGetRoles();
+  const { loading, partnerCommissionList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
-    partnerSchoolList: state.partner.partnerSchool.response,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
-  console.log(partnerCommissionList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -79,94 +79,108 @@ export default function PartneredSchools() {
   const [openCreatePartnerCommissionDialog, setOpenCreatePartnerCommissionDialog] = useState(false);
   const [openCountryId, setOpenCountryId] = useState({});
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const [sort, setSort] = useState('all');
+  // const [sortDate, setSortDate] = useState({
+  //   from: '',
+  //   to: '',
+  // });
+  const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-  console.log(totalPage);
+
   const TABLE_HEAD = [
-    { id: 'createDate', label: 'Create' },
-    { id: 'country', label: 'Country ' },
+    { id: '', label: 'No.' },
+    // { id: 'createDate', label: 'Joined On' },
+
     { id: 'partner_type', label: 'Partner Type ' },
-    { id: 'commission_percentage', label: 'Commission Percentage' },
+    { id: 'direct_commission', label: 'Direct Commission' },
+    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
     { id: 'type', label: 'Type ' },
-    { id: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  if (role === 'super_admin') {
+    TABLE_HEAD.push(
+      { id: 'partner', label: 'Partner' },
+      { id: 'country', label: 'Country ' },
+      { id: '' }
+    );
+  }
+
+  if (role === 'partner') {
+    TABLE_HEAD.push({ id: '' });
+  }
+  // if (!userType === 'country_head') {
+  //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
   // }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      type: sort,
       limit: table.rowsPerPage,
-      // partner: '',
-      // lab_model: selectedLabModel,
-      // lab_model: selectedLabModel,
-      // sale_status: sort,
-      // date: sortDate,
-      // sort,
+      partnerType: selectedPartnerType?.value,
+      country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    selectedPartnerType?.value,
+    selectedCountry?.value,
+    sort,
+  ]);
 
   useEffect(() => {
     setTableData(partnerCommissionList?.response?.partnerCommissions);
   }, [partnerCommissionList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
-
   const dataInPage = [];
-
-  const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'school',
+      label: 'School',
       color: 'info',
-      count: 0,
+      count: partnerCommissionList?.response?.count?.totalSchoolCount,
     },
     {
-      value: 'approved',
-      label: 'Approved',
+      value: 'course',
+      label: 'Course',
       color: 'success',
-      count: 0,
+      count: partnerCommissionList?.response?.count?.totalCourseCount,
     },
     // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'info',
+    //   count: partnerCommissionList?.response?.count?.totalProductCount,
     // },
+
+    {
+      value: 'other',
+      label: 'Other',
+      color: 'error',
+      count: partnerCommissionList?.response?.count?.totalOtherCount,
+    },
   ];
 
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
-
       enqueueSnackbar('Delete success!');
-
       setTableData(deleteRow);
-
       table.onUpdatePageDeleteRow(dataInPage?.length);
     },
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -182,11 +196,32 @@ export default function PartneredSchools() {
     [router]
   );
   const handleEditClick = (row) => {
-    // console.log(row);
     if (row) {
       setOpenCountryId(row);
     }
     setOpenCreatePartnerCommissionDialog(true);
+  };
+  const handleFilters = (Type) => {
+    switch (Type) {
+      case 'Status':
+        break;
+
+      case 'Partner Type':
+        setSelectedPartnerType();
+        break;
+      case 'Country':
+        setSelectedCountry();
+        break;
+
+      case 'Reset':
+        setSelectedPartnerType();
+        setSelectedCountry();
+
+        break;
+
+      default:
+        break;
+    }
   };
   return (
     <>
@@ -198,9 +233,9 @@ export default function PartneredSchools() {
           open={openCreatePartnerCommissionDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          // heading="List"
+          heading="Commission"
           links={[
             {
               name: 'Dashboard',
@@ -208,18 +243,18 @@ export default function PartneredSchools() {
             },
 
             {
-              name: ' Partner Commission',
+              name: 'Partner Commission',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreatePartnerCommissionDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Partner Commission
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreatePartnerCommissionDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Partner Commission
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -227,6 +262,28 @@ export default function PartneredSchools() {
 
         <Card>
           {/* <Tabs
+            value={type}
+            onChange={(e, newValue) => setType(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label   variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'} color={tab.color}>
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs> */}
+          <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -240,28 +297,35 @@ export default function PartneredSchools() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label> 
-                }
+                icon={<Label color={tab.color}>{tab.count}</Label>}
               />
             ))}
-          </Tabs> */}
-
+          </Tabs>
           <PartnerCommissionTableToolbar
             filters={sort}
-            isSearchAvailable
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedCountry={setSelectedCountry}
           />
+
+          {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (
+            <PartnerCommissionFiltersResult
+              filters={[
+                {
+                  title: 'Country',
+                  value: selectedCountry?.label,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -321,10 +385,13 @@ export default function PartneredSchools() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row, index) => (
                     <PartnerCommissionTableRow
                       // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
                       // setOpenCountryId={setOpenCountryId}
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -338,10 +405,10 @@ export default function PartneredSchools() {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                />  */}
 
                 <TableNoData notFound={notFound} />
               </Table>

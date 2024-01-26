@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
+import { Chip } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -43,6 +44,7 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
 
 // ----------------------------------------------------------------------
 
@@ -58,16 +60,17 @@ export default function SaleListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, earningList, saleList } = useSelector((state) => ({
+  const { loading, saleList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    earningList: state.earning.earning,
     saleList: state.sale.sale,
   }));
   console.log(saleList);
   const [type, setType] = useState('');
+  const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
+  const [saleId, setSaleId] = useState({});
   // const [selectedServices, setSelectedServices] = useState([]);
 
-  console.log(type);
+  // console.log(type);
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
   // };
@@ -83,15 +86,17 @@ export default function SaleListView() {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
   const TABLE_HEAD = [
+    { id: '', label: 'No.' },
     { id: 'createDate', label: 'Create' },
-    { id: 'total_price', label: 'Price ' },
+    { id: 'sale_item', label: 'Sale Item ' },
+    { id: 'saleType', label: 'Sale Type', align: 'center' },
+    { id: 'total_price', label: 'Total Price ' },
     { id: 'sale_status', label: 'Status' },
-    { id: 'commission_amount', label: 'Commission Amount', align: 'center' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -100,9 +105,11 @@ export default function SaleListView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
       limit: table.rowsPerPage,
       partner: '',
-      sale_status: sort,
+      status: sort,
+
       type,
       // date: sortDate,
       // sort,.
@@ -115,9 +122,16 @@ export default function SaleListView() {
     setTableData(saleList?.sales);
   }, [saleList]);
 
+  const handleEditClick = (row) => {
+    // console.log(row);
+    if (row) {
+      setSaleId(row);
+    }
+    setSaleSingleViewDialog(true);
+  };
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(dateError);
+  // console.log(dateError);
 
   const dataInPage = [];
 
@@ -128,25 +142,25 @@ export default function SaleListView() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: 0 },
+    { value: 'all', label: 'All', color: 'default', count: saleList?.total },
     {
-      value: 'pending',
-      label: 'Pending',
+      value: 'processing',
+      label: 'Processing',
       color: 'info',
-      count: 0,
+      count: saleList?.count?.processing,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: 0,
+      count: saleList?.count?.approved,
     },
-    // {
-    //   value: 'rejected',
-    //   label: 'Rejected',
-    //   color: 'error',
-    //   count: 0,
-    // },
+    {
+      value: 'rejected',
+      label: 'Rejected',
+      color: 'error',
+      count: saleList?.count?.rejected,
+    },
   ];
 
   const handleDeleteRow = useCallback(
@@ -180,6 +194,14 @@ export default function SaleListView() {
 
   return (
     <>
+      {saleSingleViewDialog && (
+        <SaleSingleViewDialogDialog
+          isUpdate={saleId}
+          setSaleId={setSaleId}
+          setOpen={setSaleSingleViewDialog}
+          open={saleSingleViewDialog}
+        />
+      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           links={[
@@ -199,32 +221,40 @@ export default function SaleListView() {
         />
 
         <Card>
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
-          </Tabs>
-
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={
+                    <Label
+                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      color={tab.color}
+                    >
+                      {tab.count}
+                    </Label>
+                  }
+                />
+              ))}
+            </Tabs>
+            <Chip
+              color="success"
+              variant="filled"
+              size="small"
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              label={`Total Amount of ${sort} earnings : ₹ ${saleList?.totalSalesAmount} `}
+            />
+          </Stack>
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
@@ -294,8 +324,12 @@ export default function SaleListView() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row, index) => (
                     <SaleTableRow
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
+                      handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

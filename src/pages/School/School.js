@@ -69,7 +69,7 @@ export default function SchoolPage() {
     partnersList: state.partner.partner,
     labModelList: state.labModel.labModel,
   }));
-  console.log(schoolList);
+  // console.log(schoolList);
   // LabModel
   const [labModel, setLabModel] = useState('Search Lab Model');
   const [selectedLabModelId, setSelectedLabModelId] = useState();
@@ -84,7 +84,7 @@ export default function SchoolPage() {
     tab: 0,
     label: 'all',
   });
-  console.log();
+  // console.log();
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
     _id: '',
@@ -96,14 +96,14 @@ export default function SchoolPage() {
 
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
-  console.log(sortBy);
+  // console.log(sortBy);
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = schoolList?.total;
 
-  useEffect(() => {
+  useEffect(() => { 
     const credentials = {
       page: page + 1,
       limit,

@@ -1,7 +1,7 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams, useLocation, useNavigate } from 'react-router-dom';
 
 // @mui
 import { Grid, Stack, Container } from '@mui/material';
@@ -16,16 +16,16 @@ import OrderDetailsItems from 'src/sections/partnerSchool/order-details-item';
 
 export default function PartnersSchoolDetailsPage({ id }) {
   const dispatch = useDispatch();
-  const location = useLocation();
-  const navigate = useNavigate();
+  // const location = useLocation();
+  // const navigate = useNavigate();
   const params = useParams();
-  const { loading, saleDetails, partnerSchoolDetails } = useSelector((state) => ({
+  const { partnerSchoolDetails } = useSelector((state) => ({
     loading: state.partnerType.loading,
 
     partnerSchoolDetails: state.partner.partnerSchoolDetails,
   }));
   const settings = useSettingsContext();
-  console.log(partnerSchoolDetails);
+  // console.log(partnerSchoolDetails);
   // const currentOrder = _orders.filter((order) => order.id === id)[0];
   // const statues = currentOrder?.status || '';
   // const [status, setStatus] = useState(statues);
@@ -33,10 +33,10 @@ export default function PartnersSchoolDetailsPage({ id }) {
   // const handleChangeStatus = useCallback((newValue) => {
   //   setStatus(newValue);
   // }, []);
-  console.log(partnerSchoolDetails);
+  // console.log(partnerSchoolDetails);
   const Id = params.id;
-  console.log(params.id);
-  const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
+  // console.log(params.id);
+  // const [isFirstAccordionExpanded, setFirstAccordionExpanded] = useState(true);
   const currentOrder = [
     {
       id: '1',

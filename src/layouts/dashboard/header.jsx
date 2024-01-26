@@ -1,10 +1,14 @@
+import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
+import { Container } from '@mui/material';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
+import WbSunnyIcon from '@mui/icons-material/WbSunny';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -14,21 +18,18 @@ import { bgBlur } from 'src/theme/css';
 import Logo from 'src/components/logo';
 import SvgColor from 'src/components/svg-color';
 import { useSettingsContext } from 'src/components/settings';
+import { varBounce, MotionContainer } from 'src/components/animate';
 
 import Searchbar from '../common/searchbar';
 import { NAV, HEADER } from '../config-layout';
-import SettingsButton from '../common/settings-button';
 import AccountPopover from '../common/account-popover';
-import ContactsPopover from '../common/contacts-popover'; 
-import NotificationsPopover from '../common/notifications-popover';
-
 // ----------------------------------------------------------------------
 
 export default function Header({ onOpenNav }) {
   const theme = useTheme();
-
   const settings = useSettingsContext();
 
+  const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
 
   const isNavMini = settings.themeLayout === 'mini';
@@ -39,7 +40,11 @@ export default function Header({ onOpenNav }) {
 
   const offsetTop = offset && !isNavHorizontal;
 
-  const renderContent = ( 
+  const changeTheme = (currentTheme) => {
+    settings.onUpdate('themeMode', currentTheme);
+  };
+
+  const renderContent = (
     <>
       {lgUp && isNavHorizontal && <Logo sx={{ mr: 2.5 }} />}
 
@@ -50,7 +55,17 @@ export default function Header({ onOpenNav }) {
       )}
 
       <Searchbar />
-
+      <Stack>
+        {!mdUp && (
+          <Logo
+            sx={{
+              zIndex: 9,
+              // No need for absolute positioning here
+              m: { xs: 2, md: 5 },
+            }}
+          />
+        )}
+      </Stack>
       <Stack
         flexGrow={1}
         direction="row"
@@ -60,13 +75,39 @@ export default function Header({ onOpenNav }) {
       >
         {/* <LanguagePopover /> */}
 
-        <NotificationsPopover />
+        {/* <NotificationsPopover /> */}
 
-        <ContactsPopover />
+        {/* <ContactsPopover /> */}
 
-        <SettingsButton />
+        {/* <SettingsButton /> */}
 
-        <AccountPopover />
+        <Stack>
+          <Container
+            component={MotionContainer}
+            className="padding-0-container"
+            sx={{ m: 0, p: 0 }}
+          >
+            <Stack flexDirection="row" alignItems="center">
+              {settings?.themeMode === 'dark' ? (
+                <m.div
+                  variants={varBounce().inDown}
+                  transition={{
+                    mass: 400,
+                    stiffness: 400,
+                  }}
+                >
+                  <WbSunnyIcon sx={{ cursor: 'pointer' }} onClick={() => changeTheme('light')} />
+                </m.div>
+              ) : (
+                <DarkModeIcon sx={{ cursor: 'pointer' }} onClick={() => changeTheme('dark')} />
+              )}
+            </Stack>
+          </Container>
+        </Stack>
+
+        <AccountPopover changeTheme={changeTheme} />
+
+
       </Stack>
     </>
   );

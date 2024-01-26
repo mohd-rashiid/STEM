@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -8,14 +7,11 @@ import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
-
-import { paths } from 'src/routes/routes/paths';
+import { Typography, IconButton, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -37,19 +33,20 @@ export default function EarningTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  handleEditClick,
+  index,
+  page,
+  rowsPerPage,
 }) {
-  const { createdAt, total_price, status, commission_amount, partner, _id } = row;
-  const navigate = useNavigate();
+  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
+  // console.log(partnerType === 'country_head');
 
-  const handleEditClick = (id) => {
-    navigate(paths.dashboard.sale_view(id), {
-      state: id,
-    });
-  };
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
   //     dispatch,
@@ -69,6 +66,7 @@ export default function EarningTableRow({
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
   };
+
   return (
     <>
       {loading ? (
@@ -83,6 +81,15 @@ export default function EarningTableRow({
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell>
           <TableCell>
+            <Typography
+              sx={{ textTransform: 'capitalize', marginLeft: '5px', cursor: 'pointer' }}
+              variant="caption"
+              onClick={() => handleEditClick(row)}
+            >
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
+          </TableCell>
+          <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -94,17 +101,51 @@ export default function EarningTableRow({
               }}
             />
           </TableCell>
+          {partnerType === 'country_head' && (
+            <>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner?.name}
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner_type?.title}
+                </Typography>
+              </TableCell>
+            </>
+          )}
+
+          {sale_item?.course && (
+            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
+              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+                onClick={() => handleEditClick(row)}
+
+              >
+                {sale_item?.course?.title}
+              </Typography>
+            </TableCell>
+          )}
+          {sale_item?.school && (
+            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
+              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+                onClick={() => handleEditClick(row)}
+
+              >
+                {sale_item?.school?.name}
+              </Typography>
+
+            </TableCell>
+          )}
+
+          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+            {type}
+          </TableCell>
 
           <TableCell>
             <ListItemText
-              primary={total_price}
-              // secondary={total_price}
+              primary={`₹ ${total_price}`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
             />
           </TableCell>
           <TableCell>
@@ -120,28 +161,28 @@ export default function EarningTableRow({
               {status}
             </Label>
           </TableCell>
-          <TableCell align="center">{commission_amount}</TableCell>
-          <TableCell>
-            <Iconify
-              icon="solar:eye-bold"
-              onClick={() => handleEditClick(_id)}
-              sx={{ cursor: 'pointer' }}
-            />
-          </TableCell>
           {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
+            <TableCell align="left">
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {partner?.name}
+              </Typography>
+            </TableCell>
+          )}
+          {partnerType === 'country_head' && (
+            <TableCell>
+              <Iconify
+                icon="solar:eye-bold"
+                onClick={() => handleEditClick(row)}
+                sx={{ cursor: 'pointer' }}
+              />
+            </TableCell>
+          )}
+          {role === 'super_admin' && (
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
           )}
         </TableRow>
       )}
@@ -153,11 +194,11 @@ export default function EarningTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+          onClick={() => handleEditClick(row)}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
@@ -212,4 +253,8 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  handleEditClick: PropTypes.any,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

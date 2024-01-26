@@ -16,10 +16,11 @@ import { useSettingsContext } from '../settings';
 
 // ----------------------------------------------------------------------
 
-const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
+const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
+  const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
-  const logo = (
+  const logoLight = (
     <>
       {settings?.themeLayout === 'mini' ? (
         <Box
@@ -49,7 +50,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           }}
           {...other}
         >
-          <Image objectFit="contain" alt="logo" src={logoDarkPng} />
+          <Image objectFit="contain" alt="logo" src={selectedLogo} />
         </Box>
       )}
     </>
@@ -92,12 +93,12 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
   );
 
   if (disabledLink) {
-    return logo;
+    return logoLight;
   }
 
   return (
     <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-      {settings.themeMode === 'light' ? logo : logoDark}
+      {settings.themeMode === 'light' ? logoLight : logoDark}
     </Link>
   );
 });
@@ -105,6 +106,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
 Logo.propTypes = {
   disabledLink: PropTypes.bool,
   sx: PropTypes.object,
+  color: PropTypes.any,
 };
 
 export default Logo;

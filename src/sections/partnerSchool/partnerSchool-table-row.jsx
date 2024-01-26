@@ -11,9 +11,6 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
-import { paths } from 'src/routes/routes/paths';
-
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -36,25 +33,29 @@ export default function PartnerSchoolTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  handleEditClick,
+  page,
+  rowsPerPage,
+  index,
 }) {
   const { createdAt, name, email, phone, partner, _id, partner_code } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const router = useRouter();
+  // const router = useRouter();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
   //   });
   // };
   // eslint-disable-next-line no-shadow
-  const handleViewClick = (_id) => {
-    router.push({
-      pathname: paths.dashboard.partnership_schools_view(_id),
-      query: { state: _id }, // Using query for state information
-    });
-  };
+  // const handleViewClick = (_id) => {
+  //   router.push({
+  //     pathname: paths.dashboard.partnership_schools_view(_id),
+  //     query: { state: _id }, // Using query for state information
+  //   });
+  // };
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
   //     dispatch,
@@ -86,6 +87,12 @@ export default function PartnerSchoolTableRow({
         <TableRow hover selected={selected}>
           <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -125,18 +132,20 @@ export default function PartnerSchoolTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{phone}</TableCell>
-          <TableCell>{email}</TableCell>
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {partner_code}
             </Typography>
           </TableCell>
+
+          <TableCell>{phone}</TableCell>
+          <TableCell>{email}</TableCell>
+
           <TableCell align="left">
             <Iconify
               icon="solar:eye-bold"
               style={{ cursor: 'pointer' }}
-              onClick={() => handleViewClick(_id)}
+              onClick={() => handleEditClick(row)}
             />
           </TableCell>
           {role === 'super_admin' && (
@@ -223,4 +232,8 @@ PartnerSchoolTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  handleEditClick: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
+  index: PropTypes.any,
 };

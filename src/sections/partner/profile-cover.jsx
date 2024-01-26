@@ -36,16 +36,14 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
       >
         <Avatar
           alt={name}
-          // src={userProfile}
           sx={{
             mx: 'auto',
             width: { xs: 64, md: 100 },
             height: { xs: 64, md: 100 },
             border: `solid 2px ${theme.palette.common.white}`,
           }}
-
         >
-          <span>  {name?.charAt(0).toUpperCase()}</span>
+          <span>{name?.charAt(0).toUpperCase()}</span>
         </Avatar>
 
         <ListItemText

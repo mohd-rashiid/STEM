@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
-import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -20,11 +19,11 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
+import { deleteSale } from 'src/server/api/sale';
+
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { deleteSale } from 'src/server/api/sale';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +38,7 @@ export default function EarningTableRow({
   colSpan,
 }) {
   const { createdAt, name, email, phone, lab_model, partner, _id } = row;
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();

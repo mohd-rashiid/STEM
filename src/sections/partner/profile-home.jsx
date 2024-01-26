@@ -1,20 +1,14 @@
-import { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 
-import Fab from '@mui/material/Fab';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-import { alpha } from '@mui/material/styles';
-import InputBase from '@mui/material/InputBase';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import { Chip, Tooltip, Typography } from '@mui/material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
 
 import { fDate } from 'src/utils/format-time';
 
@@ -23,16 +17,9 @@ import Iconify from 'src/components/iconify';
 // ----------------------------------------------------------------------
 
 export default function ProfileHome({ info, posts }) {
-  const fileRef = useRef(null);
   const { partnerDetails } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
   }));
-
-  const handleAttach = () => {
-    if (fileRef.current) {
-      fileRef.current.click();
-    }
-  };
 
   const renderFollows = (
     <Card sx={{ py: 3, textAlign: 'center', typography: 'h4' }}>
@@ -57,7 +44,6 @@ export default function ProfileHome({ info, posts }) {
     </Card>
   );
 
-  console.log(partnerDetails);
   const renderAbout = (
     <Card>
       <Stack
@@ -67,15 +53,17 @@ export default function ProfileHome({ info, posts }) {
         justifyContent="space-between"
       >
         <Typography variant="subtitle1">About</Typography>
-        <Chip color="warning" label={partnerDetails?.partner_type?.title} />
+        {partnerDetails?.partner_type?.title && (
+          <Chip color="warning" label={partnerDetails?.partner_type?.title} />
+        )}
       </Stack>
 
       <Stack spacing={2} sx={{ p: 3 }}>
-        <Box sx={{ typography: 'body2', maxWidth: 500 }}>
+        {/* <Box sx={{ typography: 'body2', maxWidth: 500 }}>
           {partnerDetails?.name} is a {partnerDetails?.type?.replace('_', ' ')} partner under{' '}
           {partnerDetails?.head_partner?.name}, the head partner, and he joined on{' '}
           {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
-        </Box>
+        </Box> */}
 
         <Stack direction="row" alignItems="center" spacing={2}>
           <Iconify icon="mingcute:location-fill" width={24} />
@@ -99,44 +87,50 @@ export default function ProfileHome({ info, posts }) {
             <Box sx={{ typography: 'body2' }}>{partnerDetails.qualification}</Box>
           </Tooltip>
         </Stack>
+
+        <Box sx={{ typography: 'body2', maxWidth: 500 }}>
+          {/* {partnerDetails?.name} is a {partnerDetails?.type?.replace('_', ' ')} partner under{' '}
+          {partnerDetails?.head_partner?.name}, the head partner, and  */}
+          he joined on {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
+        </Box>
       </Stack>
     </Card>
   );
 
-  const renderPostInput = (
-    <Card sx={{ p: 3 }}>
-      <InputBase
-        multiline
-        fullWidth
-        rows={4}
-        placeholder="Share what you are thinking here..."
-        sx={{
-          p: 2,
-          mb: 3,
-          borderRadius: 1,
-          border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.2)}`,
-        }}
-      />
+  // const renderPostInput = (
+  //   <Card sx={{ p: 3 }}>
+  //     <InputBase
+  //       multiline
+  //       fullWidth
+  //       rows={4}
+  //       placeholder="Share what you are thinking here..."
+  //       sx={{
+  //         p: 2,
+  //         mb: 3,
+  //         borderRadius: 1,
+  //         border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.2)}`,
+  //       }}
+  //     />
 
-      <Stack direction="row" alignItems="center" justifyContent="space-between">
-        <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary' }}>
-          <Fab size="small" color="inherit" variant="softExtended" onClick={handleAttach}>
-            <Iconify icon="solar:gallery-wide-bold" width={24} sx={{ color: 'success.main' }} />
-            Image/Video
-          </Fab>
+  //     <Stack direction="row" alignItems="center" justifyContent="space-between">
+  //       <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary' }}>
+  //         <Fab size="small" color="inherit" variant="softExtended" onClick={handleAttach}>
+  //           <Iconify icon="solar:gallery-wide-bold" width={24} sx={{ color: 'success.main' }} />
+  //           Image/Video
+  //         </Fab>
 
-          <Fab size="small" color="inherit" variant="softExtended">
-            <Iconify icon="solar:videocamera-record-bold" width={24} sx={{ color: 'error.main' }} />
-            Streaming
-          </Fab>
-        </Stack>
+  //         <Fab size="small" color="inherit" variant="softExtended">
+  //           <Iconify icon="solar:videocamera-record-bold" width={24} sx={{ color: 'error.main' }} />
+  //           Streaming
+  //         </Fab>
+  //       </Stack>
 
-        <Button variant="contained">Post</Button>
-      </Stack>
+  //       <Button variant="contained">Post</Button>
+  //     </Stack>
 
-      <input ref={fileRef} type="file" style={{ display: 'none' }} />
-    </Card>
-  );
+  //     <input ref={fileRef} type="file" style={{ display: 'none' }} />
+  //   </Card>
+  // );
 
   const address = partnerDetails?.address;
 
@@ -149,15 +143,19 @@ export default function ProfileHome({ info, posts }) {
           <Typography variant="body2">{address?.address_line1}</Typography>
           <Typography variant="body2">{address?.address_line2}</Typography>
           <Typography variant="body2">{address?.pincode}</Typography>
+          <Typography variant="body2">
+            {address?.state?.name},{address?.district?.name}
+          </Typography>
+          <Typography variant="body2">{partnerDetails?.country?.name}</Typography>
         </Stack>
-        <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
+        {/* <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
           <LocationOnIcon />
-          Sate : {address?.state?.name}
+          State : {address?.state?.name}
         </Stack>
         <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
           <LocationOnIcon />
           District : {address?.district?.name}
-        </Stack>
+        </Stack> */}
       </Stack>
     </Card>
   );

@@ -22,7 +22,6 @@ import { updatePartnerDetails } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
-import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -33,20 +32,21 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
 
-  const { partnerDetails, partnerTypesList, loading, countryList, stateList, districtList } =
-    useSelector((state) => ({
+  const { partnerDetails, partnerTypesList, loading, stateList, districtList } = useSelector(
+    (state) => ({
       partnerDetails: state.partner.partnerDetails,
       loading: state.partner.loading,
       partnerTypesList: state.partnerType.partnerType,
       countryList: state.country.country,
       stateList: state.address.state,
       districtList: state.address.district,
-    }));
+    })
+  );
 
   const [searchPartnerTypeText, setSearchPartnerTypeText] = useState('');
-  const [searchCountryText, setSearchCountryText] = useState('');
+  const [searchCountryText] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
   const [selectedStateId, setSelectedStateId] = useState('');
@@ -162,7 +162,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
         state: defaultState || {},
         district: defaultDistrict || {},
       },
-      partner_type: defaultPartnertype || {},
+      partner_type: partnerDetails?.partner_type !== null ? defaultPartnertype : {},
       country: defaultCountry || {},
     }),
     [partnerDetails, defaultPartnertype, defaultDistrict, defaultCountry, defaultState]
@@ -175,17 +175,17 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const {
     reset,
-    control,
     setValue,
-    watch,
     handleSubmit,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
   useEffect(() => {
     if (partnerDetails) {
       reset(defaultValues);
-      setValue('partner_type', defaultPartnertype);
+      if (partnerDetails?.partner_type !== null) {
+        setValue('partner_type', defaultPartnertype);
+      }
     }
   }, [partnerDetails, defaultValues, reset, setValue, defaultPartnertype]);
 
@@ -222,12 +222,12 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   ];
 
   // country
-  const optionCountry = [
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionCountry = [
+  //   ...(countryList?.countries || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
   // sate
   const optionState = [
@@ -264,31 +264,58 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack>
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionPartnerType}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                defaultValue={defaultPartnertype}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Partner Type"
-                    name="partner_type"
-                    onChange={(e) => setSearchPartnerTypeText(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
-                  />
-                )}
-              />
+              {partnerDetails?.partner_type !== null ? (
+                <Autocomplete
+                  id="country-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionPartnerType}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  defaultValue={defaultPartnertype}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      name="partner_type"
+                      onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              ) : (
+                <Autocomplete
+                  id="country-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionPartnerType}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      name="partner_type"
+                      onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              )}
             </Stack>
             <Stack spacing={1.5}>
               <Typography variant="subtitle2">name</Typography>
@@ -350,7 +377,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               <RHFTextField required name="address.pincode" type="number" placeholder="Pincode" />
             </Stack>
 
-            <Stack>
+            {/* <Stack>
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: '100%' }}
@@ -377,7 +404,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   />
                 )}
               />
-            </Stack>
+            </Stack> */}
 
             <Stack>
               <Autocomplete
@@ -451,7 +478,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
           variant="contained"
           size="large"
           loading={isSubmitting || loading}
-          sx={{ ml: 2, width: '150px' }}
+          sx={{ ml: 2, width: '250px' }}
         >
           Save Changes
         </LoadingButton>

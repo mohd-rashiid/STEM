@@ -6,12 +6,9 @@ import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-
 import { fDate, fTime } from 'src/utils/format-time';
 
 import Label from 'src/components/label';
-import { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -24,11 +21,14 @@ export default function EarningTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  index,
+  page,
+  rowsPerPage,
 }) {
-  const { commission_percentage, total_price, createdAt, sale, status, commission_amount } = row;
-
-  const confirm = useBoolean();
-  const popover = usePopover();
+  const { commission_percentage, total_price, createdAt, status, commission_amount } = row;
+  console.log(index);
+  // const confirm = useBoolean();
+  // const popover = usePopover();
 
   return (
     <>
@@ -44,37 +44,47 @@ export default function EarningTableRow({
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell>
           <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
-
           <TableCell>
             <ListItemText
-              primary={commission_amount}
-              secondary={`${commission_percentage}%`}
+              primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
+              // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
 
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {sale?.type}
+              ₹ {total_price}
             </Typography>
           </TableCell>
-          <TableCell align="center">{total_price}</TableCell>
+
+          <TableCell>
+            <ListItemText
+              primary={
+                <>
+                  {commission_amount}&nbsp;
+                  <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
+                </>
+              }
+              // secondary={`${commission_percentage}%`}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
+            />
+          </TableCell>
 
           <TableCell>
             <Label
@@ -161,4 +171,7 @@ EarningTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

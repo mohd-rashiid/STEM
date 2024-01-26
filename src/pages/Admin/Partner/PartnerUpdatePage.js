@@ -52,9 +52,9 @@ export default function PartnerDetailsPage() {
       partnerTypesList: state.partnerType.partnerType,
       partnersList: state.partner.partner,
     }));
-  console.log(partnerDetails);
+  // console.log(partnerDetails);
   const Id = location.state;
-  console.log(Id);
+  // console.log(Id);
   const [isActive, setIsActive] = useState(false);
   const [isDeleted, setIsDeleted] = useState(false);
 
@@ -78,7 +78,7 @@ export default function PartnerDetailsPage() {
     };
     dispatch(getPartnerDetails(credentials));
   }, [dispatch, Id]);
-  console.log(selectedCountry);
+  // console.log(selectedCountry);
   const {
     register,
     handleSubmit,
@@ -188,7 +188,7 @@ export default function PartnerDetailsPage() {
   //   };
   //   dispatch(getAllSession(credentials));
   // }, [countrySearchText, dispatch]);
-  console.log(selectedCountryId);
+  // console.log(selectedCountryId);
   function handlerFinalValueSession(event) {
     setSelectedCountry(event.label);
     setSelectedCountryId(event.value);
@@ -416,7 +416,7 @@ export default function PartnerDetailsPage() {
                           <Typography
                             sx={{
                               fontSize: '14px',
-                              color: 'black',
+
                               fontWeight: '600',
                               marginBottom: '8px',
                             }}

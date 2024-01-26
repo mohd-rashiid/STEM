@@ -1,3 +1,4 @@
+import PropType from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -18,10 +19,11 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllEarning } from 'src/server/api/earning';
+import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -31,9 +33,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  emptyRows,
   TableNoData,
-  TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -45,22 +45,25 @@ import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { id: 'createDate', label: 'Create' },
+  { id: '', label: 'No.' },
+  { id: 'createDate', label: 'Date' },
+  { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },
-  { id: 'sale_type', label: 'Sale' },
-  { id: 'total_price', label: 'Total price', align: 'center' },
+  // { id: 'total_price', label: 'Total price', align: 'center' },
   { id: 'status', label: 'Status' },
 ];
 
 // ----------------------------------------------------------------------
 
-export default function EarningListView() {
+export default function EarningListView({ minimal, partnerId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
+
   const confirm = useBoolean();
 
   const { loading, earningList } = useSelector((state) => ({
@@ -85,10 +88,15 @@ export default function EarningListView() {
       date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
+      partner: partnerId,
       dispatch,
     };
-    dispatch(getAllEarning(credentials));
-  }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+    if (partnerType === 'country_head' && partnerId) {
+      dispatch(getSinglePartnerEarning(credentials));
+    } else {
+      dispatch(getAllEarning(credentials));
+    }
+  }, [dispatch, partnerId, partnerType, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -96,11 +104,7 @@ export default function EarningListView() {
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  console.log(earningList);
-
   const dataInPage = [];
-
-  const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -154,26 +158,58 @@ export default function EarningListView() {
     },
     [router]
   );
+  // console.log(table.rowsPerPage);
+  // console.log(table.page);
+  // const handleFilters = (type) => {
+  //   switch (type) {
+  //     case 'Status':
+  //       setSort('all');
+  //       break;
+  //     case 'Date':
+  //       setSortDate({
+  //         from: '',
+  //         to: '',
+  //       });
+  //       break;
+  //     case 'Search':
+  //       setSearchText();
+  //       break;
+  //     case 'Reset':
+  //       setSearchText();
+  //       setSortDate({
+  //         from: '',
+  //         to: '',
+  //       });
+  //       setSort('all');
+
+  //       break;
+
+  //     default:
+  //       break;
+  //   }
+  // };
 
   return (
     <>
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-        <CustomBreadcrumbs
-          links={[
-            {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
-
-            {
-              name: 'Earning',
-            },
-          ]}
-          action="" // add create button here
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
-        />
+        {!minimal && (
+          <CustomBreadcrumbs
+            heading="Earnings"
+            links={[
+              {
+                name: 'Dashboard',
+                href: paths.dashboard.root,
+              },
+              {
+                name: 'Earnings',
+              },
+            ]}
+            action=""
+            sx={{
+              mb: { xs: 3, md: 5 },
+            }}
+          />
+        )}
 
         <Card>
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
@@ -202,12 +238,15 @@ export default function EarningListView() {
                 />
               ))}
             </Tabs>
+
             <Chip
               color="success"
               variant="filled"
               size="small"
-              sx={{ mr: 2, textTransform: 'capitalize' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount} `}
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              label={`Total Amount of ${sort} earnings : ₹ ${
+                earningList?.totalEarningsAmount || 0
+              } `}
             />
           </Stack>
 
@@ -219,7 +258,28 @@ export default function EarningListView() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
-
+          {/* {!table?.dense && (
+            <EarningTableFiltersResult
+              filters={[
+                {
+                  title: 'Status',
+                  value: sort,
+                },
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )} */}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -278,10 +338,13 @@ export default function EarningListView() {
                 />
 
                 <TableBody>
-                  {(tableData || []).map((row) => (
+                  {(tableData || []).map((row, index) => (
                     <EarningTableRow
                       key={row.id}
                       row={row}
+                      index={index}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}
@@ -292,12 +355,13 @@ export default function EarningListView() {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
+                /> */}
 
-                <TableNoData notFound={notFound} />
+                <TableNoData title="Earnings" notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>
@@ -339,3 +403,8 @@ export default function EarningListView() {
     </>
   );
 }
+
+EarningListView.propTypes = {
+  minimal: PropType.bool,
+  partnerId: PropType.string,
+};

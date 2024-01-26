@@ -20,6 +20,8 @@ import {
   DialogActions,
 } from '@mui/material';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import { getAllCountry } from 'src/server/api/country';
 import { clearEnquiryError } from 'src/server/store/enquiry';
 import {
@@ -40,7 +42,7 @@ CreatePartnerTypeDialog.propTypes = {
 export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-
+  console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setOpenPartnerTypeId({});
@@ -48,16 +50,19 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   };
   const dispatch = useDispatch();
 
-  const { loading, error, partnerTypesList, countryList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
-    error: state.enquiry.error,
-    countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
-  }));
+  const { loading, error, partnerTypesList, countryList, partnerDetails } = useSelector(
+    (state) => ({
+      loading: state.enquiry.loading,
+      error: state.enquiry.error,
+      countryList: state.country.country,
+      partnerTypesList: state.partnerType.partnerType,
+      partnerDetails: state.partner.profile,
+    })
+  );
   // country
   // const [country, setSelectedCountry] = useState('Search Country');
   const [selectedCountry, setSelectedCountry] = useState('Search Country');
-
+  const { role } = useGetRoles();
   const [selectedCountryId, setSelectedCountryId] = useState();
   const [countrySearchText, setCountrySearchText] = useState('');
 
@@ -176,10 +181,11 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   useEffect(() => {
     if (isUpdate?._id) {
       reset({
-        country: selectedCountry,
-        description: '',
+        country: selectedCountry || isUpdate?.country?.name,
+        description: isUpdate?.description,
         head_partner_type: partnerType,
-        title: '',
+        title: isUpdate?.title,
+        priority: isUpdate?.priority,
         // type: '',
       });
     } else {
@@ -188,6 +194,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         description: '',
         head_partner_type: '',
         title: '',
+        priority: '',
         // status: '',
         // type: '',
       });
@@ -211,6 +218,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       description: isUpdate?.description,
       head_partner_type: isUpdate?.head_partner_type,
       title: isUpdate?.title,
+      priority: isUpdate?.priority,
       // type: isUpdate?.type,
     });
   }, [isUpdate, reset]);
@@ -224,7 +232,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         ...formData,
         // type: formData.affiliateType,
         head_partner_type: selectedPartnerTypeId,
-        country: selectedCountryId,
+        country: selectedCountryId || partnerDetails?.country?._id,
+        priority: parseInt(formData?.priority, 10),
       },
       dispatch,
       handleClose,
@@ -235,6 +244,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       const updateCredentials = {
         state: { ...isUpdate, ...formData, head_partner_type: selectedPartnerTypeId },
         partnerTypeId: isUpdate?._id,
+        country: selectedCountryId || partnerDetails?.country?._id,
+        priority: parseInt(formData?.priority, 10),
 
         dispatch,
         handleClose,
@@ -265,36 +276,42 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
 
-              <Stack
-                direction="row"
-                display="flex"
-                sx={{ marginBottom: '10px', flexDirection: 'column' }}
-              >
-                <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                  Select Country
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersCountry}
-                  placeholder={selectedCountry}
-                  value={selectedCountry}
-                  options={optionSession}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueSession(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
-                />
-              </Stack>
+              {role === 'super_admin' && (
+                <Stack
+                  direction="row"
+                  display="flex"
+                  sx={{ marginBottom: '10px', flexDirection: 'column' }}
+                >
+                  <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
+                    Select Country
+                  </Typography>
+                  <ReactSelect
+                    onInputChange={handleEntersCountry}
+                    placeholder={selectedCountry}
+                    value={selectedCountry}
+                    options={optionSession}
+                    classNamePrefix="select2-selection"
+                    onChange={(e) => handlerFinalValueSession(e)}
+                    type="text"
+                    isLoading={loading}
+                    menuPortalTarget={document.body}
+                    styles={{
+                      container: (base) => ({
+                        ...base,
+                        width: '100%',
+                        marginLeft: '0px !important',
+                      }),
+                      valueContainer: (base) => ({ ...base, width: '100%' }),
+                      menuPortal: (base) => ({
+                        ...base,
+                        // Set the width to 100%
+                        borderRadius: '4px',
+                        zIndex: 9999,
+                      }),
+                    }}
+                  />
+                </Stack>
+              )}
 
               <Stack
                 direction="row"
@@ -347,6 +364,26 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   type="text"
                 />
               </Stack>
+              <Stack spacing={2} direction="row" sx={{ mt: 2 }}>
+                <TextField
+                  name="priority"
+                  label="Priority"
+                  {...register('priority', {
+                    required: {
+                      value: false,
+                      message: 'priority is required',
+                    },
+                  })}
+                  sx={{
+                    width: '100%',
+                  }}
+                  className="placeholder-sm"
+                  error={!!errors?.priority}
+                  helperText={errors?.priority?.message}
+                  size="small"
+                  type="number"
+                />
+              </Stack>
               <Stack spacing={2} direction="row" sx={{ marginBottom: '10px', marginTop: '1rem' }}>
                 <TextField
                   name="description"
@@ -383,6 +420,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 <LoadingButton
                   sx={{
                     padding: '8px 25px',
+                    color: 'white',
                   }}
                   size="medium"
                   type="submit"

@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
+import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -13,17 +13,17 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { loginApi } from 'src/server/api/auth';
-import { CLIENT_NAME } from 'src/config-global';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-
 // ----------------------------------------------------------------------
 
-export default function LoginView({role}) {
+export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -64,7 +64,7 @@ export default function LoginView({role}) {
   });
 
   const renderHead = (
-    <Stack spacing={2} sx={{ mb: 2 }}>
+    <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
@@ -97,43 +97,70 @@ export default function LoginView({role}) {
         }}
       />
 
-      <Link variant="body2" underline="always" sx={{ alignSelf: 'flex-end', color: '#00A76F' }}>
+      <Link
+        href={`${paths.auth.forgot_password}`}
+        variant="body2"
+        underline="always"
+        sx={{
+          alignSelf: 'flex-end',
+          color: '#767676',
+          cursor: 'pointer',
+          textDecorationColor: '#767676',
+        }}
+      >
         Forgot password?
       </Link>
 
       <LoadingButton
-        sx={{ backgroundColor: '#F49935', color: 'black' }}
+        sx={{ backgroundColor: '#F49935', color: 'white' }}
         fullWidth
         size="large"
         type="submit"
         variant="contained"
         loading={isSubmitting || loading}
       >
-        Login
+        Login to Account
       </LoadingButton>
+
+      <Typography
+        sx={{ fontWeight: '600', color: '#767676', fontSize: '14px', textAlign: 'center' }}
+      >
+        Don’t have an account? &nbsp;
+        <Link
+          href={`${paths.auth.partner_registration}`}
+          variant="body2"
+          underline="always"
+          sx={{
+            alignSelf: 'flex-end',
+            color: '#00A76F',
+            fontSize: '14px',
+            cursor: 'pointer',
+            fontWeight: '700',
+            textDecorationColor: '#00A76F',
+          }}
+        >
+          Register
+        </Link>
+      </Typography>
     </Stack>
   );
 
   return (
-    <>
-      <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ',
-    }}>
-        {renderHead}
+    <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ' }}>
+      {renderHead}
 
-        {error?.message && (
-          <Alert severity="error" sx={{ mb: 3 }}>
-            {error?.message}
-          </Alert>
-        )}
+      {error?.message && (
+        <Alert severity="error" sx={{ mb: 3 }}>
+          {error?.message}
+        </Alert>
+      )}
 
-        <FormProvider methods={methods} onSubmit={onSubmit}>
-          {renderForm}
-        </FormProvider>
-      </Stack>
-    </>
+      <FormProvider methods={methods} onSubmit={onSubmit}>
+        {renderForm}
+      </FormProvider>
+    </Stack>
   );
 }
 LoginView.propTypes = {
- 
   role: PropTypes.string,
 };

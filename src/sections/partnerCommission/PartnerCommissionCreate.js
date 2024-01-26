@@ -33,7 +33,6 @@ import {
   updatePartnerCommissionDetails,
 } from 'src/server/api/partnerCommission';
 
-import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 CreatePartnerCommissionDialog.propTypes = {
@@ -51,20 +50,20 @@ export default function CreatePartnerCommissionDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(isUpdate);
+  // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
     setOpenCountryId({});
     dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const { loading, countryList, partnerTypesList } = useSelector((state) => ({
     loading: state.country.loading,
     countryList: state.country.country,
     error: state.country.error,
     stateList: state.address.state,
-    partnerTypesList: state.partnerType.partnerType.response,
+    partnerTypesList: state.partnerType.partnerType,
   }));
   console.log(partnerTypesList);
   // country
@@ -75,22 +74,22 @@ export default function CreatePartnerCommissionDialog({
   const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
 
   const [type, setType] = useState('');
-  console.log(selectedCountry);
-  console.log(searchValue);
-  console.log(selectedPartnerType);
-  console.log(searchValuePartnerType);
+  // console.log(selectedCountry);
+  // console.log(searchValue);
+  // console.log(selectedPartnerType);
+  // console.log(searchValuePartnerType);
   const defaultPartnertype = useMemo(
     () => ({
-      label: isUpdate?.partner_type?.title,
-      value: isUpdate?.partner_type?._id,
+      label: isUpdate?.partner_type?.title || '',
+      value: isUpdate?.partner_type?._id || '',
     }),
     [isUpdate]
   );
 
   const defaultCountry = useMemo(
     () => ({
-      label: isUpdate?.country?.name,
-      value: isUpdate?.country?._id,
+      label: isUpdate?.country?.name || '',
+      value: isUpdate?.country?._id || '',
     }),
     [isUpdate]
   );
@@ -172,7 +171,8 @@ export default function CreatePartnerCommissionDialog({
   const RegisterSchoolSchema = Yup.object().shape({
     country: Yup.object(),
     partner_type: Yup.object(),
-    commission_percentage: Yup.string(),
+    direct_commission: Yup.string(),
+    hierarchy_commission: Yup.string(),
     type: Yup.string(),
   });
 
@@ -190,7 +190,8 @@ export default function CreatePartnerCommissionDialog({
       return {
         // country: isUpdate?.country_code || '',
         // partner_type: isUpdate?.partner_type || '',
-        commission_percentage: isUpdate?.commission_percentage || '',
+        direct_commission: isUpdate?.direct_commission || '',
+        hierarchy_commission: isUpdate?.hierarchy_commission || '',
         setType: isUpdate?.type || '',
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
@@ -199,14 +200,16 @@ export default function CreatePartnerCommissionDialog({
     return {
       partner_type: {},
       country: {},
-      commission_percentage: '',
+      direct_commission: '',
+      hierarchy_commission: '',
       type: '',
     };
   }, [
     defaultCountry,
     defaultPartnertype,
     isUpdate?._id,
-    isUpdate?.commission_percentage,
+    isUpdate?.direct_commission,
+    isUpdate?.hierarchy_commission,
     isUpdate?.type,
   ]);
 
@@ -268,10 +271,12 @@ export default function CreatePartnerCommissionDialog({
         country: selectedCountry,
         partner_type: selectedPartnerType,
         type,
-        commission_percentage: parseInt(data?.commission_percentage),
+        direct_commission: parseInt(data?.direct_commission),
+        hierarchy_commission: parseInt(data?.hierarchy_commission),
       },
-      reset,
-      enqueueSnackbar,
+      dispatch,
+      handleClose,
+      handleClear,
       // openDialog,
     };
     const UpdateCredentials = {
@@ -280,18 +285,20 @@ export default function CreatePartnerCommissionDialog({
         country: selectedCountry,
         partner_type: selectedPartnerType,
         type,
-        commission_percentage: parseInt(data?.commission_percentage),
+        direct_commission: parseInt(data?.direct_commission),
+        hierarchy_commission: parseInt(data?.hierarchy_commission),
       },
       partnerCommissionId: isUpdate?._id,
-      reset,
-      enqueueSnackbar,
+      dispatch,
+      handleClose,
+      handleClear,
       // openDialog,
     };
 
     if (isUpdate?._id) {
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
     } else {
-      console.log('Creating with:', CreateCredentials);
+      // console.log('Creating with:', CreateCredentials);
       dispatch(createPartnerCommission(CreateCredentials));
     }
 
@@ -320,7 +327,7 @@ export default function CreatePartnerCommissionDialog({
       dispatch,
       limit: 10,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
 
@@ -340,7 +347,7 @@ export default function CreatePartnerCommissionDialog({
       dispatch,
       // countryId: selectedCountry,
     };
-    console.log('Credentials:', credentials);
+    // console.log('Credentials:', credentials);
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, searchValuePartnerType]);
   const handleAutocompleteChangePartnerType = (_, newValue) => {
@@ -364,9 +371,9 @@ export default function CreatePartnerCommissionDialog({
   const handleTypeChange = (event) => {
     setType(event.target.value);
   };
-  console.log(isUpdate?.country?.name);
+  // console.log(isUpdate?.country?.name);
   const renderSchoolDetails = (
-    <Stack spacing={3} sx={{ p: 3 }}>
+    <Stack spacing={3} sx={{ p: 1 }}>
       <Stack>
         <Autocomplete
           id="country-select-demo"
@@ -374,7 +381,6 @@ export default function CreatePartnerCommissionDialog({
           options={optionCountry}
           autoHighlight
           getOptionLabel={(option) => option.label}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           defaultValue={defaultCountry}
           isOptionEqualToValue={(option, value) => option.value === value.value}
           onChange={handleAutocompleteChange}
@@ -390,7 +396,7 @@ export default function CreatePartnerCommissionDialog({
               onChange={handleTextFieldChange}
               inputProps={{
                 ...params.inputProps,
-                autoComplete: 'new-password', // disable autocomplete and autofill
+                autoComplete: 'new-password',
               }}
             />
           )}
@@ -405,7 +411,6 @@ export default function CreatePartnerCommissionDialog({
           getOptionLabel={(option) => option.label}
           defaultValue={defaultPartnertype}
           isOptionEqualToValue={(option, value) => option.value === value.value}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangePartnerType}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -426,21 +431,17 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Stack spacing={1.5}>
+        <RHFTextField name="direct_commission" type="number" placeholder="Direct Commission" />
+      </Stack>
+      <Stack spacing={1.5}>
         <RHFTextField
-          name="commission_percentage"
+          name="hierarchy_commission"
           type="number"
-          placeholder="Commission Percentage"
+          placeholder="Hierarchy Commission"
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
-        <FormControl
-          required
-          name="type"
-          // sx={{
-          //   flexShrink: 0,
-          //   width: { xs: 1, md: '100%'},
-          // }}
-        >
+        <FormControl required name="type">
           <InputLabel sx={{ backgroundColor: 'white' }}>Partner Commission Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
@@ -451,7 +452,7 @@ export default function CreatePartnerCommissionDialog({
           </Select>
         </FormControl>
       </Stack>
-      <Stack>
+      <Stack sx={{ marginBottom: '1rem' }}>
         <LoadingButton
           type="submit"
           variant="contained"

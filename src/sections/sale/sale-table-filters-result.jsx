@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -12,7 +11,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableFiltersResult({
+export default function SaleTableFiltersResult({
   filters,
   onFilters,
   //
@@ -21,31 +20,29 @@ export default function EarningTableFiltersResult({
   results,
   ...other
 }) {
-  const handleRemoveKeyword = useCallback(() => {
-    onFilters('name', '');
-  }, [onFilters]);
+  // const handleRemoveKeyword = useCallback(() => {
+  //   onFilters('name', '');
+  // }, [onFilters]);
 
-  const handleRemoveService = useCallback(
-    (inputValue) => {
-      const newValue = filters.service.filter((item) => item !== inputValue);
+  // const handleRemoveService = useCallback(
+  //   (inputValue) => {
+  //     const newValue = filters.service.filter((item) => item !== inputValue);
 
-      onFilters('service', newValue);
-    },
-    [filters.service, onFilters]
-  );
+  //     onFilters('service', newValue);
+  //   },
+  //   [filters.service, onFilters]
+  // );
 
-  const handleRemoveStatus = useCallback(() => {
-    onFilters('status', 'all');
-  }, [onFilters]);
+  const handleRemoveStatus = (type) => {
+    onFilters(type);
+  };
 
-  const handleRemoveDate = useCallback(() => {
-    onFilters('startDate', null);
-    onFilters('endDate', null);
-  }, [onFilters]);
+  // const handleRemoveDate = useCallback(() => {
+  //   onFilters('startDate', null);
+  //   onFilters('endDate', null);
+  // }, [onFilters]);
 
-  console.log(filters);
-
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
+  // const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
 
   return (
     <Stack spacing={1.5} {...other}>
@@ -59,22 +56,22 @@ export default function EarningTableFiltersResult({
       <Stack flexGrow={1} spacing={1} direction="row" flexWrap="wrap" alignItems="center">
         {filters?.map((chip, key) => (
           <>
-            {chip.title === 'Status' && chip.value === 'all' ? (
+            {/* {chip.title === 'Status' && chip.value === 'all' ? (
               <></>
-            ) : (
-              <>
-                {typeof chip.value === 'string' && (
-                  <Block key={key} label={`${chip.title}:`}>
-                    <Chip
-                      size="small"
-                      sx={{ textTransform: 'capitalize' }}
-                      label={chip.value}
-                      onDelete={handleRemoveStatus}
-                    />
-                  </Block>
-                )}
-              </>
-            )}
+            ) : ( */}
+            <>
+              {typeof chip.value === 'string' && (
+                <Block key={key} label={`${chip.title}:`}>
+                  <Chip
+                    size="small"
+                    sx={{ textTransform: 'capitalize' }}
+                    label={chip.value}
+                    onDelete={() => handleRemoveStatus(chip?.title)}
+                  />
+                </Block>
+              )}
+            </>
+            {/* )} */}
 
             {chip.title === 'Date' && chip.value?.from && chip.value?.to && (
               <Block key={key} label={`${chip.title}:`}>
@@ -82,7 +79,7 @@ export default function EarningTableFiltersResult({
                   size="small"
                   sx={{ textTransform: 'capitalize' }}
                   label={shortDateLabel(chip.value?.from, chip.value?.to)}
-                  onDelete={handleRemoveStatus}
+                  onDelete={() => handleRemoveStatus(chip?.title)}
                 />
               </Block>
             )}
@@ -132,7 +129,7 @@ export default function EarningTableFiltersResult({
   );
 }
 
-EarningTableFiltersResult.propTypes = {
+SaleTableFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,
@@ -174,7 +171,7 @@ Block.propTypes = {
   sx: PropTypes.object,
 };
 
-// <EarningTableFiltersResult
+// <SaleTableFiltersResult
 // filters={[
 //   {
 //     title: 'Status',

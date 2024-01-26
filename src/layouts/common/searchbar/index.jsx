@@ -41,7 +41,7 @@ function Searchbar() {
 
   const navData = useNavData();
 
-  console.log('navData', navData);
+  // console.log('navData', navData);
 
   const handleClose = useCallback(() => {
     search.onFalse();

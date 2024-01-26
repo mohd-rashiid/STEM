@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
@@ -26,7 +27,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
-export default function NewPasswordView() {
+export default function NewPasswordView({ type }) {
   const password = useBoolean();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -34,16 +35,16 @@ export default function NewPasswordView() {
   const { enqueueSnackbar } = useSnackbar();
 
   const NewPasswordSchema = Yup.object().shape({
-    password: Yup.string()
+    newPassword: Yup.string()
       .min(6, 'Password must be at least 6 characters')
       .required('Password is required'),
     confirmPassword: Yup.string()
       .required('Confirm password is required')
-      .oneOf([Yup.ref('password')], 'Passwords must match'),
+      .oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
 
   const defaultValues = {
-    password: '',
+    newPassword: '',
     confirmPassword: '',
   };
 
@@ -59,7 +60,7 @@ export default function NewPasswordView() {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
+    // console.log(data);
 
     const credentials = {
       state: data,
@@ -74,7 +75,7 @@ export default function NewPasswordView() {
   const renderForm = (
     <Stack spacing={3} alignItems="center">
       <RHFTextField
-        name="password"
+        name="newPassword"
         label="Password"
         type={password.value ? 'text' : 'password'}
         InputProps={{
@@ -110,7 +111,7 @@ export default function NewPasswordView() {
         variant="contained"
         loading={isSubmitting}
       >
-        Create Password
+        {type === 'create' ? 'Create Password' : 'Reset Password'}
       </LoadingButton>
 
       <Link
@@ -126,6 +127,21 @@ export default function NewPasswordView() {
         <Iconify icon="eva:arrow-ios-back-fill" width={16} />
         Return to sign in
       </Link>
+      <Link
+        component={RouterLink}
+        href={paths.auth.forgot_password}
+        color="inherit"
+        variant="subtitle2"
+        sx={{
+          alignItems: 'center',
+          display: 'inline-flex',
+          textDecoration: 'underline',
+          color: '#00A76F',
+        }}
+      >
+        {/* <Iconify icon="eva:arrow-ios-back-fill" width={16} /> */}
+        Reset Verification
+      </Link>
     </Stack>
   );
 
@@ -135,7 +151,7 @@ export default function NewPasswordView() {
 
       <Stack spacing={1} sx={{ mt: 3, mb: 5 }}>
         <Typography variant="h4">
-          Create password for
+          {type === 'create' ? 'Create ' : 'Reset'} password for
           <br /> your account
         </Typography>
 
@@ -143,7 +159,7 @@ export default function NewPasswordView() {
           Email verification has been successfully completed.
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          You are now able to create a password for your account.
+          You are now able to {type === 'create' ? 'create' : 'reset'} a password for your account.
           <br />
           Please ensure that your password is unique and strong.
         </Typography>
@@ -159,3 +175,7 @@ export default function NewPasswordView() {
     </FormProvider>
   );
 }
+
+NewPasswordView.propTypes = {
+  type: PropTypes.any,
+};

@@ -43,7 +43,7 @@ export default function EarningTableFiltersResult({
     onFilters('endDate', null);
   }, [onFilters]);
 
-  console.log(filters);
+  // console.log(filters);
 
   const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
 

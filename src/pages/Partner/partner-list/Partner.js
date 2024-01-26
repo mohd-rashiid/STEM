@@ -34,6 +34,8 @@ import Scrollbar from 'src/components/scrollbar';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
@@ -46,21 +48,10 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { _id: 'name', label: 'name', alignRight: false },
-  { _id: 'phone', label: 'Phone', alignRight: false },
-
-  { _id: 'type', label: 'Type', alignRight: false },
-  { _id: 'partner_type', label: 'Partner Type', alignRight: false },
-  { _id: 'head_partner', label: 'Head Partner', alignRight: false },
-
-  { _id: 'country', label: 'country', alignRight: false },
-  { _id: '', label: 'Action', alignRight: true },
-];
-
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { data: userType } = useGetEncryptLocalData('partnerType');
 
   const { loading, partnersList, partnerTypesList, countryList } = useSelector((state) => ({
     loading: state.partner.loading,
@@ -74,7 +65,7 @@ export default function PartnerPage() {
   const [selectedCountryId, setSelectedCountryId] = useState();
   const [countrySearchText, setCountrySearchText] = useState('');
 
-  const [saleItemType, setSaleItemType] = useState('');
+  const [saleItemType] = useState('');
 
   // partner type
   const [partnerType, setPartnerType] = useState('Search ');
@@ -97,15 +88,36 @@ export default function PartnerPage() {
 
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
-  console.log(sortBy);
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnersList?.total;
-  const handleSaleItemTypeChange = (event) => {
-    setSaleItemType(event.target.value);
-  };
+  const { role } = useGetRoles();
+  const TABLE_HEAD = [
+    { _id: 'name', label: 'Name', alignRight: false },
+    { _id: 'phone', label: 'Phone', alignRight: false },
+
+    { _id: 'type', label: 'Type', alignRight: false },
+    { _id: 'partner_type', label: 'Partner Type', alignRight: false },
+    { _id: 'head_partner', label: 'Head Partner', alignRight: false },
+    { _id: '', label: 'Action', alignRight: true },
+  ];
+  if (role === 'super_admin') {
+    TABLE_HEAD.push({ _id: '' });
+  }
+  // if (role === 'partner' && userType !== 'country_head') {
+  //   TABLE_HEAD.push(
+  //     { _id: 'country', label: 'Country', alignRight: false },
+  //     { _id: '', label: 'Action', alignRight: true }
+  //   );
+  // }
+  // if (role === 'partner' && userType === 'country_head') {
+  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  // }
+  // const handleSaleItemTypeChange = (event) => {
+  //   setSaleItemType(event.target.value);
+  // };
   useEffect(() => {
     const credentials = {
       page: page + 1,
@@ -250,12 +262,12 @@ export default function PartnerPage() {
     });
   };
 
-  const statusOptions = [
-    { label: 'All', value: '' },
-    { label: 'Affiliate', value: 'affiliate' },
-    { label: 'Franchise', value: 'franchise' },
-    { label: 'Country Head', value: 'country_head' },
-  ];
+  // const statusOptions = [
+  //   { label: 'All', value: '' },
+  //   { label: 'Affiliate', value: 'affiliate' },
+  //   { label: 'Franchise', value: 'franchise' },
+  //   { label: 'Country Head', value: 'country_head' },
+  // ];
 
   return (
     <>
@@ -312,32 +324,34 @@ export default function PartnerPage() {
                 }}
               />
             </Stack>
-            <Stack sx={{ marginTop: '-4rem', mr: 3 }}>
-              <Typography gutterBottom sx={{ fontSize: '12px' }}>
-                Select Country
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersCountry}
-                placeholder={countryName}
-                value={countryName}
-                options={optionCountry}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValueCountry(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
+            {userType !== 'country_head' && (
+              <Stack sx={{ marginTop: '-4rem', mr: 3 }}>
+                <Typography gutterBottom sx={{ fontSize: '12px' }}>
+                  Select Country
+                </Typography>
+                <ReactSelect
+                  onInputChange={handleEntersCountry}
+                  placeholder={countryName}
+                  value={countryName}
+                  options={optionCountry}
+                  classNamePrefix="select2-selection"
+                  onChange={(e) => handlerFinalValueCountry(e)}
+                  type="text"
+                  isLoading={loading}
+                  menuPortalTarget={document.body}
+                  styles={{
+                    container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
+                    valueContainer: (base) => ({ ...base, width: '100%' }),
+                    menuPortal: (base) => ({
+                      ...base,
+                      // Set the width to 100%
+                      borderRadius: '4px',
+                      zIndex: 9999,
+                    }),
+                  }}
+                />
+              </Stack>
+            )}
             <Stack sx={{ marginTop: '-4rem' }}>
               <Typography gutterBottom sx={{ fontSize: '12px' }}>
                 Select Partner Type
@@ -447,7 +461,7 @@ export default function PartnerPage() {
                   />
                   <TableBody>
                     {partnersList?.partners?.map((item) => {
-                      const { _id, name, type, head_partner, phone, partner_type, country } = item;
+                      const { _id, name, type, head_partner, phone, partner_type } = item;
                       const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -497,11 +511,14 @@ export default function PartnerPage() {
                             />
                           </TableCell>
                           <TableCell align="left">
-                            <Chip label={partner_type?.title} color="warning" size="small" />
+                            {partner_type?.title ? (
+                              <Chip label={partner_type?.title} color="warning" size="small" />
+                            ) : (
+                              '---'
+                            )}
                           </TableCell>
                           <TableCell align="left">{head_partner?.name}</TableCell>
 
-                          <TableCell align="left">{country?.name}</TableCell>
                           <TableCell align="right">
                             {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />

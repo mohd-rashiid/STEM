@@ -27,6 +27,8 @@ export const paths = {
     school_registration: `${ROOTS.AUTH}/school-registration`,
 
     create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
+    forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,
+    forgot_password: `${ROOTS.AUTH}/forgot-password`,
   },
   // DASHBOARD
   dashboard: {
@@ -47,7 +49,7 @@ export const paths = {
     labModel: `${ROOTS.DASHBOARD}/labModel`,
 
     school: `${ROOTS.DASHBOARD}/school`,
-    schoolOld: `${ROOTS.DASHBOARD}/schoolOld`,
+    schoolOld: `${ROOTS.DASHBOARD}/oldSchool`,
 
     school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
     school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
@@ -66,7 +68,10 @@ export const paths = {
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,
 
     class: `${ROOTS.DASHBOARD}/class`,
-    // course_view: `${ROOTS.DASHBOARD}/course`,
+    exams: `${ROOTS.DASHBOARD}/exam`,
+    students: `${ROOTS.DASHBOARD}/students`,
+    certificates: `${ROOTS.DASHBOARD}/certificates`,
+    course_orders: `${ROOTS.DASHBOARD}/course-orders`,
 
     kit: `${ROOTS.DASHBOARD}/kit`,
 

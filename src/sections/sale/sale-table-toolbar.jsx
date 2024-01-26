@@ -1,20 +1,23 @@
 import PropTypes from 'prop-types';
-import { useCallback, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
+// import IconButton from '@mui/material/IconButton';
+import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
+
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
+import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-import { Checkbox, FormControl, InputLabel, OutlinedInput, Select } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function SalesTableToolbar({
   filters,
   onFilters,
   //
@@ -22,52 +25,63 @@ export default function EarningsTableToolbar({
   dateFilter,
   type,
   setType,
+  setSaleTypeLabel,
+  setSelectedPartnerType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
+  const { data: currentPartnerType } = useGetEncryptLocalData('partnerType');
 
+  const { partnerType } = useSelector((state) => ({
+    partnerType: state.partnerType.partnerType,
+  }));
   const { sate, setSate } = dateFilter;
 
-  const handleFilterName = useCallback(
-    (event) => {
-      onFilters('name', event.target.value);
-    },
-    [onFilters]
-  );
+  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
-  console.log(type);
-  // const handleFilterService = useCallback(
+  // const handleFilterName = useCallback(
   //   (event) => {
-  //     onFilters(
-  //       'service',
-  //       typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value
-  //     );
+  //     onFilters('name', event.target.value);
   //   },
   //   [onFilters]
   // );
 
-  // const handleFilterStartDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('startDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
-
-  // const handleFilterEndDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('endDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
   const statusOptions = [
-    { label: 'SCHOOL', value: 'school' },
-    { label: 'COURSE', value: 'course' },
-    { label: 'PRODUCT', value: 'product' },
-    { label: 'OTHER', value: 'other' },
+    { label: 'School', value: 'school' },
+    { label: 'Course', value: 'course' },
+    { label: 'Product', value: 'product' },
+    { label: 'Other', value: 'other' },
   ];
   const handleTypeChange = (event) => {
     setType(event.target.value);
+    setSaleTypeLabel(event?.target.value);
   };
+
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+  useEffect(() => {
+    if (currentPartnerType === 'country_head') {
+      const credentials = {
+        page: 1,
+        search: partnerTypeSearchText,
+        limit: 10,
+      };
+      dispatch(getAllPartnerType(credentials));
+    }
+  }, [dispatch, currentPartnerType, partnerTypeSearchText]);
   return (
     <>
       <Stack
@@ -83,76 +97,6 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {/* <FormControl
-          sx={{
-            flexShrink: 0,
-            width: { xs: 1, md: 180 },
-          }}
-        >
-          <InputLabel>Status</InputLabel>
-
-          <Select
-            multiple
-            value={[1, 2, 3]}
-            // onChange={handleFilterService}
-            input={<OutlinedInput label="Service" />}
-            renderValue={(selected) => selected.map((value) => value).join(', ')}
-            sx={{ textTransform: 'capitalize' }}
-          >
-            {[1, 2, 3].map((option) => (
-              <MenuItem key={option} value={option}>
-                <Checkbox disableRipple size="small" checked={filters.includes(option)} />
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-          </FormControl> */}
-        <Stack lg={3} sx={{width:'100%'}}>
-          <FormControl
-          // sx={{
-          //   flexShrink: 0,
-          //   width: { xs: 1, md: '100%'},
-          // }}
-          >
-            <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
-            <Select value={type} onChange={handleTypeChange}>
-              {statusOptions.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        </Stack>
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
         <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
@@ -160,7 +104,7 @@ export default function EarningsTableToolbar({
             sx={{ width: '100%', mr: 2 }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -175,7 +119,7 @@ export default function EarningsTableToolbar({
             sx={{ width: '100%' }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
@@ -185,8 +129,50 @@ export default function EarningsTableToolbar({
             }
           />
         </Stack>
+        <Stack lg={3} sx={{ width: '100%' }}>
+          <FormControl size="small" className="small-select">
+            <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
+            <Select value={type} onChange={handleTypeChange}>
+              {statusOptions.map((option) => (
+                <MenuItem key={option.value} title={option?.label} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Stack>
+        {currentPartnerType === 'country_head' && (
+          <Stack lg={3}>
+            <Autocomplete
+              id="partnerType-select-demo"
+              sx={{ width: 300 }}
+              options={optionPartnerType}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner Type"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
-        {isSearchAvailable && (
+        {/* {isSearchAvailable && (
           <Stack
             direction="row"
             alignItems="center"
@@ -197,9 +183,11 @@ export default function EarningsTableToolbar({
           >
             <TextField
               fullWidth
+              size="small"
+              className="small-select"
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search .."
+              placeholder="Search for a sale"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -209,11 +197,9 @@ export default function EarningsTableToolbar({
               }}
             />
 
-            <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+           
           </Stack>
-        )}
+        )} */}
       </Stack>
 
       <CustomPopover
@@ -253,11 +239,13 @@ export default function EarningsTableToolbar({
   );
 }
 
-EarningsTableToolbar.propTypes = {
+SalesTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
   type: PropTypes.any,
   setType: PropTypes.any,
+  setSaleTypeLabel: PropTypes.any,
+  setSelectedPartnerType: PropTypes.any,
 };

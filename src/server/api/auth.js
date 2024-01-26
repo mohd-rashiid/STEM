@@ -7,6 +7,23 @@ import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
+export const forgotPassword = createAsyncThunk(
+  'auth/forgot',
+  async ({ state, enqueueSnackbar }) => {
+    try {
+      const response = await post(`/forgot`, state);
+      if (response) {
+        enqueueSnackbar('Email Sent Successfully!');
+        useSetToken(response?.token);
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
 export const updatePassword = createAsyncThunk(
   'auth/password/update',
   async ({ state, enqueueSnackbar }) => {
@@ -59,9 +76,16 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
     const response = await post('dashboard/login', state);
     dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
     if (response) {
+      console.log(response);
+
       useSetToken(response?.token);
       if (response?.role === 'user') {
-        navigate(paths.auth.set_role, { replace: true });
+        if (response?.user_roles?.length >= 2) {
+          navigate(paths.auth.set_role, { replace: true });
+        } else {
+          useSetRole(response?.user_roles[0]);
+          navigate(paths.dashboard.root, { replace: true });
+        }
       } else {
         useSetRole(response?.role);
         navigate(paths.dashboard.root, { replace: true });

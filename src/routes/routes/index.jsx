@@ -3,20 +3,19 @@ import { Outlet, Navigate, useRoutes } from 'react-router-dom';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import AccountView from 'src/pages/Auth/profile';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
+import AccountView from 'src/pages/Common/Auth/profile';
 import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
-// eslint-disable-next-line import/no-unresolved
-import DashboardAdminApp from 'src/pages/Dashboard/DashboardAdminApp';
-import DashboardSchoolApp from 'src/pages/Dashboard/DashboardSchoolApp';
-import DashboardPartnerApp from 'src/pages/Dashboard/DashboardPartnerApp';
+import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
+import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
+import DashboardPartnerApp from 'src/pages/Common/Dashboard/DashboardPartnerApp';
 
 import { LoadingScreen } from 'src/components/loading-screen';
 
 import { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes } from './routes';
 
-const Page404 = lazy(() => import('src/pages/404'));
+const Page404 = lazy(() => import('src/pages/Common/Static/404'));
 
 // ----------------------------------------------------------------------
 
@@ -91,9 +90,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...adminRoutes],
-              }
+              ...route,
+              children: [...route.children, ...adminRoutes],
+            }
             : route
         );
         return modifiedRoute;
@@ -102,9 +101,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...partnerRoutes],
-              }
+              ...route,
+              children: [...route.children, ...partnerRoutes],
+            }
             : route
         );
         return modifiedRoute;
@@ -113,9 +112,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-                ...route,
-                children: [...route.children, ...schoolUserRoutes],
-              }
+              ...route,
+              children: [...route.children, ...schoolUserRoutes],
+            }
             : route
         );
 

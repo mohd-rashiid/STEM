@@ -1,4 +1,3 @@
-import moment from 'moment';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -19,6 +18,8 @@ import {
   CircularProgress,
 } from '@mui/material';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType';
 
@@ -34,18 +35,6 @@ import CreatePartnerTypeDialog from 'src/sections/partnerTypes/PartnerTypeCreate
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  // { id: '_id', label: 'Sl no', alignRight: false },
-  { _id: 'created_on', label: 'Created On', alignRight: false },
-  { _id: 'title', label: 'Title', alignRight: false },
-  { _id: 'type', label: 'Type', alignRight: false },
-  { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },
-  { _id: 'country', label: 'Country', alignRight: false },
-  { _id: 'description', label: 'Description', alignRight: false },
-
-  { _id: '', label: 'Action', alignRight: true },
-];
-
 // ----------------------------------------------------------------------
 
 export default function PartnerTypePartnerView() {
@@ -57,7 +46,8 @@ export default function PartnerTypePartnerView() {
   }));
 
   const [openPartnerTypeId, setOpenPartnerTypeId] = useState({});
-
+  const { role } = useGetRoles();
+  console.log(role);
   const [openCreatePartnerTypeDialog, setOpenCreatePartnerTypeDialog] = useState(false);
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
@@ -70,6 +60,28 @@ export default function PartnerTypePartnerView() {
   const [limit, setLimit] = useState(10);
   const total = partnerTypesList?.total;
 
+  const TABLE_HEAD = [
+    // { id: '_id', label: 'Sl no', alignRight: false },
+    // { _id: 'created_on', label: 'Created On', alignRight: false },
+    { _id: 'title', label: 'Title', alignRight: false },
+
+    { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },
+
+    { _id: 'priority', label: 'Priority', alignRight: false },
+    { _id: '', label: 'Action', alignRight: true },
+  ];
+  // if (role === 'super_admin') {
+  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  // }
+  // if (role === 'partner' && userType !== 'country_head') {
+  //   TABLE_HEAD.push(
+  //     { _id: 'country', label: 'Country', alignRight: false },
+  //     { _id: '', label: 'Action', alignRight: true }
+  //   );
+  // }
+  // if (role === 'partner' && userType === 'country_head') {
+  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
+  // }
   useEffect(() => {
     const credentials = {
       page: page + 1,
@@ -241,15 +253,7 @@ export default function PartnerTypePartnerView() {
                   />
                   <TableBody>
                     {partnerTypesList?.partnerTypes?.map((item, key) => {
-                      const {
-                        _id,
-                        title,
-                        description,
-                        head_partner_type,
-                        type,
-                        country,
-                        createdAt,
-                      } = item;
+                      const { _id, title, head_partner_type, priority } = item;
                       const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
                       return (
                         <TableRow
@@ -259,7 +263,7 @@ export default function PartnerTypePartnerView() {
                           role="checkbox"
                           selected={selectedEnquiry}
                         >
-                          <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                          {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell> */}
 
                           <TableCell align="left">
                             <Stack
@@ -272,10 +276,10 @@ export default function PartnerTypePartnerView() {
                               {title}
                             </Stack>
                           </TableCell>
-                          <TableCell align="left">{type}</TableCell>
+
                           <TableCell align="left">{head_partner_type?.title}</TableCell>
-                          <TableCell align="left">{country?.name}</TableCell>
-                          <TableCell align="left">{description}</TableCell>
+
+                          <TableCell align="left">{priority}</TableCell>
 
                           {/* <TableCell align="left" sx={{ textDecoration: 'none' }}>
                             <Label color={hanldeStatusColors(status)}>{status}</Label>

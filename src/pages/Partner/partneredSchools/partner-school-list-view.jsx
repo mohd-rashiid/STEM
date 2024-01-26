@@ -1,0 +1,387 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
+
+import Card from '@mui/material/Card';
+import Table from '@mui/material/Table';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Tooltip from '@mui/material/Tooltip';
+import Container from '@mui/material/Container';
+import TableBody from '@mui/material/TableBody';
+import IconButton from '@mui/material/IconButton';
+import TableContainer from '@mui/material/TableContainer';
+
+import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import { isAfter } from 'src/utils/format-time';
+
+import { getAllPartnerSchool } from 'src/server/api/partner';
+
+import Iconify from 'src/components/iconify';
+import Scrollbar from 'src/components/scrollbar';
+import { useSnackbar } from 'src/components/snackbar';
+import { ConfirmDialog } from 'src/components/custom-dialog';
+import { useSettingsContext } from 'src/components/settings';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import {
+  useTable,
+  emptyRows,
+  // emptyRows,
+  TableNoData,
+  TableEmptyRows,
+  // TableEmptyRows,
+  TableHeadCustom,
+  TableSelectedAction,
+  TablePaginationCustom,
+} from 'src/components/table';
+
+import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
+import PartnerSchoolTableRow from 'src/sections/partnerSchool/partnerSchool-table-row';
+import PartnerSchoolTableToolbar from 'src/sections/partnerSchool/partnerSchool-table-toolbar';
+import PartnerSchoolSingleViewDialog from 'src/sections/partnerSchool/partner-school-single-view';
+import PartnerTableFiltersResult from 'src/sections/partnerSchool/partner-school-table-filters-result';
+
+// ----------------------------------------------------------------------
+
+// ----------------------------------------------------------------------
+
+export default function PartneredSchools() {
+  const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
+  const settings = useSettingsContext();
+  const router = useRouter();
+  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const confirm = useBoolean();
+
+  const { loading, partnerSchoolList } = useSelector((state) => ({
+    loading: state.enquiry.loading,
+    earningList: state.earning.earning,
+    partnerSchoolList: state.partner.partnerSchool.response,
+  }));
+
+  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
+
+  const [searchText, setSearchText] = useState();
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
+
+  const [partnerSchoolSingleViewDialog, setPartnerSchoolSingleViewDialog] = useState(false);
+  const [partnerSchoolId, setPartnerSchoolId] = useState({});
+
+  // lab model
+  const [selectedLabModel, setSelectedLabModel] = useState('');
+
+  const [tableData, setTableData] = useState([]);
+  const totalPage = partnerSchoolList?.total;
+  const TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Create' },
+    { id: 'name', label: 'Name ' },
+    { id: 'partner_code', label: 'Partner Code ' },
+    { id: 'phone', label: 'Phone ' },
+    { id: 'email', label: 'Email' },
+    { id: '' },
+  ];
+  // if (role === 'super_admin') {
+  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  // }
+  const handleEditClick = (row) => {
+    // console.log(row);
+    if (row) {
+      setPartnerSchoolId(row);
+    }
+    setPartnerSchoolSingleViewDialog(true);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: table.page + 1,
+      search: searchText || '',
+      date: sortDate,
+      limit: table.rowsPerPage,
+      partner: '',
+      lab_model: selectedLabModel?.value,
+      dispatch,
+    };
+    dispatch(getAllPartnerSchool(credentials));
+  }, [dispatch, searchText, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
+
+  useEffect(() => {
+    setTableData(partnerSchoolList?.schools);
+  }, [partnerSchoolList]);
+
+  const dateError = isAfter(sortDate.from, sortDate.to);
+
+  const dataInPage = [];
+
+  // const denseHeight = table.dense ? 56 : 56 + 20;
+
+  const canReset = false;
+
+  const notFound = (!tableData?.length && canReset) || !tableData?.length;
+
+  const handleDeleteRow = useCallback(
+    (id) => {
+      const deleteRow = tableData?.filter((row) => row.id !== id);
+
+      enqueueSnackbar('Delete success!');
+
+      setTableData(deleteRow);
+
+      table.onUpdatePageDeleteRow(dataInPage?.length);
+    },
+    [dataInPage?.length, enqueueSnackbar, table, tableData]
+  );
+
+  const handleDeleteRows = () => {};
+
+  const handleEditRow = useCallback(
+    (id) => {
+      router.push(paths.dashboard.invoice.edit(id));
+    },
+    [router]
+  );
+
+  const handleViewRow = useCallback(
+    (id) => {
+      router.push(paths.dashboard.invoice.details(id));
+    },
+    [router]
+  );
+
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate({
+          from: '',
+          to: '',
+        });
+        break;
+      case 'Search':
+        setSearchText();
+        break;
+      case 'LabModel':
+        setSelectedLabModel();
+        break;
+      case 'Reset':
+        setSelectedLabModel();
+        setSearchText();
+        setSortDate({
+          from: '',
+          to: '',
+        });
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const handleShowFilter = () => {
+    if (selectedLabModel?.label) return true;
+    if (sortDate?.from && sortDate?.to) return true;
+    if (searchText) return true;
+    return false;
+  };
+
+  return (
+    <>
+      {openCreateSchoolDialog && (
+        <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
+      )}
+      {partnerSchoolSingleViewDialog && (
+        <PartnerSchoolSingleViewDialog
+          isUpdate={partnerSchoolId}
+          setPartnerSchoolId={setPartnerSchoolId}
+          setOpen={setPartnerSchoolSingleViewDialog}
+          open={partnerSchoolSingleViewDialog}
+        />
+      )}
+      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+        <CustomBreadcrumbs
+          heading="Partnered School"
+          links={[
+            {
+              name: 'Dashboard',
+              href: paths.dashboard.root,
+            },
+
+            {
+              name: ' Partnered School',
+            },
+          ]}
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateSchoolDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New School
+          //   </Button>
+          // }
+          sx={{
+            mb: { xs: 3, md: 5 },
+          }}
+        />
+
+        <Card>
+          <PartnerSchoolTableToolbar
+            filters=""
+            isSearchAvailable
+            setSelectedLabModel={setSelectedLabModel}
+            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+            dateError={dateError}
+            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+          />
+
+          {!table?.dense && handleShowFilter() && (
+            <PartnerTableFiltersResult
+              filters={[
+                {
+                  title: 'LabModel',
+                  value: selectedLabModel?.label,
+                },
+                {
+                  title: 'Date',
+                  value: sortDate,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
+
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <TableSelectedAction
+              dense={table.dense}
+              numSelected={table.selected?.length}
+              rowCount={tableData?.length}
+              onSelectAllRows={(checked) => {
+                table.onSelectAllRows(
+                  checked,
+                  tableData.map((row) => row.id)
+                );
+              }}
+              action={
+                <Stack direction="row">
+                  <Tooltip title="Sent">
+                    <IconButton color="primary">
+                      <Iconify icon="iconamoon:send-fill" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Download">
+                    <IconButton color="primary">
+                      <Iconify icon="eva:download-outline" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Print">
+                    <IconButton color="primary">
+                      <Iconify icon="solar:printer-minimalistic-bold" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Delete">
+                    <IconButton color="primary" onClick={confirm.onTrue}>
+                      <Iconify icon="solar:trash-bin-trash-bold" />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+              }
+            />
+
+            <Scrollbar>
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={tableData?.length}
+                  numSelected={table.selected?.length}
+                  onSort={table.onSort}
+                  onSelectAllRows={(checked) =>
+                    table.onSelectAllRows(
+                      checked,
+                      tableData.map((row) => row.id)
+                    )
+                  }
+                />
+
+                <TableBody>
+                  {(tableData || []).map((row, index) => (
+                    <PartnerSchoolTableRow
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage}
+                      index={index}
+                      handleEditClick={handleEditClick}
+                      key={row.id}
+                      row={row}
+                      selected={table?.selected?.includes(row.id)}
+                      onSelectRow={() => table.onSelectRow(row.id)}
+                      onViewRow={() => handleViewRow(row.id)}
+                      onEditRow={() => handleEditRow(row.id)}
+                      onDeleteRow={() => handleDeleteRow(row.id)}
+                      loading={loading}
+                      colSpan={TABLE_HEAD?.length}
+                    />
+                  ))}
+                </TableBody>
+                <TableEmptyRows
+                  height="500px"
+                  emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
+                />
+
+                <TableNoData notFound={notFound} />
+              </Table>
+            </Scrollbar>
+          </TableContainer>
+
+          <TablePaginationCustom
+            count={totalPage || 0}
+            page={table.page}
+            rowsPerPage={table.rowsPerPage}
+            onPageChange={table.onChangePage}
+            onRowsPerPageChange={table.onChangeRowsPerPage}
+            dense={table.dense}
+            onChangeDense={table.onChangeDense}
+          />
+        </Card>
+      </Container>
+
+      <ConfirmDialog
+        open={confirm.value}
+        onClose={confirm.onFalse}
+        title="Delete"
+        content={
+          <>
+            Are you sure want to delete <strong> {table.selected.length} </strong> items?
+          </>
+        }
+        action={
+          <Button
+            variant="contained"
+            color="error"
+            onClick={() => {
+              handleDeleteRows();
+              confirm.onFalse();
+            }}
+          >
+            Delete
+          </Button>
+        }
+      />
+    </>
+  );
+}

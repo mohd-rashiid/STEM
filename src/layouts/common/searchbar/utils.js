@@ -15,7 +15,7 @@ export function getAllItems({ data }) {
     };
   });
 
-  console.log('reduceItems', items);
+  // console.log('reduceItems', items);
 
   return items;
 }
