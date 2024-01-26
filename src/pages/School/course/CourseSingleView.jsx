@@ -21,7 +21,7 @@ import SessionsList from 'src/sections/course/sessionsList';
 
 export default function CourseSingleView({ minimal }) {
   const dispatch = useDispatch();
-  const params = useParams()
+  const params = useParams();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { role } = useGetRoles();
 
@@ -70,8 +70,8 @@ export default function CourseSingleView({ minimal }) {
 
   useEffect(() => {
     const credentials = {
-      schoolCourseId:params?.id,
-      dispatch
+      schoolCourseId: params?.id,
+      dispatch,
     };
     dispatch(getSchoolCourseDetails(credentials));
   }, [dispatch, params?.id]);
@@ -79,39 +79,48 @@ export default function CourseSingleView({ minimal }) {
   const cardData = [
     {
       id: 1,
-      title: 'Session 1',
+      title: 'Session 1 : Introduction to Artificial intelligence',
       isCompleted: true,
-      completedPercentage: '100%',
+      isFile: false,
+      isVideo: true,
+      description:
+        'Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include learning, reasoning, problem-solving, perception, speech recognition, and language understanding, among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and General AI (or Strong AI).',
     },
     {
       id: 2,
-      title: 'Session 2',
+      title: 'Session 2 : Basics of Artificial intelligence',
       isCompleted: true,
-      completedPercentage: '100%',
+      isFile: true,
+      isVideo: true,
+      description:
+      'Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include learning, reasoning, problem-solving, perception, speech recognition, and language understanding, among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and General AI (or Strong AI).',
     },
     {
       id: 3,
-      title: 'Session 3',
+      title: 'Session 3 : Artificial Intelligence and human intelligence',
       isCompleted: true,
-      completedPercentage: '100%',
+      isFile: true,
+      isVideo: true,
+      description:
+      'Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include learning, reasoning, problem-solving, perception, speech recognition, and language understanding, among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and General AI (or Strong AI).',
     },
     {
       id: 4,
-      title: 'Session 4',
+      title: 'Session 4 : Is Artificial Intelligence danger?',
       isCompleted: false,
-      completedPercentage: '80%',
+      isFile: false,
+      isVideo: true,
+      description:
+      'Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include learning, reasoning, problem-solving, perception, speech recognition, and language understanding, among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and General AI (or Strong AI).',
     },
     {
       id: 5,
-      title: 'Session 5',
+      title: 'Session 5 : Curriculum',
       isCompleted: false,
-      completedPercentage: '0%',
-    },
-    {
-      id: 6,
-      title: 'Session 6',
-      isCompleted: false,
-      completedPercentage: '0%',
+      isFile: true,
+      isVideo: false,
+      description:
+      'Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include learning, reasoning, problem-solving, perception, speech recognition, and language understanding, among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and General AI (or Strong AI).',
     },
   ];
 
@@ -142,7 +151,7 @@ export default function CourseSingleView({ minimal }) {
             }}
           />
         )} */}
-        <Box display="flex" justifyContent="space-between">
+        <Box display="flex" justifyContent="space-between" mt='14px'>
           <Box>
             <Typography fontSize={24} fontWeight={700}>
               Artificial Intelligence
