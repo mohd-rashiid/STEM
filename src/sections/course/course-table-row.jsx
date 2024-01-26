@@ -44,9 +44,6 @@ export default function CourseTableRow({
     title,
     school_class,
     school_division,
-    percentage,
-    startedDate,
-    completedDate,
     is_completed,
     _id,
   } = row;
@@ -172,15 +169,15 @@ export default function CourseTableRow({
           </TableCell>
 
           <TableCell align="left">
-            <Link to={paths?.dashboard?.course_view(_id)} style={{textDecoration:'none', color:'#212B36'}}>
-            <Button
-              variant="outlined"
-              color="inherit"
-              size="small"
-              sx={{ whiteSpace: 'nowrap', borderRadius:'50px', px:2 }}
-            >
-              Go to Course
-            </Button>
+            <Link to={paths?.dashboard?.course_view(_id)} style={{ textDecoration: 'none', color: '#212B36' }}>
+              <Button
+                variant="outlined"
+                color="inherit"
+                size="small"
+                sx={{ whiteSpace: 'nowrap', borderRadius: '50px', px: 2 }}
+              >
+                Go to Course
+              </Button>
             </Link>
           </TableCell>
 
@@ -232,10 +229,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
@@ -10,8 +9,6 @@ import CardHeader from '@mui/material/CardHeader';
 import { Chip, CardMedia, Typography, CardContent } from '@mui/material';
 
 import { fNumber } from 'src/utils/format-number';
-
-import { _socials } from 'src/_mock';
 
 import Iconify from 'src/components/iconify';
 
@@ -104,37 +101,37 @@ export default function ProfileDetails({ info }) {
     </Card>
   );
 
-  const renderSocials = (
-    <Card>
-      <CardHeader title="Social Links" />
+  // const renderSocials = (
+  //   <Card>
+  //     <CardHeader title="Social Links" />
 
-      <Stack spacing={2} sx={{ p: 3 }}>
-        {_socials.map((link) => (
-          <Stack
-            key={link.name}
-            spacing={2}
-            direction="row"
-            sx={{ wordBreak: 'break-all', typography: 'body2' }}
-          >
-            <Iconify
-              icon={link.icon}
-              width={24}
-              sx={{
-                flexShrink: 0,
-                color: link.color,
-              }}
-            />
-            <Link color="inherit">
-              {link.value === 'facebook' && info.socialLinks.facebook}
-              {link.value === 'instagram' && info.socialLinks.instagram}
-              {link.value === 'linkedin' && info.socialLinks.linkedin}
-              {link.value === 'twitter' && info.socialLinks.twitter}
-            </Link>
-          </Stack>
-        ))}
-      </Stack>
-    </Card>
-  );
+  //     <Stack spacing={2} sx={{ p: 3 }}>
+  //       {_socials.map((link) => (
+  //         <Stack
+  //           key={link.name}
+  //           spacing={2}
+  //           direction="row"
+  //           sx={{ wordBreak: 'break-all', typography: 'body2' }}
+  //         >
+  //           <Iconify
+  //             icon={link.icon}
+  //             width={24}
+  //             sx={{
+  //               flexShrink: 0,
+  //               color: link.color,
+  //             }}
+  //           />
+  //           <Link color="inherit">
+  //             {link.value === 'facebook' && info.socialLinks.facebook}
+  //             {link.value === 'instagram' && info.socialLinks.instagram}
+  //             {link.value === 'linkedin' && info.socialLinks.linkedin}
+  //             {link.value === 'twitter' && info.socialLinks.twitter}
+  //           </Link>
+  //         </Stack>
+  //       ))}
+  //     </Stack>
+  //   </Card>
+  // );
 
   const renderAddress = (
     <Card sx={{ minHeight: '302px' }}>
