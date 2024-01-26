@@ -35,6 +35,7 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
+import CourseTableFiltersResult from 'src/sections/course/course-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -122,7 +123,7 @@ export default function CourseListView({ minimal }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -140,6 +141,26 @@ export default function CourseListView({ minimal }) {
   // const handleCopy = () => {
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Search':
+        setSearchText();
+        break;
+
+      case 'Reset':
+        setSearchText();
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const handleShowFilter = () => {
+    if (searchText) return true;
+    return false;
+  };
   return (
     <Card>
       {/* <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -194,9 +215,22 @@ export default function CourseListView({ minimal }) {
         onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
         dateError={dateError}
         dateFilter={{ sate: sortDate, setSate: setSortDate }}
-      // add other filters dropdown
+        // add other filters dropdown
       />
-
+      {!table?.dense && handleShowFilter() && (
+        <CourseTableFiltersResult
+          filters={[
+            {
+              title: 'Search',
+              value: searchText,
+            },
+          ]}
+          onFilters={handleFilters}
+          onResetFilters={handleFilters}
+          results={tableData?.length}
+          sx={{ p: 2.5, pt: 0 }}
+        />
+      )}
       <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
         <TableSelectedAction
           dense={table.dense}
@@ -246,12 +280,12 @@ export default function CourseListView({ minimal }) {
               rowCount={tableData?.length}
               numSelected={table.selected?.length}
               onSort={table.onSort}
-            // onSelectAllRows={(checked) =>
-            //   table.onSelectAllRows(
-            //     checked,
-            //     tableData.map((row) => row.id)
-            //   )
-            // }
+              // onSelectAllRows={(checked) =>
+              //   table.onSelectAllRows(
+              //     checked,
+              //     tableData.map((row) => row.id)
+              //   )
+              // }
             />
 
             <TableBody className="course-table" sx={{ minHeight: '500px' }}>

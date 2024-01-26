@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-// import IconButton from '@mui/material/IconButton';
+import IconButton from '@mui/material/IconButton';
 // import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
@@ -273,9 +273,9 @@ export default function EarningsTableToolbar({
               }}
             />
 
-            {/* <IconButton onClick={popover.onOpen}>
+            <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
+            </IconButton>
           </Stack>
         )}
       </Stack>
