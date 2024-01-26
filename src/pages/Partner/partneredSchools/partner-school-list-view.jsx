@@ -203,7 +203,7 @@ export default function PartneredSchools() {
           open={partnerSchoolSingleViewDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Partnered Schools"
           links={[
