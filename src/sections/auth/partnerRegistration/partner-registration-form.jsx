@@ -275,14 +275,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
             />
           </Stack>
 
-          {/* <Stack spacing={1.5}>
-            <RHFTextField
-              label="Partner Code"
-              name="partner_code"
-              placeholder="Partner Code"
-              type="text"
-            />
-          </Stack> */}
           <Stack>
             <Typography variant="subtitle2" fontWeight="600">
               Address
@@ -320,7 +312,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
               options={optionCountry}
               autoHighlight
               getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
               onChange={handleAutocompleteChange}
               renderOption={(props, option) => (
                 <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -332,6 +323,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   {...params}
                   label="Country"
                   required
+                  name="country"
+                  value={selectedCountry}
                   onChange={handleTextFieldChange}
                   inputProps={{
                     ...params.inputProps,
@@ -360,6 +353,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                     {...params}
                     label="State"
                     required
+                    name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
                       ...params.inputProps,
@@ -376,7 +370,6 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 options={optionDistrict}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
                 onChange={handleAutocompleteChangeDistrict}
                 renderOption={(props, option) => (
                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -388,6 +381,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                     {...params}
                     label="District"
                     required
+                    name="address.district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
                       ...params.inputProps,
