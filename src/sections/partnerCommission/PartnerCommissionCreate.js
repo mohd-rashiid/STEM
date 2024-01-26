@@ -24,6 +24,8 @@ import {
   DialogContent,
 } from '@mui/material';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 // components
 import { getAllCountries } from 'src/server/api/country';
 import { clearEnquiryError } from 'src/server/store/enquiry';
@@ -50,6 +52,7 @@ export default function CreatePartnerCommissionDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const { role } = useGetRoles();
   // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
@@ -372,36 +375,38 @@ export default function CreatePartnerCommissionDialog({
     setType(event.target.value);
   };
   // console.log(isUpdate?.country?.name);
-  const renderSchoolDetails = (
-    <Stack spacing={3} sx={{ p: 1 }}>
-      <Stack>
-        <Autocomplete
-          id="country-select-demo"
-          sx={{ width: '100%' }}
-          options={optionCountry}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          defaultValue={defaultCountry}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          onChange={handleAutocompleteChange}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
-            </Box>
-          )}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Country"
-              onChange={handleTextFieldChange}
-              inputProps={{
-                ...params.inputProps,
-                autoComplete: 'new-password',
-              }}
-            />
-          )}
-        />
-      </Stack>
+  const renderCommissionForm = (
+    <Stack spacing={3} sx={{ p: 1, px: 0 }}>
+      {role === 'admin' && (
+        <Stack>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionCountry}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            defaultValue={defaultCountry}
+            isOptionEqualToValue={(option, value) => option.value === value.value}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Country"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
+      )}
       <Stack>
         <Autocomplete
           id="country-select-demo"
@@ -431,13 +436,19 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Stack spacing={1.5}>
-        <RHFTextField name="direct_commission" type="number" placeholder="Direct Commission" />
+        <RHFTextField
+          name="direct_commission"
+          label="Direct Commission"
+          type="number"
+          placeholder="Direct Commission"
+        />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField
           name="hierarchy_commission"
           type="number"
           placeholder="Hierarchy Commission"
+          label="Hierarchy Commission"
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
@@ -484,7 +495,7 @@ export default function CreatePartnerCommissionDialog({
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px' }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
-            {renderSchoolDetails}
+            {renderCommissionForm}
           </FormProvider>
         </DialogContent>
       </Dialog>

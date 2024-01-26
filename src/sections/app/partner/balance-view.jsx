@@ -28,9 +28,10 @@ export default function PartnerCheckInWidgets({
   // const theme = useTheme();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const { balanceChartData } = useSelector((state) => ({
+  const { balanceChartData, dashboardData } = useSelector((state) => ({
     loading: state.dashboard.loading,
     balanceChartData: state.dashboard.balanceChart,
+    dashboardData: state.dashboard.dashboardData,
   }));
   // console.log(balanceChartData);
   // const smUp = useResponsive('up', 'sm');
@@ -71,7 +72,8 @@ export default function PartnerCheckInWidgets({
 
     dispatch(getPartnerBalanceChartData(credentialsYear));
   }, [dispatch, enqueueSnackbar]);
-  const percentageIncrement = 25;
+
+  const percentageIncrement = dashboardData?.percentageIncrement;
 
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

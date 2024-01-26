@@ -37,9 +37,9 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { colors } from 'src/theme/colors';
 // components
 import { getAllCountry } from 'src/server/api/country';
+import { getAllPartner } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
-import { createPartner, getAllPartner } from 'src/server/api/partner';
 
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
@@ -245,6 +245,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     handleSubmit,
     control,
     formState: { errors },
+    watch,
     reset,
   } = useForm({
     defaultValues: {},
@@ -278,9 +279,12 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     };
 
     console.log(credentials.state);
-    dispatch(createPartner(credentials));
+    // dispatch(createPartner(credentials));
   };
-  // state
+
+  const { type } = watch();
+
+  // state1
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -289,7 +293,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       dispatch,
       countryId: selectedCountryId || partnerDetails?.country?._id,
     };
-    // console.log('Credentials:', credentials);
+
     dispatch(getAllState(credentials));
   }, [dispatch, partnerDetails?.country?._id, searchValueState, selectedCountryId]);
 
@@ -314,7 +318,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       dispatch,
       stateId: selectedState,
     };
-    // console.log('Credentials:', credentials);
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchValueDistrict, selectedState]);
 
@@ -380,7 +383,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                 activeStep={activeStep}
                 sx={{ background: '#fff', zIndex: 99, position: 'relative' }}
               >
-                {steps.map((label, index) => (
+                {steps?.map((label, index) => (
                   <Step key={label} completed={completed[index]}>
                     <StepButton color="inherit" onClick={handleStep(index)}>
                       {label}
@@ -411,72 +414,78 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
                             <MenuItem value="franchise">Franchise</MenuItem>
-                            <MenuItem value="country_head">Country Head</MenuItem>
+                            {role === 'admin' && (
+                              <MenuItem value="country_head">Country Head</MenuItem>
+                            )}
                             <MenuItem value="sub_head">Sub Head</MenuItem>
                           </Select>
                         )}
                       />
                     </FormControl>
                   </Stack>
-                  <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
-                    <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                      Select Partner Type
-                    </Typography>
-                    <ReactSelect
-                      onInputChange={handleEntersPartnerType}
-                      placeholder={partnerType}
-                      value={partnerType}
-                      options={optionPartnerType}
-                      classNamePrefix="select2-selection"
-                      onChange={(e) => handlerFinalValuePartnerType(e)}
-                      type="text"
-                      isLoading={loading}
-                      menuPortalTarget={document.body}
-                      styles={{
-                        container: (base) => ({
-                          ...base,
-                          width: '100%',
-                          marginLeft: '0px !important',
-                        }),
-                        valueContainer: (base) => ({ ...base, width: '100%' }),
-                        menuPortal: (base) => ({
-                          ...base,
-                          borderRadius: '4px',
-                          zIndex: 9999,
-                        }),
-                      }}
-                    />
-                  </Stack>
-                  <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
-                    <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                      Select Head Partner
-                    </Typography>
-                    <ReactSelect
-                      onInputChange={handleEntersPartner}
-                      placeholder={partner}
-                      value={partner}
-                      options={optionPartner}
-                      classNamePrefix="select2-selection"
-                      onChange={(e) => handlerFinalValuePartner(e)}
-                      type="text"
-                      isLoading={loading}
-                      menuPortalTarget={document.body}
-                      styles={{
-                        container: (base) => ({
-                          ...base,
-                          width: '100%',
-                          marginLeft: '0px !important',
-                        }),
-                        valueContainer: (base) => ({ ...base, width: '100%' }),
-                        menuPortal: (base) => ({
-                          ...base,
-                          // Set the width to 100%
-                          borderRadius: '4px',
-                          zIndex: 9999,
-                        }),
-                      }}
-                    />
-                  </Stack>
+                  {type === 'sub_head' && (
+                    <>
+                      <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                        <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
+                          Select Partner Type
+                        </Typography>
+                        <ReactSelect
+                          onInputChange={handleEntersPartnerType}
+                          placeholder={partnerType}
+                          value={partnerType}
+                          options={optionPartnerType}
+                          classNamePrefix="select2-selection"
+                          onChange={(e) => handlerFinalValuePartnerType(e)}
+                          type="text"
+                          isLoading={loading}
+                          menuPortalTarget={document.body}
+                          styles={{
+                            container: (base) => ({
+                              ...base,
+                              width: '100%',
+                              marginLeft: '0px !important',
+                            }),
+                            valueContainer: (base) => ({ ...base, width: '100%' }),
+                            menuPortal: (base) => ({
+                              ...base,
+                              borderRadius: '4px',
+                              zIndex: 9999,
+                            }),
+                          }}
+                        />
+                      </Stack>
+                      <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                        <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
+                          Select Head Partner
+                        </Typography>
+                        <ReactSelect
+                          onInputChange={handleEntersPartner}
+                          placeholder={partner}
+                          value={partner}
+                          options={optionPartner}
+                          classNamePrefix="select2-selection"
+                          onChange={(e) => handlerFinalValuePartner(e)}
+                          type="text"
+                          isLoading={loading}
+                          menuPortalTarget={document.body}
+                          styles={{
+                            container: (base) => ({
+                              ...base,
+                              width: '100%',
+                              marginLeft: '0px !important',
+                            }),
+                            valueContainer: (base) => ({ ...base, width: '100%' }),
+                            menuPortal: (base) => ({
+                              ...base,
+                              borderRadius: '4px',
+                              zIndex: 9999,
+                            }),
+                          }}
+                        />
+                      </Stack>
+                    </>
+                  )}
+
                   {role === 'super_admin' && (
                     <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
                       <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
@@ -501,7 +510,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           valueContainer: (base) => ({ ...base, width: '100%' }),
                           menuPortal: (base) => ({
                             ...base,
-                            // Set the width to 100%
                             borderRadius: '4px',
                             zIndex: 9999,
                           }),
@@ -509,7 +517,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       />
                     </Stack>
                   )}
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
+                  {/* <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
                     <TextField
                       name="partner_code"
                       label="Partner Code"
@@ -525,22 +533,20 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       size="small"
                       type="text "
                     />
-                  </Stack>
+                  </Stack> */}
                 </Stack>
 
                 <Stack className={`step ${activeStep === 1 ? 'active' : 'inactive'}`}>
                   <Stack direction="row">
                     <TextField
                       name="name"
-                      label="Name "
+                      required
+                      label="Name"
                       {...register('name', {
                         required: {
                           value: true,
                           message: 'name is required',
                         },
-                        // required: { value: false, message: 'Phone is required' },
-                        // maxLength: { value: 15, message: 'Phone number must be 15 characters' },
-                        // minLength: { value: 9, message: 'Phone number must be 9 characters' },
                       })}
                       error={!!errors.name}
                       helperText={errors?.name?.message}
@@ -552,12 +558,9 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                   <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                     <TextField
                       name="phone"
-                      label="Phone "
+                      label="Phone"
+                      required
                       {...register('phone', {
-                        // required: {
-                        //   value: false,
-                        //   message: 'phone is required',
-                        // },
                         required: { value: true, message: 'Phone is required' },
                         maxLength: { value: 15, message: 'Phone number must be 15 characters' },
                         minLength: { value: 9, message: 'Phone number must be 9 characters' },
@@ -571,6 +574,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                     <TextField
                       name="email"
                       label="Email"
+                      required
                       {...register('email', {
                         required: {
                           value: false,
@@ -607,6 +611,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                   <Stack spacing={2} direction="row">
                     <TextField
                       name="address.address_line1"
+                      required
                       label="Address Line1"
                       {...register('address.address_line1', {
                         required: {
@@ -668,7 +673,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                   <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                     <TextField
                       name="address.pincode"
-                      label="Pin-code"
+                      label="Pincode"
+                      required
                       {...register('address.pincode', {
                         required: {
                           value: false,
@@ -680,6 +686,23 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       helperText={errors?.pincode?.message}
                       size="small"
                       type="number"
+                    />
+                  </Stack>
+                  <Stack>
+                    <TextField
+                      name="country"
+                      required
+                      label="Country"
+                      error={!!errors.country}
+                      helperText={errors?.country?.message}
+                      sx={{ width: '100%', mb: 0.5, mt: 1.7 }}
+                      size="small"
+                      value={partnerDetails?.country?.name}
+                      type="text"
+                      disabled
+                      InputLabelProps={{
+                        shrink: true,
+                      }}
                     />
                   </Stack>
                   <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
@@ -699,6 +722,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                         <TextField
                           {...params}
                           label="State"
+                          required
                           onChange={handleTextFieldChangeState}
                           inputProps={{
                             ...params.inputProps,
@@ -725,6 +749,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       renderInput={(params) => (
                         <TextField
                           {...params}
+                          required
                           label="District"
                           onChange={handleTextFieldChangeDistrict}
                           inputProps={{
