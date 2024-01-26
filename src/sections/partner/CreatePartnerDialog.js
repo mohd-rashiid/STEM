@@ -167,6 +167,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     };
     dispatch(getAllCountry(credentials));
   }, [countrySearchText, dispatch]);
+
   // partner type
   function handlerFinalValuePartnerType(event) {
     setPartnerType(event.label);
@@ -193,6 +194,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       limit: '',
       sort: '',
     };
+
+    console.log('partnerTypeSearchText', partnerTypeSearchText);
 
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
