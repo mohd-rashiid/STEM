@@ -19,6 +19,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
+import { Link } from 'react-router-dom';
+
 import { deleteSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -170,7 +172,7 @@ export default function CourseTableRow({
           </TableCell>
 
           <TableCell align="left">
-            {/* <Link to={paths?.dashboard?.course_view(_id)}> */}
+            <Link to={paths?.dashboard?.course_view(_id)} style={{textDecoration:'none', color:'#212B36'}}>
             <Button
               variant="outlined"
               color="inherit"
@@ -179,7 +181,7 @@ export default function CourseTableRow({
             >
               Go to Course
             </Button>
-            {/* </Link> */}
+            </Link>
           </TableCell>
 
           {/* <TableCell>
