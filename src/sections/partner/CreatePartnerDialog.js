@@ -37,9 +37,9 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { colors } from 'src/theme/colors';
 // components
 import { getAllCountry } from 'src/server/api/country';
-import { getAllPartner } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import { createPartner, getAllPartner } from 'src/server/api/partner';
 
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
@@ -279,7 +279,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     };
 
     console.log(credentials.state);
-    // dispatch(createPartner(credentials));
+    dispatch(createPartner(credentials));
   };
 
   const { type } = watch();
