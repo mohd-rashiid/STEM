@@ -12,7 +12,6 @@ import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 // import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
-import FlightClassTwoToneIcon from '@mui/icons-material/FlightClassTwoTone';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -107,18 +106,19 @@ const partnerSideBarData = [
 
 const schoolSideBarData = [
   {
-    subheader: 'Dashboard',
+    // subheader: 'Dashboard',
     items: [
-      { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'School Details', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Classes ', path: paths.dashboard.class, icon: <FlightClassTwoToneIcon /> },
+      { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
+      { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking')},
+      { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order')},
+      { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce')},
     ],
   },
 
-  {
-    subheader: 'LMS',
-    items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
-  },
+  // {
+  //   subheader: 'LMS',
+  //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
+  // },
 ];
 
 export function useNavData() {

@@ -11,6 +11,7 @@ import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import { getUserProfile } from 'src/server/api/auth';
 import { getPartnerProfile } from 'src/server/api/partner';
+import { getSchoolUserProfile } from 'src/server/api/schoolUser';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -50,6 +51,10 @@ function Container({ children }) {
       dispatch(getUserProfile(credentials));
       if (role === 'partner' && successRole) {
         dispatch(getPartnerProfile(credentials));
+      }
+      // school user 
+      if (role === 'school_user' && successRole) {
+        dispatch(getSchoolUserProfile(credentials));
       }
     }
   }, [dispatch, enqueueSnackbar, role, router, successRole, token]);

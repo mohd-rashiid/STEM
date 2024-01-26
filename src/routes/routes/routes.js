@@ -7,8 +7,13 @@ import roleBg from 'src/assets/other/set-role1.jpg';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PartnerBg from 'src/assets/other/partnerBg.jpeg';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
+import SchoolProfile from 'src/pages/School/SchoolProfile';
 import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
 import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
+import LabModelView from 'src/pages/School/LabModel/labModelView';
+import SessionView from 'src/pages/School/SessionView/SessionView';
+import CourseListView from 'src/pages/School/course/CourseListView';
+import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 
 // const SplashScreen = lazy(() => import('src/components/loading-screen'));
 import { SplashScreen } from 'src/components/loading-screen';
@@ -64,7 +69,7 @@ const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
-const AdminPartnerList=lazy(() => import('src/pages/Admin/Partner/Partner'));
+const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const publicRoutes = [
   {
     element: (
@@ -339,20 +344,24 @@ const partnerRoutes = [
 // school user (school admin)
 const schoolUserRoutes = [
   {
-    path: 'school/update',
-    element: 'update my school details',
+    path: 'school-profile',
+    element: <SchoolProfile />,
   },
   {
     path: 'course',
-    element: 'all course of this school',
+    element: <CourseListView />,
   },
   {
     path: 'course/:id',
-    element: 'single view of this course like udemy',
+    element: <CourseSingleView />,
   },
   {
-    path: 'class',
-    element: 'class all list with table',
+    path: 'session/:id',
+    element: <SessionView />,
+  },
+  {
+    path: 'lab',
+    element: <LabModelView />,
   },
 ];
 

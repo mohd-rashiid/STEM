@@ -29,7 +29,6 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 // components
 import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
 import { paths } from 'src/routes/routes/paths';
@@ -52,6 +51,7 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { data: userType } = useGetEncryptLocalData('partnerType');
+  const { role } = useGetRoles();
 
   const { loading, partnersList, partnerTypesList, countryList } = useSelector((state) => ({
     loading: state.partner.loading,
@@ -93,7 +93,7 @@ export default function PartnerPage() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnersList?.total;
-  const { role } = useGetRoles();
+
   const TABLE_HEAD = [
     { _id: 'name', label: 'Name', alignRight: false },
     { _id: 'phone', label: 'Phone', alignRight: false },
@@ -408,73 +408,72 @@ export default function PartnerPage() {
           </Stack>
         </Stack>
 
-        <Scrollbar>
-          <TableContainer sx={{ minWidth: 800 }}>
-            <Table>
-              {loading && (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              )}
+        <TableContainer sx={{ minWidth: 800 }}>
+          <Table>
+            {loading && (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CircularProgress color="warning" />
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
 
-              {partnersList?.partners <= 0 ? (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography variant="h6" paragraph>
-                          No Partner yet!
-                        </Typography>
+            {partnersList?.partners <= 0 ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Typography variant="h6" paragraph>
+                        No Partner yet!
+                      </Typography>
 
-                        <Typography variant="body2">
-                          No results found &nbsp;
-                          <br /> Try checking for typos or using complete words.
-                        </Typography>
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              ) : (
-                <>
-                  <ListHead
-                    order={sortDirection}
-                    orderBy={sortBy}
-                    headLabel={TABLE_HEAD}
-                    rowCount={total}
-                    onRequestSort={handleRequestSort}
-                    numSelected={selectedStaffIds.length}
-                    onSelectAllClick={handleSelectAllClick}
-                  />
-                  <TableBody>
-                    {partnersList?.partners?.map((item) => {
-                      const { _id, name, type, head_partner, phone, partner_type } = item;
-                      const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
-                      return (
-                        <TableRow
-                          hover
-                          key={`${_id}-staff-table`}
-                          tabIndex={-1}
-                          role="checkbox"
-                          selected={selectedStaff}
-                        >
-                          {/* <TableCell padding="checkbox">
+                      <Typography variant="body2">
+                        No results found &nbsp;
+                        <br /> Try checking for typos or using complete words.
+                      </Typography>
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <>
+                <ListHead
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedStaffIds.length}
+                  onSelectAllClick={handleSelectAllClick}
+                />
+                <TableBody>
+                  {partnersList?.partners?.map((item) => {
+                    const { _id, name, type, head_partner, phone, partner_type } = item;
+                    const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    return (
+                      <TableRow
+                        hover
+                        key={`${_id}-staff-table`}
+                        tabIndex={-1}
+                        role="checkbox"
+                        selected={selectedStaff}
+                      >
+                        {/* <TableCell padding="checkbox">
                               <Checkbox checked={selectedStaff} onChange={(event) => handleClick(event, _id)} />
                             </TableCell> */}
-                          {/* 
+                        {/* 
                           <TableCell align="left">
                             <Typography
                               variant="overline"
@@ -485,87 +484,84 @@ export default function PartnerPage() {
                               {key + 1}
                             </Typography>
                           </TableCell> */}
-                          {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>  */}
+                        {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>  */}
 
-                          <TableCell align="left">
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              spacing={2}
-                              sx={{ cursor: 'pointer' }}
-                              onClick={() => handleEditClick(_id)}
-                            >
-                              {name}
-                            </Stack>
-                          </TableCell>
-                          <TableCell align="left">{phone}</TableCell>
-                          <TableCell align="left">
-                            <Chip
-                              color="default"
-                              variant="outlined"
-                              size="small"
-                              label={type?.replace('_', ' ')}
-                              sx={{
-                                textTransform: 'capitalize',
-                              }}
-                            />
-                          </TableCell>
-                          <TableCell align="left">
-                            {partner_type?.title ? (
-                              <Chip label={partner_type?.title} color="warning" size="small" />
-                            ) : (
-                              '---'
-                            )}
-                          </TableCell>
-                          <TableCell align="left">{head_partner?.name}</TableCell>
+                        <TableCell align="left">
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            spacing={2}
+                            sx={{ cursor: 'pointer' }}
+                            onClick={() => handleEditClick(_id)}
+                          >
+                            {name}
+                          </Stack>
+                        </TableCell>
+                        <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left">
+                          <Chip
+                            color="default"
+                            variant="outlined"
+                            size="small"
+                            label={type?.replace('_', ' ')}
+                            sx={{
+                              textTransform: 'capitalize',
+                            }}
+                          />
+                        </TableCell>
+                        <TableCell align="left">
+                          {partner_type?.title ? (
+                            <Chip label={partner_type?.title} color="warning" size="small" />
+                          ) : (
+                            '---'
+                          )}
+                        </TableCell>
+                        <TableCell align="left">{head_partner?.name}</TableCell>
 
-                          <TableCell align="right">
-                            {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
+                        <TableCell align="right">
+                          {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />
                             </IconButton> */}
-                            <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton
-                                size="large"
-                                color="inherit"
-                                onClick={() => handleEditClick(_id)}
-                              >
-                                <VisibilityIcon titleAccess="View Deatils" />
-                              </IconButton>
-                              <IconButton
-                                size="large"
-                                color="error"
-                                onClick={() => handleDeleteClick(item?._id, item?.name)}
-                              >
-                                <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                          <Stack direction="row" alignItems="center" justifyContent="end">
+                            <IconButton
+                              size="large"
+                              color="inherit"
+                              onClick={() => handleEditClick(_id)}
+                            >
+                              <VisibilityIcon titleAccess="View Deatils" />
+                            </IconButton>
+                            <IconButton
+                              size="large"
+                              color="error"
+                              onClick={() => handleDeleteClick(item?._id, item?.name)}
+                            >
+                              <Iconify icon="eva:trash-2-outline" />
+                            </IconButton>
+                          </Stack>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
-                </>
-              )}
-            </Table>
-          </TableContainer>
-        </Scrollbar>
+                    );
+                  })}
+                  {emptyRows > 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </>
+            )}
+          </Table>
+        </TableContainer>
 
-        {total > 0 && (
-          <TablePagination
-            rowsPerPageOptions={[1, 5, 10, 25]}
-            component="div"
-            count={total}
-            rowsPerPage={limit}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        )}
+        <TablePagination
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          component="div"
+          count={total}
+          rowsPerPage={limit}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+        />
       </Card>
 
       <Popover

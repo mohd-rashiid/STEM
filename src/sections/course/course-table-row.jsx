@@ -1,18 +1,15 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-// import { useNavigate } from 'react-router';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-// import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
+import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
-import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
-import { Stack, CircularProgress } from '@mui/material';
 
 import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -22,16 +19,18 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteSale } from 'src/server/api/sale';
-import noImage from 'src/assets/other/noImage.png';
+import { Link } from 'react-router-dom';
 
+import { deleteSale } from 'src/server/api/sale';
+
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableRow({
+export default function CourseTableRow({
   row,
   selected,
   onSelectRow,
@@ -41,8 +40,16 @@ export default function EarningTableRow({
   loading,
   colSpan,
 }) {
-  const { title, images, _id } = row;
-  // const navigate = useNavigate();
+  const {
+    title,
+    school_class,
+    school_division,
+    percentage,
+    startedDate,
+    completedDate,
+    is_completed,
+    _id,
+  } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -111,33 +118,6 @@ export default function EarningTableRow({
             />
           </TableCell> */}
           <TableCell>
-            <Stack sx={{ width: '50px', height: '50px' }}>
-              {images.length > 0 ? (
-                <img
-                  src={images[0].url}
-                  alt={images[0].alt}
-                  style={{
-                    width: '50px',
-                    height: '50px',
-                    objectFit: 'cover',
-                    borderRadius: '8px',
-                  }}
-                />
-              ) : (
-                <img
-                  style={{
-                    width: '50px',
-                    height: '50px',
-                    objectFit: 'cover',
-                    borderRadius: '8px',
-                  }}
-                  src={noImage} // Replace with the path to your default image
-                  alt="default img"
-                />
-              )}
-            </Stack>
-          </TableCell>
-          <TableCell>
             <ListItemText
               primary={title}
               // secondary={total_price}
@@ -149,36 +129,10 @@ export default function EarningTableRow({
               }}
             />
           </TableCell>
-          {/* <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
-                'default'
-              }
-            >
-              {sale_status}
-            </Label>
-          </TableCell> */}
-          {/* <TableCell>
+          <TableCell>
             <ListItemText
-              primary={description}
+              primary={school_class?.title}
               // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: false }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell> */}
-
-          {/* <TableCell>
-            <ListItemText
-              primary={fDate(updatedAt)}
-              secondary={fTime(updatedAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -186,31 +140,67 @@ export default function EarningTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell> */}
-          {role === 'partner' && (
-            <>
-              <TableCell>
-                <Iconify
-                  icon="solar:eye-bold"
-                  // onClick={() => handleEditClick(row)}
-                  sx={{ cursor: 'pointer' }}
-                />
-              </TableCell>
-              <TableCell>
-                {/* <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}> */}
-                <Button
-                  variant="outlined"
-                  color="inherit"
-                  size="small"
-                  startIcon={<ShareIcon icon="eva:arrow-ios-forward-fill" />}
-                  style={{ whiteSpace: 'nowrap', border: 'none', '&:hover': { border: 'none' } }}
-                >
-                  Share
-                </Button>
-                {/* </CopyToClipboard> */}
-              </TableCell>
-            </>
-          )}
+          </TableCell>
+          <TableCell>
+            <ListItemText
+              primary={school_division?.title}
+              // secondary={total_price}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+          <TableCell>
+            <ListItemText
+              primary={school_division?.title}
+              // secondary={total_price}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+          <TableCell>
+            <Label variant="soft" color={is_completed ? 'success' : 'warning'}>
+              {is_completed ? 'Completed' : 'Ongoing'}
+            </Label>
+          </TableCell>
+
+          <TableCell align="left">
+            <Link to={paths?.dashboard?.course_view(_id)} style={{textDecoration:'none', color:'#212B36'}}>
+            <Button
+              variant="outlined"
+              color="inherit"
+              size="small"
+              sx={{ whiteSpace: 'nowrap', borderRadius:'50px', px:2 }}
+            >
+              Go to Course
+            </Button>
+            </Link>
+          </TableCell>
+
+          {/* <TableCell>
+            <ListItemText
+              primary={fDate(startedDate)}
+              secondary={fTime(startedDate)}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+          <TableCell align="right" sx={{ px: 1 }}>
+            <Link to={paths?.dashboard?.course_view(_id)}>
+            <Button>View</Button>
+            </Link>
+            </TableCell>
           {/* <TableCell>
             <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
               <Button
@@ -224,7 +214,6 @@ export default function EarningTableRow({
               </Button>
             </CopyToClipboard>
           </TableCell> */}
-
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
               <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
@@ -243,10 +232,10 @@ export default function EarningTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
@@ -292,7 +281,7 @@ export default function EarningTableRow({
   );
 }
 
-EarningTableRow.propTypes = {
+CourseTableRow.propTypes = {
   onDeleteRow: PropTypes.func,
   onEditRow: PropTypes.func,
   onSelectRow: PropTypes.func,

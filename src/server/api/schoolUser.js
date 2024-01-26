@@ -124,3 +124,20 @@ export const deleteSchoolUser = createAsyncThunk(
     }
   }
 );
+
+export const getSchoolUserProfile = createAsyncThunk('school-user', async ({ dispatch }) => {
+  try {
+    // const URL = `/school-user`;
+
+    // const URL_DROPDOWN = `/school-user/admin/all`;
+
+    const response = await get('/school-user');
+    if (response) {
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});

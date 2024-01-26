@@ -33,6 +33,8 @@ export const paths = {
   // DASHBOARD
   dashboard: {
     root: ROOTS.DASHBOARD,
+    onBoarding: '/on-boarding',
+
     profile: `${ROOTS.DASHBOARD}/profile`,
 
     country: `${ROOTS.DASHBOARD}/country`,
@@ -58,6 +60,11 @@ export const paths = {
     partner_commission: `${ROOTS.DASHBOARD}/partner-commission`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
+    school_profile: `${ROOTS.DASHBOARD}/school-profile`,
+    course: `${ROOTS.DASHBOARD}/course`,
+    course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
+    session_view: (id) => `${ROOTS.DASHBOARD}/session/${id}`,
+    lab: `${ROOTS.DASHBOARD}/lab`,
     school_user_update: `${ROOTS.DASHBOARD}/school/update`,
 
     class: `${ROOTS.DASHBOARD}/class`,
@@ -65,9 +72,6 @@ export const paths = {
     students: `${ROOTS.DASHBOARD}/students`,
     certificates: `${ROOTS.DASHBOARD}/certificates`,
     course_orders: `${ROOTS.DASHBOARD}/course-orders`,
-
-    course: `${ROOTS.DASHBOARD}/course`,
-    course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
 
     kit: `${ROOTS.DASHBOARD}/kit`,
 

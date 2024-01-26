@@ -6,6 +6,7 @@ import {
   getAllSchoolUser,
   deleteSchoolUser,
   getSchoolUserDetails,
+  getSchoolUserProfile,
   updateSchoolUserDetails,
 } from '../api/schoolUser';
 
@@ -18,6 +19,7 @@ export const schoolUserSlice = createSlice({
     schoolUser: {},
     staffDropList: [],
     schoolUserDetails: {},
+    schoolUserProfile: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -107,6 +109,20 @@ export const schoolUserSlice = createSlice({
       state.error = {};
     },
     [deleteSchoolUser.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get schoolUser Profile
+    [getSchoolUserProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolUserProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolUserProfile = action.payload;
+      state.error = {};
+    },
+    [getSchoolUserProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

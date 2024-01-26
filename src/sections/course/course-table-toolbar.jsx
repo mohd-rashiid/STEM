@@ -18,7 +18,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function CourseTableToolbar({
   filters,
   onFilters,
   //
@@ -44,7 +44,6 @@ export default function EarningsTableToolbar({
   // console.log(onFilters);
   const { schoolList } = useSelector((state) => ({
     loading: state.school.loading,
-
     schoolList: state.school.school,
   }));
   console.log(schoolList);
@@ -131,7 +130,6 @@ export default function EarningsTableToolbar({
             options={optionSchool}
             autoHighlight
             getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedSchool(newValue?.value || '')}
             onChange={handleAutocompleteChange}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -159,30 +157,16 @@ export default function EarningsTableToolbar({
         >
           <InputLabel>Status</InputLabel>
 
-          <Select
-            multiple
-            value={[1, 2, 3]}
-            // onChange={handleFilterService}
-            input={<OutlinedInput label="Service" />}
-            renderValue={(selected) => selected.map((value) => value).join(', ')}
-            sx={{ textTransform: 'capitalize' }}
-          >
-            {[1, 2, 3].map((option) => (
-              <MenuItem key={option} value={option}>
-                <Checkbox disableRipple size="small" checked={filters.includes(option)} />
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-          </FormControl> */}
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
+        <Stack lg={3}>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: 300 }}
+            options={optionSchool}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
               </MenuItem>
             ))}
@@ -263,7 +247,7 @@ export default function EarningsTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search For a item."
+              placeholder="Search For a course"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -317,7 +301,7 @@ export default function EarningsTableToolbar({
   );
 }
 
-EarningsTableToolbar.propTypes = {
+CourseTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   // dateFilter: PropTypes.object,

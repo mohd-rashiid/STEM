@@ -47,10 +47,11 @@ export default function ConfirmRoleView({ minimal }) {
   const dispatch = useDispatch();
   const { role: selectedRole } = useGetRoles();
 
-  const { error, loading, account } = useSelector((state) => ({
+  const { error, loading, account,schoolUserProfile } = useSelector((state) => ({
     error: state.auth.error,
     loading: state.auth.loginLoading,
     account: state.auth.user,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));
 
   const [currentRole, setCurrentRole] = useState();
@@ -76,8 +77,15 @@ export default function ConfirmRoleView({ minimal }) {
       dispatch(activeSnack({ type: 'error', message: 'Please select any role to continue' }));
     } else {
       // eslint-disable-next-line react-hooks/rules-of-hooks
-      useSetRole(currentRole);
-      navigate(paths.dashboard.root);
+      useSetRole(currentRole); // neverdelete
+      console.log(schoolUserProfile?.is_on_boarding); 
+      if (schoolUserProfile?._id && currentRole === 'school_user' && !schoolUserProfile?.is_on_boarding){
+        navigate(paths.dashboard.onBoarding)
+      } else if(currentRole === 'partner'){
+        navigate(paths.dashboard.root)
+      }else{
+        navigate(paths.dashboard.root)
+      }
     }
   };
 

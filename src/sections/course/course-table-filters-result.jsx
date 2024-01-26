@@ -20,6 +20,7 @@ export default function CourseTableFiltersResult({
   results,
   ...other
 }) {
+
   const handleRemoveStatus = (type) => {
     onFilters(type);
   };
@@ -104,8 +105,8 @@ export default function CourseTableFiltersResult({
         >
           Clear
         </Button>
-      </Stack>
-    </Stack>
+      </Stack >
+    </Stack >
   );
 }
 

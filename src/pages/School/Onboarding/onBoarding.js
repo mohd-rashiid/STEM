@@ -1,0 +1,244 @@
+import * as React from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import Box from '@mui/material/Box';
+import { styled } from '@mui/styles';
+import Button from '@mui/material/Button';
+import { Stack, Container } from '@mui/material';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+
+import { getAllSessions } from 'src/server/api/session';
+import { getAllLabModel } from 'src/server/api/labModel';
+import { updateSchoolDetails } from 'src/server/api/school';
+import { getClasses, createClass } from 'src/server/api/Class';
+import { getAllSchoolClass } from 'src/server/api/schoolClass';
+import { getSchoolUserProfile } from 'src/server/api/schoolUser';
+import { createSchoolCourse } from 'src/server/api/schoolCourse';
+import { createSchoolDivision } from 'src/server/api/schoolDivision';
+
+import Logo from 'src/components/logo';
+import OnBoardingStepper from 'src/components/stepper/stepper';
+
+import OnBoardingContent from 'src/sections/app/school/OnBoardingContent';
+
+const steps = ['Lab Model ', 'Session', 'Classes', 'Division', 'Finish'];
+
+export default function OnBoarding() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const { labModel, schoolUserProfile, classes, schoolClassList, sessions } = useSelector(
+    (state) => ({
+      labModel: state.labModel.labModel,
+      schoolUserProfile: state.schoolUser.schoolUserProfile,
+      classes: state.class.classes,
+      schoolClassList: state.schoolClass.schoolClass,
+      sessions: state.session.sessions,
+    })
+  );
+
+  const schoolId = schoolUserProfile?.school?._id;
+  const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
+  const [selectedSession, setSelectedSession] = useState({ count: '', id: '' });
+  const [selectedClasses, setSelectedClasses] = useState([]);
+  const [schoolClassDivisions, setSchoolClassDivisions] = useState([]);
+  const [activeStep, setActiveStep] = React.useState(0);
+  const [completed, setCompleted] = React.useState({});
+
+  const totalSteps = () => steps.length;
+
+  const completedSteps = () => Object.keys(completed).length;
+
+  const isLastStep = () => activeStep === totalSteps() - 1;
+
+  const allStepsCompleted = () => completedSteps() === totalSteps();
+
+  const handleNext = () => {
+    const newActiveStep =
+      isLastStep() && !allStepsCompleted()
+        ? steps.findIndex((step, i) => !(i in completed))
+        : activeStep + 1;
+    setActiveStep(newActiveStep);
+    const newCompleted = completed;
+    newCompleted[activeStep] = true;
+    setCompleted(newCompleted);
+
+    if (activeStep === 0 && selectedLabModel?.id) {
+      const schoolCrud = {
+        state: {
+          lab_model: selectedLabModel?.id,
+        },
+        schoolId: schoolUserProfile?.school?._id,
+        dispatch,
+        navigate,
+      };
+      dispatch(updateSchoolDetails(schoolCrud));
+    }
+
+    if (activeStep === 2 && selectedClasses?.length > 0) {
+      const schoolCrud = {
+        state: {
+          school_classes: selectedClasses,
+        },
+        dispatch,
+      };
+      dispatch(createClass(schoolCrud));
+    }
+
+    if (activeStep === 3 && schoolClassDivisions?.length > 0) {
+      const schoolCrud = {
+        state: {
+          school_divisions: schoolClassDivisions,
+        },
+        dispatch,
+      };
+      dispatch(createSchoolDivision(schoolCrud));
+    }
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    setCompleted({});
+  };
+
+  useEffect(() => {
+    dispatch(getSchoolUserProfile({ dispatch }));
+  }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      school: '',
+      dispatch,
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (activeStep === 1) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        dispatch,
+      };
+      dispatch(getAllSessions(credentials));
+    }
+  }, [activeStep, dispatch]);
+
+  useEffect(() => {
+    if (activeStep === 2) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 20,
+        labModel: selectedLabModel?.id,
+        session: selectedSession?.id,
+        dispatch,
+      };
+      dispatch(getClasses(credentials));
+    }
+  }, [activeStep, dispatch, selectedLabModel, selectedSession]);
+
+  useEffect(() => {
+    if (activeStep === 3) {
+      const credentials = {
+        page: 1,
+        search: '',
+        dispatch,
+        limit: 10,
+      };
+      dispatch(getAllSchoolClass(credentials));
+    }
+  }, [activeStep, dispatch]);
+
+  const { handleSubmit } = useForm({
+    defaultValues: {},
+  });
+
+  const onSubmit = async (formData, e) => {
+    e?.preventDefault();
+    dispatch(createSchoolCourse({ dispatch, navigate }));
+  };
+
+  const CustomNextButton = styled(Button)((props) => ({
+    // eslint-disable-next-line react/prop-types
+    backgroundColor: props.disabled ? '#9C9C9C' : '#007867',
+    color: 'white',
+    borderRadius: '50px',
+    paddingLeft: '20px',
+    '&:hover': {
+      background: '#00A76F',
+      color: 'white',
+    },
+  }));
+
+  const onBoardingData = {
+    activeStep,
+    setSelectedLabModel,
+    selectedLabModel,
+    setSelectedClasses,
+    selectedClasses,
+    setSchoolClassDivisions,
+    schoolClassDivisions,
+    setSelectedSession,
+    selectedSession,
+    labModel,
+    classes,
+    schoolClassList,
+    sessions,
+    schoolId,
+  };
+
+  return (
+    <Container maxWidth="xl">
+      <Stack ml={5} my="20px">
+        <Logo />
+      </Stack>
+      <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
+        <Box sx={{ width: '100%' }} mt={5}>
+          <OnBoardingStepper activeStep={activeStep} steps={steps} />
+          <div>
+            <OnBoardingContent onBoardingData={onBoardingData} />
+            <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+              {activeStep !== 0 && (
+                <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
+                  <KeyboardArrowLeftIcon fontSize="medium" />
+                  Previous
+                </Button>
+              )}
+              <Box sx={{ flex: '1 1 auto' }} />
+              {activeStep !== 4 && (
+                <CustomNextButton
+                  className="next-button"
+                  onClick={handleNext}
+                  disabled={
+                    (activeStep === 0 && !selectedLabModel?.id) ||
+                    (activeStep === 1 && !selectedSession?.id) ||
+                    (activeStep === 2 && selectedClasses?.length <= 0) ||
+                    (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
+                    activeStep === 4
+                  }
+                >
+                  Next
+                  <ChevronRightIcon />
+                </CustomNextButton>
+              )}
+              {activeStep === 4 && (
+                <CustomNextButton type="submit" sx={{ mr: 1 }}>
+                  Finish Setup
+                </CustomNextButton>
+              )}
+            </Box>
+          </div>
+        </Box>
+      </form>
+    </Container>
+  );
+}

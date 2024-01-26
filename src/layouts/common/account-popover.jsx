@@ -13,7 +13,6 @@ import { Chip, Tooltip } from '@mui/material';
 import { orange } from '@mui/material/colors';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import VerifiedIcon from '@mui/icons-material/Verified';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -129,8 +128,7 @@ export default function AccountPopover({ changeTheme }) {
             {account?.name}
           </Typography>
           <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-            {userType?.replace('_', ' ')},{' '}
-            {userType === 'country_head' ? partnerProfile?.country?.name : ''}
+            {userType?.replace('_', ' ')}, {userType === 'country_head' ? partnerProfile?.country?.name : ""}
           </Typography>
         </Stack>
       )}
@@ -162,7 +160,7 @@ export default function AccountPopover({ changeTheme }) {
               label="Guest"
             />
           )}
-          {account?.is_verified && (
+          {/* {account?.is_verified && (
             <Chip
               sx={{ position: 'absolute', top: 10, right: 10, fontSize: '12px' }}
               size="small"
@@ -170,7 +168,7 @@ export default function AccountPopover({ changeTheme }) {
               label="Verified"
               icon={<VerifiedIcon fontSize="small" />}
             />
-          )}
+          )} */}
         </Stack>
 
         <Divider sx={{ borderStyle: 'dashed' }} />

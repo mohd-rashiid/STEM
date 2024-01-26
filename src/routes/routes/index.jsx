@@ -6,6 +6,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
 import AccountView from 'src/pages/Common/Auth/profile';
+import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
 import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
 import DashboardPartnerApp from 'src/pages/Common/Dashboard/DashboardPartnerApp';
@@ -36,6 +37,20 @@ export default function Router() {
 
   const mainRouteContainer = [
     {
+      path: '/on-boarding',
+      element: (
+        <AuthGuard>
+           {/* // new layout */}
+          {/* <DashboardLayout > */}
+            <Suspense fallback={<LoadingScreen />}>
+              <OnBoarding />
+            </Suspense>
+          {/* </DashboardLayout> */}
+        </AuthGuard>
+      ),
+    },
+    {
+
       path: '/dashboard',
       element: (
         <AuthGuard>
@@ -55,8 +70,9 @@ export default function Router() {
         { path: '404', element: <Page404 /> },
         { path: '*', element: <Navigate to="/dashboard/404" /> },
       ],
-    },
 
+    },
+ 
     // handle notfound routes
     {
       path: '/',
