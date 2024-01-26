@@ -245,6 +245,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     })),
   ];
 
+  console.log(partnerDetails);
+
   const basicDetails = (
     <>
       {mdUp && (
@@ -264,9 +266,9 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack>
-              {partnerDetails?.partner_type !== null ? (
+              {partnerDetails?.partner_type !== null || partnerDetails?.partner_type !== undefined ? (
                 <Autocomplete
-                  id="country-select-demo"
+                  id="partner-type-select-demo"
                   sx={{ width: '100%' }}
                   options={optionPartnerType}
                   autoHighlight
@@ -292,7 +294,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 />
               ) : (
                 <Autocomplete
-                  id="country-select-demo"
+                  id="partner-select-demo"
                   sx={{ width: '100%' }}
                   options={optionPartnerType}
                   autoHighlight
