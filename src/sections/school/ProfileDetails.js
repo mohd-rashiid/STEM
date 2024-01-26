@@ -160,16 +160,16 @@ export default function ProfileDetails({ info }) {
     <Grid container spacing={3}>
       <Grid xs={12} md={4}>
         <Stack spacing={3}>
-          {renderFollows}
+          {renderContact}
 
-          {labModel}
+          {renderSocials}
         </Stack>
       </Grid>
       <Grid xs={12} md={4}>
         <Stack spacing={3}>
-          {renderContact}
+          {renderFollows}
 
-          {renderSocials}
+          {labModel}
         </Stack>
       </Grid>
       <Grid xs={12} md={4}>

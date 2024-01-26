@@ -101,9 +101,9 @@ const schoolSideBarData = [
     subheader: 'Dashboard',
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'School Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking')},
-      { title: 'My Course', path: paths.dashboard.course, icon: icon('ic_order')},
-      { title: 'Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce')},
+      { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking')},
+      { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order')},
+      { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce')},
     ],
   },
 

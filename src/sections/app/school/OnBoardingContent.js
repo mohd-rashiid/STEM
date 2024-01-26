@@ -62,6 +62,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         {
           school: schoolId,
           class: classDetails?._id,
+          course: classDetails?.course?._id,
           title: classDetails?.title,
           description: classDetails?.description,
         },

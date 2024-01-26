@@ -15,7 +15,7 @@ export default function SchoolProfile() {
       <MetaHelmet title="sale-item-update" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading="School Profile"
+          heading="Profile"
           links={[
             {
               name: 'Dashboard',
@@ -23,7 +23,7 @@ export default function SchoolProfile() {
             },
 
             {
-              name: 'School Profile',
+              name: 'Profile',
             },
           ]}
           action="" // add create button here

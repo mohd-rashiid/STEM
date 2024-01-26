@@ -22,8 +22,12 @@ import LoginSchool from 'src/assets/other/LoginSchool.png';
 import SchoolProfile from 'src/pages/School/SchoolProfile';
 import RegisterLayout from 'src/layouts/auth/registorLayout';
 import LoginPartner from 'src/assets/other/LoginPartner.png';
+import LabModelView from 'src/pages/School/LabModel/labModelView';
+import SessionView from 'src/pages/School/SessionView/SessionView';
+import CourseListView from 'src/pages/School/course/CourseListView';
 import AuthModernCompactLayout from 'src/layouts/auth/modern-compact';
 import PartnerSaleListView from 'src/pages/Partner/sale/SaleListView';
+import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import PartneredSchools from 'src/pages/Partner/partneredSchools/School-list-view';
 import PartnerTypePartnerView from 'src/pages/Partner/partnerType/PartnerTypePage';
 import PartneredSchoolsDetailsPage from 'src/pages/Partner/partneredSchools/partnerSchoolView';
@@ -306,11 +310,19 @@ const schoolUserRoutes = [
   },
   {
     path: 'course',
-    element: 'My Course!!!',
+    element: <CourseListView />,
+  },
+  {
+    path: 'course/:id',
+    element: <CourseSingleView />,
+  },
+  {
+    path: 'session/:id',
+    element: <SessionView />,
   },
   {
     path: 'lab',
-    element: 'Lab Details!!!',
+    element: <LabModelView />,
   },
 ];
 

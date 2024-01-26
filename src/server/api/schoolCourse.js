@@ -28,24 +28,18 @@ export const createSchoolCourse = createAsyncThunk(
 
 export const getAllSchoolCourse = createAsyncThunk(
   'school-course/list',
-  async ({ page, search, dispatch, limit, partner, lab_model }) => {
+  async ({ page, search, limit, schoolClass, schoolClassDivision, dispatch }) => {
     try {
-      const URL = `/school-course/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
+      const URL = `/school-course/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+        limit ?? 10
+      }&school_class=${schoolClass ?? ''}&school_division=${schoolClassDivision || ''}`;
 
       const URL_DROPDOWN = `/school-course/admin/all`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);
       if (response) {
-        return {
-          // response,
-          // eslint-disable-next-line no-undef
-          schoolCourses: response?.schoolCourses,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

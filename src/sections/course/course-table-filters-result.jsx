@@ -12,7 +12,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableFiltersResult({
+export default function CourseTableFiltersResult({
   filters,
   onFilters,
   //
@@ -21,31 +21,10 @@ export default function EarningTableFiltersResult({
   results,
   ...other
 }) {
-  const handleRemoveKeyword = useCallback(() => {
-    onFilters('name', '');
-  }, [onFilters]);
-
-  const handleRemoveService = useCallback(
-    (inputValue) => {
-      const newValue = filters.service.filter((item) => item !== inputValue);
-
-      onFilters('service', newValue);
-    },
-    [filters.service, onFilters]
-  );
 
   const handleRemoveStatus = useCallback(() => {
     onFilters('status', 'all');
   }, [onFilters]);
-
-  const handleRemoveDate = useCallback(() => {
-    onFilters('startDate', null);
-    onFilters('endDate', null);
-  }, [onFilters]);
-
-  console.log(filters);
-
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
 
   return (
     <Stack spacing={1.5} {...other}>
@@ -60,6 +39,7 @@ export default function EarningTableFiltersResult({
         {filters?.map((chip, key) => (
           <>
             {chip.title === 'Status' && chip.value === 'all' ? (
+              // eslint-disable-next-line react/jsx-no-useless-fragment
               <></>
             ) : (
               <>
@@ -132,7 +112,7 @@ export default function EarningTableFiltersResult({
   );
 }
 
-EarningTableFiltersResult.propTypes = {
+CourseTableFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,
@@ -174,7 +154,7 @@ Block.propTypes = {
   sx: PropTypes.object,
 };
 
-// <EarningTableFiltersResult
+// <CourseTableFiltersResult
 // filters={[
 //   {
 //     title: 'Status',

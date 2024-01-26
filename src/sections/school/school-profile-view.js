@@ -9,6 +9,7 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
 import { _userAbout } from 'src/_mock';
+import schoolImage from 'src/assets/labModel/school.png';
 
 import Iconify from 'src/components/iconify';
 
@@ -64,7 +65,7 @@ export default function SchoolProfileView() {
           role={_userAbout.role}
           name={user?.displayName}
           avatarUrl={user?.photoURL}
-          coverUrl={_userAbout.coverUrl}
+          coverUrl={schoolImage}
         />
         <Tabs
           value={currentTab}
