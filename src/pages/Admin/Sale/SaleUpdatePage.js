@@ -633,8 +633,6 @@ export default function SaleDetailsPage() {
                                 borderRadius: '10px',
                                 color: 'white',
                               }}
-
-                              // badgeContent={}
                             >
                               <Typography
                                 sx={{ width: '100%', padding: '5px 20px', fontSize: '12px' }}

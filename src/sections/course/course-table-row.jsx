@@ -65,6 +65,7 @@ export default function CourseTableRow({
       query: { state: id }, // Using query for state information
     });
   };
+
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
   //     dispatch,
@@ -72,6 +73,7 @@ export default function CourseTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
+
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
@@ -117,7 +119,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -129,7 +130,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={school_class?.title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -141,7 +141,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={school_division?.title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -150,10 +149,10 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
+
           <TableCell>
             <ListItemText
               primary={school_division?.title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -162,6 +161,7 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
+
           <TableCell>
             <Label variant="soft" color={is_completed ? 'success' : 'warning'}>
               {is_completed ? 'Completed' : 'Ongoing'}

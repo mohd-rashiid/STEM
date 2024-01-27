@@ -15,7 +15,6 @@ import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 
-// const SplashScreen = lazy(() => import('src/components/loading-screen'));
 import { SplashScreen } from 'src/components/loading-screen';
 
 const PartnerCommissionAdmin = lazy(

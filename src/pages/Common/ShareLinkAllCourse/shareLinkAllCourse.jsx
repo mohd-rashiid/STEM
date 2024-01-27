@@ -27,6 +27,7 @@ export default function ShareLinkAllCourse() {
   const location = useLocation();
   const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
+
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
