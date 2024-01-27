@@ -7,9 +7,9 @@ import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
+import { Typography, LinearProgress, CircularProgress } from '@mui/material';
 
 import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -40,13 +40,7 @@ export default function CourseTableRow({
   loading,
   colSpan,
 }) {
-  const {
-    title,
-    school_class,
-    school_division,
-    is_completed,
-    _id,
-  } = row;
+  const { title, school_class, school_division, is_completed, _id, completion_percentage } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -89,6 +83,31 @@ export default function CourseTableRow({
   //   console.log('Link copied to clipboard');
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
+
+  const handleColor = (value) => {
+    if (value >= 80) {
+      return 'success';
+    }
+    if (value >= 60) {
+      return 'warning';
+    }
+    if (value >= 40) {
+      return 'info';
+    }
+    return 'error';
+    // switch (value) {
+    //   case (value>=80):
+    //     return 'success'
+    //     case (value>=60):
+    //       return 'warning'
+    //       case (value>=40):
+    //       return 'info'
+    //   default:
+    //     return 'danger'
+    // }
+  };
+
+  console.log(handleColor(0));
   return (
     <>
       {loading ? (
@@ -151,16 +170,15 @@ export default function CourseTableRow({
             />
           </TableCell>
           <TableCell>
-            <ListItemText
-              primary={school_division?.title}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
+            <LinearProgress
+              variant="determinate"
+              value={completion_percentage}
+              color={handleColor(completion_percentage) || 'error'}
+              sx={{ height: 8 }}
             />
+            <Typography pt={1} variant="body2">
+              {completion_percentage}% completed
+            </Typography>
           </TableCell>
           <TableCell>
             <Label variant="soft" color={is_completed ? 'success' : 'warning'}>
@@ -169,7 +187,10 @@ export default function CourseTableRow({
           </TableCell>
 
           <TableCell align="left">
-            <Link to={paths?.dashboard?.course_view(_id)} style={{ textDecoration: 'none', color: '#212B36' }}>
+            <Link
+              to={paths?.dashboard?.course_view(_id)}
+              style={{ textDecoration: 'none', color: '#212B36' }}
+            >
               <Button
                 variant="outlined"
                 color="inherit"
@@ -229,10 +250,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

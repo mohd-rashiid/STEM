@@ -1,17 +1,32 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Container, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
 import labModelImage from 'src/assets/labModel/labmodel.png';
-
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
+import { getLabModelDetails } from 'src/server/api/labModel';
 
 import SupportMaterials from 'src/sections/labModel/supportMaterials';
 import LabModelEquipments from 'src/sections/labModel/labModelEquipments';
 
 function LabModelView() {
+  const dispatch = useDispatch();
+
+  const { schoolUserProfile, LabModelDetails } = useSelector((state) => ({
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
+    LabModelDetails: state.labModel.LabModelDetails,
+  }));
+
+  useEffect(() => {
+    if (schoolUserProfile && schoolUserProfile?.school) {
+      const credentials = {
+        labModelId: schoolUserProfile?.school?.lab_model,
+        dispatch,
+      };
+      dispatch(getLabModelDetails(credentials));
+    }
+  }, [dispatch, schoolUserProfile]);
+
   const cardData = [
     {
       title: 'Robotics Kits',
@@ -90,7 +105,7 @@ function LabModelView() {
   ];
   return (
     <Container maxWidth="xl">
-      <CustomBreadcrumbs
+      {/* <CustomBreadcrumbs
         heading="Lab Model View"
         links={[
           {
@@ -106,17 +121,13 @@ function LabModelView() {
         sx={{
           mb: { xs: 3, md: 5 },
         }}
-      />
+      /> */}
       <Box>
         <Typography fontSize={24} fontWeight={700}>
-          My Lab Name
+          {LabModelDetails?.title}
         </Typography>
         <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-          Artificial Intelligence (AI) refers to the development of computer systems that can
-          perform tasks that typically require human intelligence. These tasks include learning,
-          reasoning, problem-solving, perception, speech recognition, and language understanding,
-          among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and
-          General AI (or Strong AI).
+          {LabModelDetails?.description}
         </Typography>
       </Box>
       <LabModelEquipments labModelData={cardData} />
