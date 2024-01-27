@@ -1,13 +1,18 @@
 import PropType from 'prop-types';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
-import { Box, Card, Grid, Button, MenuItem, Typography } from '@mui/material';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
+import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import { Box, Card, Grid, Stack, Button, MenuItem, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { usePopover } from 'src/components/custom-popover';
-import FileThumbnail from 'src/components/file-thumbnail/file-thumbnail';
 import CustomPopover from 'src/components/custom-popover/custom-popover';
 
 const SupportMaterials = ({ materialData }) => {
@@ -31,35 +36,45 @@ const SupportMaterials = ({ materialData }) => {
         <Grid container spacing={1} mt="32px">
           {materialData?.map((item, key) => (
             <Grid key={key} md="6">
-              <Card
-                sx={{
-                  mr: '24px',
-                  mb: '24px',
-                  boxShadow: 'none',
-                  border: '1px solid #F0F0F0',
-                }}
+              <Link
+                key={key}
+                to={paths?.dashboard?.lab_single(item?._id)}
+                style={{ textDecoration: 'none' }}
               >
-                <Box p={3}>
-                  <FileThumbnail file={item?.icon} />
-                  <Typography fontSize={16} fontWeight={600} pt="8px">
-                    {item?.title}
-                  </Typography>
-                  <Typography fontSize={13} fontWeight={400} pt="4px" color="#919EAB" width="58%">
-                    {item?.description}
-                  </Typography>
-                </Box>
-                <CustomPopover
-                  open={popover.open}
-                  onClose={popover.onClose}
-                  arrow="right-top"
-                  sx={{ width: 160 }}
+                <Card
+                  sx={{
+                    mr: '24px',
+                    mb: '24px',
+                    boxShadow: 'none',
+                    border: '1px solid #F0F0F0',
+                  }}
                 >
-                  <MenuItem>
-                    <Iconify icon="solar:share-bold" />
-                    Share
-                  </MenuItem>
-                </CustomPopover>
-              </Card>
+                  <Box p={2}>
+                    <Typography fontSize={16} fontWeight={600}>
+                      {item?.title}
+                    </Typography>
+                    <Stack direction="row" my={1}>
+                      <TextSnippetIcon fontSize="medium" sx={{ color: '#795192' }} />
+                      <PlayCircleIcon fontSize="medium" sx={{ color: '#795192' }} />
+                    </Stack>
+
+                    <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
+                      {item?.description}
+                    </TextMaxLine>
+                  </Box>
+                  <CustomPopover
+                    open={popover.open}
+                    onClose={popover.onClose}
+                    arrow="right-top"
+                    sx={{ width: 160 }}
+                  >
+                    <MenuItem>
+                      <Iconify icon="solar:share-bold" />
+                      Share
+                    </MenuItem>
+                  </CustomPopover>
+                </Card>
+              </Link>
             </Grid>
           ))}
         </Grid>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Box, Typography } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -89,7 +89,7 @@ function LabModelView() {
     },
   ];
   return (
-    <>
+    <Container maxWidth="xl">
       <CustomBreadcrumbs
         heading="Lab Model View"
         links={[
@@ -121,7 +121,7 @@ function LabModelView() {
       </Box>
       <LabModelEquipments labModelData={cardData} />
       <SupportMaterials materialData={cardDataMaterials} />
-    </>
+    </Container>
   );
 }
 

@@ -32,7 +32,6 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
@@ -53,7 +52,6 @@ export default function CourseListView({ minimal, partnerId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
-  const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -63,22 +61,13 @@ export default function CourseListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     schoolClassList: state.schoolClass.schoolClass,
     schoolCourse: state.schoolCourse.schoolCourse,
-    schoolDivision:state.schoolDivision.schoolDivision
+    schoolDivision: state.schoolDivision.schoolDivision
   }));
 
   const [type, setType] = useState('');
   const [selectedClass, setSelectedClass] = useState("");
   const [selectedDivision, setSelectedDivision] = useState("");
 
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   type,
-  //   selectedServices,
-  // };
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -107,7 +96,7 @@ export default function CourseListView({ minimal, partnerId }) {
       limit: table.rowsPerPage,
       schoolClass: selectedClass,
       schoolClassDivision: selectedDivision,
-      sort:sortValue,
+      sort: sortValue,
       dispatch,
     };
     dispatch(getAllSchoolCourse(credentials));
@@ -128,7 +117,7 @@ export default function CourseListView({ minimal, partnerId }) {
       page: 1,
       search: '',
       limit: 10,
-      schoolClass:selectedClass,
+      schoolClass: selectedClass,
       dispatch,
     };
     dispatch(getAllSchoolDivision(credentials));
@@ -144,7 +133,6 @@ export default function CourseListView({ minimal, partnerId }) {
 
   const dataInPage = [];
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -185,7 +173,7 @@ export default function CourseListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -233,10 +221,10 @@ export default function CourseListView({ minimal, partnerId }) {
             }}
           />
         )}
-        <ClassAndDivisionFilter filterData={filterData}/>
+        <ClassAndDivisionFilter filterData={filterData} />
         <Typography fontSize={18} fontWeight={700} py="24px" color="#212B36">
-        Courses
-      </Typography>
+          Courses
+        </Typography>
         <Card>
           <Tabs
             value={sortValue}
@@ -272,7 +260,7 @@ export default function CourseListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           {/* <CourseTableFiltersResult
@@ -331,44 +319,44 @@ export default function CourseListView({ minimal, partnerId }) {
                 </Stack>
               }
             />
-              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
-                <TableHeadCustom
-                  order={table.order}
-                  orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
-                  rowCount={tableData?.length}
-                  numSelected={table.selected?.length}
-                  onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
-                />
+            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+              <TableHeadCustom
+                order={table.order}
+                orderBy={table.orderBy}
+                headLabel={TABLE_HEAD}
+                rowCount={tableData?.length}
+                numSelected={table.selected?.length}
+                onSort={table.onSort}
+              // onSelectAllRows={(checked) =>
+              //   table.onSelectAllRows(
+              //     checked,
+              //     tableData.map((row) => row.id)
+              //   )
+              // }
+              />
 
-                <TableBody>
-                  {(tableData || []).map((row) => (
-                    <CourseTableRow
-                      key={row.id}
-                      row={row}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
-                {/* <TableEmptyRows
+              <TableBody>
+                {(tableData || []).map((row) => (
+                  <CourseTableRow
+                    key={row.id}
+                    row={row}
+                    selected={table?.selected?.includes(row.id)}
+                    onSelectRow={() => table.onSelectRow(row.id)}
+                    onViewRow={() => handleViewRow(row.id)}
+                    onEditRow={() => handleEditRow(row.id)}
+                    onDeleteRow={() => handleDeleteRow(row.id)}
+                    loading={loading}
+                    colSpan={TABLE_HEAD?.length}
+                  />
+                ))}
+              </TableBody>
+              {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 /> */}
 
-                <TableNoData notFound={notFound} />
-              </Table>
+              <TableNoData notFound={notFound} />
+            </Table>
           </TableContainer>
 
           <TablePaginationCustom

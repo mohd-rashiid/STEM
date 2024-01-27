@@ -104,7 +104,7 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container mt="14px">
+        <Grid container >
           <Grid md="9">
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
@@ -147,9 +147,10 @@ export default function SessionView({ minimal }) {
                   />
                 ))}
               </Tabs>
-              <TabContent activeTab={activeTab}/>
+              <TabContent activeTab={activeTab} />
             </Stack>
           </Grid>
+
           <Grid md="3">
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
             {filteredContents?.map((item, key) => (
@@ -177,6 +178,7 @@ export default function SessionView({ minimal }) {
               </Link>
             ))}
           </Grid>
+
         </Grid>
       </Container>
     </>

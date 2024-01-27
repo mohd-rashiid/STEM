@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
 import ListItemText from '@mui/material/ListItemText';
 
 import { bgGradient } from 'src/theme/css';
@@ -10,8 +9,6 @@ import { bgGradient } from 'src/theme/css';
 // ----------------------------------------------------------------------
 
 export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
-  const theme = useTheme();
-
   return (
     <Box
       sx={{
