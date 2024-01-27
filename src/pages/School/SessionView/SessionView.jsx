@@ -1,48 +1,77 @@
 import PropType from 'prop-types';
+import { Link } from 'react-router-dom';
+import { useParams } from 'react-router';
+import { useTheme } from '@emotion/react';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Grid, Card, Stack, Button, Container, Typography } from '@mui/material';
+import {
+  Box,
+  Tab,
+  Grid,
+  Card,
+  Tabs,
+  Stack,
+  alpha,
+  Button,
+  Container,
+  Typography,
+} from '@mui/material';
 
-import Youtube from 'src/sections/common/youtube';
-// ----------------------------------------------------------------------
+import { paths } from 'src/routes/routes/paths';
 
-// ----------------------------------------------------------------------
+import { getAllContents, getContentDetails } from 'src/server/api/content';
+
+import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
+  const dispatch = useDispatch();
+  const params = useParams();
+  const theme = useTheme();
 
-  // const cardData = [
-  //   {
-  //     title: 'Session 1',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 2',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 3',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 4',
-  //     isCompleted: false,
-  //     completedPercentage: '80%',
-  //   },
-  //   {
-  //     title: 'Session 5',
-  //     isCompleted: false,
-  //     completedPercentage: '0%',
-  //   },
-  //   {
-  //     title: 'Session 6',
-  //     isCompleted: false,
-  //     completedPercentage: '0%',
-  //   },
-  // ];
+  const { contentDetails, contents } = useSelector((state) => ({
+    contentDetails: state.content.contentDetails,
+    contents: state.content.contents,
+  }));
+
+  const [activeTab, setActiveTab] = useState('video');
+
+  useEffect(() => {
+    const credentials = {
+      contentId: params?.id,
+      dispatch,
+    };
+    dispatch(getContentDetails(credentials));
+  }, [dispatch, params?.id]);
+
+  useEffect(() => {
+    if (contentDetails && contentDetails?.course?._id) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        courseId: contentDetails?.course?._id,
+        dispatch,
+      };
+      dispatch(getAllContents(credentials));
+    }
+  }, [dispatch, contentDetails]);
+
+  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+
+  const TABS = [
+    { value: 'video', label: 'Video' },
+    {
+      value: 'document',
+      label: 'Document',
+    },
+    {
+      value: 'training',
+      label: 'Training Material',
+    },
+  ];
 
   return (
     <>
@@ -75,11 +104,11 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container mt='14px'>
+        <Grid container mt="14px">
           <Grid md="9">
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
-                Session 1
+                {contentDetails?.title}
               </Typography>
               <Button
                 size="small"
@@ -88,7 +117,7 @@ export default function SessionView({ minimal }) {
                   p: '8px',
                   fontWeight: 500,
                   fontSize: '13px',
-                  mr:4,
+                  mr: 4,
                   '&:hover': {
                     backgroundColor: '#00A76F29',
                     color: '#00A76F',
@@ -100,29 +129,53 @@ export default function SessionView({ minimal }) {
               </Button>
             </Box>
             <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-              Artificial Intelligence (AI) refers to the development of computer systems that can
-              perform tasks that typically require human intelligence. These tasks include learning,
-              reasoning, problem-solving, perception, speech recognition, and language
-              understanding, among others. AI can be broadly categorized into two types: Narrow AI
-              (or Weak AI) and General AI (or Strong AI).
+              {contentDetails?.description}
             </Typography>
-            <Stack>
-              <Youtube/>
+            <Stack mt="20px">
+              <Tabs
+                value={activeTab}
+                onChange={(e, newValue) => setActiveTab(newValue)}
+                sx={{
+                  boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+                }}
+              >
+                {TABS?.map((tab) => (
+                  <Tab
+                    key={tab.value}
+                    value={tab.value}
+                    label={tab.label}
+                  />
+                ))}
+              </Tabs>
+              <TabContent activeTab={activeTab}/>
             </Stack>
           </Grid>
           <Grid md="3">
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
-            <Card>
-              <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                <Typography fontWeight={600} fontSize={14} display="flex" flexDirection="column">
-                  Shibili
-                  <Stack direction="row" spacing={1} my="12px">
-                    <TextSnippetIcon sx={{ color: '#795192' }} />
-                    <PlayCircleIcon sx={{ color: '#795192' }} />
-                  </Stack>
-                </Typography>
-              </Box>
-            </Card>
+            {filteredContents?.map((item, key) => (
+              <Link
+                key={key}
+                to={paths?.dashboard?.session_view(item?._id)}
+                style={{ textDecoration: 'none' }}
+              >
+                <Card>
+                  <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                    <Typography
+                      fontWeight={600}
+                      fontSize={14}
+                      display="flex"
+                      flexDirection="column"
+                    >
+                      {item?.title}
+                      <Stack direction="row" spacing={1} my="12px">
+                        {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                        {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                      </Stack>
+                    </Typography>
+                  </Box>
+                </Card>
+              </Link>
+            ))}
           </Grid>
         </Grid>
       </Container>

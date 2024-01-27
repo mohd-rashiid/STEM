@@ -19,16 +19,16 @@ const SessionsList = ({ sessionData }) => {
         Sessions
       </Typography>
       <Grid container spacing={1} mt="32px">
-        {sessionData?.map((item, key) => (
+        {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">
-            <Link to={paths?.dashboard?.session_view(item?.id)} style={{ textDecoration: 'none' }}>
+            <Link to={paths?.dashboard?.session_view(item?._id)} style={{ textDecoration: 'none' }}>
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Typography fontWeight={600} fontSize={14} display="flex" flexDirection="column">
-                    {item?.title}
+                    {item?.course?.title}
                     <Stack direction="row" spacing={1} mt="12px">
-                      <TextSnippetIcon sx={{ color: '#795192' }} />
-                      <PlayCircleIcon sx={{ color: '#795192' }} />
+                      {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                      {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                     </Stack>
                   </Typography>
                   {item?.isCompleted && (

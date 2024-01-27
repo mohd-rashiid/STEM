@@ -13,8 +13,8 @@ const StyledRoot = styled('div')(({ theme }) => ({
 
 export default function Youtube() {
   const opts = {
-    width: '1073px',
-    height: '550px',
+    // width: '1073px',
+    // height: '550px',
     playerVars: {
       autoplay: 0,
     },

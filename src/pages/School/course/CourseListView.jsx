@@ -151,18 +151,18 @@ export default function CourseListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   console.log(schoolCourse);
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.total ?? 0 },
+    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.count?.allCourseCount ?? 0 },
     {
       value: 'onGoing',
       label: 'Ongoing',
       color: 'warning',
-      count: schoolCourse?.coursePendingCount ?? 0,
+      count: schoolCourse?.count?.coursePendingCount ?? 0,
     },
     {
       value: 'completed',
       label: 'Completed',
       color: 'success',
-      count: schoolCourse?.courseCompletedCount ?? 0,
+      count: schoolCourse?.count?.courseCompletedCount ?? 0,
     },
     // {
     //   value: 'rejected',

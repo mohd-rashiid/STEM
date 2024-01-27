@@ -17,7 +17,7 @@ export const schoolCourseSlice = createSlice({
     // schoolCourse
     schoolCourse: {},
     staffDropList: [],
-    schoolUserDetails: {},
+    schoolCourseDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -68,7 +68,7 @@ export const schoolCourseSlice = createSlice({
     },
     [getSchoolCourseDetails.fulfilled]: (state, action) => {
       state.loading = false;
-      state.schoolUserDetails = action.payload;
+      state.schoolCourseDetails = action.payload;
       state.error = {};
     },
     [getSchoolCourseDetails.rejected]: (state, action) => {

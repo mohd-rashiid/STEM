@@ -14,6 +14,7 @@ import CountryReducer from './country';
 import partnerReducer from './partner';
 import earningReducer from './earning';
 import addressReducer from './address';
+import contentReducer from './content';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
@@ -49,5 +50,6 @@ export default configureStore({
     earning: earningReducer,
     address: addressReducer,
     session: sessionReducer,
+    content: contentReducer,
   },
 });
