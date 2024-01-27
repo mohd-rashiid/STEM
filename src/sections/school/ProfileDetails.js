@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -10,6 +12,9 @@ import { Chip, CardMedia, Typography, CardContent } from '@mui/material';
 
 import { fNumber } from 'src/utils/format-number';
 
+import { getAllSchoolClass } from 'src/server/api/schoolClass';
+import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
+
 import Iconify from 'src/components/iconify';
 
 import labModel1 from '../../assets/labModel/img1.png';
@@ -17,23 +22,37 @@ import labModel1 from '../../assets/labModel/img1.png';
 // ----------------------------------------------------------------------
 
 export default function ProfileDetails({ info }) {
+  const dispatch = useDispatch();
+  const address = info?.school?.address;
+
+  const { schoolClassList, schoolDivision } = useSelector((state) => ({
+    schoolClassList: state.schoolClass.schoolClass,
+    schoolDivision: state.schoolDivision.schoolDivision,
+  }));
+
+  const handleDivisions = (classId) => {
+    const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
+      (item) => item?.school_class?._id === classId
+    );
+    return filteredDivisions;
+  };
   const contactDetails = [
     {
-      name: '9846500891',
+      name: info?.phone,
       icon: 'eva:phone-fill',
     },
     {
-      name: '9846500891',
+      name: info?.email,
       icon: 'eva:email-fill',
     },
   ];
 
   const addressDetails = [
-    'Address Line 1',
-    'Address Line 2',
-    'District, State',
-    'Zip code',
-    'State',
+    address?.address_line1,
+    address?.address_line2,
+    address?.district,
+    address?.state,
+    address?.pincode,
   ];
 
   const renderFollows = (
@@ -43,14 +62,14 @@ export default function ProfileDetails({ info }) {
         divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
       >
         <Stack width={1}>
-          {fNumber(info.totalFollowers)}
+          {fNumber(schoolClassList.total)}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
             Classes
           </Box>
         </Stack>
 
         <Stack width={1}>
-          {fNumber(info.totalFollowing)}
+          {fNumber(schoolDivision.total)}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
             Divisions
           </Box>
@@ -153,6 +172,27 @@ export default function ProfileDetails({ info }) {
     </Card>
   );
 
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllSchoolClass(credentials));
+  }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      schoolClass: '',
+      dispatch,
+    };
+    dispatch(getAllSchoolDivision(credentials));
+  }, [dispatch]);
+
   return (
     <>
       <Grid container spacing={3}>
@@ -183,41 +223,45 @@ export default function ProfileDetails({ info }) {
           Class and divisions
         </Typography>
         <Stack mt="20px">
-          <Stack direction="row" spacing={1} alignItems="center" mb="40px">
-            <Chip
-              label="Class 1"
-              sx={{
-                width: 'max-content',
-                height: '40px',
-                borderRadius: '50px',
-                color: 'white',
-                backgroundColor: '#007867',
-                fontSize: '14px',
-                fontWeight: 700,
-              }}
-            />
-            <Typography fontSize="14px" fontWeight={700} pl="12px">
-              :
-            </Typography>
-            <Chip
-              label="Division 1"
-              className="div-chip"
-              sx={{
-                width: 'max-content',
-                height: '40px',
-                borderRadius: '50px',
-                color: '#212B36',
-                backgroundColor: 'white',
-                fontSize: '14px',
-                fontWeight: 700,
-                border: '1px solid #919EAB52',
-                marginLeft: '12px',
-                '&:hover': {
-                  backgroundColor: 'white',
-                },
-              }}
-            />
-          </Stack>
+          {schoolClassList?.schoolClasses?.map((item) => (
+            <Stack direction="row" spacing={1} alignItems="center" mb="40px">
+              <Chip
+                label={item?.title}
+                sx={{
+                  width: 'max-content',
+                  height: '40px',
+                  borderRadius: '50px',
+                  color: 'white',
+                  backgroundColor: '#007867',
+                  fontSize: '14px',
+                  fontWeight: 700,
+                }}
+              />
+              <Typography fontSize="14px" fontWeight={700} pl="12px">
+                :
+              </Typography>
+              {handleDivisions(item?._id)?.map((div) => (
+                <Chip
+                  label={div?.title}
+                  className="div-chip"
+                  sx={{
+                    width: 'max-content',
+                    height: '40px',
+                    borderRadius: '50px',
+                    color: '#212B36',
+                    backgroundColor: 'white',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    border: '1px solid #919EAB52',
+                    marginLeft: '12px',
+                    '&:hover': {
+                      backgroundColor: 'white',
+                    },
+                  }}
+                />
+              ))}
+            </Stack>
+          ))}
         </Stack>
       </Card>
     </>

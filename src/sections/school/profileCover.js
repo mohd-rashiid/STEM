@@ -9,8 +9,6 @@ import { bgGradient } from 'src/theme/css';
 // ----------------------------------------------------------------------
 
 export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
-  // const theme = useTheme();
-
   return (
     <Box
       sx={{

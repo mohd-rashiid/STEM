@@ -1,57 +1,112 @@
-import React from 'react';
 import PropType from 'prop-types';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Check } from '@mui/icons-material';
-import { Box, Card, Grid, Button, Typography } from '@mui/material';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-const SessionsList = ({ sessionData }) => (
-  <Grid container spacing={1} mt="32px">
-    {sessionData?.map((item, key) => (
-      <Grid key={key} md="4">
-        <Link to={paths?.dashboard?.session_view(item?.id)} style={{ textDecoration: 'none' }}>
-          <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
-            <Box display="flex" alignItems="center" justifyContent="space-between" m="24px">
-              <Typography fontWeight={600} fontSize={14}>
-                {item?.title}
-                <Typography fontSize={12} fontWeight={400} color="#919EAB">
-                  {item?.completedPercentage} Completed
-                </Typography>
-              </Typography>
-              {item?.isCompleted && (
-                <Typography
-                  fontWeight={700}
-                  fontSize={13}
-                  color="#22C55E"
-                  display="flex"
-                  alignItems="center"
-                >
-                  <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
-                  Completed
-                </Typography>
-              )}
-              {!item?.isCompleted && (
-                <Button
-                  size="small"
-                  sx={{
-                    border: '1px solid #919EAB52',
-                    p: '4px',
-                    fontWeight: 500,
-                    fontSize: '13px',
-                  }}
-                >
-                  Mark as completed
-                </Button>
-              )}
-            </Box>
-          </Card>
-        </Link>
+const SessionsList = ({ sessionData }) => {
+  const [isDescription, setIsDescription] = useState({});
+  return (
+    <>
+      <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
+        Sessions
+      </Typography>
+      <Grid container spacing={1} mt="32px">
+        {sessionData?.contents?.map((item, key) => (
+          <Grid key={key} md="12">
+            <Link to={paths?.dashboard?.session_view(item?._id)} style={{ textDecoration: 'none' }}>
+              <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
+                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                  <Typography fontWeight={600} fontSize={14} display="flex" flexDirection="column">
+                    {item?.course?.title}
+                    <Stack direction="row" spacing={1} mt="12px">
+                      {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                      {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                    </Stack>
+                  </Typography>
+                  {item?.isCompleted && (
+                    <Typography
+                      fontWeight={700}
+                      fontSize={13}
+                      color="#22C55E"
+                      display="flex"
+                      alignItems="center"
+                    >
+                      <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
+                      Completed
+                      {isDescription[key] ? (
+                        <Button
+                          onClick={() => setIsDescription({ ...isDescription, [key]: false })}
+                        >
+                          <ExpandLessIcon fontSize="large" color="disabled" />
+                        </Button>
+                      ) : (
+                        <Button onClick={() => setIsDescription({ ...isDescription, [key]: true })}>
+                          <NavigateNextIcon fontSize="large" color="disabled" />
+                        </Button>
+                      )}
+                    </Typography>
+                  )}
+                  {!item?.isCompleted && (
+                    <Box display="flex" alignItems="center">
+                      <Button
+                        size="small"
+                        sx={{
+                          border: '1px solid #919EAB52',
+                          px: '8px',
+                          py: '4px',
+                          fontWeight: 500,
+                          fontSize: '13px',
+                          '&:hover': {
+                            backgroundColor: '#00A76F29',
+                            color: '#00A76F',
+                            border: 'none',
+                          },
+                        }}
+                      >
+                        Mark as completed
+                      </Button>
+                      {isDescription[key] ? (
+                        <Button
+                          onClick={() => setIsDescription({ ...isDescription, [key]: false })}
+                        >
+                          <ExpandLessIcon fontSize="large" color="disabled" />
+                        </Button>
+                      ) : (
+                        <Button onClick={() => setIsDescription({ ...isDescription, [key]: true })}>
+                          <NavigateNextIcon fontSize="large" color="disabled" />
+                        </Button>
+                      )}
+                    </Box>
+                  )}
+                </Box>
+                {isDescription[key] && (
+                  <Typography
+                    fontSize={12}
+                    fontFamily={400}
+                    color="#637381"
+                    px="24px"
+                    py="12px"
+                    width="90%"
+                  >
+                    {item?.description}
+                  </Typography>
+                )}
+              </Card>
+            </Link>
+          </Grid>
+        ))}
       </Grid>
-    ))}
-  </Grid>
-);
+    </>
+  );
+};
 
 export default SessionsList;
 

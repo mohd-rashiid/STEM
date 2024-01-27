@@ -6,6 +6,7 @@ import { paths } from 'src/routes/routes/paths';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PartnerBg from 'src/assets/other/partnerBg.jpeg';
+import LabView from 'src/pages/School/LabModel/labView';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
 import SchoolProfile from 'src/pages/School/SchoolProfile';
 import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
@@ -361,6 +362,10 @@ const schoolUserRoutes = [
   {
     path: 'lab',
     element: <LabModelView />,
+  },
+  {
+    path: 'lab/:id',
+    element: <LabView />,
   },
 ];
 

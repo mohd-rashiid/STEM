@@ -1,108 +1,83 @@
 import PropType from 'prop-types';
+import { Link } from 'react-router-dom';
+import { useParams } from 'react-router';
+import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Button, Container, Typography } from '@mui/material';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
+import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import {
+  Box,
+  Tab,
+  Grid,
+  Card,
+  Tabs,
+  Stack,
+  alpha,
+  Button,
+  Container,
+  Typography,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { getAllContents, getContentDetails } from 'src/server/api/content';
 
-import { getAllSchoolClass } from 'src/server/api/schoolClass';
-import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
-
-import { useTable } from 'src/components/table';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
+import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
-  const { role } = useGetRoles();
+  const params = useParams();
+  const theme = useTheme();
 
-  const { schoolCourse } = useSelector((state) => ({
-    loading: state.enquiry.loading,
-    earningList: state.earning.earning,
-    schoolCourse: state.schoolCourse.schoolCourse,
+  const { contentDetails, contents } = useSelector((state) => ({
+    contentDetails: state.content.contentDetails,
+    contents: state.content.contents,
   }));
-  console.log(schoolCourse);
 
-  const [searchText,] = useState();
-  const TABLE_HEAD = [
-    { id: 'title', label: 'Course Name' },
-    { id: 'class_name', label: 'Class ' },
-    { id: 'division_name', label: 'Division' },
-    { id: 'percentage', label: 'Percentage' },
-    { id: 'startedDate', label: 'Started On' },
-    { id: 'completedDate', label: 'Completed On' },
-    { id: 'status', label: 'Status' },
-    { id: '' },
+  const [activeTab, setActiveTab] = useState('video');
+
+  useEffect(() => {
+    const credentials = {
+      contentId: params?.id,
+      dispatch,
+    };
+    dispatch(getContentDetails(credentials));
+  }, [dispatch, params?.id]);
+
+  useEffect(() => {
+    if (contentDetails && contentDetails?.course?._id) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        courseId: contentDetails?.course?._id,
+        dispatch,
+      };
+      dispatch(getAllContents(credentials));
+    }
+  }, [dispatch, contentDetails]);
+
+  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+
+  const TABS = [
+    { value: 'video', label: 'Video' },
+    {
+      value: 'document',
+      label: 'Document',
+    },
+    {
+      value: 'training',
+      label: 'Training Material',
+    },
   ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
-  useEffect(() => {
-    const credentials = {
-      page: table.page + 1,
-      search: searchText || '',
-      limit: table.rowsPerPage,
-      school_class: '',
-      school_division: '',
-      dispatch,
-    };
-    dispatch(getAllSchoolCourse(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage]);
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: '',
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllSchoolClass(credentials));
-  }, [dispatch]);
-
-  // const cardData = [
-  //   {
-  //     title: 'Session 1',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 2',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 3',
-  //     isCompleted: true,
-  //     completedPercentage: '100%',
-  //   },
-  //   {
-  //     title: 'Session 4',
-  //     isCompleted: false,
-  //     completedPercentage: '80%',
-  //   },
-  //   {
-  //     title: 'Session 5',
-  //     isCompleted: false,
-  //     completedPercentage: '0%',
-  //   },
-  //   {
-  //     title: 'Session 6',
-  //     isCompleted: false,
-  //     completedPercentage: '0%',
-  //   },
-  // ];
 
   return (
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
-        {!minimal && (
+        {/* {!minimal && (
           <CustomBreadcrumbs
             heading="Course Details"
             links={[
@@ -128,25 +103,83 @@ export default function SessionView({ minimal }) {
               mb: { xs: 3, md: 5 },
             }}
           />
-        )}
-        <Box display="flex" justifyContent="space-between" alignItems="center">
-          <Typography fontSize={24} fontWeight={700}>
-            Session 1
-          </Typography>
-          <Button
-            size="small"
-            sx={{ border: '1px solid #919EAB52', p: '8px', fontWeight: 500, fontSize: '13px' }}
-          >
-            Mark as completed
-          </Button>
-        </Box>
-        <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-          Artificial Intelligence (AI) refers to the development of computer systems that can
-          perform tasks that typically require human intelligence. These tasks include learning,
-          reasoning, problem-solving, perception, speech recognition, and language understanding,
-          among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and
-          General AI (or Strong AI).
-        </Typography>
+        )} */}
+        <Grid container >
+          <Grid md="9">
+            <Box display="flex" justifyContent="space-between" alignItems="center">
+              <Typography fontSize={24} fontWeight={700}>
+                {contentDetails?.title}
+              </Typography>
+              <Button
+                size="small"
+                sx={{
+                  border: '1px solid #919EAB52',
+                  p: '8px',
+                  fontWeight: 500,
+                  fontSize: '13px',
+                  mr: 4,
+                  '&:hover': {
+                    backgroundColor: '#00A76F29',
+                    color: '#00A76F',
+                    border: 'none',
+                  },
+                }}
+              >
+                Mark as completed
+              </Button>
+            </Box>
+            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
+              {contentDetails?.description}
+            </Typography>
+            <Stack mt="20px">
+              <Tabs
+                value={activeTab}
+                onChange={(e, newValue) => setActiveTab(newValue)}
+                sx={{
+                  boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+                }}
+              >
+                {TABS?.map((tab) => (
+                  <Tab
+                    key={tab.value}
+                    value={tab.value}
+                    label={tab.label}
+                  />
+                ))}
+              </Tabs>
+              <TabContent activeTab={activeTab} />
+            </Stack>
+          </Grid>
+
+          <Grid md="3">
+            {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
+            {filteredContents?.map((item, key) => (
+              <Link
+                key={key}
+                to={paths?.dashboard?.session_view(item?._id)}
+                style={{ textDecoration: 'none' }}
+              >
+                <Card>
+                  <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                    <Typography
+                      fontWeight={600}
+                      fontSize={14}
+                      display="flex"
+                      flexDirection="column"
+                    >
+                      {item?.title}
+                      <Stack direction="row" spacing={1} my="12px">
+                        {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                        {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                      </Stack>
+                    </Typography>
+                  </Box>
+                </Card>
+              </Link>
+            ))}
+          </Grid>
+
+        </Grid>
       </Container>
     </>
   );

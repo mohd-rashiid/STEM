@@ -1,18 +1,14 @@
 import PropType from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Container, CardMedia, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
+import { getAllContents } from 'src/server/api/content';
+import {getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
-import { getAllSchoolClass } from 'src/server/api/schoolClass';
-import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
-
-import { useTable } from 'src/components/table';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import Label from 'src/components/label';
 
 import SessionsList from 'src/sections/course/sessionsList';
 // ----------------------------------------------------------------------
@@ -21,96 +17,39 @@ import SessionsList from 'src/sections/course/sessionsList';
 
 export default function CourseSingleView({ minimal }) {
   const dispatch = useDispatch();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
-  const { role } = useGetRoles();
+  const params = useParams();
 
-  const { schoolCourse } = useSelector((state) => ({
-    loading: state.enquiry.loading,
-    earningList: state.earning.earning,
-    schoolCourse: state.schoolCourse.schoolCourse,
+  const { schoolCourseDetails, contents } = useSelector((state) => ({
+    schoolCourseDetails:state.schoolCourse.schoolCourseDetails,
+    contents:state.content.contents
   }));
-  console.log(schoolCourse);
-
-  const [searchText,] = useState();
-  const TABLE_HEAD = [
-    { id: 'title', label: 'Course Name' },
-    { id: 'class_name', label: 'Class ' },
-    { id: 'division_name', label: 'Division' },
-    { id: 'percentage', label: 'Percentage' },
-    { id: 'startedDate', label: 'Started On' },
-    { id: 'completedDate', label: 'Completed On' },
-    { id: 'status', label: 'Status' },
-    { id: '' },
-  ];
-  if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  }
-  useEffect(() => {
-    const credentials = {
-      page: table.page + 1,
-      search: searchText || '',
-      limit: table.rowsPerPage,
-      school_class: '',
-      school_division: '',
-      dispatch,
-    };
-    dispatch(getAllSchoolCourse(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage]);
 
   useEffect(() => {
+    if (schoolCourseDetails && schoolCourseDetails?.course?._id){
     const credentials = {
       page: 1,
       search: '',
-      dispatch,
       limit: 10,
+      courseId:schoolCourseDetails?.course?._id,
+      dispatch,
     };
-    dispatch(getAllSchoolClass(credentials));
-  }, [dispatch]);
+    dispatch(getAllContents(credentials));
+  }
+  }, [dispatch, schoolCourseDetails]);
 
-  const cardData = [
-    {
-      id: 1,
-      title: 'Session 1',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      id: 2,
-      title: 'Session 2',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      id: 3,
-      title: 'Session 3',
-      isCompleted: true,
-      completedPercentage: '100%',
-    },
-    {
-      id: 4,
-      title: 'Session 4',
-      isCompleted: false,
-      completedPercentage: '80%',
-    },
-    {
-      id: 5,
-      title: 'Session 5',
-      isCompleted: false,
-      completedPercentage: '0%',
-    },
-    {
-      id: 6,
-      title: 'Session 6',
-      isCompleted: false,
-      completedPercentage: '0%',
-    },
-  ];
+  useEffect(() => {
+    const credentials = {
+      schoolCourseId: params?.id,
+      dispatch,
+    };
+    dispatch(getSchoolCourseDetails(credentials));
+  }, [dispatch, params?.id]);
 
   return (
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
-        {!minimal && (
+        {/* {!minimal && (
           <CustomBreadcrumbs
             heading="Course Details"
             links={[
@@ -132,23 +71,27 @@ export default function CourseSingleView({ minimal }) {
               mb: { xs: 3, md: 5 },
             }}
           />
-        )}
-        <Box>
-          <Typography fontSize={24} fontWeight={700}>
-            Artificial Intelligence
-          </Typography>
-          <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-            9 Sessions{' '}
-          </Typography>
-          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-            Artificial Intelligence (AI) refers to the development of computer systems that can
-            perform tasks that typically require human intelligence. These tasks include learning,
-            reasoning, problem-solving, perception, speech recognition, and language understanding,
-            among others. AI can be broadly categorized into two types: Narrow AI (or Weak AI) and
-            General AI (or Strong AI).
-          </Typography>
+        )} */}
+        <Box display="flex" justifyContent="space-between" mt='14px'>
+          <Box>
+            <Typography fontSize={24} fontWeight={700}>
+              {schoolCourseDetails?.title}
+            </Typography>
+            <Label variant="soft" color="success">
+              60% Completed
+            </Label>
+            <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+              {contents?.total} Sessions{' '}
+            </Typography>
+            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+              {schoolCourseDetails?.description}
+            </Typography>
+          </Box>
+          {schoolCourseDetails && schoolCourseDetails?.course && schoolCourseDetails?.course?.images && schoolCourseDetails?.course?.images[0] && (
+          <CardMedia component="img" src={schoolCourseDetails?.course?.images[0]?.url} sx={{ height: '216px', width: '216px', borderRadius:'8px' }} />
+          )}
         </Box>
-        <SessionsList sessionData={cardData} />
+        <SessionsList sessionData={contents} />
       </Container>
     </>
   );

@@ -30,7 +30,6 @@ import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -69,15 +68,6 @@ export default function CourseListView({ minimal, partnerId }) {
   const [selectedClass, setSelectedClass] = useState("");
   const [selectedDivision, setSelectedDivision] = useState("");
 
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   type,
-  //   selectedServices,
-  // };
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -148,18 +138,18 @@ export default function CourseListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   console.log(schoolCourse);
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.total ?? 0 },
+    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.count?.allCourseCount ?? 0 },
     {
       value: 'onGoing',
       label: 'Ongoing',
       color: 'warning',
-      count: schoolCourse?.coursePendingCount ?? 0,
+      count: schoolCourse?.count?.coursePendingCount ?? 0,
     },
     {
       value: 'completed',
       label: 'Completed',
       color: 'success',
-      count: schoolCourse?.courseCompletedCount ?? 0,
+      count: schoolCourse?.count?.courseCompletedCount ?? 0,
     },
     // {
     //   value: 'rejected',
@@ -328,47 +318,44 @@ export default function CourseListView({ minimal, partnerId }) {
                 </Stack>
               }
             />
+            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+              <TableHeadCustom
+                order={table.order}
+                orderBy={table.orderBy}
+                headLabel={TABLE_HEAD}
+                rowCount={tableData?.length}
+                numSelected={table.selected?.length}
+                onSort={table.onSort}
+              // onSelectAllRows={(checked) =>
+              //   table.onSelectAllRows(
+              //     checked,
+              //     tableData.map((row) => row.id)
+              //   )
+              // }
+              />
 
-            <Scrollbar>
-              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
-                <TableHeadCustom
-                  order={table.order}
-                  orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
-                  rowCount={tableData?.length}
-                  numSelected={table.selected?.length}
-                  onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
-                />
-
-                <TableBody>
-                  {(tableData || []).map((row) => (
-                    <CourseTableRow
-                      key={row.id}
-                      row={row}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
-                {/* <TableEmptyRows
+              <TableBody>
+                {(tableData || []).map((row) => (
+                  <CourseTableRow
+                    key={row.id}
+                    row={row}
+                    selected={table?.selected?.includes(row.id)}
+                    onSelectRow={() => table.onSelectRow(row.id)}
+                    onViewRow={() => handleViewRow(row.id)}
+                    onEditRow={() => handleEditRow(row.id)}
+                    onDeleteRow={() => handleDeleteRow(row.id)}
+                    loading={loading}
+                    colSpan={TABLE_HEAD?.length}
+                  />
+                ))}
+              </TableBody>
+              {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 /> */}
 
-                <TableNoData notFound={notFound} />
-              </Table>
-            </Scrollbar>
+              <TableNoData notFound={notFound} />
+            </Table>
           </TableContainer>
 
           <TablePaginationCustom

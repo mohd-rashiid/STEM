@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux';
 import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
@@ -5,6 +6,7 @@ import Card from '@mui/material/Card';
 import { Box, Stack, Typography } from '@mui/material';
 import Tabs, { tabsClasses } from '@mui/material/Tabs';
 import VerifiedIcon from '@mui/icons-material/Verified';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 import { useMockedUser } from 'src/hooks/use-mocked-user';
 
@@ -47,6 +49,10 @@ const TABS = [
 export default function SchoolProfileView() {
   const { user } = useMockedUser();
 
+  const { schoolUserProfile } = useSelector((state) => ({
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
+  }));
+
   const [currentTab, setCurrentTab] = useState('profile');
 
   const handleChangeTab = useCallback((event, newValue) => {
@@ -63,7 +69,7 @@ export default function SchoolProfileView() {
       >
         <ProfileCover
           role={_userAbout.role}
-          name={user?.displayName}
+          name={schoolUserProfile?.school?.name}
           avatarUrl={user?.photoURL}
           coverUrl={schoolImage}
         />
@@ -85,18 +91,27 @@ export default function SchoolProfileView() {
             },
           }}
         >
-          <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
-            <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
-            <Typography fontSize={14} fontWeight={600} color="#1877F2">
-              Subscribed
-            </Typography>
-          </Box>
+          {schoolUserProfile?.is_subscribed ? (
+            <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
+              <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
+              <Typography fontSize={14} fontWeight={600} color="#1877F2">
+                Subscribed
+              </Typography>
+            </Box>
+          ) : (
+            <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
+              <InfoOutlinedIcon fontSize="large" sx={{ pr: '8px', color: '#B76E00' }} />
+              <Typography fontSize={14} fontWeight={600} color="#B76E00">
+                Not Subscribed
+              </Typography>
+            </Box>
+          )}
           {TABS.map((tab) => (
             <Tab key={tab.value} value={tab.value} icon={tab.icon} label={tab.label} />
           ))}
         </Tabs>
       </Card>
-      {currentTab === 'profile' && <ProfileDetails info={_userAbout} />}
+      {currentTab === 'profile' && <ProfileDetails info={schoolUserProfile} />}
     </Stack>
   );
 }
