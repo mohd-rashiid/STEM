@@ -113,8 +113,16 @@ export const updatePartnerDetails = createAsyncThunk(
         if (tabChange) {
           tabChange();
         }
+
+        dispatch(
+          getPartnerDetails({
+            partnerId,
+            dispatch,
+          })
+        );
         return response;
       }
+
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
