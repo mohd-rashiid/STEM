@@ -1,5 +1,3 @@
-import { debounce } from 'lodash';
-import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,11 +5,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
+  Tab,
   Card,
   Chip,
+  Tabs,
   Table,
   Stack,
   Paper,
+  alpha,
   Button,
   Popover,
   TableRow,
@@ -31,51 +32,41 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
+import { useTheme } from '@emotion/react';
+
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllCountry } from 'src/server/api/country';
-import { getAllPartnerType } from 'src/server/api/partnerType';
+import { fDate } from 'src/utils/format-time';
+
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
+
+import Label from 'src/components/label';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
-import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
+import PartnerTableToolbar from 'src/sections/partner/partner-list-toolbar';
 
 // ----------------------------------------------------------------------
 
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { data: userType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
+  const theme = useTheme();
 
-  const { loading, partnersList, partnerTypesList, countryList } = useSelector((state) => ({
+  const { loading, partnersList } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
   }));
 
-  // country
-  const [countryName, setCountryName] = useState('Search ');
-  const [selectedCountryId, setSelectedCountryId] = useState();
-  const [countrySearchText, setCountrySearchText] = useState('');
-
-  const [saleItemType] = useState('');
-
-  // partner type
-  const [partnerType, setPartnerType] = useState('Search ');
-  const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
-
-  const [staffType, setStaffType] = useState({
-    tab: 0,
-    label: 'all',
-  });
+  const [sort, setSort] = useState('');
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -97,102 +88,28 @@ export default function PartnerPage() {
   const TABLE_HEAD = [
     { _id: 'name', label: 'Name', alignRight: false },
     { _id: 'phone', label: 'Phone', alignRight: false },
-
     { _id: 'type', label: 'Type', alignRight: false },
     { _id: 'partner_type', label: 'Partner Type', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
+    { _id: 'createdAt', label: 'Joined on', alignRight: false },
     { _id: '', label: 'Action', alignRight: true },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ _id: '' });
   }
-  // if (role === 'partner' && userType !== 'country_head') {
-  //   TABLE_HEAD.push(
-  //     { _id: 'country', label: 'Country', alignRight: false },
-  //     { _id: '', label: 'Action', alignRight: true }
-  //   );
-  // }
-  // if (role === 'partner' && userType === 'country_head') {
-  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
-  // }
-  // const handleSaleItemTypeChange = (event) => {
-  //   setSaleItemType(event.target.value);
-  // };
+  console.log(searchText);
+
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
       limit,
-      type: saleItemType,
-      partner_type: selectedPartnerTypeId,
-      country: selectedCountryId,
+      type: sort,
+      partner_type: selectedPartnerType?.value,
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, limit, searchText, saleItemType, selectedPartnerTypeId, selectedCountryId]);
-
-  function handlerFinalValueCountry(event) {
-    setCountryName(event.label);
-    setSelectedCountryId(event.value);
-  }
-  const optionCountry = [
-    { label: 'All', value: '' },
-    {
-      options: (countryList?.countries || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: countrySearchText,
-
-      dispatch,
-    };
-    dispatch(getAllCountry(credentials));
-  }, [countrySearchText, dispatch]);
-  // partner type
-  function handlerFinalValuePartnerType(event) {
-    setPartnerType(event.label);
-    setSelectedPartnerTypeId(event.value);
-  }
-  const optionPartnerType = [
-    { label: 'All', value: '' },
-    {
-      options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersPartnerType = (textEntered) => {
-    setPartnerTypeSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerTypeSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
-  // const handleOpenMenu = (event, _id, name) => {
-  //   setOpenStaffId({
-  //     _id,
-  //     name,
-  //   });
-  //   setOpen(event.currentTarget);
-  // };
+  }, [dispatch, page, sort, limit, searchText, selectedPartnerType]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -226,15 +143,15 @@ export default function PartnerPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-  const handleFilterByName = (event) => {
-    setPage(0);
-    const text = event.target.value;
-    debouncedSetSearchText(text);
-  };
+  // const handleFilterByName = (event) => {
+  //   setPage(0);
+  //   const text = event.target.value;
+  //   debouncedSetSearchText(text);
+  // };
 
-  const debouncedSetSearchText = debounce((text) => {
-    setSearchText(text);
-  }, 600);
+  // const debouncedSetSearchText = debounce((text) => {
+  //   setSearchText(text);
+  // }, 600);
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
@@ -262,12 +179,27 @@ export default function PartnerPage() {
     });
   };
 
-  // const statusOptions = [
-  //   { label: 'All', value: '' },
-  //   { label: 'Affiliate', value: 'affiliate' },
-  //   { label: 'Franchise', value: 'franchise' },
-  //   { label: 'Country Head', value: 'country_head' },
-  // ];
+  const TABS = [
+    { value: '', label: 'All', color: 'default', count: 0 },
+    {
+      value: 'affiliate',
+      label: 'Affiliate',
+      color: 'info',
+      count: 0,
+    },
+    {
+      value: 'franchise',
+      label: 'Franchise',
+      color: 'success',
+      count: 0,
+    },
+    {
+      value: 'country_head',
+      label: 'Country Head',
+      color: 'error',
+      count: 0,
+    },
+  ];
 
   return (
     <>
@@ -298,6 +230,33 @@ export default function PartnerPage() {
       </Stack>
 
       <Card sx={{ padding: 3 }}>
+        <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+          <Tabs
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs>
+        </Stack>
         <Stack>
           <Stack
             direction="row"
@@ -309,102 +268,13 @@ export default function PartnerPage() {
             }}
           >
             <Stack>
-              <ListToolbar
-                // style={{ paddingTop: '25px' }}
-                numSelected={selectedStaffIds.length}
-                filterName={searchText}
-                onFilterName={handleFilterByName}
-                setType={setStaffType}
-                type={staffType}
-                // handleDelete={}
-                // tabs={[]}
-                heading={{
-                  title: 'Partner  list',
-                  subTitle: `Total ${partnersList?.total} Partner `,
-                }}
+              <PartnerTableToolbar
+                filters={sort}
+                isSearchAvailable
+                onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+                setSelectedPartnerType={setSelectedPartnerType}
               />
             </Stack>
-            {userType !== 'country_head' && (
-              <Stack sx={{ marginTop: '-4rem', mr: 3 }}>
-                <Typography gutterBottom sx={{ fontSize: '12px' }}>
-                  Select Country
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersCountry}
-                  placeholder={countryName}
-                  value={countryName}
-                  options={optionCountry}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueCountry(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
-                />
-              </Stack>
-            )}
-            <Stack sx={{ marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px' }}>
-                Select Partner Type
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersPartnerType}
-                placeholder={partnerType}
-                value={partnerType}
-                options={optionPartnerType}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValuePartnerType(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
-            {/* 
-            <Stack sx={{ paddingRight: '3px', marginTop: '-2.4rem' }}>
-              <TextField
-                sx={{ width: 180 }}
-                id="outlined-select-verified"
-                // {...register('saleItemType', {
-                //   required: { value: false, message: 'saleItemType is required' },
-                // })}
-                select
-                fullWidth
-                label="Type"
-                size="small"
-                name="type"
-                value={saleItemType}
-                defaultValue={saleItemType || ''}
-                onChange={handleSaleItemTypeChange}
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              >
-                {statusOptions.map((option) => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </Stack> */}
           </Stack>
         </Stack>
 
@@ -460,7 +330,7 @@ export default function PartnerPage() {
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
-                    const { _id, name, type, head_partner, phone, partner_type } = item;
+                    const { _id, name, type, head_partner, phone, partner_type, createdAt } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -517,6 +387,7 @@ export default function PartnerPage() {
                           )}
                         </TableCell>
                         <TableCell align="left">{head_partner?.name}</TableCell>
+                        <TableCell align="left">{fDate(createdAt)}</TableCell>
 
                         <TableCell align="right">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>

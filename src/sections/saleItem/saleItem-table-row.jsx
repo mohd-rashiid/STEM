@@ -1,8 +1,9 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
 import { enqueueSnackbar } from 'notistack';
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
 import TableRow from '@mui/material/TableRow';
@@ -12,15 +13,8 @@ import ListItemText from '@mui/material/ListItemText';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Avatar, IconButton, CircularProgress } from '@mui/material';
 
-import * as hooks from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
-import { deleteSale } from 'src/server/api/sale';
-
-import { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -36,35 +30,18 @@ export default function SaleItemTableRow({
 }) {
   const {
     title,
-    school_class,
-    school_division,
-    is_completed,
-    _id,
-    images
-
+    images,
+    price,
+    offer_price
   } = row;
-  const dispatch = useDispatch();
-  const confirm = useBoolean();
-  const popover = usePopover();
-  const { role } = useGetRoles();
-  const router = hooks.useRouter();
 
-  const handleEditClick = (id) => {
-    router.push({
-      pathname: paths.dashboard.sale_view(id),
-      query: { state: id },
-    });
-  };
+  const { profile } = useSelector((state) => ({
+    profile: state.partner.profile,
+  }));
 
-  const handleDeleteConfirmClick = (id) => {
-    const credentials = {
-      dispatch,
-      saleId: id,
-    };
-    dispatch(deleteSale(credentials));
-  };
+
+
   const handleCopy = () => {
-    console.log('Link copied to clipboard');
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
   return (
@@ -94,33 +71,39 @@ export default function SaleItemTableRow({
           </TableCell>
 
           <TableCell>
+            <ListItemText
+              primary={price || '---'}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            />
+          </TableCell>
+
+          <TableCell>
+            <ListItemText
+              primary={offer_price || '---'}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            />
+          </TableCell>
+
+
+          <TableCell>
             <IconButton>
               <VisibilityIcon />
             </IconButton>
           </TableCell>
           <TableCell>
-            <Button
-              variant="text"
-              color="inherit"
-              sx={{ color: "gray" }}
-              size="small"
-              startIcon={<ShareIcon />}
-              style={{ whiteSpace: 'nowrap' }}
-            >
-              Share
-            </Button>
-
-            {/* <CopyToClipboard text={`${paths.auth.course}?ref='12344`} onCopy={handleCopy}>
+            <CopyToClipboard text={`${paths.public.landing}?ref=${profile?.partner_code}`} onCopy={handleCopy}>
               <Button
-                variant="outlined"
+                variant="text"
                 color="inherit"
+                sx={{ color: "gray" }}
                 size="small"
-                endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
+                startIcon={<ShareIcon />}
                 style={{ whiteSpace: 'nowrap' }}
               >
-                Share Course
+                Share
               </Button>
-            </CopyToClipboard> */}
+            </CopyToClipboard>
+
           </TableCell>
 
         </TableRow>

@@ -95,7 +95,8 @@ export default function PartneredCommission() {
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
-    { id: 'type', label: 'Type ' },
+    { id: 'type', label: 'Type' },
+    { id: 'priority', label: 'Priority' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push(
@@ -180,7 +181,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {

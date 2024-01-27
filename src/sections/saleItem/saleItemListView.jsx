@@ -54,7 +54,6 @@ export default function SaleItemListView({ minimal }) {
     courseList: state.Course.courses,
   }));
 
-
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -68,7 +67,9 @@ export default function SaleItemListView({ minimal }) {
   const totalPage = courseList?.total;
   const TABLE_HEAD = [
     { id: 'images', label: '' },
-    { id: 'title', label: 'Sale Item Name' },
+    { id: 'title', label: 'Course' },
+    { id: 'price', label: 'Price' },
+    { id: 'offer_price', label: 'Offer Price' },
     { id: 'view', label: '' },
     { id: 'share', label: '' },
   ];
