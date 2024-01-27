@@ -31,7 +31,7 @@ export const getAllSchoolDivision = createAsyncThunk(
         limit ?? 10
       }&school_class=${schoolClass ?? ''}`;
 
-      const URL_DROPDOWN = `/school-division/admin/all`;
+      const URL_DROPDOWN = `/school-division/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);

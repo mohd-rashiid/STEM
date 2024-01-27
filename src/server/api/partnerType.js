@@ -39,10 +39,9 @@ export const getAllPartnerType = createAsyncThunk(
         limit && limit
       }`;
 
-      const URL_DROPDOWN = `/partner-type/admin/all`;
+      const URL_DROPDOWN = `/partner-type/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
-      // console.log(response);
       if (response) {
         return response;
       }

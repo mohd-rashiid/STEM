@@ -36,7 +36,7 @@ export const getAllSchoolCourse = createAsyncThunk(
         sort ?? 'all'
       }`;
 
-      const URL_DROPDOWN = `/school-course/admin/all`;
+      const URL_DROPDOWN = `/school-course/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);

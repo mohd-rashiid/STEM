@@ -43,7 +43,7 @@ export const getAllSchoolClass = createAsyncThunk(
         limit && limit
       }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
 
-      const URL_DROPDOWN = `/school-class/admin/all`;
+      const URL_DROPDOWN = `/school-class/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);

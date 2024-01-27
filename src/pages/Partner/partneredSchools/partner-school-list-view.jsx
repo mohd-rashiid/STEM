@@ -78,6 +78,7 @@ export default function PartneredSchools() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerSchoolList?.total;
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Create' },
@@ -137,7 +138,7 @@ export default function PartneredSchools() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -202,9 +203,9 @@ export default function PartneredSchools() {
           open={partnerSchoolSingleViewDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Partnered School"
+          heading="Partnered Schools"
           links={[
             {
               name: 'Dashboard',
@@ -212,7 +213,7 @@ export default function PartneredSchools() {
             },
 
             {
-              name: ' Partnered School',
+              name: ' Partnered Schools',
             },
           ]}
           // action={

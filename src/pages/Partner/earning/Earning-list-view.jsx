@@ -191,7 +191,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   return (
     <>
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (
           <CustomBreadcrumbs
             heading="Earnings"

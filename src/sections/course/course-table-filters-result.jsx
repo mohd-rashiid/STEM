@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -22,9 +21,9 @@ export default function CourseTableFiltersResult({
   ...other
 }) {
 
-  const handleRemoveStatus = useCallback(() => {
-    onFilters('status', 'all');
-  }, [onFilters]);
+  const handleRemoveStatus = (type) => {
+    onFilters(type);
+  };
 
   return (
     <Stack spacing={1.5} {...other}>
@@ -38,23 +37,22 @@ export default function CourseTableFiltersResult({
       <Stack flexGrow={1} spacing={1} direction="row" flexWrap="wrap" alignItems="center">
         {filters?.map((chip, key) => (
           <>
-            {chip.title === 'Status' && chip.value === 'all' ? (
-              // eslint-disable-next-line react/jsx-no-useless-fragment
+            {/* {chip.title === 'Status' && chip.value === 'all' ? (
               <></>
-            ) : (
-              <>
-                {typeof chip.value === 'string' && (
-                  <Block key={key} label={`${chip.title}:`}>
-                    <Chip
-                      size="small"
-                      sx={{ textTransform: 'capitalize' }}
-                      label={chip.value}
-                      onDelete={handleRemoveStatus}
-                    />
-                  </Block>
-                )}
-              </>
-            )}
+            ) : ( */}
+            <>
+              {typeof chip.value === 'string' && (
+                <Block key={key} label={`${chip?.title}:`}>
+                  <Chip
+                    size="small"
+                    sx={{ textTransform: 'capitalize' }}
+                    label={chip?.value}
+                    onDelete={() => handleRemoveStatus(chip?.title)}
+                  />
+                </Block>
+              )}
+            </>
+            {/* )} */}
 
             {chip.title === 'Date' && chip.value?.from && chip.value?.to && (
               <Block key={key} label={`${chip.title}:`}>
@@ -62,7 +60,7 @@ export default function CourseTableFiltersResult({
                   size="small"
                   sx={{ textTransform: 'capitalize' }}
                   label={shortDateLabel(chip.value?.from, chip.value?.to)}
-                  onDelete={handleRemoveStatus}
+                  onDelete={() => handleRemoveStatus(chip?.title)}
                 />
               </Block>
             )}
@@ -102,13 +100,13 @@ export default function CourseTableFiltersResult({
 
         <Button
           color="error"
-          onClick={onResetFilters}
+          onClick={() => onResetFilters('Reset')}
           startIcon={<Iconify icon="solar:trash-bin-trash-bold" />}
         >
           Clear
         </Button>
-      </Stack>
-    </Stack>
+      </Stack >
+    </Stack >
   );
 }
 
@@ -153,20 +151,3 @@ Block.propTypes = {
   label: PropTypes.string,
   sx: PropTypes.object,
 };
-
-// <CourseTableFiltersResult
-// filters={[
-//   {
-//     title: 'Status',
-//     value: sort,
-//   },
-//   {
-//     title: 'Date',
-//     value: sortDate,
-//   },
-// ]}
-// // onFilters={handleFilters}
-// // onResetFilters={handleResetFilters}
-// results={tableData?.length}
-// sx={{ p: 2.5, pt: 0 }}
-// />

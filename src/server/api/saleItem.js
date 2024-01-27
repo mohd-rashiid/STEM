@@ -33,7 +33,7 @@ export const getAllSaleItem = createAsyncThunk(
         partner_type || ''
       }&course=${course || ''}`;
 
-      const URL_DROPDOWN = `/sale-item/admin/all`;
+      const URL_DROPDOWN = `/sale-item/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);

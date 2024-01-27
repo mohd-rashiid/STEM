@@ -129,6 +129,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
+
   const initial = {
     title: '',
     country: '',
@@ -225,12 +226,10 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   console.log(isUpdate);
 
   const onSubmit = async (formData, e) => {
-    console.log(formData);
     e?.preventDefault();
     const credentials = {
       state: {
         ...formData,
-        // type: formData.affiliateType,
         head_partner_type: selectedPartnerTypeId,
         country: selectedCountryId || partnerDetails?.country?._id,
         priority: parseInt(formData?.priority, 10),
@@ -242,11 +241,14 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
 
     if (isUpdate?._id) {
       const updateCredentials = {
-        state: { ...isUpdate, ...formData, head_partner_type: selectedPartnerTypeId },
+        state: {
+          ...isUpdate,
+          ...formData,
+          head_partner_type: selectedPartnerTypeId,
+          country: selectedCountryId || partnerDetails?.country?._id,
+          priority: parseInt(formData?.priority, 10),
+        },
         partnerTypeId: isUpdate?._id,
-        country: selectedCountryId || partnerDetails?.country?._id,
-        priority: parseInt(formData?.priority, 10),
-
         dispatch,
         handleClose,
         // navigate: isSaved === true ? navigate('/dashboard/partnerType') : '',

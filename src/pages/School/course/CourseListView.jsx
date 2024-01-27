@@ -133,7 +133,6 @@ export default function CourseListView({ minimal, partnerId }) {
 
   const dataInPage = [];
 
-
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;

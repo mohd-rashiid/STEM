@@ -62,7 +62,7 @@ export const getAllPartner = createAsyncThunk(
         limit && limit
       }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
 
-      const URL_DROPDOWN = `/partner/admin/all`;
+      const URL_DROPDOWN = `/partner/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);
@@ -113,8 +113,16 @@ export const updatePartnerDetails = createAsyncThunk(
         if (tabChange) {
           tabChange();
         }
+
+        dispatch(
+          getPartnerDetails({
+            partnerId,
+            dispatch,
+          })
+        );
         return response;
       }
+
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
@@ -161,12 +169,14 @@ export const getPartnerProfile = createAsyncThunk(
 // PartnerShool all list
 export const getAllPartnerSchool = createAsyncThunk(
   'partner-school/list',
-  async ({ page, search,date, limit, partner, lab_model,dispatch }) => {
+  async ({ page, search, date, limit, partner, lab_model, dispatch }) => {
     try {
       const response = await get(
         `/school/partner/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${date.to}`
+        }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${
+          date.to
+        }`
       );
       // console.log(response);
       if (response) {

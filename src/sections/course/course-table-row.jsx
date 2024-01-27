@@ -59,6 +59,7 @@ export default function CourseTableRow({
       query: { state: id }, // Using query for state information
     });
   };
+
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
   //     dispatch,
@@ -66,6 +67,7 @@ export default function CourseTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
+
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
@@ -136,7 +138,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -148,7 +149,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={school_class?.title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -160,7 +160,6 @@ export default function CourseTableRow({
           <TableCell>
             <ListItemText
               primary={school_division?.title}
-              // secondary={total_price}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -169,6 +168,7 @@ export default function CourseTableRow({
               }}
             />
           </TableCell>
+
           <TableCell>
             <LinearProgress
               variant="determinate"
@@ -180,6 +180,7 @@ export default function CourseTableRow({
               {completion_percentage}% completed
             </Typography>
           </TableCell>
+
           <TableCell>
             <Label variant="soft" color={is_completed ? 'success' : 'warning'}>
               {is_completed ? 'Completed' : 'Ongoing'}
@@ -250,10 +251,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+        // onClick={() => {
+        //   onViewRow();
+        //   popover.onClose();
+        // }}
         >
           <Iconify icon="solar:eye-bold" />
           View

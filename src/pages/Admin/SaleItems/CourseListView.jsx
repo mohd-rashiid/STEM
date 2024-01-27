@@ -35,6 +35,7 @@ import {
 
 import CourseTableRow from 'src/sections/course/course-table-row';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
+import CourseTableFiltersResult from 'src/sections/course/course-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -140,6 +141,26 @@ export default function CourseListView({ minimal }) {
   // const handleCopy = () => {
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Search':
+        setSearchText();
+        break;
+
+      case 'Reset':
+        setSearchText();
+
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const handleShowFilter = () => {
+    if (searchText) return true;
+    return false;
+  };
   return (
     <Card>
       {/* <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -196,7 +217,20 @@ export default function CourseListView({ minimal }) {
         dateFilter={{ sate: sortDate, setSate: setSortDate }}
       // add other filters dropdown
       />
-
+      {!table?.dense && handleShowFilter() && (
+        <CourseTableFiltersResult
+          filters={[
+            {
+              title: 'Search',
+              value: searchText,
+            },
+          ]}
+          onFilters={handleFilters}
+          onResetFilters={handleFilters}
+          results={tableData?.length}
+          sx={{ p: 2.5, pt: 0 }}
+        />
+      )}
       <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
         <TableSelectedAction
           dense={table.dense}

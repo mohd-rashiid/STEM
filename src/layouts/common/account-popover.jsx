@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import PropTypes from "prop-types"
+import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
@@ -13,7 +13,6 @@ import { Chip, Tooltip } from '@mui/material';
 import { orange } from '@mui/material/colors';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import VerifiedIcon from '@mui/icons-material/Verified';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -64,22 +63,20 @@ export default function AccountPopover({ changeTheme }) {
   const signOff = async () => {
     popover.onClose();
     navigate(paths.auth.logout);
-    changeTheme('light')
+    changeTheme('light');
   };
 
   const logout = () => {
     popover.onClose();
     navigate(paths.auth.login);
     sessionStorage.clear();
-    changeTheme('light')
-
+    changeTheme('light');
   };
 
   const handleClickItem = (path) => {
     popover.onClose();
     router.push(path);
   };
-
 
   return (
     <>
@@ -126,14 +123,12 @@ export default function AccountPopover({ changeTheme }) {
       </IconButton>
 
       {mdUp && (
-        <Stack
-          onClick={popover.onOpen}
-          alignItems="center" px={2}>
+        <Stack onClick={popover.onOpen} alignItems="center" px={2}>
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
             {account?.name}
           </Typography>
           <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-            {userType === 'country_head' ? partnerProfile?.country?.name : ""}  {userType?.replace('_', ' ')}
+            {userType?.replace('_', ' ')}, {userType === 'country_head' ? partnerProfile?.country?.name : ""}
           </Typography>
         </Stack>
       )}
@@ -165,7 +160,7 @@ export default function AccountPopover({ changeTheme }) {
               label="Guest"
             />
           )}
-          {account?.is_verified && (
+          {/* {account?.is_verified && (
             <Chip
               sx={{ position: 'absolute', top: 10, right: 10, fontSize: '12px' }}
               size="small"
@@ -173,7 +168,7 @@ export default function AccountPopover({ changeTheme }) {
               label="Verified"
               icon={<VerifiedIcon fontSize="small" />}
             />
-          )}
+          )} */}
         </Stack>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
@@ -207,5 +202,5 @@ export default function AccountPopover({ changeTheme }) {
 }
 
 AccountPopover.propTypes = {
-  changeTheme: PropTypes.any
-}
+  changeTheme: PropTypes.any,
+};
