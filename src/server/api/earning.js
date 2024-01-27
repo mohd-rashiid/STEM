@@ -5,12 +5,14 @@ import { activeSnack } from '../store/common';
 
 export const getAllEarning = createAsyncThunk(
   'earning/list',
-  async ({ page, sort, date, search, limit, dispatch }) => {
+  async ({ page, sort, date, search, limit, dispatch, partner_type, partner }) => {
     try {
       const response = await get(
         `/earning/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 10}&sort=${
           sort && sort
-        }&dateFrom=${date.from}&dateTo=${date.to}`
+        }&dateFrom=${date.from}&dateTo=${date.to}&partner_type=${partner_type || ''}&partner=${
+          partner || ''
+        }`
       );
       // console.log(response);
       if (response) {

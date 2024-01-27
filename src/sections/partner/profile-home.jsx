@@ -89,48 +89,12 @@ export default function ProfileHome({ info, posts }) {
         </Stack>
 
         <Box sx={{ typography: 'body2', maxWidth: 500 }}>
-          {/* {partnerDetails?.name} is a {partnerDetails?.type?.replace('_', ' ')} partner under{' '}
-          {partnerDetails?.head_partner?.name}, the head partner, and  */}
-          he joined on {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
+          joined on {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
         </Box>
       </Stack>
     </Card>
   );
 
-  // const renderPostInput = (
-  //   <Card sx={{ p: 3 }}>
-  //     <InputBase
-  //       multiline
-  //       fullWidth
-  //       rows={4}
-  //       placeholder="Share what you are thinking here..."
-  //       sx={{
-  //         p: 2,
-  //         mb: 3,
-  //         borderRadius: 1,
-  //         border: (theme) => `solid 1px ${alpha(theme.palette.grey[500], 0.2)}`,
-  //       }}
-  //     />
-
-  //     <Stack direction="row" alignItems="center" justifyContent="space-between">
-  //       <Stack direction="row" spacing={1} alignItems="center" sx={{ color: 'text.secondary' }}>
-  //         <Fab size="small" color="inherit" variant="softExtended" onClick={handleAttach}>
-  //           <Iconify icon="solar:gallery-wide-bold" width={24} sx={{ color: 'success.main' }} />
-  //           Image/Video
-  //         </Fab>
-
-  //         <Fab size="small" color="inherit" variant="softExtended">
-  //           <Iconify icon="solar:videocamera-record-bold" width={24} sx={{ color: 'error.main' }} />
-  //           Streaming
-  //         </Fab>
-  //       </Stack>
-
-  //       <Button variant="contained">Post</Button>
-  //     </Stack>
-
-  //     <input ref={fileRef} type="file" style={{ display: 'none' }} />
-  //   </Card>
-  // );
 
   const address = partnerDetails?.address;
 

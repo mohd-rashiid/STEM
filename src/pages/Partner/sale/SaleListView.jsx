@@ -67,6 +67,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
+  const [selectedPartner, setSelectedPartner] = useState('');
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState();
   const [sort, setSort] = useState('');
@@ -109,29 +110,18 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       search: searchText || '',
       date: sortDate,
       limit: table.rowsPerPage,
-      partner: partnerId || '',
+      partner: selectedPartner?.value || partnerId,
       status: sort,
       type: saleType,
       partnerType: selectedPartnerType?.value,
       dispatch,
     };
-    if (partnerType === 'country_head' && partnerId) {
+    if (partnerType === 'country_head' && (partnerId || selectedPartner?.value)) {
       dispatch(getSinglePartnerSale(credentials));
     } else {
       dispatch(getAllSale(credentials));
     }
-  }, [
-    dispatch,
-    saleType,
-    searchText,
-    sort,
-    sortDate,
-    table.page,
-    table.rowsPerPage,
-    partnerId,
-    selectedPartnerType,
-    partnerType,
-  ]);
+  }, [dispatch, saleType, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId, selectedPartnerType, partnerType, selectedPartner?.value]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -207,6 +197,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       case 'Partner Type':
         setSelectedPartnerType();
         break;
+      case 'Partner':
+        setSelectedPartner();
+        break;
       case 'Sale Type':
         setSaleType();
         setSaleTypeLabel();
@@ -220,6 +213,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         setSaleType();
         setSearchText();
         setSortDate();
+        setSelectedPartner();
 
         break;
 
@@ -303,11 +297,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
             setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedPartner={setSelectedPartner}
           />
 
-          {!table?.dense && (selectedPartnerType?.label || saleTypeLabel || sortDate || searchText) && (
+          {!table?.dense && (selectedPartnerType?.label || selectedPartner?.label || saleTypeLabel || sortDate || searchText) && (
             <SaleTableFiltersResult
               filters={[
                 {
@@ -318,7 +312,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   title: 'Partner Type',
                   value: selectedPartnerType?.label,
                 },
-
+                {
+                  title: 'Partner',
+                  value: selectedPartner?.label,
+                },
                 {
                   title: 'Date',
                   value: sortDate,

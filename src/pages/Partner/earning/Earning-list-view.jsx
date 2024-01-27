@@ -44,14 +44,7 @@ import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { id: '', label: 'No.' },
-  { id: 'createDate', label: 'Date' },
-  { id: 'sale_type', label: 'Sale Value' },
-  { id: 'commission', label: 'Commission ' },
-  // { id: 'total_price', label: 'Total price', align: 'center' },
-  { id: 'status', label: 'Status' },
-];
+
 
 // ----------------------------------------------------------------------
 
@@ -71,6 +64,25 @@ export default function EarningListView({ minimal, partnerId }) {
     earningList: state.earning.earning,
   }));
 
+
+  const TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'commission', label: 'Commission' },
+    { id: 'status', label: 'Status' },
+  ];
+
+  if (partnerType === 'country_head') {
+    TABLE_HEAD.splice(4, 0,
+      { id: 'partner_name', label: 'Partner' },
+      { id: 'partner_type', label: 'Partner Type' },
+    )
+  }
+
+
+  const [selectedPartner, setSelectedPartner] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -81,6 +93,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
 
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -88,15 +101,16 @@ export default function EarningListView({ minimal, partnerId }) {
       date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
-      partner: partnerId,
+      partner: selectedPartner?.value || partnerId,
+      partner_type: selectedPartnerType?.value,
       dispatch,
     };
-    if (partnerType === 'country_head' && partnerId) {
+    if (partnerType === 'country_head' && (partnerId || selectedPartner?.value)) {
       dispatch(getSinglePartnerEarning(credentials));
     } else {
       dispatch(getAllEarning(credentials));
     }
-  }, [dispatch, partnerId, partnerType, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, partnerId, partnerType, searchText, selectedPartner, selectedPartnerType?.value, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -135,11 +149,8 @@ export default function EarningListView({ minimal, partnerId }) {
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
-
       enqueueSnackbar('Delete success!');
-
       setTableData(deleteRow);
-
       table.onUpdatePageDeleteRow(dataInPage?.length);
     },
     [dataInPage?.length, enqueueSnackbar, table, tableData]
@@ -158,6 +169,7 @@ export default function EarningListView({ minimal, partnerId }) {
     },
     [router]
   );
+
   // console.log(table.rowsPerPage);
   // console.log(table.page);
   // const handleFilters = (type) => {
@@ -244,9 +256,8 @@ export default function EarningListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${
-                earningList?.totalEarningsAmount || 0
-              } `}
+              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0
+                } `}
             />
           </Stack>
 
@@ -256,7 +267,8 @@ export default function EarningListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+            setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedPartner={setSelectedPartner}
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -352,6 +364,7 @@ export default function EarningListView({ minimal, partnerId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+
                     />
                   ))}
                 </TableBody>

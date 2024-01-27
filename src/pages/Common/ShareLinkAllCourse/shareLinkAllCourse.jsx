@@ -11,8 +11,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { frontEndUrl } from 'src/server/api/http';
 import { SeoIllustration } from 'src/assets/illustrations';
-import CourseListView from 'src/pages/Admin/SaleItems/CourseListView';
 
+import SaleItemListView from 'src/sections/saleItem/saleItemListView';
 import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
 import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
@@ -91,10 +91,10 @@ export default function ShareLinkAllCourse() {
       </Stack>
 
       <Stack lg={12} sx={{ marginTop: '1rem' }}>
-        {location?.pathname === paths.dashboard.sale_items ? (
-          <CourseListView />
-        ) : (
+        {location?.pathname === `${paths.dashboard.root}/app` ? (
           <AllCourseShare />
+        ) : (
+          <SaleItemListView />
         )}
       </Stack>
     </>

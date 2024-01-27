@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -9,6 +10,8 @@ import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, IconButton, CircularProgress } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
@@ -104,13 +107,15 @@ export default function EarningTableRow({
           {partnerType === 'country_head' && (
             <>
               <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
+                <Link to={paths.dashboard.partner_view(partner?._id)}>
+                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                    {partner?.name}
+                  </Typography>
+                </Link>
               </TableCell>
               <TableCell align="left">
                 <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner_type?.title}
+                  {partner_type?.title || '---'}
                 </Typography>
               </TableCell>
             </>
@@ -120,7 +125,6 @@ export default function EarningTableRow({
             <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
               <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
                 onClick={() => handleEditClick(row)}
-
               >
                 {sale_item?.course?.title}
               </Typography>
@@ -134,7 +138,6 @@ export default function EarningTableRow({
               >
                 {sale_item?.school?.name}
               </Typography>
-
             </TableCell>
           )}
 

@@ -408,7 +408,7 @@ export default function PartnerDetailsPage() {
                       <Card
                         variant="outlined"
                         className="box-shadow-unset"
-                        sx={{ padding: '16px', width: '100%' /* set your desired max width */ }}
+                        sx={{ padding: '16px', width: '100%' }}
                       >
                         <Grid
                           sx={{ display: 'flex', alignItem: 'center', justifyContent: 'start' }}
@@ -460,7 +460,7 @@ export default function PartnerDetailsPage() {
                                 minWidth: '140px',
                               }}
                             >
-                              {'Prtner Type : '}
+                              {'Partner Type : '}
                             </Typography>
                             {partnerDetails?.partner_type?.title}
                           </Typography>
@@ -499,7 +499,6 @@ export default function PartnerDetailsPage() {
                       alignItem: 'center',
                       justifyContent: 'space-evenly',
                       width: '100%',
-                      // paddingRight: '1rem',
                     }}
                   >
                     <Grid
@@ -510,12 +509,10 @@ export default function PartnerDetailsPage() {
                         variant="outlined"
                         sx={{
                           padding: '16px',
-                          // maxWidth: '400px',
                           alignContent: 'center',
                           margINy: 'auto',
                           marginBottom: '1rem',
                           width: '100%',
-                          /* set your desired max width */
                         }}
                       >
                         <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
@@ -564,7 +561,6 @@ export default function PartnerDetailsPage() {
                             sx={{ display: 'flex', alignItems: 'center' }}
                           >
                             {moment(partnerDetails?.createdAt).format('ll')}
-                            {/* {partnerDetails?.createdAt} */}
                           </Typography>
                         )}
                       </Card>
@@ -574,7 +570,7 @@ export default function PartnerDetailsPage() {
                       <Card
                         variant="outlined"
                         className="box-shadow-unset"
-                        sx={{ padding: '16px', width: '100%' /* set your desired max width */ }}
+                        sx={{ padding: '16px', width: '100%' }}
                       >
                         <Typography sx={{ fontSize: '14px', fontWeight: '600' }}>
                           Address

@@ -1,10 +1,13 @@
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
 import TableRow from '@mui/material/TableRow';
 import Checkbox from '@mui/material/Checkbox';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -25,10 +28,8 @@ export default function EarningTableRow({
   page,
   rowsPerPage,
 }) {
-  const { commission_percentage, total_price, createdAt, status, commission_amount } = row;
-  console.log(index);
-  // const confirm = useBoolean();
-  // const popover = usePopover();
+  const { commission_percentage, partner_type, total_price, createdAt, status, commission_amount, partner
+  } = row;
 
   return (
     <>
@@ -45,7 +46,6 @@ export default function EarningTableRow({
           </TableCell>
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
@@ -54,11 +54,11 @@ export default function EarningTableRow({
               primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
               // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
+            // secondaryTypographyProps={{
+            //   mt: 0.5,
+            //   component: 'span',
+            //   typography: 'caption',
+            // }}
             />
           </TableCell>
 
@@ -78,13 +78,27 @@ export default function EarningTableRow({
               }
               // secondary={`${commission_percentage}%`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
+            // secondaryTypographyProps={{
+            //   mt: 0.5,
+            //   component: 'span',
+            //   typography: 'caption',
+            // }}
             />
           </TableCell>
+
+          <TableCell align="left">
+            <Link to={paths.dashboard.partner_view(partner?._id)}>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {partner?.name}
+              </Typography>
+            </Link>
+          </TableCell>
+          <TableCell align="left">
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {partner_type || '---'}
+            </Typography>
+          </TableCell>
+
 
           <TableCell>
             <Label

@@ -13,6 +13,7 @@ import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
+import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -322,7 +323,7 @@ const partnerRoutes = [
 
   {
     path: 'sale-items',
-    element: <SaleItemsListView />,
+    element: <SaleItemsListViewForPartner />,
   },
   {
     path: 'partner',

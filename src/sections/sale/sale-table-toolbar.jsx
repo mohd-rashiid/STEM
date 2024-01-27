@@ -10,6 +10,7 @@ import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/materia
 
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import { getAllPartner } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
@@ -27,13 +28,16 @@ export default function SalesTableToolbar({
   setType,
   setSaleTypeLabel,
   setSelectedPartnerType,
+  setSelectedPartner
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
   const { data: currentPartnerType } = useGetEncryptLocalData('partnerType');
 
-  const { partnerType } = useSelector((state) => ({
+  const { partnerType, partnersList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
+    partnersList: state.partner.partner,
+
   }));
   const { sate, setSate } = dateFilter;
 
@@ -82,6 +86,43 @@ export default function SalesTableToolbar({
       dispatch(getAllPartnerType(credentials));
     }
   }, [dispatch, currentPartnerType, partnerTypeSearchText]);
+
+
+
+  // partner
+  const [partnerSearchText, setPartnerSearchText] = useState('');
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartner(newValue || '');
+  };
+  const optionPartner = [
+    { label: 'All', value: '' },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleEntersPartner = (textEntered) => {
+    setPartnerSearchText(textEntered);
+  };
+
+  useEffect(() => {
+    if (currentPartnerType === 'country_head') {
+
+      const credentials = {
+        page: '',
+        search: partnerSearchText,
+        dispatch,
+        limit: "",
+        type: "",
+        partner_type: "",
+        country: "",
+      };
+      dispatch(getAllPartner(credentials));
+    }
+  }, [currentPartnerType, dispatch, partnerSearchText]);
+
+
   return (
     <>
       <Stack
@@ -141,11 +182,42 @@ export default function SalesTableToolbar({
             </Select>
           </FormControl>
         </Stack>
+
+        {currentPartnerType === 'country_head' && (
+          <Stack lg={3} sx={{ mr: 2 }}>
+            <Autocomplete
+              id="partner-select-demo"
+              sx={{ width: 200 }}
+              options={optionPartner}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handlePartnerAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner"
+                  onChange={handleEntersPartner}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
         {currentPartnerType === 'country_head' && (
           <Stack lg={3}>
             <Autocomplete
               id="partnerType-select-demo"
-              sx={{ width: 300 }}
+              sx={{ width: 200 }}
               options={optionPartnerType}
               autoHighlight
               size="small"
@@ -247,5 +319,6 @@ SalesTableToolbar.propTypes = {
   type: PropTypes.any,
   setType: PropTypes.any,
   setSaleTypeLabel: PropTypes.any,
-  setSelectedPartnerType: PropTypes.any,
+  setSelectedPartnerType: PropTypes.func,
+  setSelectedPartner: PropTypes.func,
 };
