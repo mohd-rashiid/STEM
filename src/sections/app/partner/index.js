@@ -31,15 +31,11 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     earningsChartData: state.dashboard.earningsChart,
     salesChart: state.dashboard.salesChart,
   }));
-  // const { enqueueSnackbar } = useSnackbar();
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
-  // console.log(salesChart);
-  // console.log(earningsChartData);
   const averageSales = totalSalesValue / totalSalesCount;
 
   const averageEarnings = totalEarningsValue / totalEarningsCount;
-  // Initial selected year
 
   const handleYearChange = (event) => {
     const newYear = event.target.value;
