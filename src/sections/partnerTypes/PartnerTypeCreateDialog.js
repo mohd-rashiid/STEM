@@ -321,7 +321,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
                 <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                  Select Header Partner Type
+                  Select Head Partner Type
                 </Typography>
                 <ReactSelect
                   onInputChange={handleEntersPartnerType}

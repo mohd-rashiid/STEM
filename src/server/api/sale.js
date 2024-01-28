@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const createSale = createAsyncThunk(
   'sale/create',
-  async ({ state, dispatch, handleClose, handleClear, partnerType }) => {
+  async ({ state, dispatch, handleClose, handleClear }) => {
     try {
       const URL = `/sale/admin/new`;
       const response = await post(URL, state);
@@ -30,7 +30,7 @@ export const getAllSale = createAsyncThunk(
       const response = await get(
         `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&partner=${partner ?? ''}&status=${status || ''}&type=${type || ''}&partner_type=${
+        }&partner=${partner || ''}&status=${status || ''}&type=${type || ''}&partner_type=${
           partnerType || ''
         }`
       );

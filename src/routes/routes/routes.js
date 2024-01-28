@@ -14,6 +14,7 @@ import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
+import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -38,9 +39,7 @@ const PartnerTypePartnerView = lazy(() => import('src/pages/Partner/partnerType/
 const PartneredSchools = lazy(
   () => import('src/pages/Partner/partneredSchools/partner-school-list-view')
 );
-const PartneredSchoolsDetailsPage = lazy(
-  () => import('src/pages/Partner/partneredSchools/partnerSchoolView')
-);
+
 const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
 const PartnerRegistration = lazy(
@@ -311,10 +310,7 @@ const partnerRoutes = [
     path: 'partnership-schools',
     element: <PartneredSchools />,
   },
-  {
-    path: 'partnership-schools/:id',
-    element: <PartneredSchoolsDetailsPage />,
-  },
+
   {
     path: 'sale',
     element: <PartnerSaleListView />,
@@ -323,7 +319,7 @@ const partnerRoutes = [
 
   {
     path: 'sale-items',
-    element: <SaleItemsListView />,
+    element: <SaleItemsListViewForPartner />,
   },
   {
     path: 'partner',

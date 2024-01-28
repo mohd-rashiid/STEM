@@ -182,7 +182,6 @@ export default function ListToolbar({
               <StyledSearch
                 size="small"
                 sx={{ mr: 1, my: 1, width: 200 }}
-                // value={filterName}
                 onChange={onFilterName}
                 placeholder="Search..."
                 startAdornment={

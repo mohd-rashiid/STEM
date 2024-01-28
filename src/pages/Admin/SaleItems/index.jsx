@@ -1,8 +1,4 @@
-// import { useState } from 'react';
-// import { useSnackbar } from 'notistack';
-
 import Container from '@mui/material/Container';
-// import { useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -12,14 +8,8 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 export default function SaleItemsListView() {
-  // const theme = useTheme();
   const settings = useSettingsContext();
-  // const { enqueueSnackbar } = useSnackbar();
-  // const [sort, setSort] = useState('school');
-  // const handleCopy = () => {
-  //   enqueueSnackbar('Link copied!', { variant: 'success' });
-  // };
-  // const SPACING = 3;
+
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>

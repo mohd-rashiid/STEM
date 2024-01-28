@@ -72,15 +72,7 @@ export default function PartnerTypePartnerView() {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
   // }
-  // if (role === 'partner' && userType !== 'country_head') {
-  //   TABLE_HEAD.push(
-  //     { _id: 'country', label: 'Country', alignRight: false },
-  //     { _id: '', label: 'Action', alignRight: true }
-  //   );
-  // }
-  // if (role === 'partner' && userType === 'country_head') {
-  //   TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
-  // }
+
   useEffect(() => {
     const credentials = {
       page: page + 1,

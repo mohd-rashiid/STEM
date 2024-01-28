@@ -43,6 +43,7 @@ export default function PartnerCommissionTableRow({
     direct_commission,
     _id,
     type,
+    priority
   } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -149,6 +150,11 @@ export default function PartnerCommissionTableRow({
               {type}
             </Typography>
           </TableCell>
+          <TableCell align="left">
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {priority}
+            </Typography>
+          </TableCell>
 
           {role === 'partner' && (
             <TableCell align="left">
@@ -175,6 +181,8 @@ export default function PartnerCommissionTableRow({
               </Stack>
             </TableCell>
           )}
+
+
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
               <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>

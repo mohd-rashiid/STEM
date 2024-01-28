@@ -684,21 +684,20 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           message: 'pin-code head is required',
                         },
                       })}
-                      sx={{ width: '100%', mb: 0.5 }}
+                      sx={{ width: '100%' }}
                       error={!!errors?.pincode}
                       helperText={errors?.pincode?.message}
                       size="small"
                       type="number"
                     />
-                  </Stack>
-                  <Stack>
+
                     <TextField
                       name="country"
                       required
                       label="Country"
                       error={!!errors.country}
                       helperText={errors?.country?.message}
-                      sx={{ width: '100%', mb: 0.5, mt: 1.7 }}
+                      sx={{ width: '100%' }}
                       size="small"
                       value={partnerDetails?.country?.name}
                       type="text"
@@ -729,20 +728,19 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           onChange={handleTextFieldChangeState}
                           inputProps={{
                             ...params.inputProps,
-                            autoComplete: 'new-password', // disable autocomplete and autofill
+                            autoComplete: 'new-password',
                           }}
+                          size="small"
                         />
                       )}
                     />
-                  </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
+
                     <Autocomplete
                       id="district-select-demo"
                       sx={{ width: '100%' }}
                       options={optionDistrict}
                       autoHighlight
                       getOptionLabel={(option) => option.label}
-                      // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
                       onChange={handleAutocompleteChangeDistrict}
                       renderOption={(props, option) => (
                         <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -759,6 +757,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                             ...params.inputProps,
                             autoComplete: 'new-password', // disable autocomplete and autofill
                           }}
+                          size="small"
                         />
                       )}
                     />

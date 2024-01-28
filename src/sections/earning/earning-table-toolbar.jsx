@@ -5,6 +5,16 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 // import IconButton from '@mui/material/IconButton';
 
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { Box, Autocomplete } from '@mui/material';
+
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
+import { getAllPartner } from 'src/server/api/partner';
+import { getAllPartnerType } from 'src/server/api/partnerType';
+
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
@@ -14,65 +24,91 @@ export default function EarningsTableToolbar({
   onFilters,
   //
   isSearchAvailable,
+  setSelectedPartnerType,
+  setSelectedPartner,
   // dateFilter,
   dateFilter = { sate: { from: null, to: null }, setSate: () => { } },
 }) {
   const popover = usePopover();
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
+  const { data: userType } = useGetEncryptLocalData('partnerType');
 
+
+  const { partnerType, partnersList } = useSelector((state) => ({
+    partnerType: state.partnerType.partnerType,
+    partnersList: state.partner.partner,
+  }));
   const { sate, setSate } = dateFilter;
 
-  // const handleFilterName = useCallback(
-  //   (event) => {
-  //     onFilters('name', event.target.value);
-  //   },
-  //   [onFilters]
-  // );
+  // partner type
+  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+  useEffect(() => {
+    if (userType === 'country_head') {
 
-  // const handleFilterService = useCallback(
-  //   (event) => {
-  //     onFilters(
-  //       'service',
-  //       typeof event.target.value === 'string' ? event.target.value.split(',') : event.target.value
-  //     );
-  //   },
-  //   [onFilters]
-  // );
+      const credentials = {
+        page: '',
+        search: partnerTypeSearchText,
+        dispatch,
+        limit: '',
+        sort: '',
+      };
+      dispatch(getAllPartnerType(credentials));
+    }
+  }, [dispatch, partnerTypeSearchText, userType]);
 
-  // const handleFilterStartDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('startDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
 
-  // const handleFilterEndDate = useCallback(
-  //   (newValue) => {
-  //     onFilters('endDate', newValue);
-  //   },
-  //   [onFilters]
-  // );
+  // partner
+  const [partnerSearchText, setPartnerSearchText] = useState('');
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartner(newValue || '');
+  };
+  const optionPartner = [
+    { label: 'All', value: '' },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
 
-  // const handleFromDateChange = (date) => {
-  //   setSate((prevSate) => ({
-  //     ...prevSate,
-  //     from: date,
-  //   }));
-  // };
+  const handleEntersPartner = (textEntered) => {
+    setPartnerSearchText(textEntered);
+  };
 
-  // const handleToDateChange = (date) => {
-  //   setSate((prevSate) => ({
-  //     ...prevSate,
-  //     to: date,
-  //   }));
-  // };
+  useEffect(() => {
+    if (userType === 'country_head') {
+
+      const credentials = {
+        page: '',
+        search: partnerSearchText,
+        dispatch,
+        limit: "",
+        type: "",
+        partner_type: "",
+        country: "",
+      };
+      dispatch(getAllPartner(credentials));
+    }
+  }, [dispatch, partnerSearchText, userType]);
 
   return (
     <>
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
+        justifyContent="space-between"
         direction={{
           xs: 'column',
           md: 'row',
@@ -82,59 +118,67 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {/* <FormControl
-          sx={{
-            flexShrink: 0,
-            width: { xs: 1, md: 180 },
-          }}
-        >
-          <InputLabel>Service</InputLabel>
 
-          <Select
-            multiple
-            value={[1, 2, 3]}
-            // onChange={handleFilterService}
-            input={<OutlinedInput label="Service" />}
-            renderValue={(selected) => selected.map((value) => value).join(', ')}
-            sx={{ textTransform: 'capitalize' }}
-          >
-            {[1, 2, 3].map((option) => (
-              <MenuItem key={option} value={option}>
-                <Checkbox disableRipple size="small" checked={filters.includes(option)} />
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
+        {userType === 'country_head' && <Stack flexDirection="row">
+          <Stack lg={3} sx={{ mr: 2 }}>
+            <Autocomplete
+              id="partner-select-demo"
+              sx={{ width: 200 }}
+              options={optionPartner}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handlePartnerAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner"
+                  onChange={handleEntersPartner}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          <Stack lg={3}>
+            <Autocomplete
+              id="partnerType-select-demo"
+              sx={{ width: 200 }}
+              options={optionPartnerType}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner Type"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        </Stack>}
 
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
+
         <Stack flexDirection="row" lg={4}>
           <TextField
             name="date"
@@ -239,5 +283,7 @@ EarningsTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   dateFilter: PropTypes.object,
+  setSelectedPartnerType: PropTypes.func,
+  setSelectedPartner: PropTypes.func,
   onFilters: PropTypes.func,
 };

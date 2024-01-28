@@ -46,7 +46,6 @@ export default function CourseListView({ minimal }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  // const { role } = useGetRoles();
 
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
@@ -56,7 +55,6 @@ export default function CourseListView({ minimal }) {
     courseList: state.Course.courses,
   }));
 
-  // console.log(courseList);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -70,16 +68,12 @@ export default function CourseListView({ minimal }) {
 
   const totalPage = courseList?.total;
   const TABLE_HEAD = [
-    { id: 'images', label: '' },
     { id: 'title', label: 'Sale Item Name' },
     // { id: 'description', label: 'Description' },
     // { id: 'updatedAt', label: 'Update' },
     { id: 'action', label: '' },
     { id: '', label: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
 
   useEffect(() => {
     const credentials = {
