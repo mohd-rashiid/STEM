@@ -21,7 +21,7 @@ import DashboardContentSchool from 'src/sections/app/school/DashboardContentScho
 
 // ----------------------------------------------------------------------
 
-export default function DashboardAdminApp() {
+export default function DashboardSchoolApp() {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const { dashLoading } = useSelector((state) => ({
