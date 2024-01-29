@@ -76,8 +76,6 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
     const response = await post('dashboard/login', state);
     dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
     if (response) {
-      console.log(response);
-
       useSetToken(response?.token);
       if (response?.role === 'user') {
         if (response?.user_roles?.length >= 2) {
