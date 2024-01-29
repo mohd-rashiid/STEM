@@ -6,18 +6,14 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Card, Grid, Stack, Button, MenuItem, Typography } from '@mui/material';
+import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
-import { usePopover } from 'src/components/custom-popover';
-import CustomPopover from 'src/components/custom-popover/custom-popover';
 
 const SupportMaterials = ({ materialData }) => {
   const [isMaterials, setIsMaterials] = useState(true);
-  const popover = usePopover();
 
   return (
     <>
@@ -25,7 +21,7 @@ const SupportMaterials = ({ materialData }) => {
         <Typography fontSize={18} fontWeight={700}>
           Support Materials
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
-            6 Materials
+            {materialData?.total} Materials
           </Typography>
         </Typography>
         <Button onClick={() => setIsMaterials(!isMaterials)}>
@@ -34,7 +30,7 @@ const SupportMaterials = ({ materialData }) => {
       </Box>
       {isMaterials && (
         <Grid container spacing={1} mt="32px">
-          {materialData?.map((item, key) => (
+          {materialData?.supportMaterials?.map((item, key) => (
             <Grid key={key} md="6">
               <Link
                 key={key}
@@ -54,25 +50,18 @@ const SupportMaterials = ({ materialData }) => {
                       {item?.title}
                     </Typography>
                     <Stack direction="row" my={1}>
-                      <TextSnippetIcon fontSize="medium" sx={{ color: '#795192' }} />
-                      <PlayCircleIcon fontSize="medium" sx={{ color: '#795192' }} />
+                      {item && item?.pdf_url && item?.pdf_url[0] && (
+                        <TextSnippetIcon fontSize="medium" sx={{ color: '#795192' }} />
+                      )}
+                      {item && item?.video_url && item?.video_url[0] && (
+                        <PlayCircleIcon fontSize="medium" sx={{ color: '#795192' }} />
+                      )}
                     </Stack>
 
                     <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
                       {item?.description}
                     </TextMaxLine>
                   </Box>
-                  <CustomPopover
-                    open={popover.open}
-                    onClose={popover.onClose}
-                    arrow="right-top"
-                    sx={{ width: 160 }}
-                  >
-                    <MenuItem>
-                      <Iconify icon="solar:share-bold" />
-                      Share
-                    </MenuItem>
-                  </CustomPopover>
                 </Card>
               </Link>
             </Grid>

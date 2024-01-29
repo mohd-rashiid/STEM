@@ -119,8 +119,7 @@ export default function CourseTableRow({
     //     return 'danger'
     // }
   };
-
-  console.log(handleColor(0));
+  
   return (
     <>
       {loading ? (

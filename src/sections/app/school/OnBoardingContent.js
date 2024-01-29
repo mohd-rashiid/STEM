@@ -312,7 +312,7 @@ export default function OnBoardingContent({ onBoardingData }) {
             {schoolClassList?.schoolClasses?.map((item, key) => (
               <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
                 <Chip
-                  label={`Class ${item?.title}`}
+                  label={`${item?.title}`}
                   sx={{
                     width: 'max-content',
                     height: '40px',
