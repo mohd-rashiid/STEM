@@ -4,13 +4,17 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import SchoolIcon from '@mui/icons-material/School';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
 
 import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import labModelImage from 'src/assets/labModel/labmodel.png';
+
 import Image from 'src/components/image';
-import Label from 'src/components/label';
 import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
@@ -19,43 +23,46 @@ export default function SchoolDashboardCard({ post }) {
 
   const smUp = useResponsive('up', 'sm');
 
-  const {
-    title,
-    description,
-    image,
-    label
-  } = post;
-
   return (
-    <Stack component={Card} direction="row" width="50%">
+    <Stack component={Card} direction="row" width="100%">
       {smUp && (
         <Box
           sx={{
             width: 120,
-            height: 140,
+            height: 175,
             position: 'relative',
             flexShrink: 0,
             padding: 1
           }}
         >
-          <Image alt={title} src={image} sx={{ height: 1, width: "120px", borderRadius: 1.5 }} />
+          <Image alt={post?.name} src={labModelImage} sx={{ height: 1, width: "160px", borderRadius: 1.5 }} />
         </Box>
       )}
       <Stack
         sx={{
           py: 3,
-          px: 4
+          px: 8
         }}
       >
         <Stack spacing={1} flexGrow={1}>
-          <Label variant="soft" sx={{ width: "fit-content" }} color="info" >{label}</Label>
+          <TextMaxLine variant="subtitle2" line={2} color='#00A76F' sx={{display:'flex', alignItems:'center'}}>
+            <SchoolIcon fontSize='small' sx={{mr:1}}/>
+          School Details
+            </TextMaxLine>
           <Link color="inherit" component={RouterLink} href="#">
-            <TextMaxLine variant="subtitle2" line={2}>
-              {title}
+            <TextMaxLine variant="subtitle2" line={2} sx={{display:'flex', alignItems:'center'}}>
+              {post?.name}
+              {post?.school?.is_subscribed && (
+              <VerifiedIcon fontSize="small" sx={{color: '#1877F2', ml:1 }} />
+              )}
             </TextMaxLine>
           </Link>
-          <TextMaxLine line={1} variant="body2" sx={{ color: 'text.secondary' }}>
-            {description}
+          <TextMaxLine line={1} variant="caption" pt={2} sx={{ color: 'text.secondary',display:'flex', alignItems:'center' }}>
+            <ScienceOutlinedIcon fontSize='small' sx={{mr:1}}/>
+            Lab Model
+          </TextMaxLine>
+          <TextMaxLine line={1} variant="subtitle2">
+            {post?.school?.lab_model?.title}
           </TextMaxLine>
         </Stack>
       </Stack>

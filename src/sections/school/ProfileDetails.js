@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
@@ -9,6 +10,8 @@ import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import { Chip, CardMedia, Typography, CardContent } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { fNumber } from 'src/utils/format-number';
 
@@ -79,17 +82,19 @@ export default function ProfileDetails({ info }) {
   );
 
   const labModel = (
-    <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px' }}>
-      <CardMedia component="img" height="160px" image={labModel1} alt="green iguana" />
-      <CardContent>
-        <Typography fontSize={15} fontWeight={600} component="div">
-          Lab Model 1
-        </Typography>
-        <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" width="75%">
-          31 Nov 2022 My Life, My Job, My Career: How 7 Simple Event Helped Me Succeed
-        </Typography>
-      </CardContent>
-    </Card>
+    <Link to={paths?.dashboard?.lab} style={{ textDecoration: 'none' }}>
+      <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px' }}>
+        <CardMedia component="img" height="160px" image={labModel1} alt="green iguana" />
+        <CardContent>
+          <Typography fontSize={15} fontWeight={600} component="div">
+            {info?.school?.lab_model?.title}
+          </Typography>
+          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" width="75%">
+            {info?.school?.lab_model?.description}
+          </Typography>
+        </CardContent>
+      </Card>
+    </Link>
   );
 
   const renderContact = (

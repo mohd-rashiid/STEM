@@ -15,6 +15,11 @@ export default function ClassAndDivisionFilter({ filterData }) {
     setSelectedDivision,
   } = filterData;
 
+  const handleSelectedClass = () => {
+    setSelectedClass("")
+    setSelectedDivision('')
+  }
+
   return (
     <Stack>
       <Typography fontSize={18} fontWeight={700} pb="24px" color="#212B36">
@@ -23,7 +28,7 @@ export default function ClassAndDivisionFilter({ filterData }) {
       <Stack direction="row" spacing={2}>
         <Chip
           label="All"
-          onClick={() => setSelectedClass('')}
+          onClick={handleSelectedClass}
           sx={{
             width: 'max-content',
             height: '40px',
