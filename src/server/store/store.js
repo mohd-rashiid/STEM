@@ -24,6 +24,7 @@ import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
+import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
 
 export default configureStore({
@@ -53,5 +54,6 @@ export default configureStore({
     session: sessionReducer,
     content: contentReducer,
     settings: settingsReducer,
+    supportMaterial: supportMaterialReducer,
   },
 });

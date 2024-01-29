@@ -32,7 +32,7 @@ const LabModelEquipments = ({ labModelData }) => {
         <Typography fontSize={18} fontWeight={700}>
           My Lab Name
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
-            6 Equipments
+            {labModelData?.length} Equipments
           </Typography>
         </Typography>
         <Button onClick={() => setIsEquipments(!isEquipments)}>
