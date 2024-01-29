@@ -19,6 +19,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
@@ -62,6 +63,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const { loading, earningList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
+   
   }));
 
 

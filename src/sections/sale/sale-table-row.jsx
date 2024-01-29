@@ -27,7 +27,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableRow({
+export default function SaleTableRow({
   row,
   selected,
   onSelectRow,
@@ -43,6 +43,8 @@ export default function EarningTableRow({
 }) {
   const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
   // const navigate = useNavigate();
+
+
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -247,7 +249,7 @@ export default function EarningTableRow({
   );
 }
 
-EarningTableRow.propTypes = {
+SaleTableRow.propTypes = {
   onDeleteRow: PropTypes.func,
   onEditRow: PropTypes.func,
   onSelectRow: PropTypes.func,

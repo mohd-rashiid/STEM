@@ -12,7 +12,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableFiltersResult({
+export default function SchoolTableFiltersResult({
   filters,
   onFilters,
   //
@@ -132,7 +132,7 @@ export default function EarningTableFiltersResult({
   );
 }
 
-EarningTableFiltersResult.propTypes = {
+SchoolTableFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,
@@ -174,7 +174,7 @@ Block.propTypes = {
   sx: PropTypes.object,
 };
 
-// <EarningTableFiltersResult
+// <SchoolTableFiltersResult
 // filters={[
 //   {
 //     title: 'Status',

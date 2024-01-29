@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useSnackbar } from 'notistack';
+// import { useSnackbar } from 'notistack';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -7,8 +7,8 @@ import { useState, useEffect, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
-import { Box, Autocomplete } from '@mui/material';
+// import IconButton from '@mui/material/IconButton';
+// import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { getAllSchool } from 'src/server/api/school';
@@ -31,8 +31,8 @@ export default function EarningsTableToolbar({
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-  const { sate, setSate } = dateFilter;
+  // const { enqueueSnackbar } = useSnackbar();
+  // const { sate, setSate } = dateFilter;
   // LabModel
   const [searchValue, setSearchValue] = useState('');
   const handleFilterName = useCallback(
@@ -47,25 +47,23 @@ export default function EarningsTableToolbar({
 
     schoolList: state.school.school,
   }));
+console.log(schoolList)
+console.log(setSearchValue)
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // const handleAutocompleteChange = (_, newValue) => {
+  //   setSelectedSchool(newValue?.value || '');
+  // };
+  // const handleTextFieldChange = (event) => {
+  //   setSearchValue(event.target.value);
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedSchool(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-
-    // You can also call the existing onSearchProp if needed
-    // if (onSearchProp) {
-    //   onSearchProp(event);
-    // }
-  };
+   
+  // };
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -109,11 +107,11 @@ export default function EarningsTableToolbar({
   // const handleSaleStatusChange = (event) => {
   //   setSaleStatus(event.target.value);
   // };
-  const handleCopy = () => {
-    // You can add any additional logic here when the link is copied
-    // console.log('Link copied to clipboard');
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   // You can add any additional logic here when the link is copied
+  //   // console.log('Link copied to clipboard');
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       <Stack

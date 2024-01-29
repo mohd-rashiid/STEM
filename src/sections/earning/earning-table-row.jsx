@@ -9,10 +9,11 @@ import { Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { CurrencySwitch } from 'src/hooks/Currency';
+
 import { fDate, fTime } from 'src/utils/format-time';
 
 import Label from 'src/components/label';
-
 // ----------------------------------------------------------------------
 
 export default function EarningTableRow({
@@ -30,7 +31,7 @@ export default function EarningTableRow({
 }) {
   const { commission_percentage, partner_type, total_price, createdAt, status, commission_amount, partner
   } = row;
-
+  const currency = CurrencySwitch();
   return (
     <>
       {loading ? (
@@ -64,7 +65,7 @@ export default function EarningTableRow({
 
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              ₹ {total_price}
+              {currency} {total_price}
             </Typography>
           </TableCell>
 

@@ -15,7 +15,7 @@ import { getAllCourses } from 'src/server/api/courses';
 import CourseTableToolbar from './course-table-toolbar';
 // ----------------------------------------------------------------------
 
-export default function AppWelcome({
+export default function AllCourseShare({
   title,
   description,
   address,
@@ -187,7 +187,7 @@ export default function AppWelcome({
   );
 }
 
-AppWelcome.propTypes = {
+AllCourseShare.propTypes = {
   img: PropTypes.node,
   action: PropTypes.node,
   title: PropTypes.string,

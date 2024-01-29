@@ -1,0 +1,119 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createSupportMaterial = createAsyncThunk(
+  'support-material/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/support-material/admin/all`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(
+          activeSnack({ type: 'success', message: 'support-material created successfully' })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllSupportMaterial = createAsyncThunk(
+  'support-material/list',
+  async ({ page, search, limit, school, dispatch }) => {
+    try {
+      const response = await get(
+        `/support-material/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&school=${school || ''}`
+      );
+      // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSupportMaterialDetails = createAsyncThunk(
+  'support-material/single',
+  async ({ supportMaterialId, dispatch }) => {
+    try {
+      // console.log('ID:', supportMaterialId);
+      const response = await get(`/support-material/admin/${supportMaterialId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateSupportMaterialDetails = createAsyncThunk(
+  'support-material/update',
+  async ({ state, supportMaterialId, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/support-material/admin/${supportMaterialId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        handleClose();
+        // if (navigate) {
+        //   navigate();
+        // }
+        dispatch(
+          getAllSupportMaterial({
+            page: 1,
+            search: '',
+            type: 'school',
+            limit: 10,
+            partnerType: '',
+            country: '',
+            dispatch,
+          })
+        );
+        dispatch(
+          activeSnack({ type: 'success', message: 'support-material updated Successfully' })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteSupportMaterial = createAsyncThunk(
+  'support-material/delete',
+  async ({ supportMaterialId, dispatch }) => {
+    try {
+      const response = await del(`/support-material/admin/${supportMaterialId}/`);
+      if (response) {
+        dispatch(
+          activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
+        );
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

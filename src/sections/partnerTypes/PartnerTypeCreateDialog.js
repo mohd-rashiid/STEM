@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,12 +9,13 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
   TextField,
-  Typography,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
@@ -61,14 +61,19 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   );
   // country
   // const [country, setSelectedCountry] = useState('Search Country');
-  const [selectedCountry, setSelectedCountry] = useState('Search Country');
-  const { role } = useGetRoles();
-  const [selectedCountryId, setSelectedCountryId] = useState();
-  const [countrySearchText, setCountrySearchText] = useState('');
 
-  const [partnerType, setPartnerType] = useState('Search Partner Type');
-  const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+  const { role } = useGetRoles();
+
+  // const [partnerType, setPartnerType] = useState('Search Partner Type');
+  // const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
+  // const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
+  const [searchPartnerTypeText, setSearchPartnerTypeText] = useState('');
+
+  const [selectedCountry, setSelectedCountry] = useState();
+  const [searchCountryText, setSearchCountryText] = useState('');
+  console.log(selectedPartnerType);
   // useEffect(() => {
   //   const credentials = {
   //     search: countrySearchText,
@@ -76,59 +81,39 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   //   };
   //   dispatch(getAllSession(credentials));
   // }, [countrySearchText, dispatch]);
-  console.log(selectedCountryId);
-  function handlerFinalValueSession(event) {
-    setSelectedCountry(event.label);
-    setSelectedCountryId(event.value);
-  }
-  const optionSession = [
-    {
-      options: (countryList?.countries || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchPartnerTypeText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllPartnerType(credentials));
+  }, [dispatch, searchPartnerTypeText]);
+
+  const optionCountry = [
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
-  };
   useEffect(() => {
     const credentials = {
       page: '',
-      search: countrySearchText,
+      search: searchCountryText,
       dispatch,
       limit: '',
     };
     dispatch(getAllCountry(credentials));
-  }, [countrySearchText, dispatch]);
+  }, [searchCountryText, dispatch]);
 
-  function handlerFinalValuePartnerType(event) {
-    setPartnerType(event.label);
-    setSelectedPartnerTypeId(event.value);
-  }
   const optionPartnerType = [
-    {
-      options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
+    ...(partnerTypesList?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
-
-  const handleEntersPartnerType = (textEntered) => {
-    setPartnerTypeSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerTypeSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
 
   const initial = {
     title: '',
@@ -145,46 +130,12 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
     defaultValues: initial,
   });
 
-  // const [status, setStatus] = useState('Search status');
-  // const [statusValue, setStatusValue] = useState('');
-
-  // function handlerFinalValueStatus(event) {
-  //   setStatus(event?.label);
-  //   setStatusValue(event?.value);
-  // }
-
-  // useEffect(() => {
-  //   if (isUpdate?.status) {
-  //     setStatus(isUpdate?.status);
-  //     setStatusValue(isUpdate?.status);
-  //   }
-  // }, [isUpdate]);
-
-  // console.log(status);
-
-  // const [status, setStatus] = useState('new');
-  // const statusOptions = [
-  //   { label: 'New', value: 'new' },
-  //   { label: 'Opened', value: 'opened' },
-  //   { label: 'Closed', value: 'closed' },
-  // ];
-
-  // const handleStatusChange = (event) => {
-  //   setStatus(event.target.value);
-  // };
-
-  // useEffect(() => {
-  //   if (isUpdate?._id) {
-  //     setStatus(isUpdate?.status);
-  //   }
-  // }, [isUpdate]);
-
   useEffect(() => {
     if (isUpdate?._id) {
       reset({
         country: selectedCountry || isUpdate?.country?.name,
         description: isUpdate?.description,
-        head_partner_type: partnerType,
+        // head_partner_type: partnerType,
         title: isUpdate?.title,
         priority: isUpdate?.priority,
         // type: '',
@@ -200,24 +151,31 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         // type: '',
       });
     }
-  }, [reset, isUpdate, selectedCountry, partnerType]);
+  }, [reset, isUpdate, selectedCountry]);
 
   const handleClear = () => {
     reset(initial);
-    setSelectedCountryId('');
+
     setSelectedCountry('');
-    setSelectedPartnerTypeId('');
-    setPartnerType('');
+    setSelectedPartnerType('');
+    // setSelectedPartnerTypeId('');
+    // setPartnerType('');
   };
   useEffect(() => {
-    setSelectedCountry(isUpdate?.country?.name);
-    setPartnerType(isUpdate?.head_partner_type?.title);
+    setSelectedPartnerType({
+      label: isUpdate?.head_partner_type?.title || 'Select Head partner type...',
+      value: isUpdate?.head_partner_type?._id || '',
+    });
+    setSelectedCountry({
+      label: isUpdate?.country?.name || 'Select Country',
+      value: isUpdate?.country?._id || '',
+    });
   }, [isUpdate]);
 
   useEffect(() => {
     reset({
       description: isUpdate?.description,
-      head_partner_type: isUpdate?.head_partner_type,
+
       title: isUpdate?.title,
       priority: isUpdate?.priority,
       // type: isUpdate?.type,
@@ -230,8 +188,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
     const credentials = {
       state: {
         ...formData,
-        head_partner_type: selectedPartnerTypeId,
-        country: selectedCountryId || partnerDetails?.country?._id,
+        head_partner_type: selectedPartnerType?.value,
+        country: selectedCountry?.value || partnerDetails?.country?._id,
         priority: parseInt(formData?.priority, 10),
       },
       dispatch,
@@ -244,8 +202,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         state: {
           ...isUpdate,
           ...formData,
-          head_partner_type: selectedPartnerTypeId,
-          country: selectedCountryId || partnerDetails?.country?._id,
+          head_partner_type: selectedPartnerType?.value,
+          country: selectedCountry?.value || partnerDetails?.country?._id,
           priority: parseInt(formData?.priority, 10),
         },
         partnerTypeId: isUpdate?._id,
@@ -259,7 +217,18 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       dispatch(createPartnerType(credentials));
     }
   };
-
+  const DefaultValuePartnerType = selectedPartnerType
+    ? { label: selectedPartnerType.label, value: selectedPartnerType.value }
+    : {
+        label: 'select Head partner type...',
+        value: '',
+      };
+  const DefaultValueCountry = selectedCountry
+    ? { label: selectedCountry.label, value: selectedCountry.value }
+    : {
+        label: 'select Country',
+        value: '',
+      };
   return (
     <div>
       <Dialog
@@ -282,35 +251,35 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 <Stack
                   direction="row"
                   display="flex"
-                  sx={{ marginBottom: '10px', flexDirection: 'column' }}
+                  sx={{ marginBottom: '1rem', flexDirection: 'column' }}
                 >
-                  <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                    Select Country
-                  </Typography>
-                  <ReactSelect
-                    onInputChange={handleEntersCountry}
-                    placeholder={selectedCountry}
-                    value={selectedCountry}
-                    options={optionSession}
-                    classNamePrefix="select2-selection"
-                    onChange={(e) => handlerFinalValueSession(e)}
-                    type="text"
-                    isLoading={loading}
-                    menuPortalTarget={document.body}
-                    styles={{
-                      container: (base) => ({
-                        ...base,
-                        width: '100%',
-                        marginLeft: '0px !important',
-                      }),
-                      valueContainer: (base) => ({ ...base, width: '100%' }),
-                      menuPortal: (base) => ({
-                        ...base,
-                        // Set the width to 100%
-                        borderRadius: '4px',
-                        zIndex: 9999,
-                      }),
-                    }}
+                  <Autocomplete
+                    id="partner-select-demo"
+                    sx={{ width: '100%' }}
+                    options={optionCountry}
+                    autoHighlight
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    value={DefaultValueCountry}
+                    defaultValue={DefaultValueCountry}
+                    onChange={(e, values) => setSelectedCountry(values)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Country"
+                        // name="head_partner_type"
+                        onChange={(e) => setSearchCountryText(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                        size="small"
+                      />
+                    )}
                   />
                 </Stack>
               )}
@@ -320,29 +289,33 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 display="flex"
                 sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                  Select Head Partner Type
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersPartnerType}
-                  placeholder={partnerType}
-                  value={partnerType}
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
                   options={optionPartnerType}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValuePartnerType(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValuePartnerType}
+                  defaultValue={DefaultValuePartnerType}
+                  onChange={(e, values) => setSelectedPartnerType(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label=" Head Partner Type"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
               </Stack>
 

@@ -9,7 +9,7 @@ import cover from 'src/assets/Dashboard/cover.png';
 import Image from 'src/components/image';
 // ----------------------------------------------------------------------
 
-export default function AppFeatured({ ...other }) {
+export default function EarnCourse({ ...other }) {
   const theme = useTheme();
   const renderImg = (
     <Image

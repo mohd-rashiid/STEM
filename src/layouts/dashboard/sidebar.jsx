@@ -56,6 +56,11 @@ const adminSideBarData = [
       { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
       { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
       { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
+      {
+        title: 'Support Material',
+        path: paths.dashboard.supportMaterial,
+        icon: icon('ic_booking'),
+      },
       { title: 'Course', path: paths.dashboard.course, icon: <PortraitIcon /> },
       { title: 'Exams', path: paths.dashboard.exams, icon: <PortraitIcon /> },
       { title: 'Student', path: paths.dashboard.students, icon: <PortraitIcon /> },
@@ -109,9 +114,9 @@ const schoolSideBarData = [
     // subheader: 'Dashboard',
     items: [
       { title: 'Dashboard', path: paths.dashboard.root, icon: <DashboardIcon /> },
-      { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking')},
-      { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order')},
-      { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce')},
+      { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
+      { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
+      { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
     ],
   },
 

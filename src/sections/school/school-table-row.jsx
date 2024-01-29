@@ -27,7 +27,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningTableRow({
+export default function SchoolTableRow({
   row,
   selected,
   onSelectRow,
@@ -208,7 +208,7 @@ export default function EarningTableRow({
   );
 }
 
-EarningTableRow.propTypes = {
+SchoolTableRow.propTypes = {
   onDeleteRow: PropTypes.func,
   onEditRow: PropTypes.func,
   onSelectRow: PropTypes.func,

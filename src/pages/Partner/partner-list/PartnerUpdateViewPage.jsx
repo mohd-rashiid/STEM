@@ -163,7 +163,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     partner_type: Yup.object(),
   });
 
-  const defaultValues = useMemo(
+  const defaultValues = useMemo( 
     () => ({
       name: partnerDetails?.name || '',
       phone: partnerDetails?.phone || '',

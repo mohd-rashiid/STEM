@@ -29,12 +29,12 @@ import { createSchool } from 'src/server/api/school';
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
 
-CreateSchoolDialog.propTypes = {
+UpdateSchoolDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
 };
 
-export default function CreateSchoolDialog({ open, setOpen }) {
+export default function UpdateSchoolDialog({ open, setOpen }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
