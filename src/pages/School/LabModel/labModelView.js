@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, Typography } from '@mui/material';
+import { Box, CardMedia, Container, Typography } from '@mui/material';
 
+import labModel from 'src/assets/labModel/course.png';
 import labModelImage from 'src/assets/labModel/labmodel.png';
 import { getLabModelDetails } from 'src/server/api/labModel';
 
@@ -20,7 +21,7 @@ function LabModelView() {
   useEffect(() => {
     if (schoolUserProfile && schoolUserProfile?.school) {
       const credentials = {
-        labModelId: schoolUserProfile?.school?.lab_model,
+        labModelId: schoolUserProfile?.school?.lab_model?._id,
         dispatch,
       };
       dispatch(getLabModelDetails(credentials));
@@ -122,13 +123,18 @@ function LabModelView() {
           mb: { xs: 3, md: 5 },
         }}
       /> */}
-      <Box>
+      <Box display="flex" justifyContent="space-between">
         <Typography fontSize={24} fontWeight={700}>
           {LabModelDetails?.title}
+          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
+            {LabModelDetails?.description}
+          </Typography>
         </Typography>
-        <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-          {LabModelDetails?.description}
-        </Typography>
+        <CardMedia
+          component="img"
+          src={labModel}
+          sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+        />
       </Box>
       <LabModelEquipments labModelData={cardData} />
       <SupportMaterials materialData={cardDataMaterials} />

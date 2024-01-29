@@ -131,7 +131,7 @@ export default function SessionView({ minimal }) {
             <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
               {contentDetails?.description}
             </Typography>
-            <Stack mt="20px">
+            <Stack mt="20px" mr={2}>
               <Tabs
                 value={activeTab}
                 onChange={(e, newValue) => setActiveTab(newValue)}
@@ -159,7 +159,7 @@ export default function SessionView({ minimal }) {
                 to={paths?.dashboard?.session_view(item?._id)}
                 style={{ textDecoration: 'none' }}
               >
-                <Card>
+                <Card sx={{mb:2}}>
                   <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                     <Typography
                       fontWeight={600}
@@ -168,7 +168,7 @@ export default function SessionView({ minimal }) {
                       flexDirection="column"
                     >
                       {item?.title}
-                      <Stack direction="row" spacing={1} my="12px">
+                      <Stack direction="row" spacing={0} my="12px">
                         {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
                         {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                       </Stack>

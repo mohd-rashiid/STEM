@@ -1,9 +1,12 @@
 import React from 'react';
+import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import YouTube from 'react-youtube';
 
 import { styled } from '@mui/material/styles';
 import { Grid, Container } from '@mui/material';
+
+import useResponsive from 'src/hooks/useResponsive';
 
 const StyledRoot = styled('div')(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
@@ -11,10 +14,11 @@ const StyledRoot = styled('div')(({ theme }) => ({
   },
 }));
 
-export default function Youtube() {
+export default function Youtube({ link }) {
+  const isMobile = useResponsive('sm', 'xs', 'md');
   const opts = {
-    // width: '1073px',
-    // height: '550px',
+    width: isMobile ? '500px' : '1000px',
+    height: '550px',
     playerVars: {
       autoplay: 0,
     },
@@ -27,7 +31,7 @@ export default function Youtube() {
           className=""
           maxWidth="lg"
           sx={{
-            paddingTop: { xs: '0', sm: '45px' },
+            // paddingTop: { xs: '0', sm: '45px' },
             // paddingBottom: { xs: '0', sm: '125px' },
             paddingLeft: { xs: '0', sm: '16px' },
             paddingRight: { xs: '0', sm: '16px' },
@@ -36,8 +40,8 @@ export default function Youtube() {
           <Grid container direction="row" className="bg-color">
             <Grid className="react-player">
               <YouTube
-                videoId="N2vVmuzGNgM"
-                // id={'https://youtu.be/HGgWfjQ9ZeQ?si=qFF6ZrHjJhoXGHEZ'}
+                videoId={link}
+                id={link}
                 opts={opts}
                 className="react-player-video"
                 iframeClassName="w-100"
@@ -61,3 +65,7 @@ export default function Youtube() {
     </div>
   );
 }
+
+Youtube.propTypes = {
+  link: PropType.any,
+};

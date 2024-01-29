@@ -26,7 +26,7 @@ const SessionsList = ({ sessionData }) => {
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Typography fontWeight={600} fontSize={14} display="flex" flexDirection="column">
                     {item?.course?.title}
-                    <Stack direction="row" spacing={1} mt="12px">
+                    <Stack direction="row" spacing={0} mt="12px">
                       {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
                       {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                     </Stack>
