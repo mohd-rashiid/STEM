@@ -6,6 +6,7 @@ import {
   getAllSchoolCourse,
   deleteSchoolCourse,
   getSchoolCourseDetails,
+  createCompletedContent,
   updateSchoolCourseDetails,
 } from '../api/schoolCourse';
 
@@ -107,6 +108,28 @@ export const schoolCourseSlice = createSlice({
       state.error = {};
     },
     [deleteSchoolCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // create completed course content
+    [createCompletedContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedContent.fulfilled]: (state, action) => {
+      // const jsonState = covertToJSON(state)?.schools;
+      // const newSchoolList = jsonState?.schools;
+      // const modifiedSchoolUserList = {
+      //   ...jsonState,
+      //   schools: Array.isArray(newSchoolList)
+      //     ? [action.payload, ...newSchoolList]
+      //     : [action.payload],
+      // };
+      state.loading = false;
+      state.schoolCourse = action.payload;
+      state.error = {};
+    },
+    [createCompletedContent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -1,6 +1,7 @@
 import PropType from 'prop-types';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 import { Check } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
@@ -11,8 +12,32 @@ import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-const SessionsList = ({ sessionData }) => {
+import { createCompletedContent } from 'src/server/api/schoolCourse';
+
+const SessionsList = ({ sessionData, schoolCourseData }) => {
+  const dispatch = useDispatch();
+
   const [isDescription, setIsDescription] = useState({});
+
+  const handleCompletedContent = (contentId) => {
+    const credentials = {
+      schoolCourseId: schoolCourseData?._id,
+      state: {
+        content: contentId,
+      },
+      dispatch,
+    };
+    dispatch(createCompletedContent(credentials));
+  };
+
+  const handleCompletedStatus = (id) => {
+    const isCompleted = schoolCourseData?.completed_contents?.includes(
+      (item) => item?.content === id
+    );
+    console.log(isCompleted);
+    return isCompleted;
+  };
+
   return (
     <>
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
@@ -31,7 +56,7 @@ const SessionsList = ({ sessionData }) => {
                       {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                     </Stack>
                   </Typography>
-                  {item?.isCompleted && (
+                  {handleCompletedStatus(item?._id) && (
                     <Typography
                       fontWeight={700}
                       fontSize={13}
@@ -54,10 +79,11 @@ const SessionsList = ({ sessionData }) => {
                       )}
                     </Typography>
                   )}
-                  {!item?.isCompleted && (
+                  {!handleCompletedStatus(item?._id) && (
                     <Box display="flex" alignItems="center">
                       <Button
                         size="small"
+                        onClick={() => handleCompletedContent(item?._id)}
                         sx={{
                           border: '1px solid #919EAB52',
                           px: '8px',
@@ -112,4 +138,5 @@ export default SessionsList;
 
 SessionsList.propTypes = {
   sessionData: PropType.any,
+  schoolCourseData: PropType.any,
 };

@@ -13,9 +13,10 @@ import LabModelEquipments from 'src/sections/labModel/labModelEquipments';
 function LabModelView() {
   const dispatch = useDispatch();
 
-  const { schoolUserProfile, LabModelDetails } = useSelector((state) => ({
+  const { schoolUserProfile, LabModelDetails, supportMaterial } = useSelector((state) => ({
     schoolUserProfile: state.schoolUser.schoolUserProfile,
     LabModelDetails: state.labModel.LabModelDetails,
+    supportMaterial: state.supportMaterial.supportMaterial,
   }));
 
   useEffect(() => {
@@ -29,53 +30,18 @@ function LabModelView() {
   }, [dispatch, schoolUserProfile]);
 
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
-      dispatch,
-    };
-    dispatch(getAllSupportMaterial(credentials));
-  }, [dispatch]);
+    if (schoolUserProfile && schoolUserProfile?.school) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        labModelId: schoolUserProfile?.school?.lab_model?._id,
+        dispatch,
+      };
+      dispatch(getAllSupportMaterial(credentials));
+    }
+  }, [dispatch, schoolUserProfile]);
 
-  const cardDataMaterials = [
-    {
-      title: 'Instructions',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'pdf',
-    },
-    {
-      title: 'Instruction video',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'pdf',
-    },
-    {
-      title: 'Tutorial',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'video',
-    },
-    {
-      title: ' Equipments Installation',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'video',
-    },
-    {
-      title: 'Equipments Instructions',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'video',
-    },
-    {
-      title: 'Model Questions',
-      description:
-        'In today’s net-savvy world it has become common for any business to have a website which they use.',
-      icon: 'pdf',
-    },
-  ];
   return (
     <Container maxWidth="xl">
       {/* <CustomBreadcrumbs
@@ -109,7 +75,7 @@ function LabModelView() {
         />
       </Box>
       <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
-      <SupportMaterials materialData={cardDataMaterials} />
+      <SupportMaterials materialData={supportMaterial} />
     </Container>
   );
 }

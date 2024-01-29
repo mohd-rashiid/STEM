@@ -84,7 +84,11 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
           navigate(paths.auth.set_role, { replace: true });
         } else {
           useSetRole(response?.user_roles[0]);
-          navigate(paths.dashboard.root, { replace: true });
+          if (response?.user_roles[0] === 'school_user') {
+            navigate(paths.dashboard.onBoarding, { replace: true });
+          } else {
+            navigate(paths.dashboard.root, { replace: true });
+          }
         }
       } else {
         useSetRole(response?.role);

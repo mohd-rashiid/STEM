@@ -1,28 +1,65 @@
 import PropType from 'prop-types';
-import YouTube from 'react-youtube';
+import { useSelector } from 'react-redux';
 
 import { Box, Stack, Container } from '@mui/material';
 
+import Youtube from 'src/sections/common/youtube';
 
 export default function TabContent({ activeTab }) {
-  const pdfUrl = 'https://assets.cureus.com/uploads/review_article/pdf/116306/20230623-27276-dshocd.pdf';
+  const { materialDetails } = useSelector((state) => ({
+    materialDetails: state.supportMaterial.materialDetails,
+  }));
+
+  const pdfUrl =
+    materialDetails &&
+    materialDetails?.pdf_url &&
+    materialDetails?.pdf_url[0] &&
+    materialDetails?.pdf_url[0]?.url;
+
+  const videoUrl =
+    materialDetails &&
+    materialDetails?.video_url &&
+    materialDetails?.video_url[0] &&
+    materialDetails?.video_url[0]?.url;
+
+  const trainingPdfUrl =
+    materialDetails &&
+    materialDetails?.training_pdf_url &&
+    materialDetails?.training_pdf_url[0] &&
+    materialDetails?.training_pdf_url[0]?.url;
 
   return (
     <Container maxWidth="xl">
-      <Stack container mt="30px" >
-        {activeTab === 'video' && <YouTube />}
+      <Stack mt="30px">
+        {activeTab === 'video' && <Youtube link={videoUrl} />}
         {activeTab === 'document' && (
-          <div className='my-pdf-reader'>
-            <Box display="flex" justifyContent="center" >
+          <div className="my-pdf-reader">
+            <Box display="flex" justifyContent="center">
               <iframe
                 src={`https://docs.google.com/viewer?url=${pdfUrl}&embedded=true`}
                 width="1200"
                 height="580"
                 title="pdf-viewer"
-                className='my-pdf-reader-iframe'
-                id='my-pdf-reader-iframe'
+                className="my-pdf-reader-iframe"
+                id="my-pdf-reader-iframe"
                 frameBorder="0"
-                style={{ background: 'transparent', backgroundColor: "#ffff" }}
+                style={{ background: 'transparent', backgroundColor: '#ffff' }}
+              />
+            </Box>
+          </div>
+        )}
+        {activeTab === 'training' && (
+          <div className="my-pdf-reader">
+            <Box display="flex" justifyContent="center">
+              <iframe
+                src={`https://docs.google.com/viewer?url=${trainingPdfUrl}&embedded=true`}
+                width="1200"
+                height="580"
+                title="pdf-viewer"
+                className="my-pdf-reader-iframe"
+                id="my-pdf-reader-iframe"
+                frameBorder="0"
+                style={{ background: 'transparent', backgroundColor: '#ffff' }}
               />
             </Box>
           </div>

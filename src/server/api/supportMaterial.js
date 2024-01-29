@@ -28,11 +28,11 @@ export const createSupportMaterial = createAsyncThunk(
 
 export const getAllSupportMaterial = createAsyncThunk(
   'support-material/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, limit, labModelId, dispatch }) => {
     try {
-      const URL = `/support-material/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-        limit ?? 10
-      }`;
+      const URL = `/support-material/admin/all/${labModelId ?? ''}?page=${page ?? 1}&search=${
+        search ?? ''
+      }&limit=${limit ?? 10}`;
 
       const URL_DROPDOWN = `/support-material/admin/all?search=${search && search}`;
 
@@ -51,9 +51,9 @@ export const getAllSupportMaterial = createAsyncThunk(
 
 export const getSupportMaterialDetails = createAsyncThunk(
   'support-material/single',
-  async ({ schoolCourseId, dispatch }) => {
+  async ({ materialId, dispatch }) => {
     try {
-      const response = await get(`/support-material/admin/${schoolCourseId}`);
+      const response = await get(`/support-material/admin/${materialId}`);
       if (response) {
         return response;
       }
