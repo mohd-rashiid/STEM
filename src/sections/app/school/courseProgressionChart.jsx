@@ -30,8 +30,8 @@ export default function CourseProgressionChart({
     options,
   } = chart;
 
-  const currentYear = new Date().getFullYear();
-  const availableYears = Array.from({ length: currentYear - 2019 + 1 }, (_, index) => 2019 + index);
+  // const currentYear = new Date().getFullYear();
+  // const availableYears = Array.from({ length: currentYear - 2019 + 1 }, (_, index) => 2019 + index);
   const chartOptions = useChart({
     colors: colors?.map((colr) => colr[1]),
     fill: {
