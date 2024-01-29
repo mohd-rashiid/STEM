@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import { CardMedia } from '@mui/material';
 
-import { fShortenNumber } from 'src/utils/format-number';
 
 
 // ----------------------------------------------------------------------
@@ -24,7 +23,7 @@ export default function ClassAndDivision({ title, total, icon, sx, ...other }) {
     >
       <Box>
         <Box sx={{ mb: 1,color: 'text.secondary', typography: 'subtitle2' }}>{title}</Box>
-        <Box sx={{ typography: 'h3' }}>{fShortenNumber(total)}</Box>
+        <Box sx={{ typography: 'h3' }}>{total}</Box>
       </Box>
 {/* 
       <Box
