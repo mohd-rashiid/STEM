@@ -10,11 +10,13 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { SplashScreen } from 'src/components/loading-screen';
 
 export default function OnBoardingGuard({ children }) {
-  const { loading } = useSelector((state) => ({
+  const { loading, dashLoading } = useSelector((state) => ({
     loading: state.auth.loginLoading,
+    dashLoading: state.dashboard.loading,
+
   }));
 
-  return <>{loading ? <SplashScreen /> : <Container> {children}</Container>}</>;
+  return <>{(loading || dashLoading) ? <SplashScreen /> : <Container> {children}</Container>}</>;
 }
 
 OnBoardingGuard.propTypes = {
