@@ -8,7 +8,7 @@ import { Container } from '@mui/material';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllSettings } from 'src/server/api/settings';
+import { getAllSettings } from 'src/server/api/settings'; 
 import { getPartnerProfile } from 'src/server/api/partner';
 import {
   getDashboardData,

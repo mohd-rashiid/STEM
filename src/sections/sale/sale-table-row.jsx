@@ -14,6 +14,7 @@ import { Typography, IconButton, CircularProgress } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+// import { CurrencySwitch } from 'src/hooks/Currency';
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
@@ -44,12 +45,12 @@ export default function SaleTableRow({
   const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
   // const navigate = useNavigate();
 
-
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
+  // const currency = CurrencySwitch();
   // console.log(partnerType === 'country_head');
 
   // const handleDeleteConfirmClick = (_id) => {
@@ -71,6 +72,7 @@ export default function SaleTableRow({
     // Optionally, close the delete dialog if needed
     // handleCloseDeleteDialog();
   };
+  // console.log(currency);
 
   return (
     <>
@@ -124,8 +126,10 @@ export default function SaleTableRow({
           )}
 
           {sale_item?.course && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
-              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+              <Typography
+                variant="caption"
+                sx={{ textDecoration: 'underline', fontWeight: 600, cursor: 'pointer' }}
                 onClick={() => handleEditClick(row)}
               >
                 {sale_item?.course?.title}
@@ -133,10 +137,11 @@ export default function SaleTableRow({
             </TableCell>
           )}
           {sale_item?.school && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize', }}>
-              <Typography variant='caption' sx={{ textDecoration: "underline", fontWeight: 600, cursor: "pointer" }}
+            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+              <Typography
+                variant="caption"
+                sx={{ textDecoration: 'underline', fontWeight: 600, cursor: 'pointer' }}
                 onClick={() => handleEditClick(row)}
-
               >
                 {sale_item?.school?.name}
               </Typography>
@@ -148,10 +153,13 @@ export default function SaleTableRow({
           </TableCell>
 
           <TableCell>
-            <ListItemText
+            {/* <ListItemText
               primary={`₹ ${total_price}`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            />
+            /> */}
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              ₹ {total_price}
+            </Typography>
           </TableCell>
           <TableCell>
             <Label
@@ -200,10 +208,10 @@ export default function SaleTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(row)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
