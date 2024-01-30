@@ -1,14 +1,9 @@
 import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
-import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import { Container } from '@mui/material';
-
-import { paths } from 'src/routes/routes/paths';
-
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getDashboardData } from 'src/server/api/dashboard';
@@ -28,11 +23,11 @@ import DashboardContentSchool from 'src/sections/app/school/DashboardContentScho
 
 export default function DashboardSchoolApp() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
-  const { role: currentRole } = useGetRoles();
+  // const { role: currentRole } = useGetRoles();
 
-  const { dashLoading, schoolUserProfile } = useSelector((state) => ({
+  const { dashLoading } = useSelector((state) => ({
     loading: state.common.loading,
     dashLoading: state.dashboard.loading,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
@@ -45,15 +40,15 @@ export default function DashboardSchoolApp() {
     dispatch(getDashboardData(credentials));
   }, [dispatch, enqueueSnackbar]);
 
-  useEffect(() => {
-    if (
-      schoolUserProfile?._id &&
-      currentRole === 'school_user' &&
-      !schoolUserProfile?.is_on_boarding
-    ) {
-      navigate(paths.dashboard.onBoarding);
-    }
-  }, [currentRole, navigate, schoolUserProfile?._id, schoolUserProfile?.is_on_boarding]);
+  // useEffect(() => {
+  //   if (
+  //     schoolUserProfile?._id &&
+  //     currentRole === 'school_user' &&
+  //     !schoolUserProfile?.is_on_boarding
+  //   ) {
+  //     navigate(paths.dashboard.onBoarding);
+  //   }
+  // }, [currentRole, navigate, schoolUserProfile]);
 
   const settings = useSettingsContext();
 

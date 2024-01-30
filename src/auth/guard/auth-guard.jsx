@@ -48,10 +48,12 @@ function Container({ children }) {
       const credentials = {
         enqueueSnackbar,
       };
+
       dispatch(getUserProfile(credentials));
       if (role === 'partner' && successRole) {
         dispatch(getPartnerProfile(credentials));
       }
+
       // school user 
       if (role === 'school_user' && successRole) {
         dispatch(getSchoolUserProfile(credentials));
