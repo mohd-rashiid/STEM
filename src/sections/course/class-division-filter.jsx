@@ -47,7 +47,7 @@ export default function ClassAndDivisionFilter({ filterData }) {
         {schoolClassList?.schoolClasses?.map((item, key) => (
           <Chip
             key={key}
-            label={`Class ${item?.title}`}
+            label={`${item?.title}`}
             onClick={() => setSelectedClass(item?._id)}
             sx={{
               width: 'max-content',

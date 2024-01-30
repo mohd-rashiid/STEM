@@ -66,7 +66,7 @@ export default function CourseProgressionChart({
           series={series.find((item) => item.year === selectedYear)?.data || []}
           options={chartOptions}
           width="100%"
-          height={265}
+          height={300}
         />
       </Box>
     </Card>

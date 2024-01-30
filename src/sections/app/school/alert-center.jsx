@@ -9,11 +9,9 @@ import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 import TimelineItem, { timelineItemClasses } from '@mui/lab/TimelineItem';
 
-
 // ----------------------------------------------------------------------
 
-export default function AlertCenter({ title, subheader,list, ...other }) {
- 
+export default function AlertCenter({ title, subheader, list, ...other }) {
   return (
     <Card {...other}>
       <CardHeader title={title} subheader={subheader} />
@@ -29,7 +27,7 @@ export default function AlertCenter({ title, subheader,list, ...other }) {
         }}
       >
         {list.map((item, index) => (
-          <OrderItem key={item.id} item={item} lastTimeline={index === list.length - 1} />
+          <AlertItem key={item.id} item={item} lastTimeline={index === list.length - 1} />
         ))}
       </Timeline>
     </Card>
@@ -44,23 +42,30 @@ AlertCenter.propTypes = {
 
 // ----------------------------------------------------------------------
 
-function OrderItem({ item, lastTimeline }) {
-  const { type, title } = item;
+function AlertItem({ item }) {
+
+  const handleColor = (type) => {
+    switch (type) {
+      case 'onGoing':
+        return 'warning';
+      case 'completed':
+        return 'success';
+      default:
+        return 'error';
+    }
+  };
+
   return (
     <TimelineItem>
       <TimelineSeparator>
         <TimelineDot
-          color={
-            (type === 'onGoing' && 'warning') ||
-            (type === 'completed' && 'success') ||
-            'error'
-          }
+          color={item && handleColor(item?.type) || 'error'}
         />
         {/* {lastTimeline ? null : <TimelineConnector />} */}
       </TimelineSeparator>
 
       <TimelineContent>
-        <Typography variant="subtitle2">{title}</Typography>
+        <Typography variant="subtitle2">{item?.title}</Typography>
 
         {/* <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           {fDateTime(time)}
@@ -70,7 +75,6 @@ function OrderItem({ item, lastTimeline }) {
   );
 }
 
-OrderItem.propTypes = {
+AlertItem.propTypes = {
   item: PropTypes.object,
-  lastTimeline: PropTypes.bool,
 };

@@ -1,13 +1,12 @@
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 
-import { RouterLink } from 'src/routes/components';
-
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import labModelImage from 'src/assets/labModel/labmodel.png';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
@@ -19,9 +18,8 @@ export default function LabModelItemHorizontal({ post }) {
   const smUp = useResponsive('up', 'sm');
 
   const {
-    title,
+    name,
     description,
-    image
   } = post;
 
   return (
@@ -35,7 +33,7 @@ export default function LabModelItemHorizontal({ post }) {
             flexShrink: 0,
           }}
         >
-          <Image alt={title} src={image} sx={{ height: 1, borderRadius: 0 }} />
+          <Image alt={name} src={labModelImage} sx={{ height: 1, borderRadius: 0 }} />
         </Box>
       )}
       <Stack
@@ -44,11 +42,11 @@ export default function LabModelItemHorizontal({ post }) {
         }}
       >
         <Stack spacing={1} flexGrow={1}>
-          <Link color="inherit" component={RouterLink} href="#">
+          {/* <Link color="inherit" component={RouterLink} href="#"> */}
             <TextMaxLine variant="subtitle2" line={2}>
-              {title}
+              {name}
             </TextMaxLine>
-          </Link>
+          {/* </Link> */}
           <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
             {description}
           </TextMaxLine>

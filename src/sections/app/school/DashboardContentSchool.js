@@ -25,16 +25,16 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));
 
-  console.log(dashboardData);
-
   const aboutSchoolData = {
     locationData: [
       {
-        title: schoolUserProfile?.school?.address?.address_line1,
+        title: schoolUserProfile?.school?.address?.address_line1 ?? '',
         icon: <LocationOnIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.address?.address_line1},${schoolUserProfile?.school?.address?.pincode}`,
+        title: `${schoolUserProfile?.school?.address?.address_line1 ?? ''},${
+          schoolUserProfile?.school?.address?.pincode ?? ''
+        }`,
         icon: <EmailRoundedIcon fontSize="small" />,
       },
       {
@@ -57,12 +57,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const classAndDivisionData = [
     {
       title: 'Total Classes in school',
-      count: dashboardData?.totalSchoolClassesCount,
+      count: dashboardData?.totalSchoolClassesCount ?? 0,
       img: classIcon,
     },
     {
       title: 'Total Divisions in school',
-      count: dashboardData?.totalSchoolDivisionsCount,
+      count: dashboardData?.totalSchoolDivisionsCount ?? 0,
       img: divisionIcon,
     },
   ];
@@ -70,11 +70,15 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${dashboardData?.totalOnGoingSchoolCoursesCount} Classes not completed course yet!`,
+      title: `${
+        dashboardData?.totalOnGoingSchoolCoursesCount ?? 0
+      } Classes not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${dashboardData?.totalCompletedSchoolCoursesCount} Classes  completed course succesfully!`,
+      title: `${
+        dashboardData?.totalCompletedSchoolCoursesCount ?? 0
+      } Classes  completed course succesfully!`,
     },
     {
       type: 'exam',
@@ -110,48 +114,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           }}
           // sx={{ height: '380px' }}
         />
-        {/* <AboutSchool title="About School" data={aboutSchoolData} /> */}
-        {/* <ActiveUsers
-          chart={{
-            series: [
-              {
-                img: bag,
-                label: 'Total Sales Value',
-                total: dashboardData?.totalSalesValue,
-                background: '#fff3da',
-              },
-              {
-                img: kit,
-                label: 'Total Earnings Value',
-                total: dashboardData?.totalEarningsValue,
-                background: '#fdecde',
-              },
-            ],
-          }}
-        /> */}
       </Grid>
       {classAndDivisionData?.map((item) => (
         <Grid md={6} xs={6}>
           <ClassAndDivision title={item?.title} total={item?.count} icon={item?.img} />
-          {/* <ClassAndDivision title="About School" data={aboutSchoolData} /> */}
-          {/* <ActiveUsers
-          chart={{
-            series: [
-              {
-                img: bag,
-                label: 'Total Sales Value',
-                total: dashboardData?.totalSalesValue,
-                background: '#fff3da',
-              },
-              {
-                img: kit,
-                label: 'Total Earnings Value',
-                total: dashboardData?.totalEarningsValue,
-                background: '#fdecde',
-              },
-            ],
-          }}
-        /> */}
         </Grid>
       ))}
       <Grid item md={8} xs={12}>
@@ -191,36 +157,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
               },
             ],
           }}
+          sx={{ minHeight: '450px' }}
         />
       </Grid>
       <Grid item md={4} xs={4}>
         <AlertCenter title="Alert Center" list={list} />
       </Grid>
-
-      {/* <Grid xs={12}>
-        <ActiveUsers
-          chart={{
-            series: [
-              {
-                img: bag,
-                label: 'Total Sales Value',
-                total: dashboardData?.totalSalesValue,
-                background: '#fff3da',
-              },
-              {
-                img: kit,
-                label: 'Total Earnings Value',
-                total: dashboardData?.totalEarningsValue,
-                background: '#fdecde',
-              },
-            ],
-          }}
-        />
-      </Grid>
-
-      <Grid>
-        <ShareLinkAllCourse />
-      </Grid> */}
     </Grid>
   );
 }

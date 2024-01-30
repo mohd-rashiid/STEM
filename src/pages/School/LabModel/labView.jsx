@@ -1,28 +1,21 @@
 import PropType from 'prop-types';
-import { Link } from 'react-router-dom';
 import { useParams } from 'react-router';
 import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
   Box,
   Tab,
   Grid,
-  Card,
   Tabs,
   Stack,
   alpha,
-  Button,
   Container,
   Typography,
 } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
-import { getAllContents, getContentDetails } from 'src/server/api/content';
+import { getSupportMaterialDetails } from 'src/server/api/supportMaterial';
 
 import TabContent from './TabContent';
 
@@ -32,35 +25,19 @@ export default function LabView({ minimal }) {
   const params = useParams();
   const theme = useTheme();
 
-  const { contentDetails, contents } = useSelector((state) => ({
-    contentDetails: state.content.contentDetails,
-    contents: state.content.contents,
+  const { materialDetails } = useSelector((state) => ({
+    materialDetails: state.supportMaterial.materialDetails,
   }));
 
   const [activeTab, setActiveTab] = useState('video');
 
   useEffect(() => {
-    const credentials = {
-      contentId: params?.id,
-      dispatch,
-    };
-    dispatch(getContentDetails(credentials));
-  }, [dispatch, params?.id]);
-
-  useEffect(() => {
-    if (contentDetails && contentDetails?.course?._id) {
       const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        courseId: contentDetails?.course?._id,
+        materialId:params?.id,
         dispatch,
       };
-      dispatch(getAllContents(credentials));
-    }
-  }, [dispatch, contentDetails]);
-
-  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+      dispatch(getSupportMaterialDetails(credentials));
+  }, [dispatch, params?.id]);
 
   const TABS = [
     { value: 'video', label: 'Video' },
@@ -78,11 +55,14 @@ export default function LabView({ minimal }) {
     <Container maxWidth="xl">
       <Grid container >
         <Grid md="12">
-          <Box display="flex" justifyContent="space-between" alignItems="center">
+          <Box>
             <Typography fontSize={24} fontWeight={700}>
-              {contentDetails?.title}
+              {materialDetails?.title}
             </Typography>
-            <Button
+            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px">
+            {materialDetails?.description}
+          </Typography>
+            {/* <Button
               size="small"
               sx={{
                 border: '1px solid #919EAB52',
@@ -98,11 +78,8 @@ export default function LabView({ minimal }) {
               }}
             >
               Mark as completed
-            </Button>
+            </Button> */}
           </Box>
-          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-            {contentDetails?.description}
-          </Typography>
           <Stack mt="20px">
             <Tabs
               value={activeTab}
@@ -121,33 +98,6 @@ export default function LabView({ minimal }) {
             </Tabs>
             <TabContent activeTab={activeTab} />
           </Stack>
-        </Grid>
-
-        <Grid md="3">
-          {filteredContents?.map((item, key) => (
-            <Link
-              key={key}
-              to={paths?.dashboard?.session_view(item?._id)}
-              style={{ textDecoration: 'none' }}
-            >
-              <Card>
-                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                  <Typography
-                    fontWeight={600}
-                    fontSize={14}
-                    display="flex"
-                    flexDirection="column"
-                  >
-                    {item?.title}
-                    <Stack direction="row" spacing={1} my="12px">
-                      {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                      {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
-                    </Stack>
-                  </Typography>
-                </Box>
-              </Card>
-            </Link>
-          ))}
         </Grid>
 
       </Grid>
