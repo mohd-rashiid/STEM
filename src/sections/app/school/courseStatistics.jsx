@@ -31,7 +31,7 @@ const StyledChart = styled(Chart)(({ theme }) => ({
 export default function CourseStatistics({ title, subheader, chart, ...other }) {
   const theme = useTheme();
 
-  const {  series, options } = chart;
+  const { series, options } = chart;
 
   const chartSeries = series.map((i) => i.value);
 
@@ -41,7 +41,7 @@ export default function CourseStatistics({ title, subheader, chart, ...other }) 
         enabled: true,
       },
     },
-    colors:['#FFAB00',"#00A76F"],
+    colors: ['#FFAB00', '#00A76F'],
     labels: series.map((i) => i.label),
     stroke: {
       colors: [theme.palette.background.paper],

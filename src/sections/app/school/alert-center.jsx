@@ -43,7 +43,6 @@ AlertCenter.propTypes = {
 // ----------------------------------------------------------------------
 
 function AlertItem({ item }) {
-
   const handleColor = (type) => {
     switch (type) {
       case 'onGoing':
@@ -56,16 +55,16 @@ function AlertItem({ item }) {
   };
 
   return (
-    <TimelineItem>
+    <TimelineItem sx={{ minHeight: '50px' }}>
       <TimelineSeparator>
-        <TimelineDot
-          color={item && handleColor(item?.type) || 'error'}
-        />
+        <TimelineDot color={(item && handleColor(item?.type)) || 'error'} />
         {/* {lastTimeline ? null : <TimelineConnector />} */}
       </TimelineSeparator>
 
       <TimelineContent>
-        <Typography variant="subtitle2">{item?.title}</Typography>
+        <Typography width="50%" variant="subtitle2">
+          {item?.title}
+        </Typography>
 
         {/* <Typography variant="caption" sx={{ color: 'text.disabled' }}>
           {fDateTime(time)}
