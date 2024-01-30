@@ -121,7 +121,7 @@ export default function OnBoardingContent({ onBoardingData }) {
   return (
     <>
       {activeStep === 0 && (
-        <Box ml={5} mt={5}>
+        <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
             Choose your lab model
           </Typography>
@@ -171,7 +171,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 1 && (
-        <Box ml={5} mt={5}>
+        <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
             Choose your Session
           </Typography>
@@ -232,7 +232,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 2 && (
-        <Box ml={5} mt={5}>
+        <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
             Choose your Classes
           </Typography>
@@ -301,80 +301,82 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 3 && (
-        <Box ml={5} mt={5}>
+        <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
             Create your divisions
           </Typography>
           <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography>
-          <Stack mt="40px">
-            {schoolClassList?.schoolClasses?.map((item, key) => (
-              <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
-                <Chip
-                  label={`${item?.title}`}
-                  sx={{
-                    width: 'max-content',
-                    height: '40px',
-                    borderRadius: '50px',
-                    color: 'white',
-                    backgroundColor: '#007867',
-                    fontSize: '14px',
-                    fontWeight: 700,
-                    // px: '10px',
-                    // py: '19px',
-                  }}
-                />
-                <Typography fontSize="14px" fontWeight={700} pl="12px">
-                  :
-                </Typography>
-                {FilteredDivisions(item?._id)?.map((div, index) => (
+          {schoolClassList && schoolClassList?.schoolClasses?.length > 0 && (
+            <Stack mt="40px">
+              {schoolClassList?.schoolClasses?.map((item, key) => (
+                <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
                   <Chip
-                    label={div?.title}
-                    className="div-chip"
-                    key={index}
+                    label={`${item?.title}`}
                     sx={{
                       width: 'max-content',
                       height: '40px',
                       borderRadius: '50px',
-                      color: '#212B36',
-                      backgroundColor: 'white',
+                      color: 'white',
+                      backgroundColor: '#007867',
                       fontSize: '14px',
                       fontWeight: 700,
-                      border: '1px solid #919EAB52',
-                      marginLeft: '12px',
-                      '.div-delete': {
-                        display: 'none',
-                      },
-                      '&:hover': {
-                        backgroundColor: 'white',
-                        '.div-delete': {
-                          display: 'block',
-                        },
-                      },
+                      // px: '10px',
+                      // py: '19px',
                     }}
-                    onDelete={(e) => handleDelete(e, div?.title)}
-                    deleteIcon={<CancelIcon className="div-delete" />}
                   />
-                ))}
-                <Stack position="relative" ml="12px">
-                  <AddIcon
-                    sx={{ position: 'absolute', top: 4, left: 12, color: '#AAAAAA' }}
-                    fontSize="large"
-                  />
-                  <CustomTextField
-                    variant="outlined"
-                    placeholder="Type Division Name and Press enter"
-                    onKeyDown={(e) => handleAddDivision(e, item)}
-                  />
+                  <Typography fontSize="14px" fontWeight={700} pl="12px">
+                    :
+                  </Typography>
+                  {FilteredDivisions(item?._id)?.map((div, index) => (
+                    <Chip
+                      label={div?.title}
+                      className="div-chip"
+                      key={index}
+                      sx={{
+                        width: 'max-content',
+                        height: '40px',
+                        borderRadius: '50px',
+                        color: '#212B36',
+                        backgroundColor: 'white',
+                        fontSize: '14px',
+                        fontWeight: 700,
+                        border: '1px solid #919EAB52',
+                        marginLeft: '12px',
+                        '.div-delete': {
+                          display: 'none',
+                        },
+                        '&:hover': {
+                          backgroundColor: 'white',
+                          '.div-delete': {
+                            display: 'block',
+                          },
+                        },
+                      }}
+                      onDelete={(e) => handleDelete(e, div?.title)}
+                      deleteIcon={<CancelIcon className="div-delete" />}
+                    />
+                  ))}
+                  <Stack position="relative" ml="12px">
+                    <AddIcon
+                      sx={{ position: 'absolute', top: 4, left: 12, color: '#AAAAAA' }}
+                      fontSize="large"
+                    />
+                    <CustomTextField
+                      variant="outlined"
+                      placeholder="Type Division Name and Press enter"
+                      onKeyDown={(e) => handleAddDivision(e, item)}
+                    />
+                  </Stack>
                 </Stack>
-              </Stack>
-            ))}
-          </Stack>
+              ))}
+            </Stack>
+          )}
         </Box>
       )}
       {activeStep === 4 && (
-        <Box ml={5} mt={5}>
+        <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
             Review and Finish
           </Typography>
@@ -435,7 +437,7 @@ export default function OnBoardingContent({ onBoardingData }) {
               {schoolClassList?.schoolClasses?.map((item, key) => (
                 <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
                   <Chip
-                    label={`Class ${item?.title}`}
+                    label={`${item?.title}`}
                     sx={{
                       width: 'max-content',
                       height: '40px',
@@ -444,6 +446,9 @@ export default function OnBoardingContent({ onBoardingData }) {
                       backgroundColor: '#007867',
                       fontSize: '14px',
                       fontWeight: 700,
+                      '&:hover': {
+                        backgroundColor: '#007867',
+                      },
                     }}
                   />
                   <Typography fontSize="14px" fontWeight={700} pl="12px">
