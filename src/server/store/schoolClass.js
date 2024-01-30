@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { createClass } from '../api/Class';
 import { covertToJSON } from '../../utils/stateToJson';
 import {
   createSchoolClass,
@@ -31,11 +30,11 @@ export const schoolClassSlice = createSlice({
       state.loading = true;
     },
     [createSchoolClass.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schools;
-      const newSchoolList = jsonState?.schools;
+      const jsonState = covertToJSON(state)?.schoolClass;
+      const newSchoolList = jsonState?.schoolClass;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schools: Array.isArray(newSchoolList)
+        schoolClasses: Array.isArray(newSchoolList)
           ? [action.payload, ...newSchoolList]
           : [action.payload],
       };
@@ -45,27 +44,6 @@ export const schoolClassSlice = createSlice({
       state.error = {};
     },
     [createSchoolClass.rejected]: (state, action) => {
-      state.loading = false;
-      state.error = action.error;
-    },
-
-    [createClass.pending]: (state) => {
-      state.loading = true;
-    },
-    [createClass.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schoolClass;
-      const newSchoolList = jsonState?.schoolClass;
-      const modifiedSchoolClassList = {
-        ...jsonState,
-        schoolClasses: Array.isArray(newSchoolList)
-          ? [action.payload, ...newSchoolList]
-          : [action.payload],
-      };
-      state.loading = false;
-      state.schoolClass = modifiedSchoolClassList;
-      state.error = {};
-    },
-    [createClass.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

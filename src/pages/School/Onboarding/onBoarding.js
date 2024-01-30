@@ -11,14 +11,14 @@ import { Stack, Container } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
+import { getClasses } from 'src/server/api/Class';
 import { getAllSessions } from 'src/server/api/session';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { updateSchoolDetails } from 'src/server/api/school';
-import { getClasses, createClass } from 'src/server/api/Class';
-import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getSchoolUserProfile } from 'src/server/api/schoolUser';
 import { createSchoolCourse } from 'src/server/api/schoolCourse';
 import { createSchoolDivision } from 'src/server/api/schoolDivision';
+import { createSchoolClass, getAllSchoolClass } from 'src/server/api/schoolClass';
 
 import Logo from 'src/components/logo';
 import OnBoardingStepper from 'src/components/stepper/stepper';
@@ -86,7 +86,7 @@ export default function OnBoarding() {
         },
         dispatch,
       };
-      dispatch(createClass(schoolCrud));
+      dispatch(createSchoolClass(schoolCrud));
     }
 
     if (activeStep === 3 && schoolClassDivisions?.length > 0) {
@@ -204,7 +204,7 @@ export default function OnBoarding() {
       <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
         <Box sx={{ width: '100%' }} mt={5}>
           <OnBoardingStepper activeStep={activeStep} steps={steps} />
-          <div>
+          <Stack>
             <OnBoardingContent onBoardingData={onBoardingData} />
             <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
               {activeStep !== 0 && (
@@ -231,12 +231,12 @@ export default function OnBoarding() {
                 </CustomNextButton>
               )}
               {activeStep === 4 && (
-                <CustomNextButton type="submit" sx={{ mr: 1 }}>
+                <CustomNextButton type="submit" sx={{ mr: 1, pr: 2 }}>
                   Finish Setup
                 </CustomNextButton>
               )}
             </Box>
-          </div>
+          </Stack>
         </Box>
       </form>
     </Container>
