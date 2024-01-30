@@ -23,10 +23,14 @@ import DashboardContentSchool from 'src/sections/app/school/DashboardContentScho
 
 export default function DashboardSchoolApp() {
   const dispatch = useDispatch();
+  // const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
+  // const { role: currentRole } = useGetRoles();
+
   const { dashLoading } = useSelector((state) => ({
     loading: state.common.loading,
     dashLoading: state.dashboard.loading,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));
 
   useEffect(() => {
@@ -35,6 +39,16 @@ export default function DashboardSchoolApp() {
     };
     dispatch(getDashboardData(credentials));
   }, [dispatch, enqueueSnackbar]);
+
+  // useEffect(() => {
+  //   if (
+  //     schoolUserProfile?._id &&
+  //     currentRole === 'school_user' &&
+  //     !schoolUserProfile?.is_on_boarding
+  //   ) {
+  //     navigate(paths.dashboard.onBoarding);
+  //   }
+  // }, [currentRole, navigate, schoolUserProfile]);
 
   const settings = useSettingsContext();
 

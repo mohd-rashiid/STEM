@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+// import { paths } from 'src/routes/routes/paths';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -27,13 +29,15 @@ export const createSupportMaterial = createAsyncThunk(
 
 export const getAllSupportMaterial = createAsyncThunk(
   'support-material/list',
-  async ({ page, search, limit, school, dispatch }) => {
+  async ({ page, search, limit, labModelId, dispatch }) => {
     try {
-      const response = await get(
-        `/support-material/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&school=${school || ''}`
-      );
+      const URL = `/support-material/admin/all/${labModelId ?? ''}?page=${page ?? 1}&search=${
+        search ?? ''
+      }&limit=${limit ?? 10}`;
+
+      const URL_DROPDOWN = `/support-material/admin/all?search=${search && search}`;
+
+      const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);
       if (response) {
         return response;
@@ -48,10 +52,9 @@ export const getAllSupportMaterial = createAsyncThunk(
 
 export const getSupportMaterialDetails = createAsyncThunk(
   'support-material/single',
-  async ({ supportMaterialId, dispatch }) => {
+  async ({ materialId, dispatch }) => {
     try {
-      // console.log('ID:', supportMaterialId);
-      const response = await get(`/support-material/admin/${supportMaterialId}`);
+      const response = await get(`/support-material/admin/${materialId}`);
       if (response) {
         return response;
       }

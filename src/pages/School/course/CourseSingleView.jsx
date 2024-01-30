@@ -78,7 +78,7 @@ export default function CourseSingleView({ minimal }) {
               {schoolCourseDetails?.title}
             </Typography>
             <Label variant="soft" color="success">
-              60% Completed
+              {schoolCourseDetails?.completion_percentage}% Completed
             </Label>
             <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
               {contents?.total} Sessions{' '}
@@ -88,10 +88,10 @@ export default function CourseSingleView({ minimal }) {
             </Typography>
           </Box>
           {schoolCourseDetails && schoolCourseDetails?.course && schoolCourseDetails?.course?.images && schoolCourseDetails?.course?.images[0] && (
-          <CardMedia component="img" src={schoolCourseDetails?.course?.images[0]?.url} sx={{ height: '216px', width: '216px', borderRadius:'8px' }} />
+          <CardMedia component="img" src={schoolCourseDetails?.course?.images[0]?.url} sx={{ height: '180px', width: '200px', borderRadius:'8px' }} />
           )}
         </Box>
-        <SessionsList sessionData={contents} />
+        <SessionsList sessionData={contents} schoolCourseData={schoolCourseDetails} />
       </Container>
     </>
   );

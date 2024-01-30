@@ -111,3 +111,23 @@ export const deleteSchoolCourse = createAsyncThunk(
     }
   }
 );
+
+export const createCompletedContent = createAsyncThunk(
+  'school-course/create',
+  async ({ schoolCourseId, state, dispatch }) => {
+    try {
+      const URL = `school-course/school-user/${schoolCourseId}`;
+      const response = await post(URL, state);
+      if (response) {
+        dispatch(
+          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

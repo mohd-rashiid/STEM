@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import { Stack } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -6,104 +7,162 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
 import LocalPhoneRoundedIcon from '@mui/icons-material/LocalPhoneRounded';
 
-import labModelImage from 'src/assets/labModel/labmodel.png';
+import classIcon from 'src/assets/labModel/stack.png';
+import divisionIcon from 'src/assets/labModel/stack1.png';
 
 import AboutSchool from './about-school';
+import AlertCenter from './alert-center';
+import ClassAndDivision from './class-division';
+import CourseStatistics from './courseStatistics';
 import SchoolDashboardCard from './school-dashboard-card';
+import CourseProgressionChart from './courseProgressionChart';
 
 const SPACING = 2;
 
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
-  // const { dashboardData } = useSelector((state) => ({
-  //   dashboardData: state.dashboard.dashboardData,
-  // }));
+  const { dashboardData, schoolUserProfile } = useSelector((state) => ({
+    dashboardData: state.dashboard.dashboardData,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
+  }));
 
-  const dashboardCardData = [
+  const aboutSchoolData = {
+    locationData: [
+      {
+        title: schoolUserProfile?.school?.address?.address_line1 ?? '',
+        icon: <LocationOnIcon fontSize="small" />,
+      },
+      {
+        title: `${schoolUserProfile?.school?.address?.address_line1 ?? ''},${
+          schoolUserProfile?.school?.address?.pincode ?? ''
+        }`,
+        icon: <EmailRoundedIcon fontSize="small" />,
+      },
+      {
+        title: `${schoolUserProfile?.school?.address?.district},${schoolUserProfile?.school?.address?.state}`,
+        icon: <LocalPhoneRoundedIcon fontSize="small" />,
+      },
+    ],
+    contactData: [
+      {
+        title: schoolUserProfile?.school?.email,
+        icon: <EmailRoundedIcon fontSize="small" />,
+      },
+      {
+        title: schoolUserProfile?.school?.phone,
+        icon: <LocalPhoneRoundedIcon fontSize="small" />,
+      },
+    ],
+  };
+
+  const classAndDivisionData = [
     {
-      label: 'School Details',
-      title: 'MSP Higher Secondary School',
-      description: 'Up-hill, Malappuram',
-      image: labModelImage,
+      title: 'Total Classes in school',
+      count: dashboardData?.totalSchoolClassesCount ?? 0,
+      img: classIcon,
     },
     {
-      label: 'Lab Model Details',
-      title: 'Lab Model Name',
-      description: 'Some description will be here as by given lol  hehe hoohoo.',
-      image: labModelImage,
+      title: 'Total Divisions in school',
+      count: dashboardData?.totalSchoolDivisionsCount ?? 0,
+      img: divisionIcon,
     },
   ];
 
-  const aboutSchoolData = [
+  const list = [
     {
-      title: 'Uphill, Malappuram',
-      icon: <LocationOnIcon fontSize="small" />,
+      type: 'onGoing',
+      title: `${
+        dashboardData?.totalOnGoingSchoolCoursesCount ?? 0
+      } Classes not completed course yet!`,
     },
     {
-      title: 'msphss@gmail.com',
-      icon: <EmailRoundedIcon fontSize="small" />,
+      type: 'completed',
+      title: `${
+        dashboardData?.totalCompletedSchoolCoursesCount ?? 0
+      } Classes  completed course succesfully!`,
     },
     {
-      title: '+91 70283 52345',
-      icon: <LocalPhoneRoundedIcon fontSize="small" />,
+      type: 'exam',
+      title: `2 Exams pending`,
+    },
+    {
+      type: 'test',
+      title: `Do it right now bruh`,
+    },
+    {
+      type: 'new',
+      title: `Do it right now bruh`,
     },
   ];
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
-      <Grid xs={12}>
+      <Grid xs={6}>
         <Stack direction={{ xs: 'column', md: 'row' }} sx={{ mb: 2, display: 'flex', gap: '1rem' }}>
-          {dashboardCardData?.map((item, key) => (
-            <SchoolDashboardCard key={key} post={item} />
-          ))}
+          <SchoolDashboardCard post={schoolUserProfile} />
         </Stack>
-      </Grid>
-
-      <Grid md={12} xs={12}>
         <AboutSchool title="About School" data={aboutSchoolData} />
-        {/* <ActiveUsers
-          chart={{
-            series: [
-              {
-                img: bag,
-                label: 'Total Sales Value',
-                total: dashboardData?.totalSalesValue,
-                background: '#fff3da',
-              },
-              {
-                img: kit,
-                label: 'Total Earnings Value',
-                total: dashboardData?.totalEarningsValue,
-                background: '#fdecde',
-              },
-            ],
-          }}
-        /> */}
       </Grid>
 
-      {/* <Grid xs={12}>
-        <ActiveUsers
+      <Grid md={6} xs={6}>
+        <CourseStatistics
+          title="Course Statistics"
           chart={{
             series: [
-              {
-                img: bag,
-                label: 'Total Sales Value',
-                total: dashboardData?.totalSalesValue,
-                background: '#fff3da',
-              },
-              {
-                img: kit,
-                label: 'Total Earnings Value',
-                total: dashboardData?.totalEarningsValue,
-                background: '#fdecde',
-              },
+              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount },
+              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount },
             ],
           }}
+          // sx={{ height: '380px' }}
         />
       </Grid>
-
-      <Grid>
-        <ShareLinkAllCourse />
-      </Grid> */}
+      {classAndDivisionData?.map((item) => (
+        <Grid md={6} xs={6}>
+          <ClassAndDivision title={item?.title} total={item?.count} icon={item?.img} />
+        </Grid>
+      ))}
+      <Grid item md={8} xs={12}>
+        <CourseProgressionChart
+          selectedYear={selectedYear}
+          // handleYearChange={handleYearChange}
+          title="Course Progression Graph"
+          subheader="By Classes"
+          chart={{
+            categories: [
+              'Class 1',
+              'Class 2',
+              'Class 3',
+              'Class 4',
+              'Class 5',
+              'Class 6',
+              'Class 7',
+              'Class 8',
+              'Class 9',
+              'Class 10',
+              'Class 11',
+              'Class 12',
+            ],
+            series: [
+              {
+                year: selectedYear,
+                data: [
+                  {
+                    name: 'Percentage of Course Progression',
+                    data: [10, 20, 10, 4, 10, 20, 1, 4, 9, 8],
+                  },
+                  // {
+                  //   name: 'Total Earnings',
+                  //   data: [1, 2, 1, 4, 10, 20, 2, 4.3, 7],
+                  // },
+                ],
+              },
+            ],
+          }}
+          sx={{ minHeight: '450px' }}
+        />
+      </Grid>
+      <Grid item md={4} xs={4}>
+        <AlertCenter title="Alert Center" list={list} />
+      </Grid>
     </Grid>
   );
 }

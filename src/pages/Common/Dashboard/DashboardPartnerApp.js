@@ -45,6 +45,7 @@ export default function DashboardPartnerApp() {
     };
     dispatch(getDashboardData(credentials));
   }, [dispatch, enqueueSnackbar]);
+
   useEffect(() => {
     const credentials = {
       page: '',
@@ -53,6 +54,7 @@ export default function DashboardPartnerApp() {
     };
     dispatch(getAllSettings(credentials));
   }, [dispatch]);
+
   useEffect(() => {
     const credentialsYear = {
       enqueueSnackbar,

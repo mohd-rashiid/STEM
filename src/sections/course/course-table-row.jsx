@@ -21,6 +21,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { Link } from 'react-router-dom';
 
+import { fDate, fTime } from 'src/utils/format-time';
+
 import { deleteSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -39,8 +41,17 @@ export default function CourseTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  sort,
 }) {
-  const { title, school_class, school_division, is_completed, _id, completion_percentage } = row;
+  const {
+    title,
+    school_class,
+    school_division,
+    is_completed,
+    _id,
+    completion_percentage,
+    updatedAt,
+  } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -108,8 +119,7 @@ export default function CourseTableRow({
     //     return 'danger'
     // }
   };
-
-  console.log(handleColor(0));
+  
   return (
     <>
       {loading ? (
@@ -174,7 +184,7 @@ export default function CourseTableRow({
               variant="determinate"
               value={completion_percentage}
               color={handleColor(completion_percentage) || 'error'}
-              sx={{ height: 8 }}
+              sx={{ height: 8, width: '75%' }}
             />
             <Typography pt={1} variant="body2">
               {completion_percentage}% completed
@@ -186,6 +196,20 @@ export default function CourseTableRow({
               {is_completed ? 'Completed' : 'Ongoing'}
             </Label>
           </TableCell>
+          {sort === 'completed' && (
+            <TableCell>
+              <ListItemText
+                primary={fDate(updatedAt)}
+                secondary={fTime(updatedAt)}
+                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+                secondaryTypographyProps={{
+                  mt: 0.5,
+                  component: 'span',
+                  typography: 'caption',
+                }}
+              />
+            </TableCell>
+          )}
 
           <TableCell align="left">
             <Link
@@ -251,10 +275,10 @@ export default function CourseTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(_id)}
-        // onClick={() => {
-        //   onViewRow();
-        //   popover.onClose();
-        // }}
+          // onClick={() => {
+          //   onViewRow();
+          //   popover.onClose();
+          // }}
         >
           <Iconify icon="solar:eye-bold" />
           View
@@ -309,4 +333,5 @@ CourseTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  sort: PropTypes.any,
 };

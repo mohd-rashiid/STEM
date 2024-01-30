@@ -84,10 +84,15 @@ export default function CourseListView({ minimal, partnerId }) {
     { id: 'division_name', label: 'Division' },
     { id: 'percentage', label: 'Progress' },
     { id: 'status', label: 'Status' },
-    { id: '' },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+  }
+  if (sortValue === 'completed') {
+    TABLE_HEAD.push({ id: 'completedDate', label: 'Completed Date' },{ id: '' });
+  }
+  if (sortValue !== 'completed') {
+    TABLE_HEAD.push({ id: '' });
   }
   useEffect(() => {
     const credentials = {
@@ -346,6 +351,7 @@ export default function CourseListView({ minimal, partnerId }) {
                     onDeleteRow={() => handleDeleteRow(row.id)}
                     loading={loading}
                     colSpan={TABLE_HEAD?.length}
+                    sort={sortValue}
                   />
                 ))}
               </TableBody>
