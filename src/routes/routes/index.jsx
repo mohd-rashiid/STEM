@@ -52,18 +52,22 @@ export default function Router() {
       path: '/dashboard',
       element: (
         <AuthGuard>
-          <OnBoardingGuard>
-            <DashboardLayout>
-              <Suspense fallback={<LoadingScreen />}>
-                <Outlet />
-              </Suspense>
-            </DashboardLayout>
-          </OnBoardingGuard>
+          <DashboardLayout>
+            <Suspense fallback={<LoadingScreen />}>
+              <Outlet />
+            </Suspense>
+          </DashboardLayout>
         </AuthGuard>
       ),
       children: [
         { element: <Navigate to="/dashboard/app" />, index: true },
-        { path: 'app', element: handleDashboardApp() },
+        {
+          path: 'app', element:
+            <OnBoardingGuard>
+              {handleDashboardApp()}
+            </OnBoardingGuard>
+
+        },
         { path: 'profile', element: <AccountView /> },
 
         // other routes are listed here with their roles
