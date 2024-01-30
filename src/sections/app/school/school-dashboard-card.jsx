@@ -6,6 +6,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import SchoolIcon from '@mui/icons-material/School';
 import VerifiedIcon from '@mui/icons-material/Verified';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
 
 import { RouterLink } from 'src/routes/components';
@@ -20,7 +21,6 @@ import TextMaxLine from 'src/components/text-max-line';
 // ----------------------------------------------------------------------
 
 export default function SchoolDashboardCard({ post }) {
-
   const smUp = useResponsive('up', 'sm');
 
   return (
@@ -32,33 +32,55 @@ export default function SchoolDashboardCard({ post }) {
             height: 175,
             position: 'relative',
             flexShrink: 0,
-            padding: 1
+            padding: 1,
           }}
         >
-          <Image alt={post?.name} src={labModelImage} sx={{ height: 1, width: "160px", borderRadius: 1.5 }} />
+          <Image
+            alt={post?.name}
+            src={labModelImage}
+            sx={{ height: 1, width: '160px', borderRadius: 1.5 }}
+          />
         </Box>
       )}
       <Stack
         sx={{
           py: 3,
-          px: 8
+          px: 8,
         }}
       >
         <Stack spacing={1} flexGrow={1}>
-          <TextMaxLine variant="subtitle2" line={2} color='#00A76F' sx={{display:'flex', alignItems:'center'}}>
-            <SchoolIcon fontSize='small' sx={{mr:1}}/>
-          School Details
-            </TextMaxLine>
+          <TextMaxLine
+            variant="subtitle2"
+            line={2}
+            color="#00A76F"
+            sx={{ display: 'flex', alignItems: 'center' }}
+          >
+            <SchoolIcon fontSize="small" sx={{ mr: 1 }} />
+            School Details
+          </TextMaxLine>
           <Link color="inherit" component={RouterLink} href="#">
-            <TextMaxLine variant="subtitle2" line={2} sx={{display:'flex', alignItems:'center'}}>
-              {post?.name}
+            <TextMaxLine
+              variant="subtitle2"
+              line={2}
+              pl="4px"
+              sx={{ display: 'flex', alignItems: 'center' }}
+            >
+              {post?.school?.name}
               {post?.school?.is_subscribed && (
-              <VerifiedIcon fontSize="small" sx={{color: '#1877F2', ml:1 }} />
+                <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />
+              )}
+              {!post?.school?.is_subscribed && (
+                <InfoOutlinedIcon fontSize="small" sx={{ color: '#B76E00', ml: 1 }} />
               )}
             </TextMaxLine>
           </Link>
-          <TextMaxLine line={1} variant="caption" pt={2} sx={{ color: 'text.secondary',display:'flex', alignItems:'center' }}>
-            <ScienceOutlinedIcon fontSize='small' sx={{mr:1}}/>
+          <TextMaxLine
+            line={1}
+            variant="caption"
+            pt={2}
+            sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center' }}
+          >
+            <ScienceOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
             Lab Model
           </TextMaxLine>
           <TextMaxLine line={1} variant="subtitle2">

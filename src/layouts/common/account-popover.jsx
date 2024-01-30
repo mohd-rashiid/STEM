@@ -128,23 +128,35 @@ export default function AccountPopover({ changeTheme }) {
             {account?.name}
           </Typography>
           {role === 'school_user' && (
-          <Typography variant="subtitle2" color={orange[500]} noWrap sx={{ textTransform: 'capitalize' }}>
-            {role}
-          </Typography>
+            <Typography
+              variant="subtitle2"
+              color={orange[500]}
+              noWrap
+              sx={{ textTransform: 'capitalize' }}
+            >
+              {role}
+            </Typography>
           )}
-          <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-            {userType?.replace('_', ' ')}, {userType === 'country_head' ? partnerProfile?.country?.name : ""}
-          </Typography>
+          {role === 'partner' && (
+            <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
+              {userType?.replace('_', ' ')},{' '}
+              {userType === 'country_head' ? partnerProfile?.country?.name : ''}
+            </Typography>
+          )}
         </Stack>
       )}
 
-      <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width:role === 'school_user' ? 230 : 200, p: 0 }}>
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        sx={{ width: role === 'school_user' ? 230 : 200, p: 0 }}
+      >
         <Stack sx={{ position: 'relative' }}>
           <Box sx={{ p: 2, pb: 1.5 }}>
             <Typography
               variant="subtitle2"
               noWrap
-              sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1, }}
+              sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
               <TextTruncate text={account?.name} width={97} />
               <Chip sx={{ ml: 1 }} label={role} variant="outlined" color="warning" size="small" />
