@@ -6,6 +6,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
 import AccountView from 'src/pages/Common/Auth/profile';
+import OnBoardingGuard from 'src/auth/guard/on-boarding-guard';
 import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
 import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
@@ -40,12 +41,9 @@ export default function Router() {
       path: '/on-boarding',
       element: (
         <AuthGuard>
-           {/* // new layout */}
-          {/* <DashboardLayout > */}
-            <Suspense fallback={<LoadingScreen />}>
-              <OnBoarding />
-            </Suspense>
-          {/* </DashboardLayout> */}
+          <Suspense fallback={<LoadingScreen />}>
+            <OnBoarding />
+          </Suspense>
         </AuthGuard>
       ),
     },
@@ -54,11 +52,13 @@ export default function Router() {
       path: '/dashboard',
       element: (
         <AuthGuard>
-          <DashboardLayout>
-            <Suspense fallback={<LoadingScreen />}>
-              <Outlet />
-            </Suspense>
-          </DashboardLayout>
+          <OnBoardingGuard>
+            <DashboardLayout>
+              <Suspense fallback={<LoadingScreen />}>
+                <Outlet />
+              </Suspense>
+            </DashboardLayout>
+          </OnBoardingGuard>
         </AuthGuard>
       ),
       children: [
@@ -72,7 +72,7 @@ export default function Router() {
       ],
 
     },
- 
+
     // handle notfound routes
     {
       path: '/',
