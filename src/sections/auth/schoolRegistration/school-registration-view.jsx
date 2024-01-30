@@ -13,7 +13,6 @@ import SchoolRegistrationSuccessDialog from './school-success-dialog';
 // ----------------------------------------------------------------------
 
 export default function SchoolRegistrationView({ id }) {
-  // const settings = useSettingsContext();
   const router = useRouter();
 
   const currentJob = _jobs.find((job) => job.id === id);
