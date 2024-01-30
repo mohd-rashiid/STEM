@@ -1,6 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
+import { useLocation } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -29,6 +30,8 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
+  const location = useLocation()
+  const partnerCode = location?.search?.split('?ref_id=')[1]
 
   const { loading, countryList, districtList, stateList } = useSelector((state) => ({
     loading: state.partner.loading,
@@ -95,6 +98,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
+        partner_code: partnerCode || null,
         address: {
           ...data?.address,
           country: selectedCountry,
