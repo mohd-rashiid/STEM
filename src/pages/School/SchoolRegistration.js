@@ -13,7 +13,6 @@ function SchoolRegistration() {
           display: 'flex',
         }}
       >
-        {/* <SchoolRegistrationView /> */}
         <div className="register-view-container">
           <SchoolRegistrationView />
         </div>
