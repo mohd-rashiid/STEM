@@ -29,7 +29,7 @@ export default function ProfileDetails({ info }) {
   const address = info?.school?.address;
 
   const { schoolClassList, schoolDivision } = useSelector((state) => ({
-    schoolClassList: state.schoolClass.schoolClass,
+    schoolClassList: state.schoolClass.schoolClasses,
     schoolDivision: state.schoolDivision.schoolDivision,
   }));
 
@@ -182,7 +182,7 @@ export default function ProfileDetails({ info }) {
       page: 1,
       search: '',
       dispatch,
-      limit: 10,
+      limit: 20,
     };
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch]);

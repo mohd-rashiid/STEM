@@ -62,7 +62,7 @@ function AlertItem({ item }) {
       </TimelineSeparator>
 
       <TimelineContent>
-        <Typography width="50%" variant="subtitle2">
+        <Typography width="75%" variant="subtitle2">
           {item?.title}
         </Typography>
 

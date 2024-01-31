@@ -36,7 +36,7 @@ export default function OnBoarding() {
       labModel: state.labModel.labModel,
       schoolUserProfile: state.schoolUser.schoolUserProfile,
       classes: state.class.classes,
-      schoolClassList: state.schoolClass.schoolClass,
+      schoolClassList: state.schoolClass.schoolClasses,
       sessions: state.session.sessions,
     })
   );
@@ -173,6 +173,7 @@ export default function OnBoarding() {
     color: 'white',
     borderRadius: '50px',
     paddingLeft: '20px',
+    marginBottom: '50px',
     '&:hover': {
       background: '#00A76F',
       color: 'white',

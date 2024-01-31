@@ -15,7 +15,7 @@ export const schoolClassSlice = createSlice({
     loading: false,
     error: {},
     // sale
-    schoolClass: {},
+    schoolClasses: {},
     staffDropList: [],
     schoolUserDetails: {},
   },
@@ -30,8 +30,8 @@ export const schoolClassSlice = createSlice({
       state.loading = true;
     },
     [createSchoolClass.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schoolClass;
-      const newSchoolList = jsonState?.schoolClass;
+      const jsonState = covertToJSON(state)?.schoolClasses;
+      const newSchoolList = jsonState?.schoolClasses;
       const modifiedSchoolUserList = {
         ...jsonState,
         schoolClasses: Array.isArray(newSchoolList)
@@ -40,7 +40,7 @@ export const schoolClassSlice = createSlice({
       };
       state.loading = false;
       state.schoolUserDetails = action.payload;
-      state.schoolClass = modifiedSchoolUserList;
+      state.schoolClasses = modifiedSchoolUserList;
       state.error = {};
     },
     [createSchoolClass.rejected]: (state, action) => {
@@ -54,7 +54,7 @@ export const schoolClassSlice = createSlice({
     },
     [getAllSchoolClass.fulfilled]: (state, action) => {
       state.loading = false;
-      state.schoolClass = action.payload;
+      state.schoolClasses = action.payload;
       state.error = {};
     },
     [getAllSchoolClass.rejected]: (state, action) => {
@@ -94,7 +94,7 @@ export const schoolClassSlice = createSlice({
     },
     [deleteSchoolClass.fulfilled]: (state, action) => {
       console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.schoolClass;
+      const jsonState = covertToJSON(state)?.schoolClasses;
       console.log('JSON State :', jsonState);
 
       const modifiedSchoolUserList = {
@@ -103,7 +103,7 @@ export const schoolClassSlice = createSlice({
       };
 
       state.loading = false;
-      state.schoolClass = modifiedSchoolUserList;
+      state.schoolClasses = modifiedSchoolUserList;
       state.error = {};
     },
     [deleteSchoolClass.rejected]: (state, action) => {
