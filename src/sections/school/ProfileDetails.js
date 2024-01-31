@@ -53,13 +53,13 @@ export default function ProfileDetails({ info }) {
   const addressDetails = [
     address?.address_line1,
     address?.address_line2,
-    address?.district,
-    address?.state,
+    address?.district?.name,
+    address?.state?.name,
     address?.pincode,
   ];
 
   const renderFollows = (
-    <Card sx={{ py: 3, textAlign: 'center', typography: 'h4', minHeight: '126px' }}>
+    <Card sx={{ py: 3, textAlign: 'center', typography: 'h4' }}>
       <Stack
         direction="row"
         divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}

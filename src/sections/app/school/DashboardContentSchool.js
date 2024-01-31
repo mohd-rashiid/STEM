@@ -38,7 +38,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         icon: <EmailRoundedIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.address?.district},${schoolUserProfile?.school?.address?.state}`,
+        title: `${schoolUserProfile?.school?.address?.district?.name},${schoolUserProfile?.school?.address?.state?.name}`,
         icon: <LocalPhoneRoundedIcon fontSize="small" />,
       },
     ],
@@ -108,8 +108,8 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           title="Course Statistics"
           chart={{
             series: [
-              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount },
-              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount },
+              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount ?? 0 },
+              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount ?? 0 },
             ],
           }}
           // sx={{ height: '380px' }}
@@ -161,7 +161,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         />
       </Grid>
       <Grid item md={4} xs={4}>
-        <AlertCenter title="Alert Center" list={list} />
+        <AlertCenter title="Alert Center" list={list} sx={{ minHeight: '450px' }} />
       </Grid>
     </Grid>
   );
