@@ -10,8 +10,8 @@ import Chart, { useChart } from 'src/components/chart';
 // ----------------------------------------------------------------------
 
 export default function CourseProgressionChart({
-  selectedYear,
-  handleYearChange,
+  // selectedYear,
+  // handleYearChange,
 
   title,
   subheader,
@@ -29,6 +29,8 @@ export default function CourseProgressionChart({
     series,
     options,
   } = chart;
+
+  const chartData = series && series[0];
 
   // const currentYear = new Date().getFullYear();
   // const availableYears = Array.from({ length: currentYear - 2019 + 1 }, (_, index) => 2019 + index);
@@ -49,21 +51,27 @@ export default function CourseProgressionChart({
     xaxis: {
       categories,
     },
+    yaxis: {
+      max: 100,
+      labels: {
+        formatter: (value) =>
+          // You can customize the label format here
+          `${value} %`, // Example: Adding a dollar sign to the y-axis labels
+      },
+      // You can add more y-axis customization options here
+    },
     ...options,
   });
 
   return (
     <Card {...other}>
-      <CardHeader
-        title={title}
-        subheader={subheader}
-      />
+      <CardHeader title={title} subheader={subheader} />
 
       <Box sx={{ mt: 3, mx: 3 }}>
         <Chart
           dir="ltr"
           type="line"
-          series={series.find((item) => item.year === selectedYear)?.data || []}
+          series={chartData?.data || []}
           options={chartOptions}
           width="100%"
           height={300}

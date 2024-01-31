@@ -4,6 +4,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
+import { getSchoolUserProfile } from './schoolUser';
 
 export const createSchoolCourse = createAsyncThunk(
   'school-course/create',
@@ -15,6 +16,7 @@ export const createSchoolCourse = createAsyncThunk(
         dispatch(
           activeSnack({ type: 'success', message: 'School-course Item created successfully' })
         );
+        dispatch(getSchoolUserProfile({ dispatch }));
         navigate(paths.dashboard.root);
         return response;
       }

@@ -128,46 +128,48 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography>
-          <Stack direction="row" spacing={1} my={4}>
+          <Grid container spacing={1} my={4}>
             {labModel?.labModels?.map((item, key) => (
-              <Card key={key} sx={{ maxWidth: 368, marginRight: '24px' }}>
-                <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
-                <CardContent>
-                  <Typography fontSize={15} fontWeight={600} component="div">
-                    {item?.title}
-                  </Typography>
-                  <Typography
-                    fontSize={13}
-                    fontWeight={400}
-                    pt={2}
-                    color="text.secondary"
-                    width="75%"
-                  >
-                    31 Nov 2022 My Life, My Job, My Career: How 7 Simple Event Helped Me Succeed
-                  </Typography>
-                  <Box display="flex" justifyContent="end" mt={5}>
-                    <Button
-                      size="medium"
-                      sx={{
-                        color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
-                        borderRadius: '50px',
-                        border: selectedLabModel?.id === item?._id ? 'none' : '1px solid grey',
-                        backgroundColor: selectedLabModel?.id === item?._id && '#007867',
-                        '&:hover': {
-                          backgroundColor: selectedLabModel?.id === item?._id && '#007867',
-                          color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
-                        },
-                      }}
-                      onClick={() => handleLabModel(item)}
+              <Grid key={key} xs="12" sm="6" md="4" lg="3">
+                <Card sx={{ marginRight: '24px', mb: 2 }}>
+                  <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
+                  <CardContent>
+                    <Typography fontSize={15} fontWeight={600} component="div">
+                      {item?.title}
+                    </Typography>
+                    <Typography
+                      fontSize={13}
+                      fontWeight={400}
+                      pt={2}
+                      color="text.secondary"
+                      width="75%"
                     >
-                      {selectedLabModel?.id === item?._id && <CheckIcon />}
-                      {selectedLabModel?.id === item?._id ? 'Selected' : 'Select'}
-                    </Button>
-                  </Box>
-                </CardContent>
-              </Card>
+                      31 Nov 2022 My Life, My Job, My Career: How 7 Simple Event Helped Me Succeed
+                    </Typography>
+                    <Box display="flex" justifyContent="end" mt={5}>
+                      <Button
+                        size="medium"
+                        sx={{
+                          color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
+                          borderRadius: '50px',
+                          border: selectedLabModel?.id === item?._id ? 'none' : '1px solid grey',
+                          backgroundColor: selectedLabModel?.id === item?._id && '#007867',
+                          '&:hover': {
+                            backgroundColor: selectedLabModel?.id === item?._id && '#007867',
+                            color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
+                          },
+                        }}
+                        onClick={() => handleLabModel(item)}
+                      >
+                        {selectedLabModel?.id === item?._id && <CheckIcon />}
+                        {selectedLabModel?.id === item?._id ? 'Selected' : 'Select'}
+                      </Button>
+                    </Box>
+                  </CardContent>
+                </Card>
+              </Grid>
             ))}
-          </Stack>
+          </Grid>
         </Box>
       )}
       {activeStep === 1 && (
@@ -308,7 +310,7 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography>
-          {schoolClassList && schoolClassList?.schoolClasses?.length > 0 && (
+          {schoolClassList && schoolClassList?.total > 0 && (
             <Stack mt="40px">
               {schoolClassList?.schoolClasses?.map((item, key) => (
                 <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">

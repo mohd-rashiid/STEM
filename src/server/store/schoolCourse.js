@@ -126,7 +126,7 @@ export const schoolCourseSlice = createSlice({
       //     : [action.payload],
       // };
       state.loading = false;
-      state.schoolCourse = action.payload;
+      state.schoolCourseDetails = action.payload;
       state.error = {};
     },
     [createCompletedContent.rejected]: (state, action) => {
