@@ -1,5 +1,4 @@
 import * as Yup from 'yup';
-import { parseInt } from 'lodash';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
@@ -7,7 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
@@ -15,27 +13,24 @@ import {
   Box,
   Stack,
   Dialog,
-  Select,
   TextField,
-  InputLabel,
   DialogTitle,
-  FormControl,
   Autocomplete,
   DialogContent,
 } from '@mui/material';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
-import { getAllCountries } from 'src/server/api/country';
+import { getAllLabModel } from 'src/server/api/labModel';
 import { clearEnquiryError } from 'src/server/store/enquiry';
-import { getAllPartnerType } from 'src/server/api/partnerType';
 import {
-  createPartnerCommission,
-  updatePartnerCommissionDetails,
-} from 'src/server/api/partnerCommission';
+  createSupportMaterial,
+  updateSupportMaterialDetails,
+} from 'src/server/api/supportMaterial';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
 
 CreateSupportMaterialDialog.propTypes = {
   open: PropTypes.bool,
@@ -47,7 +42,7 @@ CreateSupportMaterialDialog.propTypes = {
 export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, setOpenCountryId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
   // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
@@ -56,180 +51,84 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
   };
   const dispatch = useDispatch();
   // const { enqueueSnackbar } = useSnackbar();
-  const { loading, countryList, partnerTypesList } = useSelector((state) => ({
+  const { loading, labModelList } = useSelector((state) => ({
     loading: state.country.loading,
-    countryList: state.country.country,
     error: state.country.error,
     stateList: state.address.state,
-    partnerTypesList: state.partnerType.partnerType,
+    labModelList: state.labModel.labModel,
   }));
-  console.log(partnerTypesList);
-  // country
-  const [selectedCountry, setSelectedCountry] = useState('');
-  const [searchValue, setSearchValue] = useState('');
-  // partner type
-  const [selectedPartnerType, setSelectedPartnerType] = useState('');
-  const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
+  console.log(labModelList);
+  const [flagImagePreview, setFlagImagePreview] = useState([]);
 
-  const [type, setType] = useState('');
-  // console.log(selectedCountry);
-  // console.log(searchValue);
-  // console.log(selectedPartnerType);
-  // console.log(searchValuePartnerType);
-  const defaultPartnertype = useMemo(
+  //  Lab model
+  const [selectedLabModel, setSelectedLabModel] = useState('');
+  const [searchValueLabModel, setSearchValueLabModel] = useState('');
+
+  const defaultLabModel = useMemo(
     () => ({
-      label: isUpdate?.partner_type?.title || '',
-      value: isUpdate?.partner_type?._id || '',
+      label: isUpdate?.lab_model?.title || '',
+      value: isUpdate?.lab_model?._id || '',
     }),
     [isUpdate]
   );
+  console.log('image :', flagImagePreview);
 
-  const defaultCountry = useMemo(
-    () => ({
-      label: isUpdate?.country?.name || '',
-      value: isUpdate?.country?._id || '',
-    }),
-    [isUpdate]
-  );
-  // const initial = {
-  //   country_code: '',
-  //   currency: '',
-  //   currency_symbol: '',
-  //   name: '',
-  // };
-  // const {
-  //   register,
-  //   handleSubmit,
-  //   formState: { errors },
-  //   reset,
-  // } = useForm({
-  //   defaultValues: initial,
-  // });
-
-  // console.log(isUpdate?._id);
-  // const handleClear = () => {
-  //   reset(initial);
-  // };
-  // useEffect(() => {
-  //   if (isUpdate?._id) {
-  //     reset({
-  //       country_code: isUpdate?.country_code,
-  //       currency: isUpdate?.currency,
-  //       currency_symbol: isUpdate?.currency_symbol,
-  //       name: isUpdate?.name,
-  //     });
-  //   } else {
-  //     reset({
-  //       country_code: '',
-  //       currency: '',
-  //       currency_symbol: '',
-  //       name: '',
-  //     });
-  //   }
-  // }, [reset, isUpdate]);
-
-  // console.log(isUpdate);
-
-  // const onSubmit = async (formData, e) => {
-  //   console.log(formData);
-  //   e?.preventDefault();
-  //   // const credentials = {
-  //   //   state: formData,
-  //   //   dispatch,
-  //   //   handleClose,
-  //   // };
-  //   const credentialsCreate = {
-  //     state: { ...formData },
-  //     dispatch,
-  //     handleClose,
-  //     handleClear,
-  //     // Other create-specific properties...
-  //   };
-
-  //   if (isUpdate?._id) {
-  //     const credentialsUpdate = {
-  //       state: {
-  //         ...formData,
-  //         //  flag_image: imagesPreview.length > 0 ? imagesPreview[0] : null
-  //       },
-  //       countryId: isUpdate?._id,
-  //       dispatch,
-  //       handleClose,
-  //       handleClear,
-  //       // Other update-specific properties...
-  //     };
-
-  //     dispatch(updateCountryDetails(credentialsUpdate));
-  //   } else {
-  //     delete credentialsCreate.state.status;
-  //     dispatch(createCountry(credentialsCreate));
-  //   }
-  // };
-
-  const RegisterSchoolSchema = Yup.object().shape({
-    country: Yup.object(),
-    partner_type: Yup.object(),
-    direct_commission: Yup.string(),
-    hierarchy_commission: Yup.string(),
-    type: Yup.string(),
+  const SupportMaterialSchema = Yup.object().shape({
+    lab_model: Yup.object(),
+    title: Yup.string(),
+    description: Yup.string(),
+    video_url: Yup.string(),
+    // pdf_url: Yup.array().of(
+    //   Yup.object().shape({
+    //     url: Yup.string().required('PDF URL is required'),
+    //     public_id: Yup.string().required('Public ID is required'),
+    //   })
+    // ),
   });
 
-  // const defaultValues = useMemo(
-  //   () => ({
-  //     country: '',
-  //     partner_type: '',
-  //     commission_percentage: '',
-  //     type: '',
-  //   }),
-  //   []
-  // );
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
         // country: isUpdate?.country_code || '',
-        // partner_type: isUpdate?.partner_type || '',
-        direct_commission: isUpdate?.direct_commission || '',
-        hierarchy_commission: isUpdate?.hierarchy_commission || '',
-        setType: isUpdate?.type || '',
-        partner_type: defaultPartnertype || {},
-        country: defaultCountry || {},
+        // lab_model: isUpdate?.lab_model || '',
+        title: isUpdate?.title || '',
+        description: isUpdate?.description || '',
+
+        // video_url: isUpdate?.video_url || '',
+        video_url:
+          isUpdate?.video_url && isUpdate.video_url.length > 0 ? isUpdate.video_url[0].url : '',
+        lab_model: defaultLabModel || {},
       };
     }
     return {
-      partner_type: {},
-      country: {},
-      direct_commission: '',
-      hierarchy_commission: '',
-      type: '',
+      lab_model: {},
+
+      title: '',
+      description: '',
+      pdf_url: '',
+      video_url: '',
     };
-  }, [
-    defaultCountry,
-    defaultPartnertype,
-    isUpdate?._id,
-    isUpdate?.direct_commission,
-    isUpdate?.hierarchy_commission,
-    isUpdate?.type,
-  ]);
+  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.video_url, defaultLabModel]);
 
   useEffect(() => {
     if (isUpdate) {
-      setSelectedCountry(isUpdate?.country?._id);
-      setSelectedPartnerType(isUpdate?.district?._id);
-      setType(isUpdate?.type);
+      setSelectedLabModel(isUpdate?.lab_model?._id);
+      setFlagImagePreview(
+        [{ public_id: isUpdate.pdf_url?.public_id, url: isUpdate.pdf_url?.url }] || []
+      );
     } else {
-      setSelectedCountry('');
-      setSelectedPartnerType('');
+      setSelectedLabModel('');
     }
   }, [isUpdate]);
   // useEffect(() => {
   //   if (isUpdate?.status) {
-  //     setSelectedPartnerType(isUpdate?.country);
-  //     setSearchValuePartnerType(isUpdate?.partner_type);
+  //     setSelectedLabModel(isUpdate?.country);
+  //     setSearchValueLabModel(isUpdate?.lab_model);
   //     // setType(isUpdate?.type);
   //   }
   // }, [isUpdate]);
   const methods = useForm({
-    resolver: yupResolver(RegisterSchoolSchema),
+    resolver: yupResolver(SupportMaterialSchema),
     defaultValues,
   });
 
@@ -243,61 +142,38 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
   const handleClear = () => {
     reset(defaultValues);
   };
-  // const onSubmit = handleSubmit(async (data) => {
-  //   const credentials = {
-  //     state: {
-  //       // ...data,
-  //       country: selectedCountry,
-  //       partner_type: selectedPartnerType,
-  //       type: type,
-  //       commission_percentage: parseInt(data?.commission_percentage),
-  //     },
 
-  //     reset,
-  //     enqueueSnackbar,
-  //     // openDialog,
-  //   };
-  //   dispatch(createPartnerCommission(credentials));
-  //   handleClose();
-  //   handleClear();
-  //   // console.log(data);
-  // });
   const onSubmit = handleSubmit(async (data) => {
-    const CreateCredentials = {
-      state: {
-        // ...data,
-        country: selectedCountry,
-        partner_type: selectedPartnerType,
-        type,
-        direct_commission: parseInt(data?.direct_commission),
-        hierarchy_commission: parseInt(data?.hierarchy_commission),
-      },
-      dispatch,
-      handleClose,
-      handleClear,
-      // openDialog,
+    const videoUrlArray = [{ url: data.video_url }];
+
+    const modifiedData = {
+      ...data,
+      video_url: videoUrlArray,
+      lab_model: selectedLabModel,
+      pdf_url: flagImagePreview,
     };
-    const UpdateCredentials = {
-      state: {
-        // ...data,
-        country: selectedCountry,
-        partner_type: selectedPartnerType,
-        type,
-        direct_commission: parseInt(data?.direct_commission),
-        hierarchy_commission: parseInt(data?.hierarchy_commission),
-      },
-      partnerCommissionId: isUpdate?._id,
+
+    const CreateCredentials = {
+      state: modifiedData,
+
       dispatch,
       handleClose,
       handleClear,
-      // openDialog,
+    };
+
+    const UpdateCredentials = {
+      state: modifiedData,
+      supportMaterialId: isUpdate?._id,
+      dispatch,
+      handleClose,
+      handleClear,
     };
 
     if (isUpdate?._id) {
-      dispatch(updatePartnerCommissionDetails(UpdateCredentials));
+      dispatch(updateSupportMaterialDetails(UpdateCredentials));
     } else {
       // console.log('Creating with:', CreateCredentials);
-      dispatch(createPartnerCommission(CreateCredentials));
+      dispatch(createSupportMaterial(CreateCredentials));
     }
 
     handleClose();
@@ -311,97 +187,37 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
     reset({});
   }, [reset]);
 
-  const optionCountry = [
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // lab model
 
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: searchValue,
+      search: searchValueLabModel,
       dispatch,
       limit: 10,
+      school: '',
     };
-    // console.log('Credentials:', credentials);
-    dispatch(getAllCountries(credentials));
-  }, [dispatch, searchValue]);
-
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedCountry(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-  };
-
-  // state
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValuePartnerType,
-      limit: 10,
-      dispatch,
-      // countryId: selectedCountry,
-    };
-    // console.log('Credentials:', credentials);
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, searchValuePartnerType]);
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchValueLabModel]);
   const handleAutocompleteChangePartnerType = (_, newValue) => {
-    setSelectedPartnerType(newValue?.value || '');
+    setSelectedLabModel(newValue?.value || '');
   };
   const handleTextFieldChangePartnerType = (event) => {
-    setSearchValuePartnerType(event.target.value);
+    setSearchValueLabModel(event.target.value);
   };
   const optionPartnerType = [
-    ...(partnerTypesList?.partnerTypes || []).map((results) => ({
+    ...(labModelList?.labModels || []).map((results) => ({
       label: results?.title,
       value: results?._id,
     })),
   ];
-  const statusOptions = [
-    { label: 'SCHOOL', value: 'school' },
-    { label: 'COURSE', value: 'course' },
-    { label: 'PRODUCT', value: 'product' },
-    { label: 'OTHER', value: 'other' },
-  ];
-  const handleTypeChange = (event) => {
-    setType(event.target.value);
-  };
+
   // console.log(isUpdate?.country?.name);
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      {role === 'admin' && (
-        <Stack>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: '100%' }}
-            options={optionCountry}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            defaultValue={defaultCountry}
-            isOptionEqualToValue={(option, value) => option.value === value.value}
-            onChange={handleAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Country"
-                onChange={handleTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Stack>
-      )}
+      <Stack spacing={1.5}>
+        <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+      </Stack>
       <Stack>
         <Autocomplete
           id="country-select-demo"
@@ -409,7 +225,7 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
           options={optionPartnerType}
           autoHighlight
           getOptionLabel={(option) => option.label}
-          defaultValue={defaultPartnertype}
+          defaultValue={defaultLabModel}
           isOptionEqualToValue={(option, value) => option.value === value.value}
           onChange={handleAutocompleteChangePartnerType}
           renderOption={(props, option) => (
@@ -420,7 +236,7 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
           renderInput={(params) => (
             <TextField
               {...params}
-              label="Partner Type"
+              label="Lab model"
               onChange={handleTextFieldChangePartnerType}
               inputProps={{
                 ...params.inputProps,
@@ -430,33 +246,28 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
           )}
         />
       </Stack>
+
       <Stack spacing={1.5}>
         <RHFTextField
-          name="direct_commission"
-          label="Direct Commission"
-          type="number"
-          placeholder="Direct Commission"
-        />
-      </Stack>
-      <Stack spacing={1.5}>
-        <RHFTextField
-          name="hierarchy_commission"
-          type="number"
-          placeholder="Hierarchy Commission"
-          label="Hierarchy Commission"
+          name="description"
+          type="Description"
+          placeholder="Description"
+          label="Description"
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
-        <FormControl required name="type">
-          <InputLabel sx={{ backgroundColor: 'white' }}>Partner Commission Type</InputLabel>
-          <Select value={type} onChange={handleTypeChange}>
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <RHFTextField name="video_url" type="text" placeholder="Video Url" label="Video Url" />
+      </Stack>
+      <Stack lg={3} sx={{ width: '100%' }}>
+        <PdfUploadCustom
+          uploadUrl="/stemxpert"
+          setImagesPreview={setFlagImagePreview}
+          imagesPreview={flagImagePreview}
+          title="Upload Pdf"
+          // isMultiple
+          // isLogo={true}
+          imageSize={4}
+        />
       </Stack>
       <Stack sx={{ marginBottom: '1rem' }}>
         <LoadingButton

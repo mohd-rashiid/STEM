@@ -97,7 +97,36 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
     throw error?.response?.data?.message;
   }
 });
+export const adminLoginApi = createAsyncThunk(
+  'auth/login',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post('admin/login', state);
+      console.log('Response role:', response?.role);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      if (response) {
+        useSetToken(response?.token);
+        if (response?.role === 'user') {
+          if (response?.user_roles?.length >= 2) {
+            navigate(paths.auth.set_role, { replace: true });
+          } else {
+            useSetRole(response?.user_roles[0]);
+            navigate(paths.dashboard.root, { replace: true });
+          }
+        } else {
+          useSetRole(response?.role);
+          navigate(paths.dashboard.root, { replace: true });
+        }
+        return response;
+      }
 
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navigate }) => {
   try {
     const response = await get('/logout');
