@@ -4,7 +4,7 @@ import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams, useLocation, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -41,7 +41,6 @@ import Iconify from 'src/components/iconify';
 
 export default function SchoolDetailsPage() {
   const dispatch = useDispatch();
-  const location = useLocation();
   const navigate = useNavigate();
   const params = useParams();
   const { loading, error, schoolDetails, partnersList, labModelList } = useSelector((state) => ({
