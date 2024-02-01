@@ -14,7 +14,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { deletePartnerCommission } from 'src/server/api/partnerCommission';
+import { deleteSupportMaterial } from 'src/server/api/supportMaterial';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -72,13 +72,13 @@ export default function SupportMaterialTableRow({
   // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      partnerCommissionId: id,
+      supportMaterialId: id,
       dispatch,
       // confirm.onFalse,
       // Add other necessary properties if needed
     };
 
-    dispatch(deletePartnerCommission(credentials));
+    dispatch(deleteSupportMaterial(credentials));
     confirm.onFalse();
   };
   // const { data: partnerType } = useGetEncryptLocalData('partnerType');
@@ -155,10 +155,10 @@ export default function SupportMaterialTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem>
+        {/* <MenuItem>
           <Iconify icon="solar:eye-bold" />
           View
-        </MenuItem>
+        </MenuItem> */}
 
         <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:pen-bold" />

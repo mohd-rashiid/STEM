@@ -208,7 +208,7 @@ export default function SupportMaterialTableToolbar({
               fullWidth
               // value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search Partner Commission"
+              placeholder="Search Support Material"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">

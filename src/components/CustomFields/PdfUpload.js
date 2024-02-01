@@ -4,7 +4,7 @@ import { useDispatch } from 'react-redux';
 import { useDropzone } from 'react-dropzone';
 
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
+import { Box, Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
 
 import { fData } from 'src/utils/format-number';
 
@@ -26,13 +26,14 @@ export const PdfUploadCustom = ({
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
-  const imageSize = 2;
+  const imageSize = 4;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
   const [deleteLoad, setDeleteLoad] = useState({
     status: false,
     id: '',
   });
+  console.log(deleteLoad);
   const [uploadLoad, setUploadLoad] = useState(false);
 
   // size of the file
@@ -45,7 +46,7 @@ export const PdfUploadCustom = ({
       sizeInKb: Math.round(bytes / 1024),
     };
   }
-
+  console.log(theme);
   // Function to handle file selection
   const handleFileSelect = (acceptedFiles) => {
     setUploadLoad(true);
@@ -108,9 +109,9 @@ export const PdfUploadCustom = ({
       });
       if (res?.result === 'ok' || res?.result === 'not found') {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
-        dispatch(activeSnack({ type: 'success', message: 'Image removed' }));
+        dispatch(activeSnack({ type: 'success', message: 'File removed' }));
       } else {
-        dispatch(activeSnack({ type: 'error', message: 'Image delete fail, try again' }));
+        dispatch(activeSnack({ type: 'error', message: 'File delete fail, try again' }));
       }
       setDeleteLoad({
         status: false,
@@ -121,7 +122,7 @@ export const PdfUploadCustom = ({
         status: false,
         id,
       });
-      dispatch(activeSnack({ type: 'error', message: 'Image delete fail, try again' }));
+      dispatch(activeSnack({ type: 'error', message: 'File delete fail, try again' }));
     }
   };
 
@@ -179,7 +180,7 @@ export const PdfUploadCustom = ({
       )}
 
       {theme?.type === 'basic' && imagesPreview?.length >= 1 && (
-        <Stack flexDirection="row">
+        <Stack flexDirection="column">
           {imagesPreview?.map((img, key) => (
             <Stack
               key={key}
@@ -217,7 +218,9 @@ export const PdfUploadCustom = ({
                         : 'none',
                   }}
                 />
-                <Typography sx={{fontSize:'12px'}}>{img?.url}</Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                  <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                </Box>
               </Stack>
               {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
                 <CircularProgress size={14} sx={{ mx: 1 }} />

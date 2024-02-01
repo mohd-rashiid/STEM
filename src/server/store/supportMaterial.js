@@ -14,7 +14,7 @@ export const supportMaterialSlice = createSlice({
   initialState: {
     loading: false,
     error: {},
-    // schoolCourse
+    // supportMaterial
     supportMaterial: {},
     materialDetails: {},
   },
@@ -24,7 +24,7 @@ export const supportMaterialSlice = createSlice({
     },
   },
   extraReducers: {
-    // create schoolCourse details
+    // create supportMaterial details
     [createSupportMaterial.pending]: (state) => {
       state.loading = true;
     },
@@ -39,7 +39,7 @@ export const supportMaterialSlice = createSlice({
       };
       state.loading = false;
       state.supportMaterial = action.payload;
-      state.schoolCourse = modifiedSchoolUserList;
+      state.supportMaterial = modifiedSchoolUserList;
       state.error = {};
     },
     [createSupportMaterial.rejected]: (state, action) => {
@@ -47,7 +47,7 @@ export const supportMaterialSlice = createSlice({
       state.error = action.error;
     },
 
-    // get all schoolCourse
+    // get all supportMaterial
     [getAllSupportMaterial.pending]: (state) => {
       state.loading = true;
     },
@@ -61,7 +61,7 @@ export const supportMaterialSlice = createSlice({
       state.error = action.error;
     },
 
-    // get single schoolCourse details
+    // get single supportMaterial details
     [getSupportMaterialDetails.pending]: (state) => {
       state.loading = true;
     },
@@ -74,7 +74,7 @@ export const supportMaterialSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    // update schoolCourse details
+    // update supportMaterial details
     [updateSupportMaterialDetails.pending]: (state) => {
       state.loading = true;
     },
@@ -87,22 +87,35 @@ export const supportMaterialSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    // delete schoolCourse
+    // delete supportMaterial
     [deleteSupportMaterial.pending]: (state) => {
       state.loading = true;
     },
+    // [deleteSupportMaterial.fulfilled]: (state, action) => {
+    //   console.log('Action Payload:', action.payload);
+    //   const jsonState = covertToJSON(state);
+    //   console.log('JSON State :', jsonState);
+
+    //   const modifiedSchoolUserList = {
+    //     ...jsonState,
+    //     schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
+    //   };
+
+    //   state.loading = false;
+    //   state.supportMaterial = modifiedSchoolUserList;
+    //   state.error = {};
+    // },
     [deleteSupportMaterial.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.schoolCourse;
+      const jsonState = covertToJSON(state)?.supportMaterial;
       console.log('JSON State :', jsonState);
-
-      const modifiedSchoolUserList = {
+      const modifiedCountryList = {
         ...jsonState,
-        schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
+        supportMaterials: jsonState.supportMaterials?.filter(
+          (supportMaterial) => supportMaterial._id !== action.payload
+        ),
       };
-
       state.loading = false;
-      state.supportMaterial = modifiedSchoolUserList;
+      state.supportMaterial = modifiedCountryList;
       state.error = {};
     },
     [deleteSupportMaterial.rejected]: (state, action) => {

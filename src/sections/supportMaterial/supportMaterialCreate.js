@@ -109,13 +109,14 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
       video_url: '',
     };
   }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.video_url, defaultLabModel]);
-
+  console.log(isUpdate);
   useEffect(() => {
-    if (isUpdate) {
+    if (isUpdate?._id) {
       setSelectedLabModel(isUpdate?.lab_model?._id);
-      setFlagImagePreview(
-        [{ public_id: isUpdate.pdf_url?.public_id, url: isUpdate.pdf_url?.url }] || []
-      );
+      // setFlagImagePreview(
+      //   [{ public_id: isUpdate.pdf_url?.public_id, url: isUpdate.pdf_url?.url }] || []
+      // );
+      setFlagImagePreview(isUpdate.pdf_url || []);
     } else {
       setSelectedLabModel('');
     }
@@ -264,7 +265,7 @@ export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, s
           setImagesPreview={setFlagImagePreview}
           imagesPreview={flagImagePreview}
           title="Upload Pdf"
-          // isMultiple
+          isMultiple
           // isLogo={true}
           imageSize={4}
         />

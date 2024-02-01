@@ -15,7 +15,17 @@ export const createSupportMaterial = createAsyncThunk(
         handleClose();
         handleClear();
         dispatch(
-          activeSnack({ type: 'success', message: 'support-material created successfully' })
+          activeSnack({ type: 'success', message: 'Support Material created successfully' })
+        );
+        dispatch(
+          getAllSupportMaterial({
+            page: 1,
+            search: '',
+            limit: 10,
+            labModelId: '',
+            school: '',
+            dispatch,
+          })
         );
         return response;
       }
@@ -84,15 +94,14 @@ export const updateSupportMaterialDetails = createAsyncThunk(
           getAllSupportMaterial({
             page: 1,
             search: '',
-            type: 'school',
             limit: 10,
-            partnerType: '',
-            country: '',
+            labModelId: '',
+            school: '',
             dispatch,
           })
         );
         dispatch(
-          activeSnack({ type: 'success', message: 'support-material updated Successfully' })
+          activeSnack({ type: 'success', message: 'Support Material updated Successfully' })
         );
         return response;
       }
@@ -111,7 +120,7 @@ export const deleteSupportMaterial = createAsyncThunk(
       const response = await del(`/support-material/admin/${supportMaterialId}/`);
       if (response) {
         dispatch(
-          activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
+          activeSnack({ type: 'success', message: 'Support Material deleted Successfully' })
         );
         return response?._id;
       }
