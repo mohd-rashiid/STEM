@@ -1,21 +1,32 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const createSupportMaterial = createAsyncThunk(
   'support-material/create',
-  async ({ dispatch, navigate }) => {
+  async ({ state, dispatch, handleClose, handleClear }) => {
     try {
       const URL = `/support-material/admin/new`;
-      const response = await post(URL);
+      const response = await post(URL, state);
       if (response) {
+        handleClose();
+        handleClear();
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
+          activeSnack({ type: 'success', message: 'Support Material created successfully' })
         );
-        navigate(paths.dashboard.root);
+        dispatch(
+          getAllSupportMaterial({
+            page: 1,
+            search: '',
+            limit: 10,
+            labModelId: '',
+            school: '',
+            dispatch,
+          })
+        );
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -28,15 +39,17 @@ export const createSupportMaterial = createAsyncThunk(
 
 export const getAllSupportMaterial = createAsyncThunk(
   'support-material/list',
-  async ({ page, search, limit, labModelId, dispatch }) => {
+  async ({ page, search, limit, labModelId, school, dispatch }) => {
     try {
       const URL = `/support-material/admin/all/${labModelId ?? ''}?page=${page ?? 1}&search=${
         search ?? ''
       }&limit=${limit ?? 10}`;
 
-      const URL_DROPDOWN = `/support-material/admin/all?search=${search && search}`;
+      const URL_ALL = `/support-material/admin/all/?page=${page ?? 1}&search=${
+        search ?? ''
+      }&limit=${limit ?? 10}&school=${school || ''}`;
 
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(labModelId ? URL : URL_ALL);
       // console.log(response);
       if (response) {
         return response;
@@ -67,18 +80,28 @@ export const getSupportMaterialDetails = createAsyncThunk(
 
 export const updateSupportMaterialDetails = createAsyncThunk(
   'support-material/update',
-  async ({ state, schoolCourseId, dispatch, navigate, handleClose }) => {
+  async ({ state, supportMaterialId, dispatch, handleClose, handleClear }) => {
     try {
-      const URL = `/support-material/admin/${schoolCourseId}`;
+      const URL = `/support-material/admin/${supportMaterialId}`;
 
       const response = await put(URL, state);
       if (response) {
         handleClose();
-        if (navigate) {
-          navigate();
-        }
+        // if (navigate) {
+        //   navigate();
+        // }
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item updated Successfully' })
+          getAllSupportMaterial({
+            page: 1,
+            search: '',
+            limit: 10,
+            labModelId: '',
+            school: '',
+            dispatch,
+          })
+        );
+        dispatch(
+          activeSnack({ type: 'success', message: 'Support Material updated Successfully' })
         );
         return response;
       }
@@ -92,13 +115,12 @@ export const updateSupportMaterialDetails = createAsyncThunk(
 
 export const deleteSupportMaterial = createAsyncThunk(
   'support-material/delete',
-  async ({ schoolCourseId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ supportMaterialId, dispatch }) => {
     try {
-      const response = await del(`/support-material/admin/${schoolCourseId}/`);
+      const response = await del(`/support-material/admin/${supportMaterialId}/`);
       if (response) {
-        handleCloseDeleteDialog();
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item deleted Successfully' })
+          activeSnack({ type: 'success', message: 'Support Material deleted Successfully' })
         );
         return response?._id;
       }

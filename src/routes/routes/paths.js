@@ -77,5 +77,6 @@ export const paths = {
     kit: `${ROOTS.DASHBOARD}/kit`,
 
     earnings: `${ROOTS.DASHBOARD}/earnings`,
+    supportMaterial: `${ROOTS.DASHBOARD}/supportMaterial`,
   },
 };

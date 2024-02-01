@@ -15,7 +15,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function CourseTableToolbar({
   filters,
   onFilters,
   //
@@ -185,7 +185,7 @@ export default function EarningsTableToolbar({
   );
 }
 
-EarningsTableToolbar.propTypes = {
+CourseTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   dateFilter: PropTypes.object,

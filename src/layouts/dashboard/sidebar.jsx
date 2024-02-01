@@ -55,6 +55,11 @@ const adminSideBarData = [
       { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
       { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
       { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
+      {
+        title: 'Support Material',
+        path: paths.dashboard.supportMaterial,
+        icon: icon('ic_booking'),
+      },
       { title: 'Course', path: paths.dashboard.course, icon: <PortraitIcon /> },
       { title: 'Exams', path: paths.dashboard.exams, icon: <PortraitIcon /> },
       { title: 'Student', path: paths.dashboard.students, icon: <PortraitIcon /> },

@@ -49,7 +49,7 @@ const TABLE_HEAD = [
 
 // ----------------------------------------------------------------------
 
-export default function Enquiry() {
+export default function Country() {
   const dispatch = useDispatch();
 
   const { loading, countryList } = useSelector((state) => ({

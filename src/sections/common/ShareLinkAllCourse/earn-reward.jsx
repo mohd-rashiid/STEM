@@ -8,7 +8,7 @@ import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------
 
-export default function AppWelcome({
+export default function EarnReward({
   title,
   description,
   address,
@@ -102,7 +102,7 @@ export default function AppWelcome({
   );
 }
 
-AppWelcome.propTypes = {
+EarnReward.propTypes = {
   img: PropTypes.node,
   action: PropTypes.node,
   title: PropTypes.string,

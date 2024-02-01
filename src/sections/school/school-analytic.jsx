@@ -12,7 +12,7 @@ import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-export default function InvoiceAnalytic({ title, total, icon, color, percent, price }) {
+export default function SchoolAnalytic({ title, total, icon, color, percent, price }) {
   return (
     <Stack
       spacing={2.5}
@@ -60,7 +60,7 @@ export default function InvoiceAnalytic({ title, total, icon, color, percent, pr
   );
 }
 
-InvoiceAnalytic.propTypes = {
+SchoolAnalytic.propTypes = {
   color: PropTypes.string,
   icon: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
   percent: PropTypes.number,

@@ -62,6 +62,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const { loading, earningList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
+   
   }));
 
 

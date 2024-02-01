@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,12 +12,13 @@ import InputAdornment from '@mui/material/InputAdornment';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
   TextField,
-  Typography,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
@@ -48,67 +48,65 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   }));
 
   // partner
-  const [partner, setPartner] = useState('Search Partner ');
-  const [selectedPartnerId, setSelectedPartnerId] = useState();
-  const [partnerSearchText, setPartnerSearchText] = useState('');
+  // const [partner, setPartner] = useState('Search Partner ');
+  // const [selectedPartnerId, setSelectedPartnerId] = useState();
+  // const [partnerSearchText, setPartnerSearchText] = useState('');
   // LabModel
-  const [labModel, setLabModel] = useState('Search Lab Model');
-  const [selectedLabModelId, setSelectedLabModelId] = useState();
-  const [labModelSearchText, setLabModelSearchText] = useState('');
 
-  function handlerFinalValuePartner(event) {
-    setPartner(event.label);
-    setSelectedPartnerId(event.value);
-  }
+  const [selectedLabModel, setSelectedLabModel] = useState();
+  const [searchLabModelText, setSearchLabModelText] = useState('');
+  // partner
+  const [selectedPartner, setSelectedPartner] = useState();
+  const [searchPartnerText, setSearchPartnerText] = useState('');
+
   const optionPartner = [
-    {
-      options: (partnersList?.partners || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
   useEffect(() => {
     const credentials = {
       page: '',
-      search: partnerSearchText,
+      search: searchPartnerText,
       dispatch,
       limit: '',
       sort: '',
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+  }, [searchPartnerText, dispatch]);
+
+  const DefaultValuePartner = selectedPartner
+    ? { label: selectedPartner.label, value: selectedPartner.value }
+    : {
+        label: 'select Partner',
+        value: '',
+      };
   // lab model
-  function handlerFinalValueLabModel(event) {
-    setLabModel(event.label);
-    setSelectedLabModelId(event.value);
-  }
   const optionLabModel = [
-    {
-      options: (labModelList?.labModels || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersLabModel = (textEntered) => {
-    setLabModelSearchText(textEntered);
-  };
   useEffect(() => {
     const credentials = {
       page: '',
       limit: '',
-      search: labModelSearchText,
-
+      search: searchLabModelText,
       dispatch,
     };
     dispatch(getAllLabModel(credentials));
-  }, [labModelSearchText, dispatch]);
+  }, [searchLabModelText, dispatch]);
+
+  const DefaultValueLabModel = selectedLabModel
+    ? { label: selectedLabModel.label, value: selectedLabModel.value }
+    : {
+        label: 'select Lab Model',
+        value: '',
+      };
 
   const {
     register,
@@ -132,8 +130,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     const credentials = {
       state: {
         ...formData,
-        partner: selectedPartnerId,
-        lab_model: selectedLabModelId,
+        partner: selectedPartner,
+        lab_model: selectedLabModel,
       },
       dispatch,
       handleClose,
@@ -164,32 +162,33 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                 direction="row"
                 sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                <Typography
-                  gutterBottom
-                  sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
-                >
-                  Select Partner
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersPartner}
-                  placeholder={partner}
-                  value={partner}
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
                   options={optionPartner}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValuePartner(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValuePartner}
+                  defaultValue={DefaultValuePartner}
+                  onChange={(e, values) => setSelectedPartner(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchPartnerText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
               </Stack>
 
@@ -198,7 +197,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                 direction="row"
                 sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                <Typography
+                {/* <Typography
                   gutterBottom
                   sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
                 >
@@ -224,6 +223,34 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       zIndex: 9999,
                     }),
                   }}
+                /> */}
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionLabModel}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValueLabModel}
+                  defaultValue={DefaultValueLabModel}
+                  onChange={(e, values) => setSelectedLabModel(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Lab Model"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchLabModelText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
               </Stack>
               <Stack spacing={2} direction="row">

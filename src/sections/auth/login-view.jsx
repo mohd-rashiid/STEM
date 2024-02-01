@@ -17,7 +17,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { loginApi } from 'src/server/api/auth';
+import { loginApi, adminLoginApi } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -54,16 +54,30 @@ export default function LoginView({ role }) {
     formState: { isSubmitting },
   } = methods;
 
+  // const onSubmit = handleSubmit(async (loginFormData) => {
+  //   const credentials = {
+  //     state: loginFormData,
+  //     dispatch,
+  //     navigate,
+  //   };
+  //   dispatch(loginApi(credentials));
+
+  // });
   const onSubmit = handleSubmit(async (loginFormData) => {
     const credentials = {
       state: loginFormData,
       dispatch,
       navigate,
     };
-    dispatch(loginApi(credentials));
 
+    // Assuming role is obtained from somewhere
+    if (role === 'Admin') {
+      dispatch(adminLoginApi(credentials));
+    } else {
+      dispatch(loginApi(credentials));
+    }
   });
-
+  console.log(role);
   const renderHead = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
