@@ -1,15 +1,12 @@
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import SchoolIcon from '@mui/icons-material/School';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
-
-import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -58,22 +55,22 @@ export default function SchoolDashboardCard({ post }) {
             <SchoolIcon fontSize="small" sx={{ mr: 1 }} />
             School Details
           </TextMaxLine>
-          <Link color="inherit" component={RouterLink} href="#">
-            <TextMaxLine
-              variant="subtitle2"
-              line={2}
-              pl="4px"
-              sx={{ display: 'flex', alignItems: 'center' }}
-            >
-              {post?.school?.name}
-              {post?.school?.is_subscribed && (
-                <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />
-              )}
-              {!post?.school?.is_subscribed && (
-                <InfoOutlinedIcon fontSize="small" sx={{ color: '#B76E00', ml: 1 }} />
-              )}
-            </TextMaxLine>
-          </Link>
+          {/* <Link color="inherit" component={RouterLink} href="#"> */}
+          <TextMaxLine
+            variant="subtitle2"
+            line={2}
+            pl="4px"
+            sx={{ display: 'flex', alignItems: 'center' }}
+          >
+            {post?.school?.name}
+            {post?.school?.is_subscribed && (
+              <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />
+            )}
+            {!post?.school?.is_subscribed && (
+              <InfoOutlinedIcon fontSize="small" sx={{ color: '#B76E00', ml: 1 }} />
+            )}
+          </TextMaxLine>
+          {/* </Link> */}
           <TextMaxLine
             line={1}
             variant="caption"
