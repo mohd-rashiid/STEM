@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Stack } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -9,6 +11,7 @@ import LocalPhoneRoundedIcon from '@mui/icons-material/LocalPhoneRounded';
 
 import classIcon from 'src/assets/labModel/stack.png';
 import divisionIcon from 'src/assets/labModel/stack1.png';
+import { getProgressionGraphData } from 'src/server/api/dashboard';
 
 import AboutSchool from './about-school';
 import AlertCenter from './alert-center';
@@ -20,9 +23,13 @@ import CourseProgressionChart from './courseProgressionChart';
 const SPACING = 2;
 
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
-  const { dashboardData, schoolUserProfile } = useSelector((state) => ({
+  const dispatch = useDispatch();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const { dashboardData, schoolUserProfile, progressionData } = useSelector((state) => ({
     dashboardData: state.dashboard.dashboardData,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
+    progressionData: state.dashboard.progressionData,
   }));
 
   const aboutSchoolData = {
@@ -70,15 +77,15 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${
-        dashboardData?.totalOnGoingSchoolCoursesCount ?? 0
-      } Classes not completed course yet!`,
+      title: `${dashboardData?.totalOnGoingSchoolCoursesCount ?? 0} ${
+        dashboardData?.totalOnGoingSchoolCoursesCount === 1 ? 'Class' : 'Classes'
+      } not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${
-        dashboardData?.totalCompletedSchoolCoursesCount ?? 0
-      } Classes  completed course succesfully!`,
+      title: `${dashboardData?.totalCompletedSchoolCoursesCount ?? 0} ${
+        dashboardData?.totalCompletedSchoolCoursesCount === 1 ? 'Class' : 'Classes'
+      } completed course succesfully!`,
     },
     {
       type: 'exam',
@@ -93,6 +100,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
       title: `Do it right now bruh`,
     },
   ];
+
+  useEffect(() => {
+    dispatch(getProgressionGraphData({ enqueueSnackbar }));
+  }, [dispatch, enqueueSnackbar]);
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
@@ -122,36 +133,23 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
       ))}
       <Grid item md={8} xs={12}>
         <CourseProgressionChart
-          selectedYear={selectedYear}
+          // selectedYear={selectedYear}
           // handleYearChange={handleYearChange}
           title="Course Progression Graph"
           subheader="By Classes"
           chart={{
-            categories: [
-              'Class 1',
-              'Class 2',
-              'Class 3',
-              'Class 4',
-              'Class 5',
-              'Class 6',
-              'Class 7',
-              'Class 8',
-              'Class 9',
-              'Class 10',
-              'Class 11',
-              'Class 12',
-            ],
+            categories: progressionData?.map((item) => item?.title),
             series: [
               {
-                year: selectedYear,
+                // year: selectedYear,
                 data: [
                   {
                     name: 'Percentage of Course Progression',
-                    data: [10, 20, 10, 4, 10, 20, 1, 4, 9, 8],
+                    data: progressionData?.map((item) => item?.percentage),
                   },
                   // {
                   //   name: 'Total Earnings',
-                  //   data: [1, 2, 1, 4, 10, 20, 2, 4.3, 7],
+                  //   data: progressionData?.map((item) => item?.percentage),
                   // },
                 ],
               },

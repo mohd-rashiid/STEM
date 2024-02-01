@@ -10,6 +10,7 @@ import { Typography, CircularProgress } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 import { CurrencySwitch } from 'src/hooks/Currency';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -32,6 +33,8 @@ export default function EarningTableRow({
   const { commission_percentage, partner_type, total_price, createdAt, status, commission_amount, partner
   } = row;
   const currency = CurrencySwitch();
+  const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  console.log(partnerType)
   return (
     <>
       {loading ? (
@@ -49,7 +52,7 @@ export default function EarningTableRow({
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
-          </TableCell>
+          </TableCell> 
           <TableCell>
             <ListItemText
               primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
@@ -86,7 +89,9 @@ export default function EarningTableRow({
             // }}
             />
           </TableCell>
-
+        { ( (partnerType === 'country_head') &&
+        <>
+    
           <TableCell align="left">
             <Link to={paths.dashboard.partner_view(partner?._id)}>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
@@ -99,8 +104,8 @@ export default function EarningTableRow({
               {partner_type || '---'}
             </Typography>
           </TableCell>
-
-
+          </>
+           ) }
           <TableCell>
             <Label
               variant="soft"

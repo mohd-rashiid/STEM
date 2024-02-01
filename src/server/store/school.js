@@ -108,7 +108,7 @@ export const schoolSlice = createSlice({
     },
     [deleteSchool.fulfilled]: (state, action) => {
       console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.school;
+      const jsonState = covertToJSON(state);
       console.log('JSON State :', jsonState);
 
       const modifiedSchoolList = {

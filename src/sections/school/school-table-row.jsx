@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -19,7 +20,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteSale } from 'src/server/api/sale';
+import { deleteSchool } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -42,6 +43,7 @@ export default function SchoolTableRow({
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
+  const navigate = useNavigate();
   const { role } = useGetRoles();
   const router = useRouter();
   // const handleEditClick = (_id) => {
@@ -52,9 +54,20 @@ export default function SchoolTableRow({
   // eslint-disable-next-line no-shadow
   const handleEditClick = (_id) => {
     router.push({
-      pathname: paths.dashboard.sale_view(_id),
+      pathname: paths.dashboard.school_update(_id),
       query: { state: _id }, // Using query for state information
     });
+  };
+  const handleDeleteConfirmClick = (id) => {
+    const credentials = {
+      schoolId: id,
+      dispatch,
+      // confirm.onFalse,
+      // Add other necessary properties if needed
+    };
+
+    dispatch(deleteSchool(credentials));
+    confirm.onFalse();
   };
   // const handleDeleteConfirmClick = (_id) => {
   //   const credentials = {
@@ -63,17 +76,12 @@ export default function SchoolTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
-  const handleDeleteConfirmClick = (id) => {
-    const credentials = {
-      dispatch,
-      saleId: id,
-      // Add other necessary properties if needed
-    };
 
-    dispatch(deleteSale(credentials));
-
-    // Optionally, close the delete dialog if needed
-    // handleCloseDeleteDialog();
+  const handleViewClick = (id) => {
+    navigate(paths.dashboard.school_view(id), {
+      state: id,
+    });
+    // handleCloseMenu();
   };
   return (
     <>
@@ -158,7 +166,7 @@ export default function SchoolTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleEditClick(_id)}
+          onClick={() => handleViewClick(_id)}
           // onClick={() => {
           //   onViewRow();
           //   popover.onClose();
@@ -168,7 +176,7 @@ export default function SchoolTableRow({
           View
         </MenuItem>
 
-        <MenuItem>
+        <MenuItem onClick={() => handleEditClick(_id)}>
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
@@ -189,17 +197,11 @@ export default function SchoolTableRow({
 
       <ConfirmDialog
         open={confirm.value}
-        // open={handleDeleteConfirmClick}
         onClose={confirm.onFalse}
         title="Delete"
-        // content={`Are you sure want to delete '${total_price}' ?`}
+        content={`Are you sure want to delete '${name}' ?`}
         action={
-          <Button
-            variant="contained"
-            color="error"
-            // onClick={onDeleteRow}
-            onClick={() => handleDeleteConfirmClick(_id)}
-          >
+          <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
             Delete
           </Button>
         }

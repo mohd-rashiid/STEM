@@ -54,3 +54,17 @@ export const getPartnerBalanceChartData = createAsyncThunk(
     }
   }
 );
+
+// school course progression graph
+export const getProgressionGraphData = createAsyncThunk(
+  'school-course/school-user/graph/data',
+  async ({ enqueueSnackbar }) => {
+    try {
+      const response = await get('/school-course/school-user/graph/data');
+      return response;
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);

@@ -8,7 +8,6 @@ import PeopleIcon from '@mui/icons-material/People';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
-import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 // import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
@@ -164,17 +163,17 @@ export function useNavData() {
                 },
               ];
 
-            case 'sub_head':
-              return [
-                ...partnerSideBarData,
-                {
-                  subheader: 'Extra',
-                  isCountryHead: true,
-                  items: [
-                    { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
-                  ],
-                },
-              ];
+            // case 'sub_head':
+            //   return [
+            //     ...partnerSideBarData,
+            //     {
+            //       subheader: 'Extra',
+            //       isCountryHead: true,
+            //       items: [
+            //         { title: 'Partners', path: paths.dashboard.partner, icon: <AutoStoriesIcon /> },
+            //       ],
+            //     },
+            //   ];
 
             default:
               return partnerSideBarData;

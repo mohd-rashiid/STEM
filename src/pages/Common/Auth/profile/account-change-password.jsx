@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -27,7 +27,11 @@ export default function AccountChangePassword() {
   const dispatch = useDispatch();
 
   const password = useBoolean();
-
+  const { user } = useSelector((state) => ({
+    loading: state.common.loading,
+    user: state.auth.user,
+  }));
+  console.log(user);
   const ChangePassWordSchema = Yup.object().shape({
     oldPassword: Yup.string().required('Old Password is required'),
     newPassword: Yup.string()
@@ -136,11 +140,13 @@ export default function AccountChangePassword() {
       </Grid>
       <Grid item xs={4}>
         {' '}
-        <Card>
-          <CardContent>
-            <ConfirmRoleView minimal />
-          </CardContent>
-        </Card>
+        {user?.user_roles.length > 1 && (
+          <Card>
+            <CardContent>
+              <ConfirmRoleView minimal />
+            </CardContent>
+          </Card>
+        )}
       </Grid>
     </Grid>
   );

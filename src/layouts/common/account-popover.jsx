@@ -38,10 +38,10 @@ const OPTIONS = [
     label: 'Change Role',
     linkTo: `${paths.dashboard.profile}#security`,
   },
-  {
-    label: 'Settings',
-    linkTo: `${paths.dashboard.profile}#security`,
-  },
+  // {
+  //   label: 'Settings',
+  //   linkTo: `${paths.dashboard.profile}#security`,
+  // },
 ];
 
 // ----------------------------------------------------------------------

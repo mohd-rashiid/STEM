@@ -5,6 +5,7 @@ import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { Check } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
@@ -22,6 +23,7 @@ import {
 
 import { paths } from 'src/routes/routes/paths';
 
+import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
 
 import TabContent from './TabContent';
@@ -31,9 +33,10 @@ export default function SessionView({ minimal }) {
   const params = useParams();
   const theme = useTheme();
 
-  const { contentDetails, contents } = useSelector((state) => ({
+  const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
     contents: state.content.contents,
+    schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
   }));
 
   const [activeTab, setActiveTab] = useState('video');
@@ -73,6 +76,24 @@ export default function SessionView({ minimal }) {
     },
   ];
 
+  const handleCompletedContent = () => {
+    const credentials = {
+      schoolCourseId: schoolCourseDetails?._id,
+      state: {
+        content: contentDetails?._id,
+      },
+      dispatch,
+    };
+    dispatch(createCompletedContent(credentials));
+  };
+
+  const handleCompletedStatus = () => {
+    const isCompleted = schoolCourseDetails?.completed_contents?.some(
+      (item) => item?.content === contentDetails?._id
+    );
+    return isCompleted;
+  };
+
   return (
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
@@ -104,29 +125,43 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container >
+        <Grid container>
           <Grid md="9">
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
                 {contentDetails?.title}
               </Typography>
-              <Button
-                size="small"
-                sx={{
-                  border: '1px solid #919EAB52',
-                  p: '8px',
-                  fontWeight: 500,
-                  fontSize: '13px',
-                  mr: 4,
-                  '&:hover': {
-                    backgroundColor: '#00A76F29',
-                    color: '#00A76F',
-                    border: 'none',
-                  },
-                }}
-              >
-                Mark as completed
-              </Button>
+              {handleCompletedStatus() ? (
+                <Typography
+                  fontWeight={700}
+                  fontSize={15}
+                  color="#22C55E"
+                  display="flex"
+                  alignItems="center"
+                >
+                  <Check sx={{ color: '#22C55E', mr: '8px', width: '20px', height: '20px' }} />
+                  Completed
+                </Typography>
+              ) : (
+                <Button
+                  size="small"
+                  onClick={() => handleCompletedContent()}
+                  sx={{
+                    border: '1px solid #919EAB52',
+                    p: '8px',
+                    fontWeight: 500,
+                    fontSize: '13px',
+                    mr: 4,
+                    '&:hover': {
+                      backgroundColor: '#00A76F29',
+                      color: '#00A76F',
+                      border: 'none',
+                    },
+                  }}
+                >
+                  Mark as completed
+                </Button>
+              )}
             </Box>
             <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
               {contentDetails?.description}
@@ -140,11 +175,7 @@ export default function SessionView({ minimal }) {
                 }}
               >
                 {TABS?.map((tab) => (
-                  <Tab
-                    key={tab.value}
-                    value={tab.value}
-                    label={tab.label}
-                  />
+                  <Tab key={tab.value} value={tab.value} label={tab.label} />
                 ))}
               </Tabs>
               <TabContent activeTab={activeTab} />
@@ -159,7 +190,7 @@ export default function SessionView({ minimal }) {
                 to={paths?.dashboard?.session_view(item?._id)}
                 style={{ textDecoration: 'none' }}
               >
-                <Card sx={{mb:2}}>
+                <Card sx={{ mb: 2 }}>
                   <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                     <Typography
                       fontWeight={600}
@@ -178,7 +209,6 @@ export default function SessionView({ minimal }) {
               </Link>
             ))}
           </Grid>
-
         </Grid>
       </Container>
     </>

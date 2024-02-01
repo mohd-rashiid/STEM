@@ -59,15 +59,14 @@ export default function CourseListView({ minimal, partnerId }) {
 
   const { loading, schoolClassList, schoolCourse, schoolDivision } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    schoolClassList: state.schoolClass.schoolClass,
+    schoolClassList: state.schoolClass.schoolClasses,
     schoolCourse: state.schoolCourse.schoolCourse,
-    schoolDivision: state.schoolDivision.schoolDivision
+    schoolDivision: state.schoolDivision.schoolDivision,
   }));
 
   const [type, setType] = useState('');
-  const [selectedClass, setSelectedClass] = useState("");
-  const [selectedDivision, setSelectedDivision] = useState("");
-
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedDivision, setSelectedDivision] = useState('');
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -89,7 +88,7 @@ export default function CourseListView({ minimal, partnerId }) {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
   if (sortValue === 'completed') {
-    TABLE_HEAD.push({ id: 'completedDate', label: 'Completed Date' },{ id: '' });
+    TABLE_HEAD.push({ id: 'completedDate', label: 'Completed Date' }, { id: '' });
   }
   if (sortValue !== 'completed') {
     TABLE_HEAD.push({ id: '' });
@@ -105,7 +104,15 @@ export default function CourseListView({ minimal, partnerId }) {
       dispatch,
     };
     dispatch(getAllSchoolCourse(credentials));
-  }, [dispatch, searchText, selectedClass, selectedDivision, sortValue, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    selectedClass,
+    selectedDivision,
+    sortValue,
+    table.page,
+    table.rowsPerPage,
+  ]);
 
   useEffect(() => {
     const credentials = {
@@ -143,7 +150,12 @@ export default function CourseListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   console.log(schoolCourse);
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: schoolCourse?.count?.allCourseCount ?? 0 },
+    {
+      value: 'all',
+      label: 'All',
+      color: 'default',
+      count: schoolCourse?.count?.allCourseCount ?? 0,
+    },
     {
       value: 'onGoing',
       label: 'Ongoing',
@@ -177,7 +189,7 @@ export default function CourseListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -199,8 +211,8 @@ export default function CourseListView({ minimal, partnerId }) {
     setSelectedClass,
     schoolDivision,
     selectedDivision,
-    setSelectedDivision
-  }
+    setSelectedDivision,
+  };
 
   return (
     <>
@@ -246,7 +258,9 @@ export default function CourseListView({ minimal, partnerId }) {
                 iconPosition="end"
                 icon={
                   <Label
-                    variant={((tab.value === 'all' || tab.value === sortValue) && 'filled') || 'soft'}
+                    variant={
+                      ((tab.value === 'all' || tab.value === sortValue) && 'filled') || 'soft'
+                    }
                     color={tab.color}
                   >
                     {tab.count}
@@ -264,7 +278,7 @@ export default function CourseListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
 
           {/* <CourseTableFiltersResult
@@ -331,12 +345,12 @@ export default function CourseListView({ minimal, partnerId }) {
                 rowCount={tableData?.length}
                 numSelected={table.selected?.length}
                 onSort={table.onSort}
-              // onSelectAllRows={(checked) =>
-              //   table.onSelectAllRows(
-              //     checked,
-              //     tableData.map((row) => row.id)
-              //   )
-              // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
               />
 
               <TableBody>

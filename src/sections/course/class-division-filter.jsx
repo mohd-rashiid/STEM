@@ -16,9 +16,9 @@ export default function ClassAndDivisionFilter({ filterData }) {
   } = filterData;
 
   const handleSelectedClass = () => {
-    setSelectedClass("")
-    setSelectedDivision('')
-  }
+    setSelectedClass('');
+    setSelectedDivision('');
+  };
 
   return (
     <Stack>
@@ -48,7 +48,10 @@ export default function ClassAndDivisionFilter({ filterData }) {
           <Chip
             key={key}
             label={`${item?.title}`}
-            onClick={() => setSelectedClass(item?._id)}
+            onClick={() => {
+              setSelectedClass(item?._id);
+              setSelectedDivision('');
+            }}
             sx={{
               width: 'max-content',
               height: '40px',
