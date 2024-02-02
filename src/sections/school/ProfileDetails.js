@@ -30,7 +30,7 @@ export default function ProfileDetails({ info }) {
 
   const { schoolClassList, schoolDivision } = useSelector((state) => ({
     schoolClassList: state.schoolClass.schoolClasses,
-    schoolDivision: state.schoolDivision.schoolDivision,
+    schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
   const handleDivisions = (classId) => {
@@ -194,6 +194,7 @@ export default function ProfileDetails({ info }) {
       limit: 10,
       schoolClass: '',
       dispatch,
+      data: 'full',
     };
     dispatch(getAllSchoolDivision(credentials));
   }, [dispatch]);
@@ -240,6 +241,9 @@ export default function ProfileDetails({ info }) {
                   backgroundColor: '#007867',
                   fontSize: '14px',
                   fontWeight: 700,
+                  '&:hover': {
+                    backgroundColor: '#007867',
+                  },
                 }}
               />
               <Typography fontSize="14px" fontWeight={700} pl="12px">

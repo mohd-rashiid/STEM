@@ -6,7 +6,7 @@ import YouTube from 'react-youtube';
 import { styled } from '@mui/material/styles';
 import { Grid, Container } from '@mui/material';
 
-import useResponsive from 'src/hooks/useResponsive';
+// import useResponsive from 'src/hooks/useResponsive';
 
 const StyledRoot = styled('div')(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
@@ -15,10 +15,10 @@ const StyledRoot = styled('div')(({ theme }) => ({
 }));
 
 export default function Youtube({ link }) {
-  const isMobile = useResponsive('sm', 'xs', 'md');
+  // const isMobile = useResponsive('sm', 'xs', 'md');
   const opts = {
-    width: isMobile ? '500px' : '1000px',
-    height: '550px',
+    // width: isMobile ? '500px' : '1000px',
+    // height: '550px',
     playerVars: {
       autoplay: 0,
     },

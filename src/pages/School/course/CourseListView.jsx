@@ -24,6 +24,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
@@ -61,7 +62,7 @@ export default function CourseListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     schoolClassList: state.schoolClass.schoolClasses,
     schoolCourse: state.schoolCourse.schoolCourse,
-    schoolDivision: state.schoolDivision.schoolDivision,
+    schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
   const [type, setType] = useState('');
@@ -218,6 +219,7 @@ export default function CourseListView({ minimal, partnerId }) {
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
+        <MetaHelmet title='School Course'/>
         {!minimal && (
           <CustomBreadcrumbs
             heading="My Course"

@@ -39,7 +39,7 @@ export default function OnBoarding() {
       classes: state.class.classes,
       schoolClassList: state.schoolClass.schoolClasses,
       sessions: state.session.sessions,
-      schoolDivision: state.schoolDivision.schoolDivision,
+      schoolDivision: state.schoolDivision.schoolDivisions,
     }));
 
   const schoolId = schoolUserProfile?.school?._id;
@@ -176,6 +176,7 @@ export default function OnBoarding() {
         limit: 10,
         schoolClass: '',
         dispatch,
+        data: 'full',
       };
       dispatch(getAllSchoolDivision(credentials));
     }
