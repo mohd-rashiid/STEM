@@ -19,7 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
+import { getAllCoursesList } from 'src/server/api/courses';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -38,16 +38,16 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
-import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
-import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/partnerCommission-filters-result';
+import CourseTableRow from 'src/sections/course/course-table-row';
+import CreateCourseDialog from 'src/sections/course/courseCreate';
+import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
+import CourseFiltersResult from 'src/sections/course/course-filters-result';
 
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
-export default function PartneredCommission() {
+export default function Course() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();
@@ -59,10 +59,11 @@ export default function PartneredCommission() {
   const [selectedCountry, setSelectedCountry] = useState('');
 
   // const { role } = useGetRoles();
-  const { loading, partnerCommissionList } = useSelector((state) => ({
+  const { loading, courseList } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    partnerCommissionList: state.partnerCommission.partnerCommission,
+    courseList: state.Course.course,
   }));
+  console.log(courseList);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -86,16 +87,15 @@ export default function PartneredCommission() {
   const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerCommissionList?.response?.total;
+  const totalPage = courseList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Joined On' },
-    { id: 'country', label: 'Country ' },
-    { id: 'partner_type', label: 'Partner Type ' },
-    { id: 'direct_commission', label: 'Direct Commission' },
-    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
-    { id: 'type', label: 'Type ' },
+    { id: 'createDate', label: 'Created at' },
+    { id: 'images', label: 'Image' },
+    { id: 'title', label: 'Title' },
+    { id: 'description', label: 'Description' },
+    { id: '', label: '' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -105,27 +105,19 @@ export default function PartneredCommission() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
-      type: sort,
       limit: table.rowsPerPage,
-      partnerType: selectedPartnerType?.value,
-      country: selectedCountry?.value,
+      search: searchText || '',
+      school: selectedPartnerType?.value,
+      type: sort,
+
       dispatch,
     };
-    dispatch(getAllPartnerCommission(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    table.rowsPerPage,
-    selectedPartnerType?.value,
-    selectedCountry?.value,
-    sort,
-  ]);
+    dispatch(getAllCoursesList(credentials));
+  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedPartnerType?.value, sort]);
 
   useEffect(() => {
-    setTableData(partnerCommissionList?.response?.partnerCommissions);
-  }, [partnerCommissionList]);
+    setTableData(courseList?.courses);
+  }, [courseList]);
 
   const dataInPage = [];
 
@@ -138,26 +130,26 @@ export default function PartneredCommission() {
       value: 'school',
       label: 'School',
       color: 'info',
-      count: partnerCommissionList?.response?.count?.totalSchoolCount,
+      count: courseList?.response?.count?.totalSchoolCount,
     },
     {
       value: 'course',
       label: 'Course',
       color: 'success',
-      count: partnerCommissionList?.response?.count?.totalCourseCount,
+      count: courseList?.response?.count?.totalCourseCount,
     },
     // {
     //   value: 'product',
     //   label: 'Product',
     //   color: 'info',
-    //   count: partnerCommissionList?.response?.count?.totalProductCount,
+    //   count: courseList?.response?.count?.totalProductCount,
     // },
 
     {
       value: 'other',
       label: 'Other',
       color: 'error',
-      count: partnerCommissionList?.response?.count?.totalOtherCount,
+      count: courseList?.response?.count?.totalOtherCount,
     },
   ];
 
@@ -217,7 +209,7 @@ export default function PartneredCommission() {
   return (
     <>
       {openCreatePartnerCommissionDialog && (
-        <CreatePartnerCommissionDialog
+        <CreateCourseDialog
           isUpdate={openCountryId}
           setOpenCountryId={setOpenCountryId}
           setOpen={setOpenCreatePartnerCommissionDialog}
@@ -226,7 +218,7 @@ export default function PartneredCommission() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="Commission"
+          heading="Course"
           links={[
             {
               name: 'Dashboard',
@@ -234,7 +226,7 @@ export default function PartneredCommission() {
             },
 
             {
-              name: 'Partner Commission',
+              name: 'Course',
             },
           ]}
           action={
@@ -243,7 +235,7 @@ export default function PartneredCommission() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-              New Partner Commission
+              New Course
             </Button>
           }
           sx={{
@@ -292,14 +284,14 @@ export default function PartneredCommission() {
               />
             ))}
           </Tabs>
-          <PartnerCommissionTableToolbar
+          <CourseTableToolbar
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedCountry={setSelectedCountry}
           />
           {!table?.dense && (
-            <PartnerCommissionFiltersResult
+            <CourseFiltersResult
               filters={[
                 {
                   title: 'Country',
@@ -375,7 +367,7 @@ export default function PartneredCommission() {
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
-                    <PartnerCommissionTableRow
+                    <CourseTableRow
                       // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
                       // setOpenCountryId={setOpenCountryId}
                       index={index}

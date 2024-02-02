@@ -30,16 +30,16 @@ export const supportMaterialSlice = createSlice({
     },
     [createSupportMaterial.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.schools;
-      const newSchoolList = jsonState?.schools;
-      const modifiedSchoolUserList = {
+      const newSupportMaterialList = jsonState?.schools;
+      const modifiedSupportMaterialList = {
         ...jsonState,
-        schools: Array.isArray(newSchoolList)
-          ? [action.payload, ...newSchoolList]
+        schools: Array.isArray(newSupportMaterialList)
+          ? [action.payload, ...newSupportMaterialList]
           : [action.payload],
       };
       state.loading = false;
       state.supportMaterial = action.payload;
-      state.supportMaterial = modifiedSchoolUserList;
+      state.supportMaterial = modifiedSupportMaterialList;
       state.error = {};
     },
     [createSupportMaterial.rejected]: (state, action) => {
@@ -91,31 +91,18 @@ export const supportMaterialSlice = createSlice({
     [deleteSupportMaterial.pending]: (state) => {
       state.loading = true;
     },
-    // [deleteSupportMaterial.fulfilled]: (state, action) => {
-    //   console.log('Action Payload:', action.payload);
-    //   const jsonState = covertToJSON(state);
-    //   console.log('JSON State :', jsonState);
-
-    //   const modifiedSchoolUserList = {
-    //     ...jsonState,
-    //     schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
-    //   };
-
-    //   state.loading = false;
-    //   state.supportMaterial = modifiedSchoolUserList;
-    //   state.error = {};
-    // },
+   
     [deleteSupportMaterial.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.supportMaterial;
       console.log('JSON State :', jsonState);
-      const modifiedCountryList = {
+      const modifiedSupportMaterialList = {
         ...jsonState,
         supportMaterials: jsonState.supportMaterials?.filter(
           (supportMaterial) => supportMaterial._id !== action.payload
         ),
       };
       state.loading = false;
-      state.supportMaterial = modifiedCountryList;
+      state.supportMaterial = modifiedSupportMaterialList;
       state.error = {};
     },
     [deleteSupportMaterial.rejected]: (state, action) => {
