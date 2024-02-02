@@ -70,6 +70,7 @@ const PartnerCommissionListView = lazy(
 const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/SupportMaterial'));
+const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 
 const publicRoutes = [
   {
@@ -303,6 +304,10 @@ const adminRoutes = [
   {
     path: 'supportMaterial',
     element: <SupportMaterialPage />,
+  },
+  {
+    path: 'course',
+    element: <CoursePage />,
   },
 ];
 
