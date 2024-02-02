@@ -41,9 +41,9 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import CourseTableRow from 'src/sections/course/course-table-row';
-import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import ClassAndDivisionFilter from 'src/sections/course/class-division-filter';
+import CourseTableRow from 'src/sections/schoolCourse/course-table-row';
+import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
+import ClassAndDivisionFilter from 'src/sections/schoolCourse/class-division-filter';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------

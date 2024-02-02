@@ -33,9 +33,9 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import CourseTableRow from 'src/sections/course/course-table-row';
-import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
-import CourseTableFiltersResult from 'src/sections/course/course-table-filters-result';
+import CourseTableRow from 'src/sections/schoolCourse/course-table-row';
+import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
+import CourseTableFiltersResult from 'src/sections/schoolCourse/course-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -54,7 +54,6 @@ export default function CourseListView({ minimal }) {
     loading: state.Course.loading,
     courseList: state.Course.courses,
   }));
-
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -117,7 +116,7 @@ export default function CourseListView({ minimal }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -209,7 +208,7 @@ export default function CourseListView({ minimal }) {
         onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
         dateError={dateError}
         dateFilter={{ sate: sortDate, setSate: setSortDate }}
-      // add other filters dropdown
+        // add other filters dropdown
       />
       {!table?.dense && handleShowFilter() && (
         <CourseTableFiltersResult
@@ -274,12 +273,12 @@ export default function CourseListView({ minimal }) {
               rowCount={tableData?.length}
               numSelected={table.selected?.length}
               onSort={table.onSort}
-            // onSelectAllRows={(checked) =>
-            //   table.onSelectAllRows(
-            //     checked,
-            //     tableData.map((row) => row.id)
-            //   )
-            // }
+              // onSelectAllRows={(checked) =>
+              //   table.onSelectAllRows(
+              //     checked,
+              //     tableData.map((row) => row.id)
+              //   )
+              // }
             />
 
             <TableBody className="course-table" sx={{ minHeight: '500px' }}>

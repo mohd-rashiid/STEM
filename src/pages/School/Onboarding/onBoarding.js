@@ -12,13 +12,14 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 import { getClasses } from 'src/server/api/Class';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { updateSchoolDetails } from 'src/server/api/school';
 import { getSchoolUserProfile } from 'src/server/api/schoolUser';
 import { createSchoolCourse } from 'src/server/api/schoolCourse';
-import { createSchoolDivision } from 'src/server/api/schoolDivision';
 import { createSchoolClass, getAllSchoolClass } from 'src/server/api/schoolClass';
+import { createSchoolDivision, getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Logo from 'src/components/logo';
 import OnBoardingStepper from 'src/components/stepper/stepper';
@@ -31,15 +32,15 @@ export default function OnBoarding() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { labModel, schoolUserProfile, classes, schoolClassList, sessions } = useSelector(
-    (state) => ({
+  const { labModel, schoolUserProfile, classes, schoolClassList, sessions, schoolDivision } =
+    useSelector((state) => ({
       labModel: state.labModel.labModel,
       schoolUserProfile: state.schoolUser.schoolUserProfile,
       classes: state.class.classes,
       schoolClassList: state.schoolClass.schoolClasses,
       sessions: state.session.sessions,
-    })
-  );
+      schoolDivision: state.schoolDivision.schoolDivision,
+    }));
 
   const schoolId = schoolUserProfile?.school?._id;
   const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
@@ -66,7 +67,9 @@ export default function OnBoarding() {
     const newCompleted = completed;
     newCompleted[activeStep] = true;
     setCompleted(newCompleted);
+  };
 
+  const handleNextButton = () => {
     if (activeStep === 0 && selectedLabModel?.id) {
       const schoolCrud = {
         state: {
@@ -75,8 +78,13 @@ export default function OnBoarding() {
         schoolId: schoolUserProfile?.school?._id,
         dispatch,
         navigate,
+        handleNext,
       };
       dispatch(updateSchoolDetails(schoolCrud));
+    }
+
+    if (activeStep === 1 && selectedSession) {
+      handleNext();
     }
 
     if (activeStep === 2 && selectedClasses?.length > 0) {
@@ -85,6 +93,7 @@ export default function OnBoarding() {
           school_classes: selectedClasses,
         },
         dispatch,
+        handleNext,
       };
       dispatch(createSchoolClass(schoolCrud));
     }
@@ -95,6 +104,7 @@ export default function OnBoarding() {
           school_divisions: schoolClassDivisions,
         },
         dispatch,
+        handleNext,
       };
       dispatch(createSchoolDivision(schoolCrud));
     }
@@ -158,6 +168,19 @@ export default function OnBoarding() {
     }
   }, [activeStep, dispatch]);
 
+  useEffect(() => {
+    if (activeStep === 4) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        schoolClass: '',
+        dispatch,
+      };
+      dispatch(getAllSchoolDivision(credentials));
+    }
+  }, [activeStep, dispatch]);
+
   const { handleSubmit } = useForm({
     defaultValues: {},
   });
@@ -194,11 +217,13 @@ export default function OnBoarding() {
     classes,
     schoolClassList,
     sessions,
+    schoolDivision,
     schoolId,
   };
 
   return (
     <Container maxWidth="xl">
+      <MetaHelmet title="OnBoarding" />
       <Stack ml={5} my="20px">
         <Logo />
       </Stack>
@@ -218,7 +243,7 @@ export default function OnBoarding() {
               {activeStep !== 4 && (
                 <CustomNextButton
                   className="next-button"
-                  onClick={handleNext}
+                  onClick={handleNextButton}
                   disabled={
                     (activeStep === 0 && !selectedLabModel?.id) ||
                     (activeStep === 1 && !selectedSession?.id) ||

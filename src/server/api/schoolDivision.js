@@ -5,11 +5,14 @@ import { activeSnack } from '../store/common';
 
 export const createSchoolDivision = createAsyncThunk(
   'school-division/create',
-  async ({ state, dispatch }) => {
+  async ({ state, dispatch, handleNext }) => {
     try {
       const URL = `/school-division/admin/new`;
       const response = await post(URL, state);
       if (response) {
+        if (handleNext) {
+          handleNext();
+        }
         dispatch(
           activeSnack({ type: 'success', message: 'School-division Item created successfully' })
         );

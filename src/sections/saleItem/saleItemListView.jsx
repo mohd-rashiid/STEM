@@ -34,7 +34,7 @@ import {
 } from 'src/components/table';
 
 import SaleItemTableRow from 'src/sections/saleItem/saleItem-table-row';
-import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
+import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -89,7 +89,6 @@ export default function SaleItemListView({ minimal }) {
     setTableData(courseList?.courses);
   }, [courseList?.courses]);
 
-
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
@@ -111,7 +110,7 @@ export default function SaleItemListView({ minimal }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -132,8 +131,6 @@ export default function SaleItemListView({ minimal }) {
 
   return (
     <Card>
-
-
       <CourseTableToolbar
         filters=""
         isSearchAvailable
@@ -193,7 +190,6 @@ export default function SaleItemListView({ minimal }) {
               rowCount={tableData?.length}
               numSelected={table.selected?.length}
               onSort={table.onSort}
-
             />
 
             <TableBody className="course-table" sx={{ minHeight: '500px' }}>
