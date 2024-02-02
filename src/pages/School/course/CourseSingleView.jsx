@@ -6,11 +6,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Container, CardMedia, Typography } from '@mui/material';
 
 import { getAllContents } from 'src/server/api/content';
-import {getSchoolCourseDetails } from 'src/server/api/schoolCourse';
+import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
 import Label from 'src/components/label';
 
-import SessionsList from 'src/sections/course/sessionsList';
+import SessionsList from 'src/sections/schoolCourse/sessionsList';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -20,21 +20,21 @@ export default function CourseSingleView({ minimal }) {
   const params = useParams();
 
   const { schoolCourseDetails, contents } = useSelector((state) => ({
-    schoolCourseDetails:state.schoolCourse.schoolCourseDetails,
-    contents:state.content.contents
+    schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
+    contents: state.content.contents,
   }));
 
   useEffect(() => {
-    if (schoolCourseDetails && schoolCourseDetails?.course?._id){
-    const credentials = {
-      page: 1,
-      search: '',
-      limit: 10,
-      courseId:schoolCourseDetails?.course?._id,
-      dispatch,
-    };
-    dispatch(getAllContents(credentials));
-  }
+    if (schoolCourseDetails && schoolCourseDetails?.course?._id) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        courseId: schoolCourseDetails?.course?._id,
+        dispatch,
+      };
+      dispatch(getAllContents(credentials));
+    }
   }, [dispatch, schoolCourseDetails]);
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function CourseSingleView({ minimal }) {
             }}
           />
         )} */}
-        <Box display="flex" justifyContent="space-between" mt='14px'>
+        <Box display="flex" justifyContent="space-between" mt="14px">
           <Box>
             <Typography fontSize={24} fontWeight={700}>
               {schoolCourseDetails?.title}
@@ -87,9 +87,16 @@ export default function CourseSingleView({ minimal }) {
               {schoolCourseDetails?.description}
             </Typography>
           </Box>
-          {schoolCourseDetails && schoolCourseDetails?.course && schoolCourseDetails?.course?.images && schoolCourseDetails?.course?.images[0] && (
-          <CardMedia component="img" src={schoolCourseDetails?.course?.images[0]?.url} sx={{ height: '180px', width: '200px', borderRadius:'8px' }} />
-          )}
+          {schoolCourseDetails &&
+            schoolCourseDetails?.course &&
+            schoolCourseDetails?.course?.images &&
+            schoolCourseDetails?.course?.images[0] && (
+              <CardMedia
+                component="img"
+                src={schoolCourseDetails?.course?.images[0]?.url}
+                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+              />
+            )}
         </Box>
         <SessionsList sessionData={contents} schoolCourseData={schoolCourseDetails} />
       </Container>
