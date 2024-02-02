@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, CardMedia, Container, Typography } from '@mui/material';
 
 import labModel from 'src/assets/labModel/course.png';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getLabModelDetails } from 'src/server/api/labModel';
 import { getAllSupportMaterial } from 'src/server/api/supportMaterial';
 
@@ -44,6 +45,7 @@ function LabModelView() {
 
   return (
     <Container maxWidth="xl">
+      <MetaHelmet title="Lab Model" />
       {/* <CustomBreadcrumbs
         heading="Lab Model View"
         links={[

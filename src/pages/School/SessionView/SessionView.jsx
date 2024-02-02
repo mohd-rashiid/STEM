@@ -23,6 +23,7 @@ import {
 
 import { paths } from 'src/routes/routes/paths';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
 
@@ -98,6 +99,7 @@ export default function SessionView({ minimal }) {
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
+        <MetaHelmet title="Content" />
         {/* {!minimal && (
           <CustomBreadcrumbs
             heading="Course Details"
