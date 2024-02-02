@@ -73,22 +73,48 @@ export default function OnBoardingContent({ onBoardingData }) {
   const handleAddDivision = (e, item) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      setSchoolClassDivisions((division) => [
-        ...division,
-        {
-          school: item?.school?._id,
-          school_class: item?._id,
-          course: item?.class?.course,
-          title: e.target.value,
-          description: '',
-        },
-      ]);
+
+      const newDivision = {
+        school: item?.school?._id,
+        school_class: item?._id,
+        course: item?.class?.course,
+        title: e.target.value,
+        description: '',
+      };
+
+      // Check if the title already exists in schoolClassDivisions
+      const titleExists = schoolClassDivisions.some(
+        (division) =>
+          division.school_class === newDivision.school_class && division.title === newDivision.title
+      );
+
+      if (!titleExists) {
+        setSchoolClassDivisions((divisions) => [...divisions, newDivision]);
+      } else {
+        // Handle case where title already exists (e.g., show an error message)
+        console.log('Division with the same title already exists.');
+      }
     }
+    // if (e.key === 'Enter') {
+    //   e.preventDefault();
+    //   setSchoolClassDivisions((division) => [
+    //     ...division,
+    //     {
+    //       school: item?.school?._id,
+    //       school_class: item?._id,
+    //       course: item?.class?.course,
+    //       title: e.target.value,
+    //       description: '',
+    //     },
+    //   ]);
+    // }
   };
 
-  const handleDelete = (e, divName) => {
+  const handleDelete = (e, divTitle, classId) => {
     e.preventDefault();
-    setSchoolClassDivisions((division) => division?.filter((x) => x?.title !== divName));
+    setSchoolClassDivisions((division) =>
+      division?.filter((x) => !(x.school_class === classId && x?.title === divTitle))
+    );
   };
 
   const FilteredDivisions = (classId) => {
@@ -125,9 +151,9 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Choose your lab model
           </Typography>
-          <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
+          {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
-          </Typography>
+          </Typography> */}
           <Grid container spacing={1} my={4}>
             {labModel?.labModels?.map((item, key) => (
               <Grid key={key} xs="12" sm="6" md="4" lg="3">
@@ -144,7 +170,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                       color="text.secondary"
                       width="75%"
                     >
-                      31 Nov 2022 My Life, My Job, My Career: How 7 Simple Event Helped Me Succeed
+                      {item?.description}
                     </Typography>
                     <Box display="flex" justifyContent="end" mt={5}>
                       <Button
@@ -177,9 +203,9 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Choose your Session
           </Typography>
-          <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
+          {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
-          </Typography>
+          </Typography> */}
           <Grid container spacing={1}>
             {sessions?.sessions?.map((item, key) => (
               <Grid md="4">
@@ -238,12 +264,12 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Choose your Classes
           </Typography>
-          <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
+          {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
-          </Typography>
+          </Typography> */}
           <Grid container spacing={1}>
             {classes?.classs?.map((item, key) => (
-              <Grid md="3">
+              <Grid lg="3" md="4" sm="6" xs="12">
                 <Card
                   variant="outlined"
                   key={key}
@@ -307,9 +333,9 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Create your divisions
           </Typography>
-          <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
+          {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
-          </Typography>
+          </Typography> */}
           {schoolClassList && schoolClassList?.total > 0 && (
             <Stack mt="40px">
               {schoolClassList?.schoolClasses?.map((item, key) => (
@@ -324,6 +350,9 @@ export default function OnBoardingContent({ onBoardingData }) {
                       backgroundColor: '#007867',
                       fontSize: '14px',
                       fontWeight: 700,
+                      '&:hover': {
+                        backgroundColor: '#007867',
+                      },
                       // px: '10px',
                       // py: '19px',
                     }}
@@ -356,7 +385,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                           },
                         },
                       }}
-                      onDelete={(e) => handleDelete(e, div?.title)}
+                      onDelete={(e) => handleDelete(e, div.title, item?._id)}
                       deleteIcon={<CancelIcon className="div-delete" />}
                     />
                   ))}
@@ -382,9 +411,9 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Review and Finish
           </Typography>
-          <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
+          {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
-          </Typography>
+          </Typography> */}
           <Box display="flex">
             <Card
               variant="outlined"

@@ -5,11 +5,14 @@ import { activeSnack } from '../store/common';
 
 export const createSchoolClass = createAsyncThunk(
   'school-class/create',
-  async ({ state, dispatch }) => {
+  async ({ state, dispatch, handleNext }) => {
     try {
       const URL = `/school-class/admin/new`;
       const response = await post(URL, state);
       if (response) {
+        if (handleNext) {
+          handleNext();
+        }
         dispatch(
           activeSnack({ type: 'success', message: 'School-class Item created successfully' })
         );

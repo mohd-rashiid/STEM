@@ -99,7 +99,7 @@ export const getSchoolDetails = createAsyncThunk(
 
 export const updateSchoolDetails = createAsyncThunk(
   'school/update',
-  async ({ state, schoolId, dispatch, navigate }) => {
+  async ({ state, schoolId, dispatch, navigate, handleNext }) => {
     try {
       const URL = `/school/admin/${schoolId}`;
 
@@ -107,6 +107,9 @@ export const updateSchoolDetails = createAsyncThunk(
       if (response) {
         if (navigate) {
           navigate();
+        }
+        if (handleNext) {
+          handleNext();
         }
         dispatch(activeSnack({ type: 'success', message: 'School Item updated Successfully' }));
         return response;
