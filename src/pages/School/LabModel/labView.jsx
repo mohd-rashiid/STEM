@@ -4,21 +4,12 @@ import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import {
-  Box,
-  Tab,
-  Grid,
-  Tabs,
-  Stack,
-  alpha,
-  Container,
-  Typography,
-} from '@mui/material';
+import { Box, Tab, Grid, Tabs, Stack, alpha, Container, Typography } from '@mui/material';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getSupportMaterialDetails } from 'src/server/api/supportMaterial';
 
 import TabContent from './TabContent';
-
 
 export default function LabView({ minimal }) {
   const dispatch = useDispatch();
@@ -32,11 +23,11 @@ export default function LabView({ minimal }) {
   const [activeTab, setActiveTab] = useState('video');
 
   useEffect(() => {
-      const credentials = {
-        materialId:params?.id,
-        dispatch,
-      };
-      dispatch(getSupportMaterialDetails(credentials));
+    const credentials = {
+      materialId: params?.id,
+      dispatch,
+    };
+    dispatch(getSupportMaterialDetails(credentials));
   }, [dispatch, params?.id]);
 
   const TABS = [
@@ -53,15 +44,16 @@ export default function LabView({ minimal }) {
 
   return (
     <Container maxWidth="xl">
-      <Grid container >
+      <MetaHelmet title="Material" />
+      <Grid container>
         <Grid md="12">
           <Box>
             <Typography fontSize={24} fontWeight={700}>
               {materialDetails?.title}
             </Typography>
             <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px">
-            {materialDetails?.description}
-          </Typography>
+              {materialDetails?.description}
+            </Typography>
             {/* <Button
               size="small"
               sx={{
@@ -89,17 +81,12 @@ export default function LabView({ minimal }) {
               }}
             >
               {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                />
+                <Tab key={tab.value} value={tab.value} label={tab.label} />
               ))}
             </Tabs>
             <TabContent activeTab={activeTab} />
           </Stack>
         </Grid>
-
       </Grid>
     </Container>
   );

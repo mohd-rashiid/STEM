@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Stack } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
+import { Card, Stack, CardHeader, CardContent } from '@mui/material';
 import LocalPhoneRoundedIcon from '@mui/icons-material/LocalPhoneRounded';
 
 import classIcon from 'src/assets/labModel/stack.png';
@@ -132,31 +132,19 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         </Grid>
       ))}
       <Grid item md={8} xs={12}>
-        <CourseProgressionChart
-          // selectedYear={selectedYear}
-          // handleYearChange={handleYearChange}
-          title="Course Progression Graph"
-          subheader="By Classes"
-          chart={{
-            categories: progressionData?.map((item) => item?.title),
-            series: [
-              {
-                // year: selectedYear,
-                data: [
-                  {
-                    name: 'Percentage of Course Progression',
-                    data: progressionData?.map((item) => item?.percentage),
-                  },
-                  // {
-                  //   name: 'Total Earnings',
-                  //   data: progressionData?.map((item) => item?.percentage),
-                  // },
-                ],
-              },
-            ],
-          }}
-          sx={{ minHeight: '450px' }}
-        />
+        <Card sx={{ minHeight: '450px' }}>
+          <CardHeader title="Course Progression Graph" subheader="By Classes" />
+          <CardContent>
+            <CourseProgressionChart
+              series={[
+                {
+                  name: 'Percentage of Course Progression',
+                  data: progressionData?.map((item) => item?.percentage),
+                },
+              ]}
+            />
+          </CardContent>
+        </Card>
       </Grid>
       <Grid item md={4} xs={4}>
         <AlertCenter title="Alert Center" list={list} sx={{ minHeight: '450px' }} />

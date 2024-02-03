@@ -12,7 +12,7 @@ import SchoolProfileView from 'src/sections/school/school-profile-view';
 export default function SchoolProfile() {
   return (
     <>
-      <MetaHelmet title="sale-item-update" />
+      <MetaHelmet title="School Profile" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
           heading="Profile"

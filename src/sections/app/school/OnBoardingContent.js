@@ -36,6 +36,7 @@ export default function OnBoardingContent({ onBoardingData }) {
     classes,
     schoolClassList,
     sessions,
+    schoolDivision,
     schoolId,
   } = onBoardingData;
 
@@ -118,6 +119,13 @@ export default function OnBoardingContent({ onBoardingData }) {
   };
 
   const FilteredDivisions = (classId) => {
+    const schoolDivisions = schoolDivision?.schoolDivisions?.filter(
+      (item) => item?.school_class?._id === classId
+    );
+    return schoolDivisions;
+  };
+
+  const FilteredSelectedDivisions = (classId) => {
     const schoolDivisions = schoolClassDivisions?.filter((item) => item?.school_class === classId);
     return schoolDivisions;
   };
@@ -360,7 +368,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                   <Typography fontSize="14px" fontWeight={700} pl="12px">
                     :
                   </Typography>
-                  {FilteredDivisions(item?._id)?.map((div, index) => (
+                  {FilteredSelectedDivisions(item?._id)?.map((div, index) => (
                     <Chip
                       label={div?.title}
                       className="div-chip"

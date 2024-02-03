@@ -15,7 +15,7 @@ export const schoolDivisionSlice = createSlice({
     loading: false,
     error: {},
     // schoolDivision
-    schoolDivision: {},
+    schoolDivisions: {},
     staffDropList: [],
     schoolUserDetails: {},
   },
@@ -30,17 +30,16 @@ export const schoolDivisionSlice = createSlice({
       state.loading = true;
     },
     [createSchoolDivision.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schools;
-      const newSchoolList = jsonState?.schools;
+      const jsonState = covertToJSON(state)?.schoolDivisions;
+      const newSchoolList = jsonState?.schoolDivisions;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schools: Array.isArray(newSchoolList)
+        schoolDivisions: Array.isArray(newSchoolList)
           ? [action.payload, ...newSchoolList]
           : [action.payload],
       };
       state.loading = false;
-      state.schoolUserDetails = action.payload;
-      state.schoolDivision = modifiedSchoolUserList;
+      state.schoolDivisions = modifiedSchoolUserList;
       state.error = {};
     },
     [createSchoolDivision.rejected]: (state, action) => {
@@ -54,7 +53,7 @@ export const schoolDivisionSlice = createSlice({
     },
     [getAllSchoolDivision.fulfilled]: (state, action) => {
       state.loading = false;
-      state.schoolDivision = action.payload;
+      state.schoolDivisions = action.payload;
       state.error = {};
     },
     [getAllSchoolDivision.rejected]: (state, action) => {

@@ -28,11 +28,11 @@ export const createSchoolDivision = createAsyncThunk(
 
 export const getAllSchoolDivision = createAsyncThunk(
   'school-division/list',
-  async ({ page, search, limit, schoolClass, dispatch }) => {
+  async ({ page, search, limit, schoolClass, dispatch, isFullData }) => {
     try {
       const URL = `/school-division/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
         limit ?? 10
-      }&school_class=${schoolClass ?? ''}`;
+      }&school_class=${schoolClass ?? ''}&data=${isFullData ?? 'full'}`;
 
       const URL_DROPDOWN = `/school-division/admin/all?search=${search && search}`;
 

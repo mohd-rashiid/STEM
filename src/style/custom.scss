@@ -317,6 +317,18 @@ input {
 .react-player-video {
   iframe {
     border-radius: 12px;
+    @media screen and (max-width: 2560px) {
+      width: 1000px;
+      height: 550px;
+    }
+    @media screen and (max-width: 1024px) {
+      width:650px;
+      height: 400px;
+    }
+    @media screen and (max-width: 768px) {
+      width:500px;
+      height: 300px;
+    }
   }
 }
 // .btn-expand:hover{
