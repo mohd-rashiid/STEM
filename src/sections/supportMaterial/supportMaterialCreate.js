@@ -35,18 +35,23 @@ import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
 CreateSupportMaterialDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenCountryId: PropTypes.func,
+  setOpenSupportMaterialId: PropTypes.func,
   isUpdate: PropTypes.object,
 };
 
-export default function CreateSupportMaterialDialog({ open, setOpen, isUpdate, setOpenCountryId }) {
+export default function CreateSupportMaterialDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setOpenSupportMaterialId,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   // const { role } = useGetRoles();
   // console.log(isUpdate);
   const handleClose = () => {
     setOpen(false);
-    setOpenCountryId({});
+    setOpenSupportMaterialId({});
     dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();

@@ -9,7 +9,6 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 
@@ -21,7 +20,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCoursesList } from 'src/server/api/courses';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -55,8 +53,8 @@ export default function Course() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const [selectedPartnerType, setSelectedPartnerType] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState('');
+
+  const [selectedSchool, setSelectedSchool] = useState('');
 
   // const { role } = useGetRoles();
   const { loading, courseList } = useSelector((state) => ({
@@ -77,8 +75,8 @@ export default function Course() {
   //   saleStatus,
   //   selectedServices,
   // };
-  const [openCreatePartnerCommissionDialog, setOpenCreatePartnerCommissionDialog] = useState(false);
-  const [openCountryId, setOpenCountryId] = useState({});
+  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
+  const [openSchoolId, setOpenSchoolId] = useState({});
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
@@ -96,7 +94,6 @@ export default function Course() {
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
-    { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
@@ -105,15 +102,15 @@ export default function Course() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      limit: table.rowsPerPage,
       search: searchText || '',
-      school: selectedPartnerType?.value,
-      type: sort,
+      limit: table.rowsPerPage,
+
+      school: selectedSchool?.value,
 
       dispatch,
     };
     dispatch(getAllCoursesList(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedPartnerType?.value, sort]);
+  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedSchool?.value]);
 
   useEffect(() => {
     setTableData(courseList?.courses);
@@ -180,25 +177,21 @@ export default function Course() {
   );
   const handleEditClick = (row) => {
     if (row) {
-      setOpenCountryId(row);
+      setOpenSchoolId(row);
     }
-    setOpenCreatePartnerCommissionDialog(true);
+    setOpenCreateSchoolDialog(true);
   };
   const handleFilters = (Type) => {
     switch (Type) {
       case 'Status':
         break;
 
-      case 'Partner Type':
-        setSelectedPartnerType();
-        break;
-      case 'Country':
-        setSelectedCountry();
+      case 'School':
+        setSelectedSchool();
         break;
 
       case 'Reset':
-        setSelectedPartnerType();
-        setSelectedCountry();
+        setSelectedSchool();
 
         break;
 
@@ -208,12 +201,12 @@ export default function Course() {
   };
   return (
     <>
-      {openCreatePartnerCommissionDialog && (
+      {openCreateSchoolDialog && (
         <CreateCourseDialog
-          isUpdate={openCountryId}
-          setOpenCountryId={setOpenCountryId}
-          setOpen={setOpenCreatePartnerCommissionDialog}
-          open={openCreatePartnerCommissionDialog}
+          isUpdate={openSchoolId}
+          setOpenSchoolId={setOpenSchoolId}
+          setOpen={setOpenCreateSchoolDialog}
+          open={openCreateSchoolDialog}
         />
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
@@ -231,7 +224,7 @@ export default function Course() {
           ]}
           action={
             <Button
-              onClick={() => setOpenCreatePartnerCommissionDialog(true)}
+              onClick={() => setOpenCreateSchoolDialog(true)}
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
@@ -245,28 +238,6 @@ export default function Course() {
 
         <Card>
           {/* <Tabs
-            value={type}
-            onChange={(e, newValue) => setType(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label   variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'} color={tab.color}>
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
-          </Tabs> */}
-          <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -283,23 +254,19 @@ export default function Course() {
                 icon={<Label color={tab.color}>{tab.count}</Label>}
               />
             ))}
-          </Tabs>
+          </Tabs> */}
           <CourseTableToolbar
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedPartnerType={setSelectedPartnerType}
-            setSelectedCountry={setSelectedCountry}
+            setSelectedSchool={setSelectedSchool}
+            isSearchAvailable
           />
           {!table?.dense && (
             <CourseFiltersResult
               filters={[
                 {
-                  title: 'Country',
-                  value: selectedCountry?.label,
-                },
-                {
-                  title: 'Partner Type',
-                  value: selectedPartnerType?.label,
+                  title: 'School',
+                  value: selectedSchool?.label,
                 },
               ]}
               onFilters={handleFilters}
@@ -368,8 +335,8 @@ export default function Course() {
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <CourseTableRow
-                      // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
-                      // setOpenCountryId={setOpenCountryId}
+                      // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
+                      // setOpenSchoolId={setOpenSchoolId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}

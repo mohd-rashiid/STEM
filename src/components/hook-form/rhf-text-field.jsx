@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import TextField from '@mui/material/TextField';
 // ----------------------------------------------------------------------
 
-export default function RHFTextField({ name, helperText, label, type, ...other }) {
+export default function RHFTextField({ name, helperText,multiline, rows, label, type, ...other }) {
   const { control } = useFormContext();
 
   return (
@@ -18,6 +18,8 @@ export default function RHFTextField({ name, helperText, label, type, ...other }
           type={type}
           variant="outlined"
           label={label}
+          multiline={multiline}  // Allow multiline
+          rows={rows}  
           value={type === 'number' && field.value === 0 ? '' : field.value}
           onChange={(event) => {
             if (type === 'number') {
@@ -40,5 +42,6 @@ RHFTextField.propTypes = {
   name: PropTypes.string,
   type: PropTypes.string,
   label: PropTypes.string,
-
+  multiline: PropTypes.bool,  // Add prop types for multiline and rows
+  rows: PropTypes.number,
 };

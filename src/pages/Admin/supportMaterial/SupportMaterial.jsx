@@ -77,7 +77,7 @@ export default function SupportMaterial() {
   //   selectedServices,
   // };
   const [openCreateSupportMaterialDialog, setOpenCreateSupportMaterialDialog] = useState(false);
-  const [openCountryId, setOpenCountryId] = useState({});
+  const [openSupportMaterialId, setOpenSupportMaterialId] = useState({});
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
@@ -151,7 +151,7 @@ export default function SupportMaterial() {
   );
   const handleEditClick = (row) => {
     if (row) {
-      setOpenCountryId(row);
+      setOpenSupportMaterialId(row);
     }
     setOpenCreateSupportMaterialDialog(true);
   };
@@ -177,8 +177,8 @@ export default function SupportMaterial() {
     <>
       {openCreateSupportMaterialDialog && (
         <CreateSupportMaterialDialog
-          isUpdate={openCountryId}
-          setOpenCountryId={setOpenCountryId}
+          isUpdate={openSupportMaterialId}
+          setOpenSupportMaterialId={setOpenSupportMaterialId}
           setOpen={setOpenCreateSupportMaterialDialog}
           open={openCreateSupportMaterialDialog}
         />
@@ -317,7 +317,7 @@ export default function SupportMaterial() {
                   {(tableData || []).map((row, index) => (
                     <SupportMaterialTableRow
                       // setOpenCreateSupportMaterialDialog={setOpenCreateSupportMaterialDialog}
-                      // setOpenCountryId={setOpenCountryId}
+                      // setOpenSupportMaterialId={setOpenSupportMaterialId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}

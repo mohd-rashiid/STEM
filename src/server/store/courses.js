@@ -1,8 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
-import { createCourse, deleteCourse, getAllCourses, getCourseDetails, getAllCoursesList, updateCourseDetails } from '../api/courses';
-
+import {
+  createCourse,
+  deleteCourse,
+  getAllCourses,
+  getCourseDetails,
+  getAllCoursesList,
+  updateCourseDetails,
+} from '../api/courses';
 
 export const coursesSlice = createSlice({
   name: 'courses',
@@ -11,7 +17,7 @@ export const coursesSlice = createSlice({
     error: {},
     // partner
     courses: {},
-    course:{},
+    course: {},
     staffDropList: [],
     courseDetails: {},
   },
@@ -21,53 +27,55 @@ export const coursesSlice = createSlice({
     },
   },
   extraReducers: {
-      // // get all courses
-      [getAllCourses.pending]: (state) => {
-        state.loading = true;
-      },
-      [getAllCourses.fulfilled]: (state, action) => {
-        state.loading = false;
-        state.courses = action.payload;
-        state.error = {};
-      },
-      [getAllCourses.rejected]: (state, action) => {
-        state.loading = false;
-        state.error = action.error;
-      },
-      [getAllCoursesList.pending]: (state) => {
-        state.loading = true;
-      },
-      [getAllCoursesList.fulfilled]: (state, action) => {
-        state.loading = false;
-        state.course = action.payload;
-        state.error = {};
-      },
-      [getAllCoursesList.rejected]: (state, action) => {
-        state.loading = false;
-        state.error = action.error;
-      },   
+    // // get all courses
+    [getAllCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.courses = action.payload;
+      state.error = {};
+    },
+    [getAllCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [getAllCoursesList.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCoursesList.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.course = action.payload;
+      state.error = {};
+    },
+    [getAllCoursesList.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     [createCourse.pending]: (state) => {
       state.loading = true;
     },
+
     [createCourse.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schools;
-      const newCourseList = jsonState?.schools;
-      const modifiedCourse = {
+      const jsonState = covertToJSON(state)?.course;
+      const newCourseList = jsonState?.courses;
+
+      const modifiedCourseList = {
         ...jsonState,
-        schools: Array.isArray(newCourseList)
+        courses: Array.isArray(newCourseList)
           ? [action.payload, ...newCourseList]
           : [action.payload],
       };
       state.loading = false;
-      state.course = action.payload;
-      state.course = modifiedCourse;
+      state.CountryDetails = action.payload;
+      state.course = modifiedCourseList;
       state.error = {};
     },
     [createCourse.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
-  
+
     // get single course details
     [getCourseDetails.pending]: (state) => {
       state.loading = true;
@@ -85,9 +93,20 @@ export const coursesSlice = createSlice({
     [updateCourseDetails.pending]: (state) => {
       state.loading = true;
     },
+
     [updateCourseDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.course;
+      const modifiedCourseList = {
+        ...jsonState,
+        courses: jsonState.courses?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
       state.loading = false;
+      // state.country = modifiedCourseList;
       state.courseDetails = action.payload;
+      state.course = modifiedCourseList;
       state.error = {};
     },
     [updateCourseDetails.rejected]: (state, action) => {
@@ -98,15 +117,12 @@ export const coursesSlice = createSlice({
     [deleteCourse.pending]: (state) => {
       state.loading = true;
     },
- 
+
     [deleteCourse.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.course;
-      console.log('JSON State :', jsonState);
       const modifiedCourseList = {
         ...jsonState,
-        courses: jsonState.courses?.filter(
-          (course) => course._id !== action.payload
-        ),
+        courses: jsonState.courses?.filter((course) => course._id !== action.payload),
       };
       state.loading = false;
       state.course = modifiedCourseList;

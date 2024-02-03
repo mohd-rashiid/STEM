@@ -11,34 +11,32 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllCountries } from 'src/server/api/country';
-import { getAllPartnerType } from 'src/server/api/partnerType';
+import { getAllSchool } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function PartnerCommissionTableToolbar({
+export default function CourseTableToolbar({
   filters,
   onFilters,
   //
   isSearchAvailable,
-  setSelectedPartnerType,
-  setSelectedCountry,
+
+  setSelectedSchool,
 
   // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [countrySearchText, setCountrySearchText] = useState('');
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+  const [schoolSearchText, setSchoolSearchText] = useState('');
+
   const dispatch = useDispatch();
-  
+
   // const { sate, setSate } = dateFilter;
-  const { partnerType, countryList } = useSelector((state) => ({
-    partnerType: state.partnerType.partnerType,
-    countryList: state.country.country,
+  const { schoolList } = useSelector((state) => ({
+    schoolList: state.school.school,
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -47,59 +45,33 @@ export default function PartnerCommissionTableToolbar({
     },
     [onFilters]
   );
-  const optionPartnerType = [
+
+  const optionSchool = [
     { label: 'All', value: '' },
-    ...(partnerType?.partnerTypes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-
-  const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
-  };
-
-  const handleTextFieldChange = (event) => {
-    setPartnerTypeSearchText(event.target.value);
-  };
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: partnerTypeSearchText,
-      limit: 10,
-      school: '',
-      dispatch,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
-
-  const optionCountry = [
-    { label: 'All', value: '' },
-    ...(countryList?.countries || []).map((results) => ({
+    ...(schoolList?.schools || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
   ];
 
-  const handleAutocompleteChangeCountry = (e, newValue) => {
-    setSelectedCountry(newValue || '');
+  const handleAutocompleteChangeSchool = (e, newValue) => {
+    setSelectedSchool(newValue || '');
   };
 
-  const handleTextFieldChangeCountry = (event) => {
-    setCountrySearchText(event.target.value);
+  const handleTextFieldChangeSchool = (event) => {
+    setSchoolSearchText(event.target.value);
   };
 
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: countrySearchText,
+      search: schoolSearchText,
 
       dispatch,
       limit: 10,
     };
-    dispatch(getAllCountries(credentials));
-  }, [dispatch, countrySearchText]);
+    dispatch(getAllSchool(credentials));
+  }, [dispatch, schoolSearchText]);
   return (
     <>
       <Stack
@@ -120,12 +92,12 @@ export default function PartnerCommissionTableToolbar({
             <Autocomplete
               id="country-select-demo"
               sx={{ width: 300 }}
-              options={optionCountry}
+              options={optionSchool}
               autoHighlight
               size="small"
               className="small-select"
               getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeCountry}
+              onChange={handleAutocompleteChangeSchool}
               renderOption={(props, option) => (
                 <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                   {option.label}
@@ -134,8 +106,8 @@ export default function PartnerCommissionTableToolbar({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Country"
-                  onChange={handleTextFieldChangeCountry}
+                  label="School"
+                  onChange={handleTextFieldChangeSchool}
                   inputProps={{
                     ...params.inputProps,
                     autoComplete: 'new-password',
@@ -146,34 +118,6 @@ export default function PartnerCommissionTableToolbar({
           </Stack>
         )}
 
-        <Stack lg={3}>
-          <Autocomplete
-            id="partnerType-select-demo"
-            sx={{ width: 300 }}
-            options={optionPartnerType}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Partner Type"
-                onChange={handleTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Stack>
         {/* <Select
             value={saleStatus}
             onChange={handleSaleStatusChange}
@@ -255,14 +199,14 @@ export default function PartnerCommissionTableToolbar({
             alignItems="center"
             spacing={2}
             flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={6}
+            sx={{ width: '50%' }}
+            lg={3}
           >
             <TextField
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search Partner Commission"
+              placeholder="Search a Course"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -312,11 +256,11 @@ export default function PartnerCommissionTableToolbar({
   );
 }
 
-PartnerCommissionTableToolbar.propTypes = {
+CourseTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
   // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-  setSelectedPartnerType: PropTypes.any,
-  setSelectedCountry: PropTypes.any,
+
+  setSelectedSchool: PropTypes.any,
 };

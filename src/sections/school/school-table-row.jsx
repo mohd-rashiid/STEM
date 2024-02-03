@@ -166,7 +166,7 @@ export default function SchoolTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleViewClick(_id)}
+          onClick={() => handleViewClick(_id)} 
           // onClick={() => {
           //   onViewRow();
           //   popover.onClose();

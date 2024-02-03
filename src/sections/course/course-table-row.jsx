@@ -8,15 +8,20 @@ import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Stack, Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import { useNavigate } from 'react-router';
+
+import { paths } from 'src/routes/routes/paths';
+
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deletePartnerCommission } from 'src/server/api/partnerCommission';
+import { deleteCourse } from 'src/server/api/courses';
+import defaultImage from 'src/assets/other/noImage.png';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -24,7 +29,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function PartnerCommissionTableRow({
+export default function CourseTableRow({
   row,
   selected,
   onSelectRow,
@@ -38,61 +43,30 @@ export default function PartnerCommissionTableRow({
   page,
   rowsPerPage,
 }) {
-  const {
-    title,
-    createdAt,
-    description,
-    hierarchy_commission,
-    direct_commission,
-    _id,
-    type,
-    priority,
-  } = row;
-  // const navigate = useNavigate();
+  const { title, createdAt, description, images, _id } = row;
+
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
+  const navigate = useNavigate();
+  console.log(role);
 
-  // const router = useRouter();
-  // console.log(row);
-  // const handleEditClick = (_id) => {
-  //   navigate(paths.dashboard.sale_view(_id), {
-  //     state: _id,
-  //   });
-  // };
-  // eslint-disable-next-line no-shadow
-  // const handleViewClick = (_id) => {
-  //   router.push({
-  //     pathname: paths.dashboard.partnership_schools_view(_id),
-  //     query: { state: _id }, // Using query for state information
-  //   });
-  // };
-  // const handleEditClick = (id) => {
-  //   if (row) {
-  //     setOpenCountryId(row);
-  //   }
-  //   setOpenCreatePartnerCommissionDialog(true);
-  // };
-  // const handleDeleteConfirmClick = (_id) => {
-  //   const credentials = {
-  //     dispatch,
-  //     saleId: _id,
-  //   };
-  //   dispatch(deleteSale(credentials));
-  // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      partnerCommissionId: id,
+      CourseId: id,
       dispatch,
-      // confirm.onFalse,
-      // Add other necessary properties if needed
     };
 
-    dispatch(deletePartnerCommission(credentials));
+    dispatch(deleteCourse(credentials));
     confirm.onFalse();
   };
-  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  const handleViewClick = (id) => {
+    navigate(paths.dashboard.course_view(id), {
+      state: id,
+    });
+    // handleCloseMenu();
+  };
   return (
     <>
       {loading ? (
@@ -124,7 +98,21 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell>
-          <TableCell>{title}</TableCell>
+          <TableCell>
+            {images.length > 0 && images[0]?.url.length > 0 ? (
+              <img
+                src={images[0]?.url}
+                alt="Course"
+                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+              />
+            ) : (
+              <img
+                src={defaultImage}
+                alt="Default "
+                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+              />
+            )}
+          </TableCell>
           <TableCell>{title}</TableCell>
           {/* <TableCell>
             <Label
@@ -141,52 +129,11 @@ export default function PartnerCommissionTableRow({
           </TableCell> */}
           <TableCell>{description}</TableCell>
 
-          <TableCell align="center">
-            <Typography variant="caption">{direct_commission}</Typography>
+          <TableCell align="right" sx={{ px: 1 }}>
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
           </TableCell>
-          <TableCell align="center">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {hierarchy_commission}
-            </Typography>
-          </TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {type}
-            </Typography>
-          </TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {priority}
-            </Typography>
-          </TableCell>
-
-          {role === 'partner' && (
-            <TableCell align="left">
-              <Stack direction="row" alignItems="center" justifyContent="end">
-                <IconButton size="large" color="inherit" onClick={() => handleEditClick(row)}>
-                  <Iconify icon="eva:edit-fill" />
-                </IconButton>
-                <IconButton
-                  size="large"
-                  color="error"
-                  onClick={() => {
-                    confirm.onTrue();
-                    popover.onClose();
-                  }}
-                >
-                  <Iconify icon="eva:trash-2-outline" />
-                </IconButton>
-              </Stack>
-            </TableCell>
-          )}
-
-          {role === 'super_admin' && (
-            <TableCell align="right" sx={{ px: 1 }}>
-              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                <Iconify icon="eva:more-vertical-fill" />
-              </IconButton>
-            </TableCell>
-          )}
         </TableRow>
       )}
 
@@ -196,7 +143,7 @@ export default function PartnerCommissionTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem>
+        <MenuItem onClick={() => handleViewClick(_id)}>
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>
@@ -224,7 +171,7 @@ export default function PartnerCommissionTableRow({
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
-        content={`Are you sure want to delete '${type}' ?`}
+        content={`Are you sure want to delete '${title}' ?`}
         action={
           <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
             Delete
@@ -235,7 +182,7 @@ export default function PartnerCommissionTableRow({
   );
 }
 
-PartnerCommissionTableRow.propTypes = {
+CourseTableRow.propTypes = {
   onDeleteRow: PropTypes.func,
   onEditRow: PropTypes.func,
   onSelectRow: PropTypes.func,

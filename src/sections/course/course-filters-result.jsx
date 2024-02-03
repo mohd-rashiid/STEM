@@ -11,7 +11,7 @@ import { shortDateLabel } from 'src/components/custom-date-range-picker';
 
 // ----------------------------------------------------------------------
 
-export default function PartnerCommissionFiltersResult({
+export default function CourseFiltersResult({
   filters,
   onFilters,
   //
@@ -109,7 +109,7 @@ export default function PartnerCommissionFiltersResult({
   );
 }
 
-PartnerCommissionFiltersResult.propTypes = {
+CourseFiltersResult.propTypes = {
   filters: PropTypes.object,
   onFilters: PropTypes.func,
   onResetFilters: PropTypes.func,
