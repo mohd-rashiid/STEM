@@ -21,7 +21,6 @@ import { paths } from 'src/routes/routes/paths';
 import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteCourse } from 'src/server/api/courses';
-import defaultImage from 'src/assets/other/noImage.png';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -43,7 +42,7 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, images, _id } = row;
+  const { title, createdAt, description, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -98,21 +97,7 @@ export default function ContentTableRow({
               }}
             />
           </TableCell>
-          <TableCell>
-            {images.length > 0 && images[0]?.url.length > 0 ? (
-              <img
-                src={images[0]?.url}
-                alt="Course"
-                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-              />
-            ) : (
-              <img
-                src={defaultImage}
-                alt="Default "
-                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-              />
-            )}
-          </TableCell>
+
           <TableCell>{title}</TableCell>
           {/* <TableCell>
             <Label

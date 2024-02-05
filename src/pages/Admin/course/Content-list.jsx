@@ -1,4 +1,4 @@
-import { useTheme } from '@emotion/react';
+// import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -18,7 +18,9 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllCoursesList } from 'src/server/api/courses';
+import { useParams } from 'react-router';
+
+import { getAllContents } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -47,8 +49,9 @@ import ContentFiltersResult from 'src/sections/content/content-filters-result';
 export default function Content() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
+  // const theme = useTheme();
   const settings = useSettingsContext();
+  const params = useParams();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -56,11 +59,12 @@ export default function Content() {
   const [selectedSchool, setSelectedSchool] = useState('');
 
   // const { role } = useGetRoles();
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, contents } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    courseList: state.Course.course,
+
+    contents: state.content.contents,
   }));
-  console.log(courseList);
+  console.log(contents);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -82,14 +86,14 @@ export default function Content() {
   //   to: '',
   // });
   const [sort, setSort] = useState('school');
-
+console.log(setSort)
   const [tableData, setTableData] = useState([]);
-  const totalPage = courseList?.total;
+  const totalPage = contents?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
-    { id: 'images', label: 'Image' },
+
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
@@ -97,23 +101,23 @@ export default function Content() {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-
+  console.log(params.id);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       limit: table.rowsPerPage,
 
-      school: selectedSchool?.value,
+      courseId: params.id,
 
       dispatch,
     };
-    dispatch(getAllCoursesList(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedSchool?.value]);
+    dispatch(getAllContents(credentials));
+  }, [dispatch, searchText, table.page, table.rowsPerPage, params.id]);
 
   useEffect(() => {
-    setTableData(courseList?.courses);
-  }, [courseList]);
+    setTableData(contents?.contents);
+  }, [contents]);
 
   const dataInPage = [];
 
@@ -121,33 +125,33 @@ export default function Content() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  const TABS = [
-    {
-      value: 'school',
-      label: 'School',
-      color: 'info',
-      count: courseList?.response?.count?.totalSchoolCount,
-    },
-    {
-      value: 'course',
-      label: 'Course',
-      color: 'success',
-      count: courseList?.response?.count?.totalCourseCount,
-    },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: courseList?.response?.count?.totalProductCount,
-    // },
+  // const TABS = [
+  //   {
+  //     value: 'school',
+  //     label: 'School',
+  //     color: 'info',
+  //     count: contents?.response?.count?.totalSchoolCount,
+  //   },
+  //   {
+  //     value: 'course',
+  //     label: 'Course',
+  //     color: 'success',
+  //     count: contents?.response?.count?.totalCourseCount,
+  //   },
+  //   // {
+  //   //   value: 'product',
+  //   //   label: 'Product',
+  //   //   color: 'info',
+  //   //   count: contents?.response?.count?.totalProductCount,
+  //   // },
 
-    {
-      value: 'other',
-      label: 'Other',
-      color: 'error',
-      count: courseList?.response?.count?.totalOtherCount,
-    },
-  ];
+  //   {
+  //     value: 'other',
+  //     label: 'Other',
+  //     color: 'error',
+  //     count: contents?.response?.count?.totalOtherCount,
+  //   },
+  // ];
 
   const handleDeleteRow = useCallback(
     (id) => {
