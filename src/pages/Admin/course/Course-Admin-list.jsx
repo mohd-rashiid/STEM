@@ -1,4 +1,4 @@
-import { useTheme } from '@emotion/react';
+// import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -48,7 +48,7 @@ import CourseFiltersResult from 'src/sections/course/course-filters-result';
 export default function Course() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
+  // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
@@ -82,7 +82,7 @@ export default function Course() {
   //   from: '',
   //   to: '',
   // });
-  const [sort, setSort] = useState('school');
+  // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = courseList?.total;
@@ -122,33 +122,33 @@ export default function Course() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  const TABS = [
-    {
-      value: 'school',
-      label: 'School',
-      color: 'info',
-      count: courseList?.response?.count?.totalSchoolCount,
-    },
-    {
-      value: 'course',
-      label: 'Course',
-      color: 'success',
-      count: courseList?.response?.count?.totalCourseCount,
-    },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: courseList?.response?.count?.totalProductCount,
-    // },
+  // const TABS = [
+  //   {
+  //     value: 'school',
+  //     label: 'School',
+  //     color: 'info',
+  //     count: courseList?.response?.count?.totalSchoolCount,
+  //   },
+  //   {
+  //     value: 'course',
+  //     label: 'Course',
+  //     color: 'success',
+  //     count: courseList?.response?.count?.totalCourseCount,
+  //   },
+  //   // {
+  //   //   value: 'product',
+  //   //   label: 'Product',
+  //   //   color: 'info',
+  //   //   count: courseList?.response?.count?.totalProductCount,
+  //   // },
 
-    {
-      value: 'other',
-      label: 'Other',
-      color: 'error',
-      count: courseList?.response?.count?.totalOtherCount,
-    },
-  ];
+  //   {
+  //     value: 'other',
+  //     label: 'Other',
+  //     color: 'error',
+  //     count: courseList?.response?.count?.totalOtherCount,
+  //   },
+  // ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -256,7 +256,7 @@ export default function Course() {
             ))}
           </Tabs> */}
           <CourseTableToolbar
-            filters={sort}
+            // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedSchool={setSelectedSchool}
             isSearchAvailable
