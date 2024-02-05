@@ -1,14 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllCourses } from '../api/courses';
-
-// import {
-//   createPartner,
-//   getAllCourses,
-//   deletePartner,
-//   getPartnerDetails,
-//   updatePartnerDetails,
-// } from '../api/courses';
+import { covertToJSON } from '../../utils/stateToJson';
+import {
+  createCourse,
+  deleteCourse,
+  getAllCourses,
+  getCourseDetails,
+  getAllCoursesList,
+  updateCourseDetails,
+} from '../api/courses';
 
 export const coursesSlice = createSlice({
   name: 'courses',
@@ -17,8 +17,9 @@ export const coursesSlice = createSlice({
     error: {},
     // partner
     courses: {},
+    course: {},
     staffDropList: [],
-    partnerDetails: {},
+    courseDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -26,30 +27,6 @@ export const coursesSlice = createSlice({
     },
   },
   extraReducers: {
-    // create courses details
-    // [createPartner.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [createPartner.fulfilled]: (state, action) => {
-    //   console.log('Action Payload:', action.payload);
-    //   const jsonState = covertToJSON(state)?.partners;
-    //   console.log('JSON State :', jsonState);
-    //   const oldPartnersList = jsonState?.partners;
-    //   const modifiedPartnerList = {
-    //     ...jsonState,
-    //     partners: Array.isArray(oldPartnersList)
-    //       ? [action.payload, ...oldPartnersList]
-    //       : [action.payload],
-    //   };
-    //   state.loading = false;
-    //   state.partnerDetails = action.payload;
-    //   state.courses = modifiedPartnerList;
-    //   state.error = {};
-    // },
-    // [createPartner.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
     // // get all courses
     [getAllCourses.pending]: (state) => {
       state.loading = true;
@@ -63,49 +40,98 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    // // get single courses details
-    // [getPartnerDetails.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [getPartnerDetails.fulfilled]: (state, action) => {
-    //   state.loading = false;
-    //   state.partnerDetails = action.payload;
-    //   state.error = {};
-    // },
-    // [getPartnerDetails.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
-    // // update courses details
-    // [updatePartnerDetails.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [updatePartnerDetails.fulfilled]: (state, action) => {
-    //   state.loading = false;
-    //   state.partnerDetails = action.payload;
-    //   state.error = {};
-    // },
-    // [updatePartnerDetails.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
-    // [deletePartner.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [deletePartner.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.courses;
-    //   const modifiedPartnerList = {
-    //     ...jsonState,
-    //     partners: jsonState.partners?.filter((courses) => courses._id !== action.payload),
-    //   };
-    //   state.loading = false;
-    //   state.courses = modifiedPartnerList;
-    //   state.error = {};
-    // },
-    // [deletePartner.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+    [getAllCoursesList.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCoursesList.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.course = action.payload;
+      state.error = {};
+    },
+    [getAllCoursesList.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [createCourse.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [createCourse.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.course;
+      const newCourseList = jsonState?.courses;
+
+      const modifiedCourseList = {
+        ...jsonState,
+        courses: Array.isArray(newCourseList)
+          ? [action.payload, ...newCourseList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.CountryDetails = action.payload;
+      state.course = modifiedCourseList;
+      state.error = {};
+    },
+    [createCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get single course details
+    [getCourseDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCourseDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.courseDetails = action.payload;
+      state.error = {};
+    },
+    [getCourseDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update course details
+    [updateCourseDetails.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [updateCourseDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.course;
+      const modifiedCourseList = {
+        ...jsonState,
+        courses: jsonState.courses?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.country = modifiedCourseList;
+      state.courseDetails = action.payload;
+      state.course = modifiedCourseList;
+      state.error = {};
+    },
+    [updateCourseDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // delete course
+    [deleteCourse.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [deleteCourse.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.course;
+      const modifiedCourseList = {
+        ...jsonState,
+        courses: jsonState.courses?.filter((course) => course._id !== action.payload),
+      };
+      state.loading = false;
+      state.course = modifiedCourseList;
+      state.error = {};
+    },
+    [deleteCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 
