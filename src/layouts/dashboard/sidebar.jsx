@@ -5,6 +5,7 @@ import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
 import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
+import NoteAltIcon from '@mui/icons-material/NoteAlt';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
@@ -60,8 +61,8 @@ const adminSideBarData = [
         path: paths.dashboard.supportMaterial,
         icon: icon('ic_booking'),
       },
-      { title: 'Course', path: paths.dashboard.course, icon: <PortraitIcon /> },
-      { title: 'Exams', path: paths.dashboard.exams, icon: <PortraitIcon /> },
+      { title: 'Course', path: paths.dashboard.course, icon: icon('ic_invoice') },
+      { title: 'Exams', path: paths.dashboard.exams, icon: <NoteAltIcon /> },
       { title: 'Student', path: paths.dashboard.students, icon: <PortraitIcon /> },
       { title: 'Certificate', path: paths.dashboard.certificates, icon: <PortraitIcon /> },
       { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },

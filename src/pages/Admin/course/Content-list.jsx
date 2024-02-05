@@ -37,7 +37,7 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import ContentTableRow from 'src/sections/course/course-table-row';
+import ContentTableRow from 'src/sections/content/content-table-row';
 import CreateContentDialog from 'src/sections/content/contentCreate';
 import ContentTableToolbar from 'src/sections/content/content-table-toolbar';
 import ContentFiltersResult from 'src/sections/content/content-filters-result';
@@ -57,7 +57,7 @@ export default function Content() {
   const confirm = useBoolean();
 
   const [selectedSchool, setSelectedSchool] = useState('');
-
+  const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
   const { loading, contents } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -78,23 +78,23 @@ export default function Content() {
   //   saleStatus,
   //   selectedServices,
   // };
-  const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
-  const [openSchoolId, setOpenSchoolId] = useState({});
+  const [openCreateContentDialog, setOpenCreateContentDialog] = useState(false);
+  const [openContentId, setOpenContentId] = useState({});
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
   //   to: '',
   // });
   const [sort, setSort] = useState('school');
-console.log(setSort)
+  console.log(setSort);
   const [tableData, setTableData] = useState([]);
   const totalPage = contents?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
-
     { id: 'title', label: 'Title' },
+
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
   ];
@@ -109,11 +109,20 @@ console.log(setSort)
       limit: table.rowsPerPage,
 
       courseId: params.id,
-
+      school: selectedSchool?.value,
+      course: selectedCourse?.value,
       dispatch,
     };
     dispatch(getAllContents(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, params.id]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    params.id,
+    selectedSchool?.value,
+    selectedCourse?.value,
+  ]);
 
   useEffect(() => {
     setTableData(contents?.contents);
@@ -180,9 +189,9 @@ console.log(setSort)
   );
   const handleEditClick = (row) => {
     if (row) {
-      setOpenSchoolId(row);
+      setOpenContentId(row);
     }
-    setOpenCreateSchoolDialog(true);
+    setOpenCreateContentDialog(true);
   };
   const handleFilters = (Type) => {
     switch (Type) {
@@ -192,10 +201,12 @@ console.log(setSort)
       case 'School':
         setSelectedSchool();
         break;
-
+      case 'Course':
+        setSelectedCourse();
+        break;
       case 'Reset':
         setSelectedSchool();
-
+        setSelectedCourse();
         break;
 
       default:
@@ -204,12 +215,12 @@ console.log(setSort)
   };
   return (
     <>
-      {openCreateSchoolDialog && (
+      {openCreateContentDialog && (
         <CreateContentDialog
-          isUpdate={openSchoolId}
-          setOpenSchoolId={setOpenSchoolId}
-          setOpen={setOpenCreateSchoolDialog}
-          open={openCreateSchoolDialog}
+          isUpdate={openContentId}
+          setOpenContentId={setOpenContentId}
+          setOpen={setOpenCreateContentDialog}
+          open={openCreateContentDialog}
         />
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'} style={{ padding: '0px' }}>
@@ -235,7 +246,7 @@ console.log(setSort)
           <Stack sx={{ alignItems: 'flex-end', margin: '1rem' }}>
             <Button
               sx={{ width: '200px' }}
-              onClick={() => setOpenCreateSchoolDialog(true)}
+              onClick={() => setOpenCreateContentDialog(true)}
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
@@ -246,6 +257,7 @@ console.log(setSort)
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedSchool={setSelectedSchool}
+            setSelectedCourse={setSelectedCourse}
             isSearchAvailable
           />
           {!table?.dense && (
@@ -254,6 +266,10 @@ console.log(setSort)
                 {
                   title: 'School',
                   value: selectedSchool?.label,
+                },
+                {
+                  title: 'Course',
+                  value: selectedCourse?.label,
                 },
               ]}
               onFilters={handleFilters}
@@ -322,8 +338,8 @@ console.log(setSort)
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <ContentTableRow
-                      // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
-                      // setOpenSchoolId={setOpenSchoolId}
+                      // setOpenCreateContentDialog={setOpenCreateContentDialog}
+                      // setOpenContentId={setOpenContentId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}

@@ -73,6 +73,8 @@ const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/S
 const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
 
+const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
+const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
 const publicRoutes = [
   {
     element: (
@@ -311,6 +313,11 @@ const adminRoutes = [
     element: <CoursePage />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
+  {
+    path: 'exam',
+    element: <ExamPage />,
+  },
+  { path: 'exam/:id', element: <ExamSingleViewPage /> },
 ];
 
 // partner

@@ -36,7 +36,7 @@ export const createSupportMaterial = createAsyncThunk(
     }
   }
 );
-
+ 
 export const getAllSupportMaterial = createAsyncThunk(
   'support-material/list',
   async ({ page, search, limit, labModelId, school, dispatch }) => {

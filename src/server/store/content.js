@@ -1,7 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { createContent, getAllContents, getContentDetails } from '../api/content';
-// import { covertToJSON } from '../../utils/stateToJson';
+import { covertToJSON } from '../../utils/stateToJson';
+import {
+  createContent,
+  deleteContent,
+  getAllContents,
+  getContentDetails,
+  updateContentDetails,
+} from '../api/content';
 
 export const contentSlice = createSlice({
   name: 'content',
@@ -21,17 +27,20 @@ export const contentSlice = createSlice({
     [createContent.pending]: (state) => {
       state.loading = true;
     },
+
     [createContent.fulfilled]: (state, action) => {
-      // const jsonState = covertToJSON(state)?.labModel;
-      // const oldLabModels = jsonState?.labModels;
-      // const modifiedLabModelList = {
-      //   ...jsonState,
-      //   labModels: Array.isArray(oldLabModels)
-      //     ? [action.payload, ...oldLabModels]
-      //     : [action.payload],
-      // };
+      const jsonState = covertToJSON(state)?.contents;
+      const newContentList = jsonState?.contents;
+
+      const modifiedContentList = {
+        ...jsonState,
+        contents: Array.isArray(newContentList)
+          ? [action.payload, ...newContentList]
+          : [action.payload],
+      };
       state.loading = false;
-      state.contents = action.payload;
+      state.contentDetails = action.payload;
+      state.contents = modifiedContentList;
       state.error = {};
     },
     [createContent.rejected]: (state, action) => {
@@ -63,6 +72,49 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update content details
+    [updateContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [updateContentDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.contents;
+      const modifiedContentList = {
+        ...jsonState,
+        contents: jsonState.contents?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.contents = modifiedContentList;
+      state.contentDetails = action.payload;
+      state.contents = modifiedContentList;
+      state.error = {};
+    },
+    [updateContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // delete content
+    [deleteContent.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [deleteContent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.contents;
+      const modifiedContentList = {
+        ...jsonState,
+        contents: jsonState.contents?.filter((contents) => contents._id !== action.payload),
+      };
+      state.loading = false;
+      state.contents = modifiedContentList;
+      state.error = {};
+    },
+    [deleteContent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -12,6 +12,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllSchool } from 'src/server/api/school';
+import { getAllCoursesList } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -23,7 +24,7 @@ export default function ContentTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-
+  setSelectedCourse,
   setSelectedSchool,
 
   // dateFilter,
@@ -31,12 +32,13 @@ export default function ContentTableToolbar({
   const popover = usePopover();
   // const dispatch = useDispatch();
   const [schoolSearchText, setSchoolSearchText] = useState('');
-
+  const [courseSearchText, setCourseSearchText] = useState('');
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList } = useSelector((state) => ({
+  const { schoolList, courseList } = useSelector((state) => ({
     schoolList: state.school.school,
+    courseList: state.Course.course,
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -72,6 +74,32 @@ export default function ContentTableToolbar({
     };
     dispatch(getAllSchool(credentials));
   }, [dispatch, schoolSearchText]);
+  const optionCourse = [
+    { label: 'All', value: '' },
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeCourse = (e, newValue) => {
+    setSelectedCourse(newValue || '');
+  };
+
+  const handleTextFieldChangeCourse = (event) => {
+    setCourseSearchText(event.target.value);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: courseSearchText,
+
+      limit: 10,
+      school: '',
+      dispatch,
+    };
+    dispatch(getAllCoursesList(credentials));
+  }, [dispatch, courseSearchText]);
   return (
     <>
       <Stack
@@ -88,34 +116,64 @@ export default function ContentTableToolbar({
         }}
       >
         {role === 'super_admin' && (
-          <Stack lg={3}>
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: 300 }}
-              options={optionSchool}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeSchool}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="School"
-                  onChange={handleTextFieldChangeSchool}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
+          <>
+            <Stack lg={3}>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: 300 }}
+                options={optionSchool}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeSchool}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="School"
+                    onChange={handleTextFieldChangeSchool}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+            <Stack lg={3}>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: 300 }}
+                options={optionCourse}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeCourse}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Course"
+                    onChange={handleTextFieldChangeCourse}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+          </>
         )}
 
         {/* <Select
@@ -206,7 +264,7 @@ export default function ContentTableToolbar({
               fullWidth
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search a Course"
+              placeholder="Search a Content"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -261,6 +319,6 @@ ContentTableToolbar.propTypes = {
   filters: PropTypes.object,
   // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-
+  setSelectedCourse: PropTypes.any,
   setSelectedSchool: PropTypes.any,
 };

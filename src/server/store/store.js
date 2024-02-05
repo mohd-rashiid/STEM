@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 
 import appReducer from './app';
+import examReducer from './exam'
 import authReducer from './auth';
 import saleReducer from './sale';
 import ClassReducer from './class';
@@ -55,5 +56,6 @@ export default configureStore({
     content: contentReducer,
     settings: settingsReducer,
     supportMaterial: supportMaterialReducer,
+    exam: examReducer,
   },
 });
