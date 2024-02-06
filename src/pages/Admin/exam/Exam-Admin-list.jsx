@@ -54,6 +54,8 @@ export default function Exams() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const [type, setType] = useState('');
+  const [typeLabel, setTypeLabel] = useState();
+
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
@@ -61,7 +63,7 @@ export default function Exams() {
     loading: state.enquiry.loading,
     examList: state.exam.exams,
   }));
-  console.log(examList);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -99,7 +101,7 @@ export default function Exams() {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-console.log(type)
+  console.log(type);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -202,9 +204,17 @@ console.log(type)
       case 'Course':
         setSelectedCourse();
         break;
+      case 'Exam Type':
+        setTypeLabel();
+        break;
+        case 'Search':
+          setSearchText();
+          break;
       case 'Reset':
         setSelectedSchool();
         setSelectedCourse();
+        setTypeLabel();
+        setSearchText();
         break;
 
       default:
@@ -270,26 +280,40 @@ console.log(type)
           <ExamTableToolbar
             type={type}
             setType={setType}
+            setTypeLabel={setTypeLabel}
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedSchool={setSelectedSchool}
             setSelectedCourse={setSelectedCourse}
             isSearchAvailable
           />
-          {!table?.dense && (
-            <ExamFiltersResult
-              filters={[
-                {
-                  title: 'School',
-                  value: selectedSchool?.label,
-                },
-              ]}
-              onFilters={handleFilters}
-              onResetFilters={handleFilters}
-              results={tableData?.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )}
+          {!table?.dense &&
+            (selectedSchool?.label || selectedCourse?.label || typeLabel || searchText) && (
+              <ExamFiltersResult
+                filters={[
+                  {
+                    title: 'School',
+                    value: selectedSchool?.label,
+                  },
+                  {
+                    title: 'Exam Type',
+                    value: typeLabel,
+                  },
+                  {
+                    title: 'Course',
+                    value: selectedCourse?.label,
+                  },
+                  {
+                    title: 'Search',
+                    value: searchText,
+                  },
+                ]}
+                onFilters={handleFilters}
+                onResetFilters={handleFilters}
+                results={tableData?.length}
+                sx={{ p: 2.5, pt: 0 }}
+              />
+            )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}

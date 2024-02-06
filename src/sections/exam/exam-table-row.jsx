@@ -20,7 +20,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteCourse } from 'src/server/api/courses';
+import { deleteExam } from 'src/server/api/exam';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -53,15 +53,15 @@ export default function ExamTableRow({
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      CourseId: id,
+      ExamId: id,
       dispatch,
     };
 
-    dispatch(deleteCourse(credentials));
+    dispatch(deleteExam(credentials));
     confirm.onFalse();
   };
   const handleViewClick = (id) => {
-    navigate(paths.dashboard.course_view(id), {
+    navigate(paths.dashboard.exam_view(id), {
       state: id,
     });
     // handleCloseMenu();

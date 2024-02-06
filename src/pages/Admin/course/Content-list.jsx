@@ -204,9 +204,13 @@ export default function Content() {
       case 'Course':
         setSelectedCourse();
         break;
+      case 'Search':
+        setSearchText();
+        break;
       case 'Reset':
         setSelectedSchool();
         setSelectedCourse();
+        setSearchText();
         break;
 
       default:
@@ -260,7 +264,7 @@ export default function Content() {
             setSelectedCourse={setSelectedCourse}
             isSearchAvailable
           />
-          {!table?.dense && (
+          {!table?.dense && (selectedSchool?.label || searchText) && (
             <ContentFiltersResult
               filters={[
                 {
@@ -270,6 +274,10 @@ export default function Content() {
                 {
                   title: 'Course',
                   value: selectedCourse?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
                 },
               ]}
               onFilters={handleFilters}

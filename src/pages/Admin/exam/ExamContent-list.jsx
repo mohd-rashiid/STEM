@@ -20,7 +20,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useParams } from 'react-router';
 
-import { getAllContents } from 'src/server/api/content';
+import { getAllExamContents } from 'src/server/api/exam';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -37,10 +37,10 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import ContentTableRow from 'src/sections/content/content-table-row';
-import CreateContentDialog from 'src/sections/content/contentCreate';
-import ContentTableToolbar from 'src/sections/content/content-table-toolbar';
-import ContentFiltersResult from 'src/sections/content/content-filters-result';
+import ExamContentTableRow from 'src/sections/examContent/examContent-table-row';
+import CreateExamContentDialog from 'src/sections/examContent/examContentCreate';
+import ExamContentTableToolbar from 'src/sections/examContent/examContent-table-toolbar';
+import ExamContentFiltersResult from 'src/sections/examContent/examContent-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -57,14 +57,14 @@ export default function Content() {
   const confirm = useBoolean();
 
   const [selectedSchool, setSelectedSchool] = useState('');
-  const [selectedCourse, setSelectedCourse] = useState('');
+
   // const { role } = useGetRoles();
-  const { loading, contents } = useSelector((state) => ({
+  const { loading, examContents } = useSelector((state) => ({
     loading: state.enquiry.loading,
 
-    contents: state.content.contents,
+    examContents: state.exam.examContents,
   }));
-  console.log(contents);
+  console.log(examContents);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -79,7 +79,7 @@ export default function Content() {
   //   selectedServices,
   // };
   const [openCreateContentDialog, setOpenCreateContentDialog] = useState(false);
-  const [openContentId, setOpenContentId] = useState({});
+  const [openExamContentId, setOpenExamContentId] = useState({});
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
@@ -88,14 +88,15 @@ export default function Content() {
   const [sort, setSort] = useState('school');
   console.log(setSort);
   const [tableData, setTableData] = useState([]);
-  const totalPage = contents?.total;
+  const totalPage = examContents?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
-    { id: 'title', label: 'Title' },
+    { id: 'question', label: 'Question' },
 
-    { id: 'description', label: 'Description' },
+    { id: 'content_type', label: 'Content Type' },
+    { id: 'answer', label: 'Answer' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -108,25 +109,17 @@ export default function Content() {
       search: searchText || '',
       limit: table.rowsPerPage,
 
-      courseId: params.id,
+      exam: params.id,
       school: selectedSchool?.value,
-      course: selectedCourse?.value,
+
       dispatch,
     };
-    dispatch(getAllContents(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    table.rowsPerPage,
-    params.id,
-    selectedSchool?.value,
-    selectedCourse?.value,
-  ]);
+    dispatch(getAllExamContents(credentials));
+  }, [dispatch, searchText, table.page, table.rowsPerPage, params.id, selectedSchool?.value]);
 
   useEffect(() => {
-    setTableData(contents?.contents);
-  }, [contents]);
+    setTableData(examContents?.examContents);
+  }, [examContents]);
 
   const dataInPage = [];
 
@@ -139,26 +132,26 @@ export default function Content() {
   //     value: 'school',
   //     label: 'School',
   //     color: 'info',
-  //     count: contents?.response?.count?.totalSchoolCount,
+  //     count: examContents?.response?.count?.totalSchoolCount,
   //   },
   //   {
   //     value: 'course',
   //     label: 'Course',
   //     color: 'success',
-  //     count: contents?.response?.count?.totalCourseCount,
+  //     count: examContents?.response?.count?.totalCourseCount,
   //   },
   //   // {
   //   //   value: 'product',
   //   //   label: 'Product',
   //   //   color: 'info',
-  //   //   count: contents?.response?.count?.totalProductCount,
+  //   //   count: examContents?.response?.count?.totalProductCount,
   //   // },
 
   //   {
   //     value: 'other',
   //     label: 'Other',
   //     color: 'error',
-  //     count: contents?.response?.count?.totalOtherCount,
+  //     count: examContents?.response?.count?.totalOtherCount,
   //   },
   // ];
 
@@ -189,7 +182,7 @@ export default function Content() {
   );
   const handleEditClick = (row) => {
     if (row) {
-      setOpenContentId(row);
+      setOpenExamContentId(row);
     }
     setOpenCreateContentDialog(true);
   };
@@ -201,12 +194,12 @@ export default function Content() {
       case 'School':
         setSelectedSchool();
         break;
-      case 'Course':
-        setSelectedCourse();
-        break;
+        case 'Search':
+          setSearchText();
+          break;
       case 'Reset':
         setSelectedSchool();
-        setSelectedCourse();
+        setSearchText();
         break;
 
       default:
@@ -216,9 +209,9 @@ export default function Content() {
   return (
     <>
       {openCreateContentDialog && (
-        <CreateContentDialog
-          isUpdate={openContentId}
-          setOpenContentId={setOpenContentId}
+        <CreateExamContentDialog
+          isUpdate={openExamContentId}
+          setOpenExamContentId={setOpenExamContentId}
           setOpen={setOpenCreateContentDialog}
           open={openCreateContentDialog}
         />
@@ -250,26 +243,24 @@ export default function Content() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-              New Content
+              New Exam Content
             </Button>
           </Stack>
-          <ContentTableToolbar
+          <ExamContentTableToolbar
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedSchool={setSelectedSchool}
-            setSelectedCourse={setSelectedCourse}
             isSearchAvailable
           />
-          {!table?.dense && (
-            <ContentFiltersResult
+          {!table?.dense && (selectedSchool?.label || searchText) && (
+            <ExamContentFiltersResult
               filters={[
                 {
                   title: 'School',
                   value: selectedSchool?.label,
-                },
-                {
-                  title: 'Course',
-                  value: selectedCourse?.label,
+                },    {
+                  title: 'Search',
+                  value: searchText,
                 },
               ]}
               onFilters={handleFilters}
@@ -337,9 +328,9 @@ export default function Content() {
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
-                    <ContentTableRow
+                    <ExamContentTableRow
                       // setOpenCreateContentDialog={setOpenCreateContentDialog}
-                      // setOpenContentId={setOpenContentId}
+                      // setOpenExamContentId={setOpenExamContentId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}

@@ -26,7 +26,7 @@ export default function ExamTableToolbar({
   isSearchAvailable,
   type,
   setType,
-
+  setTypeLabel,
   setSelectedSchool,
   setSelectedCourse,
   // dateFilter,
@@ -109,6 +109,7 @@ export default function ExamTableToolbar({
   ];
   const handleTypeChange = (event) => {
     setType(event.target.value);
+    setTypeLabel(event?.target.value);
   };
   return (
     <>
@@ -186,83 +187,9 @@ export default function ExamTableToolbar({
           </>
         )}
 
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {typeOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
         <Stack lg={3} sx={{ width: '100%' }}>
           <FormControl size="small" className="small-select">
-            <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
+            <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
             <Select value={type} onChange={handleTypeChange}>
               {typeOptions.map((option) => (
                 <MenuItem key={option.value} title={option?.label} value={option.value}>
@@ -338,10 +265,9 @@ export default function ExamTableToolbar({
 ExamTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
-  // dateFilter: PropTypes.object,
-
   setType: PropTypes.any,
   onFilters: PropTypes.func,
+  setTypeLabel: PropTypes.any,
   setSelectedCourse: PropTypes.any,
   type: PropTypes.any,
   setSelectedSchool: PropTypes.any,

@@ -3,48 +3,48 @@ import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
-import { Card, Stack, Typography } from '@mui/material';
+import { Card, Grid, Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { getCourseDetails } from 'src/server/api/courses';
+import { getExamDetails } from 'src/server/api/exam';
 
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
-import ContentList from './Content-list';
+import ExamContentList from './ExamContent-list';
 
 export default function CourseSingleView() {
   const settings = useSettingsContext();
   const params = useParams();
   const dispatch = useDispatch();
-  const { CourseDetails } = useSelector((state) => ({
+  const { ExamDetails } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    CourseDetails: state.Course.courseDetails,
+    ExamDetails: state.exam.examDetails,
   }));
   console.log(params.id);
-  console.log(CourseDetails);
+
   useEffect(() => {
     const credentials = {
-      CourseId: params.id,
+      ExamId: params.id,
       // eslint-disable-next-line no-undef
       dispatch,
     };
-    dispatch(getCourseDetails(credentials));
+    dispatch(getExamDetails(credentials));
   }, [dispatch, params.id]);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <CustomBreadcrumbs
-        heading="Course"
+        heading="Exam"
         links={[
           {
-            name: 'Course',
-            href: paths.dashboard.course,
+            name: 'Exam',
+            href: paths.dashboard.exams,
           },
 
           {
-            name: 'Course Details',
+            name: 'Exam Details',
           },
         ]}
         action=""
@@ -53,27 +53,38 @@ export default function CourseSingleView() {
         }}
       />
       <Stack>
-        <Card sx={{ marginBottom: '1rem', padding: '1rem' }}>
-          <Typography sx={{ fontSize: '25px', fontWeight: '700' }}>
-            {CourseDetails?.title}
-          </Typography>
-          <Typography sx={{ fontSize: '16px', fontWeight: '400' }}>
-            {CourseDetails?.description}
-          </Typography>
-          <Stack sx={{ marginTop: '10px', display: 'flex', flexDirection: 'row' }}>
-            {CourseDetails?.images &&
-              Array.isArray(CourseDetails.images) &&
-              CourseDetails.images.map((image, index) => (
-                <img
-                  key={index}
-                  src={image.url}
-                  alt={`figure ${index + 1}`}
-                  style={{ width: '50px', height: '50px', objectFit: 'cover', margin: '5px' }}
-                />
-              ))}
-          </Stack>
+        <Card
+          sx={{
+            marginBottom: '1rem',
+            padding: '1rem',
+            display: 'flex',
+            justifyContent: 'space-around',
+          }}
+        >
+          <Grid lg={6}>
+            <Typography sx={{ fontSize: '25px', fontWeight: '700' }}>
+              Title: {ExamDetails?.title}
+            </Typography>
+            <Typography sx={{ fontSize: '16px', fontWeight: '400' }}>
+              {ExamDetails?.description}
+            </Typography>
+          </Grid>
+          <Grid lg={6}>
+            <Typography sx={{ fontSize: '18px', fontWeight: '600', display: 'flex' }}>
+              Course:
+              <Typography sx={{ fontSize: '18px', fontWeight: '400', marginLeft: '5px' }}>
+                {ExamDetails?.course?.title}
+              </Typography>
+            </Typography>
+            <Typography sx={{ fontSize: '18px', fontWeight: '600', display: 'flex' }}>
+              Exam Type:
+              <Typography sx={{ fontSize: '18px', fontWeight: '400', marginLeft: '5px' }}>
+                {ExamDetails?.exam_type}
+              </Typography>
+            </Typography>
+          </Grid>
         </Card>
-        <ContentList />
+        <ExamContentList />
       </Stack>
     </Container>
   );

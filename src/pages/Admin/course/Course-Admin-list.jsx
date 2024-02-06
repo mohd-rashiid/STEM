@@ -189,10 +189,12 @@ export default function Course() {
       case 'School':
         setSelectedSchool();
         break;
-
+      case 'Search':
+        setSearchText();
+        break;
       case 'Reset':
         setSelectedSchool();
-
+        setSearchText();
         break;
 
       default:
@@ -261,12 +263,16 @@ export default function Course() {
             setSelectedSchool={setSelectedSchool}
             isSearchAvailable
           />
-          {!table?.dense && (
+          {!table?.dense && (selectedSchool?.label || searchText) && (
             <CourseFiltersResult
               filters={[
                 {
                   title: 'School',
                   value: selectedSchool?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
                 },
               ]}
               onFilters={handleFilters}

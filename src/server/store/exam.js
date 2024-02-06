@@ -6,7 +6,12 @@ import {
   deleteExam,
   getAllExams,
   getExamDetails,
+  createExamContent,
+  deleteExamContent,
   updateExamDetails,
+  getAllExamContents,
+  getExamContentDetails,
+  updateExamContentDetails,
 } from '../api/exam';
 
 export const examSlice = createSlice({
@@ -16,6 +21,8 @@ export const examSlice = createSlice({
     error: {},
     exams: {},
     examDetails: {},
+    examContents: {},
+    examContentDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -113,6 +120,98 @@ export const examSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // ...................................
+    // exam contents
+    // all list
+    [getAllExamContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllExamContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.examContents = action.payload;
+      state.error = {};
+    },
+    [getAllExamContents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // create exam content
+    [createExamContent.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [createExamContent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.examContents;
+      const newExamContentList = jsonState?.examContents;
+
+      const modifiedExamContentList = {
+        ...jsonState,
+        examContents: Array.isArray(newExamContentList) ? [action.payload, ...newExamContentList] : [action.payload],
+      };
+      state.loading = false;
+      state.examContentDetails = action.payload;
+      state.examContents = modifiedExamContentList;
+      state.error = {};
+    },
+    [createExamContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+// single View exam content
+[getExamContentDetails.pending]: (state) => {
+  state.loading = true;
+},
+[getExamContentDetails.fulfilled]: (state, action) => {
+  state.loading = false;
+  state.examContentDetails = action.payload;
+  state.error = {};
+},
+[getExamContentDetails.rejected]: (state, action) => {
+  state.loading = false;
+  state.error = action.error;
+},
+// update exam content
+[updateExamContentDetails.pending]: (state) => {
+  state.loading = true;
+},
+
+[updateExamContentDetails.fulfilled]: (state, action) => {
+  const jsonState = covertToJSON(state)?.examContents;
+  const modifiedExamContentList = {
+    ...jsonState,
+    examContents: jsonState.examContents?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
+  };
+
+  state.loading = false;
+  // state.examContents = modifiedExamContentList;
+  state.examDetails = action.payload;
+  state.examContents = modifiedExamContentList;
+  state.error = {};
+},
+[updateExamContentDetails.rejected]: (state, action) => {
+  state.loading = false;
+  state.error = action.error;
+},
+// delete exam content
+[deleteExamContent.pending]: (state) => {
+  state.loading = true;
+},
+
+[deleteExamContent.fulfilled]: (state, action) => {
+  const jsonState = covertToJSON(state)?.examContents;
+  const modifiedExamContentList = {
+    ...jsonState,
+    examContents: jsonState.examContents?.filter((examContents) => examContents._id !== action.payload),
+  };
+  state.loading = false;
+  state.examContents = modifiedExamContentList;
+  state.error = {};
+},
+[deleteExamContent.rejected]: (state, action) => {
+  state.loading = false;
+  state.error = action.error;
+},
+
   },
 });
 
