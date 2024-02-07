@@ -24,7 +24,7 @@ export default function ExamTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  type,
+  type, 
   setType,
   setTypeLabel,
   setSelectedSchool,

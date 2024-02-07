@@ -39,6 +39,7 @@ export const studentSlice = createSlice({
       };
       state.loading = false;
       state.students = action.payload;
+      state.studentDetails = action.payload;
       state.students = modifiedStudentList;
       state.error = {};
     },
@@ -91,15 +92,13 @@ export const studentSlice = createSlice({
     [deleteStudent.pending]: (state) => {
       state.loading = true;
     },
-   
+
     [deleteStudent.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.students;
       console.log('JSON State :', jsonState);
       const modifiedStudentList = {
         ...jsonState,
-        students: jsonState.students?.filter(
-          (students) => students._id !== action.payload
-        ),
+        students: jsonState.students?.filter((students) => students._id !== action.payload),
       };
       state.loading = false;
       state.students = modifiedStudentList;

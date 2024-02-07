@@ -43,7 +43,6 @@ export default function CreateStudentDialog({ open, setOpen, isUpdate, setOpenSt
     name: Yup.string().required('Name is required'),
     phone: Yup.string(),
     email: Yup.string().email().required('Email is required'),
-    password: Yup.string(),
   });
 
   const defaultValues = useMemo(() => {
@@ -52,16 +51,14 @@ export default function CreateStudentDialog({ open, setOpen, isUpdate, setOpenSt
         name: isUpdate?.name || '',
         phone: isUpdate?.phone || '',
         email: isUpdate?.email || '',
-        password: isUpdate?.password || '',
       };
     }
     return {
       name: '',
       phone: '',
       email: '',
-      password: '',
     };
-  }, [isUpdate?._id, isUpdate?.name, isUpdate?.phone, isUpdate?.email, isUpdate?.password]);
+  }, [isUpdate?._id, isUpdate?.name, isUpdate?.phone, isUpdate?.email]);
   console.log(isUpdate);
 
   const methods = useForm({
@@ -138,9 +135,6 @@ export default function CreateStudentDialog({ open, setOpen, isUpdate, setOpenSt
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField required name="email" type="email" placeholder="Email" label="Email" />
-      </Stack>
-      <Stack spacing={1.5}>
-        <RHFTextField name="password" type="password" placeholder="Password" label="Password" />
       </Stack>
 
       <Stack sx={{ marginBottom: '1rem' }}>
