@@ -6,7 +6,6 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import AuthGuard from 'src/auth/guard/auth-guard';
 import DashboardLayout from 'src/layouts/dashboard';
 import AccountView from 'src/pages/Common/Auth/profile';
-import OnBoardingGuard from 'src/auth/guard/on-boarding-guard';
 import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
 import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
@@ -62,10 +61,9 @@ export default function Router() {
       children: [
         { element: <Navigate to="/dashboard/app" />, index: true },
         {
-          path: 'app', element:
-            <OnBoardingGuard>
-              {handleDashboardApp()}
-            </OnBoardingGuard>
+          path: 'app', element: handleDashboardApp()
+          // <OnBoardingGuard>
+          // </OnBoardingGuard>
 
         },
         { path: 'profile', element: <AccountView /> },

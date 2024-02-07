@@ -2,9 +2,10 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { getSchoolUserProfile } from './schoolUser';
 
 export const createSchoolCourse = createAsyncThunk(
   'school-course/create',
@@ -16,11 +17,15 @@ export const createSchoolCourse = createAsyncThunk(
         dispatch(
           activeSnack({ type: 'success', message: 'School-course Item created successfully' })
         );
-        dispatch(getSchoolUserProfile({ dispatch }));
+        const getSchoolUserProfile = await get('/school-user');
+        useSetEncryptLocalData('isOnBoarded', getSchoolUserProfile?.is_onboarded);
+
+        // if (getSchoolUserProfile?.is_onboarded) {
         navigate(paths.dashboard.root);
         return response;
+        // }
       }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      return '';
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
@@ -82,7 +87,7 @@ export const updateSchoolCourseDetails = createAsyncThunk(
           navigate();
         }
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item updated Successfully' })
+          activeSnack({ type: 'success', message: 'School course Item updated Successfully' })
         );
         return response;
       }
@@ -102,7 +107,7 @@ export const deleteSchoolCourse = createAsyncThunk(
       if (response) {
         handleCloseDeleteDialog();
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item deleted Successfully' })
+          activeSnack({ type: 'success', message: 'School course Item deleted Successfully' })
         );
         return response?._id;
       }
@@ -122,7 +127,7 @@ export const createCompletedContent = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
+          activeSnack({ type: 'success', message: 'School course Item created successfully' })
         );
         return response;
       }

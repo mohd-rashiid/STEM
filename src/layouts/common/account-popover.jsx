@@ -62,13 +62,13 @@ export default function AccountPopover({ changeTheme }) {
 
   const signOff = async () => {
     popover.onClose();
-    navigate(paths.auth.logout);
+    navigate(paths.public.landing);
     changeTheme('light');
   };
 
   const logout = () => {
     popover.onClose();
-    navigate(paths.auth.login);
+    navigate(paths.public.landing);
     sessionStorage.clear();
     changeTheme('light');
   };
@@ -134,7 +134,7 @@ export default function AccountPopover({ changeTheme }) {
               noWrap
               sx={{ textTransform: 'capitalize' }}
             >
-              {role}
+              {role.replace('_', ' ')}
             </Typography>
           )}
           {role === 'partner' && (

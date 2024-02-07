@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
+import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import { Container } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
+
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getDashboardData } from 'src/server/api/dashboard';
@@ -23,11 +28,13 @@ import DashboardContentSchool from 'src/sections/app/school/DashboardContentScho
 
 export default function DashboardSchoolApp() {
   const dispatch = useDispatch();
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   // const { role: currentRole } = useGetRoles();
+  // const location = useLocation();
+  const { data: isOnBoarded, isSuccess } = useGetEncryptLocalData('isOnBoarded');
 
-  const { dashLoading } = useSelector((state) => ({
+  const { dashLoading, schoolUserProfile } = useSelector((state) => ({
     loading: state.common.loading,
     dashLoading: state.dashboard.loading,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
@@ -40,15 +47,14 @@ export default function DashboardSchoolApp() {
     dispatch(getDashboardData(credentials));
   }, [dispatch, enqueueSnackbar]);
 
-  // useEffect(() => {
-  //   if (
-  //     schoolUserProfile?._id &&
-  //     currentRole === 'school_user' &&
-  //     !schoolUserProfile?.is_on_boarding
-  //   ) {
-  //     navigate(paths.dashboard.onBoarding);
-  //   }
-  // }, [currentRole, navigate, schoolUserProfile]);
+  console.log(schoolUserProfile?.is_onboarded);
+
+  console.log('data :', isOnBoarded); // never delete
+  useEffect(() => {
+    if (isSuccess && isOnBoarded === false && schoolUserProfile?.is_onboarded === false) {
+      navigate(paths.dashboard.onBoarding);
+    }
+  }, [isOnBoarded, isSuccess, navigate, schoolUserProfile]);
 
   const settings = useSettingsContext();
 

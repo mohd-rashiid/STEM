@@ -7,8 +7,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import { styled } from '@mui/styles';
 import Button from '@mui/material/Button';
-import { Stack, Container } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { Stack, Container, CircularProgress } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 import { getClasses } from 'src/server/api/Class';
@@ -32,15 +32,29 @@ export default function OnBoarding() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { labModel, schoolUserProfile, classes, schoolClassList, sessions, schoolDivision } =
-    useSelector((state) => ({
-      labModel: state.labModel.labModel,
-      schoolUserProfile: state.schoolUser.schoolUserProfile,
-      classes: state.class.classes,
-      schoolClassList: state.schoolClass.schoolClasses,
-      sessions: state.session.sessions,
-      schoolDivision: state.schoolDivision.schoolDivisions,
-    }));
+  const {
+    labModel,
+    schoolUserProfile,
+    classes,
+    schoolClassList,
+    sessions,
+    schoolDivision,
+    loading,
+    labLoading,
+    classLoading,
+    divisionLoading,
+  } = useSelector((state) => ({
+    labModel: state.labModel.labModel,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
+    classes: state.class.classes,
+    schoolClassList: state.schoolClass.schoolClasses,
+    sessions: state.session.sessions,
+    schoolDivision: state.schoolDivision.schoolDivisions,
+    loading: state.schoolCourse.loading,
+    labLoading: state.labModel.loading,
+    classLoading: state.schoolClass.loading,
+    divisionLoading: state.schoolDivision.loading,
+  }));
 
   const schoolId = schoolUserProfile?.school?._id;
   const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
@@ -254,11 +268,16 @@ export default function OnBoarding() {
                   }
                 >
                   Next
-                  <ChevronRightIcon />
+                  {loading || labLoading || classLoading || divisionLoading ? (
+                    <CircularProgress color="inherit" size={17} sx={{ ml: 1 }} />
+                  ) : (
+                    <ChevronRightIcon />
+                  )}
                 </CustomNextButton>
               )}
               {activeStep === 4 && (
                 <CustomNextButton type="submit" sx={{ mr: 1, pr: 2 }}>
+                  {loading ? <CircularProgress color="inherit" size={17} sx={{ mr: 1 }} /> : null}
                   Finish Setup
                 </CustomNextButton>
               )}
