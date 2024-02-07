@@ -32,6 +32,8 @@ import {
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
 
+import MessageModal from './MessageModal'; 
+
 CreateSupportMaterialDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -69,6 +71,10 @@ export default function CreateSupportMaterialDialog({
   const [selectedLabModel, setSelectedLabModel] = useState('');
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
 
+  const [message, setMessage] = useState('');
+  const handleCloseModal = () => {
+    setMessage('');
+  };
   const defaultLabModel = useMemo(
     () => ({
       label: isUpdate?.lab_model?.title || '',
@@ -256,7 +262,7 @@ export default function CreateSupportMaterialDialog({
       <Stack spacing={1.5}>
         <RHFTextField
           name="description"
-          type="Description"
+          type="text"
           placeholder="Description"
           label="Description"
         />
@@ -311,6 +317,7 @@ export default function CreateSupportMaterialDialog({
           </FormProvider>
         </DialogContent>
       </Dialog>
+      <MessageModal message={message} onClose={handleCloseModal} />
     </div>
   );
 }

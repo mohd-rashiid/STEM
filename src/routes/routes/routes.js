@@ -75,6 +75,8 @@ const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleVie
 
 const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
 const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
+const StudentPage = lazy(() => import('src/pages/Admin/student/Student'));
+
 const publicRoutes = [
   {
     element: (
@@ -318,6 +320,10 @@ const adminRoutes = [
     element: <ExamPage />,
   },
   { path: 'exam/:id', element: <ExamSingleViewPage /> },
+  {
+    path: 'students',
+    element: <StudentPage />,
+  },
 ];
 
 // partner

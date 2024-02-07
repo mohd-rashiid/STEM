@@ -68,7 +68,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
     answer: Yup.string(),
     priority: Yup.number(),
   });
-  console.log(chipData);
+  console.log(isUpdate);
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
@@ -94,9 +94,13 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
 
   useEffect(() => {
     if (isUpdate?._id) {
-      // setSelectedCourse(isUpdate?.course?._id);
+      setType(isUpdate?.answer);
+      setChipData(isUpdate?.multi_options);
+      setExamType(isUpdate?.content_type);
     } else {
-      // setSelectedCourse('');
+      setChipData([]);
+      setType('');
+      setExamType('');
       /* empty */
     }
   }, [isUpdate]);
@@ -136,10 +140,12 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
     const UpdateCredentials = {
       state: {
         ...data,
-
+        multi_options: chipData,
+        answer: type,
+        content_type: examType,
         exam: params?.id,
       },
-      ContentId: isUpdate?._id,
+      ExamContentId: isUpdate?._id,
       dispatch,
       handleClose,
       handleClear,
@@ -217,7 +223,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
               value={inputValue}
               onChange={handleInputChange}
               onKeyPress={handleInputKeyPress}
-              label="Enter text"
+              label="Multi Options"
               variant="outlined"
             />
           </Stack>
@@ -238,7 +244,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
           <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
-          <Select value={type} onChange={handleExamTypeChange}>
+          <Select value={examType} onChange={handleExamTypeChange}>
             {ExamTypeOptions.map((option) => (
               <MenuItem key={option.value} title={option?.label} value={option.value}>
                 {option?.label}

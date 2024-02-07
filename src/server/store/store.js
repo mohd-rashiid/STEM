@@ -27,6 +27,7 @@ import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
+import studentReducer from './student'
 
 export default configureStore({
   reducer: {
@@ -57,5 +58,6 @@ export default configureStore({
     settings: settingsReducer,
     supportMaterial: supportMaterialReducer,
     exam: examReducer,
+    student:studentReducer
   },
 });
