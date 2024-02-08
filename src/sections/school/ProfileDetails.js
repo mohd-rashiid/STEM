@@ -89,8 +89,8 @@ export default function ProfileDetails({ info }) {
           <Typography fontSize={15} fontWeight={600} component="div">
             {info?.school?.lab_model?.title}
           </Typography>
-          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" width="75%">
-            {info?.school?.lab_model?.description}
+          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" >
+            {info?.school?.lab_model?.description?.slice(0,200)} {info?.school?.lab_model?.description?.length > 200 && '.....'}
           </Typography>
         </CardContent>
       </Card>

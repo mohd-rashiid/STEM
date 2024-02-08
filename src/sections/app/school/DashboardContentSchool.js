@@ -77,14 +77,14 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${dashboardData?.totalOnGoingSchoolCoursesCount ?? 0} ${
-        dashboardData?.totalOnGoingSchoolCoursesCount === 1 ? 'Class' : 'Classes'
+      title: `${dashboardData?.totalIsCourseOngoingSchoolClass ?? 0} ${
+        dashboardData?.totalIsCourseOngoingSchoolClass === 1 ? 'Class' : 'Classes'
       } not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${dashboardData?.totalCompletedSchoolCoursesCount ?? 0} ${
-        dashboardData?.totalCompletedSchoolCoursesCount === 1 ? 'Class' : 'Classes'
+      title: `${dashboardData?.totalIsCourseCompletedSchoolClass ?? 0} ${
+        dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
       } completed course succesfully!`,
     },
     {
@@ -107,14 +107,14 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
-      <Grid xs={6}>
+      <Grid xs={12} sm={12} md={6}>
         <Stack direction={{ xs: 'column', md: 'row' }} sx={{ mb: 2, display: 'flex', gap: '1rem' }}>
           <SchoolDashboardCard post={schoolUserProfile} />
         </Stack>
         <AboutSchool title="About School" data={aboutSchoolData} />
       </Grid>
 
-      <Grid md={6} xs={6}>
+      <Grid md={6} xs={12} sm={12}>
         <CourseStatistics
           title="Course Statistics"
           chart={{
@@ -127,7 +127,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         />
       </Grid>
       {classAndDivisionData?.map((item) => (
-        <Grid md={6} xs={6}>
+        <Grid md={6} xs={12}>
           <ClassAndDivision title={item?.title} total={item?.count} icon={item?.img} />
         </Grid>
       ))}
@@ -146,7 +146,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item md={4} xs={4}>
+      <Grid item md={4} xs={12}>
         <AlertCenter title="Alert Center" list={list} sx={{ minHeight: '450px' }} />
       </Grid>
     </Grid>

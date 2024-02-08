@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Container, CardMedia, Typography } from '@mui/material';
 
+import useResponsive from 'src/hooks/useResponsive';
+
 import { getAllContents } from 'src/server/api/content';
 import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
@@ -18,6 +20,7 @@ import SessionsList from 'src/sections/schoolCourse/sessionsList';
 export default function CourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
+  const isWeb = useResponsive('up','sm')
 
   const { schoolCourseDetails, contents } = useSelector((state) => ({
     schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
@@ -72,6 +75,7 @@ export default function CourseSingleView({ minimal }) {
             }}
           />
         )} */}
+        {isWeb ? (
         <Box display="flex" justifyContent="space-between" mt="14px">
           <Box>
             <Typography fontSize={24} fontWeight={700}>
@@ -98,6 +102,36 @@ export default function CourseSingleView({ minimal }) {
               />
             )}
         </Box>
+        ) : (
+          <Box mt="14px">
+            <Box>
+          {schoolCourseDetails &&
+            schoolCourseDetails?.course &&
+            schoolCourseDetails?.course?.images &&
+            schoolCourseDetails?.course?.images[0] && (
+              <CardMedia
+                component="img"
+                src={schoolCourseDetails?.course?.images[0]?.url}
+                sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
+              />
+            )}
+            </Box>
+          <Box mt={2}>
+          <Typography fontSize={24} fontWeight={700}>
+            {schoolCourseDetails?.title}
+          </Typography>
+          <Label variant="soft" color="success">
+            {schoolCourseDetails?.completion_percentage}% Completed
+          </Label>
+          <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+            {contents?.total} Sessions{' '}
+          </Typography>
+          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+            {schoolCourseDetails?.description}
+          </Typography>
+        </Box>
+        </Box>
+        )}
         <SessionsList sessionData={contents} schoolCourseData={schoolCourseDetails} />
       </Container>
     </>

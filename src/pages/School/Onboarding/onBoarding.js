@@ -11,6 +11,8 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { Stack, Container, CircularProgress } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
+import useResponsive from 'src/hooks/useResponsive';
+
 import { getClasses } from 'src/server/api/Class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
@@ -31,6 +33,7 @@ const steps = ['Lab Model ', 'Session', 'Classes', 'Division', 'Finish'];
 export default function OnBoarding() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const isMobile = useResponsive('down', 'md');
 
   const {
     labModel,
@@ -211,7 +214,7 @@ export default function OnBoarding() {
     color: 'white',
     borderRadius: '50px',
     paddingLeft: '20px',
-    marginBottom: '50px',
+    // marginBottom: '50px',
     '&:hover': {
       background: '#00A76F',
       color: 'white',
@@ -247,33 +250,55 @@ export default function OnBoarding() {
           <OnBoardingStepper activeStep={activeStep} steps={steps} />
           <Stack>
             <OnBoardingContent onBoardingData={onBoardingData} />
-            <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+            <Box
+              justifyContent={activeStep === 0 ? 'end' : 'space-between'}
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                pt: 2,
+                position: isMobile && 'fixed',
+                bottom: isMobile && '0px',
+                right: isMobile && '0px',
+                // width: isMobile && '100%',
+                backgroundColor: isMobile && '#f3f3f3',
+                left: isMobile && '0px',
+                paddingBottom:isMobile && '30px',
+                paddingTop:isMobile && '30px',
+                paddingRight:'20px',
+                paddingLeft:'20px',
+                alignItems:isMobile && 'center'
+              }}
+            >
               {activeStep !== 0 && (
-                <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
-                  <KeyboardArrowLeftIcon fontSize="medium" />
-                  Previous
-                </Button>
+                <Stack>
+                  <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
+                    <KeyboardArrowLeftIcon fontSize="medium" />
+                    Previous
+                  </Button>
+                </Stack>
               )}
-              <Box sx={{ flex: '1 1 auto' }} />
+              {/* <Box sx={{ flex: '1 1 auto' }} /> */}
               {activeStep !== 4 && (
-                <CustomNextButton
-                  className="next-button"
-                  onClick={handleNextButton}
-                  disabled={
-                    (activeStep === 0 && !selectedLabModel?.id) ||
-                    (activeStep === 1 && !selectedSession?.id) ||
-                    (activeStep === 2 && selectedClasses?.length <= 0) ||
-                    (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
-                    activeStep === 4
-                  }
-                >
-                  Next
-                  {loading || labLoading || classLoading || divisionLoading ? (
-                    <CircularProgress color="inherit" size={17} sx={{ ml: 1 }} />
-                  ) : (
-                    <ChevronRightIcon />
-                  )}
-                </CustomNextButton>
+                <Stack>
+                  <CustomNextButton
+                    className="next-button"
+                    onClick={handleNextButton}
+                    disabled={
+                      (activeStep === 0 && !selectedLabModel?.id) ||
+                      (activeStep === 1 && !selectedSession?.id) ||
+                      (activeStep === 2 && selectedClasses?.length <= 0) ||
+                      (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
+                      activeStep === 4
+                    }
+                  >
+                    Next
+                    {loading || labLoading || classLoading || divisionLoading ? (
+                      <CircularProgress color="inherit" size={17} sx={{ ml: 1 }} />
+                    ) : (
+                      <ChevronRightIcon />
+                    )}
+                  </CustomNextButton>
+                </Stack>
               )}
               {activeStep === 4 && (
                 <CustomNextButton type="submit" sx={{ mr: 1, pr: 2 }}>

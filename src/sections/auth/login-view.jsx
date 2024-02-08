@@ -142,7 +142,7 @@ export default function LoginView({ role }) {
       >
         Don’t have an account? &nbsp;
         <Link
-          href={`${paths.auth.partner_registration}`}
+          href={`${role === 'partner' ? paths.auth.partner_registration : paths.auth.school_registration}`}
           variant="body2"
           underline="always"
           sx={{
