@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
@@ -30,11 +29,18 @@ export default function EarningTableRow({
   page,
   rowsPerPage,
 }) {
-  const { commission_percentage, partner_type, total_price, createdAt, status, commission_amount, partner
+  const {
+    commission_percentage,
+    partner_type,
+    total_price,
+    createdAt,
+    status,
+    commission_amount,
+    partner,
   } = row;
   const currency = CurrencySwitch();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
-  console.log(partnerType)
+  console.log(partnerType);
   return (
     <>
       {loading ? (
@@ -45,24 +51,24 @@ export default function EarningTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
-          </TableCell> 
+          </TableCell>
           <TableCell>
             <ListItemText
               primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
               // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            // secondaryTypographyProps={{
-            //   mt: 0.5,
-            //   component: 'span',
-            //   typography: 'caption',
-            // }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
 
@@ -82,30 +88,29 @@ export default function EarningTableRow({
               }
               // secondary={`${commission_percentage}%`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            // secondaryTypographyProps={{
-            //   mt: 0.5,
-            //   component: 'span',
-            //   typography: 'caption',
-            // }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
-        { ( (partnerType === 'country_head') &&
-        <>
-    
-          <TableCell align="left">
-            <Link to={paths.dashboard.partner_view(partner?._id)}>
-              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner?.name}
-              </Typography>
-            </Link>
-          </TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {partner_type || '---'}
-            </Typography>
-          </TableCell>
-          </>
-           ) }
+          {partnerType === 'country_head' && (
+            <>
+              <TableCell align="left">
+                <Link to={paths.dashboard.partner_view(partner?._id)}>
+                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                    {partner?.name}
+                  </Typography>
+                </Link>
+              </TableCell>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner_type || '---'}
+                </Typography>
+              </TableCell>
+            </>
+          )}
           <TableCell>
             <Label
               variant="soft"

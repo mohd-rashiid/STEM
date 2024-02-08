@@ -189,13 +189,13 @@ export default function PartnerPage() {
     },
     {
       value: 'franchise',
-      label: 'Franchise',
+      label: 'Learning Center',
       color: 'success',
       count: 0,
     },
     {
       value: 'country_head',
-      label: 'Country Head',
+      label: 'Partner',
       color: 'error',
       count: 0,
     },

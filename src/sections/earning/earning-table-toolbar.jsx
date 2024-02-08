@@ -27,18 +27,17 @@ export default function EarningsTableToolbar({
   setSelectedPartnerType,
   setSelectedPartner,
   // dateFilter,
-  dateFilter = { sate: { from: null, to: null }, setSate: () => { } },
+  dateFilter = { state: { from: null, to: null }, setSate: () => {} },
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
   const { data: userType } = useGetEncryptLocalData('partnerType');
 
-
   const { partnerType, partnersList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
     partnersList: state.partner.partner,
   }));
-  const { sate, setSate } = dateFilter;
+  const { state, setSate } = dateFilter;
 
   // partner type
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
@@ -57,7 +56,6 @@ export default function EarningsTableToolbar({
   };
   useEffect(() => {
     if (userType === 'country_head') {
-
       const credentials = {
         page: '',
         search: partnerTypeSearchText,
@@ -68,7 +66,6 @@ export default function EarningsTableToolbar({
       dispatch(getAllPartnerType(credentials));
     }
   }, [dispatch, partnerTypeSearchText, userType]);
-
 
   // partner
   const [partnerSearchText, setPartnerSearchText] = useState('');
@@ -89,15 +86,14 @@ export default function EarningsTableToolbar({
 
   useEffect(() => {
     if (userType === 'country_head') {
-
       const credentials = {
         page: '',
         search: partnerSearchText,
         dispatch,
-        limit: "",
-        type: "",
-        partner_type: "",
-        country: "",
+        limit: '',
+        type: '',
+        partner_type: '',
+        country: '',
       };
       dispatch(getAllPartner(credentials));
     }
@@ -118,66 +114,66 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-
-        {userType === 'country_head' && <Stack flexDirection="row">
-          <Stack lg={3} sx={{ mr: 2 }}>
-            <Autocomplete
-              id="partner-select-demo"
-              sx={{ width: 200 }}
-              options={optionPartner}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handlePartnerAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Partner"
-                  onChange={handleEntersPartner}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
+        {userType === 'country_head' && (
+          <Stack flexDirection="row">
+            <Stack lg={3} sx={{ mr: 2 }}>
+              <Autocomplete
+                id="partner-select-demo"
+                sx={{ width: 200 }}
+                options={optionPartner}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handlePartnerAutocompleteChange}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Partner"
+                    onChange={handleEntersPartner}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+            <Stack lg={3}>
+              <Autocomplete
+                id="partnerType-select-demo"
+                sx={{ width: 200 }}
+                options={optionPartnerType}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChange}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Partner Type"
+                    onChange={handleTextFieldChange}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
           </Stack>
-          <Stack lg={3}>
-            <Autocomplete
-              id="partnerType-select-demo"
-              sx={{ width: 200 }}
-              options={optionPartnerType}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Partner Type"
-                  onChange={handleTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
-        </Stack>}
-
+        )}
 
         <Stack flexDirection="row" lg={4}>
           <TextField
@@ -187,10 +183,11 @@ export default function EarningsTableToolbar({
             size="small"
             type="date"
             variant="filled"
+            inputProps={{ maxLength: 4 }}
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
-                ...sate,
+                ...state,
                 from: e.target.value,
               })
             }
@@ -205,7 +202,7 @@ export default function EarningsTableToolbar({
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
-                ...sate,
+                ...state,
                 to: e.target.value,
               })
             }

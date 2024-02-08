@@ -13,13 +13,14 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Box, Checkbox, TextField, Autocomplete } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { registerSchool } from 'src/server/api/school';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import { registerSchool, CheckPartnerCode } from 'src/server/api/school';
 
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -30,17 +31,23 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
-  const location = useLocation()
-  const partnerCode = location?.search?.split('?ref_id=')[1]
+  const location = useLocation();
+  const partnerCode = location?.search?.split('?ref_id=')[1];
+  // console.log(location);
+  // console.log(partnerCode);
+  const { loading, countryList, districtList, stateList, partnerCodesCheck } = useSelector(
+    (state) => ({
+      loading: state.partner.loading,
+      countryList: state.country.country,
+      labModelList: state.labModel.labModel,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      partnerCodesCheck: state.school.checkPartnerCodes,
+    })
+  );
+  // console.log(partnerCodesCheck);
 
-  const { loading, countryList, districtList, stateList } = useSelector((state) => ({
-    loading: state.partner.loading,
-    countryList: state.country.country,
-    labModelList: state.labModel.labModel,
-    stateList: state.address.state,
-    districtList: state.address.district,
-  }));
-  console.log(stateList);
+  const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [searchValue, setSearchValue] = useState('');
@@ -55,6 +62,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string(),
+    partner_code: Yup.string(),
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
       address_line1: Yup.string(),
@@ -69,6 +77,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const defaultValues = useMemo(
     () => ({
       name: '',
+      partner_code: '',
       phone: '',
       email: '',
       address: {
@@ -98,7 +107,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
-        partner_code: partnerCode || null,
+        partner_code:partnerCode|| partnerCodeCheck,
         address: {
           ...data?.address,
           country: selectedCountry,
@@ -112,6 +121,26 @@ export default function SchoolRegistrationForm({ openDialog }) {
     };
     dispatch(registerSchool(credentials));
   });
+  const handlePartnerCodeChange = (event) => {
+    const { value } = event.target;
+    console.log('Partner Code Value:', value);
+    setPartnerCodeCheck(value); // Update the partner code state
+  };
+
+  useEffect(() => {
+    if (partnerCode) {
+      setPartnerCodeCheck(partnerCode);
+    }
+  }, [partnerCode]);
+
+  useEffect(() => {
+    // Check if partnerCodeCheck state exists and is not undefined
+    if (partnerCodeCheck) {
+      // Dispatch the action to check the partner code
+      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeCheck } }));
+    }
+  }, [dispatch, partnerCodeCheck]);
+
   console.log('Selected Lab Model:', selectedCountry);
   console.log('search Lab Model:', searchValue);
   const optionCountry = [
@@ -201,7 +230,41 @@ export default function SchoolRegistrationForm({ openDialog }) {
         <Stack spacing={1.5}>
           <RHFTextField required name="name" placeholder="School Name" label="School Name" />
         </Stack>
-
+        <Stack>
+          <RHFTextField
+            name="partner_code"
+            placeholder="Partner Code"
+            label="Partner Code"
+            onChange={handlePartnerCodeChange}
+            value={partnerCodeCheck}
+            // onChange={(e) => {
+            //   setPartnerCode(e.target.value);
+            //   dispatch(checkProductName(e.target.value));
+            // }}
+          />
+          {partnerCodeCheck && (
+            <>
+              {partnerCodesCheck?.is_verify === false && (
+                <Typography sx={{ color: 'error.main', fontSize: '10px', fontWeight: '600' }}>
+                  Not Valid{' '}
+                </Typography>
+              )}
+              {partnerCodesCheck?.is_verify === true && (
+                <Typography
+                  sx={{
+                    color: 'success.main',
+                    fontSize: '10px',
+                    fontWeight: '600',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  Verified <CheckCircleIcon sx={{ fontSize: '14px', marginLeft: '4px' }} />
+                </Typography>
+              )}
+            </>
+          )}
+        </Stack>
         <Stack>
           <Typography variant="subtitle2" fontWeight="600">
             School Address

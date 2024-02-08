@@ -412,11 +412,11 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                             className="custom-select-ui-child"
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
-                            <MenuItem value="franchise">Franchise</MenuItem>
+                            <MenuItem value="franchise">Learning Center</MenuItem>
                             {role === 'admin' && (
-                              <MenuItem value="country_head">Country Head</MenuItem>
+                              <MenuItem value="country_head">Partner</MenuItem>
                             )}
-                            <MenuItem value="sub_head">Sub Head</MenuItem>
+                            <MenuItem value="sub_head">Sub Partner</MenuItem>
                           </Select>
                         )}
                       />

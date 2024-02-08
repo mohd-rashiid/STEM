@@ -112,6 +112,7 @@ export default function PartneredCommission() {
   // if (!userType === 'country_head') {
   //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
   // }
+  console.log(table.rowsPerPage)
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -377,12 +378,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

@@ -44,8 +44,6 @@ import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-
-
 // ----------------------------------------------------------------------
 
 export default function EarningListView({ minimal, partnerId }) {
@@ -62,9 +60,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const { loading, earningList } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-   
   }));
-
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -75,12 +71,13 @@ export default function EarningListView({ minimal, partnerId }) {
   ];
 
   if (partnerType === 'country_head') {
-    TABLE_HEAD.splice(4, 0,
+    TABLE_HEAD.splice(
+      4,
+      0,
       { id: 'partner_name', label: 'Partner' },
-      { id: 'partner_type', label: 'Partner Type' },
-    )
+      { id: 'partner_type', label: 'Partner Type' }
+    );
   }
-
 
   const [selectedPartner, setSelectedPartner] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState();
@@ -94,13 +91,12 @@ export default function EarningListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
 
-
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       sort,
       date: sortDate,
-      search: searchText || '',
+      // search: searchText || '',
       limit: table.rowsPerPage,
       partner: selectedPartner?.value || partnerId,
       partner_type: selectedPartnerType?.value,
@@ -111,7 +107,18 @@ export default function EarningListView({ minimal, partnerId }) {
     } else {
       dispatch(getAllEarning(credentials));
     }
-  }, [dispatch, partnerId, partnerType, searchText, selectedPartner, selectedPartnerType?.value, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    partnerId,
+    partnerType,
+    searchText,
+    selectedPartner,
+    selectedPartnerType?.value,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -257,8 +264,9 @@ export default function EarningListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0
-                } `}
+              label={`Total Amount of ${sort} earnings : ₹ ${
+                earningList?.totalEarningsAmount || 0
+              } `}
             />
           </Stack>
 
@@ -267,7 +275,7 @@ export default function EarningListView({ minimal, partnerId }) {
             isSearchAvailable
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+            dateFilter={{ state: sortDate, setSate: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
           />
@@ -342,12 +350,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -365,7 +373,6 @@ export default function EarningListView({ minimal, partnerId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
-
                     />
                   ))}
                 </TableBody>
