@@ -21,9 +21,16 @@ CreateStudentDialog.propTypes = {
   setOpen: PropTypes.func,
   setOpenStudentId: PropTypes.func,
   isUpdate: PropTypes.object,
+  setOpenStudentSuccessDialog: PropTypes.any,
 };
 
-export default function CreateStudentDialog({ open, setOpen, isUpdate, setOpenStudentId }) {
+export default function CreateStudentDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setOpenStudentId,
+  setOpenStudentSuccessDialog,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   // const { role } = useGetRoles();
@@ -84,7 +91,7 @@ export default function CreateStudentDialog({ open, setOpen, isUpdate, setOpenSt
 
     const CreateCredentials = {
       state: modifiedData,
-
+      setOpenStudentSuccessDialog,
       dispatch,
       handleClose,
       handleClear,

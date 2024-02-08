@@ -40,6 +40,7 @@ import StudentTableRow from 'src/sections/student/student-table-row';
 import CreateStudetnDialog from 'src/sections/student/studentCreate';
 import StudentTableToolbar from 'src/sections/student/student-table-toolbar';
 import StudentFiltersResult from 'src/sections/student/student-filters-result';
+import StudentSuccessDialog from 'src/sections/student/student-success-dialog';
 
 // ----------------------------------------------------------------------
 
@@ -77,6 +78,7 @@ export default function Student() {
   //   selectedServices,
   // };
   const [openCreateStudentDialog, setOpenCreateStudentDialog] = useState(false);
+  const [openStudentSuccessDialog, setOpenStudentSuccessDialog] = useState(false);
   const [openStudentId, setOpenStudentId] = useState({});
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
@@ -182,6 +184,15 @@ export default function Student() {
           setOpenStudentId={setOpenStudentId}
           setOpen={setOpenCreateStudentDialog}
           open={openCreateStudentDialog}
+          setOpenStudentSuccessDialog={setOpenStudentSuccessDialog}
+        />
+      )}
+      {openStudentSuccessDialog && (
+        <StudentSuccessDialog
+          // isUpdate={openStudentId}
+          // setOpenStudentId={setOpenStudentId}
+          setOpen={setOpenStudentSuccessDialog}
+          open={openStudentSuccessDialog}
         />
       )}
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>

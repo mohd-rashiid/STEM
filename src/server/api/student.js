@@ -7,15 +7,17 @@ import { activeSnack } from '../store/common';
 
 export const createStudent = createAsyncThunk(
   'student/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, setOpenStudentSuccessDialog, dispatch, handleClose, handleClear }) => {
     try {
       const URL = `/student/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
         handleClear();
-        dispatch(activeSnack({ type: 'success', message: 'Student created Successfully' }));
-      
+        // dispatch(activeSnack({ type: 'success', message: 'Student created Successfully' }));
+        activeSnack({ type: 'success', message: 'Student created Successfully' });
+        dispatch(setOpenStudentSuccessDialog());
+
         dispatch(
           getAllStudents({
             page: 1,
