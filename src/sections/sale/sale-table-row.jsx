@@ -5,7 +5,6 @@ import { useDispatch } from 'react-redux';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
@@ -84,9 +83,9 @@ export default function SaleTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography
               sx={{ textTransform: 'capitalize', marginLeft: '5px', cursor: 'pointer' }}

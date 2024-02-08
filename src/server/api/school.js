@@ -22,6 +22,25 @@ export const registerSchool = createAsyncThunk(
     }
   }
 );
+export const CheckPartnerCode = createAsyncThunk(
+  'partnerCode/check',
+  async ({ state }) => {
+    try {
+      const URL = `/partner-code/verify`;
+      const response = await post(URL, state);
+      if (response) {
+        return response;
+      }
+      // Handle the case where response is falsy
+      // For example, return null or throw an error
+      // return null;
+      throw new Error('Response is falsy');
+    } catch (error) {
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 
 export const createSchool = createAsyncThunk(
   'school/create',

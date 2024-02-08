@@ -78,7 +78,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       //   label: '',
       // },
       country: '',
-      // partner_code: '',
+
       address: {
         address_line1: '',
         address_line2: '',
@@ -121,8 +121,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
 
   const PARTNER_TYPE_OPTIONS = [
     { value: 'affiliate', label: 'Affiliate' },
-    { value: 'franchise', label: 'Franchise' },
-    { value: 'country_head', label: 'Country Head' },
+    { value: 'franchise', label: 'Learning Center' },
+    { value: 'country_head', label: 'Partner' },
   ];
 
   const optionCountry = [

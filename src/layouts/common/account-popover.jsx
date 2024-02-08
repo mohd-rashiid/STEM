@@ -25,25 +25,6 @@ import TextTruncate from 'src/components/Typography/TextTruncate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
-const OPTIONS = [
-  {
-    label: 'Home',
-    linkTo: paths.dashboard.root,
-  },
-  {
-    label: 'Profile',
-    linkTo: `${paths.dashboard.profile}#general`,
-  },
-  {
-    label: 'Change Role',
-    linkTo: `${paths.dashboard.profile}#security`,
-  },
-  // {
-  //   label: 'Settings',
-  //   linkTo: `${paths.dashboard.profile}#security`,
-  // },
-];
-
 // ----------------------------------------------------------------------
 
 export default function AccountPopover({ changeTheme }) {
@@ -52,13 +33,40 @@ export default function AccountPopover({ changeTheme }) {
   const mdUp = useResponsive('up', 'md');
 
   const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account, partnerProfile } = useSelector((state) => ({
+  const { account, partnerProfile, user } = useSelector((state) => ({
     account: state.auth.user,
     partnerProfile: state.partner.profile,
+    user: state.auth.user,
   }));
 
   const { role } = useGetRoles();
   const popover = usePopover();
+  const OPTIONS = [
+    {
+      label: 'Home',
+      linkTo: paths.dashboard.root,
+    },
+    {
+      label: 'Profile',
+      linkTo: `${paths.dashboard.profile}#general`,
+    },
+    ...(user && user.user_roles && user.user_roles.length > 1
+      ? [
+          {
+            label: 'Change Role',
+            linkTo: `${paths.dashboard.profile}#security`,
+          },
+        ]
+      : []),
+    // {
+    //   label: 'Change Role',
+    //   linkTo: `${paths.dashboard.profile}#security`,
+    // },
+    // {
+    //   label: 'Settings',
+    //   linkTo: `${paths.dashboard.profile}#security`,
+    // },
+  ];
 
   const signOff = async () => {
     popover.onClose();
@@ -77,7 +85,7 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
-
+  console.log(account);
   return (
     <>
       <IconButton

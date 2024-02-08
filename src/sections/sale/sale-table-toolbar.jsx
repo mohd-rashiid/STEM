@@ -39,7 +39,7 @@ export default function SalesTableToolbar({
     partnersList: state.partner.partner,
 
   }));
-  const { sate, setSate } = dateFilter;
+  const { state, setSate } = dateFilter;
 
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
@@ -149,7 +149,7 @@ export default function SalesTableToolbar({
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
-                ...sate,
+                ...state,
                 from: e.target.value,
               })
             }
@@ -164,7 +164,7 @@ export default function SalesTableToolbar({
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
               setSate({
-                ...sate,
+                ...state,
                 to: e.target.value,
               })
             }

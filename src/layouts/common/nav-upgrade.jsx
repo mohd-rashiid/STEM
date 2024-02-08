@@ -1,9 +1,17 @@
+import { useSelector } from 'react-redux';
+
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 // ----------------------------------------------------------------------
 
 export default function NavUpgrade() {
+  const { partnerProfile, user } = useSelector((state) => ({
+    partnerProfile: state.partner.profile,
+    user: state.auth.user,
+  }));
+  // console.log(partnerProfile?.partner_code);
+  // console.log(partnerProfile);
   return (
     <Stack
       sx={{
@@ -49,6 +57,10 @@ export default function NavUpgrade() {
               osperb
             </Typography>
           </Stack> */}
+          {user && user.user_roles && user.user_roles.includes('partner') && (
+            <Typography sx={{ color: '#ff9800' }}>{partnerProfile?.partner_code}</Typography>
+          )}
+
           <Typography variant="body2" noWrap sx={{ color: 'text.disabled' }}>
             version 1.3.1
           </Typography>

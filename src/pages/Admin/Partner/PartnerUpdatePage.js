@@ -772,8 +772,8 @@ export default function PartnerDetailsPage() {
                         sx={{ width: '100%' }}
                       >
                         <MenuItem value="affiliate">Affiliate</MenuItem>
-                        <MenuItem value="franchise">Franchise</MenuItem>
-                        <MenuItem value="country_head">Country Head</MenuItem>
+                        <MenuItem value="franchise">Learning Center</MenuItem>
+                        <MenuItem value="country_head">Partner</MenuItem>
                       </Select>
                     )}
                   />

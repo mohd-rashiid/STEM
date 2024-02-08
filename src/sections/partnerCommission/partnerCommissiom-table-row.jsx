@@ -4,7 +4,6 @@ import { useDispatch } from 'react-redux';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -36,15 +35,8 @@ export default function PartnerCommissionTableRow({
   page,
   rowsPerPage,
 }) {
-  const {
-    country,
-    partner_type,
-    hierarchy_commission,
-    direct_commission,
-    _id,
-    type,
-    priority
-  } = row;
+  const { country, partner_type, hierarchy_commission, direct_commission, _id, type, priority } =
+    row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -100,9 +92,9 @@ export default function PartnerCommissionTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {/* {index + 1}    */}
@@ -158,14 +150,8 @@ export default function PartnerCommissionTableRow({
 
           {role === 'partner' && (
             <TableCell align="left">
-
               <Stack direction="row" alignItems="center" justifyContent="end">
-                <IconButton
-                  size="large"
-                  color="inherit"
-                  onClick={() => handleEditClick(row)}
-
-                >
+                <IconButton size="large" color="inherit" onClick={() => handleEditClick(row)}>
                   <Iconify icon="eva:edit-fill" />
                 </IconButton>
                 <IconButton
@@ -181,7 +167,6 @@ export default function PartnerCommissionTableRow({
               </Stack>
             </TableCell>
           )}
-
 
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
@@ -199,8 +184,7 @@ export default function PartnerCommissionTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem
-        >
+        <MenuItem>
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>
@@ -230,11 +214,7 @@ export default function PartnerCommissionTableRow({
         title="Delete"
         content={`Are you sure want to delete '${type}' ?`}
         action={
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => handleDeleteConfirmClick(_id)}
-          >
+          <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
             Delete
           </Button>
         }
