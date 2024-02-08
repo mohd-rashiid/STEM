@@ -14,12 +14,9 @@ export const createSchoolCourse = createAsyncThunk(
       const URL = `/school-course/admin/new`;
       const response = await post(URL);
       if (response) {
-        dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'OnBoarding Completed successfully!!' }));
         const getSchoolUserProfile = await get('/school-user');
         useSetEncryptLocalData('isOnBoarded', getSchoolUserProfile?.is_onboarded);
-
         // if (getSchoolUserProfile?.is_onboarded) {
         navigate(paths.dashboard.root);
         return response;

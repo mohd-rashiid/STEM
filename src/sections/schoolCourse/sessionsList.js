@@ -45,10 +45,10 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">
             <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
-              <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+              <Box display='flex' justifyContent="space-between" mx="24px" mt="24px">
                 <Link
                   to={paths?.dashboard?.session_view(item?._id)}
-                  style={{ textDecoration: 'none', color: '#212B36' }}
+                  style={{ textDecoration: 'none', color: '#212B36', width:'70%' }}
                 >
                   <Stack>
                     <Typography
