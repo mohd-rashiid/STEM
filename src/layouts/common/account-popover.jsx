@@ -62,7 +62,7 @@ export default function AccountPopover({ changeTheme }) {
 
   const signOff = async () => {
     popover.onClose();
-    navigate(paths.public.landing);
+    navigate(paths.auth.logout);
     changeTheme('light');
   };
 
