@@ -7,8 +7,8 @@ import {
   deleteSchool,
   registerSchool,
   getSchoolDetails,
-  updateSchoolDetails,
   CheckPartnerCode,
+  updateSchoolDetails,
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -18,7 +18,7 @@ export const schoolSlice = createSlice({
     error: {},
     // sale
     school: {},
-    checkPartnerCodes:{},
+    checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
   },
