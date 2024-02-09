@@ -77,28 +77,43 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${dashboardData?.totalIsCourseOngoingSchoolClass ?? 0} ${
-        dashboardData?.totalIsCourseOngoingSchoolClass === 1 ? 'Class' : 'Classes'
+      title: `${
+        dashboardData?.totalIsCourseOngoingSchoolClass !== 0 &&
+        dashboardData?.totalIsCourseOngoingSchoolClass
+      } ${
+        dashboardData?.totalIsCourseOngoingSchoolClass !== 0 &&
+        dashboardData?.totalIsCourseOngoingSchoolClass === 1
+          ? 'Class'
+          : 'Classes'
       } not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${dashboardData?.totalIsCourseCompletedSchoolClass ?? 0} ${
-        dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
+      title: `${
+        dashboardData?.totalIsCourseCompletedSchoolClass !== 0 &&
+        dashboardData?.totalIsCourseCompletedSchoolClass
+      } ${
+        dashboardData?.totalIsCourseCompletedSchoolClass !== 0 &&
+        dashboardData?.totalIsCourseCompletedSchoolClass === 1
+          ? 'Class'
+          : 'Classes'
       } completed course succesfully!`,
+      // title: `${dashboardData?.totalIsCourseCompletedSchoolClass ?? 0} ${
+      //   dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
+      // } completed course succesfully!`,
     },
-    {
-      type: 'exam',
-      title: `2 Exams pending`,
-    },
-    {
-      type: 'test',
-      title: `Do it right now bruh`,
-    },
-    {
-      type: 'new',
-      title: `Do it right now bruh`,
-    },
+    // {
+    //   type: 'exam',
+    //   title: `2 Exams pending`,
+    // },
+    // {
+    //   type: 'test',
+    //   title: `Do it right now bruh`,
+    // },
+    // {
+    //   type: 'new',
+    //   title: `Do it right now bruh`,
+    // },
   ];
 
   useEffect(() => {
