@@ -8,8 +8,8 @@ export const getAllCourses = createAsyncThunk(
   async ({ page, limit, search, school, sort, dispatch }) => {
     try {
       const response = await get(
-        `/course/all?page=${page && page}&search=${search && search}&limit=${limit && limit}&sort=${
-          sort && sort
+        `/course/all?page=${page ?? 1}&search=${search ?? ""}&limit=${limit ?? 10}&sort=${
+          sort ||''
         }&school=${school || ''}`
       );
       return response;
