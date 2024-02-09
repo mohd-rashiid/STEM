@@ -63,7 +63,8 @@ export default function PartneredSchools() {
   }));
 
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
-
+  const identifier = 'partnerSchool';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -103,13 +104,21 @@ export default function PartneredSchools() {
       page: table.page + 1,
       search: searchText || '',
       date: sortDate,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: '',
       lab_model: selectedLabModel?.value,
       dispatch,
     };
     dispatch(getAllPartnerSchool(credentials));
-  }, [dispatch, searchText, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    sortDate,
+    selectedLabModel,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(partnerSchoolList?.schools);
@@ -352,11 +361,12 @@ export default function PartneredSchools() {
           <TablePaginationCustom
             count={totalPage || 0}
             page={table.page}
-            rowsPerPage={table.rowsPerPage}
+            rowsPerPage={storedRowsPerPage ||table.rowsPerPage}
             onPageChange={table.onChangePage}
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>
