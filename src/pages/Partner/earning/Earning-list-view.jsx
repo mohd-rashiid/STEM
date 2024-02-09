@@ -125,7 +125,7 @@ export default function EarningListView({ minimal, partnerId }) {
     table.page,
     table.rowsPerPage,
   ]);
-  console.log(table.rowsPerPage);
+  // console.log(table.rowsPerPage);
 
   // useEffect(() => {
   //   const credentials = {
