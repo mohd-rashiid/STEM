@@ -18,7 +18,7 @@ import { forgotPassword } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -29,22 +29,21 @@ export default function ModernForgotPasswordView() {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const params = useLocation();
- const Role=params?.search?.split('?param=')[1];
+  const Role = params?.search?.split('?param=')[1];
 
- const handleRoles = () =>{
-switch (Role) {
-  case 'Partner':
-    return 'partner'
-    case 'Admin':
-      return 'admin'
+  const handleRoles = () => {
+    switch (Role) {
+      case 'Partner':
+        return 'partner';
+      case 'Admin':
+        return 'admin';
       case 'School':
-        return 'school_user'
-  default:
-
-   return''
-}
- }
- console.log(handleRoles())
+        return 'school_user';
+      default:
+        return '';
+    }
+  };
+  console.log(handleRoles());
   const defaultValues = {
     email: '',
   };
