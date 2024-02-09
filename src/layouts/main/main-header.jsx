@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router';
+
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -29,6 +31,7 @@ import AccountPopover from '../common/account-popover';
 
 export default function MainHeader() {
   const theme = useTheme();
+  const location = useLocation()
 
   const mdUp = useResponsive('up', 'md');
   const mobile = useResponsive('down', 'md');
@@ -70,7 +73,8 @@ export default function MainHeader() {
           }),
         }}
       >
-        <Container sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
+        <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "lg" : "xl"}
+          sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
 
           <Logo />
 

@@ -1,5 +1,7 @@
 import axiosApi from 'axios';
 
+import { paths } from 'src/routes/routes/paths';
+
 // eslint-disable-next-line import/no-cycle
 import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
@@ -53,7 +55,7 @@ axios.interceptors.response.use(
     console.error(err.response.status);
     if (err.response.status === 401) {
       sessionStorage.clear('token');
-      window.location.replace('/');
+      window.location.replace(paths.public.landing);
       return Promise.reject(err);
     }
     return Promise.reject(err);

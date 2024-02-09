@@ -137,13 +137,13 @@ export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navi
     if (response) {
       sessionStorage.clear();
       dispatch(activeSnack({ type: 'success', message: 'logged out successfully' }));
-      navigate('/', { replace: true });
+      navigate(paths.public.landing, { replace: true });
       return response;
     }
     return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
   } catch (error) {
     sessionStorage.clear();
-    navigate('/', { replace: true });
+    navigate(paths.public.landing, { replace: true });
     dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
     throw error?.response?.data?.message;
   }

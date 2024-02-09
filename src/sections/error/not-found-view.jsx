@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
+import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import CompactLayout from 'src/layouts/compact';
@@ -39,7 +40,7 @@ export default function NotFoundView({ isInner }) {
           />
         </m.div>
 
-        <Button component={RouterLink} href="/" size="large" variant="contained">
+        <Button component={RouterLink} href={paths.public.landing} size="large" variant="contained">
           Go to Home
         </Button>
       </MotionContainer>

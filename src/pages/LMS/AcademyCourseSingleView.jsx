@@ -7,12 +7,12 @@ import { Box, Container, CardMedia, Typography } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
-import { getAllContents } from 'src/server/api/content';
-import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
+import { getAcademyContentsByCourse } from 'src/server/api/content';
 
 import Label from 'src/components/label';
+import DashboardLoading from 'src/components/loading/DashboardLoading';
 
-import SessionsList from 'src/sections/schoolCourse/sessionsList';
+import ContentList from 'src/sections/lms/courses/contentList';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -22,37 +22,38 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm')
 
-  const { schoolCourseDetails, contents } = useSelector((state) => ({
-    schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
+  const { contents, loading } = useSelector((state) => ({
+    courseDetails: state.schoolCourse.schoolCourseDetails,
     contents: state.content.contents,
+    loading: state.content.loading,
   }));
 
-  useEffect(() => {
-    if (schoolCourseDetails && schoolCourseDetails?.course?._id) {
-      const credentials = {
-        page: 1,
-        search: '',
-        limit: 10,
-        courseId: schoolCourseDetails?.course?._id,
-        dispatch,
-      };
-      dispatch(getAllContents(credentials));
-    }
-  }, [dispatch, schoolCourseDetails]);
+  const courseDetails = contents?.contents?.length ? contents?.contents[0]?.course : {}
 
   useEffect(() => {
     const credentials = {
-      schoolCourseId: params?.id,
+      page: 1,
+      search: '',
+      limit: 10,
+      courseId: params?.id,
       dispatch,
     };
-    dispatch(getSchoolCourseDetails(credentials));
+    dispatch(getAcademyContentsByCourse(credentials));
   }, [dispatch, params?.id]);
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     schoolCourseId: params?.id,
+  //     dispatch,
+  //   };
+  //   dispatch(getSchoolCourseDetails(credentials));
+  // }, [dispatch, params?.id]);
 
   return (
     <>
-      {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
-      <Container maxWidth="xl">
-        {/* {!minimal && (
+      {loading ? <DashboardLoading /> :
+        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
+          {/* {!minimal && (
           <CustomBreadcrumbs
             heading="Course Details"
             links={[
@@ -75,65 +76,58 @@ export default function AcademyCourseSingleView({ minimal }) {
             }}
           />
         )} */}
-        {isWeb ? (
-          <Box display="flex" justifyContent="space-between" mt="14px">
-            <Box>
-              <Typography fontSize={24} fontWeight={700}>
-                {schoolCourseDetails?.title}
-              </Typography>
-              <Label variant="soft" color="success">
-                {schoolCourseDetails?.completion_percentage}% Completed
-              </Label>
-              <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                {contents?.total} Sessions{' '}
-              </Typography>
-              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
-                {schoolCourseDetails?.description}
-              </Typography>
+          {isWeb ? (
+            <Box display="flex" justifyContent="space-between" mt="14px">
+              <Box>
+                <Typography fontSize={24} fontWeight={700}>
+                  {courseDetails?.title}
+                </Typography>
+                <Label variant="soft" color="success">
+                  {courseDetails?.completion_percentage}% Completed
+                </Label>
+                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+                  {contents?.total} Sessions{' '}
+                </Typography>
+                <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+                  {courseDetails?.description}
+                </Typography>
+              </Box>
+
+              <CardMedia
+                component="img"
+                src={courseDetails?.course?.images[0]?.url || "/assets/images/lms/academy_bg.png"}
+
+                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+              />
             </Box>
-            {schoolCourseDetails &&
-              schoolCourseDetails?.course &&
-              schoolCourseDetails?.course?.images &&
-              schoolCourseDetails?.course?.images[0] && (
+          ) : (
+            <Box mt="14px">
+              <Box>
+
                 <CardMedia
                   component="img"
-                  src={schoolCourseDetails?.course?.images[0]?.url}
-                  sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+                  src={courseDetails?.course?.images[0]?.url || "/assets/images/lms/academy_bg.png"}
+                  sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
                 />
-              )}
-          </Box>
-        ) : (
-          <Box mt="14px">
-            <Box>
-              {schoolCourseDetails &&
-                schoolCourseDetails?.course &&
-                schoolCourseDetails?.course?.images &&
-                schoolCourseDetails?.course?.images[0] && (
-                  <CardMedia
-                    component="img"
-                    src={schoolCourseDetails?.course?.images[0]?.url}
-                    sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
-                  />
-                )}
+              </Box>
+              <Box mt={2}>
+                <Typography fontSize={24} fontWeight={700}>
+                  {courseDetails?.title}
+                </Typography>
+                <Label variant="soft" color="success">
+                  {courseDetails?.completion_percentage}% Completed
+                </Label>
+                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+                  {contents?.total} Sessions{' '}
+                </Typography>
+                <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+                  {courseDetails?.description}
+                </Typography>
+              </Box>
             </Box>
-            <Box mt={2}>
-              <Typography fontSize={24} fontWeight={700}>
-                {schoolCourseDetails?.title}
-              </Typography>
-              <Label variant="soft" color="success">
-                {schoolCourseDetails?.completion_percentage}% Completed
-              </Label>
-              <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                {contents?.total} Sessions{' '}
-              </Typography>
-              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
-                {schoolCourseDetails?.description}
-              </Typography>
-            </Box>
-          </Box>
-        )}
-        <SessionsList sessionData={contents} schoolCourseData={schoolCourseDetails} />
-      </Container>
+          )}
+          <ContentList sessionData={contents} schoolCourseData={courseDetails} />
+        </Container >}
     </>
   );
 }

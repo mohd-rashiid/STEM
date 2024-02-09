@@ -3,23 +3,6 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
-export const getAllCourses = createAsyncThunk(
-  'Courses/list',
-  async ({ page, limit, search, labModel, currentClass, dispatch }) => {
-    try {
-      const response = await get(
-        `/course/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&labmodel=${labModel || ''}&class=${currentClass || ''}`
-      );
-      return response;
-    } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
-    }
-  }
-);
-
 export const getAllCoursesList = createAsyncThunk(
   'Courses/list',
   async ({ page, limit, search, school, dispatch }) => {
@@ -108,3 +91,21 @@ export const deleteCourse = createAsyncThunk('course/delete', async ({ CourseId,
     throw error?.response?.data?.message;
   }
 });
+
+// public
+export const getAllCourses = createAsyncThunk(
+  'Courses/list',
+  async ({ page, limit, search, labModel, currentClass, dispatch }) => {
+    try {
+      const response = await get(
+        `/course/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&lab_model=${labModel || ''}&class=${currentClass || ''}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

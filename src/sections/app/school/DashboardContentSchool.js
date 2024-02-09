@@ -35,12 +35,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const aboutSchoolData = {
     locationData: [
       {
-        title: schoolUserProfile?.school?.address?.address_line1 ?? '',
+        title: schoolUserProfile?.school?.address?.address_line1 || '',
         icon: <LocationOnIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.address?.address_line1 ?? ''},${
-          schoolUserProfile?.school?.address?.pincode ?? ''
+        title: `${schoolUserProfile?.school?.address?.address_line1 || ''},${
+          schoolUserProfile?.school?.address?.pincode || ''
         }`,
         icon: <EmailRoundedIcon fontSize="small" />,
       },
@@ -64,12 +64,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const classAndDivisionData = [
     {
       title: 'Total Classes in school',
-      count: dashboardData?.totalSchoolClassesCount ?? 0,
+      count: dashboardData?.totalSchoolClassesCount || 0,
       img: classIcon,
     },
     {
       title: 'Total Divisions in school',
-      count: dashboardData?.totalSchoolDivisionsCount ?? 0,
+      count: dashboardData?.totalSchoolDivisionsCount || 0,
       img: divisionIcon,
     },
   ];
@@ -98,7 +98,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           ? 'Class'
           : 'Classes'
       } completed course succesfully!`,
-      // title: `${dashboardData?.totalIsCourseCompletedSchoolClass ?? 0} ${
+      // title: `${dashboardData?.totalIsCourseCompletedSchoolClass || 0} ${
       //   dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
       // } completed course succesfully!`,
     },
@@ -134,8 +134,8 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           title="Course Statistics"
           chart={{
             series: [
-              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount ?? 0 },
-              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount ?? 0 },
+              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount || 0 },
+              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount || 0 },
             ],
           }}
           // sx={{ height: '380px' }}

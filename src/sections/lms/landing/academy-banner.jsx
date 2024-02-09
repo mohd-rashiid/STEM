@@ -5,6 +5,9 @@ import { Button } from '@mui/material';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
+import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
+
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
@@ -15,6 +18,7 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyBanner() {
   const mobile = useResponsive('down', 'md');
+  const router = useRouter()
 
   return (
     <Box
@@ -64,6 +68,7 @@ export default function AcademyBanner() {
             color="info"
             className='no-hover-effect'
             size="large"
+            onClick={() => router.push(paths.auth.exams)}
           >
             View all Exams
           </Button>

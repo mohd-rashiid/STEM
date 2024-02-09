@@ -155,19 +155,19 @@ export default function CourseListView({ minimal, partnerId }) {
       value: 'all',
       label: 'All',
       color: 'default',
-      count: schoolCourse?.count?.allCourseCount ?? 0,
+      count: schoolCourse?.count?.allCourseCount || 0,
     },
     {
       value: 'onGoing',
       label: 'Ongoing',
       color: 'warning',
-      count: schoolCourse?.count?.coursePendingCount ?? 0,
+      count: schoolCourse?.count?.coursePendingCount || 0,
     },
     {
       value: 'completed',
       label: 'Completed',
       color: 'success',
-      count: schoolCourse?.count?.courseCompletedCount ?? 0,
+      count: schoolCourse?.count?.courseCompletedCount || 0,
     },
     // {
     //   value: 'rejected',
@@ -190,7 +190,7 @@ export default function CourseListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -219,7 +219,7 @@ export default function CourseListView({ minimal, partnerId }) {
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
-        <MetaHelmet title='School Course'/>
+        <MetaHelmet title='School Course' />
         {!minimal && (
           <CustomBreadcrumbs
             heading="My Course"
@@ -280,7 +280,7 @@ export default function CourseListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           {/* <CourseTableFiltersResult
@@ -347,12 +347,12 @@ export default function CourseListView({ minimal, partnerId }) {
                 rowCount={tableData?.length}
                 numSelected={table.selected?.length}
                 onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+              // onSelectAllRows={(checked) =>
+              //   table.onSelectAllRows(
+              //     checked,
+              //     tableData.map((row) => row.id)
+              //   )
+              // }
               />
 
               <TableBody>

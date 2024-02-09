@@ -7,6 +7,7 @@ import MainLayout from 'src/layouts/main';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PublicGuard from 'src/auth/guard/public-guard';
+import AcademyExams from 'src/pages/LMS/AcademyExams';
 import PartnerBg from 'src/assets/other/partnerBg.jpeg';
 import LabView from 'src/pages/School/LabModel/labView';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
@@ -17,6 +18,7 @@ import AcademyLandingPage from 'src/pages/LMS/AcademyLanding';
 import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
+import AcademyContentView from 'src/pages/LMS/AcademyContentView';
 import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
@@ -100,11 +102,27 @@ const lmsRoutes = [
       },
       {
         path: 'course/:id',
-        element: <AcademyCourseSingleView />,
+        element: (
+          <PublicGuard>
+            <AcademyCourseSingleView />
+          </PublicGuard>
+        ),
       },
       {
         path: 'course/content/:id',
-        element: <SessionView />,
+        element: (
+          <PublicGuard isProtected>
+            <AcademyContentView />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'exams',
+        element: (
+          <PublicGuard isProtected>
+            <AcademyExams />
+          </PublicGuard>
+        ),
       },
     ],
   },

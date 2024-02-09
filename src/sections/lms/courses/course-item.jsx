@@ -9,17 +9,14 @@ import ListItemText from '@mui/material/ListItemText';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
-import { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
 export default function CourseItem({ course }) {
-  const popover = usePopover();
-  const mobile = useResponsive('down', 'md');
+  // const popover = usePopover();
+  // const mobile = useResponsive('down', 'md');
 
   const { title, description, images, _id } =
     course;

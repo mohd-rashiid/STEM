@@ -3,6 +3,7 @@
 const ROOTS = {
   AUTH: '/auth',
   DASHBOARD: '/dashboard',
+  LMS: '/academy',
 };
 
 // ----------------------------------------------------------------------
@@ -10,8 +11,8 @@ const ROOTS = {
 export const paths = {
   public: {
     landing: '/landing',
-    academy_landing: '/academy',
-    course_view: (id) => `/academy/course/${id}`,
+    academy_landing: ROOTS.LMS,
+    course_view: (id) => `${ROOTS.LMS}/course/${id}`,
   },
   // AUTH
   auth: {
@@ -34,8 +35,9 @@ export const paths = {
     forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,
     forgot_password: `${ROOTS.AUTH}/forgot-password`,
 
-    course_content_view: (id) => `academy/course/content/${id}`,
-    student_profile: `academy/my-profile`,
+    course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
+    exams: `${ROOTS.LMS}/exams`,
+    student_profile: `${ROOTS.LMS}/my-profile`,
   },
   // DASHBOARD
   dashboard: {

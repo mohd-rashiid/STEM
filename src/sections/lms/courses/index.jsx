@@ -73,7 +73,7 @@ export default function CourseListView() {
     dispatch(getAllClasses(credentials));
   }, [dispatch]);
 
-  const classes = classList?.classs || []
+  const classes = classList?.classes || []
 
   const modifiedClassList = [
     {

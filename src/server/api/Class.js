@@ -27,9 +27,9 @@ export const getClasses = createAsyncThunk(
   async ({ page, search, limit, labModel, session, dispatch }) => {
     try {
       const response = await get(
-        `/class/school-user/all?lab_model=${labModel ?? ''}&session=${session ?? ''}&page=${
-          page ?? 1
-        }&search=${search ?? ''}&limit=${limit ?? 10}`
+        `/class/school-user/all?lab_model=${labModel || ''}&session=${session || ''}&page=${
+          page || 1
+        }&search=${search || ''}&limit=${limit || 10}`
       );
       if (response) {
         return response;
