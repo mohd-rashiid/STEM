@@ -2,6 +2,7 @@ import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
+import { useLocation } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import Link from '@mui/material/Link';
@@ -17,6 +18,7 @@ import { forgotPassword } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { useEffect } from 'react';
 
 // ----------------------------------------------------------------------
 
@@ -26,7 +28,23 @@ export default function ModernForgotPasswordView() {
   });
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
+  const params = useLocation();
+ const Role=params?.search?.split('?param=')[1];
 
+ const handleRoles = () =>{
+switch (Role) {
+  case 'Partner':
+    return 'partner'
+    case 'Admin':
+      return 'admin'
+      case 'School':
+        return 'school_user'
+  default:
+
+   return''
+}
+ }
+ console.log(handleRoles())
   const defaultValues = {
     email: '',
   };
@@ -40,16 +58,18 @@ export default function ModernForgotPasswordView() {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-
+  // const role=
   const onSubmit = handleSubmit(async (data) => {
     // console.log(data);
 
     const credentials = {
       state: data,
       enqueueSnackbar,
+      handleRoles,
     };
     dispatch(forgotPassword(credentials));
   });
+
   const renderForm = (
     <Stack spacing={3} alignItems="center">
       <RHFTextField name="email" label="Email address" />

@@ -19,6 +19,7 @@ import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
+import excelReducer from  './excelDownload'
 import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
@@ -55,5 +56,6 @@ export default configureStore({
     content: contentReducer,
     settings: settingsReducer,
     supportMaterial: supportMaterialReducer,
+    excel:excelReducer,
   },
 });

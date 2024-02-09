@@ -1,4 +1,7 @@
 import PropType from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+// eslint-disable-next-line import/no-extraneous-dependencies
+// import ReactTooltip from 'react-tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -54,14 +57,15 @@ export default function EarningListView({ minimal, partnerId }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
-
+  const identifier = 'earning';
   const confirm = useBoolean();
 
-  const { loading, earningList } = useSelector((state) => ({
+  const { loading, earningList, ExcelDatas } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
+    ExcelDatas: state.excel.ExcelData,
   }));
-
+  console.log(ExcelDatas);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -90,14 +94,15 @@ export default function EarningListView({ minimal, partnerId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
-
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+  console.log(storedRowsPerPage);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       sort,
       date: sortDate,
       // search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value || partnerId,
       partner_type: selectedPartnerType?.value,
       dispatch,
@@ -116,9 +121,25 @@ export default function EarningListView({ minimal, partnerId }) {
     selectedPartnerType?.value,
     sort,
     sortDate,
+    storedRowsPerPage,
     table.page,
     table.rowsPerPage,
   ]);
+  console.log(table.rowsPerPage);
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     type: 'earning',
+  //     search: '',
+  //     lab_model: '',
+  //     date: '',
+  //     sort: '',
+  //     partner: selectedPartner?.value || partnerId,
+  //     status: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getExcelDetails(credentials));
+  // }, [dispatch, partnerId, selectedPartner?.value]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -208,6 +229,24 @@ export default function EarningListView({ minimal, partnerId }) {
   //       break;
   //   }
   // };
+  // const headers = [
+  //   { label: '_id', key: '_id' },
+  //   { label: 'Commission Amount', key: 'commission_amount' },
+  //   { label: 'Commission Percentage', key: 'commission_percentage' },
+  //   { label: 'Status', key: 'status' },
+  //   { label: 'Total Price', key: 'total_price' },
+  //   { label: 'Sale Type', key: 'type' },
+  // ];
+
+  // const excelDownloadProducts = map(ExcelDatas?.earnings, (item, key) => ({
+  //   ...item,
+  //   _id: item._id,
+  //   commission_amount: item.commission_amount,
+  //   commission_percentage: item?.commission_percentage,
+  //   status: item.status,
+  //   total_price: item.total_price,
+  //   type: item?.sale?.type,
+  // }));
 
   return (
     <>
@@ -258,7 +297,15 @@ export default function EarningListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-
+            {/* <Button>
+              {ExcelDatas && ExcelDatas?.earnings && ExcelDatas?.earnings?.length > 0 && (
+                <CSVLink data={excelDownloadProducts} headers={headers} filename="Earnings.csv">
+                  {`Download (${ExcelDatas?.earnings.length}) `}
+                
+                </CSVLink>
+              )}
+          
+            </Button> */}
             <Chip
               color="success"
               variant="filled"
@@ -365,7 +412,7 @@ export default function EarningListView({ minimal, partnerId }) {
                       row={row}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}
@@ -395,6 +442,7 @@ export default function EarningListView({ minimal, partnerId }) {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>
