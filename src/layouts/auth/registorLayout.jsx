@@ -10,7 +10,7 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Footer from 'src/layouts/main/Footer';
+import Footer from 'src/layouts/main/footer';
 
 import Logo from 'src/components/logo';
 

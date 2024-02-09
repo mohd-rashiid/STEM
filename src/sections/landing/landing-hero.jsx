@@ -55,6 +55,27 @@ const REGISTER_DATA = [
       },
     ],
   },
+  {
+    title: 'Register to our academy',
+    description: 'Complete Solution For STEM education, Coding, Robotics',
+    buttons: [
+      {
+        link: paths.auth.academy_registration,
+        text: 'Register',
+        theme: 'warning',
+      },
+      // {
+      //   link: paths.auth.login_academy,
+      //   text: 'Login',
+      //   theme: 'transparent',
+      // },
+      {
+        link: paths.public.academy_landing,
+        text: 'Academy Home',
+        theme: 'transparent',
+      },
+    ],
+  },
   // {
   //   title: 'Prague',
   //   description: '508 Bridle Avenue Newnan, GA 30263',

@@ -1,21 +1,27 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
 
-import { paths } from 'src/routes/routes/paths';
+import { paths, AuthRoles } from 'src/routes/routes/paths';
 
+import MainLayout from 'src/layouts/main';
 import roleBg from 'src/assets/other/set-role1.jpg';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
+import PublicGuard from 'src/auth/guard/public-guard';
 import PartnerBg from 'src/assets/other/partnerBg.jpeg';
 import LabView from 'src/pages/School/LabModel/labView';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
 import SchoolProfile from 'src/pages/School/SchoolProfile';
 import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
 import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
+import AcademyLandingPage from 'src/pages/LMS/AcademyLanding';
+import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
+import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
 import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
+import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -73,16 +79,45 @@ const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/S
 const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
 
+// LMS
+const lmsRoutes = [
+  {
+    path: 'academy',
+    element: (
+      <MainLayout fallback={<SplashScreen />}>
+        <Outlet />
+      </MainLayout>
+    ),
+    children: [
+      { element: <Navigate to="/academy/home" />, index: true },
+      {
+        path: 'home',
+        element: (
+          <PublicGuard>
+            <AcademyLandingPage />,
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'course/:id',
+        element: <AcademyCourseSingleView />,
+      },
+      {
+        path: 'course/content/:id',
+        element: <SessionView />,
+      },
+    ],
+  },
+];
+
 const publicRoutes = [
   {
     element: (
-      // <MainLayout>
       <Suspense fallback={<SplashScreen />}>
         <Outlet />
       </Suspense>
-      // </MainLayout>
     ),
-    children: [{ path: 'landing', element: <LandingPage /> }],
+    children: [{ path: 'landing', element: <LandingPage /> }, ...lmsRoutes],
   },
   {
     element: (
@@ -99,10 +134,6 @@ const publicRoutes = [
     ],
   },
 ];
-
-const admin = 'Admin';
-const partner = 'Partner';
-const school = 'School';
 
 const authRoutes = [
   {
@@ -126,7 +157,7 @@ const authRoutes = [
                 title="Authenticate as an administrator"
                 userRole="admin"
               >
-                <LoginAdminPage role={admin} />
+                <LoginAdminPage role={AuthRoles.admin} />
               </AuthLayout>
             ),
           },
@@ -138,7 +169,7 @@ const authRoutes = [
                 title="Authenticate as an partner"
                 userRole="partner"
               >
-                <LoginAdminPage role={partner} />
+                <LoginAdminPage role={AuthRoles.partner} />
               </AuthLayout>
             ),
           },
@@ -150,8 +181,16 @@ const authRoutes = [
                 title="Authenticate as an school admin"
                 userRole="school"
               >
-                <LoginAdminPage role={school} />
+                <LoginAdminPage role={AuthRoles.school} />
               </AuthLayout>
+            ),
+          },
+          {
+            path: 'academy',
+            element: (
+              <AuthClassicLayoutFull>
+                <LoginAdminPage role={AuthRoles.academy} />
+              </AuthClassicLayoutFull>
             ),
           },
         ],
@@ -167,15 +206,6 @@ const authRoutes = [
           </AuthGuard>
         ),
       },
-
-      // {
-      //   path: 'register',
-      //   element: (
-      //     <AuthClassicLayout title="">
-      //       <RegisterPage />
-      //     </AuthClassicLayout>
-      //   ),
-      // },
 
       {
         path: 'logout',
@@ -231,6 +261,14 @@ const authRoutes = [
           >
             <SchoolRegistration />
           </RegisterLayout>
+        ),
+      },
+      {
+        path: 'academy-registration',
+        element: (
+          <AuthClassicLayoutFull route={paths.auth.academy_registration}>
+            <AcademyRegisterPage />
+          </AuthClassicLayoutFull>
         ),
       },
       {

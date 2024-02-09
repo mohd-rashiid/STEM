@@ -44,19 +44,19 @@ export default function AccountPopover({ changeTheme }) {
   const OPTIONS = [
     {
       label: 'Home',
-      linkTo: paths.dashboard.root,
+      linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
     {
       label: 'Profile',
-      linkTo: `${paths.dashboard.profile}#general`,
+      linkTo: role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
     ...(user && user.user_roles && user.user_roles.length > 1
       ? [
-          {
-            label: 'Change Role',
-            linkTo: `${paths.dashboard.profile}#security`,
-          },
-        ]
+        {
+          label: 'Change Role',
+          linkTo: `${paths.dashboard.profile}#security`,
+        },
+      ]
       : []),
     // {
     //   label: 'Change Role',
@@ -135,6 +135,7 @@ export default function AccountPopover({ changeTheme }) {
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
             {account?.name}
           </Typography>
+
           {role === 'school_user' && (
             <Typography
               variant="subtitle2"

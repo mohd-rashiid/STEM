@@ -52,7 +52,9 @@ export default function PartnerRegistrationForm({ openDialog }) {
 
   const RegisterPartnerSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.string().required('Phone is required'),
+    phone: Yup.string().required('Phone required')
+      .min(10, 'Phone must be at least 10 characters')
+      .max(10, 'Phone must not exceed 10 characters'),
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),

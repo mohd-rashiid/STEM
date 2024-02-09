@@ -57,6 +57,8 @@ export const passwordReset = createAsyncThunk(
             return router.push(paths.auth.login_partner);
           case 'school':
             return router.push(paths.auth.login_school);
+          case 'student':
+            return router.push(paths.auth.login_academy);
 
           default:
             router.push(paths.auth.login);
@@ -97,6 +99,7 @@ export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch,
     throw error?.response?.data?.message;
   }
 });
+
 export const adminLoginApi = createAsyncThunk(
   'auth/login',
   async ({ state, dispatch, navigate }) => {
@@ -127,6 +130,7 @@ export const adminLoginApi = createAsyncThunk(
     }
   }
 );
+
 export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navigate }) => {
   try {
     const response = await get('/logout');
@@ -191,6 +195,54 @@ export const updateUserProfile = createAsyncThunk(
       return enqueueSnackbar('something went wrong', { variant: 'error' });
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// student login
+
+export const studentLoginApi = createAsyncThunk(
+  'auth/student/login',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post('student/login', state);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      if (response) {
+        useSetToken(response?.token);
+        if (response?.role === 'user') {
+          useSetRole(response?.user_roles[0]);
+          navigate(paths.public.academy_landing, { replace: true });
+        }
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const studentRegisterApi = createAsyncThunk(
+  'auth/student/register',
+  async ({ state, enqueueSnackbar, navigate }) => {
+    try {
+      const response = await post('/student/register', state);
+      console.log(response);
+      if (response?.message) {
+        enqueueSnackbar(response?.message);
+      }
+      if (response?.createStudentData?._id) {
+        enqueueSnackbar(response?.setPasswordData?.message);
+        navigate(paths.auth.login_academy, { replace: true });
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+
       throw error?.response?.data?.message;
     }
   }

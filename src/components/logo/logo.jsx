@@ -16,7 +16,7 @@ import { useSettingsContext } from '../settings';
 
 // ----------------------------------------------------------------------
 
-const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => {
+const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
@@ -97,9 +97,14 @@ const Logo = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) => 
   }
 
   return (
-    <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
-      {settings.themeMode === 'light' ? logoLight : logoDark}
-    </Link>
+    <>
+      {theme === 'dark' ? <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
+        {logoDark}
+      </Link> : <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
+        {settings.themeMode === 'light' ? logoLight : logoDark}
+      </Link>}
+    </>
+
   );
 });
 
@@ -107,6 +112,7 @@ Logo.propTypes = {
   disabledLink: PropTypes.bool,
   sx: PropTypes.object,
   color: PropTypes.any,
+  theme: PropTypes.any,
 };
 
 export default Logo;
