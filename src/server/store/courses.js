@@ -11,7 +11,7 @@ import {
 } from '../api/courses';
 
 export const coursesSlice = createSlice({
-  name: 'courses',
+  name: 'Course',
   initialState: {
     loading: false,
     error: {},
@@ -40,6 +40,7 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
     [getAllCoursesList.pending]: (state) => {
       state.loading = true;
     },

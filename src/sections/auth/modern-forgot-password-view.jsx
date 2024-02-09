@@ -62,7 +62,7 @@ export default function ModernForgotPasswordView() {
     // console.log(data);
 
     const credentials = {
-      state: data,
+      state: { ...data, user_type: handleRoles() },
       enqueueSnackbar,
       handleRoles,
     };

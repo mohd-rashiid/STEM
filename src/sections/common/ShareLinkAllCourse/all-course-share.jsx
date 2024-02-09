@@ -29,7 +29,7 @@ export default function AllCourseShare({
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { courseList, partnerDetails } = useSelector((state) => ({
-    courseList: state.Course.courses,
+    courseList: state.Course.course,
     partnerDetails: state.partner.profile,
   }));
   const [searchText, setSearchText] = useState();

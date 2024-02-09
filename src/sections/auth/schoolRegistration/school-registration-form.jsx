@@ -37,7 +37,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   // console.log(partnerCode);
   const { loading, countryList, districtList, stateList, partnerCodesCheck } = useSelector(
     (state) => ({
-      loading: state.partner.loading,
+      loading: state.school.loading,
       countryList: state.country.country,
       labModelList: state.labModel.labModel,
       stateList: state.address.state,
