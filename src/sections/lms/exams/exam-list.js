@@ -17,7 +17,7 @@ const ExamList = ({ materialData }) => {
   const mobile = useResponsive('down', 'md');
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
-      {materialData?.map((item, key) => (
+      {materialData?.exams?.map((item, key) => (
         <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
           <Link
             key={key}

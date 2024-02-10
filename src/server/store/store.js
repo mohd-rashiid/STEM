@@ -15,6 +15,7 @@ import partnerReducer from './partner';
 import earningReducer from './earning';
 import addressReducer from './address';
 import contentReducer from './content';
+import lmsExamReducer from './lmsExam';
 import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
@@ -22,10 +23,13 @@ import dashboardReducer from './dashboard';
 import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
+import studentExamReducer from './studentExam';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
+import lmsExamContentReducer from './lmsExamContent';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
+import lmsExamCertificateReducer from './lmsExamCertificate';
 
 export default configureStore({
   reducer: {
@@ -55,5 +59,9 @@ export default configureStore({
     content: contentReducer,
     settings: settingsReducer,
     supportMaterial: supportMaterialReducer,
+    lmsExam:lmsExamReducer,
+    lmsExamCertificate:lmsExamCertificateReducer,
+    lmsExamContent:lmsExamContentReducer,
+    studentExam:studentExamReducer
   },
 });

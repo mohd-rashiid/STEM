@@ -10,9 +10,9 @@ import { RouterLink } from 'src/routes/components';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import Footer from 'src/layouts/main/footer';
-
 import Logo from 'src/components/logo';
+
+import Footer from '../main/footer';
 
 export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
