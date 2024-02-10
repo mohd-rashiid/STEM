@@ -22,6 +22,7 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm')
 
+
   const { contents, loading } = useSelector((state) => ({
     courseDetails: state.schoolCourse.schoolCourseDetails,
     contents: state.content.contents,
@@ -48,6 +49,8 @@ export default function AcademyCourseSingleView({ minimal }) {
   //   };
   //   dispatch(getSchoolCourseDetails(credentials));
   // }, [dispatch, params?.id]);
+
+
 
   return (
     <>

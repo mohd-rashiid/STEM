@@ -1,7 +1,8 @@
 import PropType from 'prop-types';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import { Check } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
@@ -12,12 +13,30 @@ import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
+
+import { TOKEN_PREFIX } from 'src/server/api/http';
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 
 const ContentList = ({ sessionData, schoolCourseData }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { enqueueSnackbar } = useSnackbar();
+  const { token } = useGetToken(TOKEN_PREFIX);
+  const { role } = useGetRoles();
 
   const [isDescription, setIsDescription] = useState({});
+
+  const checkUserLogged = () => {
+    if (!token && role !== 'student') {
+      enqueueSnackbar('To access the course material, kindly log in', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return false;
+    }
+    return true;
+  };
 
   const handleCompletedContent = (contentId) => {
     const credentials = {
@@ -27,13 +46,23 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
       },
       dispatch,
     };
-    dispatch(createCompletedContent(credentials));
+
+    const logged = checkUserLogged();
+    if (logged) {
+      dispatch(createCompletedContent(credentials));
+    }
   };
 
   const handleCompletedStatus = (id) => {
     const isCompleted = schoolCourseData?.completed_contents?.some((item) => item?.content === id);
-    // console.log(isCompleted);
     return isCompleted;
+  };
+
+  const handleContentViewClick = (id) => {
+    const logged = checkUserLogged();
+    if (logged) {
+      navigate(paths.auth.course_content_view(id));
+    }
   };
 
   return (
@@ -43,12 +72,17 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
       </Typography>
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
-          <Grid key={key} md="12">
+          <Grid key={key} md={12}>
             <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
               <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                <Link
-                  to={paths.auth.course_content_view(item?._id)}
-                  style={{ textDecoration: 'none', color: '#212B36', width: '70%' }}
+                <Box
+                  onClick={() => handleContentViewClick(item?._id)}
+                  style={{
+                    textDecoration: 'none',
+                    color: '#212B36',
+                    width: '70%',
+                    cursor: 'pointer',
+                  }}
                 >
                   <Stack>
                     <Typography
@@ -64,7 +98,7 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
                       </Stack>
                     </Typography>
                   </Stack>
-                </Link>
+                </Box>
                 {handleCompletedStatus(item?._id) && (
                   <Typography
                     fontWeight={700}
@@ -76,11 +110,17 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
                     <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
                     Completed
                     {isDescription[key] ? (
-                      <Button onClick={() => setIsDescription({ ...isDescription, [key]: false })}>
+                      <Button
+                        size="small"
+                        onClick={() => setIsDescription({ ...isDescription, [key]: false })}
+                      >
                         <ExpandLessIcon fontSize="large" color="disabled" />
                       </Button>
                     ) : (
-                      <Button onClick={() => setIsDescription({ ...isDescription, [key]: true })}>
+                      <Button
+                        size="small"
+                        onClick={() => setIsDescription({ ...isDescription, [key]: true })}
+                      >
                         <NavigateNextIcon fontSize="large" color="disabled" />
                       </Button>
                     )}
@@ -108,6 +148,7 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
                     </Button>
                     {isDescription[key] ? (
                       <Button
+                        size="small"
                         onClick={() => setIsDescription({ ...isDescription, [key]: false })}
                         sx={{ ml: 1 }}
                       >
@@ -115,6 +156,7 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
                       </Button>
                     ) : (
                       <Button
+                        size="small"
                         onClick={() => setIsDescription({ ...isDescription, [key]: true })}
                         sx={{ ml: 1 }}
                       >

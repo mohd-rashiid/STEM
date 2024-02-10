@@ -16,9 +16,9 @@ import TextMaxLine from 'src/components/text-max-line';
 const ExamList = ({ materialData }) => {
   const mobile = useResponsive('down', 'md');
   return (
-    <Grid container spacing={1} mt="5px">
+    <Grid container spacing={mobile ? 0 : 1} mt="5px">
       {materialData?.map((item, key) => (
-        <Grid key={key} md="4">
+        <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
           <Link
             key={key}
             to={paths?.dashboard?.lab_single(item?._id)}
@@ -38,21 +38,29 @@ const ExamList = ({ materialData }) => {
               {item?.isCompleted && (
                 <Box
                   sx={{
-                    p: 0,
+                    p: 3,
                     top: 0,
-                    left: 0,
-                    width: 1,
-                    height: 1,
+                    right: 0,
+                    width: '100%',
+                    height: '100%',
+                    backgroundColor: '#faa74ae0',
                     zIndex: 10,
                     position: 'absolute',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
                   }}
                 >
+                  <Typography variant="h6" color={colors.white}>
+                    You already attended
+                    <br /> this exam!
+                  </Typography>
                   <Image
                     alt="file preview"
-                    src="/assets/images/lms/exam.png"
+                    src="/assets/images/lms/stamp.png"
                     sx={{
-                      width: 1,
-                      height: 1,
+                      width: '80px',
+                      height: '80px',
                       borderRadius: 1,
                     }}
                   />
