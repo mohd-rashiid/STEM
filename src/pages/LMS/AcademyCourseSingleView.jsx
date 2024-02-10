@@ -129,7 +129,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Box>
             </Box>
           )}
-          <ContentList sessionData={contents} schoolCourseData={courseDetails} />
+          <ContentList isStudent sessionData={contents} schoolCourseData={courseDetails} />
         </Container >}
     </>
   );

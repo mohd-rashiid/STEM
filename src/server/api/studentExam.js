@@ -32,7 +32,7 @@ export const createStudentExam = createAsyncThunk(
 
 export const getAllStudentExam = createAsyncThunk(
   'student-exam/list',
-  async ({ page, search, limit,dispatch }) => {
+  async ({ page, search, limit, dispatch }) => {
     try {
       const URL = `/student-exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
@@ -109,6 +109,46 @@ export const deleteStudentExam = createAsyncThunk(
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// student api
+export const registerStudentExam = createAsyncThunk(
+  'student-exam/register',
+  async ({ enqueueSnackbar, state, onStart }) => {
+    try {
+      const URL = `student-exam/student/new`;
+      const response = await post(URL, state);
+      if (response) {
+        enqueueSnackbar('Exam Registered successfully!');
+        onStart();
+        return response;
+      }
+      return '';
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+export const submitStudentExamInput = createAsyncThunk(
+  'student-exam/input/submit',
+  async ({ enqueueSnackbar, state, navigate }) => {
+    try {
+      const URL = `student-exam-input/student/new`;
+      const response = await post(URL, state);
+
+      if (response) {
+        navigate(paths?.auth.exams_over(response?.[0]?.student_exam));
+        enqueueSnackbar('Exam Submitted successfully!');
+        return response;
+      }
+      return '';
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+
       throw error?.response?.data?.message;
     }
   }

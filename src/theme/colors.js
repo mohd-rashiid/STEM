@@ -9,4 +9,5 @@ export const colors = {
   green: '#418e8c',
   stem_blue: '#1A447B',
   stem_orange: '#F1A24A',
+  stem_green: '#00A76F',
 };

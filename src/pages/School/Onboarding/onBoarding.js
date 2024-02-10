@@ -13,7 +13,7 @@ import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 import useResponsive from 'src/hooks/useResponsive';
 
-import { getClasses } from 'src/server/api/Class';
+import { getClasses } from 'src/server/api/class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
 import { getAllLabModel } from 'src/server/api/labModel';

@@ -1,7 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
-import { createStudentExam, deleteStudentExam, getAllStudentExam, getStudentExamDetails, updateStudentExamDetails } from '../api/studentExam';
+import {
+  createStudentExam,
+  deleteStudentExam,
+  getAllStudentExam,
+  registerStudentExam,
+  getStudentExamDetails,
+  submitStudentExamInput,
+  updateStudentExamDetails,
+} from '../api/studentExam';
 
 export const studentExamSlice = createSlice({
   name: 'studentExam',
@@ -10,6 +18,7 @@ export const studentExamSlice = createSlice({
     error: {},
     // sale
     studentExams: {},
+    studentExamsInput: {},
     staffDropList: [],
     studentExamDetails: {},
   },
@@ -19,6 +28,32 @@ export const studentExamSlice = createSlice({
     },
   },
   extraReducers: {
+    // student
+    [submitStudentExamInput.pending]: (state) => {
+      state.loading = true;
+    },
+    [submitStudentExamInput.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentExamsInput = action.payload;
+    },
+    [submitStudentExamInput.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [registerStudentExam.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerStudentExam.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentExams = action.payload;
+    },
+    [registerStudentExam.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     [createStudentExam.pending]: (state) => {
       state.loading = true;
     },
@@ -83,7 +118,9 @@ export const studentExamSlice = createSlice({
 
       const modifiedSchoolList = {
         ...jsonState,
-        studentExams: jsonState.studentExams?.filter((studentExams) => studentExams._id !== action.payload),
+        studentExams: jsonState.studentExams?.filter(
+          (studentExams) => studentExams._id !== action.payload
+        ),
       };
 
       state.loading = false;

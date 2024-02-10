@@ -18,7 +18,7 @@ import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 
-const ContentList = ({ sessionData, schoolCourseData }) => {
+const ContentList = ({ sessionData, schoolCourseData, isStudent }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
@@ -128,24 +128,26 @@ const ContentList = ({ sessionData, schoolCourseData }) => {
                 )}
                 {!handleCompletedStatus(item?._id) && (
                   <Box display="flex" alignItems="center">
-                    <Button
-                      size="small"
-                      onClick={() => handleCompletedContent(item?._id)}
-                      sx={{
-                        border: '1px solid #919EAB52',
-                        px: '8px',
-                        py: '4px',
-                        fontWeight: 500,
-                        fontSize: '13px',
-                        '&:hover': {
-                          backgroundColor: '#00A76F29',
-                          color: '#00A76F',
-                          border: 'none',
-                        },
-                      }}
-                    >
-                      Mark as completed
-                    </Button>
+                    {!isStudent && (
+                      <Button
+                        size="small"
+                        onClick={() => handleCompletedContent(item?._id)}
+                        sx={{
+                          border: '1px solid #919EAB52',
+                          px: '8px',
+                          py: '4px',
+                          fontWeight: 500,
+                          fontSize: '13px',
+                          '&:hover': {
+                            backgroundColor: '#00A76F29',
+                            color: '#00A76F',
+                            border: 'none',
+                          },
+                        }}
+                      >
+                        Mark as completed
+                      </Button>
+                    )}
                     {isDescription[key] ? (
                       <Button
                         size="small"
@@ -191,4 +193,5 @@ export default ContentList;
 ContentList.propTypes = {
   sessionData: PropType.any,
   schoolCourseData: PropType.any,
+  isStudent: PropType.bool,
 };

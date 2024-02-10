@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 import { Box, Tab, Typography } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
-import { getAllClasses } from 'src/server/api/Class';
+import { getAllClasses } from 'src/server/api/class';
 import { getAllCourses } from 'src/server/api/courses';
 import { getLabModelList } from 'src/server/api/labModel';
 

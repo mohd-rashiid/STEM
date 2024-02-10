@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getClasses, createClass, getAllClasses } from '../api/Class';
-
+import { getClasses, createClass, getAllClasses } from '../api/class';
 
 export const classesSlice = createSlice({
   name: 'class',

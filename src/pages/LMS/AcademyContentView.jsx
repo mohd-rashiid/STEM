@@ -5,7 +5,6 @@ import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Check } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
@@ -16,7 +15,6 @@ import {
   Tabs,
   Stack,
   alpha,
-  Button,
   Container,
   Typography,
 } from '@mui/material';
@@ -24,7 +22,6 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server/api/content';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -82,23 +79,23 @@ export default function AcademyContentView({ minimal }) {
     },
   ];
 
-  const handleCompletedContent = () => {
-    const credentials = {
-      schoolCourseId: courseDetails?._id,
-      state: {
-        content: contentDetails?._id,
-      },
-      dispatch,
-    };
-    dispatch(createCompletedContent(credentials));
-  };
+  // const handleCompletedContent = () => {
+  //   const credentials = {
+  //     schoolCourseId: courseDetails?._id,
+  //     state: {
+  //       content: contentDetails?._id,
+  //     },
+  //     dispatch,
+  //   };
+  //   dispatch(createCompletedContent(credentials));
+  // };
 
-  const handleCompletedStatus = () => {
-    const isCompleted = courseDetails?.completed_contents?.some(
-      (item) => item?.content === contentDetails?._id
-    );
-    return isCompleted;
-  };
+  // const handleCompletedStatus = () => {
+  //   const isCompleted = courseDetails?.completed_contents?.some(
+  //     (item) => item?.content === contentDetails?._id
+  //   );
+  //   return isCompleted;
+  // };
 
   return (
     <>
@@ -138,7 +135,7 @@ export default function AcademyContentView({ minimal }) {
                 <Typography fontSize={24} fontWeight={700}>
                   {contentDetails?.title}
                 </Typography>
-                {handleCompletedStatus() ? (
+                {/* {handleCompletedStatus() ? (
                   <Typography
                     fontWeight={700}
                     fontSize={15}
@@ -168,7 +165,7 @@ export default function AcademyContentView({ minimal }) {
                   >
                     Mark as completed
                   </Button>
-                )}
+                )} */}
               </Box>
               <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
                 {contentDetails?.description}

@@ -15,6 +15,8 @@ import SchoolProfile from 'src/pages/School/SchoolProfile';
 import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
 import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 import AcademyLandingPage from 'src/pages/LMS/AcademyLanding';
+import AcademyExamsView from 'src/pages/LMS/AcademyExamsView';
+import AcademyExamsOver from 'src/pages/LMS/AcademyExamsOver';
 import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
@@ -121,6 +123,24 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExams />
+          </PublicGuard>
+        ),
+      },
+      {
+        // remove incept option from this page
+        path: 'exams/:id',
+        element: (
+          <PublicGuard isProtected>
+            <AcademyExamsView />
+          </PublicGuard>
+        ),
+      },
+      {
+        // remove incept option from this page
+        path: 'exams/:id/over',
+        element: (
+          <PublicGuard isProtected>
+            <AcademyExamsOver />
           </PublicGuard>
         ),
       },

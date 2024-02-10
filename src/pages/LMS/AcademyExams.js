@@ -10,15 +10,19 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExam } from 'src/server/api/lmsExam';
 import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
+import DashboardLoading from 'src/components/loading/DashboardLoading';
+
 import ExamList from 'src/sections/lms/exams/exam-list';
 import CertificateList from 'src/sections/lms/exams/certificate-list';
 
 function AcademyExams() {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
-  const {exams, certificates} = useSelector((state) => ({
+  const { exams, loading, certificates, certificateLoading } = useSelector((state) => ({
     exams: state.lmsExam.exams,
+    loading: state.lmsExam.loading,
     certificates: state.lmsExamCertificate.certificates,
+    certificateLoading: state.lmsExamCertificate.loading,
   }));
 
   console.log(certificates);
@@ -31,65 +35,26 @@ function AcademyExams() {
     setValue(newValue);
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     const credentials = {
-      page:1,
-      search:'',
-      limit:10,
-      dispatch
-    }
-    dispatch(getAllLmsExam(credentials))
-  },[dispatch])
+      page: 1,
+      search: '',
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllLmsExam(credentials));
+  }, [dispatch]);
 
-  useEffect(()=>{
+  useEffect(() => {
     const credentials = {
-      page:1,
-      search:'',
-      limit:10,
-      dispatch
-    }
-    dispatch(getAllLmsExamCertificate(credentials))
-  },[dispatch])
+      page: 1,
+      search: '',
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllLmsExamCertificate(credentials));
+  }, [dispatch]);
 
-  // const supportMaterial = [
-  //   {
-  //     _id: 1,
-  //     isCompleted: true,
-  //     title: 'Electronics and Mechanical Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  //   {
-  //     _id: 2,
-  //     title: 'Robotics Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  //   {
-  //     _id: 3,
-  //     title: 'STEM Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  //   {
-  //     _id: 4,
-  //     title: 'Electronics and Mechanical Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  //   {
-  //     _id: 5,
-  //     title: 'Robotics Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  //   {
-  //     _id: 6,
-  //     title: 'STEM Exam',
-  //     description:
-  //       'In today’s net-savvy world it has become common for any business to have a website which they use.',
-  //   },
-  // ];
   const certificateData = [
     {
       _id: 1,
@@ -135,11 +100,15 @@ function AcademyExams() {
             </TabList>
           </Box>
           <TabPanel value="1" sx={{ px: 0 }}>
-            <ExamList materialData={exams} />
+            {loading ? <DashboardLoading /> : <ExamList materialData={exams} />}
           </TabPanel>
 
           <TabPanel value="2" sx={{ px: 0 }}>
-            <CertificateList materialData={certificateData} />
+            {certificateLoading ? (
+              <DashboardLoading />
+            ) : (
+              <CertificateList materialData={certificateData} />
+            )}
           </TabPanel>
         </TabContext>
       </Box>
