@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Tab, Container } from '@mui/material';
 import { TabList, TabPanel, TabContext } from '@mui/lab';
+import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -25,11 +26,13 @@ function AcademyExams() {
     certificateLoading: state.lmsExamCertificate.loading,
   }));
 
-  console.log(certificates);
-
   const mobile = useResponsive('down', 'md');
 
   const [value, setValue] = useState('1');
+  const [pageCertificate, setPageCertificate] = useState(1);
+
+  const total = certificates?.total;
+  const totalCertificatePages = Math.ceil(total / 9);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -47,46 +50,46 @@ function AcademyExams() {
 
   useEffect(() => {
     const credentials = {
-      page: 1,
+      page: pageCertificate,
       search: '',
-      limit: 10,
+      limit: 9,
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
-  }, [dispatch]);
+  }, [dispatch, pageCertificate]);
 
-  const certificateData = [
-    {
-      _id: 1,
-      title: 'Electronics  Certificate',
-      description: 'present to you',
-    },
-    {
-      _id: 2,
-      title: 'Robotics Certificate',
-      description: 'present to you',
-    },
-    {
-      _id: 3,
-      title: 'STEM Certificate',
-      description: 'present to you',
-    },
-    {
-      _id: 4,
-      title: 'Electronics Certificate',
-      description: 'present to you',
-    },
-    {
-      _id: 5,
-      title: 'Robotics Certificate',
-      description: 'present to you',
-    },
-    {
-      _id: 6,
-      title: 'STEM Certificate',
-      description: 'present to you',
-    },
-  ];
+  // const certificateData = [
+  //   {
+  //     _id: 1,
+  //     title: 'Electronics  Certificate',
+  //     description: 'present to you',
+  //   },
+  //   {
+  //     _id: 2,
+  //     title: 'Robotics Certificate',
+  //     description: 'present to you',
+  //   },
+  //   {
+  //     _id: 3,
+  //     title: 'STEM Certificate',
+  //     description: 'present to you',
+  //   },
+  //   {
+  //     _id: 4,
+  //     title: 'Electronics Certificate',
+  //     description: 'present to you',
+  //   },
+  //   {
+  //     _id: 5,
+  //     title: 'Robotics Certificate',
+  //     description: 'present to you',
+  //   },
+  //   {
+  //     _id: 6,
+  //     title: 'STEM Certificate',
+  //     description: 'present to you',
+  //   },
+  // ];
 
   return (
     <Container maxWidth="xl">
@@ -107,7 +110,26 @@ function AcademyExams() {
             {certificateLoading ? (
               <DashboardLoading />
             ) : (
-              <CertificateList materialData={certificateData} />
+              <>
+                <CertificateList
+                  materialData={certificates}
+                  page={pageCertificate}
+                  setPage={setPageCertificate}
+                  total={total}
+                />
+                <Pagination
+                  // eslint-disable-next-line no-shadow
+                  onChange={(e, value) => setPageCertificate(value)}
+                  count={totalCertificatePages}
+                  defaultValue={pageCertificate}
+                  sx={{
+                    mt: 8,
+                    [`& .${paginationClasses.ul}`]: {
+                      justifyContent: 'center',
+                    },
+                  }}
+                />
+              </>
             )}
           </TabPanel>
         </TabContext>

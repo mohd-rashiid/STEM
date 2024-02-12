@@ -1,22 +1,25 @@
 import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 // eslint-disable-next-line import/no-extraneous-dependencies
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 // import ReactTooltip from 'react-tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
-import { Chip } from '@mui/material';
 import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
+import { Chip, Button } from '@mui/material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -26,6 +29,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';
@@ -60,12 +64,13 @@ export default function EarningListView({ minimal, partnerId }) {
   const identifier = 'earning';
   const confirm = useBoolean();
 
-  const { loading, earningList, ExcelDatas } = useSelector((state) => ({
+  const { loading, earningList, ExcelData } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
-    ExcelDatas: state.excel.ExcelData,
+    ExcelData: state.excel.ExcelData,
   }));
-  console.log(ExcelDatas);
+  console.log(ExcelData);
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -91,7 +96,7 @@ export default function EarningListView({ minimal, partnerId }) {
     to: '',
   });
   const [sort, setSort] = useState('all');
-
+  console.log(sort);
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -103,8 +108,8 @@ export default function EarningListView({ minimal, partnerId }) {
       date: sortDate,
       // search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner: selectedPartner?.value || partnerId,
       partner_type: selectedPartnerType?.value,
+      partner: selectedPartner?.value || partnerId,
       dispatch,
     };
     if (partnerType === 'country_head' && (partnerId || selectedPartner?.value)) {
@@ -125,21 +130,23 @@ export default function EarningListView({ minimal, partnerId }) {
     table.page,
     table.rowsPerPage,
   ]);
-  // console.log(table.rowsPerPage);
-
-  // useEffect(() => {
-  //   const credentials = {
-  //     type: 'earning',
-  //     search: '',
-  //     lab_model: '',
-  //     date: '',
-  //     sort: '',
-  //     partner: selectedPartner?.value || partnerId,
-  //     status: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getExcelDetails(credentials));
-  // }, [dispatch, partnerId, selectedPartner?.value]);
+  console.log(table);
+  console.log(storedRowsPerPage);
+  useEffect(() => {
+    const credentials = {
+      module_type: 'earning',
+      sort,
+      date: sortDate,
+      search: '',
+      partner: selectedPartner?.value || partnerId,
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: '',
+      type: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -229,24 +236,24 @@ export default function EarningListView({ minimal, partnerId }) {
   //       break;
   //   }
   // };
-  // const headers = [
-  //   { label: '_id', key: '_id' },
-  //   { label: 'Commission Amount', key: 'commission_amount' },
-  //   { label: 'Commission Percentage', key: 'commission_percentage' },
-  //   { label: 'Status', key: 'status' },
-  //   { label: 'Total Price', key: 'total_price' },
-  //   { label: 'Sale Type', key: 'type' },
-  // ];
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Commission Amount', key: 'commission_amount' },
+    { label: 'Commission Percentage', key: 'commission_percentage' },
+    { label: 'Status', key: 'status' },
+    { label: 'Total Price', key: 'total_price' },
+    { label: 'Sale Type', key: 'type' },
+  ];
 
-  // const excelDownloadProducts = map(ExcelDatas?.earnings, (item, key) => ({
-  //   ...item,
-  //   _id: item._id,
-  //   commission_amount: item.commission_amount,
-  //   commission_percentage: item?.commission_percentage,
-  //   status: item.status,
-  //   total_price: item.total_price,
-  //   type: item?.sale?.type,
-  // }));
+  const excelDownloadProducts = map(ExcelData?.earnings, (item, key) => ({
+    ...item,
+    _id: item._id,
+    commission_amount: item.commission_amount,
+    commission_percentage: item?.commission_percentage,
+    status: item.status,
+    total_price: item.total_price,
+    type: item?.sale?.type,
+  }));
 
   return (
     <>
@@ -297,15 +304,33 @@ export default function EarningListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-            {/* <Button>
-              {ExcelDatas && ExcelDatas?.earnings && ExcelDatas?.earnings?.length > 0 && (
-                <CSVLink data={excelDownloadProducts} headers={headers} filename="Earnings.csv">
-                  {`Download (${ExcelDatas?.earnings.length}) `}
-                
+            {ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadProducts}
+                  headers={headers}
+                  filename="Earnings.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.earnings.length})
                 </CSVLink>
-              )}
-          
-            </Button> */}
+              </Button>
+            )}
             <Chip
               color="success"
               variant="filled"
@@ -412,7 +437,7 @@ export default function EarningListView({ minimal, partnerId }) {
                       row={row}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}

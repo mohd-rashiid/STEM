@@ -10,7 +10,7 @@ export default function useTable(props) {
   const [orderBy, setOrderBy] = useState(props?.defaultOrderBy || 'name');
 
   const [rowsPerPage, setRowsPerPage] = useState(props?.defaultRowsPerPage);
-
+  console.log(rowsPerPage);
   const [order, setOrder] = useState(props?.defaultOrder || 'asc');
 
   const [selected, setSelected] = useState(props?.defaultSelected || []);

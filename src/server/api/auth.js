@@ -76,6 +76,37 @@ export const passwordReset = createAsyncThunk(
   }
 );
 
+export const confirmPassword = createAsyncThunk(
+  'auth/password/confirm',
+  async ({ state, enqueueSnackbar, router, token, type }) => {
+    try {
+      const response = await post(`accept/invitation/${token}`, state);
+
+      if (response) {
+        enqueueSnackbar('Password Verified Successfully!');
+        switch (type) {
+          case 'admin':
+            return router.push(paths.auth.login);
+          case 'partner':
+            return router.push(paths.auth.login_partner);
+          case 'school':
+            return router.push(paths.auth.login_school);
+          case 'student':
+            return router.push(paths.auth.login_academy);
+
+          default:
+            router.push(paths.auth.login);
+        }
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch, navigate }) => {
   try {
     const response = await post('dashboard/login', state);
@@ -233,11 +264,11 @@ export const studentRegisterApi = createAsyncThunk(
   async ({ state, enqueueSnackbar, navigate }) => {
     try {
       const response = await post('/student/register', state);
-      console.log(response);
       if (response?.message) {
         enqueueSnackbar(response?.message);
       }
       if (response?.createStudentData?._id) {
+        localStorage.setItem('userRole','student')
         enqueueSnackbar(response?.setPasswordData?.message);
         navigate(paths.auth.login_academy, { replace: true });
         return response;

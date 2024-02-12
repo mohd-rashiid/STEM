@@ -26,6 +26,7 @@ import CourseListView from 'src/pages/School/course/CourseListView';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
+import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -263,6 +264,15 @@ const authRoutes = [
         element: (
           <AuthModernCompactLayout>
             <NewPasswordPage type="create" />
+          </AuthModernCompactLayout>
+        ),
+      },
+
+      {
+        path: 'invitation/:type/:token',
+        element: (
+          <AuthModernCompactLayout>
+            <PasswordVerification />
           </AuthModernCompactLayout>
         ),
       },

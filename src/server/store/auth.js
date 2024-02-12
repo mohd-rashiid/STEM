@@ -7,6 +7,7 @@ import {
   adminLoginApi,
   getUserProfile,
   studentLoginApi,
+  confirmPassword,
   updateUserProfile,
   studentRegisterApi,
 } from '../api/auth';
@@ -126,6 +127,18 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [logoutApi.rejected]: (state, action) => {
+      state.error = action.error;
+    },
+    // confirmPassword
+    [confirmPassword.pending]: (state) => {
+      state.loading = true;
+    },
+    [confirmPassword.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+    },
+    [confirmPassword.rejected]: (state, action) => {
+      state.loading = false;
       state.error = action.error;
     },
   },
