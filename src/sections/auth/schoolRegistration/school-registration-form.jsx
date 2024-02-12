@@ -314,6 +314,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
               <TextField
                 {...params}
                 label="Country"
+                required
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -343,6 +344,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="State"
+                  required
                   onChange={handleTextFieldChangeState}
                   inputProps={{
                     ...params.inputProps,
@@ -370,6 +372,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="District"
+                  required
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
                     ...params.inputProps,

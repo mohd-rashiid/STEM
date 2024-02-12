@@ -1,5 +1,6 @@
 import { isNaN } from 'lodash';
 import { m } from 'framer-motion';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import Countdown from 'react-countdown';
 import { useSnackbar } from 'notistack';
 import { useParams } from 'react-router';
