@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import { useSnackbar } from 'notistack';
 
 import Box from '@mui/material/Box';
 import { Button } from '@mui/material';
@@ -9,8 +10,10 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 import { colors } from 'src/theme/colors';
+import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import { varFade, MotionContainer } from 'src/components/animate';
 
@@ -19,6 +22,27 @@ import { varFade, MotionContainer } from 'src/components/animate';
 export default function AcademyBanner() {
   const mobile = useResponsive('down', 'md');
   const router = useRouter()
+  const { enqueueSnackbar } = useSnackbar();
+  const { token } = useGetToken(TOKEN_PREFIX);
+  const { role } = useGetRoles();
+
+  const checkUserLogged = () => {
+    if (!token && role !== 'student') {
+      enqueueSnackbar('To access the exam material, kindly log in', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return false;
+    }
+    return true;
+  };
+
+  const handleExamViewClick = () => {
+    const logged = checkUserLogged();
+    if (logged) {
+      router.push(paths.auth.exams)
+    }
+  };
 
   return (
     <Box
@@ -68,7 +92,7 @@ export default function AcademyBanner() {
             color="info"
             className='no-hover-effect'
             size="large"
-            onClick={() => router.push(paths.auth.exams)}
+            onClick={handleExamViewClick}
           >
             View all Exams
           </Button>

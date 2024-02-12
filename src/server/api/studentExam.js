@@ -135,7 +135,7 @@ export const registerStudentExam = createAsyncThunk(
 );
 export const submitStudentExamInput = createAsyncThunk(
   'student-exam/input/submit',
-  async ({ enqueueSnackbar, state, navigate }) => {
+  async ({ enqueueSnackbar, state, navigate, resetExam }) => {
     try {
       const URL = `student-exam-input/student/new`;
       const response = await post(URL, state);
@@ -143,6 +143,7 @@ export const submitStudentExamInput = createAsyncThunk(
       if (response) {
         navigate(paths?.auth.exams_over(response?.[0]?.student_exam));
         enqueueSnackbar('Exam Submitted successfully!');
+        resetExam();
         return response;
       }
       return '';

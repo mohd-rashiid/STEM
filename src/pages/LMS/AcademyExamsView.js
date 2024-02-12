@@ -40,6 +40,7 @@ function AcademyExamsView() {
 
   const timeForOneSetQuestion = 3 * 60 * 1000;
   const clearLocalData = () => localStorage.removeItem('t');
+
   const [currentTime, setCurrentTime] = useState(timeForOneSetQuestion);
   const [startExam, setStartExam] = useState(false);
   const [startCountDown, setStartCountDown] = useState(false);
@@ -67,6 +68,16 @@ function AcademyExamsView() {
       const milliseconds = parseInt(savedTime, 10);
       console.log(milliseconds);
       setCurrentTime(milliseconds);
+    }
+  }, []);
+
+  useEffect(() => {
+    const startExamCheck = localStorage.getItem('b');
+    if (isNaN(startExamCheck) || startExamCheck === undefined) {
+      localStorage.removeItem('b');
+    }
+    if (startExamCheck) {
+      setStartExam(startExamCheck);
     }
   }, []);
 
@@ -147,6 +158,14 @@ function AcademyExamsView() {
     localStorage?.setItem('b', true);
   };
 
+  const resetExam = () => {
+    setStartExam(false);
+    setStartCountDown(false);
+    setCurrentTime(timeForOneSetQuestion);
+    localStorage.removeItem('t');
+    localStorage?.removeItem('b');
+  };
+
   const handleRegisterExam = () => {
     const credentials = {
       state: {
@@ -225,6 +244,7 @@ function AcademyExamsView() {
               timeOver={timeOver}
               page={page}
               setPage={setPage}
+              resetExam={resetExam}
             />
           </Box>
         ) : (

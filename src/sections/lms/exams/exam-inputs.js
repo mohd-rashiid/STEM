@@ -96,7 +96,7 @@ QontoStepIcon.propTypes = {
   completed: PropTypes.bool,
 };
 
-export default function ExamInputSteppers({ timeOver, page, setPage, contentLimit }) {
+export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, contentLimit }) {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const [activeStep, setActiveStep] = React.useState(0);
@@ -131,6 +131,7 @@ export default function ExamInputSteppers({ timeOver, page, setPage, contentLimi
   //   setActiveStep((prevActiveStep) => prevActiveStep - 1);
   //   setPage(page - 1);
   // };
+  const [userInputs, setUserInputs] = useState([]);
 
   const submitStudentExamInputData = useCallback(() => {
     const credentials = {
@@ -139,9 +140,10 @@ export default function ExamInputSteppers({ timeOver, page, setPage, contentLimi
       },
       enqueueSnackbar,
       navigate,
+      resetExam,
     };
     dispatch(submitStudentExamInput(credentials));
-  }, [userInputs, enqueueSnackbar, navigate, dispatch]);
+  }, [userInputs, enqueueSnackbar, navigate, resetExam, dispatch]);
 
   useEffect(() => {
     if (timeOver) {
@@ -168,11 +170,10 @@ export default function ExamInputSteppers({ timeOver, page, setPage, contentLimi
   console.log(isSubmitting);
   console.log(errors);
 
-  const [userInputs, setUserInputs] = useState([]);
-
   const onSubmit = handleSubmit(async (loginFormData) => {
     submitStudentExamInputData();
   });
+
   console.log(userInputs);
 
   return (
@@ -275,6 +276,7 @@ ExamInputSteppers.propTypes = {
   timeOver: PropTypes.any,
   contentLimit: PropTypes.any,
   setPage: PropTypes.func,
+  resetExam: PropTypes.func,
   page: PropTypes.number,
 };
 
