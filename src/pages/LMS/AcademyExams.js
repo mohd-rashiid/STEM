@@ -8,6 +8,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExam } from 'src/server/api/lmsExam';
+import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
@@ -44,15 +45,15 @@ function AcademyExams() {
     dispatch(getAllLmsExam(credentials));
   }, [dispatch]);
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     search: '',
-  //     limit: 10,
-  //     dispatch,
-  //   };
-  //   dispatch(getAllLmsExamCertificate(credentials));
-  // }, [dispatch]);
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllLmsExamCertificate(credentials));
+  }, [dispatch]);
 
   const certificateData = [
     {
