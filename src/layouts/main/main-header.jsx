@@ -63,6 +63,13 @@ export default function MainHeader() {
     }
   };
 
+  //   const handleNavigateBack = () => {
+  //   // Display a confirmation message when the user tries to navigate back
+  //   if (window.confirm('Are you sure you want to go back? Your unsaved changes may be lost.')) {
+  //     navigate(-1); // Navigate back
+  //   }
+  // };
+
   return (
     <AppBar>
       <Stack

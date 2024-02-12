@@ -146,6 +146,30 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
   // };
   const [userInputs, setUserInputs] = useState([]);
 
+  // useEffect(() => {
+  //   if (userInputs?.length >= 1) {
+  //     localStorage.setItem(
+  //       'ans',
+  //       JSON.stringify({
+  //         student_inputs: userInputs,
+  //       })
+  //     );
+  //   }
+  // }, [userInputs]);
+
+  // useEffect(() => {
+  //   const storedData = localStorage.getItem('ans');
+  //   const parsedData = JSON.parse(storedData);
+
+  //   if (parsedData && parsedData?.student_inputs) {
+  //     const studentInputs = parsedData?.student_inputs;
+  //     console.log(studentInputs);
+  //     if (studentInputs?.length >= 1) {
+  //       setUserInputs(studentInputs);
+  //     }
+  //   }
+  // }, []);
+
   const submitStudentExamInputData = useCallback(() => {
     const credentials = {
       state: {
