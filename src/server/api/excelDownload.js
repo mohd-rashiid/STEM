@@ -5,14 +5,28 @@ import { activeSnack } from '../store/common';
 
 export const getExcelDetails = createAsyncThunk(
   'static/excel-download',
-  async ({ type, search, lab_model, date, sort, partner, status, dispatch }) => {
+  async ({
+    module_type,
+    sort,
+    date,
+    search,
+    partner,
+    partner_type,
+    lab_model,
+    status,
+    type,
+    country,
+    dispatch,
+  }) => {
     try {
       const response = await get(
-        `/static/admin/excel-download/${type}&search=${search || ''}&lab_model=${
-          lab_model || ''
-        }&dateFrom=${date.from || ''}&dateTo=${date.to || ''}&sort=${sort || ''}&partner=${
-          partner || ''
-        }&status=${status || ''}`
+        `/static/admin/excel-download/${module_type}?sort=${sort || ''}&search=${
+          search || ''
+        }&lab_model=${lab_model || ''}&dateFrom=${date.from || ''}&dateTo=${
+          date.to || ''
+        }&partner=${partner || ''}&partner_type=${partner_type || ''}&status=${status || ''}&type=${
+          type || ''
+        }&country=${country || ''}`
       );
       if (response) {
         return response;

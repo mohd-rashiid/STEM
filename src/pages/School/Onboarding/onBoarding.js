@@ -13,7 +13,7 @@ import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 import useResponsive from 'src/hooks/useResponsive';
 
-import { getClasses } from 'src/server/api/Class';
+import { getClasses } from 'src/server/api/class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
 import { getAllLabModel } from 'src/server/api/labModel';
@@ -262,11 +262,11 @@ export default function OnBoarding() {
                 // width: isMobile && '100%',
                 backgroundColor: isMobile && '#f3f3f3',
                 left: isMobile && '0px',
-                paddingBottom:isMobile && '30px',
-                paddingTop:isMobile && '30px',
-                paddingRight:'20px',
-                paddingLeft:'20px',
-                alignItems:isMobile && 'center'
+                paddingBottom: isMobile && '30px',
+                paddingTop: isMobile && '30px',
+                paddingRight: '20px',
+                paddingLeft: '20px',
+                alignItems: isMobile && 'center',
               }}
             >
               {activeStep !== 0 && (

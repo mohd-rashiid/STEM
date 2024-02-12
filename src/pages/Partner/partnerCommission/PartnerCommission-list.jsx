@@ -1,3 +1,5 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -12,6 +14,7 @@ import TableBody from '@mui/material/TableBody';
 import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -19,6 +22,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
 import Label from 'src/components/label';
@@ -59,9 +63,10 @@ export default function PartneredCommission() {
   const [selectedCountry, setSelectedCountry] = useState('');
 
   const { role } = useGetRoles();
-  const { loading, partnerCommissionList } = useSelector((state) => ({
+  const { loading, partnerCommissionList, ExcelData } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
+    ExcelData: state.excel.ExcelData,
   }));
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
@@ -227,6 +232,41 @@ export default function PartneredCommission() {
         break;
     }
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_commission',
+      sort: '',
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: '',
+      type: sort,
+      country: selectedCountry?.value,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort]);
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Direct Commission', key: 'direct_commission' },
+    { label: 'Hierarchy Commission', key: 'hierarchy_commission' },
+    { label: 'Priority', key: 'priority' },
+    { label: 'Type', key: 'type' },
+    { label: 'Partner Type', key: 'partner_type' },
+  ];
+
+  const excelDownloadProducts = map(ExcelData?.partnerCommissions, (item, key) => ({
+    ...item,
+    _id: item._id,
+    direct_commission: item.direct_commission,
+    hierarchy_commission: item?.hierarchy_commission,
+    priority: item.priority,
+    type: item.type,
+    partner_type: item?.partner_type?.title,
+  }));
+
   return (
     <>
       {openCreatePartnerCommissionDialog && (
@@ -287,24 +327,55 @@ export default function PartneredCommission() {
               />
             ))}
           </Tabs> */}
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs>
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={<Label color={tab.color}>{tab.count}</Label>}
+                />
+              ))}
+            </Tabs>
+            {ExcelData &&
+              ExcelData?.partnerCommissions &&
+              ExcelData?.partnerCommissions?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadProducts}
+                    headers={headers}
+                    filename="Partner Commissions.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.partnerCommissions.length})
+                  </CSVLink>
+                </Button>
+              )}
+          </Stack>
           <PartnerCommissionTableToolbar
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

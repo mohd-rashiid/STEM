@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getExcelDetails } from '../api/ExcelDownload';
+import { getExcelDetails } from '../api/excelDownload';
 
 export const countrySlice = createSlice({
   name: 'country',
