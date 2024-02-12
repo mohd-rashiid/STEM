@@ -1,3 +1,35 @@
+.belowOneMinute {
+  animation: heartbeat 1s infinite;
+  transform-origin: center;
+
+  @keyframes heartbeat {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  &.belowFifteenSeconds {
+    animation: heartbeat 0.3s infinite;
+
+    @keyframes heartbeat {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+  }
+}
 .image-contain {
   .css-3j6ntj,
   MuiBox-root.css-3j6ntj {

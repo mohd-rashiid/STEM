@@ -1,9 +1,8 @@
 import { isNaN } from 'lodash';
-import { m } from 'framer-motion';
 import Countdown from 'react-countdown';
 import { useSnackbar } from 'notistack';
-import { useParams } from 'react-router';
 import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
@@ -29,6 +28,8 @@ function AcademyExamsView() {
   const dispatch = useDispatch();
   const params = useParams();
   const { enqueueSnackbar } = useSnackbar();
+  const mobile = useResponsive('down', 'md');
+  const navigate = useNavigate();
 
   const { exams, loading, studentExamsLoading } = useSelector((state) => ({
     loading: state.lmsExam.loading,
@@ -49,7 +50,23 @@ function AcademyExamsView() {
 
   console.log('exam over :', startExam);
   console.log('timeOver :', timeOver);
-  const mobile = useResponsive('down', 'md');
+
+  useEffect(() => {
+    // const message = 'Are you sure you want to leave? Your unsaved changes may be lost.';
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      const message =
+        'Are you absolutely certain you wish to leave? Your responses might be lost, but you have the option to proceed with the exam until it finishes.';
+      event.returnValue = message;
+      return message;
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, [navigate]);
 
   const handleTick = ({ minutes, seconds }) => {
     const remainingTime = minutes * 60 * 1000 + seconds * 1000;
@@ -131,10 +148,7 @@ function AcademyExamsView() {
     }
 
     return isBelowOneMinute ? (
-      <m.span
-        animate={{ scale: [1, isBelowFifteenSeconds ? 1.16 : 1.1, 1] }}
-        transition={{ duration: isBelowFifteenSeconds ? 0.4 : 0.8, repeat: Infinity }}
-      >
+      <span className={`belowOneMinute  ${isBelowFifteenSeconds ? 'belowFifteenSeconds' : ''}`}>
         <Button
           variant="outlined"
           size="medium"
@@ -143,7 +157,7 @@ function AcademyExamsView() {
         >
           {minutes < 10 ? `0${minutes}` : minutes}:{seconds < 10 ? `0${seconds}` : seconds}
         </Button>
-      </m.span>
+      </span>
     ) : (
       <Button variant="outlined" size="medium" color="inherit" sx={{ color: '#EE8236' }}>
         {isTimeZero ? (

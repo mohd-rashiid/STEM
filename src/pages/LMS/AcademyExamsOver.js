@@ -24,6 +24,7 @@ function AcademyExamsOver() {
     localStorage?.removeItem('b');
     localStorage.removeItem('p');
     localStorage.removeItem('s');
+    // localStorage.removeItem('ans');
   }, []);
 
   return (

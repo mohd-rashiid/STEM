@@ -6,6 +6,8 @@ import { Button } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { useTheme } from '@mui/material/styles';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import { colors } from 'src/theme/colors';
 
 import TextMaxLine from 'src/components/text-max-line';
@@ -33,7 +35,7 @@ function LabModels({ title, subheader, list, selectedLabModel, setSelectedLabMod
       {
         breakpoint: theme.breakpoints.values.sm,
         settings: {
-          slidesToShow: 1,
+          slidesToShow: 2,
         },
       },
     ],
@@ -75,6 +77,8 @@ export default React.memo(LabModels);
 
 function LabModelItem({ item, selectedLabModel, onClick }) {
   const check = selectedLabModel?._id === item?._id
+  const mobile = useResponsive('down', 'md');
+
   return (
     <Paper
       sx={{
@@ -83,10 +87,10 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
       }}
     >
       <Button fullWidth variant={check ? 'contained' : "outlined"} size='large' color={check ? 'info' : 'inherit'}
-        sx={{ fontWeight: 300, height: 65, backgroundColor: check ? colors.stem_blue : colors.white, color: check ? colors.white : colors.stem_blue }}
+        sx={{ px: mobile ? 0 : '', fontWeight: 300, height: 65, backgroundColor: check ? colors.stem_blue : colors.white, color: check ? colors.white : colors.stem_blue }}
         onClick={onClick}
       >
-        <TextMaxLine variant='body2' line={1}>
+        <TextMaxLine variant='body2' line={mobile ? 2 : 1}>
           {item?.title}
         </TextMaxLine>
       </Button>
