@@ -1,3 +1,4 @@
+import { useSnackbar } from 'notistack';
 import { useLocation } from 'react-router';
 
 import Stack from '@mui/material/Stack';
@@ -5,13 +6,14 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import { TextField, Typography, InputAdornment } from '@mui/material';
+import { Button, TextField, Typography, InputAdornment } from '@mui/material';
 
+import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';
@@ -32,12 +34,34 @@ import AccountPopover from '../common/account-popover';
 export default function MainHeader() {
   const theme = useTheme();
   const location = useLocation()
+  const router = useRouter()
 
   const mdUp = useResponsive('up', 'md');
   const mobile = useResponsive('down', 'md');
+  const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
+
+  const { enqueueSnackbar } = useSnackbar();
+  const { role } = useGetRoles();
   const { token } = useGetToken(TOKEN_PREFIX)
 
-  const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
+
+  const checkUserLogged = () => {
+    if (!token && role !== 'student') {
+      enqueueSnackbar('To access the exam material, kindly log in', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return false;
+    }
+    return true;
+  };
+
+  const handleExamViewClick = () => {
+    const logged = checkUserLogged();
+    if (logged) {
+      router.push(paths.auth.exams)
+    }
+  };
 
   return (
     <AppBar>
@@ -109,7 +133,12 @@ export default function MainHeader() {
           <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
             {!token && mdUp && <LoginButton variant='contained' sx={{ backgroundColor: colors.stem_blue, color: colors?.white }} title='Sign up' path={paths.auth.academy_registration} />}
             {!token && mdUp && <LoginButton path={paths.auth.login_academy} sx={{ color: colors?.stem_blue }} />}
-            {mdUp && <LoginButton path={paths.auth.login_academy} sx={{ color: colors?.stem_blue }} title='My Exams' />}
+            {mdUp &&
+              <Button
+                onClick={handleExamViewClick}
+                variant="outlined" sx={{ mr: 1, color: colors?.stem_blue }}>
+                My Exams
+              </Button>}
 
             {!mdUp && <NavMobile data={navConfig} />}
           </Stack>

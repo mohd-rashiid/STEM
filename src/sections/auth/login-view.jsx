@@ -141,7 +141,7 @@ export default function LoginView({ role }) {
       />
 
       <Link
-        href={`${paths.auth.forgot_password}`}
+        href={`${paths.auth.forgot_password}?param=${role}`}
         variant="body2"
         underline="always"
         sx={{

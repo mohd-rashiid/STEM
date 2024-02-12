@@ -42,7 +42,8 @@ export default function NewPasswordView({ type }) {
       .required('Confirm password is required')
       .oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
-
+  const userRole = localStorage.getItem('userRole');
+  console.log(userRole);
   const defaultValues = {
     newPassword: '',
     confirmPassword: '',
@@ -63,7 +64,7 @@ export default function NewPasswordView({ type }) {
     // console.log(data);
 
     const credentials = {
-      state: data,
+      state: { ...data, user_type: userRole },
       enqueueSnackbar,
       router,
       token: params?.token,

@@ -11,6 +11,7 @@ export const registerSchool = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('School Registration Form Submitted Successfully!');
+        localStorage.setItem('userRole','school_user')
         reset();
         openDialog();
         return response;

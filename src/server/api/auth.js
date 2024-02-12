@@ -9,11 +9,14 @@ import { activeSnack } from '../store/common';
 
 export const forgotPassword = createAsyncThunk(
   'auth/forgot',
-  async ({ state, enqueueSnackbar }) => {
+  async ({ state, enqueueSnackbar,handleRoles }) => {
     try {
       const response = await post(`/forgot`, state);
       if (response) {
         enqueueSnackbar('Email Sent Successfully!');
+        if (handleRoles){
+          localStorage.setItem('userRole',handleRoles())
+        }
         useSetToken(response?.token);
         return response;
       }

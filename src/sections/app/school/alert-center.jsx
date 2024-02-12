@@ -56,20 +56,19 @@ function AlertItem({ item }) {
 
   return (
     <TimelineItem sx={{ minHeight: '50px' }}>
-      <TimelineSeparator>
-        <TimelineDot color={(item && handleColor(item?.type)) || 'error'} />
-        {/* {lastTimeline ? null : <TimelineConnector />} */}
-      </TimelineSeparator>
-
-      <TimelineContent>
-        <Typography width="75%" variant="subtitle2">
-          {item?.title}
-        </Typography>
-
-        {/* <Typography variant="caption" sx={{ color: 'text.disabled' }}>
-          {fDateTime(time)}
-        </Typography> */}
-      </TimelineContent>
+      {item?.count > 0 && (
+        <>
+          <TimelineSeparator>
+            <TimelineDot color={(item && handleColor(item?.type)) || 'error'} />
+            {/* {lastTimeline ? null : <TimelineConnector />} */}
+          </TimelineSeparator>
+          <TimelineContent>
+            <Typography width="75%" variant="subtitle2">
+              {item?.title}
+            </Typography>
+          </TimelineContent>
+        </>
+      )}
     </TimelineItem>
   );
 }

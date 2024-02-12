@@ -78,7 +78,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
-
+  const identifier = 'sale';
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -108,11 +108,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     setSaleSingleViewDialog(true);
   };
   console.log(sortDate);
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       // search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value || partnerId,
       status: sort,
       type: saleType,
@@ -138,6 +139,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     selectedPartnerType,
     partnerType,
     selectedPartner?.value,
+    storedRowsPerPage,
   ]);
 
   useEffect(() => {
@@ -416,7 +418,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     <SaleTableRow
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -448,6 +450,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>
