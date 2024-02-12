@@ -1,11 +1,11 @@
 import React from 'react';
 import PropType from 'prop-types';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 
 import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 import CloudDownloadRoundedIcon from '@mui/icons-material/CloudDownloadRounded';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -22,11 +22,11 @@ const CertificateList = ({ materialData }) => {
       <Grid container spacing={mobile ? 0 : 1} mt="5px">
         {materialData?.studentCertificates?.map((item, key) => (
           <Grid key={key} md="4" item sm={12} sx={{ width: mobile && '100%' }}>
-            <Link
+            {/* <Link
               key={key}
               to={paths?.dashboard?.lab_single(item?._id)}
               style={{ textDecoration: 'none' }}
-            >
+            > */}
               <Card
                 sx={{
                   pb: mobile && 2,
@@ -88,7 +88,7 @@ const CertificateList = ({ materialData }) => {
                   Download
                 </Button>
               </Card>
-            </Link>
+            {/* </Link> */}
           </Grid>
         ))}
       </Grid>
