@@ -1,3 +1,8 @@
+.non-select,
+.css-f9f4sa-MuiTypography-root {
+  user-select: none !important;
+}
+
 .belowOneMinute {
   animation: heartbeat 1s infinite;
   transform-origin: center;

@@ -234,7 +234,7 @@ function AcademyExamsView() {
         onClick={handleRegisterExam}
       >
         {`Let's begin the exam`}
-        {studentExamsLoading && <CircularProgress color="inherit" size={17} sx={{ mr: 1 }} />}
+        {studentExamsLoading && <CircularProgress color="inherit" size={17} sx={{ mx: 1 }} />}
       </Button>
     </Stack>
   );
@@ -276,7 +276,7 @@ function AcademyExamsView() {
             />
           </Box>
         ) : (
-          <Container maxWidth="md" sx={{ ml: 0 }}>
+          <Container maxWidth="md" className="exams_wrap" sx={{ ml: 0 }}>
             {renderContentBeforeExam}
           </Container>
         )}
