@@ -143,7 +143,7 @@ export const submitStudentExamInput = createAsyncThunk(
       if (response) {
         navigate(paths?.auth.exams_over(response?.[0]?.student_exam));
         enqueueSnackbar('Exam Submitted successfully!');
-        resetExam();
+        resetExam(false);
         return response;
       }
       return '';

@@ -1,5 +1,6 @@
 import * as Yup from 'yup';
 import * as React from 'react';
+import { isNaN } from 'lodash';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
@@ -125,7 +126,19 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
     const newActiveStep = !isLastStep && activeStep + 1;
     setActiveStep(newActiveStep);
     setPage(page + 1);
+    localStorage.setItem('p', page + 1);
   }, [isLastStep, activeStep, setPage, page]);
+
+  useEffect(() => {
+    const activeStepCheck = localStorage.getItem('p');
+    if (isNaN(activeStepCheck) || activeStepCheck === undefined) {
+      localStorage.removeItem('p');
+    }
+    if (activeStepCheck) {
+      const stepToNum = parseInt(activeStepCheck, 10);
+      setActiveStep(stepToNum - 1);
+    }
+  }, []);
 
   // const handleBack = () => {
   //   setActiveStep((prevActiveStep) => prevActiveStep - 1);

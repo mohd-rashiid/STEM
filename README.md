@@ -1,4 +1,4 @@
-# CRINNOLABES ERP LMS DASHBOARD
+# CRINNOLABES ERP LMS DASHBOARD (v1.4.1)
 
 It is a learning platform with erp system
 

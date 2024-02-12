@@ -7,8 +7,8 @@ import { Box, Tab, Typography } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
 import { getAllClasses } from 'src/server/api/class';
-import { getAllCourses } from 'src/server/api/courses';
 import { getLabModelList } from 'src/server/api/labModel';
+import { getAllPublicCourses } from 'src/server/api/courses';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
@@ -49,7 +49,7 @@ export default function CourseListView() {
       labModel: selectedLabModel?._id !== 1 ? selectedLabModel?._id : "",
       currentClass: currentClass !== 1 ? currentClass : ""
     };
-    dispatch(getAllCourses(credentials));
+    dispatch(getAllPublicCourses(credentials));
   }, [currentClass, dispatch, selectedLabModel?._id]);
 
   useEffect(() => {

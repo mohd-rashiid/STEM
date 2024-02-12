@@ -77,27 +77,17 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${
-        dashboardData?.totalIsCourseOngoingSchoolClass !== 0 &&
-        dashboardData?.totalIsCourseOngoingSchoolClass
-      } ${
-        dashboardData?.totalIsCourseOngoingSchoolClass !== 0 &&
-        dashboardData?.totalIsCourseOngoingSchoolClass === 1
-          ? 'Class'
-          : 'Classes'
+      count: dashboardData?.totalIsCourseOngoingSchoolClass,
+      title: `${dashboardData?.totalIsCourseOngoingSchoolClass} ${
+        dashboardData?.totalIsCourseOngoingSchoolClass === 1 ? 'Class' : 'Classes'
       } not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${
-        dashboardData?.totalIsCourseCompletedSchoolClass !== 0 &&
-        dashboardData?.totalIsCourseCompletedSchoolClass
-      } ${
-        dashboardData?.totalIsCourseCompletedSchoolClass !== 0 &&
-        dashboardData?.totalIsCourseCompletedSchoolClass === 1
-          ? 'Class'
-          : 'Classes'
-      } completed course succesfully!`,
+      count: dashboardData?.totalIsCourseCompletedSchoolClass,
+      title: `${dashboardData?.totalIsCourseCompletedSchoolClass} ${
+        dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
+      } completed course successfully!`,
       // title: `${dashboardData?.totalIsCourseCompletedSchoolClass || 0} ${
       //   dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
       // } completed course succesfully!`,

@@ -65,7 +65,8 @@ export default function PartneredCommission() {
   }));
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
-
+  const identifier = 'partnerCommission';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   // console.log(saleStatus);
   // const handleServiceChange = (selected) => {
   //   setSelectedServices(selected);
@@ -112,13 +113,13 @@ export default function PartneredCommission() {
   // if (!userType === 'country_head') {
   //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
   // }
-  console.log(table.rowsPerPage)
+  console.log(table.rowsPerPage);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       type: sort,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
       country: selectedCountry?.value,
       dispatch,
@@ -132,6 +133,7 @@ export default function PartneredCommission() {
     selectedPartnerType?.value,
     selectedCountry?.value,
     sort,
+    storedRowsPerPage,
   ]);
 
   useEffect(() => {
@@ -182,7 +184,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -393,7 +395,7 @@ export default function PartneredCommission() {
                       // setOpenCountryId={setOpenCountryId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -425,6 +427,7 @@ export default function PartneredCommission() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

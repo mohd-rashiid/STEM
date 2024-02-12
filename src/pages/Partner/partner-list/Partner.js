@@ -22,7 +22,6 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -43,6 +42,7 @@ import { fDate } from 'src/utils/format-time';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -67,6 +67,8 @@ export default function PartnerPage() {
 
   const [sort, setSort] = useState('');
   const [selectedPartnerType, setSelectedPartnerType] = useState();
+  const identifier = 'partner';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -104,12 +106,12 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit: storedRowsPerPage || limit,
       type: sort,
       partner_type: selectedPartnerType?.value,
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, sort, limit, searchText, selectedPartnerType]);
+  }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -424,7 +426,7 @@ export default function PartnerPage() {
           </Table>
         </TableContainer>
 
-        <TablePagination
+        {/* <TablePagination
           rowsPerPageOptions={[1, 5, 10, 25]}
           component="div"
           count={total}
@@ -432,6 +434,15 @@ export default function PartnerPage() {
           page={page}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        /> */}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
         />
       </Card>
 

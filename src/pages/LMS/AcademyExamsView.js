@@ -45,8 +45,10 @@ function AcademyExamsView() {
   const [startExam, setStartExam] = useState(false);
   const [startCountDown, setStartCountDown] = useState(false);
   const [timeOver, setTimeOver] = useState(false);
+  const [page, setPage] = useState(1);
 
-  console.log('data :', timeOver);
+  console.log('exam over :', startExam);
+  console.log('timeOver :', timeOver);
   const mobile = useResponsive('down', 'md');
 
   const handleTick = ({ minutes, seconds }) => {
@@ -78,6 +80,18 @@ function AcademyExamsView() {
     }
     if (startExamCheck) {
       setStartExam(startExamCheck);
+      setStartCountDown(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const pageCheck = localStorage.getItem('p');
+    if (isNaN(pageCheck) || pageCheck === undefined) {
+      localStorage.removeItem('p');
+    }
+    if (pageCheck) {
+      const savedPage = parseInt(pageCheck, 10);
+      setPage(savedPage);
     }
   }, []);
 
@@ -89,6 +103,14 @@ function AcademyExamsView() {
       setTimeout(() => setStartCountDown(true), 100);
     }
   }, [timeForOneSetQuestion, timeOver]);
+
+  // useEffect(() => {
+  //   if(startExam === false){
+  //     setStartCountDown(false);
+  //   }
+
+  // // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [])
 
   // useEffect(() => {
   //   localStorage.setItem('countdownTime', currentTime.toString());
@@ -135,7 +157,6 @@ function AcademyExamsView() {
     );
   };
 
-  const [page, setPage] = useState(1);
   const contentLimit = 5;
 
   useEffect(() => {
@@ -144,7 +165,7 @@ function AcademyExamsView() {
       search: '',
       limit: contentLimit,
       exam: params?.id,
-      shuffle: true,
+      shuffle: false,
       dispatch,
     };
     dispatch(getAllLmsExamContent(credentials));
@@ -156,14 +177,7 @@ function AcademyExamsView() {
     setCurrentTime(timeForOneSetQuestion);
     clearLocalData();
     localStorage?.setItem('b', true);
-  };
-
-  const resetExam = () => {
-    setStartExam(false);
-    setStartCountDown(false);
-    setCurrentTime(timeForOneSetQuestion);
-    localStorage.removeItem('t');
-    localStorage?.removeItem('b');
+    localStorage?.setItem('s', true);
   };
 
   const handleRegisterExam = () => {
@@ -244,7 +258,7 @@ function AcademyExamsView() {
               timeOver={timeOver}
               page={page}
               setPage={setPage}
-              resetExam={resetExam}
+              resetExam={setStartExam}
             />
           </Box>
         ) : (

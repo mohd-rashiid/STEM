@@ -70,7 +70,8 @@ export default function EarningListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
   }));
-
+  const identifier = 'earning';
+  console.log(identifier)
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -372,6 +373,7 @@ export default function EarningListView({ minimal, partnerId }) {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>
