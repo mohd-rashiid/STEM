@@ -1,6 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { createContent, getAllContents, getContentDetails } from '../api/content';
+import {
+  createContent,
+  getAllContents,
+  getContentDetails,
+  getAcademyContentDetails,
+  getAcademyContentsByCourse,
+} from '../api/content';
 // import { covertToJSON } from '../../utils/stateToJson';
 
 export const contentSlice = createSlice({
@@ -40,6 +46,20 @@ export const contentSlice = createSlice({
     },
 
     // get all contents
+    [getAcademyContentsByCourse.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAcademyContentsByCourse.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.contents = action.payload;
+      state.error = {};
+    },
+    [getAcademyContentsByCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all contents
     [getAllContents.pending]: (state) => {
       state.loading = true;
     },
@@ -63,6 +83,19 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // public
+    [getAcademyContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAcademyContentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.contentDetails = action.payload;
+      state.error = {};
+    },
+    [getAcademyContentDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

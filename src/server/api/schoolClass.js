@@ -32,7 +32,7 @@ export const getAllSchoolClass = createAsyncThunk(
     try {
       const URL = `/school-class/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
+      }&partner=${partner || ''}&lab_model=${lab_model || ''}`;
 
       const URL_DROPDOWN = `/school-class/admin/all?search=${search && search}`;
 

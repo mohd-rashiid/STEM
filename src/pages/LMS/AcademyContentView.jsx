@@ -1,0 +1,224 @@
+import PropType from 'prop-types';
+import { Link } from 'react-router-dom';
+import { useParams } from 'react-router';
+import { useTheme } from '@emotion/react';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
+import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import {
+  Box,
+  Tab,
+  Grid,
+  Card,
+  Tabs,
+  Stack,
+  alpha,
+  Container,
+  Typography,
+} from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server/api/content';
+
+import DashboardLoading from 'src/components/loading/DashboardLoading';
+
+import TabContent from '../School/SessionView/TabContent';
+
+
+export default function AcademyContentView({ minimal }) {
+  const dispatch = useDispatch();
+  const params = useParams();
+  const theme = useTheme();
+
+  const { contentDetails, contents, loading } = useSelector((state) => ({
+    contentDetails: state.content.contentDetails,
+    contents: state.content.contents,
+    loading: state.content.loading,
+  }));
+
+  const courseDetails = contentDetails?.course
+
+  const [activeTab, setActiveTab] = useState('video');
+
+  useEffect(() => {
+    const credentials = {
+      contentId: params?.id,
+      dispatch,
+    };
+    dispatch(getAcademyContentDetails(credentials));
+  }, [dispatch, params?.id]);
+
+  useEffect(() => {
+    if (courseDetails?._id) {
+      const credentials = {
+        page: 1,
+        search: '',
+        limit: 10,
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAcademyContentsByCourse(credentials));
+    }
+  }, [dispatch, contentDetails, courseDetails?._id]);
+
+  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+
+  const TABS = [
+    { value: contentDetails?.video_url && 'video', label: contentDetails?.video_url && 'Video' },
+    {
+      value: contentDetails?.pdf_url && 'document',
+      label: contentDetails?.pdf_url && 'Document',
+    },
+    {
+      value: contentDetails?.training_pdf_url && 'training',
+      label: contentDetails?.training_pdf_url && 'Training Material',
+    },
+  ];
+
+  // const handleCompletedContent = () => {
+  //   const credentials = {
+  //     schoolCourseId: courseDetails?._id,
+  //     state: {
+  //       content: contentDetails?._id,
+  //     },
+  //     dispatch,
+  //   };
+  //   dispatch(createCompletedContent(credentials));
+  // };
+
+  // const handleCompletedStatus = () => {
+  //   const isCompleted = courseDetails?.completed_contents?.some(
+  //     (item) => item?.content === contentDetails?._id
+  //   );
+  //   return isCompleted;
+  // };
+
+  return (
+    <>
+      {loading ? <DashboardLoading /> :
+        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
+          <MetaHelmet title="Content" />
+          {/* {!minimal && (
+          <CustomBreadcrumbs
+            heading="Course Details"
+            links={[
+              {
+                name: 'Dashboard',
+                href: paths.dashboard.root,
+              },
+
+              {
+                name: 'Courses',
+                href: paths.dashboard.course,
+              },
+              {
+                name: 'Course View',
+                href: paths.dashboard.course_view(1),
+              },
+              {
+                name: 'Session View',
+              },
+            ]}
+            action=""
+            sx={{
+              mb: { xs: 3, md: 5 },
+            }}
+          />
+        )} */}
+          <Grid container>
+            <Grid md="9">
+              <Box display="flex" justifyContent="space-between" alignItems="center">
+                <Typography fontSize={24} fontWeight={700}>
+                  {contentDetails?.title}
+                </Typography>
+                {/* {handleCompletedStatus() ? (
+                  <Typography
+                    fontWeight={700}
+                    fontSize={15}
+                    color="#22C55E"
+                    display="flex"
+                    alignItems="center"
+                  >
+                    <Check sx={{ color: '#22C55E', mr: '8px', width: '20px', height: '20px' }} />
+                    Completed
+                  </Typography>
+                ) : (
+                  <Button
+                    size="small"
+                    onClick={() => handleCompletedContent()}
+                    sx={{
+                      border: '1px solid #919EAB52',
+                      p: '8px',
+                      fontWeight: 500,
+                      fontSize: '13px',
+                      mr: 4,
+                      '&:hover': {
+                        backgroundColor: '#00A76F29',
+                        color: '#00A76F',
+                        border: 'none',
+                      },
+                    }}
+                  >
+                    Mark as completed
+                  </Button>
+                )} */}
+              </Box>
+              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
+                {contentDetails?.description}
+              </Typography>
+              <Stack mt="20px" mr={2}>
+                <Tabs
+                  value={activeTab}
+                  onChange={(e, newValue) => setActiveTab(newValue)}
+                  sx={{
+                    boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+                  }}
+                >
+                  {TABS?.map((tab) => (
+                    <Tab key={tab.value} value={tab.value} label={tab.label} />
+                  ))}
+                </Tabs>
+                <TabContent activeTab={activeTab} />
+              </Stack>
+            </Grid>
+
+            <Grid md="3">
+              {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
+              {filteredContents?.map((item, key) => (
+                <Link
+                  key={key}
+                  to={paths?.dashboard?.session_view(item?._id)}
+                  style={{ textDecoration: 'none' }}
+                >
+                  <Card sx={{ mb: 2 }}>
+                    <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                      <Typography
+                        fontWeight={600}
+                        fontSize={14}
+                        display="flex"
+                        flexDirection="column"
+                      >
+                        {item?.title}
+                        <Stack direction="row" spacing={0} my="12px">
+                          {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                          {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                        </Stack>
+                      </Typography>
+                    </Box>
+                  </Card>
+                </Link>
+              ))}
+            </Grid>
+          </Grid>
+        </Container>}
+    </>
+  );
+}
+
+AcademyContentView.propTypes = {
+  minimal: PropType.bool,
+};

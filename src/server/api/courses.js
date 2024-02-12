@@ -8,8 +8,8 @@ export const getAllCourses = createAsyncThunk(
   async ({ page, limit, search, school, sort, dispatch }) => {
     try {
       const response = await get(
-        `/course/all?page=${page ?? 1}&search=${search ?? ""}&limit=${limit ?? 10}&sort=${
-          sort ||''
+        `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 10}&sort=${
+          sort || ''
         }&school=${school || ''}`
       );
       return response;
@@ -108,3 +108,21 @@ export const deleteCourse = createAsyncThunk('course/delete', async ({ CourseId,
     throw error?.response?.data?.message;
   }
 });
+
+// public
+export const getAllPublicCourses = createAsyncThunk(
+  'Courses/list',
+  async ({ page, limit, search, labModel, currentClass, dispatch }) => {
+    try {
+      const response = await get(
+        `/course/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&lab_model=${labModel || ''}&class=${currentClass || ''}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

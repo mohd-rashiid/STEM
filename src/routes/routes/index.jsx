@@ -78,7 +78,7 @@ export default function Router() {
     // handle notfound routes
     {
       path: '/',
-      element: <Navigate to="/landing" replace />,
+      element: <Navigate to="/dashboard/app" replace />,
     },
     {
       path: '*',
@@ -131,7 +131,7 @@ export default function Router() {
   return useRoutes([
     {
       path: '/',
-      element: <Navigate to="/dashboard/app" replace />,
+      element: <Navigate to="/landing" replace />,
     },
 
     ...handleRouteByRoles(),

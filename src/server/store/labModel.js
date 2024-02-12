@@ -5,6 +5,7 @@ import {
   createLabModel,
   getAllLabModel,
   deleteLabModel,
+  getLabModelList,
   getLabModelDetails,
   updateLabModelDetails,
 } from '../api/labModel';
@@ -14,7 +15,6 @@ export const labModelSlice = createSlice({
   initialState: {
     loading: false,
     error: {},
-    // labModel
     labModel: {},
     staffDropList: [],
     LabModelDetails: {},
@@ -50,6 +50,19 @@ export const labModelSlice = createSlice({
       state.error = action.error;
     },
 
+    // get all labModel public
+    [getLabModelList.pending]: (state) => {
+      state.loading = true;
+    },
+    [getLabModelList.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.labModel = action.payload;
+      state.error = {};
+    },
+    [getLabModelList.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // get all labModel
     [getAllLabModel.pending]: (state) => {
       state.loading = true;
@@ -58,7 +71,6 @@ export const labModelSlice = createSlice({
       state.loading = false;
       state.labModel = action.payload;
       state.error = {};
-      
     },
     [getAllLabModel.rejected]: (state, action) => {
       state.loading = false;

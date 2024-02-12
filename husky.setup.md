@@ -4,6 +4,7 @@
 4. npx husky add .husky/pre-commit
 5. npm i lint-staged
 6. npm install --save-dev lint-staged
+   chmod +x .husky/\_/husky.sh
 
 # commitlint
 

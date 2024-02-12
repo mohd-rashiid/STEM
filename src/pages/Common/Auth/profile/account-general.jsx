@@ -30,7 +30,9 @@ export default function AccountGeneral() {
   const UpdateUserSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phone: Yup.string().required('Phone number is required'),
+    phone: Yup.string().required('Phone required')
+      .min(10, 'Phone must be at least 10 characters')
+      .max(10, 'Phone must not exceed 10 characters'),
   });
 
   const defaultValues = {

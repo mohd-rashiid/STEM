@@ -33,6 +33,8 @@ axios.interceptors.request.use(
           return 'partner';
         case 'school_user':
           return 'school-user';
+        case 'student':
+          return 'student';
         default:
           return '';
       }
@@ -51,11 +53,11 @@ axios.interceptors.response.use(
   (response) => response,
   (err) => {
     console.error(err.response.status);
-    if (err.response.status === 401) {
-      sessionStorage.clear('token');
-      window.location.replace('/');
-      return Promise.reject(err);
-    }
+    // if (err.response.status === 401) {
+    //   sessionStorage.clear('token');
+    //   window.location.replace(paths.public.landing);
+    //   return Promise.reject(err);
+    // }
     return Promise.reject(err);
   }
 );

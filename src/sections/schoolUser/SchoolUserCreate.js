@@ -91,7 +91,7 @@ export default function CreateSchoolUserDialog({ open, setOpen, isUpdate, setOpe
   }, [isUpdate]);
 
   // useEffect(() => {
-  //   setFlagImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] ?? []);
+  //   setFlagImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] || []);
   // }, [isUpdate]);
 
   const handleClear = () => {

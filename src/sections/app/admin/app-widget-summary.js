@@ -78,13 +78,13 @@ export default function AppWidgetSummary({
         <Stack mx={2}>
           <Typography>
             {subTitle1 || 'Total'}
-            <Typography variant="h4">{total ?? 0}</Typography>
+            <Typography variant="h4">{total || 0}</Typography>
           </Typography>
         </Stack>
         <Stack mx={2}>
           <Typography>
             {subTitle2 || 'Today'}
-            <Typography variant="h4">{todayCount ?? 0}</Typography>
+            <Typography variant="h4">{todayCount || 0}</Typography>
           </Typography>
         </Stack>
       </Stack>

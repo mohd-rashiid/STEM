@@ -42,9 +42,9 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     setSelectedYear(newYear);
   };
   const totalSold =
-    (dashboardData?.totalSoldCount?.totalSchoolSoldCount ?? 0) +
-    (dashboardData?.totalSoldCount?.totalCourseSoldCount ?? 0) +
-    (dashboardData?.totalSoldCount?.totalProductSoldCount ?? 0);
+    (dashboardData?.totalSoldCount?.totalSchoolSoldCount || 0) +
+    (dashboardData?.totalSoldCount?.totalCourseSoldCount || 0) +
+    (dashboardData?.totalSoldCount?.totalProductSoldCount || 0);
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
