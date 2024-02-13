@@ -1,3 +1,41 @@
+.belowOneMinute {
+  animation: heartbeat 1s infinite;
+  transform-origin: center;
+
+  &.belowFifteenSeconds {
+    animation: heartbeat 0.3s infinite;
+  }
+
+  @keyframes heartbeat {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+.image-contain {
+  .css-3j6ntj,
+  MuiBox-root.css-3j6ntj {
+    object-fit: contain !important;
+  }
+}
+.main-head-search {
+  .css-1lblljk-MuiInputBase-input-MuiOutlinedInput-input {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+.no-hover-effect {
+  &:hover {
+    color: #1a447b !important;
+    background-color: #d9deff !important;
+  }
+}
 .my-pdf-reader {
   .my-pdf-reader-iframe {
     // display: none !important;
@@ -326,11 +364,11 @@ input {
       height: 450px;
     }
     @media screen and (max-width: 1024px) {
-      width:650px;
+      width: 650px;
       height: 400px;
     }
     @media screen and (max-width: 768px) {
-      width:500px;
+      width: 500px;
       height: 300px;
     }
   }

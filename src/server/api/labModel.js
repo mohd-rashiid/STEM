@@ -25,11 +25,13 @@ export const createLabModel = createAsyncThunk(
 
 export const getAllLabModel = createAsyncThunk(
   'lab-model/list',
-  async ({ page, search, limit, school,dispatch }) => {
+  async ({ page, search, limit, school, dispatch }) => {
     try {
-      const response = await get(`/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }&school=${school || ''}`);
+      const response = await get(
+        `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&school=${school || ''}`
+      );
       console.log(response);
       if (response) {
         return {
@@ -96,6 +98,25 @@ export const deleteLabModel = createAsyncThunk(
         handleCloseDeleteDialog();
         dispatch(activeSnack({ type: 'success', message: 'lab-model deleted Successfully' }));
         return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getLabModelList = createAsyncThunk(
+  'lab-model/list/all',
+  async ({ page, search, limit, dispatch }) => {
+    try {
+      const response = await get(
+        `/lab-model/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`
+      );
+      console.log(response);
+      if (response) {
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

@@ -3,6 +3,7 @@
 const ROOTS = {
   AUTH: '/auth',
   DASHBOARD: '/dashboard',
+  LMS: '/academy',
 };
 
 // ----------------------------------------------------------------------
@@ -10,12 +11,15 @@ const ROOTS = {
 export const paths = {
   public: {
     landing: '/landing',
+    academy_landing: ROOTS.LMS,
+    course_view: (id) => `${ROOTS.LMS}/course/${id}`,
   },
   // AUTH
   auth: {
     login: `${ROOTS.AUTH}/login/admin`,
     login_partner: `${ROOTS.AUTH}/login/partner`,
     login_school: `${ROOTS.AUTH}/login/school`,
+    login_academy: `${ROOTS.AUTH}/login/academy`,
 
     register: `${ROOTS.AUTH}/register`,
 
@@ -25,10 +29,18 @@ export const paths = {
 
     partner_registration: `${ROOTS.AUTH}/partner-registration`,
     school_registration: `${ROOTS.AUTH}/school-registration`,
+    academy_registration: `${ROOTS.AUTH}/academy-registration`,
 
     create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
     forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,
     forgot_password: `${ROOTS.AUTH}/forgot-password`,
+    password_verification:(type, token) =>  `${ROOTS.AUTH}/invitation/:${type}/:${token}`,
+
+    course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
+    exams: `${ROOTS.LMS}/exams`,
+    exams_view: (id) => `${ROOTS.LMS}/exams/${id}`,
+    exams_over: (id) => `${ROOTS.LMS}/exams/${id}/over`,
+    student_profile: `${ROOTS.LMS}/my-profile`,
   },
   // DASHBOARD
   dashboard: {
@@ -62,7 +74,7 @@ export const paths = {
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_profile: `${ROOTS.DASHBOARD}/school-profile`,
     course: `${ROOTS.DASHBOARD}/course`,
-    
+
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
     session_view: (id) => `${ROOTS.DASHBOARD}/session/${id}`,
     lab: `${ROOTS.DASHBOARD}/lab`,
@@ -80,4 +92,11 @@ export const paths = {
     earnings: `${ROOTS.DASHBOARD}/earnings`,
     supportMaterial: `${ROOTS.DASHBOARD}/supportMaterial`,
   },
+};
+
+export const AuthRoles = {
+  admin: 'Admin',
+  partner: 'Partner',
+  school: 'School',
+  academy: 'Academy',
 };

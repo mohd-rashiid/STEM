@@ -34,10 +34,10 @@ export const getAllSchoolCourse = createAsyncThunk(
   'school-course/list',
   async ({ page, search, limit, schoolClass, schoolClassDivision, sort, dispatch }) => {
     try {
-      const URL = `/school-course/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-        limit ?? 10
-      }&school_class=${schoolClass ?? ''}&school_division=${schoolClassDivision || ''}&sort=${
-        sort ?? 'all'
+      const URL = `/school-course/admin/all?page=${page || 1}&search=${search || ''}&limit=${
+        limit || 10
+      }&school_class=${schoolClass || ''}&school_division=${schoolClassDivision || ''}&sort=${
+        sort || 'all'
       }`;
 
       const URL_DROPDOWN = `/school-course/admin/all?search=${search && search}`;

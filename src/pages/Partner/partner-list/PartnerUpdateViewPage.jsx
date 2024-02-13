@@ -151,7 +151,9 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.number().required('Phone is required'),
+    phone: Yup.number().required('Phone required')
+      .min(10, 'Phone must be at least 10 characters')
+      .max(10, 'Phone must not exceed 10 characters'),
     qualification: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
@@ -163,7 +165,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     partner_type: Yup.object(),
   });
 
-  const defaultValues = useMemo( 
+  const defaultValues = useMemo(
     () => ({
       name: partnerDetails?.name || '',
       phone: partnerDetails?.phone || '',

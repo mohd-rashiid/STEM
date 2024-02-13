@@ -10,7 +10,7 @@ import LogoLg from 'src/components/logo/logoLg';
 
 // ----------------------------------------------------------------------
 
-export default function AuthClassicLayout({ children, image, title, role }) {
+export default function AuthClassicLayoutModified({ children, image, title, role }) {
   const mdUp = useResponsive('up', 'md');
 
   const renderContent = (
@@ -90,7 +90,7 @@ export default function AuthClassicLayout({ children, image, title, role }) {
   );
 }
 
-AuthClassicLayout.propTypes = {
+AuthClassicLayoutModified.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
   title: PropTypes.string,

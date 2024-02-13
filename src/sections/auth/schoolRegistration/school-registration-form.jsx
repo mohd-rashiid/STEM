@@ -61,7 +61,9 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const [terms, setTerms] = useState(false);
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
-    phone: Yup.string(),
+    phone: Yup.string()
+      .min(10, 'Phone must be at least 10 characters')
+      .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
@@ -107,7 +109,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
-        partner_code:partnerCode|| partnerCodeCheck,
+        partner_code: partnerCode || partnerCodeCheck,
         address: {
           ...data?.address,
           country: selectedCountry,
@@ -237,10 +239,10 @@ export default function SchoolRegistrationForm({ openDialog }) {
             label="Partner Code"
             onChange={handlePartnerCodeChange}
             value={partnerCodeCheck}
-            // onChange={(e) => {
-            //   setPartnerCode(e.target.value);
-            //   dispatch(checkProductName(e.target.value));
-            // }}
+          // onChange={(e) => {
+          //   setPartnerCode(e.target.value);
+          //   dispatch(checkProductName(e.target.value));
+          // }}
           />
           {partnerCodeCheck && (
             <>
@@ -312,6 +314,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
               <TextField
                 {...params}
                 label="Country"
+                required
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -341,6 +344,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="State"
+                  required
                   onChange={handleTextFieldChangeState}
                   inputProps={{
                     ...params.inputProps,
@@ -368,6 +372,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="District"
+                  required
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
                     ...params.inputProps,

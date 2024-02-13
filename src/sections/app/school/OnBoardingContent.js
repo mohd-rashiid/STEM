@@ -309,7 +309,7 @@ export default function OnBoardingContent({ onBoardingData }) {
             Test description test description hjghdrtsdesa gcfsser
           </Typography> */}
           <Grid container spacing={1}>
-            {classes?.classs?.map((item, key) => (
+            {classes?.classes?.map((item, key) => (
               <Grid lg="3" md="4" sm="6" xs="12">
                 <Card
                   variant="outlined"

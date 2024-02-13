@@ -107,7 +107,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   // console.log(status);
 
   // useEffect(() => {
-  //   setImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] ?? []);
+  //   setImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] || []);
   // }, [isUpdate]);
   useEffect(() => {
     if (isUpdate?._id) {
