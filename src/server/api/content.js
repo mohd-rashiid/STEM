@@ -28,9 +28,7 @@ export const getAllContents = createAsyncThunk(
   async ({ page, search, limit, courseId, school, course, dispatch }) => {
     try {
       const response = await get(
-        `/content/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&course=${courseId ?? ''}&school=${school || ''}&course=${course || ''}`
+        `/content/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&course=${courseId ?? ''}&school=${school || ''}&course=${course || ''}`
       );
       if (response) {
         return response;
@@ -119,9 +117,7 @@ export const getAcademyContentsByCourse = createAsyncThunk(
   async ({ page, search, limit, courseId, dispatch }) => {
     try {
       const response = await get(
-        `/content/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&course=${courseId || ''}`
+        `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}}&course=${courseId || ''}`
       );
       if (response) {
         return response;

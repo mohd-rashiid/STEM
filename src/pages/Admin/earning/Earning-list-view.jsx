@@ -70,8 +70,10 @@ export default function EarningListView({ minimal, partnerId }) {
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
   }));
-  const identifier = 'earning';
-  console.log(identifier)
+  const identifier = 'admin-earning';
+  console.log(identifier);
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -88,7 +90,7 @@ export default function EarningListView({ minimal, partnerId }) {
       sort,
       date: sortDate,
       search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: partnerId,
       dispatch,
     };
@@ -97,7 +99,17 @@ export default function EarningListView({ minimal, partnerId }) {
     } else {
       dispatch(getAllEarning(credentials));
     }
-  }, [dispatch, partnerId, partnerType, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    partnerId,
+    partnerType,
+    searchText,
+    sort,
+    sortDate,
+    storedRowsPerPage,
+    table.page,
+    table.rowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -328,12 +340,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -343,7 +355,7 @@ export default function EarningListView({ minimal, partnerId }) {
                       row={row}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}

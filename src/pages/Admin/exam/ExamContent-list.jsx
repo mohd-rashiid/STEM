@@ -89,6 +89,8 @@ export default function Content() {
   console.log(setSort);
   const [tableData, setTableData] = useState([]);
   const totalPage = examContents?.total;
+  const identifier = 'admin-examContent';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -107,7 +109,7 @@ export default function Content() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       exam: params.id,
       school: selectedSchool?.value,
@@ -115,7 +117,15 @@ export default function Content() {
       dispatch,
     };
     dispatch(getAllExamContents(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, params.id, selectedSchool?.value]);
+  }, [
+    dispatch,
+    searchText,
+    storedRowsPerPage,
+    table.page,
+    table.rowsPerPage,
+    params.id,
+    selectedSchool?.value,
+  ]);
 
   useEffect(() => {
     setTableData(examContents?.examContents);
@@ -194,9 +204,9 @@ export default function Content() {
       case 'School':
         setSelectedSchool();
         break;
-        case 'Search':
-          setSearchText();
-          break;
+      case 'Search':
+        setSearchText();
+        break;
       case 'Reset':
         setSelectedSchool();
         setSearchText();
@@ -258,7 +268,8 @@ export default function Content() {
                 {
                   title: 'School',
                   value: selectedSchool?.label,
-                },    {
+                },
+                {
                   title: 'Search',
                   value: searchText,
                 },
@@ -318,12 +329,12 @@ export default function Content() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -333,7 +344,7 @@ export default function Content() {
                       // setOpenExamContentId={setOpenExamContentId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -365,6 +376,7 @@ export default function Content() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

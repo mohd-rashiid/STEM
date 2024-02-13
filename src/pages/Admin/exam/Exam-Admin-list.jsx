@@ -102,11 +102,14 @@ export default function Exams() {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
   console.log(type);
+
+  const identifier = 'admin-exam';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       school: selectedSchool?.value,
       course: selectedCourse?.value,
@@ -122,6 +125,7 @@ export default function Exams() {
     selectedSchool?.value,
     selectedCourse?.value,
     type,
+    storedRowsPerPage,
   ]);
 
   useEffect(() => {
@@ -207,9 +211,9 @@ export default function Exams() {
       case 'Exam Type':
         setTypeLabel();
         break;
-        case 'Search':
-          setSearchText();
-          break;
+      case 'Search':
+        setSearchText();
+        break;
       case 'Reset':
         setSelectedSchool();
         setSelectedCourse();
@@ -363,12 +367,12 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -378,7 +382,7 @@ export default function Exams() {
                       // setOpenExamId={setOpenExamId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -410,6 +414,7 @@ export default function Exams() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

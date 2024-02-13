@@ -55,7 +55,7 @@ const adminSideBarData = [
     items: [
       { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
       { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
-      { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
+      // { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
       { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
       {
         title: 'Support Material',

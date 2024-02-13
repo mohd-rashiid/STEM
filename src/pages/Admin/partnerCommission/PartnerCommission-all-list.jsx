@@ -63,6 +63,9 @@ export default function PartneredCommission() {
     loading: state.enquiry.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
+  const identifier = 'admin-partnerCommission';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -107,7 +110,7 @@ export default function PartneredCommission() {
       page: table.page + 1,
       search: searchText || '',
       type: sort,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
       country: selectedCountry?.value,
       dispatch,
@@ -121,6 +124,7 @@ export default function PartneredCommission() {
     selectedPartnerType?.value,
     selectedCountry?.value,
     sort,
+    storedRowsPerPage,
   ]);
 
   useEffect(() => {
@@ -365,12 +369,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -380,7 +384,7 @@ export default function PartneredCommission() {
                       // setOpenCountryId={setOpenCountryId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -412,6 +416,7 @@ export default function PartneredCommission() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

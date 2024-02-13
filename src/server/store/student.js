@@ -25,29 +25,40 @@ export const studentSlice = createSlice({
   },
   extraReducers: {
     // create students details
+    // [createStudent.pending]: (state) => {
+    //   state.loading = true;
+    // },
+    // [createStudent.fulfilled]: (state, action) => {
+    //   // const jsonState = covertToJSON(state)?.students;
+    //   // const newStudentList = jsonState?.students;
+    //   // const modifiedStudentList = {
+    //   //   ...jsonState,
+    //   //   students: Array.isArray(newStudentList)
+    //   //     ? [action.payload, ...newStudentList]
+    //   //     : [action.payload],
+    //   // };
+    //   state.loading = false;
+    //   state.students = action.payload;
+    //   // state.studentDetails = action.payload;
+    //   // state.students = modifiedStudentList;
+    //   state.error = {};
+    // },
+    // [createStudent.rejected]: (state, action) => {
+    //   state.loading = false;
+    //   state.error = action.error;
+    // },
     [createStudent.pending]: (state) => {
       state.loading = true;
     },
     [createStudent.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.students;
-      const newStudentList = jsonState?.students;
-      const modifiedStudentList = {
-        ...jsonState,
-        students: Array.isArray(newStudentList)
-          ? [action.payload, ...newStudentList]
-          : [action.payload],
-      };
       state.loading = false;
-      state.students = action.payload;
-      state.studentDetails = action.payload;
-      state.students = modifiedStudentList;
       state.error = {};
+      state.studentDetails = action.payload;
     },
     [createStudent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
-
     // get all students
     [getAllStudents.pending]: (state) => {
       state.loading = true;

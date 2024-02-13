@@ -64,11 +64,14 @@ export default function SaleListView() {
     loading: state.enquiry.loading,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
-  const identifier = 'sale';
+  // console.log(saleList);
   const [type, setType] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
+
+  const identifier = 'admin-sale';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   // const [selectedServices, setSelectedServices] = useState([]);
 
   // console.log(type);
@@ -107,7 +110,7 @@ export default function SaleListView() {
       page: table.page + 1,
       search: searchText || '',
       date: sortDate,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: '',
       status: sort,
 
@@ -117,7 +120,16 @@ export default function SaleListView() {
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    type,
+    searchText,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -316,12 +328,12 @@ export default function SaleListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -329,7 +341,7 @@ export default function SaleListView() {
                     <SaleTableRow
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}

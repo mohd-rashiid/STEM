@@ -464,7 +464,7 @@ export default function PartneredCommission() {
                     <PartnerCommissionTableRow
                       // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
                       // setOpenCountryId={setOpenCountryId}
-                      index={index}
+                      index={index} 
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}

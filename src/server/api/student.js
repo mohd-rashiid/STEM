@@ -11,12 +11,12 @@ export const createStudent = createAsyncThunk(
     try {
       const URL = `/student/admin/new`;
       const response = await post(URL, state);
+
       if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Student created Successfully' }));
+        setOpenStudentSuccessDialog(true);
         handleClose();
         handleClear();
-        // dispatch(activeSnack({ type: 'success', message: 'Student created Successfully' }));
-        activeSnack({ type: 'success', message: 'Student created Successfully' });
-        dispatch(setOpenStudentSuccessDialog());
 
         dispatch(
           getAllStudents({
@@ -30,10 +30,11 @@ export const createStudent = createAsyncThunk(
         );
         return response;
       }
+
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-
+      console.log(error);
       throw error?.response?.data?.message;
     }
   }
@@ -44,7 +45,7 @@ export const getAllStudents = createAsyncThunk(
   async ({ page, search, limit, school, student_type, dispatch }) => {
     try {
       const URL_ALL = `/student/admin/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${
-        limit ?? 10
+        limit || 5
       }&school=${school || ''}&student_type=${student_type || ''}`;
       //
       const response = await get(URL_ALL);

@@ -128,7 +128,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
-        <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+        <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField

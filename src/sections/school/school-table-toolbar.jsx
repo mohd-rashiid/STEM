@@ -6,7 +6,6 @@ import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
@@ -275,10 +274,10 @@ export default function SchoolTableToolbar({
                 ),
               }}
             />
-
+            {/* 
             <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+            </IconButton> */}
           </Stack>
         )}
       </Stack>

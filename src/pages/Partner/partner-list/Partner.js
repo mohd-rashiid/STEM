@@ -207,7 +207,7 @@ export default function PartnerPage() {
       count: partnersList?.count?.sub_head,
     },
   ];
-  useEffect(() => {
+  useEffect(() => { 
     const credentials = {
       module_type: 'partner',
       sort,

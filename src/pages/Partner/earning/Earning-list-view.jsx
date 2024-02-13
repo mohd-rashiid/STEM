@@ -432,7 +432,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
-                    <EarningTableRow
+                    <EarningTableRow 
                       key={row.id}
                       row={row}
                       index={index}

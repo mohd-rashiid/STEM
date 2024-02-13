@@ -1,14 +1,17 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
+import { Navigate, useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
+// import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import { Typography, CircularProgress } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -41,6 +44,7 @@ export default function StudentTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
+  const navigate = useNavigate();
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -50,6 +54,12 @@ export default function StudentTableRow({
 
     dispatch(deleteStudent(credentials));
     confirm.onFalse();
+  };
+  const handleViewClick = (id) => {
+    navigate(paths.dashboard.student_view(id), {
+      state: id,
+    });
+    // handleCloseMenu();
   };
   return (
     <>
@@ -61,9 +71,9 @@ export default function StudentTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {/* {index + 1}    */}
@@ -102,11 +112,14 @@ export default function StudentTableRow({
           View
         </MenuItem> */}
 
-        <MenuItem onClick={() => handleEditClick(row)}>
+        {/* <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:pen-bold" />
           Edit
+        </MenuItem> */}
+        <MenuItem onClick={() => handleViewClick(_id)}>
+          <Iconify icon="solar:eye-bold" />
+          View
         </MenuItem>
-
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <MenuItem

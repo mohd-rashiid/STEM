@@ -28,9 +28,7 @@ export const getAllLabModel = createAsyncThunk(
   async ({ page, search, limit, school, dispatch }) => {
     try {
       const response = await get(
-        `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&school=${school || ''}`
+        `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&school=${school || ''}`
       );
       console.log(response);
       if (response) {

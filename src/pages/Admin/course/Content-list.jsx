@@ -65,6 +65,9 @@ export default function Content() {
     contents: state.content.contents,
   }));
   console.log(contents);
+  const identifier = 'admin-courseContent';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -106,7 +109,7 @@ export default function Content() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       courseId: params.id,
       school: selectedSchool?.value,
@@ -122,6 +125,7 @@ export default function Content() {
     params.id,
     selectedSchool?.value,
     selectedCourse?.value,
+    storedRowsPerPage,
   ]);
 
   useEffect(() => {
@@ -335,12 +339,12 @@ export default function Content() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -350,7 +354,7 @@ export default function Content() {
                       // setOpenContentId={setOpenContentId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -382,6 +386,7 @@ export default function Content() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

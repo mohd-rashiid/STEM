@@ -86,6 +86,8 @@ export default function Student() {
   //   to: '',
   // });
   // const [sort, setSort] = useState('school');
+  const identifier = 'admin-student';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentsList?.total;
@@ -108,14 +110,21 @@ export default function Student() {
       page: table.page + 1,
       search: searchText || '',
 
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       school: selectedSchool?.value,
       student_type: '',
       dispatch,
     };
     dispatch(getAllStudents(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedSchool?.value]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedSchool?.value,
+  ]);
 
   useEffect(() => {
     setTableData(studentsList?.students);
@@ -191,6 +200,7 @@ export default function Student() {
         <StudentSuccessDialog
           // isUpdate={openStudentId}
           // setOpenStudentId={setOpenStudentId}
+          onClose={() => setOpenStudentSuccessDialog(false)}
           setOpen={setOpenStudentSuccessDialog}
           open={openStudentSuccessDialog}
         />
@@ -208,15 +218,15 @@ export default function Student() {
               name: 'Students',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreateStudentDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Student
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateStudentDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Student
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -317,12 +327,12 @@ export default function Student() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -332,7 +342,7 @@ export default function Student() {
                       // setOpenStudentId={setOpenStudentId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -364,6 +374,7 @@ export default function Student() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

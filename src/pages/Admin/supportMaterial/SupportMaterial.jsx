@@ -53,7 +53,7 @@ export default function SupportMaterial() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-
+  console.log(table);
   const [selectedSchool, setSelectedSchool] = useState('');
 
   const { role } = useGetRoles();
@@ -63,6 +63,9 @@ export default function SupportMaterial() {
   }));
   console.log(role, theme);
   console.log(supportMaterialList);
+
+  const identifier = 'admin-supportMaterial';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -86,7 +89,7 @@ export default function SupportMaterial() {
   // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = supportMaterialList?.response?.total;
+  const totalPage = supportMaterialList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -106,13 +109,20 @@ export default function SupportMaterial() {
       page: table.page + 1,
       search: searchText || '',
 
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       school: selectedSchool?.value,
       dispatch,
     };
     dispatch(getAllSupportMaterial(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedSchool?.value]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    selectedSchool?.value,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(supportMaterialList?.supportMaterials);
@@ -305,12 +315,12 @@ export default function SupportMaterial() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -320,7 +330,7 @@ export default function SupportMaterial() {
                       // setOpenSupportMaterialId={setOpenSupportMaterialId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -349,6 +359,7 @@ export default function SupportMaterial() {
             page={table.page}
             rowsPerPage={table.rowsPerPage}
             onPageChange={table.onChangePage}
+            identifier={identifier}
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}

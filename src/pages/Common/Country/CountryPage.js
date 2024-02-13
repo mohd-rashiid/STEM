@@ -15,7 +15,6 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -25,7 +24,7 @@ import { getAllCountry, deleteCountry } from 'src/server/api/country';
 // components
 import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
-import Scrollbar from 'src/components/scrollbar';
+// import Scrollbar from 'src/components/scrollbar';
 // import { deleteCountry, getAllEnquiry } from 'src/server/api/enquiry';
 
 import ListHead from 'src/sections/common/ListHead';
@@ -33,6 +32,7 @@ import ListHead from 'src/sections/common/ListHead';
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
+import { TablePaginationCustom } from 'src/components/table';
 
 // ----------------------------------------------------------------------
 
@@ -75,16 +75,18 @@ export default function Country() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = countryList?.total;
+  const identifier = 'country';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit: storedRowsPerPage || limit,
     };
     dispatch(getAllCountry(credentials));
-  }, [dispatch, page, limit, searchText]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
@@ -188,7 +190,6 @@ export default function Country() {
           />
         </Stack>
 
-        <Scrollbar>
           <TableContainer sx={{ minWidth: 800 }}>
             <Table>
               {loading && (
@@ -317,19 +318,16 @@ export default function Country() {
               )}
             </Table>
           </TableContainer>
-        </Scrollbar>
+ 
 
-        {total > 0 && (
-          <TablePagination
-            rowsPerPageOptions={[1, 5, 10, 25]}
-            component="div"
-            count={total}
-            rowsPerPage={limit}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        )}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        />
       </Card>
     </>
   );

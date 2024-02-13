@@ -33,7 +33,7 @@ export const getAllEnquiry = createAsyncThunk(
       let URL = '';
 
       if (isDropDown) {
-        URL = `/enquiry/admin/all?page=${page && page}&limit=${limit && limit}`;
+        URL = `/enquiry/admin/all?page=${page && page}&limit=${limit || 5}`;
       } else {
         URL = `/enquiry/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit

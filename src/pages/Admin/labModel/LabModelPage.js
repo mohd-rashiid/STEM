@@ -16,7 +16,7 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
+  // TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -27,7 +27,8 @@ import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
 // components
 import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
-import Scrollbar from 'src/components/scrollbar';
+
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -82,17 +83,19 @@ export default function LabModel() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState('');
   const total = labModelList?.total;
+  const identifier = 'admin-labModel';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit:storedRowsPerPage || limit,
       school: selectedSchoolId,
     };
     dispatch(getAllLabModel(credentials));
-  }, [dispatch, page, limit, selectedSchoolId, searchText]);
+  }, [dispatch, page, limit, selectedSchoolId, searchText, storedRowsPerPage]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
@@ -260,72 +263,71 @@ export default function LabModel() {
         
         </Stack> */}
 
-        <Scrollbar>
-          <TableContainer sx={{ minWidth: 800 }}>
-            <Table>
-              {loading && (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              )}
+        <TableContainer sx={{ minWidth: 800 }}>
+          <Table>
+            {loading && (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CircularProgress color="warning" />
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
 
-              {labModelList?.labModels <= 0 ? (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography variant="h6" paragraph>
-                          No Lab Model yet!
-                        </Typography>
+            {labModelList?.labModels <= 0 ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Typography variant="h6" paragraph>
+                        No Lab Model yet!
+                      </Typography>
 
-                        <Typography variant="body2">
-                          No results found &nbsp;
-                          <br /> Try checking for typos or using complete words.
-                        </Typography>
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              ) : (
-                <>
-                  <ListHead
-                    order={sortDirection}
-                    orderBy={sortBy}
-                    headLabel={TABLE_HEAD}
-                    rowCount={total}
-                    onRequestSort={handleRequestSort}
-                    numSelected={selectedCountryIds.length}
-                    onSelectAllClick={handleSelectAllClick}
-                    // isCheckBox
-                  />
-                  <TableBody>
-                    {labModelList?.labModels?.map((item, key) => {
-                      const { _id, lab_cost, description, title, createdAt } = item;
-                      const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
-                      return (
-                        <TableRow
-                          hover
-                          key={_id}
-                          tabIndex={-1}
-                          role="checkbox"
-                          selected={selectedCountry}
-                        >
-                          <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
-                          {/* <TableCell align="left">
+                      <Typography variant="body2">
+                        No results found &nbsp;
+                        <br /> Try checking for typos or using complete words.
+                      </Typography>
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <>
+                <ListHead
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedCountryIds.length}
+                  onSelectAllClick={handleSelectAllClick}
+                  // isCheckBox
+                />
+                <TableBody>
+                  {labModelList?.labModels?.map((item, key) => {
+                    const { _id, lab_cost, description, title, createdAt } = item;
+                    const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
+                    return (
+                      <TableRow
+                        hover
+                        key={_id}
+                        tabIndex={-1}
+                        role="checkbox"
+                        selected={selectedCountry}
+                      >
+                        <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                        {/* <TableCell align="left">
                             {flag_image && flag_image.url && (
                               <img
                                 src={flag_image.url}
@@ -334,75 +336,71 @@ export default function LabModel() {
                               />
                             )}
                           </TableCell> */}
-                          <TableCell align="left">{title}</TableCell>
-                          <TableCell
-                            align="left"
-                            style={{
-                              maxWidth: '100px',
-                              whiteSpace: 'normal',
-                              wordWrap: 'break-word',
-                            }}
+                        <TableCell align="left">{title}</TableCell>
+                        <TableCell
+                          align="left"
+                          style={{
+                            maxWidth: '100px',
+                            whiteSpace: 'normal',
+                            wordWrap: 'break-word',
+                          }}
+                        >
+                          {description}
+                        </TableCell>
+
+                        <TableCell align="left">
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            spacing={2}
+                            sx={{ cursor: 'pointer' }}
+                            // onClick={() => handleEditClick(_id)}
                           >
-                            {description}
-                          </TableCell>
+                            {lab_cost}
+                          </Stack>
+                        </TableCell>
+                        {/* <TableCell align="left">{currency_symbol}</TableCell> */}
 
-                          <TableCell align="left">
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              spacing={2}
-                              sx={{ cursor: 'pointer' }}
-                              // onClick={() => handleEditClick(_id)}
+                        <TableCell align="right">
+                          <Stack direction="row" alignItems="center" justifyContent="end">
+                            <IconButton
+                              size="large"
+                              color="inherit"
+                              onClick={() => handleEditClick(item)}
                             >
-                              {lab_cost}
-                            </Stack>
-                          </TableCell>
-                          {/* <TableCell align="left">{currency_symbol}</TableCell> */}
-
-                          <TableCell align="right">
-                            <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton
-                                size="large"
-                                color="inherit"
-                                onClick={() => handleEditClick(item)}
-                              >
-                                <Iconify icon="eva:edit-fill" />
-                              </IconButton>
-                              <IconButton
-                                size="large"
-                                color="error"
-                                onClick={() => handleDeleteClick(item)}
-                              >
-                                <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                              <Iconify icon="eva:edit-fill" />
+                            </IconButton>
+                            <IconButton
+                              size="large"
+                              color="error"
+                              onClick={() => handleDeleteClick(item)}
+                            >
+                              <Iconify icon="eva:trash-2-outline" />
+                            </IconButton>
+                          </Stack>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
-                </>
-              )}
-            </Table>
-          </TableContainer>
-        </Scrollbar>
+                    );
+                  })}
+                  {emptyRows > 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </>
+            )}
+          </Table>
+        </TableContainer>
 
-        {total > 0 && (
-          <TablePagination
-            rowsPerPageOptions={[1, 5, 10, 25]}
-            component="div"
-            count={total}
-            rowsPerPage={limit}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        )}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        />
       </Card>
     </>
   );

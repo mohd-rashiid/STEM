@@ -22,8 +22,8 @@ export const FileUploadCustom = ({
   theme,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/image/admin/upload${uploadUrl}`;
-  const deleteDefaultUrl = deleteUrl || '/image/admin/delete';
+  const uploadBaseUrl = `/file/admin/upload`;
+  const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = 2;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
@@ -70,7 +70,7 @@ export const FileUploadCustom = ({
           try {
             setUploadLoad(true);
 
-            const res = await post(uploadBaseUrl, { image: reader.result });
+            const res = await post(uploadBaseUrl, { file: reader.result });
 
             if (res) {
               setImagesPreview([...imagesPreview, res]);
