@@ -13,7 +13,7 @@ export const registerPartner = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('Partner Registration Form Submitted Successfully!');
-        localStorage.setItem('userRole','partner')
+        localStorage.setItem('userRole', 'partner');
         reset();
         openDialog();
         return response;
@@ -67,13 +67,16 @@ export const getAllPartner = createAsyncThunk(
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);
+      // if (response) {
+      //   return {
+      //     // response,
+      //     partners: response?.partners,
+      //     total: response?.total,
+      //     page: response?.page,
+      //   };
+      // }
       if (response) {
-        return {
-          // response,
-          partners: response?.partners,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

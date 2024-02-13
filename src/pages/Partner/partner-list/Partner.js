@@ -201,7 +201,7 @@ export default function PartnerPage() {
       count: partnersList?.count?.franchise,
     },
     {
-      value: 'country_head',
+      value: 'sub_head',
       label: 'Sub Partner',
       color: 'error',
       count: partnersList?.count?.sub_head,

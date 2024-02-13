@@ -466,7 +466,7 @@ export default function PartneredCommission() {
                       // setOpenCountryId={setOpenCountryId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
