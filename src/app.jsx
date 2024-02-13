@@ -19,11 +19,13 @@ import { SettingsDrawer, SettingsProvider } from 'src/components/settings';
 // style
 import './style/custom.scss';
 import store from './server/store/store';
+import useCopyEncryption from './hooks/useCopyEncryption';
 import { SnackbarAlert } from './components/snack/snackAlert';
 // ----------------------------------------------------------------------
 
 export default function App() {
   useScrollToTop();
+  useCopyEncryption();
 
   return (
     <SettingsProvider

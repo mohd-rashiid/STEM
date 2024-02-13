@@ -8,7 +8,7 @@ import { Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { CurrencySwitch } from 'src/hooks/Currency';
+import { CurrencySwitch } from 'src/hooks/use-currency';
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
@@ -42,7 +42,7 @@ export default function EarningTableRow({
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   console.log((page - 1) * rowsPerPage + index + 1);
   console.log(rowsPerPage);
- 
+
   return (
     <>
       {loading ? (
@@ -66,11 +66,11 @@ export default function EarningTableRow({
               primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
               // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
+            // secondaryTypographyProps={{
+            //   mt: 0.5,
+            //   component: 'span',
+            //   typography: 'caption',
+            // }}
             />
           </TableCell>
 
@@ -90,11 +90,11 @@ export default function EarningTableRow({
               }
               // secondary={`${commission_percentage}%`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
+            // secondaryTypographyProps={{
+            //   mt: 0.5,
+            //   component: 'span',
+            //   typography: 'caption',
+            // }}
             />
           </TableCell>
           {partnerType === 'country_head' && (
