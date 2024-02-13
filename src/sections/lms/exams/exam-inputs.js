@@ -11,6 +11,7 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 
 import Step from '@mui/material/Step';
 import Stack from '@mui/material/Stack';
+import { makeStyles } from '@mui/styles';
 import Stepper from '@mui/material/Stepper';
 import { styled } from '@mui/material/styles';
 import Check from '@mui/icons-material/Check';
@@ -317,7 +318,45 @@ ExamInputSteppers.propTypes = {
   page: PropTypes.number,
 };
 
+const useStyles = makeStyles((theme) => ({
+  textElement: {
+    cursor: 'pointer',
+  },
+}));
+
+function encryptText(text) {
+  return btoa(text);
+}
+
 const RenderForm = ({ item, index, setUserInputs, userInputs, studentExamsId }) => {
+  const classes = useStyles();
+
+  useEffect(() => {
+    const handleCopy = (event) => {
+      const selection = window.getSelection();
+
+      const encryptedText = encryptText(selection.toString());
+      console.log('Encrypted text:', encryptedText);
+
+      if (selection.anchorNode) {
+        event.clipboardData.setData('text/plain', encryptedText);
+        event.preventDefault();
+      }
+    };
+
+    const textElements = document.querySelectorAll('.css-ixccc3-MuiTypography-root');
+
+    textElements.forEach((element) => {
+      element.addEventListener('copy', handleCopy);
+    });
+
+    return () => {
+      textElements.forEach((element) => {
+        element.removeEventListener('copy', handleCopy);
+      });
+    };
+  }, []);
+
   const options = item?.multi_options?.map((option) => ({
     value: option,
     label: option,
@@ -349,7 +388,7 @@ const RenderForm = ({ item, index, setUserInputs, userInputs, studentExamsId }) 
 
   return (
     <Stack spacing={1} mb={2}>
-      <Typography variant="subtitle2">
+      <Typography variant="subtitle2" className={classes.textElement}>
         {index + 1}. {item?.question}
       </Typography>
       <RHFRadioGroup

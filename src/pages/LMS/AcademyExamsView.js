@@ -68,6 +68,39 @@ function AcademyExamsView() {
     };
   }, [navigate]);
 
+  // function encryptText(text) {
+  //   return btoa(text);
+  // }
+  // const classes = useStyles();
+
+  // useEffect(() => {
+  //   const handleCopy = (event) => {
+  //     const selection = window.getSelection();
+  //     const encryptedText = encryptText(selection.toString());
+
+  //     // Check if the selected text is within a paragraph
+  //     if (selection.focusNode && selection.focusNode.parentNode.nodeName === 'P') {
+  //       event.clipboardData.setData('text/plain', encryptedText);
+  //       event.preventDefault();
+  //     }
+  //   };
+
+  //   // Get all text elements on the page
+  //   const textElements = document.querySelectorAll('.makeStyles-textElement-1');
+
+  //   // Attach the copy event listener to each text element
+  //   textElements.forEach((element) => {
+  //     element.addEventListener('copy', handleCopy);
+  //   });
+
+  //   return () => {
+  //     // Remove the copy event listener from each text element when the component unmounts
+  //     textElements.forEach((element) => {
+  //       element.removeEventListener('copy', handleCopy);
+  //     });
+  //   };
+  // }, []);
+
   const handleTick = ({ minutes, seconds }) => {
     const remainingTime = minutes * 60 * 1000 + seconds * 1000;
     if (isNaN(remainingTime) || remainingTime !== undefined) {
@@ -234,7 +267,7 @@ function AcademyExamsView() {
         onClick={handleRegisterExam}
       >
         {`Let's begin the exam`}
-        {studentExamsLoading && <CircularProgress color="inherit" size={17} sx={{ mr: 1 }} />}
+        {studentExamsLoading && <CircularProgress color="inherit" size={17} sx={{ mx: 1 }} />}
       </Button>
     </Stack>
   );
@@ -276,7 +309,7 @@ function AcademyExamsView() {
             />
           </Box>
         ) : (
-          <Container maxWidth="md" sx={{ ml: 0 }}>
+          <Container maxWidth="md" className="exams_wrap" sx={{ ml: 0 }}>
             {renderContentBeforeExam}
           </Container>
         )}
