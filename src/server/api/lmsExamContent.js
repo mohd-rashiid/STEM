@@ -19,7 +19,7 @@ export const createLmsExamContent = createAsyncThunk('exam/create', async ({ dis
 });
 
 export const getAllLmsExamContent = createAsyncThunk(
-  'exam/list',
+  'exam/content/list',
   async ({ page, search, limit, exam, dispatch }) => {
     try {
       const URL = `/exam-content/admin/all?page=${page || 1}&search=${search || ''}&limit=${
