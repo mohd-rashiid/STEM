@@ -7,9 +7,9 @@ import { Box, Container, CardMedia, Typography } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
+import {  getPublicCourseDetails } from 'src/server/api/courses';
 import { getAcademyContentsByCourse } from 'src/server/api/content';
 
-import Label from 'src/components/label';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import ContentList from 'src/sections/lms/courses/contentList';
@@ -23,13 +23,11 @@ export default function AcademyCourseSingleView({ minimal }) {
   const isWeb = useResponsive('up', 'sm')
 
 
-  const { contents, loading } = useSelector((state) => ({
-    courseDetails: state.schoolCourse.schoolCourseDetails,
+  const { contents, loading, courseDetails } = useSelector((state) => ({
+    courseDetails: state.Course.publicCourseDetails,
     contents: state.content.contents,
     loading: state.content.loading,
   }));
-
-  const courseDetails = contents?.contents?.length ? contents?.contents[0]?.course : {}
 
   useEffect(() => {
     const credentials = {
@@ -42,13 +40,13 @@ export default function AcademyCourseSingleView({ minimal }) {
     dispatch(getAcademyContentsByCourse(credentials));
   }, [dispatch, params?.id]);
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     schoolCourseId: params?.id,
-  //     dispatch,
-  //   };
-  //   dispatch(getSchoolCourseDetails(credentials));
-  // }, [dispatch, params?.id]);
+  useEffect(() => {
+    const credentials = {
+      courseId: params?.id,
+      dispatch,
+    };
+    dispatch(getPublicCourseDetails(credentials));
+  }, [dispatch, params?.id]);
 
 
 
@@ -85,9 +83,9 @@ export default function AcademyCourseSingleView({ minimal }) {
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
                 </Typography>
-                <Label variant="soft" color="success">
+                {/* <Label variant="soft" color="success">
                   {courseDetails?.completion_percentage}% Completed
-                </Label>
+                </Label> */}
                 <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                   {contents?.total} Sessions{' '}
                 </Typography>
@@ -117,9 +115,9 @@ export default function AcademyCourseSingleView({ minimal }) {
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
                 </Typography>
-                <Label variant="soft" color="success">
+                {/* <Label variant="soft" color="success">
                   {courseDetails?.completion_percentage}% Completed
-                </Label>
+                </Label> */}
                 <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                   {contents?.total} Sessions{' '}
                 </Typography>

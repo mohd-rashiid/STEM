@@ -1,8 +1,8 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -14,7 +14,7 @@ import { updateUserProfile } from 'src/server/api/auth';
 
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 // ----------------------------------------------------------------------
 
@@ -47,7 +47,7 @@ export default function AccountGeneral() {
   });
 
   const {
-    setValue,
+    // setValue,
     reset,
     handleSubmit,
     formState: { isSubmitting },
@@ -64,20 +64,20 @@ export default function AccountGeneral() {
     dispatch(updateUserProfile(credentials));
   });
 
-  const handleDrop = useCallback(
-    (acceptedFiles) => {
-      const file = acceptedFiles[0];
+  // const handleDrop = useCallback(
+  //   (acceptedFiles) => {
+  //     const file = acceptedFiles[0];
 
-      const newFile = Object.assign(file, {
-        preview: URL.createObjectURL(file),
-      });
+  //     const newFile = Object.assign(file, {
+  //       preview: URL.createObjectURL(file),
+  //     });
 
-      if (file) {
-        setValue('image', newFile, { shouldValidate: true });
-      }
-    },
-    [setValue]
-  );
+  //     if (file) {
+  //       setValue('image', newFile, { shouldValidate: true });
+  //     }
+  //   },
+  //   [setValue]
+  // );
 
   useEffect(() => {
     reset({
@@ -96,7 +96,7 @@ export default function AccountGeneral() {
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
-        <Grid xs={12} md={4}>
+        {/* <Grid xs={12} md={4}>
           <Card sx={{ pt: 2, pb: 2, px: 3, textAlign: 'center' }}>
             <FileUploadCustom
               uploadUrl="/stemxpert"
@@ -112,7 +112,7 @@ export default function AccountGeneral() {
               }}
             />
           </Card>
-        </Grid>
+        </Grid> */}
 
         <Grid xs={12} md={8}>
           <Card sx={{ p: 3 }}>

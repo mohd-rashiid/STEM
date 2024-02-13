@@ -8,6 +8,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExam } from 'src/server/api/lmsExam';
+import { getAllAttendedStudentExam } from 'src/server/api/studentExam';
 import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -18,11 +19,12 @@ import CertificateList from 'src/sections/lms/exams/certificate-list';
 function AcademyExams() {
   const dispatch = useDispatch();
 
-  const { exams, loading, certificates, certificateLoading } = useSelector((state) => ({
+  const { exams, loading, certificates,attendedStudentExams, certificateLoading } = useSelector((state) => ({
     exams: state.lmsExam.exams,
     loading: state.lmsExam.loading,
     certificates: state.lmsExamCertificate.certificates,
     certificateLoading: state.lmsExamCertificate.loading,
+    attendedStudentExams:state.studentExam.attendedStudentExams
   }));
 
   const mobile = useResponsive('down', 'md');
@@ -45,6 +47,16 @@ function AcademyExams() {
       dispatch,
     };
     dispatch(getAllLmsExam(credentials));
+  }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllAttendedStudentExam(credentials));
   }, [dispatch]);
 
   useEffect(() => {
@@ -102,7 +114,7 @@ function AcademyExams() {
             </TabList>
           </Box>
           <TabPanel value="1" sx={{ px: 0 }}>
-            {loading ? <DashboardLoading /> : <ExamList materialData={exams} />}
+            {loading ? <DashboardLoading /> : <ExamList materialData={exams} attendedExams={attendedStudentExams} />}
           </TabPanel>
 
           <TabPanel value="2" sx={{ px: 0 }}>
