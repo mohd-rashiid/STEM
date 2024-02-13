@@ -40,7 +40,7 @@ function CourseSearchBar() {
 
   const lgUp = useResponsive('up', 'lg');
 
-  const { courseList, loading } = useSelector((state) => ({
+  const { courseList, } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
   }));
