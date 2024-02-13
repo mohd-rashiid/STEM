@@ -9,6 +9,8 @@ import CloudDownloadRoundedIcon from '@mui/icons-material/CloudDownloadRounded';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { fDate } from 'src/utils/format-time';
+
 import { colors } from 'src/theme/colors';
 
 import Image from 'src/components/image';
@@ -65,7 +67,7 @@ const CertificateList = ({ materialData }) => {
                       {item?.student_exam?.exam?.title}
                     </Typography>
                     <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
-                      to {item?.student?.name}
+                      Issued on {fDate(item?.createdAt)}
                     </TextMaxLine>
                   </Box>
                 </Stack>

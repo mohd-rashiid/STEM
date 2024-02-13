@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Tab, Container } from '@mui/material';
 import { TabList, TabPanel, TabContext } from '@mui/lab';
-import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -32,7 +31,7 @@ function AcademyExams() {
   const [pageCertificate, setPageCertificate] = useState(1);
 
   const total = certificates?.total;
-  const totalCertificatePages = Math.ceil(total / 9);
+  // const totalCertificatePages = Math.ceil(total / 9);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -52,11 +51,11 @@ function AcademyExams() {
     const credentials = {
       page: pageCertificate,
       search: '',
-      limit: 9,
+      limit: total || 9,
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
-  }, [dispatch, pageCertificate]);
+  }, [dispatch, pageCertificate, total]);
 
   // const certificateData = [
   //   {
@@ -117,7 +116,7 @@ function AcademyExams() {
                   setPage={setPageCertificate}
                   total={total}
                 />
-                <Pagination
+                {/* <Pagination
                   // eslint-disable-next-line no-shadow
                   onChange={(e, value) => setPageCertificate(value)}
                   count={totalCertificatePages}
@@ -128,7 +127,7 @@ function AcademyExams() {
                       justifyContent: 'center',
                     },
                   }}
-                />
+                /> */}
               </>
             )}
           </TabPanel>
