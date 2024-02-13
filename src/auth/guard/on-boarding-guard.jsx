@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -11,19 +12,22 @@ import { SplashScreen } from 'src/components/loading-screen';
 export default function OnBoardingGuard({ children }) {
   const { role } = useGetRoles();
   const router = useRouter();
+  const { state: state1 } = useLocation();
+
+  console.log(state1);
 
   const { schoolUserProfile, loading } = useSelector((state) => ({
     schoolUserProfile: state.schoolUser.schoolUserProfile,
     loading: state.auth.loginLoading,
   }));
 
-  console.log(schoolUserProfile?.is_on_boarding);
   React.useEffect(() => {
-    if (role === 'school_user' && schoolUserProfile?._id && schoolUserProfile?.is_on_boarding === false) {
-      router.push('/on-boarding');
+    if (state1 !== 'isFromOnBoarding') {
+      if (role === 'school_user' && schoolUserProfile?._id && schoolUserProfile?.is_onboarded === false) {
+        router.push('/on-boarding');
+      }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schoolUserProfile]);
+  }, [state1, role, router, schoolUserProfile]);
 
   return loading ? <SplashScreen /> : children;
 }

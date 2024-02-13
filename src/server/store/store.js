@@ -8,6 +8,7 @@ import ClassReducer from './class';
 import commonReducer from './common';
 import schoolReducer from './school';
 import CourseReducer from './courses';
+import studentReducer from './student'
 import sessionReducer from './session';
 import holidayReducer from './holiday';
 import enquiryReducer from './enquiry';
@@ -15,19 +16,24 @@ import CountryReducer from './country';
 import partnerReducer from './partner';
 import earningReducer from './earning';
 import addressReducer from './address';
+// eslint-disable-next-line import/no-named-as-default
 import contentReducer from './content';
+import lmsExamReducer from './lmsExam';
 import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
 import dashboardReducer from './dashboard';
+import excelReducer from './excelDownload';
 import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
+import studentExamReducer from './studentExam';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
+import lmsExamContentReducer from './lmsExamContent';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
-import studentReducer from './student'
+import lmsExamCertificateReducer from './lmsExamCertificate';
 
 export default configureStore({
   reducer: {
@@ -58,6 +64,11 @@ export default configureStore({
     settings: settingsReducer,
     supportMaterial: supportMaterialReducer,
     exam: examReducer,
-    student:studentReducer
+    student:studentReducer,
+    lmsExam: lmsExamReducer,
+    lmsExamCertificate: lmsExamCertificateReducer,
+    lmsExamContent: lmsExamContentReducer,
+    studentExam: studentExamReducer,
+    excel: excelReducer,
   },
 });

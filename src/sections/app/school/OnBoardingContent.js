@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
 
@@ -17,11 +18,14 @@ import {
   CardContent,
 } from '@mui/material';
 
+import useResponsive from 'src/hooks/useResponsive';
+
 import labModel1 from '../../../assets/labModel/img1.png';
 import classIcon from '../../../assets/labModel/file.png';
 import session from '../../../assets/labModel/session.png';
 
 export default function OnBoardingContent({ onBoardingData }) {
+  const isMobile = useResponsive('down', 'md');
   const {
     activeStep,
     setSelectedLabModel,
@@ -39,6 +43,12 @@ export default function OnBoardingContent({ onBoardingData }) {
     schoolDivision,
     schoolId,
   } = onBoardingData;
+
+  const [divisionTitle, setDivisionTitle] = useState('');
+
+  const handleChange = (e) => {
+    setDivisionTitle(e.target.value);
+  };
 
   const handleLabModel = (labModelData) => {
     setSelectedLabModel({ ...selectedLabModel, title: labModelData?.title, id: labModelData?._id });
@@ -69,6 +79,30 @@ export default function OnBoardingContent({ onBoardingData }) {
         },
       ];
     });
+  };
+
+  const handleClickAddDivision = ( item) => {
+
+      const newDivision = {
+        school: item?.school?._id,
+        school_class: item?._id,
+        course: item?.class?.course,
+        title: divisionTitle,
+        description: '',
+      };
+
+      // Check if the title already exists in schoolClassDivisions
+      const titleExists = schoolClassDivisions.some(
+        (division) =>
+          division.school_class === newDivision.school_class && division.title === newDivision.title
+      );
+
+      if (!titleExists) {
+        setSchoolClassDivisions((divisions) => [...divisions, newDivision]);
+      } else {
+        // Handle case where title already exists (e.g., show an error message)
+        console.log('Division with the same title already exists.');
+      }
   };
 
   const handleAddDivision = (e, item) => {
@@ -132,11 +166,11 @@ export default function OnBoardingContent({ onBoardingData }) {
 
   const CustomTextField = styled(TextField)({
     '& .MuiOutlinedInput-root': {
-      width: '300px',
+      width: isMobile ? '180px' : '300px',
       height: '40px',
       fontSize: '14px',
       fontWeight: 400,
-      paddingLeft: '35px',
+      paddingLeft: isMobile ? '0px' :'35px',
       '& fieldset': {
         borderRadius: '50px',
         borderStyle: 'dashed',
@@ -162,9 +196,9 @@ export default function OnBoardingContent({ onBoardingData }) {
           {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography> */}
-          <Grid container spacing={1} my={4}>
+          <Grid container spacing={1} mt={4} mb={isMobile && 15 }>
             {labModel?.labModels?.map((item, key) => (
-              <Grid key={key} xs="12" sm="6" md="4" lg="3">
+              <Grid key={key} xs="12" sm="6" md="4" lg="3" >
                 <Card sx={{ marginRight: '24px', mb: 2 }}>
                   <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
                   <CardContent>
@@ -176,9 +210,8 @@ export default function OnBoardingContent({ onBoardingData }) {
                       fontWeight={400}
                       pt={2}
                       color="text.secondary"
-                      width="75%"
                     >
-                      {item?.description}
+                      {item?.description?.slice(0,170)} {item?.description?.length > 170 && '....'}
                     </Typography>
                     <Box display="flex" justifyContent="end" mt={5}>
                       <Button
@@ -207,7 +240,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 1 && (
-        <Box ml={5} mt={5} minHeight="60vh">
+        <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15 }>
           <Typography fontSize={24} fontWeight={700}>
             Choose your Session
           </Typography>
@@ -268,7 +301,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 2 && (
-        <Box ml={5} mt={5} minHeight="60vh">
+        <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15 }>
           <Typography fontSize={24} fontWeight={700}>
             Choose your Classes
           </Typography>
@@ -276,7 +309,7 @@ export default function OnBoardingContent({ onBoardingData }) {
             Test description test description hjghdrtsdesa gcfsser
           </Typography> */}
           <Grid container spacing={1}>
-            {classes?.classs?.map((item, key) => (
+            {classes?.classes?.map((item, key) => (
               <Grid lg="3" md="4" sm="6" xs="12">
                 <Card
                   variant="outlined"
@@ -337,7 +370,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 3 && (
-        <Box ml={5} mt={5} minHeight="60vh">
+        <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15 }>
           <Typography fontSize={24} fontWeight={700}>
             Create your divisions
           </Typography>
@@ -347,7 +380,7 @@ export default function OnBoardingContent({ onBoardingData }) {
           {schoolClassList && schoolClassList?.total > 0 && (
             <Stack mt="40px">
               {schoolClassList?.schoolClasses?.map((item, key) => (
-                <Stack key={key} direction="row" spacing={1} alignItems="center" mb="40px">
+                <Stack key={key} direction="row" flexWrap='wrap' spacing={1} alignItems="center" mb="40px">
                   <Chip
                     label={`${item?.title}`}
                     sx={{
@@ -397,7 +430,23 @@ export default function OnBoardingContent({ onBoardingData }) {
                       deleteIcon={<CancelIcon className="div-delete" />}
                     />
                   ))}
-                  <Stack position="relative" ml="12px">
+                  {isMobile ? (
+                    <Stack direction='row' alignItems='center' ml='110px'>
+                    <CustomTextField
+                      variant="outlined"
+                      placeholder='Type and add division'
+                      value={divisionTitle}
+                      onChange={handleChange}
+                    />
+                    <Button onClick={()=>handleClickAddDivision(item)}>
+                      <AddIcon
+                      sx={{ color: '#AAAAAA' }}
+                      fontSize="large"
+                    />
+                    </Button>
+                  </Stack>
+                  ) : (
+                  <Stack position="relative" ml= "5px">
                     <AddIcon
                       sx={{ position: 'absolute', top: 4, left: 12, color: '#AAAAAA' }}
                       fontSize="large"
@@ -408,6 +457,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                       onKeyDown={(e) => handleAddDivision(e, item)}
                     />
                   </Stack>
+                  )}
                 </Stack>
               ))}
             </Stack>
@@ -415,7 +465,7 @@ export default function OnBoardingContent({ onBoardingData }) {
         </Box>
       )}
       {activeStep === 4 && (
-        <Box ml={5} mt={5} minHeight="60vh">
+        <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15 }>
           <Typography fontSize={24} fontWeight={700}>
             Review and Finish
           </Typography>

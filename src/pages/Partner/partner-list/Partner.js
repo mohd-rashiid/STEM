@@ -3,6 +3,7 @@ import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Tab,
@@ -22,7 +23,6 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -32,6 +32,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useTheme } from '@emotion/react';
 
 import { paths } from 'src/routes/routes/paths';
@@ -40,9 +42,11 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate } from 'src/utils/format-time';
 
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -58,15 +62,18 @@ export default function PartnerPage() {
   const { role } = useGetRoles();
   const theme = useTheme();
 
-  const { loading, partnersList } = useSelector((state) => ({
+  const { loading, partnersList, ExcelData } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
+    ExcelData: state.excel.ExcelData,
   }));
 
   const [sort, setSort] = useState('');
   const [selectedPartnerType, setSelectedPartnerType] = useState();
+  const identifier = 'partner';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -104,12 +111,12 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit: storedRowsPerPage || limit,
       type: sort,
       partner_type: selectedPartnerType?.value,
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, sort, limit, searchText, selectedPartnerType]);
+  }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -178,29 +185,63 @@ export default function PartnerPage() {
       state: _id,
     });
   };
-
+  console.log(partnersList);
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: 0 },
+    { value: '', label: 'All', color: 'default', count: partnersList?.total },
     {
       value: 'affiliate',
       label: 'Affiliate',
       color: 'info',
-      count: 0,
+      count: partnersList?.count?.affiliate,
     },
     {
       value: 'franchise',
-      label: 'Franchise',
+      label: 'Learning Center',
       color: 'success',
-      count: 0,
+      count: partnersList?.count?.franchise,
     },
     {
-      value: 'country_head',
-      label: 'Country Head',
+      value: 'sub_head',
+      label: 'Sub Partner',
       color: 'error',
-      count: 0,
+      count: partnersList?.count?.sub_head,
     },
   ];
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner',
+      sort,
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: '',
+      type: sort,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedPartnerType?.value, sort]);
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Name', key: 'name' },
+    { label: 'Email', key: 'email' },
+    { label: 'Partner_code', key: 'partner_code' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Qualification', key: 'qualification' },
+    { label: 'Type', key: 'type' },
+  ];
 
+  const excelDownloadProducts = map(ExcelData?.partners, (item, key) => ({
+    ...item,
+    _id: item._id,
+    name: item.name,
+    email: item?.email,
+    partner_code: item.partner_code,
+    phone: item.phone,
+    qualification: item?.qualification,
+    type: item?.type,
+  }));
   return (
     <>
       <MetaHelmet title="Partners" />
@@ -256,6 +297,33 @@ export default function PartnerPage() {
               />
             ))}
           </Tabs>
+          {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadProducts}
+                headers={headers}
+                filename="partners.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.partners.length})
+              </CSVLink>
+            </Button>
+          )}
         </Stack>
         <Stack>
           <Stack
@@ -424,7 +492,7 @@ export default function PartnerPage() {
           </Table>
         </TableContainer>
 
-        <TablePagination
+        {/* <TablePagination
           rowsPerPageOptions={[1, 5, 10, 25]}
           component="div"
           count={total}
@@ -432,6 +500,15 @@ export default function PartnerPage() {
           page={page}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        /> */}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
         />
       </Card>
 

@@ -253,8 +253,8 @@ export default function PartnerPage() {
   const statusOptions = [
     { label: 'All', value: '' },
     { label: 'Affiliate', value: 'affiliate' },
-    { label: 'Franchise', value: 'franchise' },
-    { label: 'Country Head', value: 'country_head' },
+    { label: 'Learning Center', value: 'franchise' },
+    { label: 'Partner', value: 'country_head' },
   ];
   return (
     <>

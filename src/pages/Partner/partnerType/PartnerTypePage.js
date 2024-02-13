@@ -1,6 +1,9 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Card,
@@ -14,17 +17,18 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType';
 
 // components
 import Iconify from 'src/components/iconify';
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -39,9 +43,10 @@ import CreatePartnerTypeDialog from 'src/sections/partnerTypes/PartnerTypeCreate
 export default function PartnerTypePartnerView() {
   const dispatch = useDispatch();
 
-  const { loading, partnerTypesList } = useSelector((state) => ({
+  const { loading, partnerTypesList, ExcelData } = useSelector((state) => ({
     loading: state.enquiry.loading,
     partnerTypesList: state.partnerType.partnerType,
+    ExcelData: state.excel.ExcelData,
   }));
 
   const [openPartnerTypeId, setOpenPartnerTypeId] = useState({});
@@ -58,6 +63,8 @@ export default function PartnerTypePartnerView() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnerTypesList?.total;
+  const identifier = 'partnerType';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const TABLE_HEAD = [
     // { id: '_id', label: 'Sl no', alignRight: false },
@@ -76,13 +83,13 @@ export default function PartnerTypePartnerView() {
   useEffect(() => {
     const credentials = {
       page: page + 1,
-      limit,
+      limit: storedRowsPerPage || limit,
       search: searchText,
 
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, page, limit, searchText]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -139,6 +146,36 @@ export default function PartnerTypePartnerView() {
     }
     setOpenCreatePartnerTypeDialog(true);
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_type',
+      sort: '',
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText]);
+
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Title', key: 'title' },
+    { label: 'Priority ', key: 'priority' },
+    { label: 'Description', key: 'description' },
+  ];
+
+  const excelDownloadProducts = map(ExcelData?.partnerTypes, (item, key) => ({
+    ...item,
+    _id: item._id,
+    title: item.title,
+    priority: item?.priority,
+    description: item.description,
+  }));
 
   return (
     <>
@@ -175,6 +212,34 @@ export default function PartnerTypePartnerView() {
       </Stack>
       <Card sx={{ padding: 3 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+          {ExcelData && ExcelData?.partnerTypes && ExcelData?.partnerTypes?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadProducts}
+                headers={headers}
+                filename="PartnerTypes.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.partnerTypes.length})
+              </CSVLink>
+            </Button>
+          )}
+
           <ListToolbar
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
@@ -306,14 +371,13 @@ export default function PartnerTypePartnerView() {
           </Table>
         </TableContainer>
 
-        <TablePagination
+        <TablePaginationCustom
           rowsPerPageOptions={[1, 5, 10, 25]}
-          component="div"
           count={total}
-          rowsPerPage={limit}
           page={page}
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
         />
       </Card>
     </>

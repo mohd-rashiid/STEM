@@ -65,6 +65,7 @@ export default function SaleListView() {
     saleList: state.sale.sale,
   }));
   console.log(saleList);
+  const identifier = 'sale';
   const [type, setType] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
@@ -357,6 +358,7 @@ export default function SaleListView() {
             page={table.page}
             rowsPerPage={table.rowsPerPage}
             onPageChange={table.onChangePage}
+            identifier={identifier}
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}

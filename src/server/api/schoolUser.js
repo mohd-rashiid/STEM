@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -41,7 +43,7 @@ export const getAllSchoolUser = createAsyncThunk(
     try {
       const URL = `/school-user/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
+      }&partner=${partner || ''}&lab_model=${lab_model || ''}`;
 
       const URL_DROPDOWN = `/school-user/admin/all?search=${search && search}`;
 
@@ -127,12 +129,9 @@ export const deleteSchoolUser = createAsyncThunk(
 
 export const getSchoolUserProfile = createAsyncThunk('school-user', async ({ dispatch }) => {
   try {
-    // const URL = `/school-user`;
-
-    // const URL_DROPDOWN = `/school-user/admin/all`;
-
     const response = await get('/school-user');
     if (response) {
+      useSetEncryptLocalData('isOnBoarded', response?.is_onboarded);
       return response;
     }
     return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

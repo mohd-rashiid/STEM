@@ -1,6 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { loginApi, logoutApi, registerApi, adminLoginApi, getUserProfile,updateUserProfile } from '../api/auth';
+import {
+  loginApi,
+  logoutApi,
+  registerApi,
+  adminLoginApi,
+  getUserProfile,
+  studentLoginApi,
+  confirmPassword,
+  updateUserProfile,
+  studentRegisterApi,
+} from '../api/auth';
 
 export const authSlice = createSlice({
   name: 'auth',
@@ -17,6 +27,19 @@ export const authSlice = createSlice({
   reducers: {},
   extraReducers: {
     // login
+    [studentLoginApi.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [studentLoginApi.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [studentLoginApi.rejected]: (state, action) => {
+      state.loginLoading = false;
+      state.error = action.error;
+    },
+    // login
     [loginApi.pending]: (state) => {
       state.loginLoading = true;
     },
@@ -29,19 +52,19 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
-/// admin login
-[adminLoginApi.pending]: (state) => {
-  state.loginLoading = true;
-},
-[adminLoginApi.fulfilled]: (state, action) => {
-  state.loginLoading = false;
-  state.user = action.payload;
-  state.error = {};
-},
-[adminLoginApi.rejected]: (state, action) => {
-  state.loginLoading = false;
-  state.error = action.error;
-},
+    /// admin login
+    [adminLoginApi.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [adminLoginApi.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [adminLoginApi.rejected]: (state, action) => {
+      state.loginLoading = false;
+      state.error = action.error;
+    },
     // update profile
 
     // register
@@ -54,6 +77,19 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [registerApi.rejected]: (state, action) => {
+      state.loginLoading = false;
+      state.error = action.error;
+    },
+    // student register
+    [studentRegisterApi.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [studentRegisterApi.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [studentRegisterApi.rejected]: (state, action) => {
       state.loginLoading = false;
       state.error = action.error;
     },
@@ -91,6 +127,18 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [logoutApi.rejected]: (state, action) => {
+      state.error = action.error;
+    },
+    // confirmPassword
+    [confirmPassword.pending]: (state) => {
+      state.loading = true;
+    },
+    [confirmPassword.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+    },
+    [confirmPassword.rejected]: (state, action) => {
+      state.loading = false;
       state.error = action.error;
     },
   },

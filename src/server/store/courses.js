@@ -8,10 +8,11 @@ import {
   getCourseDetails,
   getAllCoursesList,
   updateCourseDetails,
+  getAllPublicCourses,
 } from '../api/courses';
 
 export const coursesSlice = createSlice({
-  name: 'courses',
+  name: 'Course',
   initialState: {
     loading: false,
     error: {},
@@ -27,6 +28,19 @@ export const coursesSlice = createSlice({
     },
   },
   extraReducers: {
+    // // get all courses public
+    [getAllPublicCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPublicCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.courses = action.payload;
+      state.error = {};
+    },
+    [getAllPublicCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // // get all courses
     [getAllCourses.pending]: (state) => {
       state.loading = true;
@@ -40,6 +54,7 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
     [getAllCoursesList.pending]: (state) => {
       state.loading = true;
     },

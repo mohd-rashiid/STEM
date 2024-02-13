@@ -4,8 +4,8 @@ import Box from '@mui/material/Box';
 
 import { usePathname } from 'src/routes/hooks';
 
-import Footer from './footer';
-import Header from './header';
+import MainHeader from './main-header';
+import MainFooter from './main-footer';
 
 // ----------------------------------------------------------------------
 
@@ -16,21 +16,22 @@ export default function MainLayout({ children }) {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
-      <Header />
+
+      <MainHeader />
 
       <Box
         component="main"
         sx={{
           flexGrow: 1,
           ...(!homePage && {
-            pt: { xs: 8, md: 10 },
+            pt: { xs: 8, md: 15 },
           }),
         }}
       >
         {children}
       </Box>
 
-      <Footer />
+      <MainFooter />
     </Box>
   );
 }

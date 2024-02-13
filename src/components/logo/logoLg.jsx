@@ -4,6 +4,7 @@ import { forwardRef } from 'react';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 
+import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import logoDarkPng from 'src/assets/logo/logo_dark.png';
@@ -55,7 +56,7 @@ const LogoLg = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) =
   }
 
   return (
-    <Link component={RouterLink} href="/" sx={{ display: 'contents' }}>
+    <Link component={RouterLink} href={paths.public.landing} sx={{ display: 'contents' }}>
       {settings.themeMode === 'light' ? logoLight : logoDark}
     </Link>
   );

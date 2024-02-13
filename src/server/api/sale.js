@@ -25,13 +25,13 @@ export const createSale = createAsyncThunk(
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, limit, partner, status, type, dispatch, partnerType }) => {
+  async ({ page, limit, partner, status, type, dispatch, partnerType, date }) => {
     try {
       const response = await get(
-        `/sale/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&partner=${partner || ''}&status=${status || ''}&type=${type || ''}&partner_type=${
-          partnerType || ''
+        `/sale/admin/all?page=${page && page}&limit=${limit || 5}&partner=${partner || ''}&status=${
+          status || ''
+        }&type=${type || ''}&partner_type=${partnerType || ''}&dateFrom=${date.from}&dateTo=${
+          date.to
         }`
       );
       if (response) {
@@ -47,12 +47,14 @@ export const getAllSale = createAsyncThunk(
 
 export const getSinglePartnerSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, search, limit, partner, status, type, dispatch, partnerType }) => {
+  async ({ page, limit, partner, status, type, dispatch, partnerType, date }) => {
     try {
       const response = await get(
-        `/sale/country-head/all/${partner}?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&status=${status || ''}&type=${type || ''}&partner_type=${partnerType || ''}`
+        `/sale/country-head/all/${partner}?page=${page && page}&limit=${limit && limit}&status=${
+          status || ''
+        }&type=${type || ''}&partner_type=${partnerType || ''}&dateFrom=${date.from}&dateTo=${
+          date.to
+        }`
       );
       if (response) {
         return response;

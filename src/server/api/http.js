@@ -8,7 +8,7 @@ export const TOKEN_PREFIX = 'token';
 
 export const frontEndUrl = 'https://admin.stem-xpert.com';
 
-export const DEV_BASE_URL = 'http://192.168.1.37:4000';
+export const DEV_BASE_URL = 'http://192.168.1.37:8000';
 // export const PRO_BASE_URL = 'http://35.154.251.110:4000/';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 
@@ -33,6 +33,8 @@ axios.interceptors.request.use(
           return 'partner';
         case 'school_user':
           return 'school-user';
+        case 'student':
+          return 'student';
         default:
           return '';
       }
@@ -51,11 +53,11 @@ axios.interceptors.response.use(
   (response) => response,
   (err) => {
     console.error(err.response.status);
-    if (err.response.status === 401) {
-      sessionStorage.clear('token');
-      window.location.replace('/');
-      return Promise.reject(err);
-    }
+    // if (err.response.status === 401) {
+    //   sessionStorage.clear('token');
+    //   window.location.replace(paths.public.landing);
+    //   return Promise.reject(err);
+    // }
     return Promise.reject(err);
   }
 );

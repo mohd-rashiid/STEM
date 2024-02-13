@@ -66,14 +66,14 @@ export default function SessionView({ minimal }) {
   const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
   const TABS = [
-    { value: 'video', label: 'Video' },
+    { value: contentDetails?.video_url && 'video', label: contentDetails?.video_url && 'Video' },
     {
-      value: 'document',
-      label: 'Document',
+      value: contentDetails?.pdf_url && 'document',
+      label: contentDetails?.pdf_url && 'Document',
     },
     {
-      value: 'training',
-      label: 'Training Material',
+      value: contentDetails?.training_pdf_url && 'training',
+      label: contentDetails?.training_pdf_url && 'Training Material',
     },
   ];
 

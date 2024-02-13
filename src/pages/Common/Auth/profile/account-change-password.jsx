@@ -31,7 +31,7 @@ export default function AccountChangePassword() {
     loading: state.common.loading,
     user: state.auth.user,
   }));
-  console.log(user);
+  // console.log(user);
   const ChangePassWordSchema = Yup.object().shape({
     oldPassword: Yup.string().required('Old Password is required'),
     newPassword: Yup.string()

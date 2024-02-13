@@ -7,6 +7,7 @@ import {
   deleteSchool,
   registerSchool,
   getSchoolDetails,
+  CheckPartnerCode,
   updateSchoolDetails,
 } from '../api/school';
 
@@ -17,6 +18,7 @@ export const schoolSlice = createSlice({
     error: {},
     // sale
     school: {},
+    checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
   },
@@ -35,6 +37,19 @@ export const schoolSlice = createSlice({
       state.schoolDetails = action.payload;
     },
     [registerSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    //  check partner code
+    [CheckPartnerCode.pending]: (state) => {
+      state.loading = true;
+    },
+    [CheckPartnerCode.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.checkPartnerCodes = action.payload;
+    },
+    [CheckPartnerCode.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

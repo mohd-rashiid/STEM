@@ -2,9 +2,10 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
-import { getSchoolUserProfile } from './schoolUser';
 
 export const createSchoolCourse = createAsyncThunk(
   'school-course/create',
@@ -13,14 +14,15 @@ export const createSchoolCourse = createAsyncThunk(
       const URL = `/school-course/admin/new`;
       const response = await post(URL);
       if (response) {
-        dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
-        );
-        dispatch(getSchoolUserProfile({ dispatch }));
+        dispatch(activeSnack({ type: 'success', message: 'OnBoarding Completed successfully!!' }));
+        const getSchoolUserProfile = await get('/school-user');
+        useSetEncryptLocalData('isOnBoarded', getSchoolUserProfile?.is_onboarded);
+        // if (getSchoolUserProfile?.is_onboarded) {
         navigate(paths.dashboard.root);
         return response;
+        // }
       }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      return '';
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
@@ -32,10 +34,10 @@ export const getAllSchoolCourse = createAsyncThunk(
   'school-course/list',
   async ({ page, search, limit, schoolClass, schoolClassDivision, sort, dispatch }) => {
     try {
-      const URL = `/school-course/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-        limit ?? 10
-      }&school_class=${schoolClass ?? ''}&school_division=${schoolClassDivision || ''}&sort=${
-        sort ?? 'all'
+      const URL = `/school-course/admin/all?page=${page || 1}&search=${search || ''}&limit=${
+        limit || 10
+      }&school_class=${schoolClass || ''}&school_division=${schoolClassDivision || ''}&sort=${
+        sort || 'all'
       }`;
 
       const URL_DROPDOWN = `/school-course/admin/all?search=${search && search}`;
@@ -82,7 +84,7 @@ export const updateSchoolCourseDetails = createAsyncThunk(
           navigate();
         }
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item updated Successfully' })
+          activeSnack({ type: 'success', message: 'School course Item updated Successfully' })
         );
         return response;
       }
@@ -102,7 +104,7 @@ export const deleteSchoolCourse = createAsyncThunk(
       if (response) {
         handleCloseDeleteDialog();
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item deleted Successfully' })
+          activeSnack({ type: 'success', message: 'School course Item deleted Successfully' })
         );
         return response?._id;
       }
@@ -122,7 +124,7 @@ export const createCompletedContent = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         dispatch(
-          activeSnack({ type: 'success', message: 'School-course Item created successfully' })
+          activeSnack({ type: 'success', message: 'School course Item created successfully' })
         );
         return response;
       }

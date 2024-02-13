@@ -37,8 +37,8 @@ export default function LabView({ minimal }) {
       label: 'Document',
     },
     {
-      value: 'training',
-      label: 'Training Material',
+      value: materialDetails?.training_pdf_url?.length >0 && 'training',
+      label:materialDetails?.training_pdf_url?.length >0 && 'Training Material',
     },
   ];
 

@@ -1,3 +1,5 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -10,6 +12,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -19,6 +22,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { getAllPartnerSchool } from 'src/server/api/partner';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -56,14 +60,16 @@ export default function PartneredSchools() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const { loading, partnerSchoolList } = useSelector((state) => ({
+  const { loading, partnerSchoolList, ExcelData } = useSelector((state) => ({
     loading: state.enquiry.loading,
     earningList: state.earning.earning,
     partnerSchoolList: state.partner.partnerSchool.response,
+    ExcelData: state.excel.ExcelData,
   }));
 
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
-
+  const identifier = 'partnerSchool';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -103,13 +109,21 @@ export default function PartneredSchools() {
       page: table.page + 1,
       search: searchText || '',
       date: sortDate,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: '',
       lab_model: selectedLabModel?.value,
       dispatch,
     };
     dispatch(getAllPartnerSchool(credentials));
-  }, [dispatch, searchText, sortDate, selectedLabModel, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    sortDate,
+    selectedLabModel,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(partnerSchoolList?.schools);
@@ -138,7 +152,7 @@ export default function PartneredSchools() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -189,7 +203,40 @@ export default function PartneredSchools() {
     if (searchText) return true;
     return false;
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'school',
+      sort: '',
+      date: sortDate,
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: selectedLabModel?.value,
+      status: '',
+      type: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedLabModel?.value, sortDate]);
 
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Name', key: 'name' },
+    { label: 'partner Code', key: 'partner_code' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Email', key: 'email' },
+    { label: 'Lab Model', key: 'lab_model' },
+  ];
+
+  const excelDownloadProducts = map(ExcelData?.schools, (item, key) => ({
+    ...item,
+    _id: item._id,
+    name: item.name,
+    partner_code: item?.partner_code,
+    phone: item.phone,
+    email: item.email,
+    lab_model: item?.lab_model?.title,
+  }));
   return (
     <>
       {openCreateSchoolDialog && (
@@ -231,6 +278,35 @@ export default function PartneredSchools() {
         />
 
         <Card>
+          <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
+            {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadProducts}
+                  headers={headers}
+                  filename="Schools.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.schools.length})
+                </CSVLink>
+              </Button>
+            )}
+          </Stack>
           <PartnerSchoolTableToolbar
             filters=""
             isSearchAvailable
@@ -312,12 +388,12 @@ export default function PartneredSchools() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -352,11 +428,12 @@ export default function PartneredSchools() {
           <TablePaginationCustom
             count={totalPage || 0}
             page={table.page}
-            rowsPerPage={table.rowsPerPage}
+            rowsPerPage={storedRowsPerPage || table.rowsPerPage}
             onPageChange={table.onChangePage}
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

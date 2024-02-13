@@ -7,11 +7,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import { styled } from '@mui/styles';
 import Button from '@mui/material/Button';
-import { Stack, Container } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { Stack, Container, CircularProgress } from '@mui/material';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
-import { getClasses } from 'src/server/api/Class';
+import useResponsive from 'src/hooks/useResponsive';
+
+import { getClasses } from 'src/server/api/class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
 import { getAllLabModel } from 'src/server/api/labModel';
@@ -31,16 +33,31 @@ const steps = ['Lab Model ', 'Session', 'Classes', 'Division', 'Finish'];
 export default function OnBoarding() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const isMobile = useResponsive('down', 'md');
 
-  const { labModel, schoolUserProfile, classes, schoolClassList, sessions, schoolDivision } =
-    useSelector((state) => ({
-      labModel: state.labModel.labModel,
-      schoolUserProfile: state.schoolUser.schoolUserProfile,
-      classes: state.class.classes,
-      schoolClassList: state.schoolClass.schoolClasses,
-      sessions: state.session.sessions,
-      schoolDivision: state.schoolDivision.schoolDivisions,
-    }));
+  const {
+    labModel,
+    schoolUserProfile,
+    classes,
+    schoolClassList,
+    sessions,
+    schoolDivision,
+    loading,
+    labLoading,
+    classLoading,
+    divisionLoading,
+  } = useSelector((state) => ({
+    labModel: state.labModel.labModel,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
+    classes: state.class.classes,
+    schoolClassList: state.schoolClass.schoolClasses,
+    sessions: state.session.sessions,
+    schoolDivision: state.schoolDivision.schoolDivisions,
+    loading: state.schoolCourse.loading,
+    labLoading: state.labModel.loading,
+    classLoading: state.schoolClass.loading,
+    divisionLoading: state.schoolDivision.loading,
+  }));
 
   const schoolId = schoolUserProfile?.school?._id;
   const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
@@ -197,7 +214,7 @@ export default function OnBoarding() {
     color: 'white',
     borderRadius: '50px',
     paddingLeft: '20px',
-    marginBottom: '50px',
+    // marginBottom: '50px',
     '&:hover': {
       background: '#00A76F',
       color: 'white',
@@ -233,32 +250,59 @@ export default function OnBoarding() {
           <OnBoardingStepper activeStep={activeStep} steps={steps} />
           <Stack>
             <OnBoardingContent onBoardingData={onBoardingData} />
-            <Box sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}>
+            <Box
+              justifyContent={activeStep === 0 ? 'end' : 'space-between'}
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                pt: 2,
+                position: isMobile && 'fixed',
+                bottom: isMobile && '0px',
+                right: isMobile && '0px',
+                // width: isMobile && '100%',
+                backgroundColor: isMobile && '#f3f3f3',
+                left: isMobile && '0px',
+                paddingBottom: isMobile && '30px',
+                paddingTop: isMobile && '30px',
+                paddingRight: '20px',
+                paddingLeft: '20px',
+                alignItems: isMobile && 'center',
+              }}
+            >
               {activeStep !== 0 && (
-                <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
-                  <KeyboardArrowLeftIcon fontSize="medium" />
-                  Previous
-                </Button>
+                <Stack>
+                  <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
+                    <KeyboardArrowLeftIcon fontSize="medium" />
+                    Previous
+                  </Button>
+                </Stack>
               )}
-              <Box sx={{ flex: '1 1 auto' }} />
+              {/* <Box sx={{ flex: '1 1 auto' }} /> */}
               {activeStep !== 4 && (
-                <CustomNextButton
-                  className="next-button"
-                  onClick={handleNextButton}
-                  disabled={
-                    (activeStep === 0 && !selectedLabModel?.id) ||
-                    (activeStep === 1 && !selectedSession?.id) ||
-                    (activeStep === 2 && selectedClasses?.length <= 0) ||
-                    (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
-                    activeStep === 4
-                  }
-                >
-                  Next
-                  <ChevronRightIcon />
-                </CustomNextButton>
+                <Stack>
+                  <CustomNextButton
+                    className="next-button"
+                    onClick={handleNextButton}
+                    disabled={
+                      (activeStep === 0 && !selectedLabModel?.id) ||
+                      (activeStep === 1 && !selectedSession?.id) ||
+                      (activeStep === 2 && selectedClasses?.length <= 0) ||
+                      (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
+                      activeStep === 4
+                    }
+                  >
+                    Next
+                    {loading || labLoading || classLoading || divisionLoading ? (
+                      <CircularProgress color="inherit" size={17} sx={{ ml: 1 }} />
+                    ) : (
+                      <ChevronRightIcon />
+                    )}
+                  </CustomNextButton>
+                </Stack>
               )}
               {activeStep === 4 && (
                 <CustomNextButton type="submit" sx={{ mr: 1, pr: 2 }}>
+                  {loading ? <CircularProgress color="inherit" size={17} sx={{ mr: 1 }} /> : null}
                   Finish Setup
                 </CustomNextButton>
               )}

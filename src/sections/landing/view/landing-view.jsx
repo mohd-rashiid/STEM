@@ -1,4 +1,4 @@
-import Footer from 'src/layouts/main/Footer';
+import Footer from 'src/layouts/main/footer';
 
 import LandingHero from '../landing-hero';
 

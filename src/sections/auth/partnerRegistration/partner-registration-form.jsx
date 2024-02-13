@@ -52,7 +52,9 @@ export default function PartnerRegistrationForm({ openDialog }) {
 
   const RegisterPartnerSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.string().required('Phone is required'),
+    phone: Yup.string().required('Phone required')
+      .min(10, 'Phone must be at least 10 characters')
+      .max(10, 'Phone must not exceed 10 characters'),
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),
@@ -78,7 +80,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
       //   label: '',
       // },
       country: '',
-      // partner_code: '',
+
       address: {
         address_line1: '',
         address_line2: '',
@@ -121,8 +123,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
 
   const PARTNER_TYPE_OPTIONS = [
     { value: 'affiliate', label: 'Affiliate' },
-    { value: 'franchise', label: 'Franchise' },
-    { value: 'country_head', label: 'Country Head' },
+    { value: 'franchise', label: 'Learning Center' },
+    { value: 'country_head', label: 'Partner' },
   ];
 
   const optionCountry = [

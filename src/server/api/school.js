@@ -11,6 +11,7 @@ export const registerSchool = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('School Registration Form Submitted Successfully!');
+        localStorage.setItem('userRole','school_user')
         reset();
         openDialog();
         return response;
@@ -22,6 +23,21 @@ export const registerSchool = createAsyncThunk(
     }
   }
 );
+export const CheckPartnerCode = createAsyncThunk('partnerCode/check', async ({ state }) => {
+  try {
+    const URL = `/partner-code/verify`;
+    const response = await post(URL, state);
+    if (response) {
+      return response;
+    }
+    // Handle the case where response is falsy
+    // For example, return null or throw an error
+    // return null;
+    throw new Error('Response is falsy');
+  } catch (error) {
+    throw error?.response?.data?.message;
+  }
+});
 
 export const createSchool = createAsyncThunk(
   'school/create',
@@ -59,7 +75,7 @@ export const getAllSchool = createAsyncThunk(
     try {
       const URL = `/school/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner ?? ''}&lab_model=${lab_model || ''}`;
+      }&partner=${partner || ''}&lab_model=${lab_model || ''}`;
 
       const URL_DROPDOWN = `/school/all?search=${search && search}`;
 

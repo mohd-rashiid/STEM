@@ -1,3 +1,5 @@
+import { paths } from 'src/routes/routes/paths';
+
 import Iconify from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
@@ -6,12 +8,22 @@ export const navConfig = [
   {
     title: 'Home',
     icon: <Iconify icon="solar:home-2-bold-duotone" />,
-    path: '/',
+    path: paths.public.academy_landing,
   },
   {
     title: 'Login',
     icon: <Iconify icon="solar:atom-bold-duotone" />,
-    path: '',
+    path: paths.auth.login_academy,
+  },
+  {
+    title: 'Sign up',
+    icon: <Iconify icon="solar:atom-bold-duotone" />,
+    path: paths.auth.academy_registration,
+  },
+  {
+    title: 'My Exams',
+    icon: <Iconify icon="solar:atom-bold-duotone" />,
+    path: paths.auth.academy_registration,
   },
   // {
   //   title: 'Pages',

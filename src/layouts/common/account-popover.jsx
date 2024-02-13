@@ -26,25 +26,6 @@ import TextTruncate from 'src/components/Typography/TextTruncate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
-const OPTIONS = [
-  {
-    label: 'Home',
-    linkTo: paths.dashboard.root,
-  },
-  {
-    label: 'Profile',
-    linkTo: `${paths.dashboard.profile}#general`,
-  },
-  {
-    label: 'Change Role',
-    linkTo: `${paths.dashboard.profile}#security`,
-  },
-  // {
-  //   label: 'Settings',
-  //   linkTo: `${paths.dashboard.profile}#security`,
-  // },
-];
-
 // ----------------------------------------------------------------------
 
 export default function AccountPopover({ changeTheme }) {
@@ -53,13 +34,40 @@ export default function AccountPopover({ changeTheme }) {
   const mdUp = useResponsive('up', 'md');
   const settings = useSettingsContext();
   const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account, partnerProfile } = useSelector((state) => ({
+  const { account, partnerProfile, user } = useSelector((state) => ({
     account: state.auth.user,
     partnerProfile: state.partner.profile,
+    user: state.auth.user,
   }));
 
   const { role } = useGetRoles();
   const popover = usePopover();
+  const OPTIONS = [
+    {
+      label: 'Home',
+      linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
+    },
+    {
+      label: 'Profile',
+      linkTo: role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+    },
+    ...(user && user.user_roles && user.user_roles.length > 1
+      ? [
+        {
+          label: 'Change Role',
+          linkTo: `${paths.dashboard.profile}#security`,
+        },
+      ]
+      : []),
+    // {
+    //   label: 'Change Role',
+    //   linkTo: `${paths.dashboard.profile}#security`,
+    // },
+    // {
+    //   label: 'Settings',
+    //   linkTo: `${paths.dashboard.profile}#security`,
+    // },
+  ];
 
   const signOff = async () => {
     popover.onClose();
@@ -70,7 +78,7 @@ export default function AccountPopover({ changeTheme }) {
 
   const logout = () => {
     popover.onClose();
-    navigate(paths.auth.login);
+    navigate(paths.public.landing);
     sessionStorage.clear();
     changeTheme('light');
 
@@ -81,7 +89,7 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
-
+  console.log(account);
   return (
     <>
       <IconButton
@@ -131,6 +139,7 @@ export default function AccountPopover({ changeTheme }) {
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
             {account?.name}
           </Typography>
+
           {role === 'school_user' && (
             <Typography
               variant="subtitle2"
@@ -138,7 +147,7 @@ export default function AccountPopover({ changeTheme }) {
               noWrap
               sx={{ textTransform: 'capitalize' }}
             >
-              {role}
+              {role.replace('_', ' ')}
             </Typography>
           )}
           {role === 'partner' && (

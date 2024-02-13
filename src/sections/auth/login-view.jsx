@@ -13,11 +13,12 @@ import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { paths } from 'src/routes/routes/paths';
+import { paths, AuthRoles } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { loginApi, adminLoginApi } from 'src/server/api/auth';
+import { colors } from 'src/theme/colors';
+import { loginApi, adminLoginApi, studentLoginApi } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -54,15 +55,6 @@ export default function LoginView({ role }) {
     formState: { isSubmitting },
   } = methods;
 
-  // const onSubmit = handleSubmit(async (loginFormData) => {
-  //   const credentials = {
-  //     state: loginFormData,
-  //     dispatch,
-  //     navigate,
-  //   };
-  //   dispatch(loginApi(credentials));
-
-  // });
   const onSubmit = handleSubmit(async (loginFormData) => {
     const credentials = {
       state: loginFormData,
@@ -71,16 +63,52 @@ export default function LoginView({ role }) {
     };
 
     // Assuming role is obtained from somewhere
-    if (role === 'Admin') {
+    if (role === AuthRoles.admin) {
       dispatch(adminLoginApi(credentials));
+    } else if (role === AuthRoles.academy) {
+      dispatch(studentLoginApi(credentials));
     } else {
       dispatch(loginApi(credentials));
     }
   });
   console.log(role);
+
+  const renderHeadAcademy = (
+    <Stack spacing={0.5} sx={{ mb: 2 }}>
+      <Typography color={colors.stem_blue} variant="h4">Login in to
+        STEM-Xpert academy</Typography>
+
+      <Typography
+        sx={{ fontWeight: '200', color: '#767676', fontSize: '14px', textAlign: 'start' }}
+      >
+        New User? &nbsp;
+        <Link
+          href={paths.auth.academy_registration}
+          variant="body2"
+          sx={{
+            alignSelf: 'flex-end',
+            color: '#00A76F',
+            fontSize: '14px',
+            cursor: 'pointer',
+            fontWeight: '700',
+          }}
+        >
+          Create an account
+        </Link>
+      </Typography>
+      <Stack direction="row" spacing={0.5}>
+        {/* <Typography variant="body2">Continue as a Administrator</Typography> */}
+        {/* <Link component={RouterLink} href="/auth/register" variant="subtitle2">
+          Create an account
+        </Link> */}
+      </Stack>
+    </Stack>
+  );
+
   const renderHead = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
+
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
       </Typography>
@@ -113,7 +141,7 @@ export default function LoginView({ role }) {
       />
 
       <Link
-        href={`${paths.auth.forgot_password}`}
+        href={`${paths.auth.forgot_password}?param=${role}`}
         variant="body2"
         underline="always"
         sx={{
@@ -127,22 +155,23 @@ export default function LoginView({ role }) {
       </Link>
 
       <LoadingButton
-        sx={{ backgroundColor: '#F49935', color: 'white' }}
+        sx={{ backgroundColor: role === AuthRoles.academy ? colors.stem_blue : '#F49935', color: 'white' }}
         fullWidth
         size="large"
         type="submit"
         variant="contained"
         loading={isSubmitting || loading}
+        color={role === AuthRoles.academy ? 'info' : 'warning'}
       >
         Login to Account
       </LoadingButton>
 
-      <Typography
+      {role !== AuthRoles.academy && <Typography
         sx={{ fontWeight: '600', color: '#767676', fontSize: '14px', textAlign: 'center' }}
       >
         Don’t have an account? &nbsp;
         <Link
-          href={`${paths.auth.partner_registration}`}
+          href={`${role === AuthRoles.partner ? paths.auth.partner_registration : paths.auth.school_registration}`}
           variant="body2"
           underline="always"
           sx={{
@@ -156,13 +185,13 @@ export default function LoginView({ role }) {
         >
           Register
         </Link>
-      </Typography>
+      </Typography>}
     </Stack>
   );
 
   return (
-    <Stack sx={{ backgroundColor: 'white', padding: '3rem 2rem', borderRadius: '10px ' }}>
-      {renderHead}
+    <Stack sx={{ backgroundColor: 'white', padding: role !== AuthRoles.academy && '3rem 2rem', borderRadius: '10px ' }}>
+      {role === AuthRoles.academy ? renderHeadAcademy : renderHead}
 
       {error?.message && (
         <Alert severity="error" sx={{ mb: 3 }}>

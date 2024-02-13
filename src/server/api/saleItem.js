@@ -29,7 +29,7 @@ export const getAllSaleItem = createAsyncThunk(
     try {
       const URL = `/sale-item/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&sale_item_type=${sale_item_type && sale_item_type}&country=${country ?? ''}&partner_type=${
+      }&sale_item_type=${sale_item_type && sale_item_type}&country=${country || ''}&partner_type=${
         partner_type || ''
       }&course=${course || ''}`;
 

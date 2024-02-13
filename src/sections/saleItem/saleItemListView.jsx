@@ -49,9 +49,9 @@ export default function SaleItemListView({ minimal }) {
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, courses } = useSelector((state) => ({
     loading: state.Course.loading,
-    courseList: state.Course.courses,
+    courses: state.Course.course
   }));
 
   const [searchText, setSearchText] = useState();
@@ -64,7 +64,7 @@ export default function SaleItemListView({ minimal }) {
 
   // console.log(tableData);
 
-  const totalPage = courseList?.total;
+  const totalPage = courses?.total;
   const TABLE_HEAD = [
     { id: 'images', label: '' },
     { id: 'title', label: 'Course' },
@@ -80,14 +80,15 @@ export default function SaleItemListView({ minimal }) {
       limit: table.rowsPerPage,
       search: searchText || '',
       school: selectedSchool,
+      sort:'',
       dispatch,
     };
     dispatch(getAllCourses(credentials));
-  }, [dispatch, selectedSchool, searchText, sortDate, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, selectedSchool, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(courseList?.courses);
-  }, [courseList?.courses]);
+    setTableData(courses?.courses);
+  }, [courses?.courses]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 

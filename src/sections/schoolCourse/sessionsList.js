@@ -48,7 +48,7 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
               <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                 <Link
                   to={paths?.dashboard?.session_view(item?._id)}
-                  style={{ textDecoration: 'none', color: '#212B36' }}
+                  style={{ textDecoration: 'none', color: '#212B36', width: '70%' }}
                 >
                   <Stack>
                     <Typography

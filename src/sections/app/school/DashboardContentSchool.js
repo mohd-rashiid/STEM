@@ -35,12 +35,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const aboutSchoolData = {
     locationData: [
       {
-        title: schoolUserProfile?.school?.address?.address_line1 ?? '',
+        title: schoolUserProfile?.school?.address?.address_line1 || '',
         icon: <LocationOnIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.address?.address_line1 ?? ''},${
-          schoolUserProfile?.school?.address?.pincode ?? ''
+        title: `${schoolUserProfile?.school?.address?.address_line1 || ''},${
+          schoolUserProfile?.school?.address?.pincode || ''
         }`,
         icon: <EmailRoundedIcon fontSize="small" />,
       },
@@ -64,12 +64,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const classAndDivisionData = [
     {
       title: 'Total Classes in school',
-      count: dashboardData?.totalSchoolClassesCount ?? 0,
+      count: dashboardData?.totalSchoolClassesCount || 0,
       img: classIcon,
     },
     {
       title: 'Total Divisions in school',
-      count: dashboardData?.totalSchoolDivisionsCount ?? 0,
+      count: dashboardData?.totalSchoolDivisionsCount || 0,
       img: divisionIcon,
     },
   ];
@@ -77,28 +77,33 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   const list = [
     {
       type: 'onGoing',
-      title: `${dashboardData?.totalOnGoingSchoolCoursesCount ?? 0} ${
-        dashboardData?.totalOnGoingSchoolCoursesCount === 1 ? 'Class' : 'Classes'
+      count: dashboardData?.totalIsCourseOngoingSchoolClass,
+      title: `${dashboardData?.totalIsCourseOngoingSchoolClass} ${
+        dashboardData?.totalIsCourseOngoingSchoolClass === 1 ? 'Class' : 'Classes'
       } not completed course yet!`,
     },
     {
       type: 'completed',
-      title: `${dashboardData?.totalCompletedSchoolCoursesCount ?? 0} ${
-        dashboardData?.totalCompletedSchoolCoursesCount === 1 ? 'Class' : 'Classes'
-      } completed course succesfully!`,
+      count: dashboardData?.totalIsCourseCompletedSchoolClass,
+      title: `${dashboardData?.totalIsCourseCompletedSchoolClass} ${
+        dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
+      } completed course successfully!`,
+      // title: `${dashboardData?.totalIsCourseCompletedSchoolClass || 0} ${
+      //   dashboardData?.totalIsCourseCompletedSchoolClass === 1 ? 'Class' : 'Classes'
+      // } completed course succesfully!`,
     },
-    {
-      type: 'exam',
-      title: `2 Exams pending`,
-    },
-    {
-      type: 'test',
-      title: `Do it right now bruh`,
-    },
-    {
-      type: 'new',
-      title: `Do it right now bruh`,
-    },
+    // {
+    //   type: 'exam',
+    //   title: `2 Exams pending`,
+    // },
+    // {
+    //   type: 'test',
+    //   title: `Do it right now bruh`,
+    // },
+    // {
+    //   type: 'new',
+    //   title: `Do it right now bruh`,
+    // },
   ];
 
   useEffect(() => {
@@ -107,27 +112,27 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
-      <Grid xs={6}>
+      <Grid xs={12} sm={12} md={6}>
         <Stack direction={{ xs: 'column', md: 'row' }} sx={{ mb: 2, display: 'flex', gap: '1rem' }}>
           <SchoolDashboardCard post={schoolUserProfile} />
         </Stack>
         <AboutSchool title="About School" data={aboutSchoolData} />
       </Grid>
 
-      <Grid md={6} xs={6}>
+      <Grid md={6} xs={12} sm={12}>
         <CourseStatistics
           title="Course Statistics"
           chart={{
             series: [
-              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount ?? 0 },
-              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount ?? 0 },
+              { label: 'Ongoing', value: dashboardData?.totalOnGoingSchoolCoursesCount || 0 },
+              { label: 'Completed', value: dashboardData?.totalCompletedSchoolCoursesCount || 0 },
             ],
           }}
           // sx={{ height: '380px' }}
         />
       </Grid>
       {classAndDivisionData?.map((item) => (
-        <Grid md={6} xs={6}>
+        <Grid md={6} xs={12}>
           <ClassAndDivision title={item?.title} total={item?.count} icon={item?.img} />
         </Grid>
       ))}
@@ -146,7 +151,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           </CardContent>
         </Card>
       </Grid>
-      <Grid item md={4} xs={4}>
+      <Grid item md={4} xs={12}>
         <AlertCenter title="Alert Center" list={list} sx={{ minHeight: '450px' }} />
       </Grid>
     </Grid>

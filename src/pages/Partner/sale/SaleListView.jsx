@@ -1,4 +1,6 @@
+import { map } from 'lodash';
 import PropType from 'prop-types';
+import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -15,6 +17,7 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -24,6 +27,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -59,23 +63,27 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const confirm = useBoolean();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, saleList } = useSelector((state) => ({
+  const { loading, saleList, ExcelData } = useSelector((state) => ({
     loading: state.enquiry.loading,
     saleList: state.sale.sale,
+    ExcelData: state.excel.ExcelData,
   }));
-  // console.log(saleList);
+
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedPartner, setSelectedPartner] = useState('');
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState();
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
   const [sort, setSort] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
   const [tableData, setTableData] = useState([]);
   const totalPage = saleList?.total;
-
+  const identifier = 'sale';
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -104,24 +112,40 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     }
     setSaleSingleViewDialog(true);
   };
+  console.log(sortDate);
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
-      date: sortDate,
-      limit: table.rowsPerPage,
+      // search: searchText || '',
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value || partnerId,
       status: sort,
       type: saleType,
-      partnerType: selectedPartnerType?.value,
+
       dispatch,
+      partnerType: selectedPartnerType?.value,
+      date: sortDate,
     };
     if (partnerType === 'country_head' && (partnerId || selectedPartner?.value)) {
       dispatch(getSinglePartnerSale(credentials));
     } else {
       dispatch(getAllSale(credentials));
     }
-  }, [dispatch, saleType, searchText, sort, sortDate, table.page, table.rowsPerPage, partnerId, selectedPartnerType, partnerType, selectedPartner?.value]);
+  }, [
+    dispatch,
+    saleType,
+    searchText,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+    partnerId,
+    selectedPartnerType,
+    partnerType,
+    selectedPartner?.value,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -170,7 +194,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -221,8 +245,53 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         break;
     }
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'sale',
+      sort: '',
+      date: sortDate,
+      search: '',
+      partner: selectedPartner?.value || partnerId,
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: sort,
+      type: saleType,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [
+    dispatch,
+    partnerId,
+    saleType,
+    selectedPartner?.value,
+    selectedPartnerType?.value,
+    sort,
+    sortDate,
+  ]);
 
   // const denseHeight = table.dense ? 56 : 56 + 20;
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Commission Amount', key: 'commission_amount' },
+    { label: 'Discount', key: 'discount' },
+    { label: 'Item Price', key: 'item_price' },
+    { label: 'Status', key: 'status' },
+    { label: 'Total Commission', key: 'total_commission' },
+    { label: 'Total Price', key: 'total_price' },
+    { label: 'Type', key: 'type' },
+  ];
+
+  const excelDownloadProducts = map(ExcelData?.sales, (item, key) => ({
+    ...item,
+    _id: item._id,
+    commission_amount: item.commission_amount,
+    discount: item?.discount,
+    item_price: item.item_price,
+    status: item.status,
+    total_commission: item?.total_commission,
+    total_price: item?.total_price,
+    type: item?.type,
+  }));
   return (
     <>
       {saleSingleViewDialog && (
@@ -280,6 +349,33 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
+            {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadProducts}
+                  headers={headers}
+                  filename="Sales.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.sales.length})
+                </CSVLink>
+              </Button>
+            )}
             <Chip
               color="success"
               variant="filled"
@@ -296,41 +392,46 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+            dateFilter={{ state: sortDate, setSate: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
           />
 
-          {!table?.dense && (selectedPartnerType?.label || selectedPartner?.label || saleTypeLabel || sortDate || searchText) && (
-            <SaleTableFiltersResult
-              filters={[
-                {
-                  title: 'Sale Type',
-                  value: saleTypeLabel,
-                },
-                {
-                  title: 'Partner Type',
-                  value: selectedPartnerType?.label,
-                },
-                {
-                  title: 'Partner',
-                  value: selectedPartner?.label,
-                },
-                {
-                  title: 'Date',
-                  value: sortDate,
-                },
-                {
-                  title: 'Search',
-                  value: searchText,
-                },
-              ]}
-              onFilters={handleFilters}
-              onResetFilters={handleFilters}
-              results={tableData?.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )}
+          {!table?.dense &&
+            (selectedPartnerType?.label ||
+              selectedPartner?.label ||
+              saleTypeLabel ||
+              sortDate ||
+              searchText) && (
+              <SaleTableFiltersResult
+                filters={[
+                  {
+                    title: 'Sale Type',
+                    value: saleTypeLabel,
+                  },
+                  {
+                    title: 'Partner Type',
+                    value: selectedPartnerType?.label,
+                  },
+                  {
+                    title: 'Partner',
+                    value: selectedPartner?.label,
+                  },
+                  {
+                    title: 'Date',
+                    value: sortDate,
+                  },
+                  {
+                    title: 'Search',
+                    value: searchText,
+                  },
+                ]}
+                onFilters={handleFilters}
+                onResetFilters={handleFilters}
+                results={tableData?.length}
+                sx={{ p: 2.5, pt: 0 }}
+              />
+            )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -381,12 +482,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody sx={{ minHeight: '500px' }}>
@@ -394,7 +495,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     <SaleTableRow
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -426,6 +527,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

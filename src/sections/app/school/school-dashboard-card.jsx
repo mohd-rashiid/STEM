@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import { Tooltip } from '@mui/material';
 import SchoolIcon from '@mui/icons-material/School';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
@@ -42,7 +43,7 @@ export default function SchoolDashboardCard({ post }) {
       <Stack
         sx={{
           py: 3,
-          px: 8,
+          px: smUp ? 8 : 2,
         }}
       >
         <Stack spacing={1} flexGrow={1}>
@@ -64,10 +65,14 @@ export default function SchoolDashboardCard({ post }) {
           >
             {post?.school?.name}
             {post?.school?.is_subscribed && (
+               <Tooltip title="subscribed">
               <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />
+              </Tooltip>
             )}
             {!post?.school?.is_subscribed && (
+                <Tooltip title="Not Subscribed">
               <InfoOutlinedIcon fontSize="small" sx={{ color: '#B76E00', ml: 1 }} />
+              </Tooltip>
             )}
           </TextMaxLine>
           {/* </Link> */}
