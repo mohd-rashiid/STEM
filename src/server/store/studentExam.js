@@ -9,6 +9,7 @@ import {
   getStudentExamDetails,
   submitStudentExamInput,
   updateStudentExamDetails,
+  getAllAttendedStudentExam,
 } from '../api/studentExam';
 
 export const studentExamSlice = createSlice({
@@ -18,6 +19,7 @@ export const studentExamSlice = createSlice({
     error: {},
     // sale
     studentExams: {},
+    attendedStudentExams: {},
     studentExamsInput: {},
     staffDropList: [],
     studentExamDetails: {},
@@ -77,6 +79,20 @@ export const studentExamSlice = createSlice({
       state.error = {};
     },
     [getAllStudentExam.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all school
+    [getAllAttendedStudentExam.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllAttendedStudentExam.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.attendedStudentExams = action.payload;
+      state.error = {};
+    },
+    [getAllAttendedStudentExam.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

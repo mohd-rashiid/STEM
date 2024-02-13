@@ -154,3 +154,26 @@ export const submitStudentExamInput = createAsyncThunk(
     }
   }
 );
+
+export const getAllAttendedStudentExam = createAsyncThunk(
+  'student-exam/attended',
+  async ({ page, search, limit, dispatch }) => {
+    try {
+      const URL = `student-exam/student/attended/exams?page=${page || 1}&search=${search || ''}&limit=${
+        limit || 10
+      }`;
+
+      const URL_DROPDOWN = `student-exam/student/attended/exams?search=${search && search}`;
+
+      const response = await get(page ? URL : URL_DROPDOWN);
+      // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

@@ -9,6 +9,7 @@ import {
   getAllCoursesList,
   updateCourseDetails,
   getAllPublicCourses,
+  getPublicCourseDetails,
 } from '../api/courses';
 
 export const coursesSlice = createSlice({
@@ -19,6 +20,7 @@ export const coursesSlice = createSlice({
     // partner
     courses: {},
     course: {},
+    publicCourseDetails: {},
     staffDropList: [],
     courseDetails: {},
   },
@@ -38,6 +40,19 @@ export const coursesSlice = createSlice({
       state.error = {};
     },
     [getAllPublicCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // // get all courses public details
+    [getPublicCourseDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPublicCourseDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.publicCourseDetails = action.payload;
+      state.error = {};
+    },
+    [getPublicCourseDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

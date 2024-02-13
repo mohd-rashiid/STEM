@@ -13,7 +13,6 @@ export const registerPartner = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('Partner Registration Form Submitted Successfully!');
-        localStorage.setItem('userRole','partner')
         reset();
         openDialog();
         return response;

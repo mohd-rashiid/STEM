@@ -39,6 +39,8 @@ export default function ModernForgotPasswordView() {
         return 'admin';
       case 'School':
         return 'school_user';
+      case 'Student':
+        return 'student';
       default:
         return '';
     }

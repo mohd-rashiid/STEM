@@ -19,7 +19,8 @@ import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 
-import Logo from 'src/components/logo';
+// import Logo from 'src/components/logo';
+import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
 
@@ -108,7 +109,7 @@ export default function MainHeader() {
         <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "lg" : "xl"}
           sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
 
-          <Logo />
+          <LogoAcademy />
 
           {/* <Stack
             direction="row"

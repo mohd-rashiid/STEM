@@ -191,7 +191,7 @@ export default function AcademyContentView({ minimal }) {
               {filteredContents?.map((item, key) => (
                 <Link
                   key={key}
-                  to={paths?.dashboard?.session_view(item?._id)}
+                  to={paths.auth.course_content_view(item?._id)}
                   style={{ textDecoration: 'none' }}
                 >
                   <Card sx={{ mb: 2 }}>

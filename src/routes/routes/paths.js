@@ -40,7 +40,7 @@ export const paths = {
     exams: `${ROOTS.LMS}/exams`,
     exams_view: (id) => `${ROOTS.LMS}/exams/${id}`,
     exams_over: (id) => `${ROOTS.LMS}/exams/${id}/over`,
-    student_profile: `${ROOTS.LMS}/my-profile`,
+    student_profile: `${ROOTS.LMS}/profile`,
   },
   // DASHBOARD
   dashboard: {
@@ -98,5 +98,5 @@ export const AuthRoles = {
   admin: 'Admin',
   partner: 'Partner',
   school: 'School',
-  academy: 'Academy',
+  academy: 'Student',
 };
