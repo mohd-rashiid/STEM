@@ -139,7 +139,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
   // }, [countrySearchText, dispatch]);
   // console.log({ active: isActive });
   // console.log({ deleted: isDeleted });
- 
 
   const optionCountry = [
     ...(countryList?.countries || []).map((results) => ({
@@ -147,7 +146,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       value: results?._id,
     })),
   ];
-
 
   useEffect(() => {
     const credentials = {
@@ -263,6 +261,8 @@ export default function CreatePartnerDialog({ open, setOpen }) {
         country: selectedCountry?.value || partnerDetails?.country?._id,
         address: {
           ...formData?.address,
+          pincode: parseInt(formData?.address?.pincode, 10),
+
           state: selectedState,
           district: selectedDistrict,
         },
@@ -277,7 +277,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
   };
 
   const { type } = watch();
-
+  console.log(selectedCountry?.value);
   // state1
   useEffect(() => {
     const credentials = {
@@ -413,9 +413,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
                             <MenuItem value="franchise">Learning Center</MenuItem>
-                            {role === 'admin' && (
-                              <MenuItem value="country_head">Partner</MenuItem>
-                            )}
+                            {role === 'admin' && <MenuItem value="country_head">Partner</MenuItem>}
                             <MenuItem value="sub_head">Sub Partner</MenuItem>
                           </Select>
                         )}
@@ -514,34 +512,38 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                           }),
                         }}
                       /> */}
-                        <Autocomplete
-                    id="partner-select-demo"
-                    sx={{ width: '100%' }}
-                    options={optionCountry}
-                    autoHighlight
-                    getOptionLabel={(option) => option.label}
-                    isOptionEqualToValue={(option, value) => option.value === value.value}
-                    renderOption={(props, option) => (
-                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                        {option?.label}
-                      </Box>
-                    )}
-                    value={DefaultValueCountry}
-                    defaultValue={DefaultValueCountry}
-                    onChange={(e, values) => setSelectedCountry(values)}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Country"
-                        // name="head_partner_type"
-                        onChange={(e) => setSearchCountryText(e.target.value)}
-                        inputProps={{
-                          ...params.inputProps,
-                        }}
-                        size="small"
+                      <Autocomplete
+                        id="partner-select-demo"
+                        sx={{ width: '100%' }}
+                        options={optionCountry}
+                        autoHighlight
+                        getOptionLabel={(option) => option.label}
+                        isOptionEqualToValue={(option, value) => option.value === value.value}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option?.label}
+                          </Box>
+                        )}
+                        value={DefaultValueCountry}
+                        defaultValue={DefaultValueCountry}
+                        onChange={(e, values) => setSelectedCountry(values)}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="Country"
+                            // name="head_partner_type"
+                            onChange={(e) => setSearchCountryText(e.target.value)}
+                            inputProps={{
+                              ...params.inputProps,
+                            }}
+                            size="small"
+                          />
+                        )}
                       />
-                    )}
-                  />
                     </Stack>
                   )}
                   {/* <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
@@ -715,7 +717,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       type="number"
                     />
 
-                    <TextField
+                    {/* <TextField
                       name="country"
                       required
                       label="Country"
@@ -729,7 +731,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       InputLabelProps={{
                         shrink: true,
                       }}
-                    />
+                    /> */}
                   </Stack>
                   <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                     <Autocomplete

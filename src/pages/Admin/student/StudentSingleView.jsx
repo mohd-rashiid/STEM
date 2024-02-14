@@ -1,7 +1,8 @@
 import { useParams } from 'react-router';
 
+import StudentCertificateList from 'src/pages/Admin/studentCertificate/Student-Certificate-list';
+
 import StudentExamList from './Student-Exam-List';
-import StudentCertificateList from './Student-Certificate-list';
 
 // ----------------------------------------------------------------------
 
@@ -14,7 +15,9 @@ export default function StudentSingleView() {
   return (
     <>
       <StudentExamList studentId={studentId} />
-      <StudentCertificateList studentId={studentId} sx={{ marginTop: '1rem' }} />
+      <div style={{ marginTop: '5rem' }}>
+        <StudentCertificateList studentId={studentId} />
+      </div>
     </>
   );
 }

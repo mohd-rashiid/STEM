@@ -417,10 +417,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     title: 'Partner',
                     value: selectedPartner?.label,
                   },
-                  {
-                    title: 'Date',
-                    value: sortDate,
-                  },
+                  // {
+                  //   title: 'Date',
+                  //   value: sortDate,
+                  // },
                   {
                     title: 'Search',
                     value: searchText,

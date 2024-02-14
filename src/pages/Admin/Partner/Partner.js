@@ -8,6 +8,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
   Card,
+  Chip,
   Table,
   Stack,
   Paper,
@@ -495,9 +496,20 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">{phone}</TableCell>
                         <TableCell align="left">{type}</TableCell>
-                        <TableCell align="left">{partner_type?.type}</TableCell>
-                        <TableCell align="left">{head_partner?.name}</TableCell>
-
+                        <TableCell align="left">
+                          {partner_type?.title ? (
+                            <Chip label={partner_type?.title} color="warning" size="small" />
+                          ) : (
+                            '---'
+                          )}
+                        </TableCell>
+                        <TableCell align="left">
+                          {head_partner?.name ? (
+                            <Chip label={head_partner?.name} color="warning" size="small" />
+                          ) : (
+                            '---'
+                          )}
+                        </TableCell>
                         <TableCell align="left">{country?.name}</TableCell>
                         <TableCell align="right">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>

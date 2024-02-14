@@ -6,7 +6,6 @@ import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
 import { Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -21,6 +20,7 @@ import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteExam } from 'src/server/api/exam';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -41,7 +41,7 @@ export default function StudentExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, exam_type, _id } = row;
+  const { exam, createdAt, course, completion_percentage, pass_percentage, status, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -97,28 +97,30 @@ export default function StudentExamTableRow({
             />
           </TableCell>
 
-          <TableCell>{title}</TableCell>
-          <TableCell>{exam_type}</TableCell>
-          {/* <TableCell>
+          <TableCell>{exam?.title}</TableCell>
+          <TableCell>{exam?.exam_type}</TableCell>
+
+          <TableCell>{course?.title}</TableCell>
+          <TableCell>{completion_percentage}</TableCell>
+          <TableCell>{pass_percentage}</TableCell>
+          <TableCell>
             <Label
               variant="soft"
               color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
+                (status === 'completed' && 'success') ||
+                (status === 'in progress' && 'warning') ||
+                (status === 'pending' && 'rejected') ||
                 'default'
               }
             >
-              {sale_status}
+              {status}
             </Label>
-          </TableCell> */}
-          <TableCell>{description}</TableCell>
-
-          <TableCell align="right" sx={{ px: 1 }}>
+          </TableCell>
+          {/* <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
             </IconButton>
-          </TableCell>
+          </TableCell> */}
         </TableRow>
       )}
 
@@ -156,7 +158,7 @@ export default function StudentExamTableRow({
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
-        content={`Are you sure want to delete '${title}' ?`}
+        content={`Are you sure want to delete '${exam?.title}' ?`}
         action={
           <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
             Delete

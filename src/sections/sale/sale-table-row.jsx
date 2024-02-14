@@ -147,7 +147,7 @@ export default function SaleTableRow({
             </TableCell>
           )}
 
-          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+          <TableCell align="center" sx={{ textTransform: 'capitalize' }}>
             {type}
           </TableCell>
 

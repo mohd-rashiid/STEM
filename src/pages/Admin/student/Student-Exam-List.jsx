@@ -19,8 +19,12 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { Tab, Tabs } from '@mui/material';
+import { alpha, useTheme } from '@mui/material/styles';
+
 import { getAllStudentExam } from 'src/server/api/studentExam';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -37,9 +41,9 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import StudentExamTableRow from 'src/sections/exam/exam-table-row';
-import StudentExamTableToolbar from 'src/sections/exam/exam-table-toolbar';
-import StudentExamFiltersResult from 'src/sections/exam/exam-filters-result';
+import StudentExamTableRow from 'src/sections/studentExam/student-exam-table-row';
+import StudentExamTableToolbar from 'src/sections/studentExam/student-exam-table-toolbar';
+import StudentExamFiltersResult from 'src/sections/studentExam/student-exam-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -51,12 +55,14 @@ export default function StudentExamList({ studentId }) {
   // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
+  const theme = useTheme();
+
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const [type, setType] = useState('');
-  const [typeLabel, setTypeLabel] = useState();
+  const [studentExamStatus, setStudentExamStatus] = useState('');
+  const [studentExamStatusLabel, setStudentExamStatusLabel] = useState();
 
-  const [selectedSchool, setSelectedSchool] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
   const { loading, studentExams } = useSelector((state) => ({
@@ -79,11 +85,11 @@ export default function StudentExamList({ studentId }) {
   // };
 
   const [searchText, setSearchText] = useState();
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
-  // const [sort, setSort] = useState('school');
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
+  const [sort, setSort] = useState('');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentExams?.total;
@@ -112,8 +118,10 @@ export default function StudentExamList({ studentId }) {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-
-      studentId,
+      date: sortDate,
+      sort,
+      status: studentExamStatus,
+      student: studentId || selectedStudent?.value,
 
       dispatch,
     };
@@ -123,9 +131,12 @@ export default function StudentExamList({ studentId }) {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool.value,
     storedRowsPerPage,
     studentId,
+    studentExamStatus,
+    sortDate,
+    selectedStudent?.value,
+    sort,
   ]);
 
   useEffect(() => {
@@ -138,33 +149,26 @@ export default function StudentExamList({ studentId }) {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   {
-  //     value: 'school',
-  //     label: 'School',
-  //     color: 'info',
-  //     count: studentExams?.response?.count?.totalSchoolCount,
-  //   },
-  //   {
-  //     value: 'course',
-  //     label: 'Course',
-  //     color: 'success',
-  //     count: courseList?.response?.count?.totalCourseCount,
-  //   },
-  //   // {
-  //   //   value: 'product',
-  //   //   label: 'Product',
-  //   //   color: 'info',
-  //   //   count: courseList?.response?.count?.totalProductCount,
-  //   // },
-
-  //   {
-  //     value: 'other',
-  //     label: 'Other',
-  //     color: 'error',
-  //     count: courseList?.response?.count?.totalOtherCount,
-  //   },
-  // ];
+  const TABS = [
+    {
+      value: 'completed',
+      label: 'Completed',
+      color: 'info',
+      count: studentExams?.count?.completedCount,
+    },
+    {
+      value: 'certificate-issued',
+      label: 'Certificate Issued',
+      color: 'success',
+      count: studentExams?.count?.certificateIssuedCount,
+    },
+    // {
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'info',
+    //   count: courseList?.response?.count?.totalProductCount,
+    // },
+  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -202,22 +206,20 @@ export default function StudentExamList({ studentId }) {
       case 'Status':
         break;
 
-      case 'School':
-        setSelectedSchool();
+      case 'Student':
+        setSelectedStudent();
         break;
-      case 'Course':
-        setSelectedCourse();
-        break;
-      case 'Exam Type':
-        setTypeLabel();
+
+      case 'Student Exam Status':
+        setStudentExamStatusLabel();
         break;
       case 'Search':
         setSearchText();
         break;
       case 'Reset':
-        setSelectedSchool();
+        setSelectedStudent();
         setSelectedCourse();
-        setTypeLabel();
+        setStudentExamStatusLabel();
         setSearchText();
         break;
 
@@ -255,7 +257,7 @@ export default function StudentExamList({ studentId }) {
         />
 
         <Card>
-          {/* <Tabs
+          <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
             sx={{
@@ -272,33 +274,33 @@ export default function StudentExamList({ studentId }) {
                 icon={<Label color={tab.color}>{tab.count}</Label>}
               />
             ))}
-          </Tabs> */}
+          </Tabs>
           <StudentExamTableToolbar
-            type={type}
-            setType={setType}
-            setTypeLabel={setTypeLabel}
+            studentExamStatus={studentExamStatus}
+            setStudentExamStatus={setStudentExamStatus}
+            setStudentExamStatusLabel={setStudentExamStatusLabel}
             // filters={sort}
+            dateFilter={{ sate: sortDate, setSate: setSortDate }}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedSchool={setSelectedSchool}
-            setSelectedCourse={setSelectedCourse}
-            isSearchAvailable
+            setSelectedStudent={setSelectedStudent}
+            // isSearchAvailable
           />
           {!table?.dense &&
-            (selectedSchool?.label || selectedCourse?.label || typeLabel || searchText) && (
+            (selectedStudent?.label ||
+              selectedCourse?.label ||
+              studentExamStatusLabel ||
+              searchText) && (
               <StudentExamFiltersResult
                 filters={[
                   {
                     title: 'School',
-                    value: selectedSchool?.label,
+                    value: selectedStudent?.label,
                   },
                   {
-                    title: 'Exam Type',
-                    value: typeLabel,
+                    title: 'Exam Status',
+                    value: studentExamStatusLabel,
                   },
-                  {
-                    title: 'Course',
-                    value: selectedCourse?.label,
-                  },
+
                   {
                     title: 'Search',
                     value: searchText,

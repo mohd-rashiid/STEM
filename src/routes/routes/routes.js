@@ -88,7 +88,9 @@ const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
 const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
 const StudentPage = lazy(() => import('src/pages/Admin/student/Student'));
 const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/StudentSingleView'));
-
+const StudentCertificatePage = lazy(
+  () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
+);
 
 // LMS
 const lmsRoutes = [
@@ -113,7 +115,7 @@ const lmsRoutes = [
         path: 'profile',
         element: (
           <PublicGuard>
-            <StudentProfileView/>
+            <StudentProfileView />
           </PublicGuard>
         ),
       },
@@ -421,6 +423,10 @@ const adminRoutes = [
     element: <StudentPage />,
   },
   { path: 'student/:id', element: <StudentSingleViewPage /> },
+  {
+    path: 'student-certificates',
+    element: <StudentCertificatePage />,
+  },
 ];
 
 // partner

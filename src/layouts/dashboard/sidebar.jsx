@@ -5,6 +5,7 @@ import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
 import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
+import RedeemIcon from '@mui/icons-material/Redeem';
 import NoteAltIcon from '@mui/icons-material/NoteAlt';
 import Person3Icon from '@mui/icons-material/Person3';
 import PortraitIcon from '@mui/icons-material/Portrait';
@@ -34,7 +35,7 @@ const adminSideBarData = [
     items: [
       { title: 'Over View', path: paths.dashboard.root, icon: <DashboardIcon /> },
       { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
-      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
+      // { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
     ],
   },
   {
@@ -65,7 +66,11 @@ const adminSideBarData = [
       { title: 'Course', path: paths.dashboard.course, icon: icon('ic_external') },
       { title: 'Exams', path: paths.dashboard.exams, icon: <NoteAltIcon /> },
       { title: 'Student', path: paths.dashboard.students, icon: <Person3Icon /> },
-      { title: 'Certificate', path: paths.dashboard.certificates, icon: <PortraitIcon /> },
+      {
+        title: 'Student Certificates',
+        path: paths.dashboard.student_certificates,
+        icon: <RedeemIcon />,
+      },
       { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },
     ],
   },

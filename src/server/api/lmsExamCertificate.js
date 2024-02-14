@@ -23,12 +23,12 @@ export const createLmsExamCertificate = createAsyncThunk(
 
 export const getAllLmsExamCertificate = createAsyncThunk(
   'certificate/list',
-  async ({ page, search, limit, studentId, dispatch }) => {
+  async ({ page, search, limit, student,student_exam, dispatch }) => {
     try {
       const response = await get(
         `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
           limit || 10
-        }&studentId=${studentId || ''}`
+        }&student=${student || ''}&student_exam=${student_exam || ''}`
       );
       // console.log(response);
       if (response) {

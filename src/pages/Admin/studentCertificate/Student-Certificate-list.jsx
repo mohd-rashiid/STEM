@@ -37,10 +37,10 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import ExamTableRow from 'src/sections/exam/exam-table-row';
-import CreateExamDialog from 'src/sections/exam/examCreate';
-import ExamTableToolbar from 'src/sections/exam/exam-table-toolbar';
-import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
+import StudentCertificateTableRow from 'src/sections/studentCertificate/student-certificate-table-row';
+// import CreateExamDialog from 'src/sections/exam/examCreate';
+import StudentCertificateTableToolbar from 'src/sections/studentCertificate/student-certificate-table-toolbar';
+import StudentCertificateFiltersResult from 'src/sections/studentCertificate/student-certificate-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -54,11 +54,9 @@ export default function StudentCertificateList({ studentId }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const [type, setType] = useState('');
-  const [typeLabel, setTypeLabel] = useState();
 
-  const [selectedSchool, setSelectedSchool] = useState('');
-  const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState('');
+  const [selectedStudentExam, setSelectedStudentExam] = useState('');
   // const { role } = useGetRoles();
   const { loading, studentCertificates } = useSelector((state) => ({
     loading: state.enquiry.loading,
@@ -78,8 +76,7 @@ export default function StudentCertificateList({ studentId }) {
   //   saleStatus,
   //   selectedServices,
   // };
-  const [openCreateExamDialog, setOpenCreateExamDialog] = useState(false);
-  const [openExamId, setOpenExamId] = useState({});
+
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
@@ -89,20 +86,19 @@ export default function StudentCertificateList({ studentId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentCertificates?.total;
-
+  console.log(selectedStudent);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
 
-    { id: 'title', label: 'Title' },
-    { id: 'exam_type', label: 'Exam Type' },
-    { id: 'description', label: 'Description' },
+    { id: 'certificate_number', label: 'Certificate Number' },
+    { id: 'student', label: 'Student' },
+    { id: 'email', label: 'email' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-  console.log(type);
 
   const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -111,8 +107,8 @@ export default function StudentCertificateList({ studentId }) {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      studentId,
-
+      student: studentId || selectedStudent?.value,
+      student_exam: selectedStudentExam?.value,
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
@@ -121,11 +117,11 @@ export default function StudentCertificateList({ studentId }) {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool.value,
-    selectedCourse.value,
-    type,
+    selectedStudent?.value,
+    selectedStudentExam?.value,
     storedRowsPerPage,
     studentId,
+    selectedStudent,
   ]);
 
   useEffect(() => {
@@ -191,33 +187,30 @@ export default function StudentCertificateList({ studentId }) {
     },
     [router]
   );
-  const handleEditClick = (row) => {
-    if (row) {
-      setOpenExamId(row);
-    }
-    setOpenCreateExamDialog(true);
-  };
+  // const handleEditClick = (row) => {
+  //   if (row) {
+  //     setOpenExamId(row);
+  //   }
+  //   setOpenCreateExamDialog(true);
+  // };
   const handleFilters = (Type) => {
     switch (Type) {
       case 'Status':
         break;
 
-      case 'School':
-        setSelectedSchool();
+      case 'Student':
+        setSelectedStudent();
         break;
-      case 'Course':
-        setSelectedCourse();
+      case 'Student Exam':
+        setSelectedStudentExam();
         break;
-      case 'Exam Type':
-        setTypeLabel();
-        break;
+
       case 'Search':
         setSearchText();
         break;
       case 'Reset':
-        setSelectedSchool();
-        setSelectedCourse();
-        setTypeLabel();
+        setSelectedStudent();
+        setSelectedStudentExam();
         setSearchText();
         break;
 
@@ -227,14 +220,14 @@ export default function StudentCertificateList({ studentId }) {
   };
   return (
     <>
-      {openCreateExamDialog && (
+      {/* {openCreateExamDialog && (
         <CreateExamDialog
           isUpdate={openExamId}
           setOpenExamId={setOpenExamId}
           setOpen={setOpenCreateExamDialog}
           open={openCreateExamDialog}
         />
-      )}
+      )} */}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="Student Certificates"
@@ -281,31 +274,24 @@ export default function StudentCertificateList({ studentId }) {
               />
             ))}
           </Tabs> */}
-          <ExamTableToolbar
-            type={type}
-            setType={setType}
-            setTypeLabel={setTypeLabel}
+          <StudentCertificateTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedSchool={setSelectedSchool}
-            setSelectedCourse={setSelectedCourse}
-            isSearchAvailable
+            setSelectedStudent={setSelectedStudent}
+            setSelectedStudentExam={setSelectedStudentExam}
           />
           {!table?.dense &&
-            (selectedSchool?.label || selectedCourse?.label || typeLabel || searchText) && (
-              <ExamFiltersResult
+            (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
+              <StudentCertificateFiltersResult
                 filters={[
                   {
                     title: 'School',
-                    value: selectedSchool?.label,
+                    value: selectedStudent?.label,
                   },
-                  {
-                    title: 'Exam Type',
-                    value: typeLabel,
-                  },
+
                   {
                     title: 'Course',
-                    value: selectedCourse?.label,
+                    value: selectedStudentExam?.label,
                   },
                   {
                     title: 'Search',
@@ -377,13 +363,13 @@ export default function StudentCertificateList({ studentId }) {
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
-                    <ExamTableRow
+                    <StudentCertificateTableRow
                       // setOpenCreateExamDialog={setOpenCreateExamDialog}
                       // setOpenExamId={setOpenExamId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
+                      // handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

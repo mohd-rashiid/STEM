@@ -45,6 +45,7 @@ import {
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
+import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -65,7 +66,8 @@ export default function SaleListView() {
     saleList: state.sale.sale,
   }));
   // console.log(saleList);
-  const [type, setType] = useState('');
+  const [saleType, setSaleType] = useState('');
+  const [saleTypeLabel, setSaleTypeLabel] = useState();
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
 
@@ -109,26 +111,26 @@ export default function SaleListView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      date: sortDate,
+      // date: sortDate,
       limit: storedRowsPerPage || table.rowsPerPage,
       partner: '',
       status: sort,
 
-      type,
-      // date: sortDate,
+      type: saleType,
+      date: sortDate,
       // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
   }, [
     dispatch,
-    type,
     searchText,
     sort,
     sortDate,
     table.page,
     table.rowsPerPage,
     storedRowsPerPage,
+    saleType,
   ]);
 
   useEffect(() => {
@@ -204,7 +206,35 @@ export default function SaleListView() {
     },
     [router]
   );
+  const handleFilters = (type) => {
+    switch (type) {
+      case 'Date':
+        setSortDate();
+        break;
+      case 'Search':
+        setSearchText();
+        break;
 
+      case 'Sale Type':
+        setSaleType();
+        setSaleTypeLabel();
+        break;
+      case 'Status':
+        setSort();
+        break;
+
+      case 'Reset':
+        setSaleTypeLabel();
+        setSaleType();
+        setSearchText();
+        setSortDate();
+
+        break;
+
+      default:
+        break;
+    }
+  };
   return (
     <>
       {saleSingleViewDialog && (
@@ -271,13 +301,41 @@ export default function SaleListView() {
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
-            type={type}
-            setType={setType}
+            type={saleType}
+            setType={setSaleType}
+            setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+            dateFilter={{ state: sortDate, setSate: setSortDate }}
             // add other filters dropdown
           />
+          {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
+            <SaleTableFiltersResult
+              filters={[
+                {
+                  title: 'Sale Type',
+                  value: saleTypeLabel,
+                },
+                // {
+                //   title: 'Partner Type',
+                //   value: selectedPartnerType?.label,
+                // },
+                // {
+                //   title: 'Partner',
+                //   value: selectedPartner?.label,
+                // },
+
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
