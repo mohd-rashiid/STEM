@@ -37,10 +37,9 @@ import {
   TablePaginationCustom,
 } from 'src/components/table';
 
-import ExamTableRow from 'src/sections/exam/exam-table-row';
-import CreateExamDialog from 'src/sections/exam/examCreate';
-import ExamTableToolbar from 'src/sections/exam/exam-table-toolbar';
-import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
+import StudentExamTableRow from 'src/sections/exam/exam-table-row';
+import StudentExamTableToolbar from 'src/sections/exam/exam-table-toolbar';
+import StudentExamFiltersResult from 'src/sections/exam/exam-filters-result';
 
 // ----------------------------------------------------------------------
 
@@ -78,8 +77,7 @@ export default function StudentExamList({ studentId }) {
   //   saleStatus,
   //   selectedServices,
   // };
-  const [openCreateExamDialog, setOpenCreateExamDialog] = useState(false);
-  const [openExamId, setOpenExamId] = useState({});
+
   const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
@@ -94,9 +92,12 @@ export default function StudentExamList({ studentId }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
 
-    { id: 'Exam', label: 'exam' },
+    { id: 'Exam', label: 'Exam' },
     { id: 'exam_grade', label: 'Exam Type' },
-    { id: 'description', label: 'Description' },
+    { id: 'course', label: 'Course' },
+    { id: 'completion_percentage', label: 'Completion %' },
+    { id: 'pass_percentage', label: 'Pass %' },
+    { id: 'status', label: 'Status' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -190,12 +191,12 @@ export default function StudentExamList({ studentId }) {
     },
     [router]
   );
-  const handleEditClick = (row) => {
-    if (row) {
-      setOpenExamId(row);
-    }
-    setOpenCreateExamDialog(true);
-  };
+  // const handleEditClick = (row) => {
+  //   if (row) {
+  //     setOpenExamId(row);
+  //   }
+  //   setOpenCreateExamDialog(true);
+  // };
   const handleFilters = (Type) => {
     switch (Type) {
       case 'Status':
@@ -226,14 +227,6 @@ export default function StudentExamList({ studentId }) {
   };
   return (
     <>
-      {openCreateExamDialog && (
-        <CreateExamDialog
-          isUpdate={openExamId}
-          setOpenExamId={setOpenExamId}
-          setOpen={setOpenCreateExamDialog}
-          open={openCreateExamDialog}
-        />
-      )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="Student Exams"
@@ -280,7 +273,7 @@ export default function StudentExamList({ studentId }) {
               />
             ))}
           </Tabs> */}
-          <ExamTableToolbar
+          <StudentExamTableToolbar
             type={type}
             setType={setType}
             setTypeLabel={setTypeLabel}
@@ -292,7 +285,7 @@ export default function StudentExamList({ studentId }) {
           />
           {!table?.dense &&
             (selectedSchool?.label || selectedCourse?.label || typeLabel || searchText) && (
-              <ExamFiltersResult
+              <StudentExamFiltersResult
                 filters={[
                   {
                     title: 'School',
@@ -376,13 +369,13 @@ export default function StudentExamList({ studentId }) {
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
-                    <ExamTableRow
+                    <StudentExamTableRow
                       // setOpenCreateExamDialog={setOpenCreateExamDialog}
                       // setOpenExamId={setOpenExamId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
+                      // handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}

@@ -34,7 +34,7 @@ export default function ExamContentTableToolbar({
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList } = useSelector((state) => ({
+  const { schoolList,  } = useSelector((state) => ({
     schoolList: state.school.school,
   }));
   const { role } = useGetRoles();
