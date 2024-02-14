@@ -94,8 +94,8 @@ export default function StudentExamList({ studentId }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
 
-    { id: 'title', label: 'Title' },
-    { id: 'exam_type', label: 'Exam Type' },
+    { id: 'Exam', label: 'exam' },
+    { id: 'exam_grade', label: 'Exam Type' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
   ];
