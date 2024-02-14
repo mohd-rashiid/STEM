@@ -42,8 +42,23 @@ export default function NewPasswordView({ type }) {
       .required('Confirm password is required')
       .oneOf([Yup.ref('newPassword')], 'Passwords must match'),
   });
-  const userRole = localStorage.getItem('userRole');
-  console.log(userRole);
+  // const userRole = localStorage.getItem('userRole');
+
+  const userType = params?.type;
+
+  const handleUserRole = () => {
+    switch (userType) {
+      case 'partner':
+        return 'partner';
+      case 'school':
+        return 'school_user';
+      case 'student':
+        return 'student';
+      default:
+        return '';
+    }
+  };
+
   const defaultValues = {
     newPassword: '',
     confirmPassword: '',
@@ -64,11 +79,11 @@ export default function NewPasswordView({ type }) {
     // console.log(data);
 
     const credentials = {
-      state: { ...data, user_type: userRole },
+      state: { ...data, user_type: handleUserRole() },
       enqueueSnackbar,
       router,
       token: params?.token,
-      type: params?.type,
+      type: userType,
     };
     dispatch(passwordReset(credentials));
   });

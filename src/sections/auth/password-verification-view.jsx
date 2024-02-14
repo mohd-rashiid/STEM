@@ -29,15 +29,28 @@ export default function PasswordVerificationView({ type }) {
     loading: state.auth.loading,
   }));
 
-  const userRole = localStorage.getItem('userRole');
+  const userType = params?.type;
+
+  const handleUserRole = () => {
+    switch (userType) {
+      case 'partner':
+        return 'partner';
+      case 'school':
+        return 'school_user';
+      case 'student':
+        return 'student';
+      default:
+        return '';
+    }
+  };
 
   const onSubmit = () => {
     const credentials = {
-      state: { user_type: userRole },
+      state: { user_type: handleUserRole() },
       enqueueSnackbar,
       router,
       token: params?.token,
-      type: params?.type,
+      type: userType,
     };
     dispatch(confirmPassword(credentials));
   };

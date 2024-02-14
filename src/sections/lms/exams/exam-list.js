@@ -13,9 +13,15 @@ import { colors } from 'src/theme/colors';
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
-const ExamList = ({ materialData }) => {
+const ExamList = ({ materialData, attendedExams }) => {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
+
+  const handleAttendedExams = (id) => {
+    const isExamAttended = attendedExams && attendedExams?.length && attendedExams?.some(item=>item?.exam === id)
+    return isExamAttended
+  }
+
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
       {materialData?.exams?.map((item, key) => (
@@ -32,7 +38,7 @@ const ExamList = ({ materialData }) => {
                 justifyContent: 'space-between',
               }}
             >
-              {item?.isCompleted && (
+              {attendedExams && attendedExams?.length>0 && handleAttendedExams(item?._id) && (
                 <Box
                   sx={{
                     p: 3,
@@ -100,4 +106,5 @@ export default ExamList;
 
 ExamList.propTypes = {
   materialData: PropType.any,
+  attendedExams:PropType.any
 };

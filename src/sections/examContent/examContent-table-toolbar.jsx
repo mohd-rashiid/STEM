@@ -12,7 +12,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllSchool } from 'src/server/api/school';
-import { getAllCoursesList } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -32,13 +31,11 @@ export default function ExamContentTableToolbar({
   const popover = usePopover();
   // const dispatch = useDispatch();
   const [schoolSearchText, setSchoolSearchText] = useState('');
-  const [courseSearchText, setCourseSearchText] = useState('');
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList, courseList } = useSelector((state) => ({
+  const { schoolList } = useSelector((state) => ({
     schoolList: state.school.school,
-    courseList: state.Course.course,
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -74,32 +71,7 @@ export default function ExamContentTableToolbar({
     };
     dispatch(getAllSchool(credentials));
   }, [dispatch, schoolSearchText]);
-  const optionCourse = [
-    { label: 'All', value: '' },
-    ...(courseList?.courses || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
 
-  const handleAutocompleteChangeCourse = (e, newValue) => {
-    setSelectedCourse(newValue || '');
-  };
-
-  const handleTextFieldChangeCourse = (event) => {
-    setCourseSearchText(event.target.value);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: courseSearchText,
-
-      limit: 10,
-      school: '',
-      dispatch,
-    };
-    dispatch(getAllCoursesList(credentials));
-  }, [dispatch, courseSearchText]);
   return (
     <>
       <Stack

@@ -4,7 +4,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import { CurrencySwitch } from 'src/hooks/Currency';
+import { CurrencySwitch } from 'src/hooks/use-currency';
 
 import { fNumber } from 'src/utils/format-number';
 
@@ -39,13 +39,13 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
         >
           <Stack
             direction={{ xs: 'column', sm: 'column' }}
-            // divider={
-            //   <Divider
-            //     orientation={smUp ? 'vertical' : 'horizontal'}
-            //     flexItem
-            //     sx={{ borderStyle: 'dashed' }}
-            //   />
-            // }
+          // divider={
+          //   <Divider
+          //     orientation={smUp ? 'vertical' : 'horizontal'}
+          //     flexItem
+          //     sx={{ borderStyle: 'dashed' }}
+          //   />
+          // }
           >
             <Stack
               spacing={3}

@@ -124,3 +124,18 @@ export const getAllPublicCourses = createAsyncThunk(
     }
   }
 );
+
+export const getPublicCourseDetails = createAsyncThunk(
+  'Courses/view',
+  async ({ courseId, dispatch }) => {
+    try {
+      const response = await get(
+        `/course/${courseId}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

@@ -39,7 +39,6 @@ export default function CourseListView() {
   };
 
   const notFound = courseList?.total <= 0;
-  console.log(currentClass);
   useEffect(() => {
     const credentials = {
       page: 1,

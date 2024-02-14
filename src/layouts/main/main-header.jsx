@@ -6,7 +6,7 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import { Button, TextField, Typography, InputAdornment } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -19,8 +19,10 @@ import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 
-import Logo from 'src/components/logo';
-import Iconify from 'src/components/iconify';
+// import Logo from 'src/components/logo';
+import LogoAcademy from 'src/components/logo/logoAcademy';
+
+import CourseSearchBar from 'src/sections/lms/searchbar';
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';
@@ -107,9 +109,9 @@ export default function MainHeader() {
         <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "lg" : "xl"}
           sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
 
-          <Logo />
+          <LogoAcademy />
 
-          <Stack
+          {/* <Stack
             direction="row"
             alignItems="center"
             spacing={2}
@@ -133,8 +135,8 @@ export default function MainHeader() {
                 ),
               }}
             />
-          </Stack>
-
+          </Stack> */}
+          <CourseSearchBar />
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
           <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>

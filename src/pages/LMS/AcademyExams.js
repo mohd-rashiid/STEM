@@ -3,12 +3,12 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Tab, Container } from '@mui/material';
 import { TabList, TabPanel, TabContext } from '@mui/lab';
-import Pagination, { paginationClasses } from '@mui/material/Pagination';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExam } from 'src/server/api/lmsExam';
+import { getAllAttendedStudentExam } from 'src/server/api/studentExam';
 import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -19,11 +19,12 @@ import CertificateList from 'src/sections/lms/exams/certificate-list';
 function AcademyExams() {
   const dispatch = useDispatch();
 
-  const { exams, loading, certificates, certificateLoading } = useSelector((state) => ({
+  const { exams, loading, certificates,attendedStudentExams, certificateLoading } = useSelector((state) => ({
     exams: state.lmsExam.exams,
     loading: state.lmsExam.loading,
     certificates: state.lmsExamCertificate.certificates,
     certificateLoading: state.lmsExamCertificate.loading,
+    attendedStudentExams:state.studentExam.attendedStudentExams
   }));
 
   const mobile = useResponsive('down', 'md');
@@ -32,7 +33,7 @@ function AcademyExams() {
   const [pageCertificate, setPageCertificate] = useState(1);
 
   const total = certificates?.total;
-  const totalCertificatePages = Math.ceil(total / 9);
+  // const totalCertificatePages = Math.ceil(total / 9);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -50,13 +51,23 @@ function AcademyExams() {
 
   useEffect(() => {
     const credentials = {
+      page: 1,
+      search: '',
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllAttendedStudentExam(credentials));
+  }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
       page: pageCertificate,
       search: '',
-      limit: 9,
+      limit: total || 9,
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
-  }, [dispatch, pageCertificate]);
+  }, [dispatch, pageCertificate, total]);
 
   // const certificateData = [
   //   {
@@ -103,7 +114,7 @@ function AcademyExams() {
             </TabList>
           </Box>
           <TabPanel value="1" sx={{ px: 0 }}>
-            {loading ? <DashboardLoading /> : <ExamList materialData={exams} />}
+            {loading ? <DashboardLoading /> : <ExamList materialData={exams} attendedExams={attendedStudentExams} />}
           </TabPanel>
 
           <TabPanel value="2" sx={{ px: 0 }}>
@@ -117,7 +128,7 @@ function AcademyExams() {
                   setPage={setPageCertificate}
                   total={total}
                 />
-                <Pagination
+                {/* <Pagination
                   // eslint-disable-next-line no-shadow
                   onChange={(e, value) => setPageCertificate(value)}
                   count={totalCertificatePages}
@@ -128,7 +139,7 @@ function AcademyExams() {
                       justifyContent: 'center',
                     },
                   }}
-                />
+                /> */}
               </>
             )}
           </TabPanel>
