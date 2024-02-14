@@ -32,11 +32,11 @@ export const createStudentExam = createAsyncThunk(
 
 export const getAllStudentExam = createAsyncThunk(
   'student-exam/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, limit,studentId, dispatch }) => {
     try {
       const URL = `/student-exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
-      }`;
+      }&studentId=${studentId || ''}`;
 
       const URL_DROPDOWN = `/student-exam//admin/all?search=${search && search}`;
 

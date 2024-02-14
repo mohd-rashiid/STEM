@@ -1,4 +1,5 @@
 // import { useTheme } from '@emotion/react';
+import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -18,7 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllExams } from 'src/server/api/exam';
+import { getAllStudentExam } from 'src/server/api/studentExam';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -45,7 +46,7 @@ import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
 
 // ----------------------------------------------------------------------
 
-export default function StudentExamList() {
+export default function StudentExamList({ studentId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   // const theme = useTheme();
@@ -59,9 +60,9 @@ export default function StudentExamList() {
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
-  const { loading, examList } = useSelector((state) => ({
+  const { loading, studentExams } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    examList: state.exam.exams,
+    studentExams: state.studentExam.studentExams,
   }));
 
   // const [saleStatus, setSaleStatus] = useState('');
@@ -87,7 +88,7 @@ export default function StudentExamList() {
   // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = examList?.total;
+  const totalPage = studentExams?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -101,9 +102,9 @@ export default function StudentExamList() {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-  console.log(type);
+  console.log(studentExams);
 
-  const identifier = 'admin-exam';
+  const identifier = 'admin-StudentExams';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
@@ -111,26 +112,24 @@ export default function StudentExamList() {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
 
-      school: selectedSchool?.value,
-      course: selectedCourse?.value,
-      exam_type: type,
+      studentId,
+
       dispatch,
     };
-    dispatch(getAllExams(credentials));
+    dispatch(getAllStudentExam(credentials));
   }, [
     dispatch,
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool?.value,
-    selectedCourse?.value,
-    type,
+    selectedSchool.value,
     storedRowsPerPage,
+    studentId,
   ]);
 
   useEffect(() => {
-    setTableData(examList?.exams);
-  }, [examList]);
+    setTableData(studentExams?.studentExams);
+  }, [studentExams]);
 
   const dataInPage = [];
 
@@ -143,7 +142,7 @@ export default function StudentExamList() {
   //     value: 'school',
   //     label: 'School',
   //     color: 'info',
-  //     count: examList?.response?.count?.totalSchoolCount,
+  //     count: studentExams?.response?.count?.totalSchoolCount,
   //   },
   //   {
   //     value: 'course',
@@ -237,7 +236,7 @@ export default function StudentExamList() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="Exam"
+          heading="Student Exams"
           links={[
             {
               name: 'Dashboard',
@@ -245,18 +244,18 @@ export default function StudentExamList() {
             },
 
             {
-              name: 'Exam',
+              name: 'Student Exams',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreateExamDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Exam
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateExamDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Exam
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -444,3 +443,7 @@ export default function StudentExamList() {
     </>
   );
 }
+
+StudentExamList.propTypes = {
+  studentId: PropTypes.any,
+};

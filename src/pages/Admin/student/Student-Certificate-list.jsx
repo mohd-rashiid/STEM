@@ -1,4 +1,5 @@
 // import { useTheme } from '@emotion/react';
+import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -18,7 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllExams } from 'src/server/api/exam';
+import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -45,7 +46,7 @@ import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
 
 // ----------------------------------------------------------------------
 
-export default function StudentCertificateList() {
+export default function StudentCertificateList({ studentId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   // const theme = useTheme();
@@ -59,9 +60,9 @@ export default function StudentCertificateList() {
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
-  const { loading, examList } = useSelector((state) => ({
+  const { loading, studentCertificates } = useSelector((state) => ({
     loading: state.enquiry.loading,
-    examList: state.exam.exams,
+    studentCertificates: state.lmsExamCertificate.certificates,
   }));
 
   // const [saleStatus, setSaleStatus] = useState('');
@@ -87,7 +88,7 @@ export default function StudentCertificateList() {
   // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = examList?.total;
+  const totalPage = studentCertificates?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -103,34 +104,33 @@ export default function StudentCertificateList() {
   // }
   console.log(type);
 
-  const identifier = 'admin-exam';
+  const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
+      studentId,
 
-      school: selectedSchool?.value,
-      course: selectedCourse?.value,
-      exam_type: type,
       dispatch,
     };
-    dispatch(getAllExams(credentials));
+    dispatch(getAllLmsExamCertificate(credentials));
   }, [
     dispatch,
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool?.value,
-    selectedCourse?.value,
+    selectedSchool.value,
+    selectedCourse.value,
     type,
     storedRowsPerPage,
+    studentId,
   ]);
 
   useEffect(() => {
-    setTableData(examList?.exams);
-  }, [examList]);
+    setTableData(studentCertificates?.studentCertificates);
+  }, [studentCertificates]);
 
   const dataInPage = [];
 
@@ -143,7 +143,7 @@ export default function StudentCertificateList() {
   //     value: 'school',
   //     label: 'School',
   //     color: 'info',
-  //     count: examList?.response?.count?.totalSchoolCount,
+  //     count: studentCertificates?.response?.count?.totalSchoolCount,
   //   },
   //   {
   //     value: 'course',
@@ -237,7 +237,7 @@ export default function StudentCertificateList() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
-          heading="Exam"
+          heading="Student Certificates"
           links={[
             {
               name: 'Dashboard',
@@ -245,18 +245,18 @@ export default function StudentCertificateList() {
             },
 
             {
-              name: 'Exam',
+              name: 'Student Certificates',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreateExamDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Exam
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateExamDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Exam
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -444,3 +444,7 @@ export default function StudentCertificateList() {
     </>
   );
 }
+
+StudentCertificateList.propTypes = {
+  studentId: PropTypes.any,
+};
