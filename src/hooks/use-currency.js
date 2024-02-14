@@ -1,24 +1,22 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 
-import { getAllSettings } from 'src/server/api/settings';
+import { getSettingsDetails } from 'src/server/api/settings';
 // eslint-disable-next-line consistent-return
 export const CurrencySwitch = () => {
   const { settingsData } = useSelector(state => ({
-    settingsData: state.settings.settings,
+    settingsData: state.settings.settingsDetails,
   }))
 
   const dispatch = useDispatch();
 
   useEffect(() => {
     const credentials = {
-      page: '',
-      search: '',
-      limit: '',
+      dispatch
     };
-    dispatch(getAllSettings(credentials));
+    dispatch(getSettingsDetails(credentials));
   }, [dispatch]);
-  const currency = settingsData?.settingses?.[0]?.defaultCurrencySymbol;
+  const currency = settingsData?.settings?.defaultCurrencySymbol;
 
   if (currency) return currency
 }
