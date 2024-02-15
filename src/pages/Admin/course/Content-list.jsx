@@ -94,10 +94,11 @@ export default function Content() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
 
     { id: 'description', label: 'Description' },
+    { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -230,7 +231,7 @@ export default function Content() {
           open={openCreateContentDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'} style={{ padding: '0px' }}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'} style={{ padding: '0px' }}>
         <Card>
           {/* <Tabs
             value={sort}

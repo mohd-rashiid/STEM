@@ -7,7 +7,9 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Tooltip, Typography, CircularProgress } from '@mui/material';
+import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
+import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -17,7 +19,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { paths } from 'src/routes/routes/paths';
 
-import { fDate, fTime } from 'src/utils/format-time';
+// import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteContent } from 'src/server/api/content';
 
@@ -41,7 +43,7 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, _id } = row;
+  const { title, description,pdf_url,video_url, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -85,7 +87,7 @@ export default function ContentTableRow({
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -96,11 +98,32 @@ export default function ContentTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
 
           <TableCell>{title}</TableCell>
 
           <TableCell>{description}</TableCell>
+
+          <TableCell>
+            {pdf_url && (
+              <Tooltip title="PDF available, view pdf">
+                <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                  <TextSnippetRoundedIcon
+                    sx={{ mr: 1.5, cursor: 'pointer' }}
+                    fontSize="medium"
+                    color="warning"
+                  />
+                </a >
+              </Tooltip>
+            )}
+            {video_url && (
+              <Tooltip title="Video available">
+                <a href={video_url?.[0]?.url} target="_blank" rel="noreferrer">
+                  <PlayCircleRoundedIcon sx={{ cursor: 'pointer' }} fontSize="medium" color="error" />
+                </a>
+              </Tooltip>
+            )}
+          </TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
