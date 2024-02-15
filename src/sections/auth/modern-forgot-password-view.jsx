@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -31,6 +31,10 @@ export default function ModernForgotPasswordView() {
   const params = useLocation();
   const Role = params?.search?.split('?param=')[1];
 
+  const { loading } = useSelector((state) => ({
+    loading: state.auth.loading,
+  }));
+
   const handleRoles = () => {
     switch (Role) {
       case 'Partner':
@@ -45,7 +49,7 @@ export default function ModernForgotPasswordView() {
         return '';
     }
   };
-  console.log(handleRoles());
+
   const defaultValues = {
     email: '',
   };
@@ -59,10 +63,8 @@ export default function ModernForgotPasswordView() {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-  // const role=
+  
   const onSubmit = handleSubmit(async (data) => {
-    // console.log(data);
-
     const credentials = {
       state: { ...data, user_type: handleRoles() },
       enqueueSnackbar,
@@ -80,7 +82,7 @@ export default function ModernForgotPasswordView() {
         size="large"
         type="submit"
         variant="contained"
-        loading={isSubmitting}
+        loading={isSubmitting || loading}
         endIcon={<Iconify icon="eva:arrow-ios-forward-fill" />}
         sx={{ justifyContent: 'space-between', pl: 2, pr: 1.5 }}
       >

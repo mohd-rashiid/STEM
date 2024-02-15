@@ -5,7 +5,10 @@ import {
   logoutApi,
   registerApi,
   adminLoginApi,
+  passwordReset,
   getUserProfile,
+  forgotPassword,
+  updatePassword,
   studentLoginApi,
   confirmPassword,
   updateUserProfile,
@@ -15,6 +18,8 @@ import {
 export const authSlice = createSlice({
   name: 'auth',
   initialState: {
+    passwordLoading:false,
+    forgottLoading:false,
     loading: false,
     loginLoading: false,
     error: {},
@@ -138,6 +143,42 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [confirmPassword.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [forgotPassword.pending]: (state) => {
+      state.forgottLoading = true;
+    },
+    [forgotPassword.fulfilled]: (state) => {
+      state.forgottLoading = false;
+      state.error = {};
+    },
+    [forgotPassword.rejected]: (state, action) => {
+      state.forgottLoading = false;
+      state.error = action.error;
+    },
+
+    [passwordReset.pending]: (state) => {
+      state.passwordLoading = true;
+    },
+    [passwordReset.fulfilled]: (state) => {
+      state.passwordLoading = false;
+      state.error = {};
+    },
+    [passwordReset.rejected]: (state, action) => {
+      state.passwordLoading = false;
+      state.error = action.error;
+    },
+
+    [updatePassword.pending]: (state) => {
+      state.loading = true;
+    },
+    [updatePassword.fulfilled]: (state) => {
+      state.loading = false;
+      state.error = {};
+    },
+    [updatePassword.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

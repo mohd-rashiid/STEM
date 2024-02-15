@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Check } from '@mui/icons-material';
+import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
@@ -189,7 +190,7 @@ export default function SessionView({ minimal }) {
             {filteredContents?.map((item, key) => (
               <Link
                 key={key}
-                to={paths?.dashboard?.session_view(item?._id)}
+                to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
                 style={{ textDecoration: 'none' }}
               >
                 <Card sx={{ mb: 2 }}>
@@ -206,6 +207,11 @@ export default function SessionView({ minimal }) {
                         {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                       </Stack>
                     </Typography>
+                    {item?.is_locked && (
+                      <LockIcon
+                        sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                      />
+                    )}
                   </Box>
                 </Card>
               </Link>
