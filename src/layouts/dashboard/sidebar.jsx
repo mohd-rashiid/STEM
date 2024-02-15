@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
 
 // ----------------------------------------------------------------------
@@ -79,7 +80,11 @@ const adminSideBarData = [
     subheader: 'SETTINGS',
     items: [
       { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
-      { title: 'Settings', path: paths.dashboard.country, icon: <FlagIcon /> },
+      {
+        title: 'Settings',
+        path: paths.dashboard.settings,
+        icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
+      },
       { title: 'User', path: paths.dashboard.country, icon: <FlagIcon /> },
 
       // {

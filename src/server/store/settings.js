@@ -1,19 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 // import { covertToJSON } from '../../utils/stateToJson';
-import {
-  
-  getAllSettings,
- 
-} from '../api/settings';
+import { getSettingsDetails, updateSettingsDetails } from '../api/settings';
 
 export const settings = createSlice({
   name: 'settings',
   initialState: {
     loading: false,
     error: {},
-    // settings
-    settings: {},
     staffDropList: [],
     settingsDetails: {},
   },
@@ -23,24 +17,32 @@ export const settings = createSlice({
     },
   },
   extraReducers: {
-
-
-    // get all settings
-    [getAllSettings.pending]: (state) => {
+    // get settings details
+    [getSettingsDetails.pending]: (state) => {
       state.loading = true;
     },
-    [getAllSettings.fulfilled]: (state, action) => {
+    [getSettingsDetails.fulfilled]: (state, action) => {
       state.loading = false;
-      state.settings = action.payload;
+      state.settingsDetails = action.payload;
       state.error = {};
     },
-    [getAllSettings.rejected]: (state, action) => {
+    [getSettingsDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
-
-   
-   
+    // update settings details
+    [updateSettingsDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateSettingsDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.settingsDetails = action.payload;
+      state.error = {};
+    },
+    [updateSettingsDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 

@@ -5,6 +5,7 @@ import { paths, AuthRoles } from 'src/routes/routes/paths';
 
 import MainLayout from 'src/layouts/main';
 import roleBg from 'src/assets/other/set-role1.jpg';
+import SettingsPage from 'src/pages/Admin/settings';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PublicGuard from 'src/auth/guard/public-guard';
 import AcademyExams from 'src/pages/LMS/AcademyExams';
@@ -355,6 +356,10 @@ const adminRoutes = [
   {
     path: 'country',
     element: <CountryPage />,
+  },
+  {
+    path: 'settings',
+    element: <SettingsPage/>,
   },
 
   // partner
