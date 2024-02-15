@@ -5,19 +5,10 @@ import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import {
-  Box,
-  Tab,
-  Grid,
-  Card,
-  Tabs,
-  Stack,
-  alpha,
-  Container,
-  Typography,
-} from '@mui/material';
+import { Box, Tab, Grid, Card, Tabs, Stack, alpha, Container, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -27,7 +18,6 @@ import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import TabContent from '../School/SessionView/TabContent';
-
 
 export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
@@ -40,7 +30,7 @@ export default function AcademyContentView({ minimal }) {
     loading: state.content.loading,
   }));
 
-  const courseDetails = contentDetails?.course
+  const courseDetails = contentDetails?.course;
 
   const [activeTab, setActiveTab] = useState('video');
 
@@ -99,7 +89,9 @@ export default function AcademyContentView({ minimal }) {
 
   return (
     <>
-      {loading ? <DashboardLoading /> :
+      {loading ? (
+        <DashboardLoading />
+      ) : (
         <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
           <MetaHelmet title="Content" />
           {/* {!minimal && (
@@ -191,7 +183,7 @@ export default function AcademyContentView({ minimal }) {
               {filteredContents?.map((item, key) => (
                 <Link
                   key={key}
-                  to={paths.auth.course_content_view(item?._id)}
+                  to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
                   style={{ textDecoration: 'none' }}
                 >
                   <Card sx={{ mb: 2 }}>
@@ -208,13 +200,19 @@ export default function AcademyContentView({ minimal }) {
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                         </Stack>
                       </Typography>
+                      {item?.is_locked && (
+                        <LockIcon
+                          sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                        />
+                      )}
                     </Box>
                   </Card>
                 </Link>
               ))}
             </Grid>
           </Grid>
-        </Container>}
+        </Container>
+      )}
     </>
   );
 }

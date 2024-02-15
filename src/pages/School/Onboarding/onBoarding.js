@@ -110,9 +110,9 @@ export default function OnBoarding() {
           school_classes: selectedClasses,
         },
         dispatch,
-        handleNext,
       };
       dispatch(createSchoolClass(schoolCrud));
+      handleNext();
     }
 
     if (activeStep === 3 && schoolClassDivisions?.length > 0) {
@@ -121,9 +121,9 @@ export default function OnBoarding() {
           school_divisions: schoolClassDivisions,
         },
         dispatch,
-        handleNext,
       };
       dispatch(createSchoolDivision(schoolCrud));
+      handleNext()
     }
   };
 
@@ -174,7 +174,7 @@ export default function OnBoarding() {
   }, [activeStep, dispatch, selectedLabModel, selectedSession]);
 
   useEffect(() => {
-    if (activeStep === 3) {
+    if (activeStep === 2) {
       const credentials = {
         page: 1,
         search: '',
@@ -186,7 +186,7 @@ export default function OnBoarding() {
   }, [activeStep, dispatch]);
 
   useEffect(() => {
-    if (activeStep === 4) {
+    if (activeStep === 3) {
       const credentials = {
         page: 1,
         search: '',

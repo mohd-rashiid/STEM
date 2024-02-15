@@ -15,6 +15,7 @@ import { colors } from 'src/theme/colors';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
+import EmptyContent from 'src/components/empty-content/empty-content';
 
 const CertificateList = ({ materialData }) => {
   const mobile = useResponsive('down', 'md');
@@ -22,9 +23,7 @@ const CertificateList = ({ materialData }) => {
   return (
     <>
       {materialData?.total <= 0 && (
-        <Typography variant="h5" fontWeight={600}>
-          No Certificates Issued Yet !
-        </Typography>
+       <EmptyContent filled title="No Data" sx={{ py: 10 }} />
       )}
       <Grid container spacing={mobile ? 0 : 1} mt="5px">
         {materialData?.studentCertificates?.map((item, key) => (

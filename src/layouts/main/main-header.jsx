@@ -145,7 +145,7 @@ export default function MainHeader() {
             {mdUp &&
               <Button
                 onClick={handleExamViewClick}
-                variant="outlined" sx={{ mr: 1, color: colors?.stem_blue }}>
+                variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width:'max-content' }}>
                 My Exams
               </Button>}
 

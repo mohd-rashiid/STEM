@@ -1,8 +1,8 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -21,6 +21,10 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function ForgotPassward() {
   // const password = useBoolean();
   const dispatch = useDispatch();
+
+  const { loading } = useSelector((state) => ({
+    loading: state.auth.loading,
+  }));
 
   const { enqueueSnackbar } = useSnackbar();
   const RegisterSchema = Yup.object().shape({
@@ -96,7 +100,7 @@ export default function ForgotPassward() {
         size="large"
         type="submit"
         variant="contained"
-        loading={isSubmitting}
+        loading={isSubmitting || loading}
       >
         Submit
       </LoadingButton>

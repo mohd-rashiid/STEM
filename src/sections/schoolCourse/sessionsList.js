@@ -15,6 +15,8 @@ import { paths } from 'src/routes/routes/paths';
 
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 
+import EmptyContent from 'src/components/empty-content/empty-content';
+
 const SessionsList = ({ sessionData, schoolCourseData }) => {
   const dispatch = useDispatch();
 
@@ -42,6 +44,9 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
         Sessions
       </Typography>
+      {sessionData?.total <= 0 && (
+       <EmptyContent filled title="No Data" sx={{ py: 10 }} />
+      )}
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">

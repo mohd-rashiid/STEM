@@ -31,12 +31,16 @@ export const schoolDivisionSlice = createSlice({
     },
     [createSchoolDivision.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.schoolDivisions;
-      const newSchoolList = jsonState?.schoolDivisions;
+      // const newSchoolList = jsonState?.schoolDivisions;
+      // const modifiedSchoolUserList = {
+      //   ...jsonState,
+      //   schoolDivisions: Array.isArray(newSchoolList)
+      //     ? [action.payload, ...newSchoolList]
+      //     : [action.payload],
+      // };
       const modifiedSchoolUserList = {
         ...jsonState,
-        schoolDivisions: Array.isArray(newSchoolList)
-          ? [action.payload, ...newSchoolList]
-          : [action.payload],
+        schoolDivisions: action.payload
       };
       state.loading = false;
       state.schoolDivisions = modifiedSchoolUserList;
@@ -92,13 +96,10 @@ export const schoolDivisionSlice = createSlice({
       state.loading = true;
     },
     [deleteSchoolDivision.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.schoolDivision;
-      console.log('JSON State :', jsonState);
-
+      const jsonState = covertToJSON(state)?.schoolDivisions;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
+        schoolDivisions: jsonState.schoolDivisions?.filter((schoolDivisions) => schoolDivisions._id !== action.payload),
       };
 
       state.loading = false;

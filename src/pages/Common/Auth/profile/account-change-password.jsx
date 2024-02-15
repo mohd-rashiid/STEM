@@ -27,8 +27,8 @@ export default function AccountChangePassword() {
   const dispatch = useDispatch();
 
   const password = useBoolean();
-  const { user } = useSelector((state) => ({
-    loading: state.common.loading,
+  const { user, loading } = useSelector((state) => ({
+    loading: state.auth.loading,
     user: state.auth.user,
   }));
   // console.log(user);
@@ -71,7 +71,7 @@ export default function AccountChangePassword() {
   });
 
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={2} mb={5}>
       <Grid item xs={8}>
         {' '}
         <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -130,7 +130,7 @@ export default function AccountChangePassword() {
             <LoadingButton
               type="submit"
               variant="contained"
-              loading={isSubmitting}
+              loading={isSubmitting || loading}
               sx={{ ml: 'auto' }}
             >
               Save Changes

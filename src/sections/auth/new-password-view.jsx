@@ -2,8 +2,8 @@ import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -33,6 +33,10 @@ export default function NewPasswordView({ type }) {
   const router = useRouter();
   const params = useParams();
   const { enqueueSnackbar } = useSnackbar();
+
+  const { loading } = useSelector((state) => ({
+    loading: state.auth.passwordLoading,
+  }));
 
   const NewPasswordSchema = Yup.object().shape({
     newPassword: Yup.string()
@@ -125,7 +129,7 @@ export default function NewPasswordView({ type }) {
         size="large"
         type="submit"
         variant="contained"
-        loading={isSubmitting}
+        loading={isSubmitting || loading}
       >
         {type === 'create' ? 'Create Password' : 'Reset Password'}
       </LoadingButton>

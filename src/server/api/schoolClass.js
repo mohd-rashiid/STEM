@@ -5,16 +5,13 @@ import { activeSnack } from '../store/common';
 
 export const createSchoolClass = createAsyncThunk(
   'school-class/create',
-  async ({ state, dispatch, handleNext }) => {
+  async ({ state, dispatch }) => {
     try {
       const URL = `/school-class/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        if (handleNext) {
-          handleNext();
-        }
         dispatch(
-          activeSnack({ type: 'success', message: 'School-class Item created successfully' })
+          activeSnack({ type: 'success', message: 'School Class created successfully' })
         );
         return response;
       }
@@ -92,13 +89,12 @@ export const updateSchoolClassDetails = createAsyncThunk(
 
 export const deleteSchoolClass = createAsyncThunk(
   'school-class/delete',
-  async ({ schoolClassId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ schoolClassId, dispatch }) => {
     try {
       const response = await del(`/school-class/admin/${schoolClassId}/`);
       if (response) {
-        handleCloseDeleteDialog();
         dispatch(
-          activeSnack({ type: 'success', message: 'School-class Item deleted Successfully' })
+          activeSnack({ type: 'success', message: 'School-class deleted Successfully' })
         );
         return response?._id;
       }
