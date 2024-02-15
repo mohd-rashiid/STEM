@@ -1,6 +1,5 @@
 import moment from 'moment';
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,13 +26,9 @@ import {
   CardContent,
 } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
 import { colors } from 'src/theme/colors';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllPartner } from 'src/server/api/partner';
-import { getAllLabModel } from 'src/server/api/labModel';
-import { getSchoolDetails, updateSchoolDetails } from 'src/server/api/school';
+import { getSchoolDetails } from 'src/server/api/school';
 
 // components
 import Iconify from 'src/components/iconify';
@@ -43,7 +38,7 @@ export default function SchoolDetailsPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const params = useParams();
-  const { loading, error, schoolDetails, partnersList, labModelList } = useSelector((state) => ({
+  const { loading, error, schoolDetails } = useSelector((state) => ({
     loading: state.partnerType.loading,
     schoolDetails: state.school.schoolDetails,
     error: state.partnerType.error,
@@ -52,18 +47,8 @@ export default function SchoolDetailsPage() {
   }));
   // console.log(schoolDetails);
   const Id = params.id;
-  console.log(Id);
-  const [isSaved, setIsSaved] = useState(false);
-
-  // partner
-  const [partner, setPartner] = useState('Search Partner ');
-  const [selectedPartnerId, setSelectedPartnerId] = useState();
-  const [partnerSearchText, setPartnerSearchText] = useState('');
-
-  // LabModel
-  const [labModel, setLabModel] = useState('Search Lab Model');
-  const [selectedLabModelId, setSelectedLabModelId] = useState();
-  const [labModelSearchText, setLabModelSearchText] = useState('');
+  // console.log(Id);
+  // const [isSaved, setIsSaved] = useState(false);
 
   useEffect(() => {
     const credentials = {
@@ -108,41 +93,38 @@ export default function SchoolDetailsPage() {
       country: schoolDetails?.address?.country,
     });
   }, [formattedInstallationDate, reset, schoolDetails]);
-  // console.log(moment(schoolDetails?.installation_date || null).format('DD-MM-YYYY'));
   useEffect(() => {
-    // setFormattedDate(moment(schoolDetails?.installation_date).format('DD-MM-YYYY'));
-
-    setPartner(schoolDetails?.partner?.name);
-    setLabModel(schoolDetails?.lab_model?.title);
+    // setPartner(schoolDetails?.partner?.name);
+    // setLabModel(schoolDetails?.lab_model?.title);
   }, [schoolDetails]);
-  // console.log(schoolDetails);
+
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
-    const credentials = {
-      state: {
-        // ...formData,
-        ...schoolDetails,
-        name: formData?.name,
-        phone: formData?.phone,
-        email: formData?.email,
-        installation_date: formData?.installation_date,
-        address: {
-          address_line1: formData?.address_line1,
-          address_line2: formData?.address_line2,
-          pincode: formData?.pincode,
-          district: formData?.district,
-          country: formData?.country,
-          state: formData?.state,
-        },
-        partner: selectedPartnerId || schoolDetails?.partner?._id,
-        lab_model: selectedLabModelId || schoolDetails?.lab_model?._id,
-        // installation_date: formattedDate,
-      },
-      dispatch,
-      schoolId: schoolDetails?._id,
-      navigate: isSaved === true ? navigate(paths.dashboard.school) : '',
-    };
-    dispatch(updateSchoolDetails(credentials));
+    // const credentials = {
+    //   state: {
+    //     // ...formData,
+    //     ...schoolDetails,
+    //     name: formData?.name,
+    //     phone: formData?.phone,
+    //     email: formData?.email,
+    //     installation_date: formData?.installation_date,
+    //     address: {
+    //       address_line1: formData?.address_line1,
+    //       address_line2: formData?.address_line2,
+    //       pincode: formData?.pincode,
+    //       district: formData?.district,
+    //       country: formData?.country,
+    //       state: formData?.state,
+    //     },
+    //     partner: selectedPartnerId || schoolDetails?.partner?._id,
+    //     lab_model: selectedLabModelId || schoolDetails?.lab_model?._id,
+    //     installation_date: formattedDate,
+    //   },
+    //   dispatch,
+    //   schoolId: schoolDetails?._id,
+    //   navigate: isSaved === true ? navigate(paths.dashboard.school) : '',
+    // };
+    // dispatch(updateSchoolDetails(credentials));
   };
 
   const [values, setValues] = useState(0);
@@ -157,61 +139,6 @@ export default function SchoolDetailsPage() {
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
-
-  // PARTNER
-  function handlerFinalValuePartner(event) {
-    setPartner(event.label);
-    setSelectedPartnerId(event.value);
-  }
-  const optionPartner = [
-    {
-      options: (partnersList?.partners || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
-
-  function handlerFinalValueLabModel(event) {
-    setLabModel(event.label);
-    setSelectedLabModelId(event.value);
-  }
-  const optionLabModel = [
-    {
-      options: (labModelList?.labModels || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersLabModel = (textEntered) => {
-    setLabModelSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: labModelSearchText,
-
-      dispatch,
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [labModelSearchText, dispatch]);
 
   return (
     <>
@@ -234,7 +161,7 @@ export default function SchoolDetailsPage() {
               sx={{ backgroundColor: colors.green, color: 'white' }}
               startIcon={<Iconify icon="eva:save-fill" />}
               type="submit"
-              onClick={() => setIsSaved(true)}
+              // onClick={() => setIsSaved(true)}
             >
               Save
             </Button>
@@ -591,31 +518,6 @@ export default function SchoolDetailsPage() {
                   >
                     Select Partner
                   </Typography>
-                  <ReactSelect
-                    onInputChange={handleEntersPartner}
-                    placeholder={partner}
-                    value={partner}
-                    options={optionPartner}
-                    classNamePrefix="select2-selection"
-                    onChange={(e) => handlerFinalValuePartner(e)}
-                    type="text"
-                    isLoading={loading}
-                    menuPortalTarget={document.body}
-                    styles={{
-                      container: (base) => ({
-                        ...base,
-                        width: '100%',
-                        marginLeft: '0px !important',
-                      }),
-                      valueContainer: (base) => ({ ...base, width: '100%' }),
-                      menuPortal: (base) => ({
-                        ...base,
-                        // Set the width to 100%
-                        borderRadius: '4px',
-                        zIndex: 9999,
-                      }),
-                    }}
-                  />
                 </Stack>
                 <Stack
                   spacing={2}
@@ -628,31 +530,6 @@ export default function SchoolDetailsPage() {
                   >
                     Select Lab Model
                   </Typography>
-                  <ReactSelect
-                    onInputChange={handleEntersLabModel}
-                    placeholder={labModel}
-                    value={labModel}
-                    options={optionLabModel}
-                    classNamePrefix="select2-selection"
-                    onChange={(e) => handlerFinalValueLabModel(e)}
-                    type="text"
-                    isLoading={loading}
-                    menuPortalTarget={document.body}
-                    styles={{
-                      container: (base) => ({
-                        ...base,
-                        width: '100%',
-                        marginLeft: '0px !important',
-                      }),
-                      valueContainer: (base) => ({ ...base, width: '100%' }),
-                      menuPortal: (base) => ({
-                        ...base,
-                        // Set the width to 100%
-                        borderRadius: '4px',
-                        zIndex: 9999,
-                      }),
-                    }}
-                  />
                 </Stack>
 
                 <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>

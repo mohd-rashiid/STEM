@@ -196,33 +196,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                 direction="row"
                 sx={{ marginBottom: '10px', flexDirection: 'column' }}
               >
-                {/* <Typography
-                  gutterBottom
-                  sx={{ fontSize: '12px', paddingBottom: '8px', paddingTop: '.25rem' }}
-                >
-                  Select Lab Model
-                </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersLabModel}
-                  placeholder={labModel}
-                  value={labModel}
-                  options={optionLabModel}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueLabModel(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
-                /> */}
                 <Autocomplete
                   id="partner-select-demo"
                   sx={{ width: '100%' }}

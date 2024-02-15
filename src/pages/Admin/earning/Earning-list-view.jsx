@@ -168,36 +168,7 @@ export default function EarningListView({ minimal, partnerId }) {
     },
     [router]
   );
-  // console.log(table.rowsPerPage);
-  // console.log(table.page);
-  // const handleFilters = (type) => {
-  //   switch (type) {
-  //     case 'Status':
-  //       setSort('all');
-  //       break;
-  //     case 'Date':
-  //       setSortDate({
-  //         from: '',
-  //         to: '',
-  //       });
-  //       break;
-  //     case 'Search':
-  //       setSearchText();
-  //       break;
-  //     case 'Reset':
-  //       setSearchText();
-  //       setSortDate({
-  //         from: '',
-  //         to: '',
-  //       });
-  //       setSort('all');
 
-  //       break;
-
-  //     default:
-  //       break;
-  //   }
-  // };
 
   return (
     <>
