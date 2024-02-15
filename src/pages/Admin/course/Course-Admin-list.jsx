@@ -58,10 +58,12 @@ export default function Course() {
 
   // const { role } = useGetRoles();
   const { loading, courseList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.Course.loading,
     courseList: state.Course.course,
   }));
   console.log(courseList);
+  const identifier = 'admin-course';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -103,14 +105,21 @@ export default function Course() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
 
       school: selectedSchool?.value,
 
       dispatch,
     };
     dispatch(getAllCoursesList(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, selectedSchool?.value]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    selectedSchool?.value,
+    storedRowsPerPage,
+  ]);
 
   useEffect(() => {
     setTableData(courseList?.courses);
@@ -160,7 +169,7 @@ export default function Course() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -189,10 +198,12 @@ export default function Course() {
       case 'School':
         setSelectedSchool();
         break;
-
+      case 'Search':
+        setSearchText();
+        break;
       case 'Reset':
         setSelectedSchool();
-
+        setSearchText();
         break;
 
       default:
@@ -261,12 +272,16 @@ export default function Course() {
             setSelectedSchool={setSelectedSchool}
             isSearchAvailable
           />
-          {!table?.dense && (
+          {!table?.dense && (selectedSchool?.label || searchText) && (
             <CourseFiltersResult
               filters={[
                 {
                   title: 'School',
                   value: selectedSchool?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
                 },
               ]}
               onFilters={handleFilters}
@@ -324,12 +339,12 @@ export default function Course() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>
@@ -339,7 +354,7 @@ export default function Course() {
                       // setOpenSchoolId={setOpenSchoolId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
@@ -371,6 +386,7 @@ export default function Course() {
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
+            identifier={identifier}
           />
         </Card>
       </Container>

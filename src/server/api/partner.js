@@ -58,21 +58,22 @@ export const getAllPartner = createAsyncThunk(
   'partner/list',
   async ({ page, search, dispatch, limit, type, partner_type, country }) => {
     try {
-      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
+      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
 
       const URL_DROPDOWN = `/partner/admin/all?search=${search && search}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);
+      // if (response) {
+      //   return {
+      //     // response,
+      //     partners: response?.partners,
+      //     total: response?.total,
+      //     page: response?.page,
+      //   };
+      // }
       if (response) {
-        return {
-          // response,
-          partners: response?.partners,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

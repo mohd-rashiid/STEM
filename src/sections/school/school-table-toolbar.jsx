@@ -6,7 +6,6 @@ import { Box } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import IconButton from '@mui/material/IconButton';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
@@ -123,17 +122,10 @@ export default function SchoolTableToolbar({
             options={optionLabModel}
             autoHighlight
             getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedLabModel(newValue?.value || '')}
             onChange={handleAutocompleteChange}
+            className='small-select'
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {/* <img
-            loading="lazy"
-            width="20"
-            srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
-            src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
-            alt=""
-          /> */}
                 {option.label}
               </Box>
             )}
@@ -144,7 +136,7 @@ export default function SchoolTableToolbar({
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
+                  autoComplete: 'new-password',
                 }}
               />
             )}
@@ -264,6 +256,7 @@ export default function SchoolTableToolbar({
           >
             <TextField
               fullWidth
+              className='small-select'
               value={filters.name}
               onChange={handleFilterName}
               placeholder="Search customer or invoice number..."
@@ -275,10 +268,10 @@ export default function SchoolTableToolbar({
                 ),
               }}
             />
-
+            {/* 
             <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
+            </IconButton> */}
           </Stack>
         )}
       </Stack>

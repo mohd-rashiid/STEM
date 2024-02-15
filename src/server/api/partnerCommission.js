@@ -13,7 +13,7 @@ export const createPartnerCommission = createAsyncThunk(
         handleClose();
         handleClear();
         dispatch(
-          activeSnack({ type: 'success', message: 'partner-commission created successfully' })
+          activeSnack({ type: 'success', message: 'partner commission created successfully' })
         );
         return response;
       }
@@ -31,7 +31,7 @@ export const getAllPartnerCommission = createAsyncThunk(
     try {
       const response = await get(
         `/partner-commission/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
+          limit || 5
         }&type=${type && type}&partner_type=${partnerType || ''}&country=${country || ''}`
       );
       // console.log(response);

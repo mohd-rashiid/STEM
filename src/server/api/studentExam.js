@@ -32,11 +32,13 @@ export const createStudentExam = createAsyncThunk(
 
 export const getAllStudentExam = createAsyncThunk(
   'student-exam/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, limit, date, sort, status, student, dispatch }) => {
     try {
       const URL = `/student-exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
-      }`;
+      }&student=${student || ''}&status=${status || ''}&dateFrom=${date.from || ''}&dateTo=${
+        date.to || ''
+      }&sort=${sort || ''}`;
 
       const URL_DROPDOWN = `/student-exam//admin/all?search=${search && search}`;
 
@@ -159,9 +161,9 @@ export const getAllAttendedStudentExam = createAsyncThunk(
   'student-exam/attended',
   async ({ page, search, limit, dispatch }) => {
     try {
-      const URL = `student-exam/student/attended/exams?page=${page || 1}&search=${search || ''}&limit=${
-        limit || 10
-      }`;
+      const URL = `student-exam/student/attended/exams?page=${page || 1}&search=${
+        search || ''
+      }&limit=${limit || 10}`;
 
       const URL_DROPDOWN = `student-exam/student/attended/exams?search=${search && search}`;
 

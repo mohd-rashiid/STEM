@@ -36,7 +36,7 @@ export const getAllPartnerType = createAsyncThunk(
   async ({ page, search, dispatch, limit }) => {
     try {
       const URL = `/partner-type/admin/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
+        limit || 5
       }`;
 
       const URL_DROPDOWN = `/partner-type/admin/all?search=${search && search}`;

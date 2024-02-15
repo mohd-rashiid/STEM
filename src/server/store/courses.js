@@ -134,7 +134,7 @@ export const coursesSlice = createSlice({
       };
 
       state.loading = false;
-      // state.country = modifiedCourseList;
+      // state.course = modifiedCourseList;
       state.courseDetails = action.payload;
       state.course = modifiedCourseList;
       state.error = {};

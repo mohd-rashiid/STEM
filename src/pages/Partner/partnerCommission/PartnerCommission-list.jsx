@@ -64,7 +64,7 @@ export default function PartneredCommission() {
 
   const { role } = useGetRoles();
   const { loading, partnerCommissionList, ExcelData } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerCommission.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
     ExcelData: state.excel.ExcelData,
   }));
@@ -189,7 +189,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -259,7 +259,7 @@ export default function PartneredCommission() {
 
   const excelDownloadProducts = map(ExcelData?.partnerCommissions, (item, key) => ({
     ...item,
-    _id: item._id,
+    // _id: item._id,
     direct_commission: item.direct_commission,
     hierarchy_commission: item?.hierarchy_commission,
     priority: item.priority,
@@ -451,12 +451,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>
@@ -466,7 +466,7 @@ export default function PartneredCommission() {
                       // setOpenCountryId={setOpenCountryId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}

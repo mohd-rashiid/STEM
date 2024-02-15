@@ -34,7 +34,7 @@ export const paths = {
     create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
     forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,
     forgot_password: `${ROOTS.AUTH}/forgot-password`,
-    password_verification:(type, token) =>  `${ROOTS.AUTH}/invitation/:${type}/:${token}`,
+    password_verification: (type, token) => `${ROOTS.AUTH}/invitation/:${type}/:${token}`,
 
     course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
     exams: `${ROOTS.LMS}/exams`,
@@ -83,8 +83,13 @@ export const paths = {
 
     class: `${ROOTS.DASHBOARD}/class`,
     exams: `${ROOTS.DASHBOARD}/exam`,
+    exam_view: (id) => `${ROOTS.DASHBOARD}/exam/${id}`,
+
     students: `${ROOTS.DASHBOARD}/students`,
+    student_view: (id) => `${ROOTS.DASHBOARD}/student/${id}`,
+
     certificates: `${ROOTS.DASHBOARD}/certificates`,
+    student_certificates: `${ROOTS.DASHBOARD}/student-certificates`,
     course_orders: `${ROOTS.DASHBOARD}/course-orders`,
 
     kit: `${ROOTS.DASHBOARD}/kit`,

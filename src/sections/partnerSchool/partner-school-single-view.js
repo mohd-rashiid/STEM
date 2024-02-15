@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
 
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
@@ -9,7 +8,6 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
 
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
 
 import FormProvider from 'src/components/hook-form';
 
@@ -32,9 +30,7 @@ export default function PartnerSchoolSingleViewDialog({
   const handleClose = () => {
     setOpen(false);
     setPartnerSchoolId({});
-    dispatch(clearEnquiryError());
   };
-  const dispatch = useDispatch();
 
   const renderSaleDetails = (
     <Stack spacing={1} sx={{ px: 1, py: 2 }}>

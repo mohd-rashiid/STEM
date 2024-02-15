@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Autocomplete } from '@mui/material';
 
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -27,17 +27,18 @@ export default function EarningsTableToolbar({
   setSelectedPartnerType,
   setSelectedPartner,
   // dateFilter,
-  dateFilter = { state: { from: null, to: null }, setSate: () => {} },
+  dateFilter
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
   const { data: userType } = useGetEncryptLocalData('partnerType');
+  const { role } = useGetRoles();
 
   const { partnerType, partnersList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
     partnersList: state.partner.partner,
   }));
-  const { state, setSate } = dateFilter;
+  const { state, setState } = dateFilter;
 
   // partner type
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
@@ -55,7 +56,7 @@ export default function EarningsTableToolbar({
     setPartnerTypeSearchText(event.target.value);
   };
   useEffect(() => {
-    if (userType === 'country_head') {
+    if (userType === 'country_head' || role === 'super_admin') {
       const credentials = {
         page: '',
         search: partnerTypeSearchText,
@@ -65,7 +66,7 @@ export default function EarningsTableToolbar({
       };
       dispatch(getAllPartnerType(credentials));
     }
-  }, [dispatch, partnerTypeSearchText, userType]);
+  }, [dispatch, partnerTypeSearchText, role, userType]);
 
   // partner
   const [partnerSearchText, setPartnerSearchText] = useState('');
@@ -85,7 +86,7 @@ export default function EarningsTableToolbar({
   };
 
   useEffect(() => {
-    if (userType === 'country_head') {
+    if (userType === 'country_head' || role === 'super_admin') {
       const credentials = {
         page: '',
         search: partnerSearchText,
@@ -97,7 +98,7 @@ export default function EarningsTableToolbar({
       };
       dispatch(getAllPartner(credentials));
     }
-  }, [dispatch, partnerSearchText, userType]);
+  }, [dispatch, partnerSearchText, role, userType]);
 
   return (
     <>
@@ -114,7 +115,7 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {userType === 'country_head' && (
+        {userType === 'country_head' || role === 'super_admin' && (
           <Stack flexDirection="row">
             <Stack lg={3} sx={{ mr: 2 }}>
               <Autocomplete
@@ -186,7 +187,7 @@ export default function EarningsTableToolbar({
             inputProps={{ maxLength: 4 }}
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setSate({
+              setState({
                 ...state,
                 from: e.target.value,
               })
@@ -201,7 +202,7 @@ export default function EarningsTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setSate({
+              setState({
                 ...state,
                 to: e.target.value,
               })

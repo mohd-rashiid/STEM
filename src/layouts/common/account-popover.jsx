@@ -21,6 +21,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { varHover } from 'src/components/animate';
+import { useSettingsContext } from 'src/components/settings';
 import TextTruncate from 'src/components/Typography/TextTruncate';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
@@ -31,7 +32,7 @@ export default function AccountPopover({ changeTheme }) {
   const router = useRouter();
   const navigate = useNavigate();
   const mdUp = useResponsive('up', 'md');
-
+  const settings = useSettingsContext();
   const { data: userType } = useGetEncryptLocalData('partnerType');
   const { account, partnerProfile, user } = useSelector((state) => ({
     account: state.auth.user,
@@ -71,18 +72,17 @@ export default function AccountPopover({ changeTheme }) {
   const signOff = async () => {
     popover.onClose();
     navigate(paths.auth.logout);
-    if (changeTheme) {
-      changeTheme('light');
-    }
+    changeTheme('light');
+    settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
   };
 
   const logout = () => {
     popover.onClose();
     navigate(paths.public.landing);
     sessionStorage.clear();
-    if (changeTheme) {
-      changeTheme('light');
-    }
+    changeTheme('light');
+
+    settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
   };
 
   const handleClickItem = (path) => {

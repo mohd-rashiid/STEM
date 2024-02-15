@@ -4,7 +4,6 @@ import { useDispatch } from 'react-redux';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -14,13 +13,13 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { useNavigate } from 'react-router';
+// import { useNavigate } from 'react-router';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteCourse } from 'src/server/api/courses';
+import { deleteContent } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -48,24 +47,25 @@ export default function ContentTableRow({
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   console.log(role);
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
-      CourseId: id,
+      ContentId: id,
       dispatch,
     };
+    console.log(id);
 
-    dispatch(deleteCourse(credentials));
+    dispatch(deleteContent(credentials));
     confirm.onFalse();
   };
-  const handleViewClick = (id) => {
-    navigate(paths.dashboard.course_view(id), {
-      state: id,
-    });
-    // handleCloseMenu();
-  };
+  // const handleViewClick = (id) => {
+  //   navigate(paths.dashboard.course_view(id), {
+  //     state: id,
+  //   });
+  //   // handleCloseMenu();
+  // };
   return (
     <>
       {loading ? (
@@ -76,9 +76,9 @@ export default function ContentTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {/* {index + 1}    */}
@@ -99,19 +99,7 @@ export default function ContentTableRow({
           </TableCell>
 
           <TableCell>{title}</TableCell>
-          {/* <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
-                'default'
-              }
-            >
-              {sale_status}
-            </Label>
-          </TableCell> */}
+
           <TableCell>{description}</TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
@@ -128,10 +116,10 @@ export default function ContentTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem onClick={() => handleViewClick(_id)}>
+        {/* <MenuItem onClick={() => handleViewClick(_id)}>
           <Iconify icon="solar:eye-bold" />
           View
-        </MenuItem>
+        </MenuItem> */}
 
         <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:pen-bold" />

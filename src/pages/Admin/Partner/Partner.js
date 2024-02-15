@@ -1,5 +1,4 @@
 import { debounce } from 'lodash';
-import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,7 +6,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
+  Box,
   Card,
+  Chip,
   Table,
   Stack,
   Paper,
@@ -20,8 +21,8 @@ import {
   TextField,
   Typography,
   IconButton,
+  Autocomplete,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -29,7 +30,6 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 // components
 import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
 import { paths } from 'src/routes/routes/paths';
@@ -37,6 +37,8 @@ import { paths } from 'src/routes/routes/paths';
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
+
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -62,23 +64,21 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, partnersList, partnerTypesList, countryList } = useSelector((state) => ({
+  const { loading, partnersList, partnerType, countryList } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
+    partnerType: state.partnerType.partnerType,
   }));
 
   // country
-  const [countryName, setCountryName] = useState('Search ');
-  const [selectedCountryId, setSelectedCountryId] = useState();
+  const [selectedCountry, setSelectedCountry] = useState('');
   const [countrySearchText, setCountrySearchText] = useState('');
 
   const [saleItemType, setSaleItemType] = useState('');
 
   // partner type
-  const [partnerType, setPartnerType] = useState('Search ');
-  const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   const [staffType, setStaffType] = useState({
@@ -103,6 +103,9 @@ export default function PartnerPage() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnersList?.total;
+  const identifier = 'admin-partner';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   const handleSaleItemTypeChange = (event) => {
     setSaleItemType(event.target.value);
   };
@@ -111,26 +114,33 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit: storedRowsPerPage || limit,
       type: saleItemType,
-      partner_type: selectedPartnerTypeId,
-      country: selectedCountryId,
+      partner_type: selectedPartnerType?.value,
+      country: selectedCountry?.value,
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, limit, searchText, saleItemType, selectedPartnerTypeId, selectedCountryId]);
+  }, [
+    dispatch,
+    page,
+    limit,
+    searchText,
+    saleItemType,
+    storedRowsPerPage,
+    selectedCountry?.value,
+    selectedPartnerType?.value,
+  ]);
 
-  function handlerFinalValueCountry(event) {
-    setCountryName(event.label);
-    setSelectedCountryId(event.value);
-  }
+  const handleAutocompleteChangeCountry = (newValue) => {
+    setSelectedCountry(newValue || '');
+  };
+
   const optionCountry = [
     { label: 'All', value: '' },
-    {
-      options: (countryList?.countries || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
   ];
 
   const handleEntersCountry = (textEntered) => {
@@ -141,29 +151,28 @@ export default function PartnerPage() {
       page: '',
       limit: '',
       search: countrySearchText,
-
       dispatch,
     };
     dispatch(getAllCountry(credentials));
   }, [countrySearchText, dispatch]);
+
   // partner type
-  function handlerFinalValuePartnerType(event) {
-    setPartnerType(event.label);
-    setSelectedPartnerTypeId(event.value);
-  }
   const optionPartnerType = [
     { label: 'All', value: '' },
-    {
-      options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersPartnerType = (textEntered) => {
-    setPartnerTypeSearchText(textEntered);
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
   };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+
   useEffect(() => {
     const credentials = {
       page: '',
@@ -174,13 +183,6 @@ export default function PartnerPage() {
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
-  // const handleOpenMenu = (event, _id, name) => {
-  //   setOpenStaffId({
-  //     _id,
-  //     name,
-  //   });
-  //   setOpen(event.currentTarget);
-  // };
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -285,180 +287,168 @@ export default function PartnerPage() {
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack>
-          <Stack
-            direction="row"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-around',
-              marginTop: '10px',
-            }}
-          >
-            <Stack>
-              <ListToolbar
-                numSelected={selectedStaffIds.length}
-                filterName={searchText}
-                onFilterName={handleFilterByName}
-                setType={setStaffType}
-                type={staffType}
-                heading={{
-                  title: 'Partner  list',
-                  subTitle: `Total ${partnersList?.total} Partner `,
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                Select Country
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersCountry}
-                placeholder={countryName}
-                value={countryName}
-                options={optionCountry}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValueCountry(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ marginLeft: '3px', marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px' }}>
-                Select Partner Type
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersPartnerType}
-                placeholder={partnerType}
-                value={partnerType}
-                options={optionPartnerType}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValuePartnerType(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ paddingRight: '3px', marginTop: '-2.4rem' }}>
+        <Stack
+          direction="row"
+          sx={{
+            display: 'flex',
+            alignItems: 'start',
+            justifyContent: 'space-around',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Box sx={{ mt: -1.2 }}>
+            <ListToolbar
+              numSelected={selectedStaffIds.length}
+              filterName={searchText}
+              onFilterName={handleFilterByName}
+              setType={setStaffType}
+              type={staffType}
+              heading={{
+                title: 'Partner  list',
+                subTitle: `Total ${partnersList?.total} Partner `,
+              }}
+            />
+          </Box>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: 200 }}
+            options={optionCountry}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
               <TextField
-                sx={{ width: 180 }}
-                id="outlined-select-verified"
-                // {...register('saleItemType', {
-                //   required: { value: false, message: 'saleItemType is required' },
-                // })}
-                select
-                fullWidth
-                label="Type"
-                size="small"
-                name="type"
-                value={saleItemType}
-                defaultValue={saleItemType || ''}
-                onChange={handleSaleItemTypeChange}
-                InputLabelProps={{
-                  shrink: true,
+                {...params}
+                label="Country"
+                onChange={handleEntersCountry}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
                 }}
-              >
-                {statusOptions.map((option) => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </Stack>
-          </Stack>
+              />
+            )}
+          />
+
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 200 }}
+            options={optionPartnerType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+
+          <TextField
+            className="small-select"
+            sx={{ width: 200 }}
+            id="outlined-select-verified"
+            select
+            label="Type"
+            size="small"
+            name="type"
+            value={saleItemType}
+            defaultValue={saleItemType || ''}
+            onChange={handleSaleItemTypeChange}
+          >
+            {statusOptions.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </TextField>
         </Stack>
 
-        <Scrollbar>
-          <TableContainer sx={{ minWidth: 800 }}>
-            <Table>
-              {loading && (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              )}
+        <TableContainer sx={{ minWidth: 800 }}>
+          <Table>
+            {loading && (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CircularProgress color="warning" />
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
 
-              {partnersList?.partners <= 0 ? (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography variant="h6" paragraph>
-                          No Partner yet!
-                        </Typography>
+            {partnersList?.partners <= 0 ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Typography variant="h6" paragraph>
+                        No Partner yet!
+                      </Typography>
 
-                        <Typography variant="body2">
-                          No results found &nbsp;
-                          <br /> Try checking for typos or using complete words.
-                        </Typography>
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              ) : (
-                <>
-                  <ListHead
-                    order={sortDirection}
-                    orderBy={sortBy}
-                    headLabel={TABLE_HEAD}
-                    rowCount={total}
-                    onRequestSort={handleRequestSort}
-                    numSelected={selectedStaffIds.length}
-                    onSelectAllClick={handleSelectAllClick}
-                  />
-                  <TableBody>
-                    {partnersList?.partners?.map((item) => {
-                      const { _id, name, type, head_partner, phone, partner_type, country } = item;
-                      const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
-                      return (
-                        <TableRow
-                          hover
-                          key={`${_id}-staff-table`}
-                          tabIndex={-1}
-                          role="checkbox"
-                          selected={selectedStaff}
-                        >
-                          {/* <TableCell padding="checkbox">
+                      <Typography variant="body2">
+                        No results found &nbsp;
+                        <br /> Try checking for typos or using complete words.
+                      </Typography>
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <>
+                <ListHead
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedStaffIds.length}
+                  onSelectAllClick={handleSelectAllClick}
+                />
+                <TableBody>
+                  {partnersList?.partners?.map((item) => {
+                    const { _id, name, type, head_partner, phone, partner_type, country } = item;
+                    const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    return (
+                      <TableRow
+                        hover
+                        key={`${_id}-staff-table`}
+                        tabIndex={-1}
+                        role="checkbox"
+                        selected={selectedStaff}
+                      >
+                        {/* <TableCell padding="checkbox">
                               <Checkbox checked={selectedStaff} onChange={(event) => handleClick(event, _id)} />
                             </TableCell> */}
-                          {/* 
+                        {/* 
                           <TableCell align="left">
                             <Typography
                               variant="overline"
@@ -469,62 +459,62 @@ export default function PartnerPage() {
                               {key + 1}
                             </Typography>
                           </TableCell> */}
-                          {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>  */}
+                        {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>  */}
 
-                          <TableCell align="left">
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              spacing={2}
-                              sx={{ cursor: 'pointer' }}
-                              onClick={() => handleEditClick(_id)}
-                            >
-                              {name}
-                            </Stack>
-                          </TableCell>
-                          <TableCell align="left">{phone}</TableCell>
-                          <TableCell align="left">{type}</TableCell>
-                          <TableCell align="left">{partner_type?.type}</TableCell>
-                          <TableCell align="left">{head_partner?.name}</TableCell>
-
-                          <TableCell align="left">{country?.name}</TableCell>
-                          <TableCell align="right">
-                            {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
+                        <TableCell align="left">
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            spacing={2}
+                            sx={{ cursor: 'pointer' }}
+                            onClick={() => handleEditClick(_id)}
+                          >
+                            {name}
+                          </Stack>
+                        </TableCell>
+                        <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                          <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                        </TableCell>
+                        <TableCell align="left">{partner_type?.title || '---'}</TableCell>
+                        <TableCell align="left">{head_partner?.name || '---'}</TableCell>
+                        <TableCell align="left">{country?.name}</TableCell>
+                        <TableCell align="right">
+                          {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />
                             </IconButton> */}
-                            <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton
-                                size="large"
-                                color="inherit"
-                                onClick={() => handleEditClick(_id)}
-                              >
-                                <VisibilityIcon titleAccess="View Deatils" />
-                              </IconButton>
-                              <IconButton
-                                size="large"
-                                color="error"
-                                onClick={() => handleDeleteClick(item?._id, item?.name)}
-                              >
-                                <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                          <Stack direction="row" alignItems="center" justifyContent="end">
+                            <IconButton
+                              size="large"
+                              color="inherit"
+                              onClick={() => handleEditClick(_id)}
+                            >
+                              <VisibilityIcon titleAccess="View Deatils" />
+                            </IconButton>
+                            <IconButton
+                              size="large"
+                              color="error"
+                              onClick={() => handleDeleteClick(item?._id, item?.name)}
+                            >
+                              <Iconify icon="eva:trash-2-outline" />
+                            </IconButton>
+                          </Stack>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
-                </>
-              )}
-            </Table>
-          </TableContainer>
-        </Scrollbar>
+                    );
+                  })}
+                  {emptyRows > 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </>
+            )}
+          </Table>
+        </TableContainer>
 
-        {total > 0 && (
+        {/* {total > 0 && (
           <TablePagination
             rowsPerPageOptions={[1, 5, 10, 25]}
             component="div"
@@ -534,7 +524,15 @@ export default function PartnerPage() {
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
-        )}
+        )} */}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        />
       </Card>
 
       <Popover

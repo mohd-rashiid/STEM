@@ -116,7 +116,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   } = useForm({
     defaultValues: {},
   });
-
   const handleClose = () => {
     setOpen(false);
   };

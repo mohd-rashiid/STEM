@@ -234,11 +234,10 @@ export default function ListToolbar({
           {isMobile ? (
             ''
           ) : (
-            <Stack>
+            <>
               <StyledSearch
                 size="small"
-                sx={{ mr: 1 }}
-                // value={filterName}
+                sx={{ mr: 1, mt: 0 }}
                 onChange={onFilterName}
                 placeholder="Search..."
                 startAdornment={
@@ -253,7 +252,7 @@ export default function ListToolbar({
               <Typography sx={{ padding: 1 }} component="div" variant="caption">
                 {heading?.subTitle}
               </Typography>
-            </Stack>
+            </>
           )}
           {/* <Tooltip title="Filter list" sx={{ mr: 3 }}>
             <Stack direction={'row'} alignItems={'center'}>

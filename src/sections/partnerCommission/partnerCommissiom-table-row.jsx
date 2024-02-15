@@ -184,10 +184,10 @@ export default function PartnerCommissionTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem>
+        {/* <MenuItem>
           <Iconify icon="solar:eye-bold" />
           View
-        </MenuItem>
+        </MenuItem> */}
 
         <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:pen-bold" />

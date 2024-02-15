@@ -24,7 +24,7 @@ export default function NavToggleButton({ sx, ...other }) {
   if (!lgUp) {
     return null;
   }
-
+console.log(settings.themeLayout)
   return (
     <IconButton
       size="small"

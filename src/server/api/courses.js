@@ -25,9 +25,7 @@ export const getAllCoursesList = createAsyncThunk(
   async ({ page, limit, search, school, dispatch }) => {
     try {
       const response = await get(
-        `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&school=${school || ''}`
+        `/course/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&school=${school || ''}`
       );
       return response;
     } catch (error) {

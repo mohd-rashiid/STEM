@@ -9,7 +9,7 @@ import { Typography, CircularProgress } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 import { CurrencySwitch } from 'src/hooks/use-currency';
-import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -39,6 +39,7 @@ export default function EarningTableRow({
     partner,
   } = row;
   const currency = CurrencySwitch();
+  const { role } = useGetRoles()
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   console.log((page - 1) * rowsPerPage + index + 1);
   console.log(rowsPerPage);
@@ -97,7 +98,7 @@ export default function EarningTableRow({
             // }}
             />
           </TableCell>
-          {partnerType === 'country_head' && (
+          {partnerType === 'country_head' || role === 'super_admin' && (
             <>
               <TableCell align="left">
                 <Link to={paths.dashboard.partner_view(partner?._id)}>

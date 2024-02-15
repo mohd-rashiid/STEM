@@ -23,15 +23,13 @@ export const createLmsExamCertificate = createAsyncThunk(
 
 export const getAllLmsExamCertificate = createAsyncThunk(
   'certificate/list',
-  async ({ page, search, limit,dispatch }) => {
+  async ({ page, search, limit, student,student_exam, dispatch }) => {
     try {
-      const URL = `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
-        limit || 10
-      }`;
-
-      const URL_DROPDOWN = `/school-course/admin/all?search=${search && search}`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(
+        `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
+          limit || 10
+        }&student=${student || ''}&student_exam=${student_exam || ''}`
+      );
       // console.log(response);
       if (response) {
         return response;
@@ -72,9 +70,7 @@ export const updateLmsExamCertificateDetails = createAsyncThunk(
         if (navigate) {
           navigate();
         }
-        dispatch(
-          activeSnack({ type: 'success', message: 'Certificate updated Successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'Certificate updated Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -92,9 +88,7 @@ export const deleteLmsExamCertificate = createAsyncThunk(
       const response = await del(`/student-certificate/admin/${LmsExamCertificateId}/`);
       if (response) {
         handleCloseDeleteDialog();
-        dispatch(
-          activeSnack({ type: 'success', message: 'Certificate deleted Successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'Certificate deleted Successfully' }));
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

@@ -61,12 +61,12 @@ const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistratio
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
-const SchoolPage = lazy(() => import('src/pages/School/School-list-view'));
+const SchoolPage = lazy(() => import('src/pages/Admin/school/School-list-view'));
 const PartnerPage = lazy(() => import('src/pages/Partner/partner-list/Partner'));
 const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
-const LabModelPage = lazy(() => import('src/pages/School/LabModel/LabModelPage'));
+const LabModelPage = lazy(() => import('src/pages/Admin/labModel/LabModelPage'));
 const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
-const SchoolUserPage = lazy(() => import('src/pages/School/SchoolUser/SchoolUserPage'));
+const SchoolUserPage = lazy(() => import('src/pages/Admin/SchoolUser/SchoolUserPage'));
 const SchoolDetailsPage = lazy(() => import('src/pages/School/SchoolUpdatePage'));
 const PartnerTypePage = lazy(() => import('src/pages/Admin/PartnerType/PartnerTypePage'));
 const SchoolSingleViewPage = lazy(() => import('src/pages/School/SchoolSingleView'));
@@ -79,11 +79,18 @@ const Page404 = lazy(() => import('src/pages/Common/Static/404'));
 const PartnerCommissionListView = lazy(
   () => import('src/pages/Partner/partnerCommission/PartnerCommission-list')
 );
-const SchoolOldPage = lazy(() => import('src/pages/School/School'));
+// const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/SupportMaterial'));
 const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
+const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
+const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
+const StudentPage = lazy(() => import('src/pages/Admin/student/Student'));
+const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/StudentSingleView'));
+const StudentCertificatePage = lazy(
+  () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
+);
 
 // LMS
 const lmsRoutes = [
@@ -108,7 +115,7 @@ const lmsRoutes = [
         path: 'profile',
         element: (
           <PublicGuard>
-            <StudentProfileView/>
+            <StudentProfileView />
           </PublicGuard>
         ),
       },
@@ -384,7 +391,6 @@ const adminRoutes = [
     path: 'school',
     element: <SchoolPage />,
   },
-  { path: 'oldSchool', element: <SchoolOldPage /> },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 
@@ -406,6 +412,20 @@ const adminRoutes = [
     element: <CoursePage />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
+  {
+    path: 'exam',
+    element: <ExamPage />,
+  },
+  { path: 'exam/:id', element: <ExamSingleViewPage /> },
+  {
+    path: 'students',
+    element: <StudentPage />,
+  },
+  { path: 'student/:id', element: <StudentSingleViewPage /> },
+  {
+    path: 'student-certificates',
+    element: <StudentCertificatePage />,
+  },
 ];
 
 // partner

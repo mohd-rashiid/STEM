@@ -15,7 +15,6 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -25,8 +24,9 @@ import { getAllCountry, deleteCountry } from 'src/server/api/country';
 // components
 import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
-import Scrollbar from 'src/components/scrollbar';
-// import { deleteCountry, getAllEnquiry } from 'src/server/api/enquiry';
+// import Scrollbar from 'src/components/scrollbar';
+
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -53,11 +53,11 @@ export default function Country() {
   const dispatch = useDispatch();
 
   const { loading, countryList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.country.loading,
     countryList: state.country.country,
   }));
 
-  const [enquiryType, setEnquiryType] = useState({
+  const [Type, setType] = useState({
     tab: 0,
     label: 'courses',
   });
@@ -70,21 +70,23 @@ export default function Country() {
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
 
-  const [selectedCountryIds, setSelectedEnquiryIds] = useState([]);
+  const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = countryList?.total;
+  const identifier = 'country';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit,
+      limit: storedRowsPerPage || limit,
     };
     dispatch(getAllCountry(credentials));
-  }, [dispatch, page, limit, searchText]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
@@ -98,10 +100,10 @@ export default function Country() {
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
       const newSelectedIds = countryList?.list?.map((n) => n._id);
-      setSelectedEnquiryIds(newSelectedIds);
+      setSelectedCountryIds(newSelectedIds);
       return;
     }
-    setSelectedEnquiryIds([]);
+    setSelectedCountryIds([]);
   };
 
   const handleChangePage = (event, newPage) => {
@@ -180,156 +182,151 @@ export default function Country() {
             numSelected={selectedCountryIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            setType={setEnquiryType}
-            type={enquiryType}
+            setType={setType}
+            type={Type}
             // handleDelete={}
             heading={{ title: 'Country list', subTitle: `Total ${countryList?.total} Country` }}
             children=""
           />
         </Stack>
 
-        <Scrollbar>
-          <TableContainer sx={{ minWidth: 800 }}>
-            <Table>
-              {loading && (
+        <TableContainer sx={{ minWidth: 800 }}>
+          <Table>
+            {loading && (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CircularProgress color="warning" />
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
+
+            {countryList?.countries <= 0 ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Typography variant="h6" paragraph>
+                        No Country yet!
+                      </Typography>
+
+                      <Typography variant="body2">
+                        No results found &nbsp;
+                        <br /> Try checking for typos or using complete words.
+                      </Typography>
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <>
+                <ListHead
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedCountryIds.length}
+                  onSelectAllClick={handleSelectAllClick}
+                  // isCheckBox
+                />
                 <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
+                  {countryList?.countries?.map((item, key) => {
+                    const {
+                      _id,
+                      country_code,
+                      currency,
+                      currency_symbol,
+                      name,
+                      createdAt,
+                      flag_image,
+                    } = item;
+                    const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
+                    return (
+                      <TableRow
+                        hover
+                        key={_id}
+                        tabIndex={-1}
+                        role="checkbox"
+                        selected={selectedCountry}
                       >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              )}
+                        <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                        <TableCell align="left">
+                          {flag_image && flag_image.url && (
+                            <img
+                              src={flag_image.url}
+                              alt={`Flag of ${name}`}
+                              style={{ height: '50px', width: '50px' }}
+                            />
+                          )}
+                        </TableCell>
+                        <TableCell align="left">{name}</TableCell>
+                        <TableCell align="left">{currency}</TableCell>
 
-              {countryList?.countries <= 0 ? (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography variant="h6" paragraph>
-                          No Country yet!
-                        </Typography>
+                        <TableCell align="left">
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            spacing={2}
+                            sx={{ cursor: 'pointer' }}
+                            onClick={() => handleEditClick(_id)}
+                          >
+                            {country_code}
+                          </Stack>
+                        </TableCell>
+                        <TableCell align="left">{currency_symbol}</TableCell>
 
-                        <Typography variant="body2">
-                          No results found &nbsp;
-                          <br /> Try checking for typos or using complete words.
-                        </Typography>
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              ) : (
-                <>
-                  <ListHead
-                    order={sortDirection}
-                    orderBy={sortBy}
-                    headLabel={TABLE_HEAD}
-                    rowCount={total}
-                    onRequestSort={handleRequestSort}
-                    numSelected={selectedCountryIds.length}
-                    onSelectAllClick={handleSelectAllClick}
-                    // isCheckBox
-                  />
-                  <TableBody>
-                    {countryList?.countries?.map((item, key) => {
-                      const {
-                        _id,
-                        country_code,
-                        currency,
-                        currency_symbol,
-                        name,
-                        createdAt,
-                        flag_image,
-                      } = item;
-                      const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
-                      return (
-                        <TableRow
-                          hover
-                          key={_id}
-                          tabIndex={-1}
-                          role="checkbox"
-                          selected={selectedCountry}
-                        >
-                          <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
-                          <TableCell align="left">
-                            {flag_image && flag_image.url && (
-                              <img
-                                src={flag_image.url}
-                                alt={`Flag of ${name}`}
-                                style={{ height: '50px', width: '50px' }}
-                              />
-                            )}
-                          </TableCell>
-                          <TableCell align="left">{name}</TableCell>
-                          <TableCell align="left">{currency}</TableCell>
-
-                          <TableCell align="left">
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              spacing={2}
-                              sx={{ cursor: 'pointer' }}
-                              onClick={() => handleEditClick(_id)}
+                        <TableCell align="right">
+                          <Stack direction="row" alignItems="center" justifyContent="end">
+                            <IconButton
+                              size="large"
+                              color="inherit"
+                              onClick={() => handleEditClick(item)}
                             >
-                              {country_code}
-                            </Stack>
-                          </TableCell>
-                          <TableCell align="left">{currency_symbol}</TableCell>
-
-                          <TableCell align="right">
-                            <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton
-                                size="large"
-                                color="inherit"
-                                onClick={() => handleEditClick(item)}
-                              >
-                                <Iconify icon="eva:edit-fill" />
-                              </IconButton>
-                              <IconButton
-                                size="large"
-                                color="error"
-                                onClick={() => handleDeleteClick(item)}
-                              >
-                                <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                              <Iconify icon="eva:edit-fill" />
+                            </IconButton>
+                            <IconButton
+                              size="large"
+                              color="error"
+                              onClick={() => handleDeleteClick(item)}
+                            >
+                              <Iconify icon="eva:trash-2-outline" />
+                            </IconButton>
+                          </Stack>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
-                </>
-              )}
-            </Table>
-          </TableContainer>
-        </Scrollbar>
+                    );
+                  })}
+                  {emptyRows > 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </>
+            )}
+          </Table>
+        </TableContainer>
 
-        {total > 0 && (
-          <TablePagination
-            rowsPerPageOptions={[1, 5, 10, 25]}
-            component="div"
-            count={total}
-            rowsPerPage={limit}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        )}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        />
       </Card>
     </>
   );

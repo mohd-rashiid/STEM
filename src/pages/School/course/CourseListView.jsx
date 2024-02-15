@@ -59,7 +59,7 @@ export default function CourseListView({ minimal, partnerId }) {
   const { role } = useGetRoles();
 
   const { loading, schoolClassList, schoolCourse, schoolDivision } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.schoolCourse.loading,
     schoolClassList: state.schoolClass.schoolClasses,
     schoolCourse: state.schoolCourse.schoolCourse,
     schoolDivision: state.schoolDivision.schoolDivisions,

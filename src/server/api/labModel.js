@@ -5,13 +5,12 @@ import { activeSnack } from '../store/common';
 
 export const createLabModel = createAsyncThunk(
   'lab-model/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/lab-model/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        handleClear();
         dispatch(activeSnack({ type: 'success', message: 'lab-model created successfully' }));
         return response;
       }
@@ -29,7 +28,7 @@ export const getAllLabModel = createAsyncThunk(
     try {
       const response = await get(
         `/lab-model/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
+          limit || 5
         }&school=${school || ''}`
       );
       console.log(response);

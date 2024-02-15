@@ -23,7 +23,6 @@ import {
 
 // components
 import { getAllLabModel } from 'src/server/api/labModel';
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import {
   createSupportMaterial,
   updateSupportMaterialDetails,
@@ -31,6 +30,8 @@ import {
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
+
+import MessageModal from './MessageModal';
 
 CreateSupportMaterialDialog.propTypes = {
   open: PropTypes.bool,
@@ -52,7 +53,6 @@ export default function CreateSupportMaterialDialog({
   const handleClose = () => {
     setOpen(false);
     setOpenSupportMaterialId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
   // const { enqueueSnackbar } = useSnackbar();
@@ -69,6 +69,10 @@ export default function CreateSupportMaterialDialog({
   const [selectedLabModel, setSelectedLabModel] = useState('');
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
 
+  const [message, setMessage] = useState('');
+  const handleCloseModal = () => {
+    setMessage('');
+  };
   const defaultLabModel = useMemo(
     () => ({
       label: isUpdate?.lab_model?.title || '',
@@ -80,26 +84,16 @@ export default function CreateSupportMaterialDialog({
 
   const SupportMaterialSchema = Yup.object().shape({
     lab_model: Yup.object(),
-    title: Yup.string(),
+    title: Yup.string().required('Title is required'),
     description: Yup.string(),
     video_url: Yup.string(),
-    // pdf_url: Yup.array().of(
-    //   Yup.object().shape({
-    //     url: Yup.string().required('PDF URL is required'),
-    //     public_id: Yup.string().required('Public ID is required'),
-    //   })
-    // ),
   });
 
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
-        // country: isUpdate?.country_code || '',
-        // lab_model: isUpdate?.lab_model || '',
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
-
-        // video_url: isUpdate?.video_url || '',
         video_url:
           isUpdate?.video_url && isUpdate.video_url.length > 0 ? isUpdate.video_url[0].url : '',
         lab_model: defaultLabModel || {},
@@ -107,7 +101,6 @@ export default function CreateSupportMaterialDialog({
     }
     return {
       lab_model: {},
-
       title: '',
       description: '',
       pdf_url: '',
@@ -118,21 +111,12 @@ export default function CreateSupportMaterialDialog({
   useEffect(() => {
     if (isUpdate?._id) {
       setSelectedLabModel(isUpdate?.lab_model?._id);
-      // setFlagImagePreview(
-      //   [{ public_id: isUpdate.pdf_url?.public_id, url: isUpdate.pdf_url?.url }] || []
-      // );
       setFlagImagePreview(isUpdate.pdf_url || []);
     } else {
       setSelectedLabModel('');
     }
   }, [isUpdate]);
-  // useEffect(() => {
-  //   if (isUpdate?.status) {
-  //     setSelectedLabModel(isUpdate?.country);
-  //     setSearchValueLabModel(isUpdate?.lab_model);
-  //     // setType(isUpdate?.type);
-  //   }
-  // }, [isUpdate]);
+
   const methods = useForm({
     resolver: yupResolver(SupportMaterialSchema),
     defaultValues,
@@ -187,8 +171,6 @@ export default function CreateSupportMaterialDialog({
   });
   // ...
 
-  // Assuming you are using react-hook-form's reset function
-  // The reset function will reset the form to its default values
   useEffect(() => {
     reset({});
   }, [reset]);
@@ -205,6 +187,7 @@ export default function CreateSupportMaterialDialog({
     };
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValueLabModel]);
+
   const handleAutocompleteChangePartnerType = (_, newValue) => {
     setSelectedLabModel(newValue?.value || '');
   };
@@ -222,7 +205,7 @@ export default function CreateSupportMaterialDialog({
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
-        <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+        <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
       </Stack>
       <Stack>
         <Autocomplete
@@ -243,6 +226,7 @@ export default function CreateSupportMaterialDialog({
             <TextField
               {...params}
               label="Lab model"
+              required
               onChange={handleTextFieldChangePartnerType}
               inputProps={{
                 ...params.inputProps,
@@ -256,9 +240,10 @@ export default function CreateSupportMaterialDialog({
       <Stack spacing={1.5}>
         <RHFTextField
           name="description"
-          type="Description"
+          type="text"
           placeholder="Description"
           label="Description"
+          multiline
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
@@ -275,14 +260,19 @@ export default function CreateSupportMaterialDialog({
           imageSize={4}
         />
       </Stack>
-      <Stack sx={{ marginBottom: '1rem' }}>
+      <Stack
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>
@@ -311,6 +301,7 @@ export default function CreateSupportMaterialDialog({
           </FormProvider>
         </DialogContent>
       </Dialog>
+      <MessageModal message={message} onClose={handleCloseModal} />
     </div>
   );
 }

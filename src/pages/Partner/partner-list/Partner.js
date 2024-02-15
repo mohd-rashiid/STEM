@@ -201,7 +201,7 @@ export default function PartnerPage() {
       count: partnersList?.count?.franchise,
     },
     {
-      value: 'country_head',
+      value: 'sub_head',
       label: 'Sub Partner',
       color: 'error',
       count: partnersList?.count?.sub_head,
@@ -234,7 +234,7 @@ export default function PartnerPage() {
 
   const excelDownloadProducts = map(ExcelData?.partners, (item, key) => ({
     ...item,
-    _id: item._id,
+    // _id: item._id,
     name: item.name,
     email: item?.email,
     partner_code: item.partner_code,

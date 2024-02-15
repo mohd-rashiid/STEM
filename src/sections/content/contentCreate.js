@@ -1,7 +1,8 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -14,43 +15,45 @@ import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
-import { createCourse, updateCourseDetails } from 'src/server/api/courses';
+import { createContent, updateContentDetails } from 'src/server/api/content';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenSchoolId: PropTypes.func,
+  setOpenContentId: PropTypes.func,
   isUpdate: PropTypes.object,
 };
 
-export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSchoolId }) {
+export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenContentId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
+  const params = useParams();
   console.log(role);
   const handleClose = () => {
     setOpen(false);
-    setOpenSchoolId({});
-    dispatch(clearEnquiryError());
+    setOpenContentId({});
   };
   const dispatch = useDispatch();
+  // partner type
+  // const [selectedCourse, setSelectedCourse] = useState('');
+  // const [searchValueCourse, setSearchValueCourse] = useState('');
 
-  const [courseImagePreview, setCourseImagePreview] = useState([]);
-  console.log(courseImagePreview);
-  const { loading } = useSelector((state) => ({
+  const { loading, courseList } = useSelector((state) => ({
     loading: state.country.loading,
-
-    error: state.country.error,
-    stateList: state.address.state,
+    courseList: state.Course.course,
   }));
-
-  const RegisterSchoolSchema = Yup.object().shape({
+  console.log(courseList);
+  const ContentSchema = Yup.object().shape({
     title: Yup.string(),
     description: Yup.string(),
+    priority: Yup.number(),
+    type: Yup.string(),
+    video_url: Yup.string(),
+    pdf_url: Yup.string(),
+    training_pdf_url: Yup.string(),
   });
 
   const defaultValues = useMemo(() => {
@@ -58,24 +61,50 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
       return {
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
+        priority: isUpdate?.priority || '',
+        type: isUpdate?.type || '',
+        video_url: isUpdate?.video_url || '',
+        pdf_url: isUpdate?.pdf_url || '',
+        training_pdf_url: isUpdate?.training_pdf_url || '',
       };
     }
     return {
       title: '',
       description: '',
+      priority: '',
+      type: '',
+      video_url: '',
+      pdf_url: '',
+      training_pdf_url: '',
     };
-  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description]);
-
+  }, [
+    isUpdate?._id,
+    isUpdate?.title,
+    isUpdate?.description,
+    isUpdate?.priority,
+    isUpdate?.type,
+    isUpdate?.video_url,
+    isUpdate?.pdf_url,
+    isUpdate?.training_pdf_url,
+  ]);
+  // const defaultCourse = useMemo(
+  //   () => ({
+  //     label: isUpdate?.partner_type?.title || '',
+  //     value: isUpdate?.partner_type?._id || '',
+  //   }),
+  //   [isUpdate]
+  // );
   useEffect(() => {
     if (isUpdate?._id) {
-      setCourseImagePreview(isUpdate?.images);
+      // setSelectedCourse(isUpdate?.course?._id);
     } else {
+      // setSelectedCourse('');
       /* empty */
     }
   }, [isUpdate]);
 
   const methods = useForm({
-    resolver: yupResolver(RegisterSchoolSchema),
+    resolver: yupResolver(ContentSchema),
     defaultValues,
   });
 
@@ -94,7 +123,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
     const CreateCredentials = {
       state: {
         ...data,
-        images: courseImagePreview,
+
+        course: params?.id,
       },
       dispatch,
       handleClose,
@@ -103,18 +133,19 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
     const UpdateCredentials = {
       state: {
         ...data,
-        images: courseImagePreview,
+
+        course: params?.id,
       },
-      CourseId: isUpdate?._id,
+      ContentId: isUpdate?._id,
       dispatch,
       handleClose,
       handleClear,
     };
 
     if (isUpdate?._id) {
-      dispatch(updateCourseDetails(UpdateCredentials));
+      dispatch(updateContentDetails(UpdateCredentials));
     } else {
-      dispatch(createCourse(CreateCredentials));
+      dispatch(createContent(CreateCredentials));
     }
 
     handleClose();
@@ -124,11 +155,65 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
   useEffect(() => {
     reset({});
   }, [reset]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchValueCourse,
+  //     limit: 10,
+  //     school: '',
+  //     dispatch,
 
+  //     // countryId: selectedCountry,
+  //   };
+  //   // console.log('Credentials:', credentials);
+  //   dispatch(getAllCoursesList(credentials));
+  // }, [dispatch, searchValueCourse]);
+  // const handleAutocompleteChangeCourse = (_, newValue) => {
+  //   setSelectedCourse(newValue?.value || '');
+  // };
+  // const handleTextFieldChangePartnerType = (event) => {
+  //   setSearchValueCourse(event.target.value);
+  // };
+  // const optionCourse = [
+  //   ...(courseList?.courses || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      <Stack spacing={1.5}>
+      {/* <Stack>
+        <Autocomplete
+          id="country-select-demo"
+          sx={{ width: '100%' }}
+          options={optionCourse}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          defaultValue={defaultCourse}
+          isOptionEqualToValue={(option, value) => option.value === value.value}
+          onChange={handleAutocompleteChangeCourse}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Course"
+              onChange={handleTextFieldChangePartnerType}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password', // disable autocomplete and autofill
+              }}
+            />
+          )}
+        />
+      </Stack> */}
+      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
         <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+
+        <RHFTextField name="type" label="Type" type="text" placeholder="Type" />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField
@@ -140,18 +225,21 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
           rows={4}
         />
       </Stack>
-      <Stack spacing={1.5}>
-        <FileUploadCustom
-          uploadUrl="/stemxpert"
-          setImagesPreview={setCourseImagePreview}
-          imagesPreview={courseImagePreview}
-          title="Upload Image"
-          isMultiple
-          // isLogo={true}
-          imageSize={4}
-        />
+      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
+        <RHFTextField name="video_url" label="Video Url" type="text" placeholder="Video Url" />
       </Stack>
 
+      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+        <RHFTextField name="pdf_url" label="Pdf Url" type="text" placeholder="Pdf Url" />
+
+        <RHFTextField
+          name="training_pdf_url"
+          label="Training Pdf Url"
+          type="text"
+          placeholder="Training Pdf Url"
+        />
+      </Stack>
       <Stack sx={{ marginBottom: '1rem' }}>
         <LoadingButton
           type="submit"
@@ -175,9 +263,9 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenSc
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">
-          {isUpdate?._id ? 'Update Course' : 'Create Course'}
+          {isUpdate?._id ? 'Update Content' : 'Create Content'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
+        <DialogContent sx={{ minWidth: '500px' }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
             {renderCourseForm}
           </FormProvider>

@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -37,6 +36,9 @@ export default function SchoolTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  index,
+  page,
+  rowsPerPage,
 }) {
   const { createdAt, name, email, phone, lab_model, partner, _id } = row;
   // const navigate = useNavigate();
@@ -93,8 +95,14 @@ export default function SchoolTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
+          </TableCell> */}
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+              {/* {index + 1}    */}
+              {(page - 1) * rowsPerPage + index + 1}
+            </Typography>
           </TableCell>
           <TableCell>
             <ListItemText
@@ -166,7 +174,7 @@ export default function SchoolTableRow({
         sx={{ width: 160 }}
       >
         <MenuItem
-          onClick={() => handleViewClick(_id)} 
+          onClick={() => handleViewClick(_id)}
           // onClick={() => {
           //   onViewRow();
           //   popover.onClose();
@@ -219,4 +227,7 @@ SchoolTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  index: PropTypes.any,
+  rowsPerPage: PropTypes.any,
+  page: PropTypes.any,
 };

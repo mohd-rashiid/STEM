@@ -204,7 +204,7 @@ export default function CourseTableToolbar({
           >
             <TextField
               fullWidth
-              value={filters.name}
+              // value={filters.name}
               onChange={handleFilterName}
               placeholder="Search a Course"
               InputProps={{

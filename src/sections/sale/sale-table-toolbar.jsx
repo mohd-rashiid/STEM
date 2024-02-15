@@ -147,6 +147,7 @@ export default function SalesTableToolbar({
             type="date"
             variant="filled"
             InputLabelProps={{ shrink: true }}
+            inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
             onChange={(e) =>
               setSate({
                 ...state,
@@ -154,6 +155,7 @@ export default function SalesTableToolbar({
               })
             }
           />
+
           <TextField
             name="date"
             label="To Date"
@@ -162,6 +164,7 @@ export default function SalesTableToolbar({
             type="date"
             variant="filled"
             InputLabelProps={{ shrink: true }}
+            inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
             onChange={(e) =>
               setSate({
                 ...state,

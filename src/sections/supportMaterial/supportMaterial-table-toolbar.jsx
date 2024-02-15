@@ -11,7 +11,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllSchool } from 'src/server/api/school';
+import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -23,20 +23,21 @@ export default function SupportMaterialTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-
-  setSelectedSchool,
-
+  setSelectedLabModel,
   // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  const [searchValueLabModel, setSearchValueLabModel] = useState('');
+
+
 
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList } = useSelector((state) => ({
-    schoolList: state.school.school,
+  const { labModelList } = useSelector((state) => ({
+    labModelList: state.labModel.labModel,
+
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -46,34 +47,34 @@ export default function SupportMaterialTableToolbar({
     [onFilters]
   );
 
-  const optionSchool = [
+  const optionLabModel = [
     { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
       value: results?._id,
     })),
   ];
 
-  const handleAutocompleteChangeSchool = (e, newValue) => {
-    setSelectedSchool(newValue || '');
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedLabModel(newValue || '');
   };
 
-  const handleTextFieldChangeSchool = (event) => {
-    setSchoolSearchText(event.target.value);
+  const handleTextFieldChange = (event) => {
+    setSearchValueLabModel(event.target.value);
   };
+
 
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: schoolSearchText,
-
-      limit: 10,
-      partner: '',
-      lab_model: '',
+      search: searchValueLabModel,
       dispatch,
+      limit: 10,
+      school: '',
     };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchValueLabModel]);
+
   return (
     <>
       <Stack
@@ -89,111 +90,7 @@ export default function SupportMaterialTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {role === 'super_admin' && (
-          <Stack lg={3}>
-            <Autocomplete
-              id="school-select-demo"
-              sx={{ width: 300 }}
-              options={optionSchool}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeSchool}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="School"
-                  onChange={handleTextFieldChangeSchool}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
-        )}
 
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
 
         {isSearchAvailable && (
           <Stack
@@ -206,7 +103,7 @@ export default function SupportMaterialTableToolbar({
           >
             <TextField
               fullWidth
-              // value={filters.name}
+              className="small-select"
               onChange={handleFilterName}
               placeholder="Search Support Material"
               InputProps={{
@@ -216,6 +113,37 @@ export default function SupportMaterialTableToolbar({
                   </InputAdornment>
                 ),
               }}
+            />
+          </Stack>
+        )}
+
+        {role === 'super_admin' && (
+          <Stack lg={3}>
+            <Autocomplete
+              id="support-material-select-demo"
+              sx={{ width: 300 }}
+              options={optionLabModel}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Lab Model"
+                  onChange={handleTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
             />
           </Stack>
         )}
@@ -260,9 +188,6 @@ export default function SupportMaterialTableToolbar({
 
 SupportMaterialTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
-  // filters: PropTypes.object,
-  // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
-
-  setSelectedSchool: PropTypes.any,
+  setSelectedLabModel: PropTypes.any,
 };

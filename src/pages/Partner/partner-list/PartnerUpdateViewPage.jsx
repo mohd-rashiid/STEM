@@ -59,6 +59,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     }),
     [partnerDetails]
   );
+
   const [searchPartnerTypeText, setSearchPartnerTypeText] = useState('');
   const [selectedPartnerType, setSelectedPartnerType] = useState(defaultPartnerType);
 
@@ -151,9 +152,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.number().required('Phone required')
-      .min(10, 'Phone must be at least 10 characters')
-      .max(10, 'Phone must not exceed 10 characters'),
+    phone: Yup.number().required('Phone required'),
     qualification: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),

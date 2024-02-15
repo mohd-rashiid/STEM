@@ -65,7 +65,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const confirm = useBoolean();
 
   const { loading, earningList, ExcelData } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.earning.loading,
     earningList: state.earning.earning,
     ExcelData: state.excel.ExcelData,
   }));
@@ -247,7 +247,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   const excelDownloadProducts = map(ExcelData?.earnings, (item, key) => ({
     ...item,
-    _id: item._id,
+    // _id: item._id,
     commission_amount: item.commission_amount,
     commission_percentage: item?.commission_percentage,
     status: item.status,
@@ -336,9 +336,8 @@ export default function EarningListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${
-                earningList?.totalEarningsAmount || 0
-              } `}
+              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0
+                } `}
             />
           </Stack>
 
@@ -422,12 +421,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

@@ -64,7 +64,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   const { loading, saleList, ExcelData } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.sale.loading,
     saleList: state.sale.sale,
     ExcelData: state.excel.ExcelData,
   }));
@@ -91,6 +91,8 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
+    { id: '' },
+
   ];
 
   const TABLE_HEAD_COUNTRY = [
@@ -194,7 +196,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -283,7 +285,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   const excelDownloadProducts = map(ExcelData?.sales, (item, key) => ({
     ...item,
-    _id: item._id,
+    // _id: item._id,
     commission_amount: item.commission_amount,
     discount: item?.discount,
     item_price: item.item_price,
@@ -417,10 +419,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     title: 'Partner',
                     value: selectedPartner?.label,
                   },
-                  {
-                    title: 'Date',
-                    value: sortDate,
-                  },
+                  // {
+                  //   title: 'Date',
+                  //   value: sortDate,
+                  // },
                   {
                     title: 'Search',
                     value: searchText,
@@ -482,12 +484,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody sx={{ minHeight: '500px' }}>
@@ -506,6 +508,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      minimal={minimal}
                     />
                   ))}
                 </TableBody>

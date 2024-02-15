@@ -1,33 +1,41 @@
 /* eslint-disable react/button-has-type */
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
-import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useForm, useFieldArray } from 'react-hook-form';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
   TextField,
   Typography,
+  IconButton,
   DialogTitle,
   DialogContent,
   DialogActions,
 } from '@mui/material';
 
+import Iconify from 'src/components/iconify';
+import { RHFTextField } from 'src/components/hook-form';
+
 // import ReactDragListView from 'react-drag-listview';
+
+import * as Yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 // components
 import { colors } from 'src/theme/colors';
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
 
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import FormProvider from 'src/components/hook-form/form-provider';
 
 CreateLabModelDialog.propTypes = {
   open: PropTypes.bool,
@@ -36,172 +44,119 @@ CreateLabModelDialog.propTypes = {
   isUpdate: PropTypes.object,
 };
 
+const initial = {
+  description: '',
+  lab_cost: '',
+  name: '',
+  equipment_list: [
+    {
+      name: '',
+      description: '',
+    },
+  ],
+};
+
 export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenLabModelId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const dispatch = useDispatch();
+
+  const LabModelSchema = Yup.object().shape({
+    description: Yup.string(),
+    title: Yup.string().nullable().required('Title is required'),
+    lab_cost: Yup.string().nullable().required('Lab Cost is required'),
+    equipment_list: Yup.lazy(() =>
+      Yup.array().of(
+        Yup.object({
+          name: Yup.string().required('Equipment Name is required'),
+          description: Yup.string(),
+        })
+      )
+    ),
+  });
 
   const handleClose = () => {
     setOpen(false);
     setOpenLabModelId({});
-    dispatch(clearEnquiryError());
+    handleClear();
   };
-  const dispatch = useDispatch();
 
   const { loading, error } = useSelector((state) => ({
     loading: state.country.loading,
-
     error: state.country.error,
   }));
 
-  // const [bottomValues, setBottomValues] = useState([
-  //   {
-  //     name: '',
-  //     description: '',
-  //     images: [],
-  //   },
-  // ]);
-  // console.log(bottomValues);
-  // const dragProps2 = {
-  //   onDragEnd(fromIndex, toIndex) {
-  //     const modifiedData = [...bottomValues];
-  //     const item = modifiedData.splice(fromIndex, 1)[0];
-  //     modifiedData.splice(toIndex, 0, item);
-  //     setBottomValues(modifiedData);
-  //   },
-  //   nodeSelector: 'tr',
-  //   handleSelector: 'tr',
-  // };
-  const [imagePreview, setImagePreview] = useState([]);
-  const initial = {
-    description: '',
-    lab_cost: '',
-    name: '',
-    // name: '',
-  };
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm({
+  const methods = useForm({
+    resolver: yupResolver(LabModelSchema),
     defaultValues: initial,
   });
 
-  console.log('image :', imagePreview);
+  const {
+    register,
+    reset,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = methods;
 
-  // const [status, setStatus] = useState('Search status');
-  // const [statusValue, setStatusValue] = useState('');
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'equipment_list',
+  });
 
-  // function handlerFinalValueStatus(event) {
-  //   setStatus(event?.label);
-  //   setStatusValue(event?.value);
-  // }
+  const handleAdd = () => {
+    append({
+      name: '',
+      description: '',
+    });
+  };
 
-  // useEffect(() => {
-  //   if (isUpdate?.status) {
-  //     setStatus(isUpdate?.status);
-  //     setStatusValue(isUpdate?.status);
-  //   }
-  // }, [isUpdate]);
+  const handleRemove = (index) => {
+    remove(index);
+  };
 
-  // console.log(status);
-
-  // useEffect(() => {
-  //   setImagePreview([{ public_id: isUpdate?.flag_image?.public_id, url: isUpdate?.flag_image?.url }] || []);
-  // }, [isUpdate]);
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setImagePreview(isUpdate?.equipment_list?.images);
-    }
-  }, [isUpdate?._id, isUpdate?.equipment_list?.images]);
-  console.log(isUpdate?._id);
   const handleClear = () => {
     reset(initial);
   };
 
-  // useEffect(() => {
-  //   if (isUpdate) {
-  //     setBottomValues(
-  //       isUpdate?.equipment_list?.length > 0
-  //         ? isUpdate?.equipment_list
-  //         : [
-  //             {
-  //               name: '',
-  //               images: '',
-  //               description: '',
-  //             },
-  //           ]
-  //     );
-  //   }
-  // }, [isUpdate]);
   useEffect(() => {
     if (isUpdate?._id) {
       reset({
         description: isUpdate?.description,
         lab_cost: isUpdate?.lab_cost,
         title: isUpdate?.title,
-
-        'enq-name': isUpdate?.equipment_list?.name,
-        'enq-description': isUpdate?.equipment_list?.description,
+        equipment_list: isUpdate?.equipment_list,
       });
     } else {
-      reset({
-        description: '',
-        lab_cost: '',
-        title: '',
-        'enq-name': '',
-        'enq-description': '',
-        // name: '',
-      });
+      reset(initial);
     }
   }, [reset, isUpdate]);
 
-  console.log(isUpdate);
-
   const onSubmit = async (formData, e) => {
     console.log(formData);
+
     e?.preventDefault();
-    // const credentials = {
-    //   state: formData,
-    //   dispatch,
-    //   handleClose,
-    // };
+
     const credentialsCreate = {
       state: {
         ...formData,
-        equipment_list: {
-          name: formData?.['enq-name'],
-          description: formData?.['enq-description'],
-          images: imagePreview,
-        },
       },
       dispatch,
       handleClose,
-      handleClear,
-      // Other create-specific properties...
     };
 
     if (isUpdate?._id) {
       const credentialsUpdate = {
         state: {
           ...formData,
-          equipment_list: {
-            name: formData?.['enq-name'],
-            description: formData?.['enq-description'],
-            images: imagePreview,
-          },
-          //  flag_image: imagesPreview.length > 0 ? imagesPreview[0] : null
         },
         labModelId: isUpdate?._id,
         dispatch,
         handleClose,
-        handleClear,
-        // Other update-specific properties...
       };
-
       dispatch(updateLabModelDetails(credentialsUpdate));
     } else {
-      delete credentialsCreate.state.status;
+      console.log(credentialsCreate);
       dispatch(createLabModel(credentialsCreate));
     }
   };
@@ -218,7 +173,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
           {isUpdate?._id ? 'Update Lab Model' : 'Create Lab Model'}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px' }}>
-          <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
+          <FormProvider methods={methods} onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
             <Stack direction="column">
               <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
@@ -257,6 +212,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   InputLabelProps={{ shrink: true }}
                 />
               </Stack>
+
               <Stack spacing={2} direction="row" sx={{ marginBottom: '0rem' }}>
                 <TextField
                   name="description"
@@ -288,224 +244,71 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   InputLabelProps={{ shrink: true }}
                 />
               </Stack>
-              <Typography sx={{ marginY: '1rem', fontWeight: '600' }}>Equipment Details</Typography>
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
-                <TextField
-                  required
-                  name="enq-name"
-                  label="Name"
-                  {...register('enq-name', {
-                    required: { value: false, message: 'Name  is required' },
-                  })}
-                  error={!!errors['enq-name']}
-                  helperText={errors?.['enq-name']?.message}
-                  sx={{ width: '100%', mb: 2 }}
-                  size="small"
-                  type="text"
-                  InputLabelProps={{ shrink: true }}
-                />
-              </Stack>
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
-                <TextField
-                  name="enq-description"
-                  label="Description"
-                  {...register('enq-description', {
-                    required: {
-                      value: false,
-                      message: 'Description is required',
-                    },
-                  })}
-                  sx={{
-                    width: '100%',
-                    mb: 2,
-                    '& .MuiInputBase-root': {
-                      minHeight: '90px', // Adjust this value as needed
-                      display: 'flex',
-                      alignItems: 'flex-start', // Align the text to the top
-                      flexWrap: 'wrap',
-                    },
-                    '& .MuiInputBase-input': {
-                      fontSize: '12px', // Remove padding
-                    },
-                  }}
-                  error={!!errors['enq-description']}
-                  helperText={errors?.['enq-description']?.message}
-                  size="small"
-                  type="text"
-                  multiline
-                  InputLabelProps={{ shrink: true }}
-                />
-              </Stack>
-              <Stack spacing={2} direction="row">
-                <FileUploadCustom
-                  uploadUrl="/stemxpert"
-                  setImagesPreview={setImagePreview}
-                  imagesPreview={imagePreview}
-                  title="Upload Image"
-                  isMultiple
-                  // isLogo={true}
-                  imageSize={4}
-                />
-              </Stack>
-              {/* array sending */}
-              {/* <Stack>
-                <Box
-                  className="col-12 mt-3 p-3"
-                  style={{
-                    border: '1px solid #f2f2f2',
-                    borderRadius: '15px',
-                  }}
-                >
-                  <h5 className="mb-4 text_deals_green">Equipment Details</h5>
 
-              
-                  <Stack className="col-12 mb-4">
-                    <Stack>
-                      <Box md="4" className="m-2 mb-4">
-                        <button
-                          className="mx-2 btn btn-success"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setBottomValues((currentProductInput) => [
-                              ...currentProductInput,
-                              {
-                                title: '',
-                                icon: '',
-                                link: '',
-                                iconSVG: [],
-                              },
-                            ]);
-                          }}
-                        >
-                          ADD{' '}
-                          <AddIcon
-                            style={{
-                              fontSize: '20px',
-                            }}
-                          />
-                        </button>
-                      </Box>
-                    </Stack>
+              <Box>
+                <Typography sx={{ marginY: '1rem', fontWeight: '600' }}>
+                  Equipment Details
+                </Typography>
 
-                    <Stack>
-                      <ReactDragListView {...dragProps2} style={{ width: '100%' }}>
-                        {bottomValues?.map((s, index) => (
-                          <tr key={index} className="" style={{ width: '100%' }}>
-                            <Stack
-                              className="mb-4  w-100 rounded drag-pointer grabbable "
-                              sx={{
-                                width: '100%',
-                                backgroundColor: '#c5e4e6',
-                                position: 'relative',
-                                flexDirection: 'column',
-                                marginBottom: '1rem',
-                                justifyContent: 'space-between',
-                                padding: '5px',
-                              }}
+                <Box sx={{ py: 1 }}>
+                  <Stack
+                    divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />}
+                    spacing={2.5}
+                  >
+                    {fields?.length >= 1 &&
+                      fields?.map((item, index) => (
+                        <Stack key={item.id} alignItems="flex-end" p={0}>
+                          <Stack
+                            direction={{ xs: 'column', md: 'row' }}
+                            spacing={2}
+                            sx={{ width: 1 }}
+                          >
+                            <RHFTextField
+                              size="small"
+                              name={`equipment_list[${index}].name`}
+                              label="Name"
+                              InputLabelProps={{ shrink: true }}
+                            />
+
+                            <RHFTextField
+                              size="small"
+                              name={`equipment_list[${index}].description`}
+                              label="Description"
+                              InputLabelProps={{ shrink: true }}
+                            />
+
+                            <IconButton
+                              size="small"
+                              color="error"
+                              onClick={() => handleRemove(index)}
                             >
-                              <Stack className="modal-input" sx={{ display: 'flex', flexDirection: 'row' }}>
-                           
-                                <Grid lg={3}>
-                                  <TextField
-                                    type="text"
-                                    name="name"
-                                    value={s?.name}
-                                    placeholder="name"
-                                    onChange={(e) => {
-                                      const name = e.target.value;
-                                      setBottomValues((currentProductInput) =>
-                                        currentProductInput.map((x) =>
-                                          x === s
-                                            ? {
-                                                ...x,
-                                                name,
-                                              }
-                                            : x
-                                        )
-                                      );
-                                    }}
-                                    style={{
-                                      backgroundColor: 'white',
-                                      borderRadius: '6px',
-                                    }}
-                                  />
-                                </Grid>
-                                <Grid lg={3}>
-                                  <TextField
-                                    type="text"
-                                    name="description"
-                                    value={s?.description}
-                                    placeholder="description"
-                                    onChange={(e) => {
-                                      const description = e.target.value;
-                                      setBottomValues((currentProductInput) =>
-                                        currentProductInput.map((x) =>
-                                          x === s
-                                            ? {
-                                                ...x,
-                                                description,
-                                              }
-                                            : x
-                                        )
-                                      );
-                                    }}
-                                    style={{
-                                      backgroundColor: 'white',
-                                      borderRadius: '6px',
-                                    }}
-                                  />
-                                </Grid>
-                                <Grid lg={3}>
-                                  <button
-                                    className="mx-2 btn"
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      setBottomValues((currentProductInput) =>
-                                        currentProductInput.filter((x) => x !== s)
-                                      );
-                                    }}
-                                  >
-                                    <DeleteIcon
-                                      style={{
-                                        fontSize: '20px',
-                                      }}
-                                    />
-                                  </button>
-                                </Grid>
-                              </Stack>
-                              <Stack>
-                                <Grid lg={3}>
-                                  <Typography sx={{ fontSize: '10px' }}>SVG Icon</Typography>
-                                  <FileUploadCustom
-                                    imageSize={4}
-                                    imagesPreview={s.images}
-                                    setImagesPreview={(selectedValue) =>
-                                      setBottomValues((currentProductInput) =>
-                                        currentProductInput.map((x) =>
-                                          x === s
-                                            ? {
-                                                ...x,
-                                                images: selectedValue,
-                                              }
-                                            : x
-                                        )
-                                      )
-                                    }
-                                    uploadUrl={'/stemxpert'}
-                                    isMultiple
-                                  />
-                                </Grid>
-                              </Stack>
-                            </Stack>
-                           
-                          </tr>
-                        ))}
-                      </ReactDragListView>
-                    </Stack>
+                              <Iconify icon="solar:trash-bin-trash-bold" />
+                            </IconButton>
+                          </Stack>
+                        </Stack>
+                      ))}
                   </Stack>
-                
+
+                  <Divider sx={{ my: 3, borderStyle: 'dashed' }} />
+
+                  <Stack
+                    spacing={3}
+                    direction={{ xs: 'column', md: 'row' }}
+                    alignItems={{ xs: 'flex-end', md: 'center' }}
+                  >
+                    <Button
+                      size="small"
+                      color="primary"
+                      startIcon={<Iconify icon="mingcute:add-line" />}
+                      onClick={handleAdd}
+                      sx={{ flexShrink: 0 }}
+                    >
+                      Add Equipment
+                    </Button>
+                  </Stack>
                 </Box>
-              </Stack> */}
+              </Box>
+
               <DialogActions sx={{ mt: 2 }}>
                 <Button autoFocus onClick={handleClose}>
                   Cancel
@@ -520,14 +323,14 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   type="submit"
                   variant="contained"
                   color="info"
-                  loading={loading}
+                  loading={loading || isSubmitting}
                   autoFocus
                 >
                   {isUpdate?._id ? 'Update ' : 'Create '}
                 </LoadingButton>
               </DialogActions>
             </Stack>
-          </form>
+          </FormProvider>
         </DialogContent>
       </Dialog>
     </div>

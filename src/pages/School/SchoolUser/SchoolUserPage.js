@@ -52,11 +52,11 @@ export default function SchoolUser() {
   const dispatch = useDispatch();
 
   const { loading, schoolUserList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.schoolUser.loading,
     schoolUserList: state.schoolUser.schoolUser,
   }));
   console.log(schoolUserList);
-  const [enquiryType, setEnquiryType] = useState({
+  const [type, setType] = useState({
     tab: 0,
     label: 'courses',
   });
@@ -74,7 +74,7 @@ export default function SchoolUser() {
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
 
-  const [selectedCountryIds, setSelectedEnquiryIds] = useState([]);
+  const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState('');
@@ -102,10 +102,10 @@ export default function SchoolUser() {
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
       const newSelectedIds = schoolUserList?.list?.map((n) => n._id);
-      setSelectedEnquiryIds(newSelectedIds);
+      setSelectedCountryIds(newSelectedIds);
       return;
     }
-    setSelectedEnquiryIds([]);
+    setSelectedCountryIds([]);
   };
 
   const handleChangePage = (event, newPage) => {
@@ -184,8 +184,8 @@ export default function SchoolUser() {
             numSelected={selectedCountryIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            setType={setEnquiryType}
-            type={enquiryType}
+            setType={setType}
+            type={type}
             // handleDelete={}
             heading={{
               title: 'School User list',

@@ -4,11 +4,12 @@ import { useDispatch } from 'react-redux';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, CircularProgress } from '@mui/material';
+import { Tooltip, Typography, CircularProgress } from '@mui/material';
+import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
+import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -17,6 +18,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { deleteSupportMaterial } from 'src/server/api/supportMaterial';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -36,40 +38,13 @@ export default function SupportMaterialTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, lab_model, _id } = row;
+  const { title, description, lab_model, _id, pdf_url, video_url } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
 
-  // const router = useRouter();
-  // console.log(row);
-  // const handleEditClick = (_id) => {
-  //   navigate(paths.dashboard.sale_view(_id), {
-  //     state: _id,
-  //   });
-  // };
-  // eslint-disable-next-line no-shadow
-  // const handleViewClick = (_id) => {
-  //   router.push({
-  //     pathname: paths.dashboard.partnership_schools_view(_id),
-  //     query: { state: _id }, // Using query for state information
-  //   });
-  // };
-  // const handleEditClick = (id) => {
-  //   if (row) {
-  //     setOpenCountryId(row);
-  //   }
-  //   setOpenCreatePartnerCommissionDialog(true);
-  // };
-  // const handleDeleteConfirmClick = (_id) => {
-  //   const credentials = {
-  //     dispatch,
-  //     saleId: _id,
-  //   };
-  //   dispatch(deleteSale(credentials));
-  // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       supportMaterialId: id,
@@ -92,9 +67,9 @@ export default function SupportMaterialTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          <TableCell padding="checkbox">
+          {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
               {/* {index + 1}    */}
@@ -128,15 +103,35 @@ export default function SupportMaterialTableRow({
             </Label>
           </TableCell> */}
           <TableCell>{title}</TableCell>
-
-          <TableCell align="center">
-            <Typography variant="caption">{description}</Typography>
-          </TableCell>
-
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {lab_model?.title}
             </Typography>
+          </TableCell>
+          <TableCell align="start" sx={{ maxWidth: 400 }}>
+            <TextMaxLine line={4} variant="caption">
+              {description}
+            </TextMaxLine>
+          </TableCell>
+          <TableCell>
+            {pdf_url?.[0]?._id && (
+              <Tooltip title="PDF available, view pdf">
+                <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                  <TextSnippetRoundedIcon
+                    sx={{ mr: 1.5, cursor: 'pointer' }}
+                    fontSize="medium"
+                    color="warning"
+                  />
+                </a >
+              </Tooltip>
+            )}
+            {video_url?.[0]?._id && (
+              <Tooltip title="Video available">
+                <a href={video_url?.[0]?.url} target="_blank" rel="noreferrer">
+                  <PlayCircleRoundedIcon sx={{ cursor: 'pointer' }} fontSize="medium" color="error" />
+                </a>
+              </Tooltip>
+            )}
           </TableCell>
 
           {role === 'super_admin' && (

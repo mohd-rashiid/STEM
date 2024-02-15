@@ -61,14 +61,17 @@ export default function SaleListView() {
   const { role } = useGetRoles();
 
   const { loading, saleList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.sale.loading,
     saleList: state.sale.sale,
   }));
-  console.log(saleList);
-  const identifier = 'sale';
-  const [type, setType] = useState('');
+  // console.log(saleList);
+  const [saleType, setSaleType] = useState('');
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
+
+  const identifier = 'admin-sale';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   // const [selectedServices, setSelectedServices] = useState([]);
 
   // console.log(type);
@@ -106,18 +109,27 @@ export default function SaleListView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      date: sortDate,
-      limit: table.rowsPerPage,
+      // date: sortDate,
+      limit: storedRowsPerPage || table.rowsPerPage,
       partner: '',
       status: sort,
 
-      type,
-      // date: sortDate,
+      type: saleType,
+      date: sortDate,
       // sort,.
       dispatch,
     };
     dispatch(getAllSale(credentials));
-  }, [dispatch, type, searchText, sort, sortDate, table.page, table.rowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    sort,
+    sortDate,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+    saleType,
+  ]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
@@ -177,7 +189,7 @@ export default function SaleListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -192,7 +204,33 @@ export default function SaleListView() {
     },
     [router]
   );
+  // const handleFilters = (type) => {
+  //   switch (type) {
+  //     case 'Date':
+  //       setSortDate();
+  //       break;
+  //     case 'Search':
+  //       setSearchText();
+  //       break;
 
+  //     case 'Sale Type':
+  //       setSaleType();
+  //       break;
+  //     case 'Status':
+  //       setSort();
+  //       break;
+
+  //     case 'Reset':
+  //       setSaleType();
+  //       setSearchText();
+  //       setSortDate();
+
+  //       break;
+
+  //     default:
+  //       break;
+  //   }
+  // };
   return (
     <>
       {saleSingleViewDialog && (
@@ -259,13 +297,40 @@ export default function SaleListView() {
           <SaleTableToolbar
             filters={sort}
             isSearchAvailable
-            type={type}
-            setType={setType}
+            type={saleType}
+            setType={setSaleType}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+            dateFilter={{ state: sortDate, setSate: setSortDate }}
+          // add other filters dropdown
           />
+          {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
+            <SaleTableFiltersResult
+              filters={[
+                {
+                  title: 'Sale Type',
+                  value: saleTypeLabel,
+                },
+                {
+                  title: 'Partner Type',
+                  value: selectedPartnerType?.label,
+                },
+                {
+                  title: 'Partner',
+                  value: selectedPartner?.label,
+                },
+
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )} */}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -316,12 +381,12 @@ export default function SaleListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  onSelectAllRows={(checked) =>
-                    table.onSelectAllRows(
-                      checked,
-                      tableData.map((row) => row.id)
-                    )
-                  }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>
@@ -329,7 +394,7 @@ export default function SaleListView() {
                     <SaleTableRow
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}

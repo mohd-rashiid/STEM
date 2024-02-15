@@ -15,7 +15,7 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  TablePagination,
+  // TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -24,7 +24,7 @@ import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType
 
 // components
 import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
+import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -52,7 +52,7 @@ export default function PartnerType() {
   const dispatch = useDispatch();
 
   const { loading, partnerTypesList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
   }));
 
@@ -69,17 +69,19 @@ export default function PartnerType() {
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = partnerTypesList?.total;
+  const identifier = 'admin-partnerType';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
     const credentials = {
       page: page + 1,
-      limit,
+      limit: storedRowsPerPage || limit,
       search: searchText,
 
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, page, limit, searchText]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -176,8 +178,6 @@ export default function PartnerType() {
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            // setType={setEnquiryType}
-            // type={enquiryType}
             // handleDelete={}
             heading={{
               title: 'Partner Type list',
@@ -187,144 +187,131 @@ export default function PartnerType() {
           />
         </Stack>
 
-        <Scrollbar>
-          <TableContainer sx={{ minWidth: 800 }}>
-            <Table>
-              {loading && (
+        <TableContainer sx={{ minWidth: 800 }}>
+          <Table>
+            {loading && (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <CircularProgress color="warning" />
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            )}
+
+            {partnerTypesList?.partnerTypes <= 0 ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                    <Paper
+                      sx={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Typography variant="h6" paragraph>
+                        No Partner Type yet!
+                      </Typography>
+
+                      <Typography variant="body2">
+                        No results found &nbsp;
+                        <br /> Try checking for typos or using complete words.
+                      </Typography>
+                    </Paper>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <>
+                <ListHead
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedPartnerTypeIds.length}
+                  onSelectAllClick={handleSelectAllClick}
+                  // isCheckBox
+                />
                 <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
+                  {partnerTypesList?.partnerTypes?.map((item, key) => {
+                    const { _id, title, head_partner_type, priority, country, createdAt } = item;
+                    const selectedPartnerType = selectedPartnerTypeIds.indexOf(_id) !== -1;
+                    return (
+                      <TableRow
+                        hover
+                        key={_id}
+                        tabIndex={-1}
+                        role="checkbox"
+                        selected={selectedPartnerType}
                       >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              )}
+                        <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
 
-              {partnerTypesList?.partnerTypes <= 0 ? (
-                <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <Typography variant="h6" paragraph>
-                          No Partner Type yet!
-                        </Typography>
+                        <TableCell align="left">
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            spacing={2}
+                            sx={{ cursor: 'pointer' }}
+                            onClick={() => handleEditClick(_id)}
+                          >
+                            {title}
+                          </Stack>
+                        </TableCell>
+                        <TableCell align="left">{head_partner_type?.title || '---'}</TableCell>
+                        <TableCell align="left">{country?.name}</TableCell>
+                        <TableCell align="left">{priority}</TableCell>
+                        {/* <TableCell align="left">{description}</TableCell> */}
 
-                        <Typography variant="body2">
-                          No results found &nbsp;
-                          <br /> Try checking for typos or using complete words.
-                        </Typography>
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              ) : (
-                <>
-                  <ListHead
-                    order={sortDirection}
-                    orderBy={sortBy}
-                    headLabel={TABLE_HEAD}
-                    rowCount={total}
-                    onRequestSort={handleRequestSort}
-                    numSelected={selectedPartnerTypeIds.length}
-                    onSelectAllClick={handleSelectAllClick}
-                    // isCheckBox
-                  />
-                  <TableBody>
-                    {partnerTypesList?.partnerTypes?.map((item, key) => {
-                      const {
-                        _id,
-                        title,
-
-                        head_partner_type,
-                        priority,
-                        country,
-                        createdAt,
-                      } = item;
-                      const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
-                      return (
-                        <TableRow
-                          hover
-                          key={_id}
-                          tabIndex={-1}
-                          role="checkbox"
-                          selected={selectedEnquiry}
-                        >
-                          <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
-
-                          <TableCell align="left">
-                            <Stack
-                              direction="row"
-                              alignItems="center"
-                              spacing={2}
-                              sx={{ cursor: 'pointer' }}
-                              onClick={() => handleEditClick(_id)}
-                            >
-                              {title}
-                            </Stack>
-                          </TableCell>
-                          <TableCell align="left">{head_partner_type?.title}</TableCell>
-                          <TableCell align="left">{country?.name}</TableCell>
-                          <TableCell align="left">{priority}</TableCell>
-                          {/* <TableCell align="left">{description}</TableCell> */}
-
-                          {/* <TableCell align="left" sx={{ textDecoration: 'none' }}>
+                        {/* <TableCell align="left" sx={{ textDecoration: 'none' }}>
                             <Label color={hanldeStatusColors(status)}>{status}</Label>
                           </TableCell> */}
 
-                          <TableCell align="right">
-                            <Stack direction="row" alignItems="center" justifyContent="end">
-                              <IconButton
-                                size="large"
-                                color="inherit"
-                                onClick={() => handleEditClick(item)}
-                              >
-                                <Iconify icon="eva:edit-fill" />
-                              </IconButton>
-                              <IconButton
-                                size="large"
-                                color="error"
-                                onClick={() => handleDeleteClick(item)}
-                              >
-                                <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
-                            </Stack>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                        <TableCell align="right">
+                          <Stack direction="row" alignItems="center" justifyContent="end">
+                            <IconButton
+                              size="large"
+                              color="inherit"
+                              onClick={() => handleEditClick(item)}
+                            >
+                              <Iconify icon="eva:edit-fill" />
+                            </IconButton>
+                            <IconButton
+                              size="large"
+                              color="error"
+                              onClick={() => handleDeleteClick(item)}
+                            >
+                              <Iconify icon="eva:trash-2-outline" />
+                            </IconButton>
+                          </Stack>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
-                </>
-              )}
-            </Table>
-          </TableContainer>
-        </Scrollbar>
+                    );
+                  })}
+                  {emptyRows > 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} />
+                    </TableRow>
+                  )}
+                </TableBody>
+              </>
+            )}
+          </Table>
+        </TableContainer>
 
-        {total > 0 && (
-          <TablePagination
-            rowsPerPageOptions={[1, 5, 10, 25]}
-            component="div"
-            count={total}
-            rowsPerPage={limit}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
-        )}
+        <TablePaginationCustom
+          rowsPerPageOptions={[1, 5, 10, 25]}
+          count={total}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          identifier={identifier}
+        />
       </Card>
     </>
   );
