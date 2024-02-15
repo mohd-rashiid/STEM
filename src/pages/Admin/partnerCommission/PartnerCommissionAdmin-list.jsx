@@ -55,7 +55,7 @@ export default function PartnerCommissionAdmin() {
   // const { role } = useGetRoles();
 
   const { loading, partnerCommissionList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerCommission.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
   // console.log(partnerCommissionList);
@@ -161,7 +161,7 @@ export default function PartnerCommissionAdmin() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -255,7 +255,7 @@ export default function PartnerCommissionAdmin() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>

@@ -56,7 +56,7 @@ export default function EarningListView() {
   const { role } = useGetRoles();
 
   const { loading, schoolList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.earning.loading,
     earningList: state.earning.earning,
 
     schoolList: state.school.school,
@@ -178,7 +178,7 @@ export default function EarningListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -263,7 +263,7 @@ export default function EarningListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -315,12 +315,12 @@ export default function EarningListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

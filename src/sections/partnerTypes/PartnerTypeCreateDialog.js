@@ -23,7 +23,6 @@ import {
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCountry } from 'src/server/api/country';
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import {
   createPartnerType,
   getAllPartnerType,
@@ -46,14 +45,13 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   const handleClose = () => {
     setOpen(false);
     setOpenPartnerTypeId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
 
   const { loading, error, partnerTypesList, countryList, partnerDetails } = useSelector(
     (state) => ({
-      loading: state.enquiry.loading,
-      error: state.enquiry.error,
+      loading: state.partnerType.loading,
+      error: state.partnerType.error,
       countryList: state.country.country,
       partnerTypesList: state.partnerType.partnerType,
       partnerDetails: state.partner.profile,
@@ -124,7 +122,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
   } = useForm({
     defaultValues: initial,
@@ -255,7 +253,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 >
                   <Autocomplete
                     id="partner-select-demo"
-                    sx={{ width: '100%' }}
+                    sx={{ width: '100%', mb: 1 }}
                     options={optionCountry}
                     autoHighlight
                     getOptionLabel={(option) => option.label}
@@ -273,6 +271,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                         {...params}
                         label="Country"
                         // name="head_partner_type"
+                        required
                         onChange={(e) => setSearchCountryText(e.target.value)}
                         inputProps={{
                           ...params.inputProps,
@@ -309,6 +308,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                       {...params}
                       label=" Head Partner Type"
                       // name="head_partner_type"
+                      required
                       onChange={(e) => setSearchPartnerTypeText(e.target.value)}
                       inputProps={{
                         ...params.inputProps,
@@ -319,16 +319,17 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                 />
               </Stack>
 
-              <Stack spacing={2} direction="row" sx={{ mt: 2 }}>
+              <Stack spacing={2} direction="row" sx={{ mt: 1 }}>
                 <TextField
                   name="title"
                   label="Title"
                   {...register('title', {
                     required: {
-                      value: false,
+                      value: true,
                       message: 'title is required',
                     },
                   })}
+                  required
                   sx={{
                     width: '100%',
                   }}
@@ -401,7 +402,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   type="submit"
                   variant="contained"
                   color="warning"
-                  loading={loading}
+                  loading={isSubmitting || loading}
                   autoFocus
                 >
                   {isUpdate?._id ? 'Update ' : 'Create '}

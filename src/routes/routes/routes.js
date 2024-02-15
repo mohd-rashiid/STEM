@@ -391,7 +391,6 @@ const adminRoutes = [
     path: 'school',
     element: <SchoolPage />,
   },
-  // { path: 'oldSchool', element: <SchoolOldPage /> },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 

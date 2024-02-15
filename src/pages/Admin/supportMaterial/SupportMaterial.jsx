@@ -53,12 +53,12 @@ export default function SupportMaterial() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  console.log(table);
-  const [selectedSchool, setSelectedSchool] = useState('');
+
+  const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const { role } = useGetRoles();
   const { loading, supportMaterialList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.supportMaterial.loading,
     supportMaterialList: state.supportMaterial.supportMaterial,
   }));
   console.log(role, theme);
@@ -96,8 +96,9 @@ export default function SupportMaterial() {
     // { id: 'createDate', label: 'Joined On' },
 
     { id: 'title', label: 'Title' },
-    { id: 'description', label: 'Description' },
     { id: 'lab_model', label: 'Lab Model' },
+    { id: 'description', label: 'Description' },
+    { id: 'material', label: 'Material' },
     { id: '' },
   ];
 
@@ -108,10 +109,8 @@ export default function SupportMaterial() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-
       limit: storedRowsPerPage || table.rowsPerPage,
-
-      school: selectedSchool?.value,
+      lab_model: selectedLabModel?.value,
       dispatch,
     };
     dispatch(getAllSupportMaterial(credentials));
@@ -120,7 +119,7 @@ export default function SupportMaterial() {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool?.value,
+    selectedLabModel?.value,
     storedRowsPerPage,
   ]);
 
@@ -144,7 +143,7 @@ export default function SupportMaterial() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -170,12 +169,12 @@ export default function SupportMaterial() {
       case 'Status':
         break;
 
-      case 'Country':
-        setSelectedSchool();
+      case 'Lab Model':
+        setSelectedLabModel();
         break;
 
       case 'Reset':
-        setSelectedSchool();
+        setSelectedLabModel();
 
         break;
 
@@ -183,6 +182,9 @@ export default function SupportMaterial() {
         break;
     }
   };
+
+
+
   return (
     <>
       {openCreateSupportMaterialDialog && (
@@ -245,18 +247,17 @@ export default function SupportMaterial() {
           </Tabs> */}
 
           <SupportMaterialTableToolbar
-            // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             isSearchAvailable
-            setSelectedSchool={setSelectedSchool}
+            setSelectedLabModel={setSelectedLabModel}
           />
 
-          {!table?.dense && selectedSchool?.label && (
+          {!table?.dense && selectedLabModel?.label && (
             <SupportMaterialFiltersResult
               filters={[
                 {
-                  title: 'School',
-                  value: selectedSchool?.label,
+                  title: 'Lab Model',
+                  value: selectedLabModel?.label,
                 },
               ]}
               onFilters={handleFilters}
@@ -315,12 +316,12 @@ export default function SupportMaterial() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

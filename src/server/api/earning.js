@@ -9,8 +9,8 @@ export const getAllEarning = createAsyncThunk(
     try {
       const response = await get(
         `/earning/admin/all?page=${page || 1}&limit=${limit || 5}&sort=${sort && sort}&dateFrom=${
-          date.from
-        }&dateTo=${date.to}&partner_type=${partner_type || ''}&partner=${partner || ''}`
+          date?.from || ''
+        }&dateTo=${date?.to || ''}&partner_type=${partner_type || ''}&partner=${partner || ''}`
       );
       // console.log(response);
       if (response) {
@@ -31,7 +31,7 @@ export const getSinglePartnerEarning = createAsyncThunk(
       const response = await get(
         `/earning/country-head/all/${partner}?page=${page || 1}&limit=${limit || 5}&sort=${
           sort && sort
-        }&dateFrom=${date.from}&dateTo=${date.to}`
+        }&dateFrom=${date.from || ''}&dateTo=${date.to || ''}`
       );
       // console.log(response);
       if (response) {

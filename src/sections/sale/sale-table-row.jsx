@@ -40,6 +40,7 @@ export default function SaleTableRow({
   index,
   page,
   rowsPerPage,
+  minimal
 }) {
   const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
   // const navigate = useNavigate();
@@ -147,19 +148,16 @@ export default function SaleTableRow({
             </TableCell>
           )}
 
-          <TableCell align="center" sx={{ textTransform: 'capitalize' }}>
+          <TableCell align={minimal ? 'left' : "center"} sx={{ textTransform: 'capitalize' }}>
             {type}
           </TableCell>
 
           <TableCell>
-            {/* <ListItemText
-              primary={`₹ ${total_price}`}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            /> */}
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               ₹ {total_price}
             </Typography>
           </TableCell>
+
           <TableCell>
             <Label
               variant="soft"
@@ -173,13 +171,15 @@ export default function SaleTableRow({
               {status}
             </Label>
           </TableCell>
-          {role === 'super_admin' && (
+
+          {role === 'super_admin' && !minimal && (
             <TableCell align="left">
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner?.name}
+                {partner?.name || '−−−'}
               </Typography>
             </TableCell>
           )}
+
           {partnerType === 'country_head' && (
             <TableCell>
               <Iconify
@@ -189,6 +189,7 @@ export default function SaleTableRow({
               />
             </TableCell>
           )}
+
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
               <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
@@ -196,6 +197,7 @@ export default function SaleTableRow({
               </IconButton>
             </TableCell>
           )}
+
         </TableRow>
       )}
 
@@ -207,10 +209,7 @@ export default function SaleTableRow({
       >
         <MenuItem
           onClick={() => handleEditClick(row)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
+
         >
           <Iconify icon="solar:eye-bold" />
           View
@@ -269,4 +268,5 @@ SaleTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  minimal: PropTypes.any,
 };

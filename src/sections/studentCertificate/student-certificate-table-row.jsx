@@ -20,7 +20,6 @@ import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteExam } from 'src/server/api/exam';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -41,7 +40,7 @@ export default function StudentCertificateTableRow({
   page,
   rowsPerPage,
 }) {
-  const { certificate_number, createdAt, student, email, _id } = row;
+  const { certificate_number, createdAt, student, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();

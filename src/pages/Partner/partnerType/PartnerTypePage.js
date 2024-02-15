@@ -44,7 +44,7 @@ export default function PartnerTypePartnerView() {
   const dispatch = useDispatch();
 
   const { loading, partnerTypesList, ExcelData } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
   }));
@@ -171,7 +171,7 @@ export default function PartnerTypePartnerView() {
 
   const excelDownloadProducts = map(ExcelData?.partnerTypes, (item, key) => ({
     ...item,
-    _id: item._id,
+    // _id: item._id,
     title: item.title,
     priority: item?.priority,
     description: item.description,
@@ -244,8 +244,6 @@ export default function PartnerTypePartnerView() {
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            // setType={setEnquiryType}
-            // type={enquiryType}
             // handleDelete={}
             heading={{
               title: 'Partner Type list',
@@ -308,15 +306,9 @@ export default function PartnerTypePartnerView() {
                 <TableBody>
                   {partnerTypesList?.partnerTypes?.map((item, key) => {
                     const { _id, title, head_partner_type, priority } = item;
-                    const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
+                    const selected = selectedPartnerTypeIds.indexOf(_id) !== -1;
                     return (
-                      <TableRow
-                        hover
-                        key={_id}
-                        tabIndex={-1}
-                        role="checkbox"
-                        selected={selectedEnquiry}
-                      >
+                      <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selected}>
                         {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell> */}
 
                         <TableCell align="left">

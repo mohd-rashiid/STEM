@@ -19,7 +19,7 @@ export default function CourseSingleView() {
   const params = useParams();
   const dispatch = useDispatch();
   const { ExamDetails } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.exam.loading,
     ExamDetails: state.exam.examDetails,
   }));
   console.log(params.id);

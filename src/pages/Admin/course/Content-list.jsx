@@ -60,8 +60,7 @@ export default function Content() {
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
   const { loading, contents } = useSelector((state) => ({
-    loading: state.enquiry.loading,
-
+    loading: state.content.loading,
     contents: state.content.contents,
   }));
   console.log(contents);
@@ -176,7 +175,7 @@ export default function Content() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -339,12 +338,12 @@ export default function Content() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

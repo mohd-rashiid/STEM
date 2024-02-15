@@ -66,7 +66,7 @@ export default function StudentExamList({ studentId }) {
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
   const { loading, studentExams } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.studentExam.loading,
     studentExams: state.studentExam.studentExams,
   }));
 
@@ -180,7 +180,7 @@ export default function StudentExamList({ studentId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -283,7 +283,7 @@ export default function StudentExamList({ studentId }) {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
-            // isSearchAvailable
+          // isSearchAvailable
           />
           {!table?.dense &&
             (selectedStudent?.label ||
@@ -361,12 +361,12 @@ export default function StudentExamList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

@@ -49,6 +49,8 @@ const TABLE_HEAD = [
   { id: 'createDate', label: 'Date' },
   { id: 'sale_type', label: 'Sale Value' },
   { id: 'commission', label: 'Commission ' },
+  { id: 'partner', label: 'Partner' },
+  { id: 'partner_type', label: 'Partner Type' },
   // { id: 'total_price', label: 'Total price', align: 'center' },
   { id: 'status', label: 'Status' },
 ];
@@ -67,13 +69,15 @@ export default function EarningListView({ minimal, partnerId }) {
   const confirm = useBoolean();
 
   const { loading, earningList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.earning.loading,
     earningList: state.earning.earning,
   }));
   const identifier = 'admin-earning';
-  console.log(identifier);
+
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
+  const [selectedPartner, setSelectedPartner] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
@@ -84,6 +88,8 @@ export default function EarningListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
 
+  console.log(sortDate);
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -91,7 +97,8 @@ export default function EarningListView({ minimal, partnerId }) {
       date: sortDate,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner: partnerId,
+      partner: selectedPartner?.value || partnerId,
+      partnerType: selectedPartnerType?.value,
       dispatch,
     };
     if (partnerType === 'country_head' && partnerId) {
@@ -99,17 +106,7 @@ export default function EarningListView({ minimal, partnerId }) {
     } else {
       dispatch(getAllEarning(credentials));
     }
-  }, [
-    dispatch,
-    partnerId,
-    partnerType,
-    searchText,
-    sort,
-    sortDate,
-    storedRowsPerPage,
-    table.page,
-    table.rowsPerPage,
-  ]);
+  }, [dispatch, partnerId, partnerType, searchText, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate, storedRowsPerPage, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
@@ -266,8 +263,10 @@ export default function EarningListView({ minimal, partnerId }) {
             isSearchAvailable
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+            dateFilter={{ state: sortDate, setState: setSortDate }}
+            setSelectedPartnerType={setSelectedPartnerType}
+            setSelectedPartner={setSelectedPartner}
+          // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -340,12 +339,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

@@ -717,21 +717,23 @@ export default function CreatePartnerDialog({ open, setOpen }) {
                       type="number"
                     />
 
-                    {/* <TextField
-                      name="country"
-                      required
-                      label="Country"
-                      error={!!errors.country}
-                      helperText={errors?.country?.message}
-                      sx={{ width: '100%' }}
-                      size="small"
-                      value={partnerDetails?.country?.name}
-                      type="text"
-                      disabled
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
-                    /> */}
+                    {partnerDetails?.country?.name && (
+                      <TextField
+                        name="country"
+                        required
+                        label="Country"
+                        error={!!errors.country}
+                        helperText={errors?.country?.message}
+                        sx={{ width: '100%' }}
+                        size="small"
+                        value={partnerDetails?.country?.name}
+                        type="text"
+                        disabled
+                        InputLabelProps={{
+                          shrink: true,
+                        }}
+                      />
+                    )}
                   </Stack>
                   <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                     <Autocomplete

@@ -36,20 +36,16 @@ export const createSupportMaterial = createAsyncThunk(
     }
   }
 );
- 
+
 export const getAllSupportMaterial = createAsyncThunk(
   'support-material/list',
-  async ({ page, search, limit, labModelId, school, dispatch }) => {
+  async ({ page, search, limit, labModelId, lab_model, dispatch }) => {
     try {
       const URL = `/support-material/admin/all/${labModelId || ''}?page=${page || 1}&search=${
         search || ''
-      }&limit=${limit || 10}`;
+      }&limit=${limit || 10}&lab_model=${lab_model || ''}`;
 
-      const URL_ALL = `/support-material/admin/all/?page=${page || 1}&search=${
-        search || ''
-      }&limit=${limit || 10}&school=${school || ''}`;
-
-      const response = await get(labModelId ? URL : URL_ALL);
+      const response = await get(URL);
       // console.log(response);
       if (response) {
         return response;

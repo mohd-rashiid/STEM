@@ -14,7 +14,6 @@ import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -35,7 +34,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const handleClose = () => {
     setOpen(false);
     setOpenSchoolId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
 

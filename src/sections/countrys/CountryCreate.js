@@ -20,7 +20,6 @@ import {
 
 // components
 import { colors } from 'src/theme/colors';
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createCountry, updateCountryDetails } from 'src/server/api/country';
 
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
@@ -39,7 +38,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   const handleClose = () => {
     setOpen(false);
     setOpenCountryId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
 

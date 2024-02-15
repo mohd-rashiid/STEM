@@ -27,7 +27,6 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCoursesList } from 'src/server/api/courses';
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createExam, updateExamDetails } from 'src/server/api/exam';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -48,7 +47,6 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   const handleClose = () => {
     setOpen(false);
     setOpenExamId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
   const [selectedCourse, setSelectedCourse] = useState('');

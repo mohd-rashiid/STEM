@@ -60,7 +60,7 @@ export default function Exams() {
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
   const { loading, examList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.exam.loading,
     examList: state.exam.exams,
   }));
 
@@ -176,7 +176,7 @@ export default function Exams() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -367,12 +367,12 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

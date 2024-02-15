@@ -52,7 +52,7 @@ export default function PartnerType() {
   const dispatch = useDispatch();
 
   const { loading, partnerTypesList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
   }));
 
@@ -178,8 +178,6 @@ export default function PartnerType() {
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            // setType={setEnquiryType}
-            // type={enquiryType}
             // handleDelete={}
             heading={{
               title: 'Partner Type list',
@@ -242,23 +240,15 @@ export default function PartnerType() {
                 />
                 <TableBody>
                   {partnerTypesList?.partnerTypes?.map((item, key) => {
-                    const {
-                      _id,
-                      title,
-
-                      head_partner_type,
-                      priority,
-                      country,
-                      createdAt,
-                    } = item;
-                    const selectedEnquiry = selectedPartnerTypeIds.indexOf(_id) !== -1;
+                    const { _id, title, head_partner_type, priority, country, createdAt } = item;
+                    const selectedPartnerType = selectedPartnerTypeIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
                         hover
                         key={_id}
                         tabIndex={-1}
                         role="checkbox"
-                        selected={selectedEnquiry}
+                        selected={selectedPartnerType}
                       >
                         <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
 
@@ -273,7 +263,7 @@ export default function PartnerType() {
                             {title}
                           </Stack>
                         </TableCell>
-                        <TableCell align="left">{head_partner_type?.title}</TableCell>
+                        <TableCell align="left">{head_partner_type?.title || '---'}</TableCell>
                         <TableCell align="left">{country?.name}</TableCell>
                         <TableCell align="left">{priority}</TableCell>
                         {/* <TableCell align="left">{description}</TableCell> */}

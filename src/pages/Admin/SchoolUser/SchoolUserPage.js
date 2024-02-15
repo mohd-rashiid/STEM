@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import {
+  Box,
   Card,
   Table,
   Stack,
@@ -12,19 +13,22 @@ import {
   TableRow,
   TableBody,
   TableCell,
+  TextField,
   Typography,
   IconButton,
+  Autocomplete,
   TableContainer,
   // TablePagination,
   CircularProgress,
 } from '@mui/material';
 
+// import Label from 'src/components/label/Label';
+import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { deleteSchoolUser, getAllSchoolUser } from 'src/server/api/schoolUser';
 
 // components
 import Iconify from 'src/components/iconify';
-// import Label from 'src/components/label/Label';
 // import Scrollbar from 'src/components/scrollbar';
 import { TablePaginationCustom } from 'src/components/table';
 
@@ -52,20 +56,16 @@ const TABLE_HEAD = [
 export default function SchoolUser() {
   const dispatch = useDispatch();
 
-  const { loading, schoolUserList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+  const { loading, schoolUserList, schoolList } = useSelector((state) => ({
+    loading: state.schoolUser.loading,
     schoolUserList: state.schoolUser.schoolUser,
+    schoolList: state.school.school,
   }));
-  console.log(schoolUserList);
-  const [enquiryType, setEnquiryType] = useState({
+
+  const [schoolUserType, setSchoolUserType] = useState({
     tab: 0,
     label: 'courses',
   });
-
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
 
   const [openSchoolUserId, setOpenSchoolUserId] = useState({});
 
@@ -75,22 +75,27 @@ export default function SchoolUser() {
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
 
-  const [selectedCountryIds, setSelectedEnquiryIds] = useState([]);
+  const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState('');
   const total = schoolUserList?.total;
   const identifier = 'admin-schoolUser';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
+  const [selectedSchool, setSelectedSchool] = useState('');
+  const [schoolSearchText, setSchoolSearchText] = useState('');
+
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
       limit: storedRowsPerPage || limit,
+      school: selectedSchool?.value,
     };
     dispatch(getAllSchoolUser(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedSchool?.value]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
@@ -104,10 +109,10 @@ export default function SchoolUser() {
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
       const newSelectedIds = schoolUserList?.list?.map((n) => n._id);
-      setSelectedEnquiryIds(newSelectedIds);
+      setSelectedCountryIds(newSelectedIds);
       return;
     }
-    setSelectedEnquiryIds([]);
+    setSelectedCountryIds([]);
   };
 
   const handleChangePage = (event, newPage) => {
@@ -147,6 +152,32 @@ export default function SchoolUser() {
     setOpenCreateSchoolUserDialog(true);
   };
 
+  // school
+  const handleEntersSchool = (textEntered) => {
+    setSchoolSearchText(textEntered);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: '',
+      search: schoolSearchText,
+      dispatch,
+      limit: '',
+      sort: '',
+    };
+    dispatch(getAllSchool(credentials));
+  }, [dispatch, schoolSearchText]);
+
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedSchool(newValue || '');
+  };
+  const optionSchool = [
+    { label: 'All', value: '' },
+    ...(schoolList?.schools || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
   return (
     <>
       <MetaHelmet title="Country" />
@@ -180,21 +211,57 @@ export default function SchoolUser() {
           New School User
         </Button>
       </Stack>
+
       <Card sx={{ padding: 3 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
           <ListToolbar
             numSelected={selectedCountryIds.length}
             filterName={searchText}
             onFilterName={handleFilterByName}
-            setType={setEnquiryType}
-            type={enquiryType}
-            // handleDelete={}
+            setType={setSchoolUserType}
+            type={schoolUserType}
             heading={{
               title: 'School User list',
               subTitle: `Total ${schoolUserList?.total} School User`,
             }}
             children=""
           />
+          <Stack direction="row" sx={{ flexDirection: 'column', marginBottom: 3.5 }}>
+            <Autocomplete
+              id="school-select-demo"
+              options={optionSchool}
+              autoHighlight
+              sx={{ width: 300 }}
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              defaultValue={
+                selectedSchool?.value
+                  ? selectedSchool
+                  : {
+                      label: 'select school...',
+                      value: '',
+                    }
+              }
+              onChange={handlePartnerAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="School"
+                  onChange={handleEntersSchool}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
         </Stack>
 
         <TableContainer sx={{ minWidth: 800 }}>

@@ -1,11 +1,11 @@
 import moment from 'moment';
-import ReactSelect from 'react-select';
-import { useState, useEffect } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import {
   Card,
+  Chip,
   Table,
   Stack,
   Paper,
@@ -20,7 +20,6 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
 
@@ -28,6 +27,7 @@ import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
 import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
 
+import TextMaxLine from 'src/components/text-max-line';
 import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
@@ -44,7 +44,8 @@ const TABLE_HEAD = [
   // { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
   { _id: 'description', label: 'Description ', alignRight: false },
-  { _id: 'lab_cost', label: 'Lab Cost', alignRight: false },
+  { _id: 'lab_cost', label: 'Cost', alignRight: false },
+  { _id: 'equipment_list', label: 'Equipment', alignRight: false },
   // { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
@@ -54,21 +55,22 @@ const TABLE_HEAD = [
 export default function LabModel() {
   const dispatch = useDispatch();
 
-  const { loading, labModelList, schoolList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+  const { loading, labModelList } = useSelector((state) => ({
+    loading: state.labModel.loading,
     labModelList: state.labModel.labModel,
     schoolList: state.school.school,
   }));
+
   console.log(labModelList);
-  const [enquiryType, setEnquiryType] = useState({
+
+  const [labModelType, setLabModelType] = useState({
     tab: 0,
     label: 'courses',
   });
 
   // school
-  const [school, setSchool] = useState('Search school ');
-  const [selectedSchoolId, setSelectedSchoolId] = useState();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [selectedSchool, setSelectedSchool] = useState();
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
 
   const [openLabModelId, setOpenLabModelId] = useState({});
 
@@ -78,7 +80,7 @@ export default function LabModel() {
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
 
-  const [selectedCountryIds, setSelectedEnquiryIds] = useState([]);
+  const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState('');
@@ -91,14 +93,16 @@ export default function LabModel() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit:storedRowsPerPage || limit,
-      school: selectedSchoolId,
+      limit: storedRowsPerPage || limit,
+      // school: selectedSchool?.value,
     };
     dispatch(getAllLabModel(credentials));
-  }, [dispatch, page, limit, selectedSchoolId, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
+
   console.log(limit);
   const handleRequestSort = (event, property) => {
     const isAsc = sortBy === property && sortDirection === 'asc';
@@ -109,10 +113,10 @@ export default function LabModel() {
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
       const newSelectedIds = labModelList?.list?.map((n) => n._id);
-      setSelectedEnquiryIds(newSelectedIds);
+      setSelectedCountryIds(newSelectedIds);
       return;
     }
-    setSelectedEnquiryIds([]);
+    setSelectedCountryIds([]);
   };
 
   const handleChangePage = (event, newPage) => {
@@ -152,35 +156,33 @@ export default function LabModel() {
     setOpenCreateLabModelDialog(true);
   };
 
-  // console.log(openLabModelId)
-  function handlerFinalValueSchool(event) {
-    setSchool(event.label);
-    setSelectedSchoolId(event.value);
-  }
+  // school
+  // const handleAutocompleteChangeCountry = (e, newValue) => {
+  //   setSelectedSchool(newValue || '');
+  // };
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    {
-      options: (schoolList?.schools || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleEntersSchool = (textEntered) => {
-    setSchoolSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: schoolSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+  // const handleEntersSchool = (textEntered) => {
+  //   setSchoolSearchText(textEntered);
+  // };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: '',
+  //     search: schoolSearchText,
+  //     dispatch,
+  //     limit: '',
+  //     sort: '',
+  //   };
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, schoolSearchText]);
+
   return (
     <>
       <MetaHelmet title="Lab-model" />
@@ -215,49 +217,51 @@ export default function LabModel() {
         </Button>
       </Stack>
       <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
-          <ListToolbar
-            numSelected={selectedCountryIds.length}
-            filterName={searchText}
-            onFilterName={handleFilterByName}
-            setType={setEnquiryType}
-            type={enquiryType}
-            // handleDelete={}
-            heading={{
-              title: 'Lab Model list',
-              subTitle: `Total ${labModelList?.total} Lab Model`,
-            }}
-            children=""
-          />
-          <Stack>
-            <Typography
-              gutterBottom
-              sx={{ fontSize: '12px', paddingBottom: '4px', paddingTop: '.25rem' }}
-            >
-              Select School
-            </Typography>
-            <ReactSelect
-              onInputChange={handleEntersSchool}
-              placeholder={school}
-              value={school}
-              options={optionSchool}
-              classNamePrefix="select2-selection"
-              onChange={(e) => handlerFinalValueSchool(e)}
-              type="text"
-              isLoading={loading}
-              menuPortalTarget={document.body}
-              styles={{
-                container: (base) => ({ ...base, width: '300px' }),
-                valueContainer: (base) => ({ ...base, width: '100%' }),
-                menuPortal: (base) => ({
-                  ...base,
-                  // Set the width to 100%
-                  borderRadius: '4px',
-                  zIndex: 9999,
-                }),
+        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+          <Stack sx={{ marginTop: -1.2 }}>
+            <ListToolbar
+              numSelected={selectedCountryIds.length}
+              filterName={searchText}
+              onFilterName={handleFilterByName}
+              setType={setLabModelType}
+              type={labModelType}
+              // handleDelete={}
+              heading={{
+                title: 'Lab Model list',
+                subTitle: `Total ${labModelList?.total} Lab Model`,
               }}
+              children=""
             />
           </Stack>
+
+          {/* <Stack>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: 300 }}
+              options={optionSchool}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeCountry}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="School"
+                  onChange={handleEntersSchool}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack> */}
         </Stack>
         {/* <Stack>
         
@@ -340,12 +344,14 @@ export default function LabModel() {
                         <TableCell
                           align="left"
                           style={{
-                            maxWidth: '100px',
-                            whiteSpace: 'normal',
-                            wordWrap: 'break-word',
+                            maxWidth: '300px',
+                            // whiteSpace: 'normal',
+                            // wordWrap: 'break-word',
                           }}
                         >
-                          {description}
+                          <TextMaxLine variant="caption" line={3}>
+                            {description}
+                          </TextMaxLine>
                         </TableCell>
 
                         <TableCell align="left">
@@ -353,13 +359,27 @@ export default function LabModel() {
                             direction="row"
                             alignItems="center"
                             spacing={2}
-                            sx={{ cursor: 'pointer' }}
+                            sx={{ cursor: 'pointer', whiteSpace: 'nowrap' }}
                             // onClick={() => handleEditClick(_id)}
                           >
-                            {lab_cost}
+                            ₹ {lab_cost}
                           </Stack>
                         </TableCell>
-                        {/* <TableCell align="left">{currency_symbol}</TableCell> */}
+
+                        <TableCell align="left">
+                          {item?.equipment_list?.map((eq, index) => (
+                            <Fragment key={index}>
+                              <Chip
+                                label={eq?.name}
+                                variant="outlined"
+                                color="warning"
+                                size="small"
+                                sx={{ mb: 1 }}
+                              />
+                              &nbsp;&nbsp;
+                            </Fragment>
+                          ))}
+                        </TableCell>
 
                         <TableCell align="right">
                           <Stack direction="row" alignItems="center" justifyContent="end">

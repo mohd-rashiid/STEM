@@ -15,7 +15,6 @@ import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -36,7 +35,6 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   const handleClose = () => {
     setOpen(false);
     setOpenContentId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
   // partner type

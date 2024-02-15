@@ -59,7 +59,7 @@ export default function StudentCertificateList({ studentId }) {
   const [selectedStudentExam, setSelectedStudentExam] = useState('');
   // const { role } = useGetRoles();
   const { loading, studentCertificates } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.lmsExamCertificate.loading,
     studentCertificates: state.lmsExamCertificate.certificates,
   }));
 
@@ -172,7 +172,7 @@ export default function StudentCertificateList({ studentId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -353,12 +353,12 @@ export default function StudentCertificateList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

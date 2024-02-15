@@ -28,7 +28,6 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
 import { getAllCountries } from 'src/server/api/country';
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import {
   createPartnerCommission,
@@ -57,7 +56,6 @@ export default function CreatePartnerCommissionDialog({
   const handleClose = () => {
     setOpen(false);
     setOpenCountryId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
   // const { enqueueSnackbar } = useSnackbar();
@@ -241,10 +239,9 @@ export default function CreatePartnerCommissionDialog({
   const {
     reset,
     handleSubmit,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
-  console.log(errors);
   const handleClear = () => {
     reset(defaultValues);
   };
@@ -270,7 +267,6 @@ export default function CreatePartnerCommissionDialog({
   const onSubmit = handleSubmit(async (data) => {
     const CreateCredentials = {
       state: {
-        // ...data,
         country: selectedCountry,
         partner_type: selectedPartnerType,
         type,
@@ -280,7 +276,6 @@ export default function CreatePartnerCommissionDialog({
       dispatch,
       handleClose,
       handleClear,
-      // openDialog,
     };
     const UpdateCredentials = {
       state: {
@@ -301,12 +296,8 @@ export default function CreatePartnerCommissionDialog({
     if (isUpdate?._id) {
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
     } else {
-      // console.log('Creating with:', CreateCredentials);
       dispatch(createPartnerCommission(CreateCredentials));
     }
-
-    handleClose();
-    handleClear();
   });
   // ...
 
@@ -426,6 +417,7 @@ export default function CreatePartnerCommissionDialog({
             <TextField
               {...params}
               label="Partner Type"
+              required
               onChange={handleTextFieldChangePartnerType}
               inputProps={{
                 ...params.inputProps,
@@ -440,6 +432,7 @@ export default function CreatePartnerCommissionDialog({
           name="direct_commission"
           label="Direct Commission"
           type="number"
+          required
           placeholder="Direct Commission"
         />
       </Stack>
@@ -447,6 +440,7 @@ export default function CreatePartnerCommissionDialog({
         <RHFTextField
           name="hierarchy_commission"
           type="number"
+          required
           placeholder="Hierarchy Commission"
           label="Hierarchy Commission"
         />
@@ -463,14 +457,19 @@ export default function CreatePartnerCommissionDialog({
           </Select>
         </FormControl>
       </Stack>
-      <Stack sx={{ marginBottom: '1rem' }}>
+      <Stack
+        sx={{ marginBottom: '1rem' }}
+        alignItems="center"
+        justifyContent="flex-end"
+        width="100%"
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', width: 'fit-content', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>

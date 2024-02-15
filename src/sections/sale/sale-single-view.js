@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
 
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
@@ -10,7 +9,6 @@ import { Box, Grid, Stack, Dialog, Typography, DialogTitle, DialogContent } from
 
 import noImage from 'src/assets/other/noImage.png';
 // components
-import { clearEnquiryError } from 'src/server/store/enquiry';
 
 import Label from 'src/components/label';
 import FormProvider from 'src/components/hook-form';
@@ -29,9 +27,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
   const handleClose = () => {
     setOpen(false);
     setSaleId({});
-    dispatch(clearEnquiryError());
   };
-  const dispatch = useDispatch();
 
   const renderSaleDetails = (
     <Stack spacing={3} sx={{}}>

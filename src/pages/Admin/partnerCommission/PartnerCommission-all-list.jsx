@@ -60,7 +60,7 @@ export default function PartneredCommission() {
 
   // const { role } = useGetRoles();
   const { loading, partnerCommissionList } = useSelector((state) => ({
-    loading: state.enquiry.loading,
+    loading: state.partnerCommission.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
   }));
   const identifier = 'admin-partnerCommission';
@@ -93,12 +93,12 @@ export default function PartneredCommission() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Joined On' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
     { id: 'type', label: 'Type ' },
+    { id: 'priority', label: 'Priority ' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -175,7 +175,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -369,12 +369,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

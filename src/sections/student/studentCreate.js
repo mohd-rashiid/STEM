@@ -11,7 +11,6 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 
-import { clearEnquiryError } from 'src/server/store/enquiry';
 import { createStudent, updateStudentDetails } from 'src/server/api/student';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -38,7 +37,6 @@ export default function CreateStudentDialog({
   const handleClose = () => {
     setOpen(false);
     setOpenStudentId({});
-    dispatch(clearEnquiryError());
   };
   const dispatch = useDispatch();
   // const { enqueueSnackbar } = useSnackbar();

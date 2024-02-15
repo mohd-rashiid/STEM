@@ -1,5 +1,4 @@
 import { debounce } from 'lodash';
-import ReactSelect from 'react-select';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
+  Box,
   Card,
   Chip,
   Table,
@@ -21,6 +21,7 @@ import {
   TextField,
   Typography,
   IconButton,
+  Autocomplete,
   TableContainer,
   CircularProgress,
 } from '@mui/material';
@@ -63,23 +64,21 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, partnersList, partnerTypesList, countryList } = useSelector((state) => ({
+  const { loading, partnersList, partnerType, countryList } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
+    partnerType: state.partnerType.partnerType,
   }));
 
   // country
-  const [countryName, setCountryName] = useState('Search ');
-  const [selectedCountryId, setSelectedCountryId] = useState();
+  const [selectedCountry, setSelectedCountry] = useState('');
   const [countrySearchText, setCountrySearchText] = useState('');
 
   const [saleItemType, setSaleItemType] = useState('');
 
   // partner type
-  const [partnerType, setPartnerType] = useState('Search ');
-  const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   const [staffType, setStaffType] = useState({
@@ -117,8 +116,8 @@ export default function PartnerPage() {
       dispatch,
       limit: storedRowsPerPage || limit,
       type: saleItemType,
-      partner_type: selectedPartnerTypeId,
-      country: selectedCountryId,
+      partner_type: selectedPartnerType?.value,
+      country: selectedCountry?.value,
     };
     dispatch(getAllPartner(credentials));
   }, [
@@ -127,23 +126,21 @@ export default function PartnerPage() {
     limit,
     searchText,
     saleItemType,
-    selectedPartnerTypeId,
-    selectedCountryId,
     storedRowsPerPage,
+    selectedCountry?.value,
+    selectedPartnerType?.value,
   ]);
 
-  function handlerFinalValueCountry(event) {
-    setCountryName(event.label);
-    setSelectedCountryId(event.value);
-  }
+  const handleAutocompleteChangeCountry = (newValue) => {
+    setSelectedCountry(newValue || '');
+  };
+
   const optionCountry = [
     { label: 'All', value: '' },
-    {
-      options: (countryList?.countries || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
   ];
 
   const handleEntersCountry = (textEntered) => {
@@ -154,29 +151,28 @@ export default function PartnerPage() {
       page: '',
       limit: '',
       search: countrySearchText,
-
       dispatch,
     };
     dispatch(getAllCountry(credentials));
   }, [countrySearchText, dispatch]);
+
   // partner type
-  function handlerFinalValuePartnerType(event) {
-    setPartnerType(event.label);
-    setSelectedPartnerTypeId(event.value);
-  }
   const optionPartnerType = [
     { label: 'All', value: '' },
-    {
-      options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersPartnerType = (textEntered) => {
-    setPartnerTypeSearchText(textEntered);
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
   };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+
   useEffect(() => {
     const credentials = {
       page: '',
@@ -187,13 +183,6 @@ export default function PartnerPage() {
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
-  // const handleOpenMenu = (event, _id, name) => {
-  //   setOpenStaffId({
-  //     _id,
-  //     name,
-  //   });
-  //   setOpen(event.currentTarget);
-  // };
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -298,111 +287,100 @@ export default function PartnerPage() {
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack>
-          <Stack
-            direction="row"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-around',
-              marginTop: '10px',
-            }}
-          >
-            <Stack>
-              <ListToolbar
-                numSelected={selectedStaffIds.length}
-                filterName={searchText}
-                onFilterName={handleFilterByName}
-                setType={setStaffType}
-                type={staffType}
-                heading={{
-                  title: 'Partner  list',
-                  subTitle: `Total ${partnersList?.total} Partner `,
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px', paddingTop: '.25rem' }}>
-                Select Country
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersCountry}
-                placeholder={countryName}
-                value={countryName}
-                options={optionCountry}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValueCountry(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ marginLeft: '3px', marginTop: '-4rem' }}>
-              <Typography gutterBottom sx={{ fontSize: '12px' }}>
-                Select Partner Type
-              </Typography>
-              <ReactSelect
-                onInputChange={handleEntersPartnerType}
-                placeholder={partnerType}
-                value={partnerType}
-                options={optionPartnerType}
-                classNamePrefix="select2-selection"
-                onChange={(e) => handlerFinalValuePartnerType(e)}
-                type="text"
-                isLoading={loading}
-                menuPortalTarget={document.body}
-                styles={{
-                  container: (base) => ({ ...base, width: '100%', minWidth: '200px' }),
-                  valueContainer: (base) => ({ ...base, width: '100%' }),
-                  menuPortal: (base) => ({
-                    ...base,
-                    // Set the width to 100%
-                    borderRadius: '4px',
-                    zIndex: 9999,
-                  }),
-                }}
-              />
-            </Stack>
-
-            <Stack sx={{ paddingRight: '3px', marginTop: '-2.4rem' }}>
+        <Stack
+          direction="row"
+          sx={{
+            display: 'flex',
+            alignItems: 'start',
+            justifyContent: 'space-around',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Box sx={{ mt: -1.2 }}>
+            <ListToolbar
+              numSelected={selectedStaffIds.length}
+              filterName={searchText}
+              onFilterName={handleFilterByName}
+              setType={setStaffType}
+              type={staffType}
+              heading={{
+                title: 'Partner  list',
+                subTitle: `Total ${partnersList?.total} Partner `,
+              }}
+            />
+          </Box>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: 200 }}
+            options={optionCountry}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
               <TextField
-                sx={{ width: 180 }}
-                id="outlined-select-verified"
-                // {...register('saleItemType', {
-                //   required: { value: false, message: 'saleItemType is required' },
-                // })}
-                select
-                fullWidth
-                label="Type"
-                size="small"
-                name="type"
-                value={saleItemType}
-                defaultValue={saleItemType || ''}
-                onChange={handleSaleItemTypeChange}
-                InputLabelProps={{
-                  shrink: true,
+                {...params}
+                label="Country"
+                onChange={handleEntersCountry}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
                 }}
-              >
-                {statusOptions.map((option) => (
-                  <MenuItem key={option.value} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </TextField>
-            </Stack>
-          </Stack>
+              />
+            )}
+          />
+
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 200 }}
+            options={optionPartnerType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handleTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+
+          <TextField
+            className="small-select"
+            sx={{ width: 200 }}
+            id="outlined-select-verified"
+            select
+            label="Type"
+            size="small"
+            name="type"
+            value={saleItemType}
+            defaultValue={saleItemType || ''}
+            onChange={handleSaleItemTypeChange}
+          >
+            {statusOptions.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </TextField>
         </Stack>
 
         <TableContainer sx={{ minWidth: 800 }}>
@@ -495,21 +473,11 @@ export default function PartnerPage() {
                           </Stack>
                         </TableCell>
                         <TableCell align="left">{phone}</TableCell>
-                        <TableCell align="left">{type}</TableCell>
-                        <TableCell align="left">
-                          {partner_type?.title ? (
-                            <Chip label={partner_type?.title} color="warning" size="small" />
-                          ) : (
-                            '---'
-                          )}
+                        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+                          <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
                         </TableCell>
-                        <TableCell align="left">
-                          {head_partner?.name ? (
-                            <Chip label={head_partner?.name} color="warning" size="small" />
-                          ) : (
-                            '---'
-                          )}
-                        </TableCell>
+                        <TableCell align="left">{partner_type?.title || '---'}</TableCell>
+                        <TableCell align="left">{head_partner?.name || '---'}</TableCell>
                         <TableCell align="left">{country?.name}</TableCell>
                         <TableCell align="right">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
