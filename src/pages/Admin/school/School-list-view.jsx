@@ -186,7 +186,7 @@ export default function EarningListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -259,13 +259,43 @@ export default function EarningListView() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateSchoolDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New School
-            </Button>
+
+            <Stack flexDirection="row" spacing={2} alignItems="center">
+              {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="School-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.schools.length})
+                  </CSVLink>
+                </Button>
+              )}
+              <Button
+                onClick={() => setOpenCreateSchoolDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New School
+              </Button>
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -273,35 +303,7 @@ export default function EarningListView() {
         />
 
         <Card>
-          <Stack flexDirection="row" justifyContent="flex-end" alignItems="center">
-            {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="School-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.schools.length})
-                </CSVLink>
-              </Button>
-            )}
-          </Stack>
           {/* <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
@@ -339,7 +341,7 @@ export default function EarningListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -391,12 +393,12 @@ export default function EarningListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

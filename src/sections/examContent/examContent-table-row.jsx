@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Chip, Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -41,7 +41,7 @@ export default function ExamContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { question, createdAt, answer, content_type, _id } = row;
+  const { question, createdAt, answer, content_type, _id, multi_options } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -100,8 +100,15 @@ export default function ExamContentTableRow({
 
           <TableCell>{question}</TableCell>
 
-          <TableCell>{content_type}</TableCell>
+          <TableCell>
+            <Chip label={content_type} variant="outlined" color="primary" />
+          </TableCell>
           <TableCell>{answer}</TableCell>
+          <TableCell>
+            {multi_options?.map((option, key) => (
+              <Chip key={key} sx={{ mr: 1, mb: 1 }} size='small' label={option} variant="outlined" color="info" />
+            ))}
+          </TableCell>
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />

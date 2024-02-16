@@ -209,12 +209,12 @@ export default function SchoolUser() {
   ];
 
   const excelDownloadData = map(ExcelData?.schoolusers, (item, key) => ({
-      ...item,
-      name: item?.name,
-      phone: item?.phone,
-      email: item?.email,
-      school: item.school?.name, // Format the equipment list
-    }));
+    ...item,
+    name: item?.name,
+    phone: item?.phone,
+    email: item?.email,
+    school: item.school?.name, // Format the equipment list
+  }));
   return (
     <>
       <MetaHelmet title="School User" />
@@ -239,18 +239,7 @@ export default function SchoolUser() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           School User
         </Typography>
-        <Button
-          onClick={() => setOpenCreateSchoolUserDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-          type="button"
-        >
-          New School User
-        </Button>
-      </Stack>
-
-      <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+        <Stack spacing={2} flexDirection="row" alignItems="center">
           {ExcelData && ExcelData?.schoolusers && ExcelData?.schoolusers?.length > 0 && (
             <Button
               sx={{
@@ -278,19 +267,34 @@ export default function SchoolUser() {
               </CSVLink>
             </Button>
           )}
-          <ListToolbar
-            numSelected={selectedCountryIds.length}
-            filterName={searchText}
-            onFilterName={handleFilterByName}
-            setType={setSchoolUserType}
-            type={schoolUserType}
-            heading={{
-              title: 'School User list',
-              subTitle: `Total ${schoolUserList?.total} School User`,
-            }}
-            children=""
-          />
-          <Stack direction="row" sx={{ flexDirection: 'column', marginBottom: 3.5 }}>
+          <Button
+            onClick={() => setOpenCreateSchoolUserDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+            type="button"
+          >
+            New School User
+          </Button>
+        </Stack>
+      </Stack>
+
+      <Card sx={{ padding: 3 }}>
+        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+          <Box sx={{ marginTop: -1.3 }}>
+            <ListToolbar
+              numSelected={selectedCountryIds.length}
+              filterName={searchText}
+              onFilterName={handleFilterByName}
+              setType={setSchoolUserType}
+              type={schoolUserType}
+              heading={{
+                title: 'School User list',
+                subTitle: `Total ${schoolUserList?.total} School User`,
+              }}
+              children=""
+            />
+          </Box>
+          <Stack direction="row" sx={{ flexDirection: 'column' }}>
             <Autocomplete
               id="school-select-demo"
               options={optionSchool}

@@ -197,17 +197,7 @@ export default function PartnerType() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Partner Type
         </Typography>
-        <Button
-          onClick={() => setOpenCreatePartnerTypeDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-          type="button"
-        >
-          New Partner Type
-        </Button>
-      </Stack>
-      <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+        <Stack flexDirection="row" alignItems="center" spacing={2}>
           {ExcelData && ExcelData?.partnerTypes && ExcelData?.partnerTypes?.length > 0 && (
             <Button
               sx={{
@@ -235,7 +225,18 @@ export default function PartnerType() {
               </CSVLink>
             </Button>
           )}
-
+          <Button
+            onClick={() => setOpenCreatePartnerTypeDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+            type="button"
+          >
+            New Partner Type
+          </Button>
+        </Stack>
+      </Stack>
+      <Card sx={{ padding: 3 }}>
+        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
           <ListToolbar
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}

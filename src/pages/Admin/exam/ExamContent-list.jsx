@@ -99,6 +99,7 @@ export default function Content() {
 
     { id: 'content_type', label: 'Content Type' },
     { id: 'answer', label: 'Answer' },
+    { id: 'multi_options', label: 'Options' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -226,7 +227,7 @@ export default function Content() {
           open={openCreateContentDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'} style={{ padding: '0px' }}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'} style={{ padding: '0px' }}>
         <Card>
           {/* <Tabs
             value={sort}

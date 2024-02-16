@@ -149,7 +149,7 @@ export default function SupportMaterial() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -247,13 +247,44 @@ export default function SupportMaterial() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateSupportMaterialDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Support Material
-            </Button>
+            <Stack spacing={2} alignItems="center" flexDirection="row">
+              {ExcelData &&
+                ExcelData?.supportMaterials &&
+                ExcelData?.supportMaterials?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="Support Material-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.supportMaterials.length})
+                    </CSVLink>
+                  </Button>
+                )}
+              <Button
+                onClick={() => setOpenCreateSupportMaterialDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Support Material
+              </Button>
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -289,35 +320,7 @@ export default function SupportMaterial() {
               isSearchAvailable
               setSelectedLabModel={setSelectedLabModel}
             />
-            {ExcelData &&
-              ExcelData?.supportMaterials &&
-              ExcelData?.supportMaterials?.length > 0 && (
-                <Button
-                  sx={{
-                    borderRadius: '8px',
-                    padding: '6px 16px',
-                    fontSize: '14px',
 
-                    backgroundColor: '#fda92d',
-                    ':hover': { backgroundColor: '#B66816' },
-                  }}
-                >
-                  <CSVLink
-                    data={excelDownloadData}
-                    headers={headers}
-                    filename="Support Material-List.csv"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.supportMaterials.length})
-                  </CSVLink>
-                </Button>
-              )}
           </Stack>
           {!table?.dense && selectedLabModel?.label && (
             <SupportMaterialFiltersResult
@@ -383,12 +386,12 @@ export default function SupportMaterial() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

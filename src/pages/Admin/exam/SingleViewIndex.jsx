@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
-import { Card, Grid, Stack, Typography } from '@mui/material';
+import { Card, Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -56,33 +56,33 @@ export default function CourseSingleView() {
         <Card
           sx={{
             marginBottom: '1rem',
-            padding: '1rem',
+            padding: 4,
             display: 'flex',
-            justifyContent: 'space-around',
+            justifyContent: 'space-between',
           }}
         >
-          <Grid lg={6}>
-            <Typography sx={{ fontSize: '25px', fontWeight: '700' }}>
+          <Stack>
+            <Typography variant='h5' fontWeight={700}>
               Title: {ExamDetails?.title}
             </Typography>
-            <Typography sx={{ fontSize: '16px', fontWeight: '400' }}>
+            <Typography variant='subtitle2' fontWeight={400}>
               {ExamDetails?.description}
             </Typography>
-          </Grid>
-          <Grid lg={6}>
-            <Typography sx={{ fontSize: '18px', fontWeight: '600', display: 'flex' }}>
+          </Stack>
+          <Stack>
+            <Typography variant='subtitle1' fontWeight={600} display='flex'>
               Course:
-              <Typography sx={{ fontSize: '18px', fontWeight: '400', marginLeft: '5px' }}>
+              <Typography variant='subtitle1' fontWeight={400} pl='5px'>
                 {ExamDetails?.course?.title}
               </Typography>
             </Typography>
-            <Typography sx={{ fontSize: '18px', fontWeight: '600', display: 'flex' }}>
+            <Typography variant='subtitle1' fontWeight={600} display='flex'>
               Exam Type:
-              <Typography sx={{ fontSize: '18px', fontWeight: '400', marginLeft: '5px' }}>
+              <Typography variant='subtitle1' fontWeight={400} pl='5px'>
                 {ExamDetails?.exam_type}
               </Typography>
             </Typography>
-          </Grid>
+          </Stack>
         </Card>
         <ExamContentList />
       </Stack>

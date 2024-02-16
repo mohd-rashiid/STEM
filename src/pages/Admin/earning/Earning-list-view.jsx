@@ -238,7 +238,37 @@ export default function EarningListView({ minimal, partnerId }) {
                 name: 'Earnings',
               },
             ]}
-            action=""
+            action={
+              <Stack spacing={2} flexDirection="row" alignItems="center">
+                {ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="Earning-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.earnings.length})
+                    </CSVLink>
+                  </Button>
+                )}
+              </Stack>
+            }
             sx={{
               mb: { xs: 3, md: 5 },
             }}
@@ -272,33 +302,7 @@ export default function EarningListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-            {ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Earning-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.earnings.length})
-                </CSVLink>
-              </Button>
-            )}
             <Chip
               color="success"
               variant="filled"
@@ -316,7 +320,7 @@ export default function EarningListView({ minimal, partnerId }) {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
-            // add other filters dropdown
+          // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -389,12 +393,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

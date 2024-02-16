@@ -183,7 +183,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -285,13 +285,44 @@ export default function PartneredCommission() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreatePartnerCommissionDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Partner Commission
-            </Button>
+            <Stack spacing={2} flexDirection="row" alignItems="center">
+              {ExcelData &&
+                ExcelData?.partnerCommissions &&
+                ExcelData?.partnerCommissions?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="Partner Commission-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.partnerCommissions.length})
+                    </CSVLink>
+                  </Button>
+                )}
+              <Button
+                onClick={() => setOpenCreatePartnerCommissionDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Partner Commission
+              </Button>
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -340,42 +371,13 @@ export default function PartneredCommission() {
                 />
               ))}
             </Tabs>
-            {ExcelData &&
-              ExcelData?.partnerCommissions &&
-              ExcelData?.partnerCommissions?.length > 0 && (
-                <Button
-                  sx={{
-                    borderRadius: '8px',
-                    padding: '6px 16px',
-                    fontSize: '14px',
-
-                    backgroundColor: '#fda92d',
-                    ':hover': { backgroundColor: '#B66816' },
-                  }}
-                >
-                  <CSVLink
-                    data={excelDownloadData}
-                    headers={headers}
-                    filename="Partner Commission-List.csv"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.partnerCommissions.length})
-                  </CSVLink>
-                </Button>
-              )}
+            <PartnerCommissionTableToolbar
+              filters={sort}
+              onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+              setSelectedPartnerType={setSelectedPartnerType}
+              setSelectedCountry={setSelectedCountry}
+            />
           </Stack>
-          <PartnerCommissionTableToolbar
-            filters={sort}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedPartnerType={setSelectedPartnerType}
-            setSelectedCountry={setSelectedCountry}
-          />
           {!table?.dense && (
             <PartnerCommissionFiltersResult
               filters={[
@@ -443,12 +445,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

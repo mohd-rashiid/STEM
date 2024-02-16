@@ -248,59 +248,59 @@ export default function LabModel() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Lab Model
         </Typography>
-        <Button
-          onClick={() => setOpenCreateLabModelDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-          type="button"
-        >
-          New Lab Model
-        </Button>
-      </Stack>
-      <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
-          <Stack flexDirection="row" justifyContent="flex-end" alignItems="center">
-            {ExcelData && ExcelData?.labModels && ExcelData?.labModels?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
+        <Stack flexDirection="row" spacing={2} alignItems="center">
+          {ExcelData && ExcelData?.labModels && ExcelData?.labModels?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="Lab Model-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
                 }}
               >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Lab Model-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.labModels.length})
-                </CSVLink>
-              </Button>
-            )}
-            <ListToolbar
-              numSelected={selectedCountryIds.length}
-              filterName={searchText}
-              onFilterName={handleFilterByName}
-              setType={setLabModelType}
-              type={labModelType}
-              // handleDelete={}
-              heading={{
-                title: 'Lab Model list',
-                subTitle: `Total ${labModelList?.total} Lab Model`,
-              }}
-              children=""
-            />
-          </Stack>
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.labModels.length})
+              </CSVLink>
+            </Button>
+          )}
+          <Button
+            onClick={() => setOpenCreateLabModelDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+            type="button"
+          >
+            New Lab Model
+          </Button>
+        </Stack>
+      </Stack>
+      <Card sx={{ padding: 2 }}>
+        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+          <ListToolbar
+            numSelected={selectedCountryIds.length}
+            filterName={searchText}
+            onFilterName={handleFilterByName}
+            setType={setLabModelType}
+            type={labModelType}
+            // handleDelete={}
+            heading={{
+              title: 'Lab Model list',
+              subTitle: `Total ${labModelList?.total} Lab Model`,
+            }}
+            children=""
+          />
 
           {/* <Stack>
             <Autocomplete

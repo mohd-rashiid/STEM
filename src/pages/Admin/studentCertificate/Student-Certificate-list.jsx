@@ -90,16 +90,16 @@ export default function StudentCertificateList({ studentId }) {
   console.log(selectedStudent);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    { id: 'createDate', label: 'Issued Date' },
 
     { id: 'certificate_number', label: 'Certificate Number' },
-    { id: 'student', label: 'Student' },
-    { id: 'email', label: 'email' },
-    { id: '', label: '' },
+    // { id: 'student', label: 'Student' },
+    // { id: 'email', label: 'email' },
+    { id: 'download', label: 'download' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
+  if (!studentId) {
+    TABLE_HEAD.push({ id: 'student', label: 'Student' }, { id: 'email', label: 'email' }, { id: 'exam', label: 'Exam' });
+  }
 
   const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -118,11 +118,10 @@ export default function StudentCertificateList({ studentId }) {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedStudent?.value,
     selectedStudentExam?.value,
+    selectedStudent,
     storedRowsPerPage,
     studentId,
-    selectedStudent,
   ]);
 
   useEffect(() => {
@@ -229,11 +228,10 @@ export default function StudentCertificateList({ studentId }) {
           open={openCreateExamDialog}
         />
       )} */}
-            <MetaHelmet title="Student Certificate" />
-
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <MetaHelmet title="Student Certificate" />
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Student Certificates"
+          heading="Certificates"
           links={[
             {
               name: 'Dashboard',
@@ -241,7 +239,7 @@ export default function StudentCertificateList({ studentId }) {
             },
 
             {
-              name: 'Student Certificates',
+              name: 'Certificates',
             },
           ]}
           // action={
@@ -282,6 +280,7 @@ export default function StudentCertificateList({ studentId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
             setSelectedStudentExam={setSelectedStudentExam}
+            studentId={studentId}
           />
           {!table?.dense &&
             (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
@@ -382,6 +381,7 @@ export default function StudentCertificateList({ studentId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      studentId={studentId}
                     />
                   ))}
                 </TableBody>

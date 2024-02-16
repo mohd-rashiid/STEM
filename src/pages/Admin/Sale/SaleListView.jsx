@@ -65,7 +65,7 @@ export default function SaleListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, saleList,ExcelData } = useSelector((state) => ({
+  const { loading, saleList, ExcelData } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.sale,
     ExcelData: state.excel.ExcelData,
@@ -198,7 +198,7 @@ export default function SaleListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -253,7 +253,7 @@ export default function SaleListView() {
       lab_model: '',
       status: sort,
       type: saleType,
-      country:'',
+      country: '',
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
@@ -282,7 +282,7 @@ export default function SaleListView() {
   }));
   return (
     <>
-     <MetaHelmet title="Sale" />
+      <MetaHelmet title="Sale" />
       {saleSingleViewDialog && (
         <SaleSingleViewDialogDialog
           isUpdate={saleId}
@@ -303,7 +303,37 @@ export default function SaleListView() {
               name: 'Sale',
             },
           ]}
-          action="" // add create button here
+          action={
+            <Stack spacing={2} flexDirection="row" alignItems="center">
+              {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Sale-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.sales.length})
+                  </CSVLink>
+                </Button>
+              )}
+            </Stack>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -336,33 +366,7 @@ export default function SaleListView() {
                 />
               ))}
             </Tabs>
-            {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Sale-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.sales.length})
-                </CSVLink>
-              </Button>
-            )}
             <Chip
               color="success"
               variant="filled"
@@ -380,7 +384,7 @@ export default function SaleListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ state: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
+          // add other filters dropdown
           />
           {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
             <SaleTableFiltersResult
@@ -459,12 +463,12 @@ export default function SaleListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

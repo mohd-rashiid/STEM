@@ -100,8 +100,7 @@ export default function Student() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    // { id: 'createDate', label: 'Joined On' },
-
+    { id: 'createDate', label: 'Registered Date' },
     { id: 'name', label: 'Name' },
     { id: 'phone', label: 'Phone' },
     { id: 'email', label: 'Email' },
@@ -152,7 +151,7 @@ export default function Student() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -262,15 +261,37 @@ export default function Student() {
               name: 'Students',
             },
           ]}
-          // action={
-          //   <Button
-          //     onClick={() => setOpenCreateStudentDialog(true)}
-          //     variant="contained"
-          //     startIcon={<Iconify icon="mingcute:add-line" />}
-          //   >
-          //     New Student
-          //   </Button>
-          // }
+          action={
+            <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
+              {ExcelData && ExcelData?.students && ExcelData?.students?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Student-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.students.length})
+                  </CSVLink>
+                </Button>
+              )}
+            </Stack>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -299,35 +320,7 @@ export default function Student() {
               />
             ))}
           </Tabs> */}
-          <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
-            {ExcelData && ExcelData?.students && ExcelData?.students?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Student-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.students.length})
-                </CSVLink>
-              </Button>
-            )}
-          </Stack>
           <StudentTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
@@ -399,12 +392,12 @@ export default function Student() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

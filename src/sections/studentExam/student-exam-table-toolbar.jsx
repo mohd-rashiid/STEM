@@ -1,17 +1,17 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect,useCallback  } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
+import {  Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllStudents } from 'src/server/api/student';
+import { getAllCourses } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -29,18 +29,20 @@ export default function StudentExamTableToolbar({
   setStudentExamStatusLabel,
   setSelectedStudentExam,
   setSelectedStudent,
+  setSelectedCourse
 
   // dateFilter,
 }) {
   const popover = usePopover();
-  // const dispatch = useDispatch();
-  const [studentSearchText, setStudentSearchText] = useState('');
   const dispatch = useDispatch();
+  const [courseSearchText, setCourseSearchText] = useState('');
+  // const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { studentList } = useSelector((state) => ({
-    studentList: state.student.students,
+  const { courseList } = useSelector((state) => ({
+    courseList: state.Course.course,
   }));
+
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
@@ -52,32 +54,32 @@ export default function StudentExamTableToolbar({
 
   const optionStudent = [
     { label: 'All', value: '' },
-    ...(studentList?.students || []).map((results) => ({
-      label: results?.name,
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
       value: results?._id,
     })),
   ];
 
-  const handleAutocompleteChangeStudent = (e, newValue) => {
-    setSelectedStudent(newValue || '');
+  const handleAutocompleteChangeCourse = (e, newValue) => {
+    setSelectedCourse(newValue || '');
   };
 
-  const handleTextFieldChangeStudent = (event) => {
-    setStudentSearchText(event.target.value);
+  const handleTextFieldChangeCourse = (event) => {
+    setCourseSearchText(event.target.value);
   };
 
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: studentSearchText,
       limit: 10,
+      search: courseSearchText,
       school: '',
-      student_type: '',
-
+      sort: '',
       dispatch,
     };
-    dispatch(getAllStudents(credentials));
-  }, [dispatch, studentSearchText]);
+    dispatch(getAllCourses(credentials));
+  }, [dispatch, courseSearchText]);
+
   const studentExamTypeOptions = [
     { label: 'Pending', value: 'pending' },
     { label: 'In Progress', value: 'in progress' },
@@ -113,7 +115,7 @@ export default function StudentExamTableToolbar({
                 size="small"
                 className="small-select"
                 getOptionLabel={(option) => option.label}
-                onChange={handleAutocompleteChangeStudent}
+                onChange={handleAutocompleteChangeCourse}
                 renderOption={(props, option) => (
                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                     {option.label}
@@ -122,8 +124,8 @@ export default function StudentExamTableToolbar({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="Student"
-                    onChange={handleTextFieldChangeStudent}
+                    label="Course"
+                    onChange={handleTextFieldChangeCourse}
                     inputProps={{
                       ...params.inputProps,
                       autoComplete: 'new-password',

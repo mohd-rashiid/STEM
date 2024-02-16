@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Chip, Switch, Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -19,7 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteExam } from 'src/server/api/exam';
+import { deleteExam, updateExamDetails } from 'src/server/api/exam';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -41,7 +41,7 @@ export default function ExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, exam_type, _id } = row;
+  const { title, createdAt, description, exam_type, _id, is_active, is_time_limited } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -49,6 +49,19 @@ export default function ExamTableRow({
   const { role } = useGetRoles();
   const navigate = useNavigate();
   console.log(role);
+
+  const handleExamTypeColor = (type) => {
+    switch (type) {
+      case 'school':
+        return 'success';
+      case 'course':
+        return 'warning';
+      case 'common':
+        return 'secondary';
+      default:
+        return 'default';
+    }
+  };
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -65,6 +78,35 @@ export default function ExamTableRow({
     });
     // handleCloseMenu();
   };
+
+  const handleToggleActive = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        is_active: value,
+        course: row?.course?._id,
+      },
+      ExamId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateExamDetails(UpdateCredentials));
+  }
+
+  const handleToggleLimit = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        is_time_limited: value,
+        course: row?.course?._id,
+      },
+      ExamId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateExamDetails(UpdateCredentials));
+  }
+
   return (
     <>
       {loading ? (
@@ -98,7 +140,19 @@ export default function ExamTableRow({
           </TableCell>
 
           <TableCell>{title}</TableCell>
-          <TableCell>{exam_type}</TableCell>
+          <TableCell>
+            <Chip
+              label={exam_type}
+              variant="outlined"
+              color={handleExamTypeColor(exam_type) || 'default'}
+            />
+          </TableCell>
+          <TableCell>
+            <Switch checked={is_active} onChange={handleToggleActive} />
+          </TableCell>
+          <TableCell>
+            <Switch checked={is_time_limited} onChange={handleToggleLimit} />
+          </TableCell>
           {/* <TableCell>
             <Label
               variant="soft"

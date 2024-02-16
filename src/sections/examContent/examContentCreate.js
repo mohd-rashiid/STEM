@@ -11,6 +11,7 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Chip,
   Stack,
   Paper,
@@ -203,6 +204,33 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
   };
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
+      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
+      </Stack>
+      <Stack spacing={1.5}>
+        <FormControl size="small" className="small-select">
+          <InputLabel sx={{ backgroundColor: 'white' }} required>
+            Question Type
+          </InputLabel>
+          <Select value={examType} onChange={handleExamTypeChange}>
+            {ExamTypeOptions.map((option) => (
+              <MenuItem key={option.value} title={option?.label} value={option.value}>
+                {option?.label}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </Stack>
+      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+        <RHFTextField
+          name="question"
+          label="Question"
+          type="text"
+          required
+          placeholder="Question"
+        />
+      </Stack>
+
       <Stack spacing={1.5}>
         <Paper
           style={{
@@ -211,7 +239,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
             justifyContent: 'center',
             flexWrap: 'wrap',
             listStyle: 'none',
-            padding: '0.5rem',
+            padding: '0px',
             margin: 0,
           }}
           component="ul"
@@ -223,36 +251,22 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
               onKeyPress={handleInputKeyPress}
               label="Multi Options"
               variant="outlined"
+              required
             />
           </Stack>
-          {chipData.map((data) => (
-            <Stack key={data.key} sx={{ flexDirection: 'row', marginTop: '1rem' }}>
-              <Chip
-                label={data}
-                onDelete={handleDeleteChip(data)}
-                sx={{ marginRight: '5px', width: 'auto' }}
-              />
-            </Stack>
-          ))}
+          {chipData?.length >= 1 && (
+            <Box display="flex" flexWrap="wrap" mt={1}>
+              {chipData.map((data) => (
+                <Chip
+                  key={data.key}
+                  label={data}
+                  onDelete={handleDeleteChip(data)}
+                  sx={{ marginRight: '5px', width: 'max-content' }}
+                />
+              ))}
+            </Box>
+          )}
         </Paper>
-      </Stack>
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
-      </Stack>
-      <Stack spacing={1.5}>
-        <FormControl size="small" className="small-select">
-          <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
-          <Select value={examType} onChange={handleExamTypeChange}>
-            {ExamTypeOptions.map((option) => (
-              <MenuItem key={option.value} title={option?.label} value={option.value}>
-                {option?.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </Stack>
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="question" label="Question" type="text" placeholder="Question" />
       </Stack>
 
       <Stack spacing={1.5}>
@@ -261,7 +275,9 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
           className="small-select"
           error={errors.answer && chipData.length > 0}
         >
-          <InputLabel sx={{ backgroundColor: 'white' }}>Answer</InputLabel>
+          <InputLabel sx={{ backgroundColor: 'white' }} required>
+            Answer
+          </InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {chipData.map((option) => (
               <MenuItem key={option} title={option} value={option}>
@@ -274,14 +290,20 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
           )} */}
         </FormControl>
       </Stack>
-      <Stack sx={{ marginBottom: '1rem' }}>
+
+      <Stack
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>

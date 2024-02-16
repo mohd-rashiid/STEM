@@ -18,9 +18,14 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { useTheme } from '@emotion/react';
+
+import { Tab, Tabs, alpha } from '@mui/material';
+
 import { getAllExams } from 'src/server/api/exam';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -49,7 +54,7 @@ import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
 export default function Exams() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
+  const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
@@ -93,16 +98,16 @@ export default function Exams() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Created at' },
-
     { id: 'title', label: 'Title' },
     { id: 'exam_type', label: 'Exam Type' },
+    { id: 'is_active', label: 'Active' },
+    { id: 'is_time_limited', label: 'Time Limited' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-  console.log(type);
 
   const identifier = 'admin-exam';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -139,33 +144,32 @@ export default function Exams() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   {
-  //     value: 'school',
-  //     label: 'School',
-  //     color: 'info',
-  //     count: examList?.response?.count?.totalSchoolCount,
-  //   },
-  //   {
-  //     value: 'course',
-  //     label: 'Course',
-  //     color: 'success',
-  //     count: courseList?.response?.count?.totalCourseCount,
-  //   },
-  //   // {
-  //   //   value: 'product',
-  //   //   label: 'Product',
-  //   //   color: 'info',
-  //   //   count: courseList?.response?.count?.totalProductCount,
-  //   // },
-
-  //   {
-  //     value: 'other',
-  //     label: 'Other',
-  //     color: 'error',
-  //     count: courseList?.response?.count?.totalOtherCount,
-  //   },
-  // ];
+  const TABS = [
+    {
+      value: '',
+      label: 'All',
+      color: 'default',
+      count: examList?.count?.allCount ?? 0,
+    },
+    {
+      value: 'school',
+      label: 'School',
+      color: 'success',
+      count: examList?.count?.schoolCount ?? 0,
+    },
+    {
+      value: 'course',
+      label: 'Course',
+      color: 'warning',
+      count: examList?.count?.courseCount ?? 0,
+    },
+    {
+      value: 'common',
+      label: 'Common',
+      color: 'secondary',
+      count: examList?.count?.commonCount ?? 0,
+    },
+  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -228,7 +232,7 @@ export default function Exams() {
   };
   return (
     <>
-          <MetaHelmet title="Exam" />
+      <MetaHelmet title="Exam" />
 
       {openCreateExamDialog && (
         <CreateExamDialog
@@ -238,7 +242,7 @@ export default function Exams() {
           open={openCreateExamDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Exam"
           links={[
@@ -266,11 +270,12 @@ export default function Exams() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
+          <Tabs
+            value={type}
+            onChange={(e, newValue) => setType(newValue)}
             sx={{
               px: 2.5,
+              mb: 1,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
             }}
           >
@@ -283,7 +288,7 @@ export default function Exams() {
                 icon={<Label color={tab.color}>{tab.count}</Label>}
               />
             ))}
-          </Tabs> */}
+          </Tabs>
           <ExamTableToolbar
             type={type}
             setType={setType}

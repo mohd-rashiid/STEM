@@ -11,7 +11,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllSchool } from 'src/server/api/school';
+// import { getAllSchool } from 'src/server/api/school';
 import { getAllCoursesList } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
@@ -22,21 +22,20 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function ContentTableToolbar({
   filters,
   onFilters,
-  //
   isSearchAvailable,
   setSelectedCourse,
-  setSelectedSchool,
+  // setSelectedSchool,
 
   // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
   const [courseSearchText, setCourseSearchText] = useState('');
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList, courseList } = useSelector((state) => ({
+  const { courseList } = useSelector((state) => ({
     schoolList: state.school.school,
     courseList: state.Course.course,
   }));
@@ -48,32 +47,33 @@ export default function ContentTableToolbar({
     [onFilters]
   );
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeSchool = (e, newValue) => {
-    setSelectedSchool(newValue || '');
-  };
+  // const handleAutocompleteChangeSchool = (e, newValue) => {
+  //   setSelectedSchool(newValue || '');
+  // };
 
-  const handleTextFieldChangeSchool = (event) => {
-    setSchoolSearchText(event.target.value);
-  };
+  // const handleTextFieldChangeSchool = (event) => {
+  //   setSchoolSearchText(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: schoolSearchText,
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: schoolSearchText,
 
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, schoolSearchText]);
+
   const optionCourse = [
     { label: 'All', value: '' },
     ...(courseList?.courses || []).map((results) => ({
@@ -117,7 +117,7 @@ export default function ContentTableToolbar({
       >
         {role === 'super_admin' && (
           <>
-            <Stack lg={3}>
+            {/* <Stack lg={3}>
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: 300 }}
@@ -144,7 +144,7 @@ export default function ContentTableToolbar({
                   />
                 )}
               />
-            </Stack>
+            </Stack> */}
             <Stack lg={3}>
               <Autocomplete
                 id="country-select-demo"
@@ -263,6 +263,7 @@ export default function ContentTableToolbar({
             <TextField
               fullWidth
               value={filters.name}
+              className="small-select"
               onChange={handleFilterName}
               placeholder="Search a Content"
               InputProps={{

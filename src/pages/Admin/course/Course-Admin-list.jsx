@@ -99,7 +99,7 @@ export default function Course() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    // { id: 'createDate', label: 'Created at' },
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },
@@ -178,7 +178,7 @@ export default function Course() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -252,7 +252,7 @@ export default function Course() {
     title: item?.title,
     description: item?.description,
   }));
-  
+
   return (
     <>
       <MetaHelmet title="Course" />
@@ -265,6 +265,7 @@ export default function Course() {
           open={openCreateSchoolDialog}
         />
       )}
+
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="Course"
@@ -279,13 +280,44 @@ export default function Course() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateSchoolDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Course
-            </Button>
+            <Stack flexDirection="row" spacing={2}>
+              <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
+                {ExcelData && ExcelData?.courses && ExcelData?.courses?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="Course-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.courses.length})
+                    </CSVLink>
+                  </Button>
+                )}
+              </Stack>
+              <Button
+                onClick={() => setOpenCreateSchoolDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Course
+              </Button>
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -293,53 +325,7 @@ export default function Course() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs> */}
-          <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
-            {ExcelData && ExcelData?.courses && ExcelData?.courses?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Course-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.courses.length})
-                </CSVLink>
-              </Button>
-            )}
-          </Stack>
           <CourseTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
@@ -418,12 +404,12 @@ export default function Course() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>
@@ -468,7 +454,7 @@ export default function Course() {
             identifier={identifier}
           />
         </Card>
-      </Container>
+      </Container >
 
       <ConfirmDialog
         open={confirm.value}

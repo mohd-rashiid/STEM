@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -17,7 +17,7 @@ import { useNavigate } from 'react-router';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { fDate, fTime } from 'src/utils/format-time';
+// import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteCourse } from 'src/server/api/courses';
 import defaultImage from 'src/assets/other/noImage.png';
@@ -42,7 +42,7 @@ export default function CourseTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, images, _id } = row;
+  const { title, description, images, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -85,7 +85,7 @@ export default function CourseTableRow({
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
-          <TableCell>
+          {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -96,7 +96,7 @@ export default function CourseTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
           <TableCell>
             {images.length > 0 && images[0]?.url.length > 0 ? (
               <img

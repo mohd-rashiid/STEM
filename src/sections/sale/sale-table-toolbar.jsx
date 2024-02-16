@@ -123,7 +123,7 @@ export default function SalesTableToolbar({
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
+        justifyContent="space-between"
         direction={{
           xs: 'column',
           md: 'row',

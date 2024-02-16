@@ -323,45 +323,47 @@ export default function PartnerPage() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Partners
         </Typography>
-        <Button
-          onClick={() => setOpenCreatePartnerDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-        >
-          New Partner
-        </Button>
+        <Stack flexDirection="row" alignItems="center" spacing={2}>
+          <Stack flexDirection="row" justifyContent="flex-end" alignItems="center">
+            {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadData}
+                  headers={headers}
+                  filename="Partner-List.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.partners.length})
+                </CSVLink>
+              </Button>
+            )}
+          </Stack>
+          <Button
+            onClick={() => setOpenCreatePartnerDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+          >
+            New Partner
+          </Button>
+        </Stack>
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack flexDirection="row" justifyContent="flex-end" alignItems="center">
-          {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
-            <Button
-              sx={{
-                borderRadius: '8px',
-                padding: '6px 16px',
-                fontSize: '14px',
-
-                backgroundColor: '#fda92d',
-                ':hover': { backgroundColor: '#B66816' },
-              }}
-            >
-              <CSVLink
-                data={excelDownloadData}
-                headers={headers}
-                filename="Partner-List.csv"
-                style={{
-                  textDecoration: 'none',
-                  color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
-                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                {ExcelData?.partners.length})
-              </CSVLink>
-            </Button>
-          )}
-        </Stack>
         <Stack
           direction="row"
           sx={{

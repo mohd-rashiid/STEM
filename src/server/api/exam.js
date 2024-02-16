@@ -62,14 +62,18 @@ export const updateExamDetails = createAsyncThunk(
 
       const response = await put(URL, state);
       if (response) {
-        handleClose();
-        handleClear();
-
+        if (handleClose) {
+          handleClose();
+        }
+        if (handleClear) {
+          handleClear();
+        }
         dispatch(activeSnack({ type: 'success', message: 'Exam updated Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
+      console.log(error);
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
@@ -98,7 +102,9 @@ export const getAllExamContents = createAsyncThunk(
   async ({ page, limit, search, exam, school, dispatch }) => {
     try {
       const response = await get(
-        `/exam-content/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&school=${school || ''}&exam=${exam || ''}`
+        `/exam-content/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&school=${school || ''}&exam=${exam || ''}`
       );
       return response;
     } catch (error) {
