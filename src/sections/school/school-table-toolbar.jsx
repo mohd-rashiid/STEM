@@ -9,8 +9,8 @@ import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
-import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -29,21 +29,20 @@ export default function SchoolTableToolbar({
   setSaleStatus,
   selectedLabModel,
   setSelectedLabModel,
-  setSelectedPartnerType,
+  setSelectedPartner,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { labModelList, partnerType } = useSelector((state) => ({
+  const { labModelList, partnersList } = useSelector((state) => ({
     loading: state.partner.loading,
-    partnerType: state.partnerType.partnerType,
     labModelList: state.labModel.labModel,
+    partnersList: state.partner.partner,
   }));
   // LabModel
 
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
-
+  const [partnerSearchText, setPartnerSearchText] = useState('');
 
   const handleFilterName = useCallback(
     (event) => {
@@ -83,26 +82,30 @@ export default function SchoolTableToolbar({
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: partnerTypeSearchText,
+      search: partnerSearchText,
+      dispatch,
       limit: 10,
+      type: '',
+      partner_type: '',
+      country: '',
     };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
+    dispatch(getAllPartner(credentials));
+  }, [dispatch, partnerSearchText]);
 
-  const optionPartnerType = [
+  const optionPartner = [
     { label: 'All', value: '' },
-    ...(partnerType?.partnerTypes || []).map((results) => ({
-      label: results?.title,
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
       value: results?._id,
     })),
   ];
 
   const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
+    setSelectedPartner(newValue || '');
   };
 
   const handlePartnerTextFieldChange = (event) => {
-    setPartnerTypeSearchText(event.target.value);
+    setPartnerSearchText(event.target.value);
   };
   return (
     <>
@@ -127,7 +130,7 @@ export default function SchoolTableToolbar({
             autoHighlight
             getOptionLabel={(option) => option.label}
             onChange={handleAutocompleteChange}
-            className='small-select'
+            className="small-select"
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
@@ -150,7 +153,7 @@ export default function SchoolTableToolbar({
           <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
-            options={optionPartnerType}
+            options={optionPartner}
             autoHighlight
             size="small"
             className="small-select"
@@ -164,7 +167,7 @@ export default function SchoolTableToolbar({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Partner Type"
+                label="Partner "
                 onChange={handlePartnerTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -260,10 +263,10 @@ export default function SchoolTableToolbar({
           >
             <TextField
               fullWidth
-              className='small-select'
+              className="small-select"
               value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search customer or invoice number..."
+              placeholder="Search a School"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -328,5 +331,5 @@ SchoolTableToolbar.propTypes = {
   selectedLabModelId: PropTypes.any,
   setSelectedLabModel: PropTypes.any,
   selectedLabModel: PropTypes.any,
-  setSelectedPartnerType: PropTypes.any,
+  setSelectedPartner: PropTypes.any,
 };

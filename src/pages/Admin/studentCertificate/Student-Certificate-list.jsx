@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
@@ -228,6 +229,8 @@ export default function StudentCertificateList({ studentId }) {
           open={openCreateExamDialog}
         />
       )} */}
+            <MetaHelmet title="Student Certificate" />
+
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="Student Certificates"

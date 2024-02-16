@@ -19,6 +19,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllExams } from 'src/server/api/exam';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -227,6 +228,8 @@ export default function Exams() {
   };
   return (
     <>
+          <MetaHelmet title="Exam" />
+
       {openCreateExamDialog && (
         <CreateExamDialog
           isUpdate={openExamId}

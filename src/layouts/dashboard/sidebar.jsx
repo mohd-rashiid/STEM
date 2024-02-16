@@ -72,7 +72,7 @@ const adminSideBarData = [
         path: paths.dashboard.student_certificates,
         icon: <RedeemIcon />,
       },
-      { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },
+      // { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },
     ],
   },
 
@@ -85,7 +85,7 @@ const adminSideBarData = [
         path: paths.dashboard.settings,
         icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
       },
-      { title: 'User', path: paths.dashboard.country, icon: <FlagIcon /> },
+      // { title: 'User', path: paths.dashboard.country, icon: <FlagIcon /> },
 
       // {
       //   title: 'users',

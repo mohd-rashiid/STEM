@@ -62,6 +62,7 @@ export default function Content() {
   const { loading, contents } = useSelector((state) => ({
     loading: state.content.loading,
     contents: state.content.contents,
+
   }));
   console.log(contents);
   const identifier = 'admin-courseContent';

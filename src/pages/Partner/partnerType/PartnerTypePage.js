@@ -61,7 +61,7 @@ export default function PartnerTypePartnerView() {
   const [selectedPartnerTypeIds, setSelectedPartnerTypeIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState('');
   const total = partnerTypesList?.total;
   const identifier = 'partnerType';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -169,7 +169,7 @@ export default function PartnerTypePartnerView() {
     { label: 'Description', key: 'description' },
   ];
 
-  const excelDownloadProducts = map(ExcelData?.partnerTypes, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.partnerTypes, (item, key) => ({
     ...item,
     // _id: item._id,
     title: item.title,
@@ -224,9 +224,9 @@ export default function PartnerTypePartnerView() {
               }}
             >
               <CSVLink
-                data={excelDownloadProducts}
+                data={excelDownloadData}
                 headers={headers}
-                filename="PartnerTypes.csv"
+                filename="PartnerType-List.csv"
                 style={{
                   textDecoration: 'none',
                   color: 'white',

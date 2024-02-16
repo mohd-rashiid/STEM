@@ -39,10 +39,10 @@ export default function EarningTableRow({
     partner,
   } = row;
   const currency = CurrencySwitch();
-  const { role } = useGetRoles()
+  const { role } = useGetRoles();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   console.log((page - 1) * rowsPerPage + index + 1);
-  console.log(rowsPerPage);
+  console.log(partnerType);
 
   return (
     <>
@@ -67,11 +67,11 @@ export default function EarningTableRow({
               primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
               // secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            // secondaryTypographyProps={{
-            //   mt: 0.5,
-            //   component: 'span',
-            //   typography: 'caption',
-            // }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
 
@@ -91,19 +91,37 @@ export default function EarningTableRow({
               }
               // secondary={`${commission_percentage}%`}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            // secondaryTypographyProps={{
-            //   mt: 0.5,
-            //   component: 'span',
-            //   typography: 'caption',
-            // }}
+              // secondaryTypographyProps={{
+              //   mt: 0.5,
+              //   component: 'span',
+              //   typography: 'caption',
+              // }}
             />
           </TableCell>
-          {partnerType === 'country_head' || role === 'super_admin' && (
+          {(partnerType === 'country_head' ||
+            role === 'super_admin') && (
+              <>
+                <TableCell align="left">
+                  <Link to={paths.dashboard.partner_view(partner?._id)}>
+                    <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                      {partner?.name || '---'}
+                    </Typography>
+                  </Link>
+                </TableCell>
+                <TableCell align="left">
+                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                    {partner_type || '---'}
+                  </Typography>
+                </TableCell>
+              </>
+            )}
+
+          {/* {role === 'super_admin' && (
             <>
               <TableCell align="left">
                 <Link to={paths.dashboard.partner_view(partner?._id)}>
                   <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                    {partner?.name}
+                    {partner?.name || '---'}
                   </Typography>
                 </Link>
               </TableCell>
@@ -113,7 +131,8 @@ export default function EarningTableRow({
                 </Typography>
               </TableCell>
             </>
-          )}
+          )} */}
+
           <TableCell>
             <Label
               variant="soft"

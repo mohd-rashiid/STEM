@@ -1,3 +1,5 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -14,6 +16,7 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -24,6 +27,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { isAfter } from 'src/utils/format-time';
 
 import { getAllSale } from 'src/server/api/sale';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -60,12 +65,16 @@ export default function SaleListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, saleList } = useSelector((state) => ({
+  const { loading, saleList,ExcelData } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.sale,
+    ExcelData: state.excel.ExcelData,
+
   }));
-  // console.log(saleList);
   const [saleType, setSaleType] = useState('');
+  const [saleTypeLabel, setSaleTypeLabel] = useState();
+  console.log(saleTypeLabel);
+
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
 
@@ -189,7 +198,7 @@ export default function SaleListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -214,13 +223,15 @@ export default function SaleListView() {
   //       break;
 
   //     case 'Sale Type':
-  //       setSaleType();
+  //    setSaleType();
+  // setSaleTypeLabel();
   //       break;
   //     case 'Status':
   //       setSort();
   //       break;
 
   //     case 'Reset':
+  // setSaleTypeLabel();
   //       setSaleType();
   //       setSearchText();
   //       setSortDate();
@@ -231,8 +242,47 @@ export default function SaleListView() {
   //       break;
   //   }
   // };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'sale',
+      sort: '',
+      date: sortDate,
+      search: '',
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: sort,
+      type: saleType,
+      country:'',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, saleType, sort, sortDate]);
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Commission Amount', key: 'commission_amount' },
+    { label: 'Discount', key: 'discount' },
+    { label: 'Item Price', key: 'item_price' },
+    { label: 'Status', key: 'status' },
+    { label: 'Total Commission', key: 'total_commission' },
+    { label: 'Total Price', key: 'total_price' },
+    { label: 'Type', key: 'type' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.sales, (item, key) => ({
+    ...item,
+    // _id: item._id,
+    commission_amount: item.commission_amount,
+    discount: item?.discount,
+    item_price: item.item_price,
+    status: item.status,
+    total_commission: item?.total_commission,
+    total_price: item?.total_price,
+    type: item?.type,
+  }));
   return (
     <>
+     <MetaHelmet title="Sale" />
       {saleSingleViewDialog && (
         <SaleSingleViewDialogDialog
           isUpdate={saleId}
@@ -286,6 +336,33 @@ export default function SaleListView() {
                 />
               ))}
             </Tabs>
+            {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadData}
+                  headers={headers}
+                  filename="Sale-List.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.sales.length})
+                </CSVLink>
+              </Button>
+            )}
             <Chip
               color="success"
               variant="filled"
@@ -299,10 +376,11 @@ export default function SaleListView() {
             isSearchAvailable
             type={saleType}
             setType={setSaleType}
+            setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ state: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
           {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
             <SaleTableFiltersResult
@@ -381,12 +459,12 @@ export default function SaleListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

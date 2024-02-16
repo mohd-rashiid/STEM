@@ -12,6 +12,7 @@ import TableBody from '@mui/material/TableBody';
 import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -19,6 +20,11 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
 import Label from 'src/components/label';
@@ -59,9 +65,10 @@ export default function PartneredCommission() {
   const [selectedCountry, setSelectedCountry] = useState('');
 
   // const { role } = useGetRoles();
-  const { loading, partnerCommissionList } = useSelector((state) => ({
+  const { loading, partnerCommissionList, ExcelData } = useSelector((state) => ({
     loading: state.partnerCommission.loading,
     partnerCommissionList: state.partnerCommission.partnerCommission,
+    ExcelData: state.excel.ExcelData,
   }));
   const identifier = 'admin-partnerCommission';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -175,7 +182,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -218,8 +225,43 @@ export default function PartneredCommission() {
         break;
     }
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_commission',
+      sort: '',
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: '',
+      type: sort,
+      country: selectedCountry?.value,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort]);
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Direct Commission', key: 'direct_commission' },
+    { label: 'Hierarchy Commission', key: 'hierarchy_commission' },
+    { label: 'Priority', key: 'priority' },
+    { label: 'Type', key: 'type' },
+    { label: 'Partner Type', key: 'partner_type' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.partnerCommissions, (item, key) => ({
+    ...item,
+    // _id: item._id,
+    direct_commission: item.direct_commission,
+    hierarchy_commission: item?.hierarchy_commission,
+    priority: item.priority,
+    type: item.type,
+    partner_type: item?.partner_type?.title,
+  }));
   return (
     <>
+      <MetaHelmet title="Partner Commission" />
       {openCreatePartnerCommissionDialog && (
         <CreatePartnerCommissionDialog
           isUpdate={openCountryId}
@@ -278,24 +320,55 @@ export default function PartneredCommission() {
               />
             ))}
           </Tabs> */}
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs>
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={<Label color={tab.color}>{tab.count}</Label>}
+                />
+              ))}
+            </Tabs>
+            {ExcelData &&
+              ExcelData?.partnerCommissions &&
+              ExcelData?.partnerCommissions?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Partner Commission-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.partnerCommissions.length})
+                  </CSVLink>
+                </Button>
+              )}
+          </Stack>
           <PartnerCommissionTableToolbar
             filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
@@ -369,12 +442,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

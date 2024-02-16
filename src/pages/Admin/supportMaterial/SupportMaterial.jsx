@@ -1,3 +1,5 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -11,6 +13,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -18,6 +21,8 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllSupportMaterial } from 'src/server/api/supportMaterial';
 
 import Iconify from 'src/components/iconify';
@@ -57,9 +62,10 @@ export default function SupportMaterial() {
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const { role } = useGetRoles();
-  const { loading, supportMaterialList } = useSelector((state) => ({
+  const { loading, supportMaterialList, ExcelData } = useSelector((state) => ({
     loading: state.supportMaterial.loading,
     supportMaterialList: state.supportMaterial.supportMaterial,
+    ExcelData: state.excel.ExcelData,
   }));
   console.log(role, theme);
   console.log(supportMaterialList);
@@ -143,7 +149,7 @@ export default function SupportMaterial() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -183,10 +189,42 @@ export default function SupportMaterial() {
     }
   };
 
+  useEffect(() => {
+    const credentials = {
+      module_type: 'support_material',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: selectedLabModel?.value,
+      status: '',
+      type: '',
+      country: '',
+      school: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedLabModel?.value]);
 
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Title', key: 'title' },
+    { label: 'Description', key: 'description' },
+    { label: 'Lab Model', key: 'lab_model' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.supportMaterials, (item, key) => ({
+    ...item,
+    title: item?.title,
+    description: item?.description,
+    lab_model: item?.lab_model?.title,
+  }));
 
   return (
     <>
+      <MetaHelmet title="School Material" />
+
       {openCreateSupportMaterialDialog && (
         <CreateSupportMaterialDialog
           isUpdate={openSupportMaterialId}
@@ -245,13 +283,42 @@ export default function SupportMaterial() {
               />
             ))}
           </Tabs> */}
+          <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+            <SupportMaterialTableToolbar
+              onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+              isSearchAvailable
+              setSelectedLabModel={setSelectedLabModel}
+            />
+            {ExcelData &&
+              ExcelData?.supportMaterials &&
+              ExcelData?.supportMaterials?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
 
-          <SupportMaterialTableToolbar
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            isSearchAvailable
-            setSelectedLabModel={setSelectedLabModel}
-          />
-
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Support Material-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.supportMaterials.length})
+                  </CSVLink>
+                </Button>
+              )}
+          </Stack>
           {!table?.dense && selectedLabModel?.label && (
             <SupportMaterialFiltersResult
               filters={[
@@ -316,12 +383,12 @@ export default function SupportMaterial() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

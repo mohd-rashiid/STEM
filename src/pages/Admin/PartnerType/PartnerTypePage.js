@@ -1,7 +1,10 @@
 import moment from 'moment';
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Card,
@@ -20,6 +23,7 @@ import {
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType';
 
 // components
@@ -51,9 +55,10 @@ const TABLE_HEAD = [
 export default function PartnerType() {
   const dispatch = useDispatch();
 
-  const { loading, partnerTypesList } = useSelector((state) => ({
+  const { loading, partnerTypesList, ExcelData } = useSelector((state) => ({
     loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
+    ExcelData: state.excel.ExcelData,
   }));
 
   const [openPartnerTypeId, setOpenPartnerTypeId] = useState({});
@@ -67,7 +72,7 @@ export default function PartnerType() {
   const [selectedPartnerTypeIds, setSelectedPartnerTypeIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState('');
   const total = partnerTypesList?.total;
   const identifier = 'admin-partnerType';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -138,7 +143,36 @@ export default function PartnerType() {
     }
     setOpenCreatePartnerTypeDialog(true);
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_type',
+      sort: '',
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText]);
 
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Title', key: 'title' },
+    { label: 'Priority ', key: 'priority' },
+    { label: 'Description', key: 'description' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.partnerTypes, (item, key) => ({
+    ...item,
+    // _id: item._id,
+    title: item.title,
+    priority: item?.priority,
+    description: item.description,
+  }));
   return (
     <>
       <MetaHelmet title="Partner Type" />
@@ -174,6 +208,34 @@ export default function PartnerType() {
       </Stack>
       <Card sx={{ padding: 3 }}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+          {ExcelData && ExcelData?.partnerTypes && ExcelData?.partnerTypes?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="PartnerType-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.partnerTypes.length})
+              </CSVLink>
+            </Button>
+          )}
+
           <ListToolbar
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
@@ -186,7 +248,6 @@ export default function PartnerType() {
             children=""
           />
         </Stack>
-
         <TableContainer sx={{ minWidth: 800 }}>
           <Table>
             {loading && (

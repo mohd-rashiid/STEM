@@ -28,7 +28,7 @@ export default function SalesTableToolbar({
   setType,
   setSaleTypeLabel,
   setSelectedPartnerType,
-  setSelectedPartner
+  setSelectedPartner,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -37,7 +37,6 @@ export default function SalesTableToolbar({
   const { partnerType, partnersList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
     partnersList: state.partner.partner,
-
   }));
   const { state, setSate } = dateFilter;
 
@@ -87,8 +86,6 @@ export default function SalesTableToolbar({
     }
   }, [dispatch, currentPartnerType, partnerTypeSearchText]);
 
-
-
   // partner
   const [partnerSearchText, setPartnerSearchText] = useState('');
   const handlePartnerAutocompleteChange = (e, newValue) => {
@@ -108,20 +105,18 @@ export default function SalesTableToolbar({
 
   useEffect(() => {
     if (currentPartnerType === 'country_head') {
-
       const credentials = {
         page: '',
         search: partnerSearchText,
         dispatch,
-        limit: "",
-        type: "",
-        partner_type: "",
-        country: "",
+        limit: '',
+        type: '',
+        partner_type: '',
+        country: '',
       };
       dispatch(getAllPartner(credentials));
     }
   }, [currentPartnerType, dispatch, partnerSearchText]);
-
 
   return (
     <>
@@ -173,7 +168,7 @@ export default function SalesTableToolbar({
             }
           />
         </Stack>
-        <Stack lg={3} sx={{ width: '100%' }}>
+        <Stack lg={3} sx={{ width: 250 }}>
           <FormControl size="small" className="small-select">
             <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
             <Select value={type} onChange={handleTypeChange}>

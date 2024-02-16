@@ -27,6 +27,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
@@ -92,7 +93,6 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
     { id: '' },
-
   ];
 
   const TABLE_HEAD_COUNTRY = [
@@ -196,7 +196,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -258,6 +258,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       lab_model: '',
       status: sort,
       type: saleType,
+      country: '',
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
@@ -283,7 +284,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { label: 'Type', key: 'type' },
   ];
 
-  const excelDownloadProducts = map(ExcelData?.sales, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.sales, (item, key) => ({
     ...item,
     // _id: item._id,
     commission_amount: item.commission_amount,
@@ -296,6 +297,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   }));
   return (
     <>
+      <MetaHelmet title="Sale" />
       {saleSingleViewDialog && (
         <SaleSingleViewDialogDialog
           isUpdate={saleId}
@@ -363,9 +365,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 }}
               >
                 <CSVLink
-                  data={excelDownloadProducts}
+                  data={excelDownloadData}
                   headers={headers}
-                  filename="Sales.csv"
+                  filename="Sale List.csv"
                   style={{
                     textDecoration: 'none',
                     color: 'white',
@@ -484,12 +486,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody sx={{ minHeight: '500px' }}>

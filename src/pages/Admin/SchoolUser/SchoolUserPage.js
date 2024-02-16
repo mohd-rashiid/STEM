@@ -1,7 +1,10 @@
 import moment from 'moment';
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Box,
@@ -25,6 +28,7 @@ import {
 // import Label from 'src/components/label/Label';
 import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deleteSchoolUser, getAllSchoolUser } from 'src/server/api/schoolUser';
 
 // components
@@ -56,10 +60,11 @@ const TABLE_HEAD = [
 export default function SchoolUser() {
   const dispatch = useDispatch();
 
-  const { loading, schoolUserList, schoolList } = useSelector((state) => ({
+  const { loading, schoolUserList, schoolList, ExcelData } = useSelector((state) => ({
     loading: state.schoolUser.loading,
     schoolUserList: state.schoolUser.schoolUser,
     schoolList: state.school.school,
+    ExcelData: state.excel.ExcelData,
   }));
 
   const [schoolUserType, setSchoolUserType] = useState({
@@ -159,7 +164,7 @@ export default function SchoolUser() {
   useEffect(() => {
     const credentials = {
       page: '',
-      search: schoolSearchText,
+      search: schoolSearchText || '',
       dispatch,
       limit: '',
       sort: '',
@@ -177,10 +182,42 @@ export default function SchoolUser() {
       value: results?._id,
     })),
   ];
+  useEffect(() => {
+    const credentials = {
+      module_type: 'school_user',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      country: '',
+      school: selectedSchool?.value,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedSchool?.value]);
 
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Name', key: 'name' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Email', key: 'email' },
+    { label: 'School', key: 'school' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.schoolusers, (item, key) => ({
+      ...item,
+      name: item?.name,
+      phone: item?.phone,
+      email: item?.email,
+      school: item.school?.name, // Format the equipment list
+    }));
   return (
     <>
-      <MetaHelmet title="Country" />
+      <MetaHelmet title="School User" />
       {openCreateSchoolUserDialog && (
         <CreateSchoolUserDialog
           setOpen={setOpenCreateSchoolUserDialog}
@@ -213,7 +250,34 @@ export default function SchoolUser() {
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+          {ExcelData && ExcelData?.schoolusers && ExcelData?.schoolusers?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="School User-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.schoolusers.length})
+              </CSVLink>
+            </Button>
+          )}
           <ListToolbar
             numSelected={selectedCountryIds.length}
             filterName={searchText}
