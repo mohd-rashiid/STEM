@@ -94,8 +94,7 @@ export default function Student() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    // { id: 'createDate', label: 'Joined On' },
-
+    { id: 'createDate', label: 'Registered Date' },
     { id: 'name', label: 'Name' },
     { id: 'phone', label: 'Phone' },
     { id: 'email', label: 'Email' },

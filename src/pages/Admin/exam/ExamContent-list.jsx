@@ -226,7 +226,7 @@ export default function Content() {
           open={openCreateContentDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'} style={{ padding: '0px' }}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'} style={{ padding: '0px' }}>
         <Card>
           {/* <Tabs
             value={sort}

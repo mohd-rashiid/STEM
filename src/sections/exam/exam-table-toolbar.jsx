@@ -6,12 +6,12 @@ import { useState, useEffect, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
+import { Box,  Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllSchool } from 'src/server/api/school';
+// import { getAllSchool } from 'src/server/api/school';
 import { getAllCoursesList } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
@@ -33,12 +33,12 @@ export default function ExamTableToolbar({
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
   const [courseSearchText, setCourseSearchText] = useState('');
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList, courseList } = useSelector((state) => ({
+  const { courseList } = useSelector((state) => ({
     schoolList: state.school.school,
     courseList: state.Course.course,
   }));
@@ -50,32 +50,33 @@ export default function ExamTableToolbar({
     [onFilters]
   );
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeSchool = (e, newValue) => {
-    setSelectedSchool(newValue || '');
-  };
+  // const handleAutocompleteChangeSchool = (e, newValue) => {
+  //   setSelectedSchool(newValue || '');
+  // };
 
-  const handleTextFieldChangeSchool = (event) => {
-    setSchoolSearchText(event.target.value);
-  };
+  // const handleTextFieldChangeSchool = (event) => {
+  //   setSchoolSearchText(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: schoolSearchText,
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: schoolSearchText,
 
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, schoolSearchText]);
+
   const optionCourse = [
     { label: 'All', value: '' },
     ...(courseList?.courses || []).map((results) => ({
@@ -102,16 +103,16 @@ export default function ExamTableToolbar({
     };
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, courseSearchText]);
-
-  const typeOptions = [
-    { label: 'School', value: 'school' },
-    { label: 'Course', value: 'course' },
-    { label: 'Common', value: 'common' },
-  ];
-  const handleTypeChange = (event) => {
-    setType(event.target.value);
-    setTypeLabel(event?.target.value);
-  };
+  
+  // const typeOptions = [
+  //   { label: 'School', value: 'school' },
+  //   { label: 'Course', value: 'course' },
+  //   { label: 'Common', value: 'common' },
+  // ];
+  // const handleTypeChange = (event) => {
+  //   setType(event.target.value);
+  //   setTypeLabel(event?.target.value);
+  // };
   return (
     <>
       <Stack
@@ -129,7 +130,7 @@ export default function ExamTableToolbar({
       >
         {role === 'super_admin' && (
           <>
-            <Stack lg={3}>
+            {/* <Stack lg={3}>
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: 250 }}
@@ -156,7 +157,7 @@ export default function ExamTableToolbar({
                   />
                 )}
               />
-            </Stack>
+            </Stack> */}
             <Stack lg={3}>
               <Autocomplete
                 id="course-select-demo"
@@ -188,7 +189,7 @@ export default function ExamTableToolbar({
           </>
         )}
 
-        <Stack lg={3} sx={{ width: '100%' }}>
+        {/* <Stack lg={3} sx={{ width: '100%' }}>
           <FormControl size="small" className="small-select">
             <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
             <Select value={type} onChange={handleTypeChange}>
@@ -199,7 +200,7 @@ export default function ExamTableToolbar({
               ))}
             </Select>
           </FormControl>
-        </Stack>
+        </Stack> */}
         {isSearchAvailable && (
           <Stack
             direction="row"
@@ -212,6 +213,7 @@ export default function ExamTableToolbar({
             <TextField
               fullWidth
               // value={filters.name}
+              className="small-select"
               onChange={handleFilterName}
               placeholder="Search a Exam"
               InputProps={{

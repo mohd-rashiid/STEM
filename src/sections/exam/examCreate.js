@@ -60,7 +60,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   }));
 
   const RegisterSchoolSchema = Yup.object().shape({
-    title: Yup.string(),
+    title: Yup.string().required(),
     description: Yup.string(),
   });
 
@@ -198,6 +198,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
             <TextField
               {...params}
               label="Course"
+              required
               onChange={handleTextFieldChangePartnerType}
               inputProps={{
                 ...params.inputProps,
@@ -208,7 +209,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
         />
       </Stack>
       <Stack spacing={1.5}>
-        <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField
@@ -222,7 +223,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       </Stack>
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
-          <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
+          <InputLabel sx={{ backgroundColor: 'white' }} required>Exam Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {typeOptions.map((option) => (
               <MenuItem key={option.value} title={option?.label} value={option.value}>
@@ -232,15 +233,19 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
           </Select>
         </FormControl>
       </Stack>
-
-      <Stack sx={{ marginBottom: '1rem' }}>
+      <Stack
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>

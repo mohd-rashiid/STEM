@@ -7,9 +7,9 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Tooltip, Typography, CircularProgress } from '@mui/material';
 import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
 import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
+import { Switch, Tooltip, Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -24,6 +24,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { deleteContent } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
+import Label from 'src/components/label/label';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -43,7 +44,7 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description,pdf_url,video_url, _id } = row;
+  const { title, description, pdf_url, video_url, _id, is_free, is_locked } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -102,24 +103,36 @@ export default function ContentTableRow({
 
           <TableCell>{title}</TableCell>
 
-          <TableCell>{description}</TableCell>
+          <TableCell width="50%">{description}</TableCell>
 
           <TableCell>
+            <Label color={is_free ? 'success' : 'error'}>{is_free ? 'Free' : 'Paid'}</Label>
+          </TableCell>
+
+          <TableCell>
+            <Switch checked={is_locked} />
+          </TableCell>
+
+          <TableCell sx={{ display: 'flex' }}>
             {pdf_url && (
               <Tooltip title="PDF available, view pdf">
-                <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                <a href={pdf_url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
                   <TextSnippetRoundedIcon
                     sx={{ mr: 1.5, cursor: 'pointer' }}
                     fontSize="medium"
                     color="warning"
                   />
-                </a >
+                </a>
               </Tooltip>
             )}
             {video_url && (
               <Tooltip title="Video available">
-                <a href={video_url?.[0]?.url} target="_blank" rel="noreferrer">
-                  <PlayCircleRoundedIcon sx={{ cursor: 'pointer' }} fontSize="medium" color="error" />
+                <a href={video_url} target="_blank" rel="noreferrer">
+                  <PlayCircleRoundedIcon
+                    sx={{ cursor: 'pointer' }}
+                    fontSize="medium"
+                    color="error"
+                  />
                 </a>
               </Tooltip>
             )}

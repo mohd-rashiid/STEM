@@ -41,7 +41,7 @@ export default function StudentExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { exam, createdAt, course, completion_percentage, pass_percentage, status, _id } = row;
+  const { exam, createdAt, course, completion_percentage, pass_percentage, status,exam_grade,is_certificate_issued, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -115,7 +115,17 @@ export default function StudentExamTableRow({
             >
               {status}
             </Label>
+            {is_certificate_issued && (
+            <Label
+              variant="soft"
+              color='warning'
+              sx={{ml:'10px'}}
+            >
+              Issued
+            </Label>
+            )}
           </TableCell>
+          <TableCell>{exam_grade?.grade}</TableCell>
           {/* <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />

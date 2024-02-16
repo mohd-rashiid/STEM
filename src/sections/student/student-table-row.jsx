@@ -9,12 +9,14 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, CircularProgress } from '@mui/material';
+import { Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+
+import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteStudent } from 'src/server/api/student';
 
@@ -38,7 +40,7 @@ export default function StudentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { name, phone, email, _id } = row;
+  const { name, phone, email, _id, createdAt } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -81,9 +83,22 @@ export default function StudentTableRow({
             </Typography>
           </TableCell>
 
+           <TableCell>
+            <ListItemText
+              primary={fDate(createdAt)}
+              secondary={fTime(createdAt)}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+
           <TableCell>{name}</TableCell>
 
-          <TableCell align="center">
+          <TableCell align="left">
             <Typography variant="caption">{phone}</Typography>
           </TableCell>
 

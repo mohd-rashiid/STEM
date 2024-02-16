@@ -96,7 +96,7 @@ export default function StudentExamList({ studentId }) {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    { id: 'createDate', label: 'Entrolled at' },
 
     { id: 'Exam', label: 'Exam' },
     { id: 'exam_grade', label: 'Exam Type' },
@@ -104,12 +104,12 @@ export default function StudentExamList({ studentId }) {
     { id: 'completion_percentage', label: 'Completion %' },
     { id: 'pass_percentage', label: 'Pass %' },
     { id: 'status', label: 'Status' },
+    { id: 'exam_grade', label: 'Grade' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-  console.log(studentExams);
 
   const identifier = 'admin-StudentExams';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -121,8 +121,8 @@ export default function StudentExamList({ studentId }) {
       date: sortDate,
       sort,
       status: studentExamStatus,
-      student: studentId || selectedStudent?.value,
-
+      student: studentId,
+      course:selectedCourse?.value,
       dispatch,
     };
     dispatch(getAllStudentExam(credentials));
@@ -135,8 +135,8 @@ export default function StudentExamList({ studentId }) {
     studentId,
     studentExamStatus,
     sortDate,
-    selectedStudent?.value,
     sort,
+    selectedCourse
   ]);
 
   useEffect(() => {
@@ -151,23 +151,23 @@ export default function StudentExamList({ studentId }) {
 
   const TABS = [
     {
+      value: '',
+      label: 'All',
+      color: 'default',
+      count: studentExams?.count?.allCount ?? 0,
+    },
+    {
       value: 'completed',
       label: 'Completed',
       color: 'info',
-      count: studentExams?.count?.completedCount,
+      count: studentExams?.count?.completedCount ?? 0,
     },
     {
       value: 'certificate-issued',
       label: 'Certificate Issued',
       color: 'success',
-      count: studentExams?.count?.certificateIssuedCount,
+      count: studentExams?.count?.certificateIssuedCount ?? 0, 
     },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: courseList?.response?.count?.totalProductCount,
-    // },
   ];
 
   const handleDeleteRow = useCallback(
@@ -229,9 +229,9 @@ export default function StudentExamList({ studentId }) {
   };
   return (
     <>
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Student Exams"
+          heading="Exams"
           links={[
             {
               name: 'Dashboard',
@@ -239,7 +239,7 @@ export default function StudentExamList({ studentId }) {
             },
 
             {
-              name: 'Student Exams',
+              name: 'Exams',
             },
           ]}
           // action={
@@ -283,6 +283,7 @@ export default function StudentExamList({ studentId }) {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
+            setSelectedCourse={setSelectedCourse}
           // isSearchAvailable
           />
           {!table?.dense &&
