@@ -1,17 +1,12 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
-import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import { Box, Autocomplete } from '@mui/material';
+// import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
-
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
-import { getAllSchool } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -30,14 +25,14 @@ export default function ExamContentTableToolbar({
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
-  const dispatch = useDispatch();
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList,  } = useSelector((state) => ({
-    schoolList: state.school.school,
-  }));
-  const { role } = useGetRoles();
+  // const { schoolList,  } = useSelector((state) => ({
+  //   schoolList: state.school.school,
+  // }));
+  // const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -45,32 +40,32 @@ export default function ExamContentTableToolbar({
     [onFilters]
   );
 
-  const optionSchool = [
-    { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionSchool = [
+  //   { label: 'All', value: '' },
+  //   ...(schoolList?.schools || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeSchool = (e, newValue) => {
-    setSelectedSchool(newValue || '');
-  };
+  // const handleAutocompleteChangeSchool = (e, newValue) => {
+  //   setSelectedSchool(newValue || '');
+  // };
 
-  const handleTextFieldChangeSchool = (event) => {
-    setSchoolSearchText(event.target.value);
-  };
+  // const handleTextFieldChangeSchool = (event) => {
+  //   setSchoolSearchText(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: schoolSearchText,
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: schoolSearchText,
 
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, schoolSearchText]);
 
   return (
     <>
@@ -87,7 +82,7 @@ export default function ExamContentTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {role === 'super_admin' && (
+        {/* {role === 'super_admin' && (
           <Stack lg={3}>
             <Autocomplete
               id="country-select-demo"
@@ -116,7 +111,7 @@ export default function ExamContentTableToolbar({
               )}
             />
           </Stack>
-        )}
+        )} */}
 
         {/* <Select
             value={saleStatus}
@@ -204,6 +199,7 @@ export default function ExamContentTableToolbar({
           >
             <TextField
               fullWidth
+              className="small-select"
               value={filters.name}
               onChange={handleFilterName}
               placeholder="Search a Content"

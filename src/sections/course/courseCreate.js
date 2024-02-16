@@ -38,10 +38,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const dispatch = useDispatch();
 
   const [courseImagePreview, setCourseImagePreview] = useState([]);
-  console.log(courseImagePreview);
-  const { loading } = useSelector((state) => ({
-    loading: state.country.loading,
 
+  const { loading } = useSelector((state) => ({
+    loading: state.Course.loading,
     error: state.country.error,
     stateList: state.address.state,
   }));
@@ -150,14 +149,19 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
         />
       </Stack>
 
-      <Stack sx={{ marginBottom: '1rem' }}>
+      <Stack
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>

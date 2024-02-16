@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
-import { Card, Stack, Typography } from '@mui/material';
+import { Box, Card, Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -54,11 +54,12 @@ export default function CourseSingleView() {
       />
       <Stack>
         <Card sx={{ marginBottom: '1rem', padding: '1rem' }}>
-          <Typography sx={{ fontSize: '25px', fontWeight: '700' }}>
+          <Box display='flex' justifyContent='space-between'>
+          <Typography variant='subtitle1' fontWeight={700}>
             {CourseDetails?.title}
-          </Typography>
-          <Typography sx={{ fontSize: '16px', fontWeight: '400' }}>
+          <Typography variant='body2' fontWeight={400} py={2}>
             {CourseDetails?.description}
+          </Typography>
           </Typography>
           <Stack sx={{ marginTop: '10px', display: 'flex', flexDirection: 'row' }}>
             {CourseDetails?.images &&
@@ -68,10 +69,11 @@ export default function CourseSingleView() {
                   key={index}
                   src={image.url}
                   alt={`figure ${index + 1}`}
-                  style={{ width: '50px', height: '50px', objectFit: 'cover', margin: '5px' }}
+                  style={{  objectFit: 'contain', height:'200px', margin: '5px' }}
                 />
               ))}
           </Stack>
+          </Box>
         </Card>
         <ContentList />
       </Stack>

@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Chip, Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -100,7 +100,9 @@ export default function ExamContentTableRow({
 
           <TableCell>{question}</TableCell>
 
-          <TableCell>{content_type}</TableCell>
+          <TableCell>
+            <Chip label={content_type} variant="outlined" color="primary" />
+          </TableCell>
           <TableCell>{answer}</TableCell>
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>

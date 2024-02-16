@@ -91,7 +91,7 @@ export default function Course() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    // { id: 'createDate', label: 'Created at' },
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },

@@ -47,7 +47,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   }));
   console.log(courseList);
   const ContentSchema = Yup.object().shape({
-    title: Yup.string(),
+    title: Yup.string().required(),
     description: Yup.string(),
     priority: Yup.number(),
     type: Yup.string(),
@@ -211,9 +211,9 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         />
       </Stack> */}
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="title" label="Title" type="text" placeholder="Title" />
+        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
 
-        <RHFTextField name="type" label="Type" type="text" placeholder="Type" />
+        {/* <RHFTextField name="type" label="Type" type="text" placeholder="Type" /> */}
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField
@@ -240,14 +240,19 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           placeholder="Training Pdf Url"
         />
       </Stack>
-      <Stack sx={{ marginBottom: '1rem' }}>
+      <Stack
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
         <LoadingButton
           type="submit"
           variant="contained"
-          size="small"
+          size="medium"
           loading={isSubmitting || loading}
-          sx={{ px: 1, mx: 12, py: 3, color: 'white' }}
-          color="success"
+          sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
         >
           Submit Form
         </LoadingButton>

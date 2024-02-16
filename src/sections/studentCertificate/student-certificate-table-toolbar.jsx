@@ -27,6 +27,7 @@ export default function StudentCertificateTableToolbar({
 
   setSelectedStudent,
   setSelectedStudentExam,
+  studentId
   // dateFilter,
 }) {
   const popover = usePopover();
@@ -36,7 +37,7 @@ export default function StudentCertificateTableToolbar({
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { studentList, studentExamsList } = useSelector((state) => ({
+  const {  studentList, studentExamsList } = useSelector((state) => ({
     studentList: state.student.students,
     studentExamsList: state.studentExam.studentExams,
   }));
@@ -69,13 +70,13 @@ export default function StudentCertificateTableToolbar({
       page: 1,
       search: studentSearchText,
       limit: 10,
-      school: '',
+      school:'',
       student_type: '',
-
       dispatch,
     };
     dispatch(getAllStudents(credentials));
   }, [dispatch, studentSearchText]);
+
   const optionStudentExam = [
     { label: 'All', value: '' },
     ...(studentExamsList?.studentExams || []).map((results) => ({
@@ -120,7 +121,7 @@ export default function StudentCertificateTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {role === 'super_admin' && (
+        {role === 'super_admin' && !studentId && (
           <>
             <Stack lg={3}>
               <Autocomplete
@@ -250,4 +251,5 @@ StudentCertificateTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   setSelectedStudentExam: PropTypes.any,
   setSelectedStudent: PropTypes.any,
+  studentId:PropTypes.any
 };
