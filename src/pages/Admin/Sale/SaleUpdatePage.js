@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useState, useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
@@ -55,10 +54,7 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import { colors } from 'src/theme/colors';
-import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllPartner } from 'src/server/api/partner';
-import { getAllSaleItem } from 'src/server/api/saleItem';
 import { getSaleDetails, updateSaleDetails } from 'src/server/api/sale';
 
 // components
@@ -69,16 +65,14 @@ export default function SaleDetailsPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { loading, error, saleDetails, partnersList, saleItemList, schoolList } = useSelector(
-    (state) => ({
-      loading: state.partnerType.loading,
-      saleDetails: state.sale.saleDetails,
-      error: state.partnerType.error,
-      schoolList: state.school.school,
-      partnersList: state.partner.partner,
-      saleItemList: state.saleItem.saleItem,
-    })
-  );
+  const { loading, error, saleDetails } = useSelector((state) => ({
+    loading: state.partnerType.loading,
+    saleDetails: state.sale.saleDetails,
+    error: state.partnerType.error,
+    schoolList: state.school.school,
+    partnersList: state.partner.partner,
+    saleItemList: state.saleItem.saleItem,
+  }));
   // console.log(schoolList);
   // console.log(saleDetails);
   const Id = location.state;
@@ -87,19 +81,19 @@ export default function SaleDetailsPage() {
 
   const [isSaved, setIsSaved] = useState(false);
   // saleItem
-  const [saleItem, setSaleItem] = useState('Search saleItem');
-  const [selectedSaleItemId, setSelectedSaleItemId] = useState();
-  const [saleItemSearchText, setSaleItemSearchText] = useState('');
+  // const [saleItem, setSaleItem] = useState('Search saleItem');
+  // const [selectedSaleItemId, setSelectedSaleItemId] = useState();
+  // const [saleItemSearchText, setSaleItemSearchText] = useState('');
 
   // partner
-  const [partner, setPartner] = useState('Search Partner ');
-  const [selectedPartnerId, setSelectedPartnerId] = useState();
-  const [partnerSearchText, setPartnerSearchText] = useState('');
+  // const [partner, setPartner] = useState('Search Partner ');
+  // const [selectedPartnerId, setSelectedPartnerId] = useState();
+  // const [partnerSearchText, setPartnerSearchText] = useState('');
 
   // school
-  const [school, setSchool] = useState('Search school ');
-  const [selectedSchoolId, setSelectedSchoolId] = useState();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [school, setSchool] = useState('Search school ');
+  // const [selectedSchoolId, setSelectedSchoolId] = useState();
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
 
   const handleFirstAccordionToggle = () => {
     setFirstAccordionExpanded(!isFirstAccordionExpanded);
@@ -141,9 +135,9 @@ export default function SaleDetailsPage() {
   }, [reset, saleDetails]);
 
   useEffect(() => {
-    setSaleItem(saleDetails?.sale_item?.title);
-    setPartner(saleDetails?.partner?.name);
-    setSchool(saleDetails?.school?.name);
+    // setSaleItem(saleDetails?.sale_item?.title);
+    // setPartner(saleDetails?.partner?.name);
+    // setSchool(saleDetails?.school?.name);
   }, [saleDetails]);
   // console.log(saleDetails);
   const onSubmit = async (formData, e) => {
@@ -151,14 +145,14 @@ export default function SaleDetailsPage() {
     const credentials = {
       state: {
         ...saleDetails,
-        partner: selectedPartnerId,
-        sale_item: selectedSaleItemId,
+        // partner: selectedPartnerId,
+        // sale_item: selectedSaleItemId,
         item_price: parseInt(formData?.item_price, 10),
         total_price: parseInt(formData?.total_price, 10),
         discount: parseInt(formData?.discount, 10),
         commission_amount: parseInt(formData?.commission_amount, 10),
 
-        school: selectedSchoolId,
+        // school: selectedSchoolId,
         sale_status: formData.sale_status,
       },
       dispatch,
@@ -180,89 +174,89 @@ export default function SaleDetailsPage() {
       'aria-controls': `simple-tabpanel-${index}`,
     };
   }
-  function handlerFinalValueSaleItem(event) {
-    setSaleItem(event.label);
-    setSelectedSaleItemId(event.value);
-  }
-  const optionSaleItem = [
-    {
-      options: (saleItemList?.saleItems || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
-  ];
+  // function handlerFinalValueSaleItem(event) {
+  //   setSaleItem(event.label);
+  //   setSelectedSaleItemId(event.value);
+  // }
+  // const optionSaleItem = [
+  //   {
+  //     options: (saleItemList?.saleItems || [])?.map((results) => ({
+  //       label: results?.title,
+  //       value: results?._id,
+  //     })),
+  //   },
+  // ];
 
-  const handleEntersSaleItem = (textEntered) => {
-    setSaleItemSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: saleItemSearchText,
+  // const handleEntersSaleItem = (textEntered) => {
+  //   setSaleItemSearchText(textEntered);
+  // };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: '',
+  //     limit: '',
+  //     search: saleItemSearchText,
 
-      dispatch,
-    };
-    dispatch(getAllSaleItem(credentials));
-  }, [saleItemSearchText, dispatch]);
+  //     dispatch,
+  //   };
+  //   dispatch(getAllSaleItem(credentials));
+  // }, [saleItemSearchText, dispatch]);
 
   // PARTNER
-  function handlerFinalValuePartner(event) {
-    setPartner(event.label);
-    setSelectedPartnerId(event.value);
-  }
-  const optionPartner = [
-    {
-      options: (partnersList?.partners || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
+  // function handlerFinalValuePartner(event) {
+  //   setPartner(event.label);
+  //   setSelectedPartnerId(event.value);
+  // }
+  // const optionPartner = [
+  //   {
+  //     options: (partnersList?.partners || [])?.map((results) => ({
+  //       label: results?.name,
+  //       value: results?._id,
+  //     })),
+  //   },
+  // ];
 
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+  // const handleEntersPartner = (textEntered) => {
+  //   setPartnerSearchText(textEntered);
+  // };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: '',
+  //     search: partnerSearchText,
+  //     dispatch,
+  //     limit: '',
+  //     sort: '',
+  //   };
+  //   dispatch(getAllPartner(credentials));
+  // }, [dispatch, partnerSearchText]);
 
   // school
-  function handlerFinalValueSchool(event) {
-    setSchool(event.label);
-    setSelectedSchoolId(event.value);
-  }
+  // function handlerFinalValueSchool(event) {
+  //   setSchool(event.label);
+  //   setSelectedSchoolId(event.value);
+  // }
 
-  const optionSchool = [
-    {
-      options: (schoolList?.schools || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
+  // const optionSchool = [
+  //   {
+  //     options: (schoolList?.schools || [])?.map((results) => ({
+  //       label: results?.name,
+  //       value: results?._id,
+  //     })),
+  //   },
+  // ];
 
-  const handleEntersSchool = (textEntered) => {
-    setSchoolSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: schoolSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+  // const handleEntersSchool = (textEntered) => {
+  //   setSchoolSearchText(textEntered);
+  // };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: '',
+  //     search: schoolSearchText,
+  //     dispatch,
+  //     limit: '',
+  //     sort: '',
+  //   };
+  //   dispatch(getAllSchool(credentials));
+  // }, [dispatch, schoolSearchText]);
 
   return (
     <>
@@ -989,8 +983,8 @@ export default function SaleDetailsPage() {
                 <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
                   {error.message && <Alert severity="error">{error?.message}</Alert>}
                 </Stack>
-                <Stack spacing={2} direction="row" sx={{ marginBottom: '15px' }}>
-                  <ReactSelect
+                {/* <Stack spacing={2} direction="row" sx={{ marginBottom: '15px' }}>
+                  <
                     onInputChange={handleEntersSaleItem}
                     placeholder={saleItem}
                     value={saleItem}
@@ -1011,9 +1005,9 @@ export default function SaleDetailsPage() {
                       }),
                     }}
                   />
-                </Stack>
-                <Stack spacing={2} direction="row" sx={{ marginBottom: '15px' }}>
-                  <ReactSelect
+                </Stack> */}
+                {/* <Stack spacing={2} direction="row" sx={{ marginBottom: '15px' }}>
+                  <
                     onInputChange={handleEntersPartner}
                     placeholder={partner}
                     value={partner}
@@ -1034,7 +1028,7 @@ export default function SaleDetailsPage() {
                       }),
                     }}
                   />
-                </Stack>
+                </Stack> */}
 
                 <Stack spacing={2} direction="row" sx={{ marginBottom: '12px' }}>
                   <TextField
@@ -1082,6 +1076,7 @@ export default function SaleDetailsPage() {
                     type="number"
                     InputLabelProps={{ shrink: true }}
                   />
+
                   <TextField
                     required
                     name="commission_amount"
@@ -1097,8 +1092,8 @@ export default function SaleDetailsPage() {
                     InputLabelProps={{ shrink: true }}
                   />
                 </Stack>
-                <Stack spacing={2} direction="row" sx={{ marginBottom: '12px' }}>
-                  <ReactSelect
+                {/* <Stack spacing={2} direction="row" sx={{ marginBottom: '12px' }}>
+                  <
                     onInputChange={handleEntersSchool}
                     placeholder={school}
                     value={school}
@@ -1119,7 +1114,7 @@ export default function SaleDetailsPage() {
                       }),
                     }}
                   />
-                </Stack>
+                </Stack> */}
                 <Stack spacing={2} direction="row" sx={{ marginBottom: '12px' }}>
                   <FormControl fullWidth>
                     <InputLabel>Status</InputLabel>
