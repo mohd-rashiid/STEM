@@ -1,3 +1,5 @@
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -11,6 +13,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -18,7 +21,9 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllStudents } from 'src/server/api/student';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -58,9 +63,10 @@ export default function Student() {
   const [selectedSchool, setSelectedSchool] = useState('');
 
   const { role } = useGetRoles();
-  const { loading, studentsList } = useSelector((state) => ({
+  const { loading, studentsList, ExcelData } = useSelector((state) => ({
     loading: state.student.loading,
     studentsList: state.student.students,
+    ExcelData: state.excel.ExcelData,
   }));
   console.log(role, theme);
   console.log(studentsList);
@@ -184,8 +190,46 @@ export default function Student() {
         break;
     }
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'student',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      country: '',
+      school: selectedSchool?.value,
+      classID: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedSchool?.value]);
+
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Name', key: 'name' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Email', key: 'email' },
+    { label: 'Shuffle Code', key: 'shuffle_code' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.students, (item, key) => ({
+    ...item,
+    name: item?.name,
+    phone: item?.phone,
+    email: item?.email,
+
+    shuffle_code: item?.shuffle_code,
+  }));
+
   return (
     <>
+      <MetaHelmet title="Student" />
+
       {openCreateStudentDialog && (
         <CreateStudetnDialog
           isUpdate={openStudentId}
@@ -217,15 +261,37 @@ export default function Student() {
               name: 'Students',
             },
           ]}
-          // action={
-          //   <Button
-          //     onClick={() => setOpenCreateStudentDialog(true)}
-          //     variant="contained"
-          //     startIcon={<Iconify icon="mingcute:add-line" />}
-          //   >
-          //     New Student
-          //   </Button>
-          // }
+          action={
+            <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
+              {ExcelData && ExcelData?.students && ExcelData?.students?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
+
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
+                  }}
+                >
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Student-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.students.length})
+                  </CSVLink>
+                </Button>
+              )}
+            </Stack>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}

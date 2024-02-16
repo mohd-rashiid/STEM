@@ -11,6 +11,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -18,7 +19,12 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
+
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -54,12 +60,14 @@ export default function Course() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const [selectedSchool, setSelectedSchool] = useState('');
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedLabModel, setSelectedLabModel] = useState('');
 
   // const { role } = useGetRoles();
-  const { loading, courseList } = useSelector((state) => ({
+  const { loading, courseList, ExcelData } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
+    ExcelData: state.excel.ExcelData,
   }));
   console.log(courseList);
   const identifier = 'admin-course';
@@ -106,8 +114,8 @@ export default function Course() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-
-      school: selectedSchool?.value,
+      lab_model: selectedLabModel?.value,
+      classID: selectedClass?.value,
 
       dispatch,
     };
@@ -117,8 +125,9 @@ export default function Course() {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedSchool?.value,
+    selectedClass?.value,
     storedRowsPerPage,
+    selectedLabModel?.value,
   ]);
 
   useEffect(() => {
@@ -195,14 +204,17 @@ export default function Course() {
       case 'Status':
         break;
 
-      case 'School':
-        setSelectedSchool();
+      case 'Class':
+        setSelectedClass();
+        break;
+      case 'Lab Model':
+        setSelectedLabModel();
         break;
       case 'Search':
         setSearchText();
         break;
       case 'Reset':
-        setSelectedSchool();
+        setSelectedClass();
         setSearchText();
         break;
 
@@ -210,8 +222,41 @@ export default function Course() {
         break;
     }
   };
+  useEffect(() => {
+    const credentials = {
+      module_type: 'course',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: selectedLabModel?.value,
+      status: '',
+      type: '',
+      country: '',
+      school: '',
+      classID: selectedClass?.value,
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedLabModel?.value, selectedClass?.value]);
+
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Title', key: 'title' },
+    { label: 'Description', key: 'description' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.courses, (item, key) => ({
+    ...item,
+    title: item?.title,
+    description: item?.description,
+  }));
+
   return (
     <>
+      <MetaHelmet title="Course" />
+
       {openCreateSchoolDialog && (
         <CreateCourseDialog
           isUpdate={openSchoolId}
@@ -220,6 +265,7 @@ export default function Course() {
           open={openCreateSchoolDialog}
         />
       )}
+
       <Container maxWidth={settings.themeStretch ? false : 'lg'}>
         <CustomBreadcrumbs
           heading="Course"
@@ -234,13 +280,44 @@ export default function Course() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateSchoolDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Course
-            </Button>
+            <Stack flexDirection="row" spacing={2}>
+              <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
+                {ExcelData && ExcelData?.courses && ExcelData?.courses?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="Course-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.courses.length})
+                    </CSVLink>
+                  </Button>
+                )}
+              </Stack>
+              <Button
+                onClick={() => setOpenCreateSchoolDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Course
+              </Button>
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -248,36 +325,24 @@ export default function Course() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs> */}
+
           <CourseTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedSchool={setSelectedSchool}
+            setSelectedClass={setSelectedClass}
             isSearchAvailable
+            setSelectedLabModel={setSelectedLabModel}
           />
-          {!table?.dense && (selectedSchool?.label || searchText) && (
+          {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult
               filters={[
                 {
-                  title: 'School',
-                  value: selectedSchool?.label,
+                  title: 'Class',
+                  value: selectedClass?.label,
+                },
+                {
+                  title: 'Lab Model',
+                  value: selectedLabModel?.label,
                 },
                 {
                   title: 'Search',
@@ -389,7 +454,7 @@ export default function Course() {
             identifier={identifier}
           />
         </Card>
-      </Container>
+      </Container >
 
       <ConfirmDialog
         open={confirm.value}

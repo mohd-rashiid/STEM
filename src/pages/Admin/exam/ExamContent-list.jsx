@@ -99,6 +99,7 @@ export default function Content() {
 
     { id: 'content_type', label: 'Content Type' },
     { id: 'answer', label: 'Answer' },
+    { id: 'multi_options', label: 'Options' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {

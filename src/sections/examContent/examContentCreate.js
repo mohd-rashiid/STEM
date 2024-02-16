@@ -209,7 +209,9 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
       </Stack>
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
-          <InputLabel sx={{ backgroundColor: 'white' }} required>Question Type</InputLabel>
+          <InputLabel sx={{ backgroundColor: 'white' }} required>
+            Question Type
+          </InputLabel>
           <Select value={examType} onChange={handleExamTypeChange}>
             {ExamTypeOptions.map((option) => (
               <MenuItem key={option.value} title={option?.label} value={option.value}>
@@ -220,28 +222,15 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
         </FormControl>
       </Stack>
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="question" label="Question" type="text" required placeholder="Question" />
+        <RHFTextField
+          name="question"
+          label="Question"
+          type="text"
+          required
+          placeholder="Question"
+        />
       </Stack>
 
-      <Stack spacing={1.5}>
-        <FormControl
-          size="small"
-          className="small-select"
-          error={errors.answer && chipData.length > 0}
-        >
-          <InputLabel sx={{ backgroundColor: 'white' }} required>Answer</InputLabel>
-          <Select value={type} onChange={handleTypeChange}>
-            {chipData.map((option) => (
-              <MenuItem key={option} title={option} value={option}>
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-          {/* {errors.answer && chipData.length < 0 && (
-            <FormHelperText>This field is required.</FormHelperText>
-          )} */}
-        </FormControl>
-      </Stack>
       <Stack spacing={1.5}>
         <Paper
           style={{
@@ -265,18 +254,43 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
               required
             />
           </Stack>
-          <Box display="flex" flexWrap="wrap" mt={2}>
-            {chipData.map((data) => (
-              <Chip
-                key={data.key}
-                label={data}
-                onDelete={handleDeleteChip(data)}
-                sx={{ marginRight: '5px', width: 'max-content', mb: 2 }}
-              />
-            ))}
-          </Box>
+          {chipData?.length >= 1 && (
+            <Box display="flex" flexWrap="wrap" mt={1}>
+              {chipData.map((data) => (
+                <Chip
+                  key={data.key}
+                  label={data}
+                  onDelete={handleDeleteChip(data)}
+                  sx={{ marginRight: '5px', width: 'max-content' }}
+                />
+              ))}
+            </Box>
+          )}
         </Paper>
       </Stack>
+
+      <Stack spacing={1.5}>
+        <FormControl
+          size="small"
+          className="small-select"
+          error={errors.answer && chipData.length > 0}
+        >
+          <InputLabel sx={{ backgroundColor: 'white' }} required>
+            Answer
+          </InputLabel>
+          <Select value={type} onChange={handleTypeChange}>
+            {chipData.map((option) => (
+              <MenuItem key={option} title={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </Select>
+          {/* {errors.answer && chipData.length < 0 && (
+            <FormHelperText>This field is required.</FormHelperText>
+          )} */}
+        </FormControl>
+      </Stack>
+
       <Stack
         sx={{
           marginBottom: '1rem',

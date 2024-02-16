@@ -20,9 +20,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useTheme } from '@emotion/react';
 
-import {  Tab, Tabs, alpha } from '@mui/material';
+import { Tab, Tabs, alpha } from '@mui/material';
 
 import { getAllExams } from 'src/server/api/exam';
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -99,8 +100,8 @@ export default function Exams() {
     { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
     { id: 'exam_type', label: 'Exam Type' },
-    { id: 'is_active', label: 'Is Active' },
-    { id: 'is_time_limited', label: 'Is Time Limited' },
+    { id: 'is_active', label: 'Active' },
+    { id: 'is_time_limited', label: 'Time Limited' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
   ];
@@ -231,6 +232,8 @@ export default function Exams() {
   };
   return (
     <>
+      <MetaHelmet title="Exam" />
+
       {openCreateExamDialog && (
         <CreateExamDialog
           isUpdate={openExamId}
@@ -272,7 +275,7 @@ export default function Exams() {
             onChange={(e, newValue) => setType(newValue)}
             sx={{
               px: 2.5,
-              mb:1,
+              mb: 1,
               boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
             }}
           >

@@ -16,6 +16,8 @@ export const getExcelDetails = createAsyncThunk(
     status,
     type,
     country,
+    school,
+    classID,
     dispatch,
   }) => {
     try {
@@ -26,7 +28,7 @@ export const getExcelDetails = createAsyncThunk(
           date.to || ''
         }&partner=${partner || ''}&partner_type=${partner_type || ''}&status=${status || ''}&type=${
           type || ''
-        }&country=${country || ''}`
+        }&country=${country || ''}&school=${school || ''}&class=${classID || ''}`
       );
       if (response) {
         return response;

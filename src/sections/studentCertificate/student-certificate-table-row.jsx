@@ -39,8 +39,9 @@ export default function StudentCertificateTableRow({
   index,
   page,
   rowsPerPage,
+  studentId
 }) {
-  const { certificate_number, createdAt, student,student_exam, _id } = row;
+  const { certificate_number, createdAt, student, student_exam, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -98,11 +99,18 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{certificate_number}</TableCell>
 
-          <TableCell>{student?.name}</TableCell>
+          {studentId ? <TableCell>
+            <Button variant='outlined'>
+              Download
+            </Button>
+          </TableCell> : <>
 
-          <TableCell>{student?.email}</TableCell>
+            <TableCell>{student?.name}</TableCell>
 
-          <TableCell>{student_exam?.exam?.title}</TableCell>
+            <TableCell>{student?.email}</TableCell>
+
+            <TableCell>{student_exam?.exam?.title}</TableCell>
+          </>}
 
           {/* <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
@@ -170,4 +178,5 @@ StudentCertificateTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  studentId: PropTypes.any,
 };

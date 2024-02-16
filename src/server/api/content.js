@@ -28,7 +28,9 @@ export const getAllContents = createAsyncThunk(
   async ({ page, search, limit, courseId, school, course, dispatch }) => {
     try {
       const response = await get(
-        `/content/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&course=${courseId ?? ''}&school=${school || ''}&course=${course || ''}`
+        `/content/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&course=${courseId ?? ''}&school=${school || ''}&course=${course || ''}`
       );
       if (response) {
         return response;
@@ -57,8 +59,6 @@ export const getContentDetails = createAsyncThunk(
   }
 );
 
-
-
 export const updateContentDetails = createAsyncThunk(
   'content/update',
   async ({ state, ContentId, dispatch, handleClose, handleClear }) => {
@@ -67,9 +67,12 @@ export const updateContentDetails = createAsyncThunk(
 
       const response = await put(URL, state);
       if (response) {
-        handleClose();
-        handleClear();
-
+        if (handleClose) {
+          handleClose();
+        }
+        if (handleClear) {
+          handleClear();
+        }
         dispatch(activeSnack({ type: 'success', message: 'Content updated Successfully' }));
         return response;
       }
@@ -80,7 +83,6 @@ export const updateContentDetails = createAsyncThunk(
     }
   }
 );
-
 
 export const deleteContent = createAsyncThunk('content/delete', async ({ ContentId, dispatch }) => {
   try {
@@ -117,7 +119,9 @@ export const getAcademyContentsByCourse = createAsyncThunk(
   async ({ page, search, limit, courseId, dispatch }) => {
     try {
       const response = await get(
-        `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}}&course=${courseId || ''}`
+        `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}}&course=${
+          courseId || ''
+        }`
       );
       if (response) {
         return response;

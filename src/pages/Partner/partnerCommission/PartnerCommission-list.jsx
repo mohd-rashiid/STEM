@@ -22,6 +22,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -122,7 +123,7 @@ export default function PartneredCommission() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
+      // search: searchText || '',
       type: sort,
       limit: storedRowsPerPage || table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
@@ -189,7 +190,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -257,7 +258,7 @@ export default function PartneredCommission() {
     { label: 'Partner Type', key: 'partner_type' },
   ];
 
-  const excelDownloadProducts = map(ExcelData?.partnerCommissions, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.partnerCommissions, (item, key) => ({
     ...item,
     // _id: item._id,
     direct_commission: item.direct_commission,
@@ -269,6 +270,7 @@ export default function PartneredCommission() {
 
   return (
     <>
+      <MetaHelmet title="Partner Commission" />
       {openCreatePartnerCommissionDialog && (
         <CreatePartnerCommissionDialog
           isUpdate={openCountryId}
@@ -360,9 +362,9 @@ export default function PartneredCommission() {
                   }}
                 >
                   <CSVLink
-                    data={excelDownloadProducts}
+                    data={excelDownloadData}
                     headers={headers}
-                    filename="Partner Commissions.csv"
+                    filename="Partner Commission-List.csv"
                     style={{
                       textDecoration: 'none',
                       color: 'white',
@@ -451,12 +453,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

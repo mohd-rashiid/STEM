@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
@@ -94,10 +95,10 @@ export default function StudentCertificateList({ studentId }) {
     { id: 'certificate_number', label: 'Certificate Number' },
     // { id: 'student', label: 'Student' },
     // { id: 'email', label: 'email' },
-    // { id: 'exam', label: 'Exam' },
+    { id: 'download', label: 'download' },
   ];
   if (!studentId) {
-    TABLE_HEAD.push( { id: 'student', label: 'Student' }, { id: 'email', label: 'email' },{ id: 'exam', label: 'Exam' });
+    TABLE_HEAD.push({ id: 'student', label: 'Student' }, { id: 'email', label: 'email' }, { id: 'exam', label: 'Exam' });
   }
 
   const identifier = 'admin-studentCertificate';
@@ -227,6 +228,7 @@ export default function StudentCertificateList({ studentId }) {
           open={openCreateExamDialog}
         />
       )} */}
+      <MetaHelmet title="Student Certificate" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Certificates"
@@ -379,6 +381,7 @@ export default function StudentCertificateList({ studentId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      studentId={studentId}
                     />
                   ))}
                 </TableBody>

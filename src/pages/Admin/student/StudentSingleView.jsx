@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 
 import { getStudentDetails } from 'src/server/api/student';
 import StudentCertificateList from 'src/pages/Admin/studentCertificate/Student-Certificate-list';
@@ -20,29 +20,29 @@ export default function StudentSingleView() {
   const dispatch = useDispatch()
   const studentId = params.id;
 
-  const {studentDetails} = useSelector((state)=>({
-    studentDetails:state.student.studentDetails
+  const { studentDetails } = useSelector((state) => ({
+    studentDetails: state.student.studentDetails
   }))
 
-  useEffect(()=>{
+  useEffect(() => {
     const credentials = {
-      StudentId:studentId,
+      StudentId: studentId,
       dispatch
     }
     dispatch(getStudentDetails(credentials))
-  },[dispatch, studentId])
+  }, [dispatch, studentId])
 
   return (
-    <>
-      <Stack mb={6}>
+    <Box sx={{ position: "relative" }}>
+      <Box sx={{ position: "sticky", left: "78%", top: 80, zIndex: 99, width: "fit-content" }}>
         <StudentView studentData={studentDetails} />
-      </Stack>
-      <Stack mb={10}>
+      </Box>
+      <Stack mb={10} mt={-20}>
         <StudentExamList studentId={studentId} />
       </Stack>
       <Stack>
         <StudentCertificateList studentId={studentId} />
       </Stack>
-    </>
+    </Box>
   );
 }

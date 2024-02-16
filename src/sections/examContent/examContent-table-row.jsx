@@ -41,7 +41,7 @@ export default function ExamContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { question, createdAt, answer, content_type, _id } = row;
+  const { question, createdAt, answer, content_type, _id, multi_options } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -104,6 +104,11 @@ export default function ExamContentTableRow({
             <Chip label={content_type} variant="outlined" color="primary" />
           </TableCell>
           <TableCell>{answer}</TableCell>
+          <TableCell>
+            {multi_options?.map((option, key) => (
+              <Chip key={key} sx={{ mr: 1, mb: 1 }} size='small' label={option} variant="outlined" color="info" />
+            ))}
+          </TableCell>
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />

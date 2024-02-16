@@ -1,4 +1,4 @@
-import { debounce } from 'lodash';
+import { map, debounce } from 'lodash';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -32,10 +32,15 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import Iconify from 'src/components/iconify';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
+import { CSVLink } from 'react-csv';
+
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+
 import { paths } from 'src/routes/routes/paths';
 
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
 import { TablePaginationCustom } from 'src/components/table';
@@ -64,11 +69,12 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const { loading, partnersList, partnerType, countryList } = useSelector((state) => ({
+  const { loading, partnersList, partnerType, countryList, ExcelData } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
     partnerType: state.partnerType.partnerType,
+    ExcelData: state.excel.ExcelData,
   }));
 
   // country
@@ -101,7 +107,8 @@ export default function PartnerPage() {
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState('');
+
   const total = partnersList?.total;
   const identifier = 'admin-partner';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -179,7 +186,6 @@ export default function PartnerPage() {
       search: partnerTypeSearchText,
       dispatch,
       limit: '',
-      sort: '',
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
@@ -258,6 +264,46 @@ export default function PartnerPage() {
     { label: 'Learning Center', value: 'franchise' },
     { label: 'Partner', value: 'country_head' },
   ];
+
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner',
+      sort: '',
+      date: '',
+      search: searchText,
+      partner: '',
+      partner_type: selectedPartnerType?.value,
+      lab_model: '',
+      status: '',
+      type: saleItemType,
+      country: selectedCountry?.value,
+
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, saleItemType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Name', key: 'name' },
+    { label: 'Email', key: 'email' },
+    { label: 'Partner_code', key: 'partner_code' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Qualification', key: 'qualification' },
+    { label: 'Type', key: 'type' },
+    { label: 'Country', key: 'country' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.partners, (item, key) => ({
+    ...item,
+    // _id: item._id,
+    name: item.name,
+    email: item?.email,
+    partner_code: item.partner_code,
+    phone: item.phone,
+    qualification: item?.qualification,
+    type: item?.type,
+    country: item?.country?.name,
+  }));
   return (
     <>
       <MetaHelmet title="Partners" />
@@ -277,13 +323,44 @@ export default function PartnerPage() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Partners
         </Typography>
-        <Button
-          onClick={() => setOpenCreatePartnerDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-        >
-          New Partner
-        </Button>
+        <Stack flexDirection="row" alignItems="center" spacing={2}>
+          <Stack flexDirection="row" justifyContent="flex-end" alignItems="center">
+            {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
+              <Button
+                sx={{
+                  borderRadius: '8px',
+                  padding: '6px 16px',
+                  fontSize: '14px',
+
+                  backgroundColor: '#fda92d',
+                  ':hover': { backgroundColor: '#B66816' },
+                }}
+              >
+                <CSVLink
+                  data={excelDownloadData}
+                  headers={headers}
+                  filename="Partner-List.csv"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'white',
+                    display: 'flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                  {ExcelData?.partners.length})
+                </CSVLink>
+              </Button>
+            )}
+          </Stack>
+          <Button
+            onClick={() => setOpenCreatePartnerDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+          >
+            New Partner
+          </Button>
+        </Stack>
       </Stack>
 
       <Card sx={{ padding: 3 }}>
@@ -294,6 +371,7 @@ export default function PartnerPage() {
             alignItems: 'start',
             justifyContent: 'space-around',
             flexWrap: 'wrap',
+            marginTop: '10px',
           }}
         >
           <Box sx={{ mt: -1.2 }}>
@@ -311,7 +389,7 @@ export default function PartnerPage() {
           </Box>
           <Autocomplete
             id="country-select-demo"
-            sx={{ width: 200 }}
+            sx={{ width: 180 }}
             options={optionCountry}
             autoHighlight
             size="small"
@@ -338,7 +416,7 @@ export default function PartnerPage() {
 
           <Autocomplete
             id="partnerType-select-demo"
-            sx={{ width: 200 }}
+            sx={{ width: 180 }}
             options={optionPartnerType}
             autoHighlight
             size="small"
@@ -365,7 +443,7 @@ export default function PartnerPage() {
 
           <TextField
             className="small-select"
-            sx={{ width: 200 }}
+            sx={{ width: 180 }}
             id="outlined-select-verified"
             select
             label="Type"

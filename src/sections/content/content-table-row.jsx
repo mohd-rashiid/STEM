@@ -9,7 +9,7 @@ import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
 import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
-import { Switch, Tooltip, Typography, CircularProgress } from '@mui/material';
+import { Box, Stack, Switch, Tooltip, Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -21,7 +21,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteContent } from 'src/server/api/content';
+import { deleteContent, updateContentDetails } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Label from 'src/components/label/label';
@@ -69,6 +69,20 @@ export default function ContentTableRow({
   //   });
   //   // handleCloseMenu();
   // };
+
+  const handleToggle = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        course: row?.course?._id,
+        is_locked: value,
+      },
+      ContentId: row?._id,
+      dispatch,
+    };
+    dispatch(updateContentDetails(UpdateCredentials));
+  }
+
   return (
     <>
       {loading ? (
@@ -110,32 +124,40 @@ export default function ContentTableRow({
           </TableCell>
 
           <TableCell>
-            <Switch checked={is_locked} />
+            <Switch checked={is_locked} onChange={handleToggle} />
           </TableCell>
 
-          <TableCell sx={{ display: 'flex' }}>
-            {pdf_url && (
-              <Tooltip title="PDF available, view pdf">
-                <a href={pdf_url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
-                  <TextSnippetRoundedIcon
-                    sx={{ mr: 1.5, cursor: 'pointer' }}
-                    fontSize="medium"
-                    color="warning"
-                  />
-                </a>
-              </Tooltip>
-            )}
-            {video_url && (
-              <Tooltip title="Video available">
-                <a href={video_url} target="_blank" rel="noreferrer">
-                  <PlayCircleRoundedIcon
-                    sx={{ cursor: 'pointer' }}
-                    fontSize="medium"
-                    color="error"
-                  />
-                </a>
-              </Tooltip>
-            )}
+          <TableCell>
+            <Stack sx={{ display: "flex", flexDirection: "row" }} >
+              <Box>
+                {pdf_url && (
+                  <Tooltip title="PDF available, view pdf">
+                    <a href={pdf_url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                      <TextSnippetRoundedIcon
+                        sx={{ mr: 1.5, cursor: 'pointer' }}
+                        fontSize="medium"
+                        color="warning"
+                      />
+                    </a>
+                  </Tooltip>
+                )}
+              </Box>
+              <Box>
+                {video_url && (
+                  <Tooltip title="Video available">
+                    <a href={video_url} target="_blank" rel="noreferrer">
+                      <PlayCircleRoundedIcon
+                        sx={{ cursor: 'pointer' }}
+                        fontSize="medium"
+                        color="error"
+                      />
+                    </a>
+                  </Tooltip>
+                )}
+              </Box>
+
+            </Stack>
+
           </TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>

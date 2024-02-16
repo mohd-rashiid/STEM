@@ -62,6 +62,7 @@ export default function Content() {
   const { loading, contents } = useSelector((state) => ({
     loading: state.content.loading,
     contents: state.content.contents,
+
   }));
   console.log(contents);
   const identifier = 'admin-courseContent';
@@ -99,7 +100,7 @@ export default function Content() {
 
     { id: 'description', label: 'Description' },
     { id: 'is_free', label: 'Status' },
-    { id: 'is_locked', label: 'Is Locked' },
+    { id: 'is_locked', label: 'Locked' },
     { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];

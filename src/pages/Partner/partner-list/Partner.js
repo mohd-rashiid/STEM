@@ -232,7 +232,7 @@ export default function PartnerPage() {
     { label: 'Type', key: 'type' },
   ];
 
-  const excelDownloadProducts = map(ExcelData?.partners, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.partners, (item, key) => ({
     ...item,
     // _id: item._id,
     name: item.name,
@@ -309,9 +309,9 @@ export default function PartnerPage() {
               }}
             >
               <CSVLink
-                data={excelDownloadProducts}
+                data={excelDownloadData}
                 headers={headers}
-                filename="partners.csv"
+                filename="Partner-List.csv"
                 style={{
                   textDecoration: 'none',
                   color: 'white',

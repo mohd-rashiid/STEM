@@ -23,8 +23,6 @@ import {
   DialogContent,
 } from '@mui/material';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
 import { getAllCoursesList } from 'src/server/api/courses';
 // components
 import { createExam, updateExamDetails } from 'src/server/api/exam';
@@ -42,8 +40,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [type, setType] = useState('');
-  const { role } = useGetRoles();
-  console.log(role);
+
   const handleClose = () => {
     setOpen(false);
     setOpenExamId({});
@@ -223,7 +220,9 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       </Stack>
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
-          <InputLabel sx={{ backgroundColor: 'white' }} required>Exam Type</InputLabel>
+          <InputLabel sx={{ backgroundColor: 'white' }} required>
+            Exam Type
+          </InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {typeOptions.map((option) => (
               <MenuItem key={option.value} title={option?.label} value={option.value}>

@@ -359,7 +359,7 @@ export default function CreatePartnerCommissionDialog({
   const statusOptions = [
     { label: 'SCHOOL', value: 'school' },
     { label: 'COURSE', value: 'course' },
-    { label: 'PRODUCT', value: 'product' },
+    // { label: 'PRODUCT', value: 'product' },
     { label: 'OTHER', value: 'other' },
   ];
   const handleTypeChange = (event) => {

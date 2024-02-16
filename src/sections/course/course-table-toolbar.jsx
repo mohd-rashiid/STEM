@@ -11,7 +11,8 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllSchool } from 'src/server/api/school';
+import { getAllClasses } from 'src/server/api/class';
+import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -23,20 +24,23 @@ export default function CourseTableToolbar({
   onFilters,
   //
   isSearchAvailable,
+  setSelectedLabModel,
 
-  setSelectedSchool,
+  setSelectedClass,
 
   // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
   const [schoolSearchText, setSchoolSearchText] = useState('');
+  const [searchValueLabModel, setSearchValueLabModel] = useState('');
 
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { schoolList } = useSelector((state) => ({
-    schoolList: state.school.school,
+  const { classList, labModelList } = useSelector((state) => ({
+    classList: state.class.classes,
+    labModelList: state.labModel.labModel,
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -46,19 +50,19 @@ export default function CourseTableToolbar({
     [onFilters]
   );
 
-  const optionSchool = [
+  const optionClass = [
     { label: 'All', value: '' },
-    ...(schoolList?.schools || []).map((results) => ({
-      label: results?.name,
+    ...(classList?.classes || []).map((results) => ({
+      label: results?.title,
       value: results?._id,
     })),
   ];
 
-  const handleAutocompleteChangeSchool = (e, newValue) => {
-    setSelectedSchool(newValue || '');
+  const handleAutocompleteChangeClass = (e, newValue) => {
+    setSelectedClass(newValue || '');
   };
 
-  const handleTextFieldChangeSchool = (event) => {
+  const handleTextFieldChangeClass = (event) => {
     setSchoolSearchText(event.target.value);
   };
 
@@ -67,11 +71,37 @@ export default function CourseTableToolbar({
       page: 1,
       search: schoolSearchText,
 
+      limit: 10,
+      labModel: '',
+      dispatch,
+    };
+    dispatch(getAllClasses(credentials));
+  }, [dispatch, schoolSearchText]);
+  const optionLabModel = [
+    { label: 'All', value: '' },
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedLabModel(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setSearchValueLabModel(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueLabModel,
       dispatch,
       limit: 10,
+      school: '',
     };
-    dispatch(getAllSchool(credentials));
-  }, [dispatch, schoolSearchText]);
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchValueLabModel]);
   return (
     <>
       <Stack
@@ -88,34 +118,64 @@ export default function CourseTableToolbar({
         }}
       >
         {role === 'super_admin' && (
-          <Stack lg={3}>
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: 300 }}
-              options={optionSchool}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeSchool}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="School"
-                  onChange={handleTextFieldChangeSchool}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
+          <>
+            <Stack lg={3}>
+              <Autocomplete
+                id="country-select-demo"
+                sx={{ width: 300 }}
+                options={optionClass}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeClass}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Class"
+                    onChange={handleTextFieldChangeClass}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+            <Stack lg={3}>
+              <Autocomplete
+                id="support-material-select-demo"
+                sx={{ width: 300 }}
+                options={optionLabModel}
+                autoHighlight
+                size="small"
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChange}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Lab Model"
+                    onChange={handleTextFieldChange}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
+              />
+            </Stack>
+          </>
         )}
 
         {/* <Select
@@ -262,6 +322,7 @@ CourseTableToolbar.propTypes = {
   filters: PropTypes.object,
   // dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
+  setSelectedLabModel: PropTypes.any,
 
-  setSelectedSchool: PropTypes.any,
+  setSelectedClass: PropTypes.any,
 };

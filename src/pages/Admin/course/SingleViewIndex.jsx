@@ -54,25 +54,27 @@ export default function CourseSingleView() {
       />
       <Stack>
         <Card sx={{ marginBottom: '1rem', padding: '1rem' }}>
-          <Box display='flex' justifyContent='space-between'>
-          <Typography variant='subtitle1' fontWeight={700}>
-            {CourseDetails?.title}
-          <Typography variant='body2' fontWeight={400} py={2}>
-            {CourseDetails?.description}
-          </Typography>
-          </Typography>
-          <Stack sx={{ marginTop: '10px', display: 'flex', flexDirection: 'row' }}>
-            {CourseDetails?.images &&
-              Array.isArray(CourseDetails.images) &&
-              CourseDetails.images.map((image, index) => (
-                <img
-                  key={index}
-                  src={image.url}
-                  alt={`figure ${index + 1}`}
-                  style={{  objectFit: 'contain', height:'200px', margin: '5px' }}
-                />
-              ))}
-          </Stack>
+          <Box display='flex' alignItems="start" justifyContent='space-between'>
+            <Typography variant='subtitle1' fontWeight={700}>
+              {CourseDetails?.title}
+              <Typography variant='body2' fontWeight={400} py={2} pr={4}>
+                {CourseDetails?.description}
+              </Typography>
+            </Typography>
+
+            <Box sx={{ p: 2 }}>
+              {CourseDetails?.images &&
+                Array.isArray(CourseDetails.images) &&
+                CourseDetails.images.map((image, index) => (
+                  <img
+                    key={index}
+                    src={image.url}
+                    alt={`figure ${index + 1}`}
+                    style={{ objectFit: 'cover', height: '200px', margin: '5px', borderRadius: "10px" }}
+                  />
+                ))}
+            </Box>
+
           </Box>
         </Card>
         <ContentList />

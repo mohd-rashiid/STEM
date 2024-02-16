@@ -22,10 +22,10 @@ export const getAllCourses = createAsyncThunk(
 
 export const getAllCoursesList = createAsyncThunk(
   'Courses/list',
-  async ({ page, limit, search, school, dispatch }) => {
+  async ({ page, limit, search, school, lab_model, classID, dispatch }) => {
     try {
       const response = await get(
-        `/course/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&school=${school || ''}`
+        `/course/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&school=${school || ''}&lab_model=${lab_model || ''}&class=${classID  || ''}`
       );
       return response;
     } catch (error) {
@@ -129,9 +129,7 @@ export const getPublicCourseDetails = createAsyncThunk(
   'Courses/view',
   async ({ courseId, dispatch }) => {
     try {
-      const response = await get(
-        `/course/${courseId}`
-      );
+      const response = await get(`/course/${courseId}`);
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));

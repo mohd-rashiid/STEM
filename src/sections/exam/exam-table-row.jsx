@@ -19,7 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteExam } from 'src/server/api/exam';
+import { deleteExam, updateExamDetails } from 'src/server/api/exam';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -78,6 +78,35 @@ export default function ExamTableRow({
     });
     // handleCloseMenu();
   };
+
+  const handleToggleActive = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        is_active: value,
+        course: row?.course?._id,
+      },
+      ExamId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateExamDetails(UpdateCredentials));
+  }
+
+  const handleToggleLimit = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        is_time_limited: value,
+        course: row?.course?._id,
+      },
+      ExamId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateExamDetails(UpdateCredentials));
+  }
+
   return (
     <>
       {loading ? (
@@ -119,10 +148,10 @@ export default function ExamTableRow({
             />
           </TableCell>
           <TableCell>
-            <Switch checked={is_active} />
+            <Switch checked={is_active} onChange={handleToggleActive} />
           </TableCell>
           <TableCell>
-            <Switch checked={is_time_limited} />
+            <Switch checked={is_time_limited} onChange={handleToggleLimit} />
           </TableCell>
           {/* <TableCell>
             <Label

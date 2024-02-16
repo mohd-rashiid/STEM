@@ -2,6 +2,7 @@ import moment from 'moment';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Card,
@@ -26,6 +27,11 @@ import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
 // components
 import Iconify from 'src/components/iconify';
 // import Label from 'src/components/label/Label';
+
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
+
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import TextMaxLine from 'src/components/text-max-line';
 import { TablePaginationCustom } from 'src/components/table';
@@ -55,13 +61,14 @@ const TABLE_HEAD = [
 export default function LabModel() {
   const dispatch = useDispatch();
 
-  const { loading, labModelList } = useSelector((state) => ({
+  const { loading, labModelList, ExcelData } = useSelector((state) => ({
     loading: state.labModel.loading,
     labModelList: state.labModel.labModel,
     schoolList: state.school.school,
+    ExcelData: state.excel.ExcelData,
   }));
 
-  console.log(labModelList);
+  console.log(ExcelData);
 
   const [labModelType, setLabModelType] = useState({
     tab: 0,
@@ -91,7 +98,7 @@ export default function LabModel() {
   useEffect(() => {
     const credentials = {
       page: page + 1,
-      search: searchText,
+      search: searchText || '',
       dispatch,
       limit: storedRowsPerPage || limit,
       // school: selectedSchool?.value,
@@ -182,6 +189,40 @@ export default function LabModel() {
   //   };
   //   dispatch(getAllSchool(credentials));
   // }, [dispatch, schoolSearchText]);
+  useEffect(() => {
+    const credentials = {
+      module_type: 'lab_model',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText]);
+
+  const headers = [
+    { label: '_id', key: '_id' },
+    { label: 'Title', key: 'title' },
+    { label: 'Description', key: 'description' },
+    { label: 'Lab Cost', key: 'lab_cost' },
+    { label: 'Equipment List', key: 'equipment_list' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.labModels, (item, key) => {
+    console.log('Mapped item:', item); // Add this line
+    return {
+      ...item,
+      title: item.title,
+      description: item?.description,
+      lab_cost: item.lab_cost,
+      equipment_list: item.equipment_list?.map((eq) => eq.name), // Format the equipment list
+    };
+  });
 
   return (
     <>
@@ -207,32 +248,59 @@ export default function LabModel() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Lab Model
         </Typography>
-        <Button
-          onClick={() => setOpenCreateLabModelDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-          type="button"
-        >
-          New Lab Model
-        </Button>
-      </Stack>
-      <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
-          <Stack sx={{ marginTop: -1.2 }}>
-            <ListToolbar
-              numSelected={selectedCountryIds.length}
-              filterName={searchText}
-              onFilterName={handleFilterByName}
-              setType={setLabModelType}
-              type={labModelType}
-              // handleDelete={}
-              heading={{
-                title: 'Lab Model list',
-                subTitle: `Total ${labModelList?.total} Lab Model`,
+        <Stack flexDirection="row" spacing={2} alignItems="center">
+          {ExcelData && ExcelData?.labModels && ExcelData?.labModels?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
               }}
-              children=""
-            />
-          </Stack>
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="Lab Model-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.labModels.length})
+              </CSVLink>
+            </Button>
+          )}
+          <Button
+            onClick={() => setOpenCreateLabModelDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+            type="button"
+          >
+            New Lab Model
+          </Button>
+        </Stack>
+      </Stack>
+      <Card sx={{ padding: 2 }}>
+        <Stack direction="row" alignItems="start" justifyContent="space-between" display="flex">
+          <ListToolbar
+            numSelected={selectedCountryIds.length}
+            filterName={searchText}
+            onFilterName={handleFilterByName}
+            setType={setLabModelType}
+            type={labModelType}
+            // handleDelete={}
+            heading={{
+              title: 'Lab Model list',
+              subTitle: `Total ${labModelList?.total} Lab Model`,
+            }}
+            children=""
+          />
 
           {/* <Stack>
             <Autocomplete

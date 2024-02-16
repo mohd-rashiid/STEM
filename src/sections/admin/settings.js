@@ -22,7 +22,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 export default function SettingsForm() {
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -116,7 +116,7 @@ export default function SettingsForm() {
       state: data,
       settingsId,
       dispatch,
-      navigate
+      navigate,
     };
     dispatch(updateSettingsDetails(credentials));
   });
@@ -140,13 +140,27 @@ export default function SettingsForm() {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
-              <RHFTextField name="contact_details.phone" required label="Phone" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="contact_details.phone"
+                required
+                label="Phone"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="contact_details.email" required label="Email" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="contact_details.email"
+                required
+                label="Email"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="contact_details.whatsapp_number" label="Whatsapp Number" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="contact_details.whatsapp_number"
+                label="Whatsapp Number"
+              />
             </Stack>
           </Stack>
         </Card>
@@ -173,19 +187,39 @@ export default function SettingsForm() {
 
           <Stack spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
-              <RHFTextField name="social_links.whatsapp" label="Whatsapp" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.whatsapp"
+                label="Whatsapp"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="social_links.instagram" label="Instagram" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.instagram"
+                label="Instagram"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="social_links.facebook" label="Facebook" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.facebook"
+                label="Facebook"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="social_links.linkedIn" label="Linkdin" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.linkedIn"
+                label="Linkdin"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="social_links.x" label="Twitter" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.x"
+                label="Twitter"
+              />
             </Stack>
           </Stack>
         </Card>
@@ -212,10 +246,18 @@ export default function SettingsForm() {
 
           <Stack direction="row" spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5}>
-              <RHFTextField name="defaultCurrency" label="Default Currency" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="defaultCurrency"
+                label="Default Currency"
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="defaultCurrencySymbol" label="Currency Symbol" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="defaultCurrencySymbol"
+                label="Currency Symbol"
+              />
             </Stack>
           </Stack>
         </Card>
@@ -242,10 +284,19 @@ export default function SettingsForm() {
 
           <Stack direction="row" spacing={3} sx={{ p: 3 }}>
             <Stack spacing={1.5} width="75%">
-              <RHFTextField name="exam_introduction" label="Exam Introduction" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="exam_introduction"
+                label="Exam Introduction"
+                multiline={4}
+              />
             </Stack>
             <Stack spacing={1.5}>
-              <RHFTextField name="question_limit" label="Questions per page" />
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="question_limit"
+                label="Questions per page"
+              />
             </Stack>
           </Stack>
         </Card>
