@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useForm } from 'react-hook-form';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -13,15 +12,19 @@ import InputAdornment from '@mui/material/InputAdornment';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
   TextField,
   Typography,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
+
+import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 // components
 import { colors } from 'src/theme/colors';
@@ -37,6 +40,8 @@ UpdateSchoolDialog.propTypes = {
 export default function UpdateSchoolDialog({ open, setOpen }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const { data: userType } = useGetEncryptLocalData('partnerType');
+  const { role } = useGetRoles();
 
   const dispatch = useDispatch();
 
@@ -48,67 +53,14 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
   }));
 
   // partner
-  const [partner, setPartner] = useState('Search Partner ');
-  const [selectedPartnerId, setSelectedPartnerId] = useState();
+  const [selectedPartner, setSelectedPartner] = useState();
   const [partnerSearchText, setPartnerSearchText] = useState('');
+
   // LabModel
-  const [labModel, setLabModel] = useState('Search Lab Model');
-  const [selectedLabModelId, setSelectedLabModelId] = useState();
+  const [selectedLabModel, setSelectedLabModel] = useState();
   const [labModelSearchText, setLabModelSearchText] = useState('');
 
-  function handlerFinalValuePartner(event) {
-    setPartner(event.label);
-    setSelectedPartnerId(event.value);
-  }
-  const optionPartner = [
-    {
-      options: (partnersList?.partners || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
   // lab model
-  function handlerFinalValueLabModel(event) {
-    setLabModel(event.label);
-    setSelectedLabModelId(event.value);
-  }
-  const optionLabModel = [
-    {
-      options: (labModelList?.labModels || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersLabModel = (textEntered) => {
-    setLabModelSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: labModelSearchText,
-
-      dispatch,
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [labModelSearchText, dispatch]);
 
   const {
     register,
@@ -132,8 +84,8 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
     const credentials = {
       state: {
         ...formData,
-        partner: selectedPartnerId,
-        lab_model: selectedLabModelId,
+        partner: selectedPartner?.value,
+        lab_model: selectedLabModel?.value,
       },
       dispatch,
       handleClose,
@@ -142,6 +94,64 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
 
     dispatch(createSchool(credentials));
   };
+
+  // partner
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartner(newValue || '');
+  };
+  const optionPartner = [
+    { label: 'All', value: '' },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleEntersPartner = (textEntered) => {
+    setPartnerSearchText(textEntered);
+  };
+
+  useEffect(() => {
+    if (userType === 'country_head' || role === 'super_admin') {
+      const credentials = {
+        page: '',
+        search: partnerSearchText,
+        dispatch,
+        limit: '',
+        type: '',
+        partner_type: '',
+        country: '',
+      };
+      dispatch(getAllPartner(credentials));
+    }
+  }, [dispatch, partnerSearchText, role, userType]);
+
+  // lab model
+
+  const handleTextFieldChange = (event) => {
+    setLabModelSearchText(event.target.value);
+  };
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedLabModel(newValue?.value || '');
+  };
+  const optionLabModel = [
+    { label: 'All', value: '' },
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: labModelSearchText,
+      limit: 10,
+      school: '',
+      dispatch,
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, labModelSearchText]);
 
   return (
     <div>
@@ -170,26 +180,31 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
                 >
                   Select Partner
                 </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersPartner}
-                  placeholder={partner}
-                  value={partner}
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: 200 }}
                   options={optionPartner}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValuePartner(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handlePartnerAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner"
+                      onChange={handleEntersPartner}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
                 />
               </Stack>
 
@@ -204,26 +219,30 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
                 >
                   Select Lab Model
                 </Typography>
-                <ReactSelect
-                  onInputChange={handleEntersLabModel}
-                  placeholder={labModel}
-                  value={labModel}
+                <Autocomplete
+                  id="labModel-select-demo"
+                  sx={{ width: 300 }}
                   options={optionLabModel}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueLabModel(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%', marginLeft: '0px !important' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChange}
+                  className="small-select"
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Choose a Lab Model"
+                      onChange={handleTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
                 />
               </Stack>
               <Stack spacing={2} direction="row">

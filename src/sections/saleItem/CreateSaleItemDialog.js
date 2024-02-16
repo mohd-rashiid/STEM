@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import ReactSelect from 'react-select';
 import { useState, useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,6 +9,7 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
@@ -19,6 +19,7 @@ import {
   InputLabel,
   DialogTitle,
   FormControl,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
@@ -26,8 +27,8 @@ import {
 import { colors } from 'src/theme/colors';
 // components
 import { getAllCountry } from 'src/server/api/country';
-import { getAllCourses } from 'src/server/api/courses';
 import { createSaleItem } from 'src/server/api/saleItem';
+import { getAllCoursesList } from 'src/server/api/courses';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
@@ -43,63 +44,27 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
 
   const dispatch = useDispatch();
 
-  const { loading, error, countryList, partnerTypesList, courseList } = useSelector((state) => ({
+  const { loading, error, countryList, partnerType, courseList } = useSelector((state) => ({
     loading: state.partnerType.loading,
     error: state.partnerType.error,
     countryList: state.country.country,
-    partnerTypesList: state.partnerType.partnerType,
+    partnerType: state.partnerType.partnerType,
     courseList: state.Course.courses,
   }));
 
-  console.log(countryList);
   const [imagesPreview, setImagesPreview] = useState([]);
   // country
-  const [country, setCountry] = useState('Search Country');
-  const [selectedCountryId, setSelectedCountryId] = useState();
+  const [selectedCountry, setSelectedCountry] = useState('');
   const [countrySearchText, setCountrySearchText] = useState('');
+
   // partner type
-  const [partnerType, setPartnerType] = useState('Search Partner Type');
-  const [selectedPartnerTypeId, setSelectedPartnerTypeId] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState();
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+
   // Courses
-  const [Courses, setCourses] = useState('Search Courses ');
-  const [selectedCoursesId, setSelectedCoursesId] = useState();
-  const [coursesSearchText, setCoursesSearchText] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState();
+  const [courseSearchText, setCourseSearchText] = useState('');
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     search: countrySearchText,
-  //     dispatch,
-  //   };
-  //   dispatch(getAllSession(credentials));
-  // }, [countrySearchText, dispatch]);
-  console.log(selectedCountryId);
-  function handlerFinalValueCountry(event) {
-    setCountry(event.label);
-    setSelectedCountryId(event.value);
-  }
-  const optionSession = [
-    {
-      options: (countryList?.countries || [])?.map((results) => ({
-        label: results?.name,
-        value: results?._id,
-      })),
-    },
-  ];
-
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: countrySearchText,
-
-      dispatch,
-    };
-    dispatch(getAllCountry(credentials));
-  }, [countrySearchText, dispatch]);
   const {
     register,
     handleSubmit,
@@ -124,14 +89,9 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
       state: {
         ...formData,
         type: formData.type,
-        country: selectedCountryId,
-        course: selectedCoursesId,
-        partner_type: selectedPartnerTypeId,
-        // price: parseInt(formData?.price, 10),
-        // offer_price: parseInt(formData?.offer_price, 10),
-        // tax_percentage: parseInt(formData?.tax_percentage, 10),
-        // tax_amount: parseInt(formData?.tax_amount, 10),
-        // commission_percentage: parseInt(formData?.commission_percentage, 10),
+        country: selectedCountry?.value,
+        course: selectedCourse?.value,
+        partner_type: selectedPartnerType?.value,
         sale_item_images: imagesPreview,
       },
       dispatch,
@@ -141,22 +101,77 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
 
     dispatch(createSaleItem(credentials));
   };
-  function handlerFinalValuePartnerType(event) {
-    setPartnerType(event.label);
-    setSelectedPartnerTypeId(event.value);
-  }
-  const optionPartnerType = [
-    {
-      options: (partnerTypesList?.partnerTypes || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
+
+  const optionCourse = [
+    { label: 'All', value: '' },
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
 
-  const handleEntersPartnerType = (textEntered) => {
-    setPartnerTypeSearchText(textEntered);
+  const handleAutocompleteChangeCourse = (e, newValue) => {
+    setSelectedCourse(newValue || '');
   };
+
+  const handleTextFieldChangeCourse = (event) => {
+    setCourseSearchText(event.target.value);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: courseSearchText,
+
+      limit: 10,
+      school: '',
+      dispatch,
+    };
+    dispatch(getAllCoursesList(credentials));
+  }, [dispatch, courseSearchText]);
+
+  // country
+  const handleAutocompleteChangeCountry = (newValue) => {
+    setSelectedCountry(newValue || '');
+  };
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleEntersCountry = (textEntered) => {
+    setCountrySearchText(textEntered);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: '',
+      limit: '',
+      search: countrySearchText,
+      dispatch,
+    };
+    dispatch(getAllCountry(credentials));
+  }, [countrySearchText, dispatch]);
+
+  // partner type
+  const optionPartnerType = [
+    { label: 'All', value: '' },
+    ...(partnerType?.partnerTypes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setPartnerTypeSearchText(event.target.value);
+  };
+
   useEffect(() => {
     const credentials = {
       page: '',
@@ -167,33 +182,7 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
-  // courses
-  function handlerFinalValueCourses(event) {
-    setCourses(event.label);
-    setSelectedCoursesId(event.value);
-  }
-  const optionCourses = [
-    {
-      options: (courseList?.courses || [])?.map((results) => ({
-        label: results?.title,
-        value: results?._id,
-      })),
-    },
-  ];
 
-  const handleEntersCourses = (textEntered) => {
-    setCoursesSearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: coursesSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllCourses(credentials));
-  }, [dispatch, coursesSearchText]);
   return (
     <div>
       <Dialog
@@ -210,39 +199,31 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
               <Stack spacing={2} direction="row">
-                {/* <TextField
-                  required
-                  name="country"
-                  label="Country"
-                  {...register('country', {
-                    required: { value: true, message: 'country is required' },
-                  })}
-                  error={!!errors.country}
-                  helperText={errors?.country?.message}
-                  sx={{ width: '100%', mb: 2 }}
+                <Autocomplete
+                  id="country-select-demo"
+                  sx={{ width: 200 }}
+                  options={optionCountry}
+                  autoHighlight
                   size="small"
-                  type="text"
-                /> */}
-                <ReactSelect
-                  onInputChange={handleEntersCountry}
-                  placeholder={country}
-                  value={country}
-                  options={optionSession}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueCountry(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Country"
+                      onChange={handleEntersCountry}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
                 />
               </Stack>
 
@@ -273,26 +254,31 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
                 </FormControl>
               </Stack>
               <Stack spacing={2} direction="row">
-                <ReactSelect
-                  onInputChange={handleEntersPartnerType}
-                  placeholder={partnerType}
-                  value={partnerType}
+                <Autocomplete
+                  id="partnerType-select-demo"
+                  sx={{ width: 200 }}
                   options={optionPartnerType}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValuePartnerType(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      onChange={handleTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
                 />
               </Stack>
               <Stack spacing={2} direction="row">
@@ -341,123 +327,33 @@ export default function CreateSaleItemDialog({ open, setOpen }) {
                   imageSize={4}
                 />
               </Stack>
-              {/* <Stack spacing={2} direction={'row'}>
-                <TextField
-                  name="price"
-                  label="Price"
-                  {...register('price', {
-                    required: {
-                      value: false,
-                      message: 'price  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.price}
-                  helperText={errors?.price?.message}
-                  size="small"
-                  type="number"
-                />
-                <TextField
-                  name="offer_price"
-                  label="Offer Price"
-                  {...register('offer_price', {
-                    required: {
-                      value: false,
-                      message: 'Offer Price  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.offer_price}
-                  helperText={errors?.offer_price?.message}
-                  size="small"
-                  type="number"
-                />
-              </Stack>
-              <Stack spacing={2} direction={'row'}>
-                <TextField
-                  name="tax_percentage"
-                  label="Tax Percentage"
-                  {...register('tax_percentage', {
-                    required: {
-                      value: false,
-                      message: 'Tax Percentage  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.tax_percentage}
-                  helperText={errors?.tax_percentage?.message}
-                  size="small"
-                  type="number"
-                />
-                <TextField
-                  name="tax_amount"
-                  label="Tax Amount"
-                  {...register('tax_amount', {
-                    required: {
-                      value: false,
-                      message: 'Tax Amount  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.tax_amount}
-                  helperText={errors?.tax_amount?.message}
-                  size="small"
-                  type="number"
-                />
-              </Stack>
-              <Stack spacing={2} direction={'row'}>
-                <TextField
-                  name="commission_percentage"
-                  label="Commission Percentage"
-                  {...register('commission_percentage', {
-                    required: {
-                      value: false,
-                      message: 'Commission Percentage  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.commission_percentage}
-                  helperText={errors?.commission_percentage?.message}
-                  size="small"
-                  type="number"
-                />
-                <TextField
-                  name="link"
-                  label="Link"
-                  {...register('link', {
-                    required: {
-                      value: false,
-                      message: 'Link  is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.link}
-                  helperText={errors?.link?.message}
-                  size="small"
-                  type="text"
-                />
-              </Stack> */}
+
               <Stack spacing={2} direction="row">
-                <ReactSelect
-                  onInputChange={handleEntersCourses}
-                  placeholder={Courses}
-                  value={Courses}
-                  options={optionCourses}
-                  classNamePrefix="select2-selection"
-                  onChange={(e) => handlerFinalValueCourses(e)}
-                  type="text"
-                  isLoading={loading}
-                  menuPortalTarget={document.body}
-                  styles={{
-                    container: (base) => ({ ...base, width: '100%' }),
-                    valueContainer: (base) => ({ ...base, width: '100%' }),
-                    menuPortal: (base) => ({
-                      ...base,
-                      // Set the width to 100%
-                      borderRadius: '4px',
-                      zIndex: 9999,
-                    }),
-                  }}
+                <Autocomplete
+                  id="course-select-demo"
+                  sx={{ width: 250 }}
+                  options={optionCourse}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChangeCourse}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Course"
+                      onChange={handleTextFieldChangeCourse}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
                 />
               </Stack>
               <Stack spacing={2} direction="row">

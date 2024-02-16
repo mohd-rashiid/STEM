@@ -24,7 +24,7 @@ export default function ExamTableToolbar({
   onFilters,
   //
   isSearchAvailable,
-  type, 
+  type,
   setType,
   setTypeLabel,
   setSelectedSchool,
@@ -102,6 +102,7 @@ export default function ExamTableToolbar({
     };
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, courseSearchText]);
+
   const typeOptions = [
     { label: 'School', value: 'school' },
     { label: 'Course', value: 'course' },
@@ -158,7 +159,7 @@ export default function ExamTableToolbar({
             </Stack>
             <Stack lg={3}>
               <Autocomplete
-                id="country-select-demo"
+                id="course-select-demo"
                 sx={{ width: 250 }}
                 options={optionCourse}
                 autoHighlight

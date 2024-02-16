@@ -41,15 +41,10 @@ export default function SchoolTableToolbar({
     labModelList: state.labModel.labModel,
   }));
   // LabModel
-  const [searchValue, setSearchValue] = useState('');
 
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedLabModel(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-  };
+
+
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -57,6 +52,14 @@ export default function SchoolTableToolbar({
     [onFilters]
   );
 
+  const [searchLabModel, setSearchLabModel] = useState('');
+
+  const handleTextFieldChange = (event) => {
+    setSearchLabModel(event.target.value);
+  };
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedLabModel(newValue?.value || '');
+  };
   const optionLabModel = [
     { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
@@ -68,14 +71,15 @@ export default function SchoolTableToolbar({
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: searchValue,
+      search: searchLabModel,
       limit: 10,
       school: '',
       dispatch,
     };
     console.log('Credentials:', credentials);
     dispatch(getAllLabModel(credentials));
-  }, [dispatch, searchValue]);
+  }, [dispatch, searchLabModel]);
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -117,7 +121,7 @@ export default function SchoolTableToolbar({
       >
         <Stack lg={3}>
           <Autocomplete
-            id="country-select-demo"
+            id="labModel-select-demo"
             sx={{ width: 300 }}
             options={optionLabModel}
             autoHighlight
