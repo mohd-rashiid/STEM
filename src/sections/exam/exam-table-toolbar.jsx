@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import { Box,  Autocomplete } from '@mui/material';
+import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -29,7 +29,7 @@ export default function ExamTableToolbar({
   setTypeLabel,
   setSelectedSchool,
   setSelectedCourse,
-  // dateFilter,
+  dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
@@ -49,6 +49,7 @@ export default function ExamTableToolbar({
     },
     [onFilters]
   );
+  const { state, setState } = dateFilter;
 
   // const optionSchool = [
   //   { label: 'All', value: '' },
@@ -103,7 +104,7 @@ export default function ExamTableToolbar({
     };
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, courseSearchText]);
-  
+
   // const typeOptions = [
   //   { label: 'School', value: 'school' },
   //   { label: 'Course', value: 'course' },
@@ -188,7 +189,39 @@ export default function ExamTableToolbar({
             </Stack>
           </>
         )}
-
+        <Stack flexDirection="row" lg={4}>
+          <TextField
+            name="date"
+            label="From Date"
+            sx={{ width: '100%', mr: 2 }}
+            size="small"
+            type="date"
+            variant="filled"
+            inputProps={{ maxLength: 4 }}
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setState({
+                ...state,
+                from: e.target.value,
+              })
+            }
+          />
+          <TextField
+            name="date"
+            label="To Date"
+            sx={{ width: '100%' }}
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setState({
+                ...state,
+                to: e.target.value,
+              })
+            }
+          />
+        </Stack>
         {/* <Stack lg={3} sx={{ width: '100%' }}>
           <FormControl size="small" className="small-select">
             <InputLabel sx={{ backgroundColor: 'white' }}>Exam Type</InputLabel>
@@ -274,4 +307,5 @@ ExamTableToolbar.propTypes = {
   setSelectedCourse: PropTypes.any,
   type: PropTypes.any,
   setSelectedSchool: PropTypes.any,
+  dateFilter: PropTypes.object,
 };

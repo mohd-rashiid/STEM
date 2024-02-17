@@ -14,12 +14,7 @@ export const getAllState = createAsyncThunk(
       );
       console.log(response);
       if (response) {
-        return {
-          // response,
-          states: response?.states,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -40,12 +35,7 @@ export const getAllDistrict = createAsyncThunk(
       );
       console.log(response);
       if (response) {
-        return {
-          // response,
-          districts: response?.districts,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

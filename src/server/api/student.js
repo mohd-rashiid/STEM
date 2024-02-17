@@ -42,11 +42,13 @@ export const createStudent = createAsyncThunk(
 
 export const getAllStudents = createAsyncThunk(
   'student/list',
-  async ({ page, search, limit, school, student_type, dispatch }) => {
+  async ({ page, search, date, limit, school, student_type, dispatch }) => {
     try {
       const URL_ALL = `/student/admin/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${
         limit || 5
-      }&school=${school || ''}&student_type=${student_type || ''}`;
+      }&school=${school || ''}&student_type=${student_type || ''}&dateFrom=${
+        date?.from || ''
+      }&dateTo=${date?.to || ''}`;
       //
       const response = await get(URL_ALL);
       // console.log(response);

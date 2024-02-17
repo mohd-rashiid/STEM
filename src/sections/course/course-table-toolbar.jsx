@@ -28,7 +28,7 @@ export default function CourseTableToolbar({
 
   setSelectedClass,
 
-  // dateFilter,
+  dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
@@ -37,7 +37,6 @@ export default function CourseTableToolbar({
 
   const dispatch = useDispatch();
 
-  // const { sate, setSate } = dateFilter;
   const { classList, labModelList } = useSelector((state) => ({
     classList: state.class.classes,
     labModelList: state.labModel.labModel,
@@ -49,7 +48,7 @@ export default function CourseTableToolbar({
     },
     [onFilters]
   );
-
+  const { state, setState } = dateFilter;
   const optionClass = [
     { label: 'All', value: '' },
     ...(classList?.classes || []).map((results) => ({
@@ -122,7 +121,7 @@ export default function CourseTableToolbar({
             <Stack lg={3}>
               <Autocomplete
                 id="country-select-demo"
-                sx={{ width: 300 }}
+                sx={{ width: 200 }}
                 options={optionClass}
                 autoHighlight
                 size="small"
@@ -150,7 +149,7 @@ export default function CourseTableToolbar({
             <Stack lg={3}>
               <Autocomplete
                 id="support-material-select-demo"
-                sx={{ width: 300 }}
+                sx={{ width: 200 }}
                 options={optionLabModel}
                 autoHighlight
                 size="small"
@@ -220,18 +219,19 @@ export default function CourseTableToolbar({
             },
           }}
         /> */}
-        {/* <Stack flexDirection="row" lg={6}>
+        <Stack flexDirection="row" lg={3}>
           <TextField
             name="date"
             label="From Date"
             sx={{ width: '100%', mr: 2 }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
+            inputProps={{ maxLength: 4 }}
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setSate({
-                ...sate,
+              setState({
+                ...state,
                 from: e.target.value,
               })
             }
@@ -242,17 +242,16 @@ export default function CourseTableToolbar({
             sx={{ width: '100%' }}
             size="small"
             type="date"
-            variant="standard"
+            variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setSate({
-                ...sate,
+              setState({
+                ...state,
                 to: e.target.value,
               })
             }
           />
-        </Stack> */}
-
+        </Stack>
         {isSearchAvailable && (
           <Stack
             direction="row"
@@ -279,7 +278,16 @@ export default function CourseTableToolbar({
           </Stack>
         )}
       </Stack>
-
+      {/* <Stack
+        sx={{
+          marginBottom: '5px',
+          display: 'flex',
+          justifyContent: 'flex-end',
+          alignItems: 'center',
+        }}
+      >
+       
+      </Stack> */}
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
@@ -320,7 +328,7 @@ export default function CourseTableToolbar({
 CourseTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,
-  // dateFilter: PropTypes.object,
+  dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
   setSelectedLabModel: PropTypes.any,
 

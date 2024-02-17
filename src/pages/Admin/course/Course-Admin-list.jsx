@@ -10,6 +10,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
+import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
@@ -17,10 +18,14 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import Label from 'src/components/label';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+
+import { Tab, Tabs } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
@@ -70,6 +75,8 @@ export default function Course() {
     ExcelData: state.excel.ExcelData,
   }));
   console.log(courseList);
+  const theme = useTheme();
+
   const identifier = 'admin-course';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   // const [saleStatus, setSaleStatus] = useState('');
@@ -88,11 +95,12 @@ export default function Course() {
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
   const [openSchoolId, setOpenSchoolId] = useState({});
   const [searchText, setSearchText] = useState();
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
-  // const [sort, setSort] = useState('school');
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
+
+  const [sort, setSort] = useState('');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = courseList?.total;
@@ -112,6 +120,8 @@ export default function Course() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
+      sort,
+      date: sortDate,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       lab_model: selectedLabModel?.value,
@@ -128,6 +138,8 @@ export default function Course() {
     selectedClass?.value,
     storedRowsPerPage,
     selectedLabModel?.value,
+    sortDate,
+    sort,
   ]);
 
   useEffect(() => {
@@ -140,33 +152,33 @@ export default function Course() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   {
-  //     value: 'school',
-  //     label: 'School',
-  //     color: 'info',
-  //     count: courseList?.response?.count?.totalSchoolCount,
-  //   },
-  //   {
-  //     value: 'course',
-  //     label: 'Course',
-  //     color: 'success',
-  //     count: courseList?.response?.count?.totalCourseCount,
-  //   },
-  //   // {
-  //   //   value: 'product',
-  //   //   label: 'Product',
-  //   //   color: 'info',
-  //   //   count: courseList?.response?.count?.totalProductCount,
-  //   // },
+  const TABS = [
+    {
+      value: 'active',
+      label: 'Active',
+      color: 'info',
+      count: courseList?.count?.activeCount,
+    },
+    {
+      value: 'inActive',
+      label: 'InActive',
+      color: 'success',
+      count: courseList?.count?.inActiveCount,
+    },
+    // {
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'info',
+    //   count: courseList?.count?.totalProductCount,
+    // },
 
-  //   {
-  //     value: 'other',
-  //     label: 'Other',
-  //     color: 'error',
-  //     count: courseList?.response?.count?.totalOtherCount,
-  //   },
-  // ];
+    {
+      value: 'deleted',
+      label: 'Deleted',
+      color: 'error',
+      count: courseList?.count?.deletedCount,
+    },
+  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -178,7 +190,7 @@ export default function Course() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -225,8 +237,8 @@ export default function Course() {
   useEffect(() => {
     const credentials = {
       module_type: 'course',
-      sort: '',
-      date: '',
+      sort,
+      date: sortDate,
       search: searchText || '',
       partner: '',
       partner_type: '',
@@ -239,7 +251,7 @@ export default function Course() {
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedLabModel?.value, selectedClass?.value]);
+  }, [dispatch, searchText, selectedLabModel?.value, selectedClass?.value, sortDate, sort]);
 
   const headers = [
     { label: '_id', key: '_id' },
@@ -325,12 +337,40 @@ export default function Course() {
         />
 
         <Card>
+          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={
+                    <Label
+                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      color={tab.color}
+                    >
+                      {tab.count}
+                    </Label>
+                  }
+                />
+              ))}
+            </Tabs>
+          </Stack>
 
           <CourseTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedClass={setSelectedClass}
             isSearchAvailable
+            dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedLabModel={setSelectedLabModel}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
@@ -404,12 +444,12 @@ export default function Course() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>
@@ -454,7 +494,7 @@ export default function Course() {
             identifier={identifier}
           />
         </Card>
-      </Container >
+      </Container>
 
       <ConfirmDialog
         open={confirm.value}

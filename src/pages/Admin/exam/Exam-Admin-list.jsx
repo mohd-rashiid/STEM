@@ -60,7 +60,9 @@ export default function Exams() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const [type, setType] = useState('');
+
   const [typeLabel, setTypeLabel] = useState();
+  const [sort, setSort] = useState('');
 
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
@@ -86,10 +88,10 @@ export default function Exams() {
   const [openCreateExamDialog, setOpenCreateExamDialog] = useState(false);
   const [openExamId, setOpenExamId] = useState({});
   const [searchText, setSearchText] = useState();
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
   // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
@@ -116,7 +118,8 @@ export default function Exams() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-
+      sort,
+      date: sortDate,
       school: selectedSchool?.value,
       course: selectedCourse?.value,
       exam_type: type,
@@ -132,6 +135,8 @@ export default function Exams() {
     selectedCourse?.value,
     type,
     storedRowsPerPage,
+    sort,
+    sortDate,
   ]);
 
   useEffect(() => {
@@ -145,12 +150,12 @@ export default function Exams() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    {
-      value: '',
-      label: 'All',
-      color: 'default',
-      count: examList?.count?.allCount ?? 0,
-    },
+    // {
+    //   value: '',
+    //   label: 'All',
+    //   color: 'default',
+    //   count: examList?.count?.allCount ?? 0,
+    // },
     {
       value: 'school',
       label: 'School',
@@ -170,7 +175,26 @@ export default function Exams() {
       count: examList?.count?.commonCount ?? 0,
     },
   ];
-
+  const TABSORT = [
+    {
+      value: 'all',
+      label: 'All',
+      color: 'default',
+      count: examList?.count?.allCount ?? 0,
+    },
+    {
+      value: 'active',
+      label: 'Active',
+      color: 'success',
+      count: examList?.count?.activeCount ?? 0,
+    },
+    {
+      value: 'inactive',
+      label: 'Inactive',
+      color: 'warning',
+      count: examList?.count?.inactiveCount ?? 0,
+    },
+  ];
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
@@ -181,7 +205,7 @@ export default function Exams() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -270,30 +294,54 @@ export default function Exams() {
         />
 
         <Card>
-          <Tabs
-            value={type}
-            onChange={(e, newValue) => setType(newValue)}
-            sx={{
-              px: 2.5,
-              mb: 1,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs>
+          <Stack display="flex" flexDirection="row">
+            <Tabs
+              md={6}
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                mb: 1,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABSORT?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={<Label color={tab.color}>{tab.count}</Label>}
+                />
+              ))}
+            </Tabs>
+            <Tabs
+              md={6}
+              value={type}
+              onChange={(e, newValue) => setType(newValue)}
+              sx={{
+                px: 2.5,
+                mb: 1,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={<Label color={tab.color}>{tab.count}</Label>}
+                />
+              ))}
+            </Tabs>
+          </Stack>
           <ExamTableToolbar
             type={type}
             setType={setType}
             setTypeLabel={setTypeLabel}
             // filters={sort}
+            dateFilter={{ state: sortDate, setState: setSortDate }}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedSchool={setSelectedSchool}
             setSelectedCourse={setSelectedCourse}
@@ -375,12 +423,12 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

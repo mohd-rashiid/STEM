@@ -94,7 +94,7 @@ export default function PartneredCommission() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-
+console.log(tableData)
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Joined On' },

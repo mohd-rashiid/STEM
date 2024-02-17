@@ -39,7 +39,7 @@ export default function StudentCertificateTableRow({
   index,
   page,
   rowsPerPage,
-  studentId
+  studentId,
 }) {
   const { certificate_number, createdAt, student, student_exam, _id } = row;
 
@@ -99,18 +99,15 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{certificate_number}</TableCell>
 
-          {studentId ? <TableCell>
-            <Button variant='outlined'>
-              Download
-            </Button>
-          </TableCell> : <>
+          <TableCell>
+            <Button variant="outlined">Download</Button>
+          </TableCell>
 
-            <TableCell>{student?.name}</TableCell>
+          <TableCell>{student?.name}</TableCell>
 
-            <TableCell>{student?.email}</TableCell>
+          <TableCell>{student?.email}</TableCell>
 
-            <TableCell>{student_exam?.exam?.title}</TableCell>
-          </>}
+          <TableCell>{student_exam?.exam?.title}</TableCell>
 
           {/* <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>

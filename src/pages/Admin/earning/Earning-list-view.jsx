@@ -114,7 +114,7 @@ export default function EarningListView({ minimal, partnerId }) {
     }
   }, [
     dispatch,
-    partnerId,
+    partnerId, 
     partnerType,
     searchText,
     selectedPartner?.value,
@@ -210,9 +210,10 @@ export default function EarningListView({ minimal, partnerId }) {
     { label: 'Status', key: 'status' },
     { label: 'Total Price', key: 'total_price' },
     { label: 'Sale Type', key: 'type' },
+    { label: 'Partner', key: 'partner' },
   ];
 
-  const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({ 
     ...item,
     // _id: item._id,
     commission_amount: item.commission_amount,
@@ -220,6 +221,7 @@ export default function EarningListView({ minimal, partnerId }) {
     status: item.status,
     total_price: item.total_price,
     type: item?.sale?.type,
+    partner: item?.partner?.name,
   }));
   return (
     <>
@@ -320,7 +322,7 @@ export default function EarningListView({ minimal, partnerId }) {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
-          // add other filters dropdown
+            // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -393,12 +395,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

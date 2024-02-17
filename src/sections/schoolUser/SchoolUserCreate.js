@@ -112,9 +112,9 @@ export default function CreateSchoolUserDialog({ open, setOpen, isUpdate, setOpe
     if (isUpdate?._id) {
       const credentialsUpdate = {
         state: {
-          ...formData,
+          // ...formData,
+          name: formData?.name,
           school: selectedSchool?.value,
-          otp: (formData?.otp || isUpdate.otp).toString(),
         },
         schoolUserId: isUpdate?._id,
         dispatch,

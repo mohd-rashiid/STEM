@@ -183,7 +183,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -378,7 +378,7 @@ export default function PartneredCommission() {
               setSelectedCountry={setSelectedCountry}
             />
           </Stack>
-          {!table?.dense && (
+          {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (
             <PartnerCommissionFiltersResult
               filters={[
                 {
@@ -445,12 +445,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

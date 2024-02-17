@@ -20,7 +20,7 @@ export default function StudentTableToolbar({
 
   setSelectedSchool,
 
-  // dateFilter,
+  dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
@@ -28,7 +28,7 @@ export default function StudentTableToolbar({
 
   // const dispatch = useDispatch();
 
-  // const { sate, setSate } = dateFilter;
+  const { state, setState } = dateFilter;
   // const { schoolList } = useSelector((state) => ({
   //   schoolList: state.school.school,
   // }));
@@ -84,6 +84,39 @@ export default function StudentTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
+        <Stack flexDirection="row" lg={6}>
+          <TextField
+            name="date"
+            label="From Date"
+            sx={{ width: '100%', mr: 2 }}
+            size="small"
+            type="date"
+            variant="filled"
+            inputProps={{ maxLength: 4 }}
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setState({
+                ...state,
+                from: e.target.value,
+              })
+            }
+          />
+          <TextField
+            name="date"
+            label="To Date"
+            sx={{ width: '100%' }}
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setState({
+                ...state,
+                to: e.target.value,
+              })
+            }
+          />
+        </Stack>
         {/* {role === 'super_admin' && (
           <Stack lg={3}>
             <Autocomplete
@@ -257,7 +290,7 @@ export default function StudentTableToolbar({
 StudentTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   // filters: PropTypes.object,
-  // dateFilter: PropTypes.object,
+  dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
 
   setSelectedSchool: PropTypes.any,

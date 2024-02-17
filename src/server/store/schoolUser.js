@@ -32,13 +32,13 @@ export const schoolUserSlice = createSlice({
       state.loading = true;
     },
     [createSchoolUser.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schools;
-      const newSchoolList = jsonState?.schools;
+      const jsonState = covertToJSON(state)?.schoolUser;
+      const newSchoolList = jsonState?.schoolUsers;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schools: Array.isArray(newSchoolList)
-          ? [action.payload, ...newSchoolList]
-          : [action.payload],
+        schoolUsers: Array.isArray(newSchoolList)
+          ? [action.payload]
+          : [action.payload, ...newSchoolList],
       };
       state.loading = false;
       state.schoolUserDetails = action.payload;
@@ -81,9 +81,25 @@ export const schoolUserSlice = createSlice({
     [updateSchoolUserDetails.pending]: (state) => {
       state.loading = true;
     },
+    // [updateSchoolUserDetails.fulfilled]: (state, action) => {
+    //   state.loading = false;
+    //   state.schoolUserDetails = action.payload;
+    //   state.error = {};
+    // },
     [updateSchoolUserDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state).schoolUser;
+      console.log(jsonState);
+      const modifiedSchoolUserList = {
+        ...jsonState,
+        schoolusers: jsonState?.schoolusers?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
       state.loading = false;
+      // state.exams = modifiedSchoolUserList;
       state.schoolUserDetails = action.payload;
+      state.schoolUser = modifiedSchoolUserList;
       state.error = {};
     },
     [updateSchoolUserDetails.rejected]: (state, action) => {
@@ -101,7 +117,9 @@ export const schoolUserSlice = createSlice({
 
       const modifiedSchoolUserList = {
         ...jsonState,
-        schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
+        schoolusers: jsonState.schoolusers?.filter(
+          (schoolusers) => schoolusers._id !== action.payload
+        ),
       };
 
       state.loading = false;
