@@ -11,7 +11,7 @@ import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import { Typography, CircularProgress } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
+// import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -47,19 +47,19 @@ export default function SchoolTableRow({
   const popover = usePopover();
   const navigate = useNavigate();
   const { role } = useGetRoles();
-  const router = useRouter();
+  // const router = useRouter();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
   //     state: _id,
   //   });
   // };
   // eslint-disable-next-line no-shadow
-  const handleEditClick = (_id) => {
-    router.push({
-      pathname: paths.dashboard.school_update(_id),
-      query: { state: _id }, // Using query for state information
-    });
-  };
+  // const handleEditClick = (_id) => {
+  //   router.push({
+  //     pathname: paths.dashboard.school_update(_id),
+  //     query: { state: _id }, 
+  //   });
+  // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       schoolId: id,
@@ -184,10 +184,10 @@ export default function SchoolTableRow({
           View
         </MenuItem>
 
-        <MenuItem onClick={() => handleEditClick(_id)}>
+        {/* <MenuItem onClick={() => handleEditClick(_id)}>
           <Iconify icon="solar:pen-bold" />
           Edit
-        </MenuItem>
+        </MenuItem> */}
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 

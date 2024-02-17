@@ -24,9 +24,12 @@ import labModel1 from '../../assets/labModel/img1.png';
 
 // ----------------------------------------------------------------------
 
-export default function ProfileDetails({ info }) {
+export default function ProfileDetails({ formData }) {
   const dispatch = useDispatch();
-  const address = info?.school?.address;
+
+  const {data,schoolId,classCount,divisionCount,userRole} = formData
+
+  const address = data?.address;
 
   const { schoolClassList, schoolDivision } = useSelector((state) => ({
     schoolClassList: state.schoolClass.schoolClasses,
@@ -39,13 +42,14 @@ export default function ProfileDetails({ info }) {
     );
     return filteredDivisions;
   };
+
   const contactDetails = [
     {
-      name: info?.phone,
+      name: data?.phone,
       icon: 'eva:phone-fill',
     },
     {
-      name: info?.email,
+      name: data?.email,
       icon: 'eva:email-fill',
     },
   ];
@@ -65,14 +69,14 @@ export default function ProfileDetails({ info }) {
         divider={<Divider orientation="vertical" flexItem sx={{ borderStyle: 'dashed' }} />}
       >
         <Stack width={1}>
-          {fNumber(schoolClassList.total)}
+          {fNumber(classCount ?? schoolClassList.total)}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
             Classes
           </Box>
         </Stack>
 
         <Stack width={1}>
-          {fNumber(schoolDivision.total)}
+          {fNumber(divisionCount ?? schoolDivision?.total)}
           <Box component="span" sx={{ color: 'text.secondary', typography: 'body2' }}>
             Divisions
           </Box>
@@ -82,15 +86,15 @@ export default function ProfileDetails({ info }) {
   );
 
   const labModel = (
-    <Link to={paths?.dashboard?.lab} style={{ textDecoration: 'none' }}>
+    <Link to={userRole === 'school_user' ? paths?.dashboard?.lab : '#'} style={{ textDecoration: 'none' }}>
       <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px' }}>
         <CardMedia component="img" height="160px" image={labModel1} alt="green iguana" />
         <CardContent>
           <Typography fontSize={15} fontWeight={600} component="div">
-            {info?.school?.lab_model?.title}
+            {data?.lab_model?.title}
           </Typography>
           <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" >
-            {info?.school?.lab_model?.description?.slice(0,200)} {info?.school?.lab_model?.description?.length > 200 && '.....'}
+            {data?.lab_model?.description?.slice(0,200)} {data?.lab_model?.description?.length > 200 && '.....'}
           </Typography>
         </CardContent>
       </Card>
@@ -183,9 +187,10 @@ export default function ProfileDetails({ info }) {
       search: '',
       dispatch,
       limit: 20,
+      school:schoolId
     };
     dispatch(getAllSchoolClass(credentials));
-  }, [dispatch]);
+  }, [dispatch, schoolId]);
 
   useEffect(() => {
     const credentials = {
@@ -278,5 +283,5 @@ export default function ProfileDetails({ info }) {
 }
 
 ProfileDetails.propTypes = {
-  info: PropTypes.object,
+  formData: PropTypes.any,
 };

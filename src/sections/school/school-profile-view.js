@@ -1,5 +1,6 @@
-import { useSelector } from 'react-redux';
-import { useState, useCallback } from 'react';
+import { useParams } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Card from '@mui/material/Card';
@@ -9,49 +10,76 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 import { useMockedUser } from 'src/hooks/use-mocked-user';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { _userAbout } from 'src/_mock';
 import schoolImage from 'src/assets/labModel/school.png';
+import { getSchoolDetails } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
 
 // import ProfileHome from '../profile-home';
 import ProfileCover from './profileCover';
 import ProfileDetails from './ProfileDetails';
-
-// ----------------------------------------------------------------------
-
-const TABS = [
-  {
-    value: 'profile',
-    label: 'Profile',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
-  },
-  // {
-  //   value: 'followers',
-  //   label: 'Followers',
-  //   icon: <Iconify icon="solar:heart-bold" width={24} />,
-  // },
-  // {
-  //   value: 'friends',
-  //   label: 'Friends',
-  //   icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
-  // },
-  // {
-  //   value: 'gallery',
-  //   label: 'Gallery',
-  //   icon: <Iconify icon="solar:gallery-wide-bold" width={24} />,
-  // },
-];
+import UpdateSchoolProfile from './school-profile-update';
 
 // ----------------------------------------------------------------------
 
 export default function SchoolProfileView() {
   const { user } = useMockedUser();
+  const { role } = useGetRoles();
+  const dispatch = useDispatch();
+  const params = useParams();
 
-  const { schoolUserProfile } = useSelector((state) => ({
+  const { schoolUserProfile, schoolDetails } = useSelector((state) => ({
     schoolUserProfile: state.schoolUser.schoolUserProfile,
+    schoolDetails: state.school.schoolDetails,
   }));
+
+  const TABS = [
+    {
+      value: 'profile',
+      label: 'Profile',
+      icon: <Iconify icon="solar:user-id-bold" width={24} />,
+    },
+  ];
+
+  if (role === 'super_admin') {
+    TABS.push({
+      value: 'update',
+      label: 'Update School',
+      icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
+    });
+  }
+
+  const handleData = () => {
+    switch (role) {
+      case 'super_admin':
+        return schoolDetails?.findSchool;
+      case 'school_user':
+        return schoolUserProfile?.school;
+      default:
+        return '';
+    }
+  };
+
+  useEffect(() => {
+    if (role === 'super_admin') {
+      const credentials = {
+        schoolId: params?.id,
+        dispatch,
+      };
+      dispatch(getSchoolDetails(credentials));
+    }
+  }, [dispatch, params?.id, role]);
+
+  const formData = {
+    data:handleData(),
+    schoolId:params?.id,
+    classCount:schoolDetails?.totalSchoolClassesCount,
+    divisionCount:schoolDetails?.totalSchoolDivisionsCount,
+    userRole:role
+  }
 
   const [currentTab, setCurrentTab] = useState('profile');
 
@@ -69,7 +97,7 @@ export default function SchoolProfileView() {
       >
         <ProfileCover
           role={_userAbout.role}
-          name={schoolUserProfile?.school?.name}
+          name={handleData()?.name}
           avatarUrl={user?.photoURL}
           coverUrl={schoolImage}
         />
@@ -91,7 +119,7 @@ export default function SchoolProfileView() {
             },
           }}
         >
-          {schoolUserProfile?.is_subscribed ? (
+          {handleData()?.is_subscribed ? (
             <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
               <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
               <Typography fontSize={14} fontWeight={600} color="#1877F2">
@@ -111,7 +139,8 @@ export default function SchoolProfileView() {
           ))}
         </Tabs>
       </Card>
-      {currentTab === 'profile' && <ProfileDetails info={schoolUserProfile} />}
+      {currentTab === 'profile' && <ProfileDetails formData={formData} />}
+      {currentTab === 'update' && <UpdateSchoolProfile schoolData={schoolDetails?.findSchool} setCurrentTab={setCurrentTab}/>}
     </Stack>
   );
 }

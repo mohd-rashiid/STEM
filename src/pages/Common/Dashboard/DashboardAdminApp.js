@@ -1,9 +1,16 @@
-import { useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import { Container } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import {
+  getDashboardData,
+  getPartnerSalesChartData,
+  getPartnerEarningChartData,
+} from 'src/server/api/dashboard';
 
 import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -19,18 +26,30 @@ import DashboardContent from 'src/sections/app/admin';
 // ----------------------------------------------------------------------
 
 export default function DashboardAdminApp() {
+  const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
+  const [selectedYear, setSelectedYear] = useState('2023');
+
   const { dashLoading } = useSelector((state) => ({
-    loading: state.common.loading,
     dashLoading: state.dashboard.loading,
   }));
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     dispatch,
-  //   };
-  //   dispatch(getDashboardData(credentials));
-  //   dispatch(getAuthenticatedUserApi(credentials));
-  // }, [dispatch]);
+  useEffect(() => {
+    const credentials = {
+      enqueueSnackbar,
+    };
+    dispatch(getDashboardData(credentials));
+  }, [dispatch, enqueueSnackbar]);
+
+  useEffect(() => {
+    const credentialsYear = {
+      enqueueSnackbar,
+      year: selectedYear,
+    };
+
+    dispatch(getPartnerEarningChartData(credentialsYear));
+    dispatch(getPartnerSalesChartData(credentialsYear));
+  }, [dispatch, enqueueSnackbar, selectedYear]);
 
   const settings = useSettingsContext();
 
@@ -39,7 +58,11 @@ export default function DashboardAdminApp() {
       <MetaHelmet title="Dashboard" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'} sx={{ mt: 4 }}>
-        {!dashLoading ? <DashboardContent /> : <DashboardLoading />}
+        {!dashLoading ? (
+          <DashboardContent setSelectedYear={setSelectedYear} selectedYear={selectedYear} />
+        ) : (
+          <DashboardLoading />
+        )}
       </Container>
     </>
   );
