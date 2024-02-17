@@ -134,11 +134,15 @@ export default function CreateSupportMaterialDialog({
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    const videoUrlArray = [{ url: data.video_url }];
+    // const videoUrlArray = [{ url: data.video_url }];
+    const videoUrlArray = [];
+    if (data.video_url) {
+        videoUrlArray.push({ url: data.video_url });
+    }
 
     const modifiedData = {
       ...data,
-      video_url: videoUrlArray,
+      video_url: videoUrlArray ,
       lab_model: selectedLabModel,
       pdf_url: flagImagePreview,
     };
