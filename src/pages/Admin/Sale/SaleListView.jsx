@@ -291,7 +291,7 @@ export default function SaleListView() {
           open={saleSingleViewDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           links={[
             {

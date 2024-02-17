@@ -28,6 +28,8 @@ import { colors } from 'src/theme/colors';
 import { createSchool } from 'src/server/api/school';
 import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
+import { getAllCountries } from 'src/server/api/country';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 CreateSchoolDialog.propTypes = {
   open: PropTypes.bool,
@@ -40,12 +42,16 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   const dispatch = useDispatch();
 
-  const { loading, error, partnersList, labModelList } = useSelector((state) => ({
-    loading: state.partnerType.loading,
-    error: state.partnerType.error,
-    partnersList: state.partner.partner,
-    labModelList: state.labModel.labModel,
-  }));
+  const { loading, error, partnersList, labModelList, countryList, stateList, districtList } =
+    useSelector((state) => ({
+      loading: state.partnerType.loading,
+      error: state.partnerType.error,
+      partnersList: state.partner.partner,
+      labModelList: state.labModel.labModel,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+    }));
 
   // partner
   // const [partner, setPartner] = useState('Search Partner ');
@@ -58,6 +64,15 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   // partner
   const [selectedPartner, setSelectedPartner] = useState();
   const [searchPartnerText, setSearchPartnerText] = useState('');
+
+  const [selectedCountry, setSelectedCountry] = useState();
+  const [searchCountryText, setSearchCountryText] = useState('');
+
+  const [selectedState, setSelectedState] = useState();
+  const [searchStateText, setSearchStateText] = useState('');
+
+  const [selectedDistrict, setSelectedDistrict] = useState();
+  const [searchDistrictText, setSearchDistrictText] = useState('');
 
   const optionPartner = [
     ...(partnersList?.partners || []).map((results) => ({
@@ -101,10 +116,84 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     dispatch(getAllLabModel(credentials));
   }, [searchLabModelText, dispatch]);
 
+  const optionCountry = [
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const optionState = [
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const optionDistrict = [
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchCountryText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchCountryText]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchStateText,
+      limit: 10,
+      dispatch,
+      countryId: selectedCountry?.value,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, searchStateText, selectedCountry]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchDistrictText,
+      limit: 10,
+      dispatch,
+      stateId: selectedState?.value,
+    };
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchDistrictText, selectedState]);
+
   const DefaultValueLabModel = selectedLabModel
     ? { label: selectedLabModel.label, value: selectedLabModel.value }
     : {
         label: 'select Lab Model',
+        value: '',
+      };
+
+  const DefaultValueCountry = selectedCountry
+    ? { label: selectedCountry.label, value: selectedCountry.value }
+    : {
+        label: 'select Country',
+        value: '',
+      };
+
+  const DefaultValueState = selectedState
+    ? { label: selectedState.label, value: selectedState.value }
+    : {
+        label: 'select State',
+        value: '',
+      };
+
+  const DefaultValueDistrict = selectedDistrict
+    ? { label: selectedDistrict.label, value: selectedDistrict.value }
+    : {
+        label: 'select District',
         value: '',
       };
 
@@ -129,8 +218,15 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     const credentials = {
       state: {
         ...formData,
-        partner: selectedPartner,
-        lab_model: selectedLabModel,
+        address:{
+          ...formData.address,
+          pincode:parseInt(formData?.address?.pincode, 10),
+          country:selectedCountry?.value,
+          state:selectedCountry?.value,
+          district:selectedCountry?.value,
+        },
+        partner: selectedPartner?.value,
+        lab_model: selectedLabModel?.value,
       },
       dispatch,
       handleClose,
@@ -379,52 +475,91 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   size="small"
                   type="number"
                 />
-                <TextField
-                  name="address.district"
-                  label="District "
-                  {...register('address.district', {
-                    required: {
-                      value: false,
-                      message: 'district is required',
-                    },
-                  })}
-                  error={!!errors.district}
-                  helperText={errors?.district?.message}
-                  sx={{ width: '100%', mb: 2 }}
-                  size="small"
-                  type="text"
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionCountry}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValueCountry}
+                  defaultValue={DefaultValueCountry}
+                  onChange={(e, values) => setSelectedCountry(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Country"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchCountryText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
               </Stack>
               <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                <TextField
-                  name="address.state"
-                  label="State"
-                  {...register('address.state', {
-                    required: {
-                      value: false,
-                      message: 'State head is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.state}
-                  helperText={errors?.state?.message}
-                  size="small"
-                  type="text "
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionState}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValueState}
+                  defaultValue={DefaultValueState}
+                  onChange={(e, values) => setSelectedState(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="State"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchStateText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
-                <TextField
-                  name="address.country"
-                  label="Country"
-                  {...register('address.country', {
-                    required: {
-                      value: false,
-                      message: 'country head is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.country}
-                  helperText={errors?.country?.message}
-                  size="small"
-                  type="text "
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionDistrict}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={DefaultValueDistrict}
+                  defaultValue={DefaultValueDistrict}
+                  onChange={(e, values) => setSelectedDistrict(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="District"
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchDistrictText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                      size="small"
+                    />
+                  )}
                 />
               </Stack>
               <DialogActions>

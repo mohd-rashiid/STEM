@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -114,12 +116,12 @@ export const updateSchoolDetails = createAsyncThunk(
       const response = await put(URL, state);
       if (response) {
         if (navigate) {
-          navigate();
+          navigate(paths.dashboard.school);
         }
         if (handleNext) {
           handleNext();
         }
-        dispatch(activeSnack({ type: 'success', message: 'School Item updated Successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'School updated Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

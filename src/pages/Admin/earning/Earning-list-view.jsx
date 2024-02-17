@@ -227,7 +227,7 @@ export default function EarningListView({ minimal, partnerId }) {
     <>
       <MetaHelmet title="Earning" />
 
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (
           <CustomBreadcrumbs
             heading="Earnings"

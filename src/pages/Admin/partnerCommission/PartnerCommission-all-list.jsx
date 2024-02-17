@@ -271,7 +271,7 @@ export default function PartneredCommission() {
           open={openCreatePartnerCommissionDialog}
         />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Commission"
           links={[

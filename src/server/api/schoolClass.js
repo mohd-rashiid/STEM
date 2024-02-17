@@ -25,11 +25,11 @@ export const createSchoolClass = createAsyncThunk(
 
 export const getAllSchoolClass = createAsyncThunk(
   'school-class/list',
-  async ({ page, search, dispatch, limit, partner, lab_model }) => {
+  async ({ page, search, dispatch, limit, school }) => {
     try {
       const URL = `/school-class/admin/all?page=${page && page}&search=${search && search}&limit=${
         limit && limit
-      }&partner=${partner || ''}&lab_model=${lab_model || ''}`;
+      }&school=${school || ''}`;
 
       const URL_DROPDOWN = `/school-class/admin/all?search=${search && search}`;
 

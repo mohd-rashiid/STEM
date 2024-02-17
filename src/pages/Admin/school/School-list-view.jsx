@@ -245,9 +245,9 @@ export default function EarningListView() {
       {openCreateSchoolDialog && (
         <CreateSchoolDialog setOpen={setOpenCreateSchoolDialog} open={openCreateSchoolDialog} />
       )}
-      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+      <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="List"
+          heading="Schools"
           links={[
             {
               name: 'Dashboard',
