@@ -20,7 +20,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useTheme } from '@emotion/react';
 
-import { Tab, Tabs, alpha } from '@mui/material';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { getAllExams } from 'src/server/api/exam';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -205,7 +205,7 @@ export default function Exams() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -423,13 +423,28 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
+                {loading && (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                )}
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (

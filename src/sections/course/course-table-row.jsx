@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, CircularProgress } from '@mui/material';
+import { Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -19,8 +19,8 @@ import { paths } from 'src/routes/routes/paths';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteCourse } from 'src/server/api/courses';
 import defaultImage from 'src/assets/other/noImage.png';
+import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -42,7 +42,7 @@ export default function CourseTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, images, _id } = row;
+  const { title, description, images, _id, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -66,26 +66,35 @@ export default function CourseTableRow({
     });
     // handleCloseMenu();
   };
+
+  const handleToggleActive = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        title: row?.title,
+        is_active: value,
+
+      },
+      CourseId: _id,
+      dispatch,
+    };
+
+    dispatch(updateCourseDetails(UpdateCredentials));
+  }
+
   return (
     <>
-      {loading ? (
-        <TableRow>
-          <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size="16px" />
-          </TableCell>
-        </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          {/* <TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {/* {index + 1}    */}
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -97,23 +106,23 @@ export default function CourseTableRow({
               }}
             />
           </TableCell> */}
-          <TableCell>
-            {images.length > 0 && images[0]?.url.length > 0 ? (
-              <img
-                src={images[0]?.url}
-                alt="Course"
-                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-              />
-            ) : (
-              <img
-                src={defaultImage}
-                alt="Default "
-                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-              />
-            )}
-          </TableCell>
-          <TableCell>{title}</TableCell>
-          {/* <TableCell>
+        <TableCell>
+          {images.length > 0 && images[0]?.url.length > 0 ? (
+            <img
+              src={images[0]?.url}
+              alt="Course"
+              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+            />
+          ) : (
+            <img
+              src={defaultImage}
+              alt="Default "
+              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+            />
+          )}
+        </TableCell>
+        <TableCell>{title}</TableCell>
+        {/* <TableCell>
             <Label
               variant="soft"
               color={
@@ -126,15 +135,18 @@ export default function CourseTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{description}</TableCell>
+        <TableCell>{description}</TableCell>
+        <TableCell>
+          <Switch checked={is_active} onChange={handleToggleActive} />
+        </TableCell>
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
-        </TableRow>
-      )}
+        <TableCell align="right" sx={{ px: 1 }}>
+          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <Iconify icon="eva:more-vertical-fill" />
+          </IconButton>
+        </TableCell>
+      </TableRow>
+
 
       <CustomPopover
         open={popover.open}

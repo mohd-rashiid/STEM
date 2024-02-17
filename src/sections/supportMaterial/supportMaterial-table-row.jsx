@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Tooltip, Typography, CircularProgress } from '@mui/material';
+import { Tooltip, Typography } from '@mui/material';
 import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
 import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
 
@@ -59,24 +59,24 @@ export default function SupportMaterialTableRow({
   // const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
-      {loading ? (
+      {/* {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
             <CircularProgress size="16px" />
           </TableCell>
         </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+      ) : ( */}
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          {/* <TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {/* {index + 1}    */}
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -89,7 +89,7 @@ export default function SupportMaterialTableRow({
             />
           </TableCell> */}
 
-          {/* <TableCell>
+        {/* <TableCell>
             <Label
               variant="soft"
               color={
@@ -102,47 +102,47 @@ export default function SupportMaterialTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{title}</TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {lab_model?.title}
-            </Typography>
-          </TableCell>
-          <TableCell align="start" sx={{ maxWidth: 400 }}>
-            <TextMaxLine line={4} variant="caption">
-              {description}
-            </TextMaxLine>
-          </TableCell>
-          <TableCell>
-            {pdf_url?.[0]?._id && (
-              <Tooltip title="PDF available, view pdf">
-                <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
-                  <TextSnippetRoundedIcon
-                    sx={{ mr: 1.5, cursor: 'pointer' }}
-                    fontSize="medium"
-                    color="warning"
-                  />
-                </a >
-              </Tooltip>
-            )}
-            {video_url?.[0]?._id && (
-              <Tooltip title="Video available">
-                <a href={video_url?.[0]?.url} target="_blank" rel="noreferrer">
-                  <PlayCircleRoundedIcon sx={{ cursor: 'pointer' }} fontSize="medium" color="error" />
-                </a>
-              </Tooltip>
-            )}
-          </TableCell>
-
-          {role === 'super_admin' && (
-            <TableCell align="right" sx={{ px: 1 }}>
-              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                <Iconify icon="eva:more-vertical-fill" />
-              </IconButton>
-            </TableCell>
+        <TableCell>{title}</TableCell>
+        <TableCell align="left">
+          <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            {lab_model?.title}
+          </Typography>
+        </TableCell>
+        <TableCell align="start" sx={{ maxWidth: 400 }}>
+          <TextMaxLine line={4} variant="caption">
+            {description}
+          </TextMaxLine>
+        </TableCell>
+        <TableCell>
+          {pdf_url?.[0]?._id && (
+            <Tooltip title="PDF available, view pdf">
+              <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                <TextSnippetRoundedIcon
+                  sx={{ mr: 1.5, cursor: 'pointer' }}
+                  fontSize="medium"
+                  color="warning"
+                />
+              </a >
+            </Tooltip>
           )}
-        </TableRow>
-      )}
+          {video_url?.[0]?._id && (
+            <Tooltip title="Video available">
+              <a href={video_url?.[0]?.url} target="_blank" rel="noreferrer">
+                <PlayCircleRoundedIcon sx={{ cursor: 'pointer' }} fontSize="medium" color="error" />
+              </a>
+            </Tooltip>
+          )}
+        </TableCell>
+
+        {role === 'super_admin' && (
+          <TableCell align="right" sx={{ px: 1 }}>
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
+          </TableCell>
+        )}
+      </TableRow>
+      {/* )} */}
 
       <CustomPopover
         open={popover.open}

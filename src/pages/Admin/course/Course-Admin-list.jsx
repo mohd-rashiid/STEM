@@ -25,7 +25,7 @@ import Label from 'src/components/label';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 
-import { Tab, Tabs } from '@mui/material';
+import { Tab, Tabs, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
@@ -111,6 +111,7 @@ export default function Course() {
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },
+    { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -190,7 +191,7 @@ export default function Course() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -435,6 +436,11 @@ export default function Course() {
               }
             />
 
+            {/* {loading && (
+              <Stack sx={{ alignItems: "center", justifyContent: "center", width: "100%", my: 3 }} >
+                <CircularProgress size="20px" />
+              </Stack>
+            )} */}
             <Scrollbar>
               <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
                 <TableHeadCustom
@@ -444,13 +450,30 @@ export default function Course() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
+
+                {loading && (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                )}
+
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
@@ -473,12 +496,13 @@ export default function Course() {
                     />
                   ))}
                 </TableBody>
+
                 {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 />  */}
 
-                <TableNoData notFound={notFound} />
+                < TableNoData notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>

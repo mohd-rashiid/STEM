@@ -10,13 +10,13 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
-import { Chip, Button } from '@mui/material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import { Chip, Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -114,7 +114,7 @@ export default function EarningListView({ minimal, partnerId }) {
     }
   }, [
     dispatch,
-    partnerId, 
+    partnerId,
     partnerType,
     searchText,
     selectedPartner?.value,
@@ -213,7 +213,7 @@ export default function EarningListView({ minimal, partnerId }) {
     { label: 'Partner', key: 'partner' },
   ];
 
-  const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({ 
+  const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({
     ...item,
     // _id: item._id,
     commission_amount: item.commission_amount,
@@ -322,7 +322,7 @@ export default function EarningListView({ minimal, partnerId }) {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
-            // add other filters dropdown
+          // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -395,13 +395,29 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
+
+                {loading && (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                )}
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
