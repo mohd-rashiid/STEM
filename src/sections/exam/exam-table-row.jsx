@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Chip, Switch, Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Chip, Switch, Typography, ListItemText } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -109,51 +109,51 @@ export default function ExamTableRow({
 
   return (
     <>
-      {loading ? (
+      {/* {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
             <CircularProgress size="16px" />
           </TableCell>
         </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+      ) : ( */}
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {/* {index + 1}    */}
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={fDate(createdAt)}
+            secondary={fTime(createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
 
-          <TableCell>{title}</TableCell>
-          <TableCell>
-            <Chip
-              label={exam_type}
-              variant="outlined"
-              color={handleExamTypeColor(exam_type) || 'default'}
-            />
-          </TableCell>
-          <TableCell>
-            <Switch checked={is_active} onChange={handleToggleActive} />
-          </TableCell>
-          <TableCell>
-            <Switch checked={is_time_limited} onChange={handleToggleLimit} />
-          </TableCell>
-          {/* <TableCell>
+        <TableCell>{title}</TableCell>
+        <TableCell>
+          <Chip
+            label={exam_type}
+            variant="outlined"
+            color={handleExamTypeColor(exam_type) || 'default'}
+          />
+        </TableCell>
+        <TableCell>
+          <Switch checked={is_active} onChange={handleToggleActive} />
+        </TableCell>
+        <TableCell>
+          <Switch checked={is_time_limited} onChange={handleToggleLimit} />
+        </TableCell>
+        {/* <TableCell>
             <Label
               variant="soft"
               color={
@@ -166,15 +166,15 @@ export default function ExamTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{description}</TableCell>
+        <TableCell>{description}</TableCell>
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
-        </TableRow>
-      )}
+        <TableCell align="right" sx={{ px: 1 }}>
+          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <Iconify icon="eva:more-vertical-fill" />
+          </IconButton>
+        </TableCell>
+      </TableRow>
+      {/* )} */}
 
       <CustomPopover
         open={popover.open}

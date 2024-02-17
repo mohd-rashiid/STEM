@@ -293,7 +293,7 @@ export default function PartneredSchools() {
                 <CSVLink
                   data={excelDownloadData}
                   headers={headers}
-                  filename="Schools.csv"
+                  filename="School List.csv"
                   style={{
                     textDecoration: 'none',
                     color: 'white',

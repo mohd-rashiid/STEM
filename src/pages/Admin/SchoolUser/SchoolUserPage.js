@@ -66,7 +66,7 @@ export default function SchoolUser() {
     schoolList: state.school.school,
     ExcelData: state.excel.ExcelData,
   }));
-
+  console.log(schoolUserList);
   const [schoolUserType, setSchoolUserType] = useState({
     tab: 0,
     label: 'courses',
@@ -206,6 +206,7 @@ export default function SchoolUser() {
     { label: 'Phone', key: 'phone' },
     { label: 'Email', key: 'email' },
     { label: 'School', key: 'school' },
+    { label: 'User', key: 'user' },
   ];
 
   const excelDownloadData = map(ExcelData?.schoolusers, (item, key) => ({
@@ -213,7 +214,8 @@ export default function SchoolUser() {
     name: item?.name,
     phone: item?.phone,
     email: item?.email,
-    school: item.school?.name, // Format the equipment list
+    school: item.school?.name,
+    user: item?.user?.name,
   }));
   return (
     <>
@@ -350,7 +352,7 @@ export default function SchoolUser() {
               </TableBody>
             )}
 
-            {schoolUserList?.schoolUsers <= 0 ? (
+            {schoolUserList?.schoolusers <= 0 ? (
               <TableBody>
                 <TableRow>
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -384,7 +386,7 @@ export default function SchoolUser() {
                   // isCheckBox
                 />
                 <TableBody>
-                  {schoolUserList?.schoolUsers?.map((item, key) => {
+                  {schoolUserList?.schoolusers?.map((item, key) => {
                     const { _id, phone, email, school, name, createdAt } = item;
                     const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                     return (

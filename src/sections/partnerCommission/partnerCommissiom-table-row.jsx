@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Stack, Typography, CircularProgress } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -84,24 +84,24 @@ export default function PartnerCommissionTableRow({
   // const { data: partnerType } = useGetEncryptLocalData('partnerType');
   return (
     <>
-      {loading ? (
+      {/* {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
             <CircularProgress size="16px" />
           </TableCell>
         </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+      ) : ( */}
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          {/* <TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {/* {index + 1}    */}
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -113,8 +113,8 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell> */}
-          {role === 'super_admin' && <TableCell>{country?.name}</TableCell>}
-          {/* <TableCell>
+        {role === 'super_admin' && <TableCell>{country?.name}</TableCell>}
+        {/* <TableCell>
             <Label
               variant="soft"
               color={
@@ -127,56 +127,56 @@ export default function PartnerCommissionTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell>{partner_type?.title}</TableCell>
+        <TableCell>{partner_type?.title}</TableCell>
 
-          <TableCell align="center">
-            <Typography variant="caption">{direct_commission}</Typography>
-          </TableCell>
-          <TableCell align="center">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {hierarchy_commission}
-            </Typography>
-          </TableCell>
+        <TableCell align="center">
+          <Typography variant="caption">{direct_commission}</Typography>
+        </TableCell>
+        <TableCell align="center">
+          <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            {hierarchy_commission}
+          </Typography>
+        </TableCell>
+        <TableCell align="left">
+          <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            {type}
+          </Typography>
+        </TableCell>
+        <TableCell align="left">
+          <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            {priority}
+          </Typography>
+        </TableCell>
+
+        {role === 'partner' && (
           <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {type}
-            </Typography>
-          </TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {priority}
-            </Typography>
-          </TableCell>
-
-          {role === 'partner' && (
-            <TableCell align="left">
-              <Stack direction="row" alignItems="center" justifyContent="end">
-                <IconButton size="large" color="inherit" onClick={() => handleEditClick(row)}>
-                  <Iconify icon="eva:edit-fill" />
-                </IconButton>
-                <IconButton
-                  size="large"
-                  color="error"
-                  onClick={() => {
-                    confirm.onTrue();
-                    popover.onClose();
-                  }}
-                >
-                  <Iconify icon="eva:trash-2-outline" />
-                </IconButton>
-              </Stack>
-            </TableCell>
-          )}
-
-          {role === 'super_admin' && (
-            <TableCell align="right" sx={{ px: 1 }}>
-              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                <Iconify icon="eva:more-vertical-fill" />
+            <Stack direction="row" alignItems="center" justifyContent="end">
+              <IconButton size="large" color="inherit" onClick={() => handleEditClick(row)}>
+                <Iconify icon="eva:edit-fill" />
               </IconButton>
-            </TableCell>
-          )}
-        </TableRow>
-      )}
+              <IconButton
+                size="large"
+                color="error"
+                onClick={() => {
+                  confirm.onTrue();
+                  popover.onClose();
+                }}
+              >
+                <Iconify icon="eva:trash-2-outline" />
+              </IconButton>
+            </Stack>
+          </TableCell>
+        )}
+
+        {role === 'super_admin' && (
+          <TableCell align="right" sx={{ px: 1 }}>
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
+          </TableCell>
+        )}
+      </TableRow>
+      {/* )} */}
 
       <CustomPopover
         open={popover.open}

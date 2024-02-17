@@ -10,7 +10,6 @@ import schoolReducer from './school';
 import CourseReducer from './courses';
 import studentReducer from './student';
 import sessionReducer from './session';
-import holidayReducer from './holiday';
 import CountryReducer from './country';
 import partnerReducer from './partner';
 import earningReducer from './earning';
@@ -39,7 +38,6 @@ export default configureStore({
     common: commonReducer,
     auth: authReducer,
     partnerType: partnerTypeReducer,
-    holiday: holidayReducer,
     app: appReducer,
     dashboard: dashboardReducer,
     country: CountryReducer,

@@ -72,19 +72,14 @@ export const getAllSchool = createAsyncThunk(
   'school/list',
   async ({ page, search, limit, partner, lab_model, dispatch }) => {
     try {
-      const URL = `/school/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&partner=${partner || ''}&lab_model=${lab_model || ''}`;
-
-      const URL_DROPDOWN = `/school/all?search=${search && search}`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(
+        `/school/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&partner=${
+          partner || ''
+        }&lab_model=${lab_model || ''}`
+      );
       console.log(response);
       if (response) {
-        return {
-          // response,
-          schools: response?.schools,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

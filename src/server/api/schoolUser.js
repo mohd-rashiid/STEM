@@ -50,13 +50,7 @@ export const getAllSchoolUser = createAsyncThunk(
       const response = await get(page ? URL : URL_DROPDOWN);
       console.log(response);
       if (response) {
-        return {
-          // response,
-          // eslint-disable-next-line no-undef
-          schoolUsers: response?.schoolusers,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

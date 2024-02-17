@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
+import { Typography } from '@mui/material';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -46,77 +46,77 @@ export default function EarningTableRow({
 
   return (
     <>
-      {loading ? (
+      {/* {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
             <CircularProgress size="16px" />
           </TableCell>
         </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+      ) : ( */}
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
-              // secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
-            />
-          </TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={`${fDate(createdAt)} ${fTime(createdAt)}`}
+            // secondary={fTime(createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+          // secondaryTypographyProps={{
+          //   mt: 0.5,
+          //   component: 'span',
+          //   typography: 'caption',
+          // }}
+          />
+        </TableCell>
 
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {currency} {total_price}
-            </Typography>
-          </TableCell>
+        <TableCell align="left">
+          <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            {currency} {total_price}
+          </Typography>
+        </TableCell>
 
-          <TableCell>
-            <ListItemText
-              primary={
-                <>
-                  {commission_amount}&nbsp;
-                  <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
-                </>
-              }
-              // secondary={`${commission_percentage}%`}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              // secondaryTypographyProps={{
-              //   mt: 0.5,
-              //   component: 'span',
-              //   typography: 'caption',
-              // }}
-            />
-          </TableCell>
-          {(partnerType === 'country_head' ||
-            role === 'super_admin') && (
+        <TableCell>
+          <ListItemText
+            primary={
               <>
-                <TableCell align="left">
-                  <Link to={paths.dashboard.partner_view(partner?._id)}>
-                    <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                      {partner?.name || '---'}
-                    </Typography>
-                  </Link>
-                </TableCell>
-                <TableCell align="left">
-                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                    {partner_type || '---'}
-                  </Typography>
-                </TableCell>
+                {commission_amount}&nbsp;
+                <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
               </>
-            )}
+            }
+            // secondary={`${commission_percentage}%`}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+          // secondaryTypographyProps={{
+          //   mt: 0.5,
+          //   component: 'span',
+          //   typography: 'caption',
+          // }}
+          />
+        </TableCell>
+        {(partnerType === 'country_head' ||
+          role === 'super_admin') && (
+            <>
+              <TableCell align="left">
+                <Link to={paths.dashboard.partner_view(partner?._id)}>
+                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                    {partner?.name || '---'}
+                  </Typography>
+                </Link>
+              </TableCell>
+              <TableCell align="left">
+                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                  {partner_type || '---'}
+                </Typography>
+              </TableCell>
+            </>
+          )}
 
-          {/* {role === 'super_admin' && (
+        {/* {role === 'super_admin' && (
             <>
               <TableCell align="left">
                 <Link to={paths.dashboard.partner_view(partner?._id)}>
@@ -133,27 +133,27 @@ export default function EarningTableRow({
             </>
           )} */}
 
-          <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (status === 'paid' && 'success') ||
-                (status === 'pending' && 'warning') ||
-                (status === 'overdue' && 'error') ||
-                'default'
-              }
-            >
-              {status}
-            </Label>
-          </TableCell>
+        <TableCell>
+          <Label
+            variant="soft"
+            color={
+              (status === 'paid' && 'success') ||
+              (status === 'pending' && 'warning') ||
+              (status === 'overdue' && 'error') ||
+              'default'
+            }
+          >
+            {status}
+          </Label>
+        </TableCell>
 
-          {/* <TableCell align="right" sx={{ px: 1 }}>
+        {/* <TableCell align="right" sx={{ px: 1 }}>
           <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
             <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
         </TableCell> */}
-        </TableRow>
-      )}
+      </TableRow>
+      {/* )} */}
       {/* <CustomPopover
         open={popover.open}
         onClose={popover.onClose}

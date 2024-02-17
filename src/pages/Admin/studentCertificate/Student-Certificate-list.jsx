@@ -87,19 +87,27 @@ export default function StudentCertificateList({ studentId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentCertificates?.total;
-  console.log(selectedStudent);
+  console.log(studentId);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Issued Date' },
 
     { id: 'certificate_number', label: 'Certificate Number' },
-    // { id: 'student', label: 'Student' },
-    // { id: 'email', label: 'email' },
     { id: 'download', label: 'download' },
+    { id: 'student', label: 'Student' },
+    { id: 'email', label: 'email' },
+    { id: 'exam', label: 'Exam' },
   ];
-  if (!studentId) {
-    TABLE_HEAD.push({ id: 'student', label: 'Student' }, { id: 'email', label: 'email' }, { id: 'exam', label: 'Exam' });
-  }
+  // if (studentId) {
+  //   TABLE_HEAD.push({ id: 'download', label: 'download' });
+  // }
+  // if (!studentId) {
+  //   TABLE_HEAD.push(
+  //     { id: 'student', label: 'Student' },
+  //     { id: 'email', label: 'email' },
+  //     { id: 'exam', label: 'Exam' }
+  //   );
+  // }
 
   const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -172,7 +180,7 @@ export default function StudentCertificateList({ studentId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -281,6 +289,7 @@ export default function StudentCertificateList({ studentId }) {
             setSelectedStudent={setSelectedStudent}
             setSelectedStudentExam={setSelectedStudentExam}
             studentId={studentId}
+            isSearchAvailable
           />
           {!table?.dense &&
             (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
@@ -355,12 +364,12 @@ export default function StudentCertificateList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

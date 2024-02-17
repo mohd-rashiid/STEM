@@ -8,7 +8,7 @@ export const getAllEarning = createAsyncThunk(
   async ({ page, sort, date, limit, dispatch, partner_type, partner }) => {
     try {
       const response = await get(
-        `/earning/admin/all?page=${page || 1}&limit=${limit || 5}&sort=${sort && sort}&dateFrom=${
+        `/earning/admin/all?page=${page || 1}&limit=${limit || 5}&sort=${sort || ''}&dateFrom=${
           date?.from || ''
         }&dateTo=${date?.to || ''}&partner_type=${partner_type || ''}&partner=${partner || ''}`
       );

@@ -32,12 +32,7 @@ export const getAllCountry = createAsyncThunk(
       );
       console.log(response);
       if (response) {
-        return {
-          // response,
-          countries: response?.countries,
-          total: response?.total,
-          page: response?.page,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -106,11 +101,9 @@ export const getAllCountries = createAsyncThunk(
   'country/list',
   async ({ page, search, dispatch, limit }) => {
     try {
-    
-
-      const response = await get(`/country/all?page=${page && page}&search=${search && search}&limit=${
-        limit && limit
-      }`);
+      const response = await get(
+        `/country/all?page=${page && page}&search=${search && search}&limit=${limit && limit}`
+      );
       console.log(response);
       if (response) {
         return {

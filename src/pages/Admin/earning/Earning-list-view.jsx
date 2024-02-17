@@ -10,13 +10,13 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
-import { Chip, Button } from '@mui/material';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import { Chip, Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -210,6 +210,7 @@ export default function EarningListView({ minimal, partnerId }) {
     { label: 'Status', key: 'status' },
     { label: 'Total Price', key: 'total_price' },
     { label: 'Sale Type', key: 'type' },
+    { label: 'Partner', key: 'partner' },
   ];
 
   const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({
@@ -220,6 +221,7 @@ export default function EarningListView({ minimal, partnerId }) {
     status: item.status,
     total_price: item.total_price,
     type: item?.sale?.type,
+    partner: item?.partner?.name,
   }));
   return (
     <>
@@ -400,6 +402,22 @@ export default function EarningListView({ minimal, partnerId }) {
                 //   )
                 // }
                 />
+
+                {loading && (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                )}
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (

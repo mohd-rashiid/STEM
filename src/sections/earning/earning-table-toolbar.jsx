@@ -19,7 +19,7 @@ import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({
+export default function EarningsTableToolbar({ 
   filters,
   onFilters,
   //

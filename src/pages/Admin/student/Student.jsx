@@ -87,10 +87,10 @@ export default function Student() {
   const [openStudentSuccessDialog, setOpenStudentSuccessDialog] = useState(false);
   const [openStudentId, setOpenStudentId] = useState({});
   const [searchText, setSearchText] = useState();
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
+  const [sortDate, setSortDate] = useState({
+    from: '',
+    to: '',
+  });
   // const [sort, setSort] = useState('school');
   const identifier = 'admin-student';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -114,6 +114,7 @@ export default function Student() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      date: sortDate,
 
       limit: storedRowsPerPage || table.rowsPerPage,
 
@@ -122,14 +123,7 @@ export default function Student() {
       dispatch,
     };
     dispatch(getAllStudents(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    storedRowsPerPage,
-    table.rowsPerPage,
-    selectedSchool?.value,
-  ]);
+  }, [dispatch, searchText, table.page, storedRowsPerPage, table.rowsPerPage, selectedSchool?.value, sortDate]);
 
   useEffect(() => {
     setTableData(studentsList?.students);
@@ -326,6 +320,8 @@ export default function Student() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             isSearchAvailable
             setSelectedSchool={setSelectedSchool}
+            dateFilter={{ state: sortDate, setState: setSortDate }}
+
           />
 
           {!table?.dense && selectedSchool?.label && (

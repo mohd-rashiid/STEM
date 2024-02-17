@@ -6,12 +6,14 @@ import { activeSnack } from '../store/common';
 export const getAllExams = createAsyncThunk(
   'exam/list',
 
-  async ({ page, limit, search, school, course, exam_type, dispatch }) => {
+  async ({ page, limit,sort,date, search, school, course, exam_type, dispatch }) => {
     try {
       const response = await get(
         `/exam/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
-        }&school=${school || ''}&course=${course || ''}&exam_type=${exam_type || ''}`
+          limit || 5
+        }&school=${school || ''}&course=${course || ''}&dateFrom=${
+          date?.from || ''
+        }&dateTo=${date?.to || ''}&exam_type=${exam_type || ''}&sort=${sort || ''}`
       );
       return response;
     } catch (error) {
