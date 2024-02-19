@@ -152,7 +152,7 @@ export default function PartneredSchools() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -220,7 +220,8 @@ export default function PartneredSchools() {
   }, [dispatch, searchText, selectedLabModel?.value, sortDate]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Name', key: 'name' },
     { label: 'partner Code', key: 'partner_code' },
     { label: 'Phone', key: 'phone' },
@@ -230,7 +231,7 @@ export default function PartneredSchools() {
 
   const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     name: item.name,
     partner_code: item?.partner_code,
     phone: item.phone,
@@ -388,12 +389,12 @@ export default function PartneredSchools() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

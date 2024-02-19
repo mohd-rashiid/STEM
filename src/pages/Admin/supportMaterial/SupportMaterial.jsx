@@ -209,7 +209,7 @@ export default function SupportMaterial() {
   }, [dispatch, searchText, selectedLabModel?.value]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
     { label: 'Title', key: 'title' },
     { label: 'Description', key: 'description' },
     { label: 'Lab Model', key: 'lab_model' },
@@ -217,6 +217,7 @@ export default function SupportMaterial() {
 
   const excelDownloadData = map(ExcelData?.supportMaterials, (item, key) => ({
     ...item,
+    sl: key,
     title: item?.title,
     description: item?.description,
     lab_model: item?.lab_model?.title,

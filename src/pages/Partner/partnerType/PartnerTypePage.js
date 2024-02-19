@@ -163,7 +163,8 @@ export default function PartnerTypePartnerView() {
   }, [dispatch, searchText]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Title', key: 'title' },
     { label: 'Priority ', key: 'priority' },
     { label: 'Description', key: 'description' },
@@ -171,7 +172,7 @@ export default function PartnerTypePartnerView() {
 
   const excelDownloadData = map(ExcelData?.partnerTypes, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     title: item.title,
     priority: item?.priority,
     description: item.description,

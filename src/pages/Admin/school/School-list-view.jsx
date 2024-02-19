@@ -219,7 +219,8 @@ export default function EarningListView() {
   }, [dispatch, searchText, selectedLabModel, selectedPartner?.value, sort, sortDate]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Name', key: 'name' },
     { label: 'Partner Code', key: 'partner_code' },
     { label: 'Phone', key: 'phone' },
@@ -230,7 +231,7 @@ export default function EarningListView() {
 
   const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     name: item.name,
     partner_code: item?.partner_code,
     phone: item.phone,

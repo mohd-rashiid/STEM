@@ -283,7 +283,8 @@ export default function PartnerPage() {
     dispatch(getExcelDetails(credentials));
   }, [dispatch, saleItemType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Name', key: 'name' },
     { label: 'Email', key: 'email' },
     { label: 'Partner_code', key: 'partner_code' },
@@ -295,7 +296,7 @@ export default function PartnerPage() {
 
   const excelDownloadData = map(ExcelData?.partners, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     name: item.name,
     email: item?.email,
     partner_code: item.partner_code,

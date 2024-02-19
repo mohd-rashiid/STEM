@@ -94,7 +94,7 @@ export default function PartneredCommission() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-console.log(tableData)
+  console.log(tableData)
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Joined On' },
@@ -190,7 +190,7 @@ console.log(tableData)
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -250,7 +250,7 @@ console.log(tableData)
     dispatch(getExcelDetails(credentials));
   }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort]);
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
     { label: 'Direct Commission', key: 'direct_commission' },
     { label: 'Hierarchy Commission', key: 'hierarchy_commission' },
     { label: 'Priority', key: 'priority' },
@@ -260,7 +260,7 @@ console.log(tableData)
 
   const excelDownloadData = map(ExcelData?.partnerCommissions, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     direct_commission: item.direct_commission,
     hierarchy_commission: item?.hierarchy_commission,
     priority: item.priority,
@@ -453,12 +453,12 @@ console.log(tableData)
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

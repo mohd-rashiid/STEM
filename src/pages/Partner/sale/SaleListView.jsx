@@ -274,7 +274,8 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   // const denseHeight = table.dense ? 56 : 56 + 20;
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Commission Amount', key: 'commission_amount' },
     { label: 'Discount', key: 'discount' },
     { label: 'Item Price', key: 'item_price' },
@@ -286,7 +287,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
 
   const excelDownloadData = map(ExcelData?.sales, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     commission_amount: item.commission_amount,
     discount: item?.discount,
     item_price: item.item_price,

@@ -34,8 +34,11 @@ const adminSideBarData = [
   {
     subheader: 'Dashboard',
     items: [
-      { title: 'Dashboard', path:  `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
-      { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
+      { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
+      {
+        title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
+        // info: <Label color="error">+32</Label>,
+      },
       // { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
     ],
   },
