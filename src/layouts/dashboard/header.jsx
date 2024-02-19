@@ -1,14 +1,16 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
-import { Container } from '@mui/material';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
+import { Tooltip, Container } from '@mui/material';
 import WbSunnyIcon from '@mui/icons-material/WbSunny';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
+import KeyboardDoubleArrowLeftIcon from '@mui/icons-material/KeyboardDoubleArrowLeft';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -28,6 +30,7 @@ import AccountPopover from '../common/account-popover';
 export default function Header({ onOpenNav }) {
   const theme = useTheme();
   const settings = useSettingsContext();
+  const navigate = useNavigate()
 
   const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
@@ -53,7 +56,11 @@ export default function Header({ onOpenNav }) {
           <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
         </IconButton>
       )}
-
+      <Tooltip title='go back'>
+        <IconButton size='small' onClick={() => navigate(-1)}>
+          <KeyboardDoubleArrowLeftIcon />
+        </IconButton>
+      </Tooltip>
       <Searchbar />
       <Stack>
         {!mdUp && (

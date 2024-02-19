@@ -6,7 +6,7 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import { useTheme } from '@mui/material/styles';
 import Container from '@mui/material/Container';
-import { Button, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -85,6 +85,7 @@ export default function MainHeader() {
           EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more events!
         </Typography>
       </Stack>
+
       <Toolbar
         disableGutters
         sx={{
@@ -107,7 +108,7 @@ export default function MainHeader() {
         }}
       >
         <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "lg" : "xl"}
-          sx={{ height: 1, display: 'flex', alignItems: 'center' }}>
+          sx={{ height: 1, display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
 
           <LogoAcademy />
 
@@ -136,22 +137,24 @@ export default function MainHeader() {
               }}
             />
           </Stack> */}
-          <CourseSearchBar />
+          {mdUp && <CourseSearchBar />}
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
-          <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
-            {!token && mdUp && <LoginButton variant='contained' sx={{ backgroundColor: colors.stem_blue, color: colors?.white }} title='Sign up' path={paths.auth.academy_registration} />}
-            {!token && mdUp && <LoginButton path={paths.auth.login_academy} sx={{ color: colors?.stem_blue }} />}
-            {mdUp &&
-              <Button
-                onClick={handleExamViewClick}
-                variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width:'max-content' }}>
-                My Exams
-              </Button>}
+          <Box sx={{ display: "flex", alignItems: 'center' }}>
+            <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
+              {!token && mdUp && <LoginButton variant='contained' sx={{ backgroundColor: colors.stem_blue, color: colors?.white }} title='Sign up' path={paths.auth.academy_registration} />}
+              {!token && mdUp && <LoginButton path={paths.auth.login_academy} sx={{ color: colors?.stem_blue }} />}
+              {mdUp &&
+                <Button
+                  onClick={handleExamViewClick}
+                  variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
+                  My Exams
+                </Button>}
 
-            {!mdUp && <NavMobile data={navConfig} />}
-          </Stack>
-          {token && <AccountPopover />}
+              {!mdUp && <NavMobile data={navConfig} />}
+            </Stack>
+            {token && <AccountPopover />}
+          </Box>
 
         </Container>
       </Toolbar>

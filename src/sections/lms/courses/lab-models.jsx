@@ -43,7 +43,7 @@ function LabModels({ title, subheader, list, selectedLabModel, setSelectedLabMod
 
   const modifiedList = [
     {
-      title: 'All Models',
+      title: 'All',
       _id: 1
     },
     ...list

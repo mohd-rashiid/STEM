@@ -27,7 +27,6 @@ export default function CourseSingleView() {
   useEffect(() => {
     const credentials = {
       CourseId: params.id,
-      // eslint-disable-next-line no-undef
       dispatch,
     };
     dispatch(getCourseDetails(credentials));

@@ -9,12 +9,23 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
+import {
+  Box,
+  Stack,
+  Dialog,
+  TextField,
+  DialogTitle,
+  Autocomplete,
+  DialogContent,
+} from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { getAllClasses } from 'src/server/api/class';
+import { getAllLabModel } from 'src/server/api/labModel';
 // components
-import { createCourse, updateCourseDetails } from 'src/server/api/courses';
+
+import { createCourse, getCourseDetails, updateCourseDetails } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
@@ -30,6 +41,11 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
+  const { classList, labModelList } = useSelector((state) => ({
+    classList: state.class.classes,
+    labModelList: state.labModel.labModel,
+  }));
+
   console.log(role);
   const handleClose = () => {
     setOpen(false);
@@ -38,6 +54,10 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const dispatch = useDispatch();
 
   const [courseImagePreview, setCourseImagePreview] = useState([]);
+  const [schoolSearchText, setSchoolSearchText] = useState('');
+  const [searchValueLabModel, setSearchValueLabModel] = useState('');
+  const [selectedClass, setSelectedClass] = useState();
+  const [selectedLabModel, setSelectedLabModel] = useState();
 
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -66,10 +86,15 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   useEffect(() => {
     if (isUpdate?._id) {
       setCourseImagePreview(isUpdate?.images);
+      const credentials = {
+        CourseId: isUpdate?._id,
+        dispatch,
+      };
+      dispatch(getCourseDetails(credentials));
     } else {
       /* empty */
     }
-  }, [isUpdate]);
+  }, [dispatch, isUpdate]);
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchoolSchema),
@@ -88,16 +113,21 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    const CreateCredentials = {
+    console.log(data);
+
+    const createCredentials = {
       state: {
         ...data,
         images: courseImagePreview,
+        class: selectedClass?.value,
+        lab_model: selectedLabModel?.value,
       },
       dispatch,
       handleClose,
       handleClear,
     };
-    const UpdateCredentials = {
+
+    const updateCredentials = {
       state: {
         ...data,
         images: courseImagePreview,
@@ -109,23 +139,130 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     };
 
     if (isUpdate?._id) {
-      dispatch(updateCourseDetails(UpdateCredentials));
+      dispatch(updateCourseDetails(updateCredentials));
     } else {
-      dispatch(createCourse(CreateCredentials));
+      dispatch(createCourse(createCredentials));
     }
-
-    handleClose();
-    handleClear();
   });
 
   useEffect(() => {
     reset({});
   }, [reset]);
 
+  const optionClass = [
+    { label: 'All', value: '' },
+    ...(classList?.classes || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeClass = (e, newValue) => {
+    setSelectedClass(newValue || '');
+  };
+
+  const handleTextFieldChangeClass = (event) => {
+    setSchoolSearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: schoolSearchText,
+
+      limit: 10,
+      labModel: '',
+      dispatch,
+    };
+    dispatch(getAllClasses(credentials));
+  }, [dispatch, schoolSearchText]);
+
+  const optionLabModel = [
+    { label: 'All', value: '' },
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+  const handleAutocompleteChange = (e, newValue) => {
+    setSelectedLabModel(newValue || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setSearchValueLabModel(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueLabModel,
+      dispatch,
+      limit: 10,
+      school: '',
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchValueLabModel]);
+
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
         <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
+      </Stack>
+      <Stack lg={3}>
+        <Autocomplete
+          id="class-select-demo"
+          options={optionClass}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleAutocompleteChangeClass}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Class"
+              name="class"
+              onChange={handleTextFieldChangeClass}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Stack>
+      <Stack lg={3}>
+        <Autocomplete
+          id="support-material-select-demo"
+          options={optionLabModel}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Lab Model"
+              name="lab_model"
+              onChange={handleTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField

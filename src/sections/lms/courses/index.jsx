@@ -27,7 +27,7 @@ export default function CourseListView() {
     classList: state.class.classes,
   }));
   const [selectedLabModel, setSelectedLabModel] = useState({
-    title: 'All Models',
+    title: 'All',
     _id: 1
   });
   const [currentClass, setCurrentClass] = useState(1);

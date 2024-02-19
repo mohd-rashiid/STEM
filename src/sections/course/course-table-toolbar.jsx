@@ -41,7 +41,9 @@ export default function CourseTableToolbar({
     classList: state.class.classes,
     labModelList: state.labModel.labModel,
   }));
+
   const { role } = useGetRoles();
+
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -49,6 +51,7 @@ export default function CourseTableToolbar({
     [onFilters]
   );
   const { state, setState } = dateFilter;
+
   const optionClass = [
     { label: 'All', value: '' },
     ...(classList?.classes || []).map((results) => ({
@@ -76,6 +79,7 @@ export default function CourseTableToolbar({
     };
     dispatch(getAllClasses(credentials));
   }, [dispatch, schoolSearchText]);
+
   const optionLabModel = [
     { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
@@ -101,6 +105,7 @@ export default function CourseTableToolbar({
     };
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValueLabModel]);
+
   return (
     <>
       <Stack
@@ -120,7 +125,7 @@ export default function CourseTableToolbar({
           <>
             <Stack lg={3}>
               <Autocomplete
-                id="country-select-demo"
+                id="class-select-demo"
                 sx={{ width: 200 }}
                 options={optionClass}
                 autoHighlight
