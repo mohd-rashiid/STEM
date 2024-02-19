@@ -257,13 +257,14 @@ export default function Course() {
   }, [dispatch, searchText, selectedLabModel?.value, selectedClass?.value, sortDate, sort]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
     { label: 'Title', key: 'title' },
     { label: 'Description', key: 'description' },
   ];
 
   const excelDownloadData = map(ExcelData?.courses, (item, key) => ({
     ...item,
+    _id: key + 1,
     title: item?.title,
     description: item?.description,
   }));

@@ -74,7 +74,7 @@ export default function EarningListView({ minimal, partnerId }) {
   }));
   console.log(ExcelData);
 
-  const TABLE_HEAD = [ 
+  const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_type', label: 'Sale Value' },
@@ -244,7 +244,8 @@ export default function EarningListView({ minimal, partnerId }) {
   }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Commission Amount', key: 'commission_amount' },
     { label: 'Commission Percentage', key: 'commission_percentage' },
     { label: 'Status', key: 'status' },
@@ -254,7 +255,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     commission_amount: item.commission_amount,
     commission_percentage: item?.commission_percentage,
     status: item.status,
@@ -264,7 +265,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   return (
     <>
-          <MetaHelmet title="Earning" />
+      <MetaHelmet title="Earning" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (
@@ -345,9 +346,8 @@ export default function EarningListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${
-                earningList?.totalEarningsAmount || 0
-              } `}
+              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0
+                } `}
             />
           </Stack>
 
@@ -431,12 +431,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 <TableBody>

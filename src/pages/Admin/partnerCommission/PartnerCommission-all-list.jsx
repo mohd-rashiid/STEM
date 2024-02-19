@@ -243,7 +243,8 @@ export default function PartneredCommission() {
     dispatch(getExcelDetails(credentials));
   }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort]);
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Direct Commission', key: 'direct_commission' },
     { label: 'Hierarchy Commission', key: 'hierarchy_commission' },
     { label: 'Priority', key: 'priority' },
@@ -253,7 +254,7 @@ export default function PartneredCommission() {
 
   const excelDownloadData = map(ExcelData?.partnerCommissions, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key,
     direct_commission: item.direct_commission,
     hierarchy_commission: item?.hierarchy_commission,
     priority: item.priority,

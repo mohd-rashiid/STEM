@@ -204,7 +204,8 @@ export default function Student() {
   }, [dispatch, searchText, selectedSchool?.value]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Name', key: 'name' },
     { label: 'Phone', key: 'phone' },
     { label: 'Email', key: 'email' },
@@ -213,6 +214,7 @@ export default function Student() {
 
   const excelDownloadData = map(ExcelData?.students, (item, key) => ({
     ...item,
+    sl: key,
     name: item?.name,
     phone: item?.phone,
     email: item?.email,

@@ -206,7 +206,8 @@ export default function LabModel() {
   }, [dispatch, searchText]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Title', key: 'title' },
     { label: 'Description', key: 'description' },
     { label: 'Lab Cost', key: 'lab_cost' },
@@ -217,6 +218,7 @@ export default function LabModel() {
     console.log('Mapped item:', item); // Add this line
     return {
       ...item,
+      sl: key,
       title: item.title,
       description: item?.description,
       lab_cost: item.lab_cost,

@@ -204,7 +204,8 @@ export default function EarningListView({ minimal, partnerId }) {
   }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate]);
 
   const headers = [
-    { label: '_id', key: '_id' },
+    { label: 'sl', key: 'sl' },
+
     { label: 'Commission Amount', key: 'commission_amount' },
     { label: 'Commission Percentage', key: 'commission_percentage' },
     { label: 'Status', key: 'status' },
@@ -215,7 +216,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   const excelDownloadData = map(ExcelData?.earnings, (item, key) => ({
     ...item,
-    // _id: item._id,
+    sl: key + 1,
     commission_amount: item.commission_amount,
     commission_percentage: item?.commission_percentage,
     status: item.status,
