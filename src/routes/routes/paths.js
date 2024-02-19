@@ -40,7 +40,7 @@ export const paths = {
     exams: `${ROOTS.LMS}/exams`,
     exams_view: (id) => `${ROOTS.LMS}/exams/${id}`,
     exams_over: (id) => `${ROOTS.LMS}/exams/${id}/over`,
-    student_profile: `${ROOTS.LMS}/profile`,
+    student_profile: `${ROOTS.LMS}/student-profile`,
   },
   // DASHBOARD
   dashboard: {

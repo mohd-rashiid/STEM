@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
+import { useNavigate } from 'react-router';
 import { enqueueSnackbar } from 'notistack';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
@@ -28,18 +29,22 @@ export default function SaleItemTableRow({
   loading,
   colSpan,
 }) {
+  const navigate = useNavigate();
   const {
     title,
     images,
     price,
-    offer_price
+    offer_price,
+    _id
   } = row;
 
   const { profile } = useSelector((state) => ({
     profile: state.partner.profile,
   }));
 
-
+  const handleEditClick = (id) => {
+    navigate(paths.public.course_view(id));
+  };
 
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
@@ -86,7 +91,7 @@ export default function SaleItemTableRow({
 
 
           <TableCell>
-            <IconButton>
+            <IconButton onClick={() => handleEditClick(_id)}>
               <VisibilityIcon />
             </IconButton>
           </TableCell>

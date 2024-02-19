@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
-// import CopyToClipboard from 'react-copy-to-clipboard';
+import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
@@ -25,7 +26,7 @@ export default function AllCourseShare({
   ...other
 }) {
   // const theme = useTheme();
-  // const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { courseList, partnerDetails } = useSelector((state) => ({
@@ -34,11 +35,11 @@ export default function AllCourseShare({
   }));
   const [searchText, setSearchText] = useState();
   console.log(partnerDetails);
-  // const handleCopy = () => {
-  //   // You can add any additional logic here when the link is copied
-  //   console.log('Link copied to clipboard');
-  //   enqueueSnackbar('Link copied!', { variant: 'success' });
-  // };
+  const handleCopy = () => {
+    // You can add any additional logic here when the link is copied
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   useEffect(() => {
     const credentials = {
       page: '',
@@ -137,10 +138,10 @@ export default function AllCourseShare({
                     </Grid>
                   </Grid>
                   <Grid>
-                    {/* <CopyToClipboard
+                    <CopyToClipboard
                     text={`${course?._id}?ref=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
-                  > */}
+                  >
                     <Button
                       variant="outlined"
                       color="inherit"
@@ -157,7 +158,7 @@ export default function AllCourseShare({
                     >
                       Share Course
                     </Button>
-                    {/* </CopyToClipboard> */}
+                    </CopyToClipboard>
                   </Grid>
                 </Stack>
               ))}

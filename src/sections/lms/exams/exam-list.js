@@ -26,7 +26,7 @@ const ExamList = ({ materialData, attendedExams }) => {
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
       {materialData?.exams?.map((item, key) => (
         <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
-          <Link key={key} to={paths.auth.exams_view(item?._id)} style={{ textDecoration: 'none' }}>
+          <Link key={key} to={handleAttendedExams(item?._id) ? '#' : paths.auth.exams_view(item?._id)} style={{ textDecoration: 'none' }}>
             <Card
               sx={{
                 mr: mobile ? 0 : '24px',

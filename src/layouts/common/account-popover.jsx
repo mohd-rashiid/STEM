@@ -49,15 +49,16 @@ export default function AccountPopover({ changeTheme }) {
     },
     {
       label: 'Profile',
-      linkTo: role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+      linkTo:
+        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
     ...(user && user.user_roles && user.user_roles.length > 1
       ? [
-        {
-          label: 'Change Role',
-          linkTo: `${paths.dashboard.profile}#security`,
-        },
-      ]
+          {
+            label: 'Change Role',
+            linkTo: `${paths.dashboard.profile}#security`,
+          },
+        ]
       : []),
     // {
     //   label: 'Change Role',
@@ -72,7 +73,9 @@ export default function AccountPopover({ changeTheme }) {
   const signOff = async () => {
     popover.onClose();
     navigate(paths.auth.logout);
-    changeTheme('light');
+    if (changeTheme) {
+      changeTheme('light');
+    }
     settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
   };
 
@@ -80,7 +83,9 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     navigate(paths.public.landing);
     sessionStorage.clear();
-    changeTheme('light');
+    if (changeTheme) {
+      changeTheme('light');
+    }
 
     settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
   };
