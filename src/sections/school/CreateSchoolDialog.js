@@ -218,12 +218,12 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     const credentials = {
       state: {
         ...formData,
-        address:{
+        address: {
           ...formData.address,
-          pincode:parseInt(formData?.address?.pincode, 10),
-          country:selectedCountry?.value,
-          state:selectedCountry?.value,
-          district:selectedCountry?.value,
+          pincode: parseInt(formData?.address?.pincode, 10),
+          country: selectedCountry?.value,
+          state: selectedCountry?.value,
+          district: selectedCountry?.value,
         },
         partner: selectedPartner?.value,
         lab_model: selectedLabModel?.value,
@@ -312,6 +312,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       {...params}
                       label="Lab Model"
                       // name="head_partner_type"
+                      required
                       onChange={(e) => setSearchLabModelText(e.target.value)}
                       inputProps={{
                         ...params.inputProps,
@@ -336,6 +337,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   helperText={errors?.name?.message}
                   size="small"
                   type="text"
+                  required
                 />
                 <TextField
                   name="phone"
@@ -345,10 +347,11 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     //   value: false,
                     //   message: 'Phone is required',
                     // },
-                    required: { value: false, message: 'Phone is required' },
+                    required: { value: true, message: 'Phone is required' },
                     maxLength: { value: 15, message: 'Phone number must be 15 characters' },
                     minLength: { value: 9, message: 'Phone number must be 9 characters' },
                   })}
+                  required
                   error={!!errors.phone}
                   helperText={errors?.phone?.message}
                   sx={{ width: '100%', mb: 2 }}
@@ -367,6 +370,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       message: 'Email  is required',
                     },
                   })}
+                  required
                   sx={{ width: '100%', mb: 2 }}
                   error={!!errors?.email}
                   helperText={errors?.email?.message}
@@ -377,7 +381,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
               <Stack spacing={2} direction="row">
                 <TextField
                   name="installation_date"
-                  label="Installation Date"
+                  label="Lab Model Installation Date"
                   type="date"
                   {...register('installation_date', {
                     required: {
@@ -408,6 +412,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       message: 'Address Line1 is required',
                     },
                   })}
+                  required
                   sx={{
                     width: '100%',
                     mb: 2,
@@ -469,6 +474,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       message: 'pin-code head is required',
                     },
                   })}
+                  required
                   sx={{ width: '100%', mb: 2 }}
                   error={!!errors?.pincode}
                   helperText={errors?.pincode?.message}
@@ -494,6 +500,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     <TextField
                       {...params}
                       label="Country"
+                      required
                       // name="head_partner_type"
                       onChange={(e) => setSearchCountryText(e.target.value)}
                       inputProps={{
@@ -524,6 +531,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     <TextField
                       {...params}
                       label="State"
+                      required
                       // name="head_partner_type"
                       onChange={(e) => setSearchStateText(e.target.value)}
                       inputProps={{
@@ -552,6 +560,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     <TextField
                       {...params}
                       label="District"
+                      required
                       // name="head_partner_type"
                       onChange={(e) => setSearchDistrictText(e.target.value)}
                       inputProps={{

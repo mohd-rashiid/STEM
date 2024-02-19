@@ -282,8 +282,8 @@ export default function SettingsForm() {
         <Card>
           {!mdUp && <CardHeader title="Details" />}
 
-          <Stack direction="row" spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5} width="75%">
+          <Stack direction="column" spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={1.5} width="100%">
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="exam_introduction"

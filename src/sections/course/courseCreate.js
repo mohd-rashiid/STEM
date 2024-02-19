@@ -25,7 +25,7 @@ import { getAllClasses } from 'src/server/api/class';
 import { getAllLabModel } from 'src/server/api/labModel';
 // components
 
-import { createCourse, getCourseDetails, updateCourseDetails } from 'src/server/api/courses';
+import { createCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
@@ -53,11 +53,26 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   };
   const dispatch = useDispatch();
 
+  const defaultClass = useMemo(
+    () => ({
+      label: isUpdate?.class?.title,
+      value: isUpdate?.class?._id,
+    }),
+    [isUpdate]
+  );
+  const defaultLabModel = useMemo(
+    () => ({
+      label: isUpdate?.lab_model?.title,
+      value: isUpdate?.lab_model?._id,
+    }),
+    [isUpdate]
+  );
+
   const [courseImagePreview, setCourseImagePreview] = useState([]);
   const [schoolSearchText, setSchoolSearchText] = useState('');
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
-  const [selectedClass, setSelectedClass] = useState();
-  const [selectedLabModel, setSelectedLabModel] = useState();
+  const [selectedClass, setSelectedClass] = useState(defaultClass || {});
+  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
 
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -75,22 +90,25 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
       return {
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
+        class: isUpdate?.class?._id,
+        //  {
+        //   value: isUpdate?.class?._id,
+        //   title: isUpdate?.class?.title,
+        // },
+        // lab_model: '',
       };
     }
     return {
       title: '',
       description: '',
+      class: '',
+      // lab_model: '',
     };
-  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description]);
+  }, [isUpdate]);
 
   useEffect(() => {
     if (isUpdate?._id) {
       setCourseImagePreview(isUpdate?.images);
-      const credentials = {
-        CourseId: isUpdate?._id,
-        dispatch,
-      };
-      dispatch(getCourseDetails(credentials));
     } else {
       /* empty */
     }
@@ -108,13 +126,23 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   } = methods;
 
   console.log(errors);
+
   const handleClear = () => {
     reset(defaultValues);
   };
 
-  const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
+  useEffect(() => {
+    setSelectedClass({
+      label: isUpdate?.class?.title,
+      value: isUpdate?.class?._id,
+    });
+    setSelectedLabModel({
+      label: isUpdate?.lab_model?.title,
+      value: isUpdate?.lab_model?._id,
+    });
+  }, [defaultClass, isUpdate]);
 
+  const onSubmit = handleSubmit(async (data) => {
     const createCredentials = {
       state: {
         ...data,
@@ -145,10 +173,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     }
   });
 
-  useEffect(() => {
-    reset({});
-  }, [reset]);
-
   const optionClass = [
     { label: 'All', value: '' },
     ...(classList?.classes || []).map((results) => ({
@@ -169,7 +193,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     const credentials = {
       page: 1,
       search: schoolSearchText,
-
       limit: 10,
       labModel: '',
       dispatch,
@@ -203,6 +226,8 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValueLabModel]);
 
+  console.log(selectedClass);
+
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
@@ -219,9 +244,18 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
           onChange={handleAutocompleteChangeClass}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
+              {option?.label}
             </Box>
           )}
+          isOptionEqualToValue={(option, value) => option.value === value.value}
+          defaultValue={
+            selectedClass?.value
+              ? selectedClass
+              : {
+                  label: 'select class...',
+                  value: '',
+                }
+          }
           renderInput={(params) => (
             <TextField
               {...params}
@@ -247,9 +281,18 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
           onChange={handleAutocompleteChange}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
+              {option?.label}
             </Box>
           )}
+          isOptionEqualToValue={(option, value) => option.value === value.value}
+          defaultValue={
+            selectedLabModel?.value
+              ? selectedLabModel
+              : {
+                  label: 'select lab...',
+                  value: '',
+                }
+          }
           renderInput={(params) => (
             <TextField
               {...params}

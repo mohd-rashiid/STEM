@@ -113,6 +113,8 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
 
   const content = exams?.examContents;
 
+  console.log(exams);
+
   const total = exams?.total;
 
   const stepperData = Math.ceil(total / contentLimit);

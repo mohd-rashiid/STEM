@@ -14,7 +14,6 @@ import CountryReducer from './country';
 import partnerReducer from './partner';
 import earningReducer from './earning';
 import addressReducer from './address';
-// eslint-disable-next-line import/no-named-as-default
 import contentReducer from './content';
 import lmsExamReducer from './lmsExam';
 import settingsReducer from './settings';
@@ -28,7 +27,6 @@ import schoolClassReducer from './schoolClass';
 import studentExamReducer from './studentExam';
 import schoolCourseReducer from './schoolCourse';
 import schoolDivisionReducer from './schoolDivision';
-import lmsExamContentReducer from './lmsExamContent';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
@@ -63,7 +61,6 @@ export default configureStore({
     student: studentReducer,
     lmsExam: lmsExamReducer,
     lmsExamCertificate: lmsExamCertificateReducer,
-    lmsExamContent: lmsExamContentReducer,
     studentExam: studentExamReducer,
     excel: excelReducer,
   },

@@ -111,6 +111,8 @@ export default function Course() {
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'description', label: 'Description' },
+    { id: 'class', label: 'Class' },
+    { id: 'lab_model', label: 'Lab Model' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];

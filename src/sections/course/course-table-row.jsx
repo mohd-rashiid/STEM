@@ -23,6 +23,7 @@ import defaultImage from 'src/assets/other/noImage.png';
 import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -42,7 +43,7 @@ export default function CourseTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, images, _id, is_active } = row;
+  const { title, description, lab_model, images, _id, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -135,7 +136,17 @@ export default function CourseTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-        <TableCell>{description}</TableCell>
+        <TableCell sx={{ maxWidth: "400px" }}>
+          <TextMaxLine line={3} variant="caption" >
+            {description}
+          </TextMaxLine>
+        </TableCell>
+
+        <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
+          ?.title || '---'}</TableCell>
+        <TableCell>{
+          lab_model?.title || '---'}</TableCell>
+
         <TableCell>
           <Switch checked={is_active} onChange={handleToggleActive} />
         </TableCell>

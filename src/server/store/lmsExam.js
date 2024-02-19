@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { covertToJSON } from '../../utils/stateToJson';
-import { createLmsExam, deleteLmsExam, getAllLmsExam, getLmsExamDetails, updateLmsExamDetails } from '../api/lmsExam';
+import { getAllLmsExam, getAllLmsExamContent } from '../api/lmsExam';
 
 export const lmsExamSlice = createSlice({
   name: 'lmsExam',
@@ -19,19 +18,6 @@ export const lmsExamSlice = createSlice({
     },
   },
   extraReducers: {
-    [createLmsExam.pending]: (state) => {
-      state.loading = true;
-    },
-    [createLmsExam.fulfilled]: (state, action) => {
-      state.loading = false;
-      state.error = {};
-      state.exams = action.payload;
-    },
-    [createLmsExam.rejected]: (state, action) => {
-      state.loading = false;
-      state.error = action.error;
-    },
-
     // get all school
     [getAllLmsExam.pending]: (state) => {
       state.loading = true;
@@ -46,51 +32,15 @@ export const lmsExamSlice = createSlice({
       state.error = action.error;
     },
 
-    // get single school details
-    [getLmsExamDetails.pending]: (state) => {
+    [getAllLmsExamContent.pending]: (state) => {
       state.loading = true;
     },
-    [getLmsExamDetails.fulfilled]: (state, action) => {
-      state.loading = false;
-      state.examDetails = action.payload;
-      state.error = {};
-    },
-    [getLmsExamDetails.rejected]: (state, action) => {
-      state.loading = false;
-      state.error = action.error;
-    },
-    // update school details
-    [updateLmsExamDetails.pending]: (state) => {
-      state.loading = true;
-    },
-    [updateLmsExamDetails.fulfilled]: (state, action) => {
+    [getAllLmsExamContent.fulfilled]: (state, action) => {
       state.loading = false;
       state.exams = action.payload;
       state.error = {};
     },
-    [updateLmsExamDetails.rejected]: (state, action) => {
-      state.loading = false;
-      state.error = action.error;
-    },
-    // delete school
-    [deleteLmsExam.pending]: (state) => {
-      state.loading = true;
-    },
-    [deleteLmsExam.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state);
-      console.log('JSON State :', jsonState);
-
-      const modifiedSchoolList = {
-        ...jsonState,
-        exams: jsonState.exams?.filter((exams) => exams._id !== action.payload),
-      };
-
-      state.loading = false;
-      state.exams = modifiedSchoolList;
-      state.error = {};
-    },
-    [deleteLmsExam.rejected]: (state, action) => {
+    [getAllLmsExamContent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

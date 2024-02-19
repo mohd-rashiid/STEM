@@ -19,8 +19,8 @@ import {
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getAllLmsExamContent } from 'src/server/api/lmsExam';
 import { registerStudentExam } from 'src/server/api/studentExam';
-import { getAllLmsExamContent } from 'src/server/api/lmsExamContent';
 
 import ExamInputSteppers from 'src/sections/lms/exams/exam-inputs';
 
@@ -36,6 +36,8 @@ function AcademyExamsView() {
     exams: state.lmsExam.exams,
     studentExamsLoading: state.studentExam.loading,
   }));
+
+  console.log(exams);
 
   const currentExam = exams?.examContents?.[0]?.exam;
 

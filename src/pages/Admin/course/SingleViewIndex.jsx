@@ -54,12 +54,22 @@ export default function CourseSingleView() {
       <Stack>
         <Card sx={{ marginBottom: '1rem', padding: '1rem' }}>
           <Box display='flex' alignItems="start" justifyContent='space-between'>
+
             <Typography variant='subtitle1' fontWeight={700}>
               {CourseDetails?.title}
               <Typography variant='body2' fontWeight={400} py={2} pr={4}>
                 {CourseDetails?.description}
               </Typography>
             </Typography>
+
+            <Stack >
+              <Typography variant='caption' fontWeight={400} mb={1} pr={4}>
+                class :  {CourseDetails?.class?.title}
+              </Typography>
+              <Typography variant='caption' fontWeight={400} pr={4}>
+                Lab Model :  {CourseDetails?.lab_model?.title}
+              </Typography>
+            </Stack>
 
             <Box sx={{ p: 2 }}>
               {CourseDetails?.images &&
@@ -73,7 +83,6 @@ export default function CourseSingleView() {
                   />
                 ))}
             </Box>
-
           </Box>
         </Card>
         <ContentList />
