@@ -109,6 +109,7 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
     loading: state.lmsExam.loading,
     studentExams: state.studentExam.studentExams,
     studentExamLoading: state.studentExam.loading,
+    // examContent:state.lmsExamContent.examContents
   }));
 
   const content = exams?.examContents;

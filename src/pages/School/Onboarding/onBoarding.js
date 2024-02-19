@@ -94,7 +94,6 @@ export default function OnBoarding() {
         },
         schoolId: schoolUserProfile?.school?._id,
         dispatch,
-        navigate,
         handleNext,
       };
       dispatch(updateSchoolDetails(schoolCrud));
