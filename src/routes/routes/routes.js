@@ -108,7 +108,7 @@ const lmsRoutes = [
         path: 'home',
         element: (
           <PublicGuard>
-            <AcademyLandingPage />,
+            <AcademyLandingPage />
           </PublicGuard>
         ),
       },
