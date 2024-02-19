@@ -18,9 +18,10 @@ const ExamList = ({ materialData, attendedExams }) => {
   const navigate = useNavigate();
 
   const handleAttendedExams = (id) => {
-    const isExamAttended = attendedExams && attendedExams?.length && attendedExams?.some(item=>item?.exam === id)
-    return isExamAttended
-  }
+    const isExamAttended =
+      attendedExams && attendedExams?.length && attendedExams?.some((item) => item?.exam === id);
+    return isExamAttended;
+  };
 
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
@@ -38,7 +39,7 @@ const ExamList = ({ materialData, attendedExams }) => {
                 justifyContent: 'space-between',
               }}
             >
-              {attendedExams && attendedExams?.length>0 && handleAttendedExams(item?._id) && (
+              {attendedExams && attendedExams?.length > 0 && handleAttendedExams(item?._id) && (
                 <Box
                   sx={{
                     p: 3,
@@ -90,9 +91,9 @@ const ExamList = ({ materialData, attendedExams }) => {
                 color="info"
                 variant="contained"
                 size="small"
-                onClick={() => navigate(paths.auth.exams_view(item?._id))}
+                onClick={() => navigate(paths.auth.exams_register(item?._id))}
               >
-                Attend Exam
+                Register Exam
               </Button>
             </Card>
           </Link>
@@ -106,5 +107,5 @@ export default ExamList;
 
 ExamList.propTypes = {
   materialData: PropType.any,
-  attendedExams:PropType.any
+  attendedExams: PropType.any,
 };

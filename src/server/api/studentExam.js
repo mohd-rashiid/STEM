@@ -36,9 +36,32 @@ export const getAllStudentExam = createAsyncThunk(
     try {
       const URL = `/student-exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
-      }&student=${student || ''}&status=${status || ''}&course=${course ?? ''}&dateFrom=${date.from || ''}&dateTo=${
-        date.to || ''
-      }&sort=${sort || ''}`;
+      }&student=${student || ''}&status=${status || ''}&course=${course ?? ''}&dateFrom=${
+        date.from || ''
+      }&dateTo=${date.to || ''}&sort=${sort || ''}`;
+
+      const URL_DROPDOWN = `/student-exam//admin/all?search=${search && search}`;
+
+      const response = await get(page ? URL : URL_DROPDOWN);
+      // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllStudentExamList = createAsyncThunk(
+  'student-exam/list',
+  async ({ page, search, limit, sort, dispatch }) => {
+    try {
+      const URL = `/student-exam/admin/all?page=${page || 1}&limit=${limit || 10}&sort=${
+        sort || ''
+      }`;
 
       const URL_DROPDOWN = `/student-exam//admin/all?search=${search && search}`;
 
@@ -119,13 +142,13 @@ export const deleteStudentExam = createAsyncThunk(
 // student api
 export const registerStudentExam = createAsyncThunk(
   'student-exam/register',
-  async ({ enqueueSnackbar, state, onStart }) => {
+  async ({ enqueueSnackbar, state, navigate }) => {
     try {
       const URL = `student-exam/student/new`;
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('Exam Registered successfully!');
-        onStart();
+        navigate(paths.auth.exams, { state: { examId: '0' } });
         return response;
       }
       return '';
