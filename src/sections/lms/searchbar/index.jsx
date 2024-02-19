@@ -45,6 +45,8 @@ function CourseSearchBar() {
     courseList: state.Course.course,
   }));
 
+  console.log(courseList);
+
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleClose = useCallback(() => {
@@ -85,7 +87,7 @@ function CourseSearchBar() {
     dispatch(getAllPublicCourses(credentials));
   }, [dispatch, searchQuery]);
 
-  const notFound = courseList?.total <= 1
+  const notFound = courseList?.total <= 0
 
   const renderItems = () =>
     <List disablePadding>
