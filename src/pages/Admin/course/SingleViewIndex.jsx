@@ -62,7 +62,7 @@ export default function CourseSingleView() {
               </Typography>
             </Typography>
 
-            <Stack >
+            <Stack sx={{ width: 200 }}>
               <Typography variant='caption' fontWeight={400} mb={1} pr={4}>
                 class :  {CourseDetails?.class?.title}
               </Typography>

@@ -4,7 +4,7 @@ import { isNaN } from 'lodash';
 import PropTypes from 'prop-types';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
+import { useParams, useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { useMemo, useState, useEffect, useCallback } from 'react';
@@ -103,13 +103,12 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
   const { enqueueSnackbar } = useSnackbar();
   const [activeStep, setActiveStep] = React.useState(0);
   const navigate = useNavigate();
+  const params = useParams();
 
-  const { exams, loading, studentExams, studentExamLoading } = useSelector((state) => ({
+  const { exams, loading, studentExamLoading } = useSelector((state) => ({
     exams: state.lmsExam.exams,
     loading: state.lmsExam.loading,
-    studentExams: state.studentExam.studentExams,
     studentExamLoading: state.studentExam.loading,
-    // examContent:state.lmsExamContent.examContents
   }));
 
   const content = exams?.examContents;
@@ -174,17 +173,26 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
   //   }
   // }, []);
 
+  console.log(userInputs);
+
   const submitStudentExamInputData = useCallback(() => {
     const credentials = {
       state: {
-        student_inputs: userInputs,
+        student_inputs:
+          userInputs?.length >= 1
+            ? userInputs
+            : [
+                {
+                  student_exam: params?.studentExam,
+                },
+              ],
       },
       enqueueSnackbar,
       navigate,
       resetExam,
     };
     dispatch(submitStudentExamInput(credentials));
-  }, [userInputs, enqueueSnackbar, navigate, resetExam, dispatch]);
+  }, [userInputs, params?.studentExam, enqueueSnackbar, navigate, resetExam, dispatch]);
 
   useEffect(() => {
     if (timeOver) {
@@ -235,7 +243,7 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
               item={question}
               index={k}
               key={k}
-              studentExamsId={studentExams?._id}
+              studentExamsId={params?.studentExam}
             />
           ))}
         </Container>

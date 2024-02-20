@@ -27,7 +27,7 @@ import labModel1 from '../../assets/labModel/img1.png';
 export default function ProfileDetails({ formData }) {
   const dispatch = useDispatch();
 
-  const {data,schoolId,classCount,divisionCount,userRole} = formData
+  const { data, schoolId, classCount, divisionCount, userRole } = formData;
 
   const address = data?.address;
 
@@ -42,6 +42,10 @@ export default function ProfileDetails({ formData }) {
     );
     return filteredDivisions;
   };
+
+  console.log(() => handleDivisions('65ce166cd0781833ae442b48'));
+  console.log(schoolDivision);
+  console.log(schoolClassList);
 
   const contactDetails = [
     {
@@ -86,15 +90,19 @@ export default function ProfileDetails({ formData }) {
   );
 
   const labModel = (
-    <Link to={userRole === 'school_user' ? paths?.dashboard?.lab : '#'} style={{ textDecoration: 'none' }}>
+    <Link
+      to={userRole === 'school_user' ? paths?.dashboard?.lab : '#'}
+      style={{ textDecoration: 'none' }}
+    >
       <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px' }}>
         <CardMedia component="img" height="160px" image={labModel1} alt="green iguana" />
         <CardContent>
           <Typography fontSize={15} fontWeight={600} component="div">
             {data?.lab_model?.title}
           </Typography>
-          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary" >
-            {data?.lab_model?.description?.slice(0,200)} {data?.lab_model?.description?.length > 200 && '.....'}
+          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
+            {data?.lab_model?.description?.slice(0, 200)}{' '}
+            {data?.lab_model?.description?.length > 200 && '.....'}
           </Typography>
         </CardContent>
       </Card>
@@ -187,7 +195,7 @@ export default function ProfileDetails({ formData }) {
       search: '',
       dispatch,
       limit: 20,
-      school:schoolId
+      school: schoolId,
     };
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch, schoolId]);
@@ -196,12 +204,14 @@ export default function ProfileDetails({ formData }) {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
+      limit: schoolDivision?.total || 10,
       schoolClass: '',
       dispatch,
       data: 'full',
     };
     dispatch(getAllSchoolDivision(credentials));
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
   return (

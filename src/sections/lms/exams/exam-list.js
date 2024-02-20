@@ -12,21 +12,29 @@ import { colors } from 'src/theme/colors';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
+import EmptyContent from 'src/components/empty-content/empty-content';
 
 const ExamList = ({ materialData, attendedExams }) => {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
 
   const handleAttendedExams = (id) => {
-    const isExamAttended = attendedExams && attendedExams?.length && attendedExams?.some(item=>item?.exam === id)
-    return isExamAttended
-  }
+    const isExamAttended =
+      attendedExams && attendedExams?.length && attendedExams?.some((item) => item?.exam === id);
+    return isExamAttended;
+  };
 
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
+      {materialData?.exams <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+
       {materialData?.exams?.map((item, key) => (
         <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
-          <Link key={key} to={handleAttendedExams(item?._id) ? '#' : paths.auth.exams_view(item?._id)} style={{ textDecoration: 'none' }}>
+          <Link
+            key={key}
+            to={handleAttendedExams(item?._id) ? '#' : paths.auth.exams_register(item?._id)}
+            style={{ textDecoration: 'none' }}
+          >
             <Card
               sx={{
                 mr: mobile ? 0 : '24px',
@@ -38,7 +46,7 @@ const ExamList = ({ materialData, attendedExams }) => {
                 justifyContent: 'space-between',
               }}
             >
-              {attendedExams && attendedExams?.length>0 && handleAttendedExams(item?._id) && (
+              {attendedExams && attendedExams?.length > 0 && handleAttendedExams(item?._id) && (
                 <Box
                   sx={{
                     p: 3,
@@ -90,9 +98,9 @@ const ExamList = ({ materialData, attendedExams }) => {
                 color="info"
                 variant="contained"
                 size="small"
-                onClick={() => navigate(paths.auth.exams_view(item?._id))}
+                onClick={() => navigate(paths.auth.exams_register(item?._id))}
               >
-                Attend Exam
+                Register Exam
               </Button>
             </Card>
           </Link>
@@ -106,5 +114,5 @@ export default ExamList;
 
 ExamList.propTypes = {
   materialData: PropType.any,
-  attendedExams:PropType.any
+  attendedExams: PropType.any,
 };

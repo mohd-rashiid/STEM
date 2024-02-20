@@ -1,6 +1,5 @@
 import { isNaN } from 'lodash';
 import Countdown from 'react-countdown';
-import { useSnackbar } from 'notistack';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,14 +20,12 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getSettingsDetails } from 'src/server/api/settings';
 import { getAllLmsExamContent } from 'src/server/api/lmsExam';
-import { registerStudentExam } from 'src/server/api/studentExam';
 
 import ExamInputSteppers from 'src/sections/lms/exams/exam-inputs';
 
 function AcademyExamsView() {
   const dispatch = useDispatch();
   const params = useParams();
-  const { enqueueSnackbar } = useSnackbar();
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
 
@@ -36,10 +33,11 @@ function AcademyExamsView() {
     loading: state.lmsExam.loading,
     exams: state.lmsExam.exams,
     studentExamsLoading: state.studentExam.loading,
-    settingsDetails:state.settings.settingsDetails
+    settingsDetails: state.settings.settingsDetails,
   }));
 
   console.log(settingsDetails);
+  console.log(params);
 
   const currentExam = exams?.examContents?.[0]?.exam;
 
@@ -56,7 +54,6 @@ function AcademyExamsView() {
   console.log('timeOver :', timeOver);
 
   useEffect(() => {
-    // const message = 'Are you sure you want to leave? Your unsaved changes may be lost.';
     const handleBeforeUnload = (event) => {
       event.preventDefault();
       const message =
@@ -71,39 +68,6 @@ function AcademyExamsView() {
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, [navigate]);
-
-  // function encryptText(text) {
-  //   return btoa(text);
-  // }
-  // const classes = useStyles();
-
-  // useEffect(() => {
-  //   const handleCopy = (event) => {
-  //     const selection = window.getSelection();
-  //     const encryptedText = encryptText(selection.toString());
-
-  //     // Check if the selected text is within a paragraph
-  //     if (selection.focusNode && selection.focusNode.parentNode.nodeName === 'P') {
-  //       event.clipboardData.setData('text/plain', encryptedText);
-  //       event.preventDefault();
-  //     }
-  //   };
-
-  //   // Get all text elements on the page
-  //   const textElements = document.querySelectorAll('.makeStyles-textElement-1');
-
-  //   // Attach the copy event listener to each text element
-  //   textElements.forEach((element) => {
-  //     element.addEventListener('copy', handleCopy);
-  //   });
-
-  //   return () => {
-  //     // Remove the copy event listener from each text element when the component unmounts
-  //     textElements.forEach((element) => {
-  //       element.removeEventListener('copy', handleCopy);
-  //     });
-  //   };
-  // }, []);
 
   const handleTick = ({ minutes, seconds }) => {
     const remainingTime = minutes * 60 * 1000 + seconds * 1000;
@@ -158,18 +122,6 @@ function AcademyExamsView() {
     }
   }, [timeForOneSetQuestion, timeOver]);
 
-  // useEffect(() => {
-  //   if(startExam === false){
-  //     setStartCountDown(false);
-  //   }
-
-  // // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [])
-
-  // useEffect(() => {
-  //   localStorage.setItem('countdownTime', currentTime.toString());
-  // }, [currentTime]);
-
   const renderer = ({ minutes, seconds, completed }) => {
     const isBelowOneMinute = minutes === 0 && seconds < 60;
     const isBelowFifteenSeconds = minutes === 0 && seconds < 15;
@@ -215,12 +167,12 @@ function AcademyExamsView() {
       page,
       search: '',
       limit: contentLimit,
-      exam: params?.id,
+      exam: params?.exam,
       shuffle: false,
       dispatch,
     };
     dispatch(getAllLmsExamContent(credentials));
-  }, [dispatch, page, params?.id]);
+  }, [dispatch, page, params?.exam]);
 
   useEffect(() => {
     const credentials = {
@@ -238,28 +190,15 @@ function AcademyExamsView() {
     localStorage?.setItem('s', true);
   };
 
-  const handleRegisterExam = () => {
-    const credentials = {
-      state: {
-        exam: params?.id,
-      },
-      enqueueSnackbar,
-      onStart: handleBeginExam,
-    };
-    dispatch(registerStudentExam(credentials));
-  };
-
   const renderContentBeforeExam = (
     <Stack component={Card} spacing={3} sx={{ p: 3 }}>
-      <Typography variant="body2">
-        {settingsDetails?.settings?.exam_introduction}
-      </Typography>
+      <Typography variant="body2">{settingsDetails?.settings?.exam_introduction}</Typography>
 
       <Button
         variant="contained"
         color="warning"
         sx={{ mr: 2, width: '60%', margin: 'auto' }}
-        onClick={handleRegisterExam}
+        onClick={handleBeginExam}
       >
         {`Let's begin the exam`}
         {studentExamsLoading && <CircularProgress color="inherit" size={17} sx={{ mx: 1 }} />}

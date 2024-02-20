@@ -24,6 +24,7 @@ import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
 import AcademyContentView from 'src/pages/LMS/AcademyContentView';
 import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
+import AcademyExamRegister from 'src/pages/LMS/AcademyExamRegister';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
@@ -145,8 +146,15 @@ const lmsRoutes = [
         ),
       },
       {
-        // remove incept option from this page
-        path: 'exams/:id',
+        path: 'exams/register/:id',
+        element: (
+          <PublicGuard isProtected>
+            <AcademyExamRegister />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'exams/:studentExam/:exam',
         element: (
           <PublicGuard isProtected>
             <AcademyExamsView />
@@ -359,7 +367,7 @@ const adminRoutes = [
   },
   {
     path: 'settings',
-    element: <SettingsPage/>,
+    element: <SettingsPage />,
   },
 
   // partner

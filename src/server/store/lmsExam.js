@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllLmsExam, getAllLmsExamContent } from '../api/lmsExam';
+import { getAllLmsExam, getLmsExamDetails, getAllLmsExamContent } from '../api/lmsExam';
 
 export const lmsExamSlice = createSlice({
   name: 'lmsExam',
@@ -28,6 +28,18 @@ export const lmsExamSlice = createSlice({
       state.error = {};
     },
     [getAllLmsExam.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [getLmsExamDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getLmsExamDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.examDetails = action.payload;
+      state.error = {};
+    },
+    [getLmsExamDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

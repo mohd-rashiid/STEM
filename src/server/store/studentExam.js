@@ -7,6 +7,7 @@ import {
   getAllStudentExam,
   registerStudentExam,
   getStudentExamDetails,
+  getAllStudentExamList,
   submitStudentExamInput,
   updateStudentExamDetails,
   getAllAttendedStudentExam,
@@ -79,6 +80,18 @@ export const studentExamSlice = createSlice({
       state.error = {};
     },
     [getAllStudentExam.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [getAllStudentExamList.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentExamList.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentExams = action.payload;
+      state.error = {};
+    },
+    [getAllStudentExamList.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

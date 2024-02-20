@@ -25,12 +25,12 @@ export const createContent = createAsyncThunk(
 );
 export const getAllContents = createAsyncThunk(
   'session/list',
-  async ({ page, search, limit, courseId, school, course, dispatch }) => {
+  async ({ page, search, limit, courseId, school, dispatch }) => {
     try {
       const response = await get(
         `/content/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&course=${courseId ?? ''}&school=${school || ''}&course=${course || ''}`
+        }&course=${courseId ?? ''}&school=${school || ''}`
       );
       if (response) {
         return response;

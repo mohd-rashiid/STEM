@@ -38,7 +38,8 @@ export const paths = {
 
     course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
     exams: `${ROOTS.LMS}/exams`,
-    exams_view: (id) => `${ROOTS.LMS}/exams/${id}`,
+    exams_register: (id) => `${ROOTS.LMS}/exams/register/${id}`,
+    exams_view: (studentExam, exam) => `${ROOTS.LMS}/exams/${studentExam}/${exam}`,
     exams_over: (id) => `${ROOTS.LMS}/exams/${id}/over`,
     student_profile: `${ROOTS.LMS}/student-profile`,
   },

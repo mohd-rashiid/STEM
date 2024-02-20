@@ -24,6 +24,23 @@ export const getAllLmsExam = createAsyncThunk(
   }
 );
 
+export const getLmsExamDetails = createAsyncThunk(
+  'exam/single/view',
+  async ({ examId, dispatch }) => {
+    try {
+      const URL = `/exam/admin/${examId}`;
+      const response = await get(URL);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAllLmsExamContent = createAsyncThunk(
   'exam/content/list',
   async ({ page, search, limit, exam, dispatch }) => {
@@ -32,9 +49,7 @@ export const getAllLmsExamContent = createAsyncThunk(
         limit || 10
       }&exam=${exam || ''}`;
 
-      const URL_DROPDOWN = `/exam-content/admin/all?search=${search && search}`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(URL);
       // console.log(response);
       if (response) {
         return response;
