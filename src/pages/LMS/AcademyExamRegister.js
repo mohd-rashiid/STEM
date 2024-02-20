@@ -26,10 +26,11 @@ function AcademyExamRegister() {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
 
-  const { examDetails, loading, studentExamsLoading } = useSelector((state) => ({
+  const { examDetails, loading, studentExamsLoading, settingsDetails } = useSelector((state) => ({
     loading: state.lmsExam.loading,
     examDetails: state.lmsExam.examDetails,
     studentExamsLoading: state.studentExam.loading,
+    settingsDetails: state.settings.settingsDetails,
   }));
 
   const handleRegisterExam = () => {
@@ -53,25 +54,7 @@ function AcademyExamRegister() {
 
   const renderContentBeforeExam = (
     <Stack component={Card} spacing={3} sx={{ p: 3 }}>
-      <Typography variant="body2">
-        {`Welcome to the exam session! Before you begin, it's important to familiarize yourself with the terms and conditions of the exam. Understanding these terms will help ensure a smooth and fair examination process.`}
-      </Typography>
-      <Typography variant="body2">
-        {`Each set of questions in the exam will have a time limit of 3 minutes. This means that you'll have 3 minutes to review and answer each set of questions.`}
-      </Typography>
-      <Typography variant="body2">
-        {`
-      Each set will consist of 5 questions. You'll need to read and respond to all 5 questions within the allotted 3-minute time frame.`}
-      </Typography>
-      <Typography variant="body2">
-        {`During the exam, you'll be required to select one answer for each question within the set. Make sure to carefully read each question and select the most appropriate answer before the time runs out.`}
-      </Typography>
-      <Typography variant="body2">
-        {`If you encounter any technical issues or have questions during the exam, don't hesitate to seek assistance from the exam proctor or technical support staff.`}
-      </Typography>
-      <Typography variant="body2">
-        {`Now that you're familiar with the exam terms, you're ready to begin. Best of luck!`}
-      </Typography>
+      <Typography variant="body2">{settingsDetails?.settings?.exam_introduction}</Typography>
 
       <Button
         variant="contained"

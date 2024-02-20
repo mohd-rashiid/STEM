@@ -95,7 +95,7 @@ export default function AccountGeneral() {
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3}>
+      <Grid container spacing={3} mb={5}>
         {/* <Grid xs={12} md={4}>
           <Card sx={{ pt: 2, pb: 2, px: 3, textAlign: 'center' }}>
             <FileUploadCustom

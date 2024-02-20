@@ -49,9 +49,7 @@ export const getAllLmsExamContent = createAsyncThunk(
         limit || 10
       }&exam=${exam || ''}`;
 
-      const URL_DROPDOWN = `/exam-content/admin/all?search=${search && search}`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(URL);
       // console.log(response);
       if (response) {
         return response;

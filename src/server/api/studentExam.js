@@ -78,22 +78,6 @@ export const getAllStudentExamList = createAsyncThunk(
   }
 );
 
-export const getStudentExamDetails = createAsyncThunk(
-  'student-exam/single',
-  async ({ StudentExamId, dispatch }) => {
-    try {
-      const response = await get(`/student-exam/admin/${StudentExamId}`);
-      if (response) {
-        return response;
-      }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-    } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
-    }
-  }
-);
-
 export const updateStudentExamDetails = createAsyncThunk(
   'student-exam/update',
   async ({ state, StudentExamId, dispatch, navigate, handleClose }) => {
@@ -192,6 +176,21 @@ export const getAllAttendedStudentExam = createAsyncThunk(
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+export const getStudentExamDetails = createAsyncThunk(
+  'student-exam/single',
+  async ({ studentExamId, dispatch }) => {
+    try {
+      const response = await get(`/student-exam/admin/${studentExamId}`);
       if (response) {
         return response;
       }

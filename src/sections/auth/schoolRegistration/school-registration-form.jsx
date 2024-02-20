@@ -278,6 +278,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
             placeholder="Address Line 1"
             type="textarea"
             label="Address Line 1"
+            required
           />
         </Stack>
         <Stack spacing={1.5}>

@@ -12,6 +12,7 @@ import { colors } from 'src/theme/colors';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
+import EmptyContent from 'src/components/empty-content/empty-content';
 
 const ExamList = ({ materialData, attendedExams }) => {
   const mobile = useResponsive('down', 'md');
@@ -25,11 +26,13 @@ const ExamList = ({ materialData, attendedExams }) => {
 
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
+      {materialData?.exams <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+
       {materialData?.exams?.map((item, key) => (
         <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
           <Link
             key={key}
-            to={paths.auth.exams_register(item?._id)}
+            to={handleAttendedExams(item?._id) ? '#' : paths.auth.exams_register(item?._id)}
             style={{ textDecoration: 'none' }}
           >
             <Card

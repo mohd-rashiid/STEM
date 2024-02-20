@@ -1,5 +1,4 @@
-import { useLocation } from 'react-router';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -30,7 +29,7 @@ const TABS = [
 // ----------------------------------------------------------------------
 
 export default function StudentProfileView() {
-  const location = useLocation();
+  // const location = useLocation();
   const settings = useSettingsContext();
 
   const [currentTab, setCurrentTab] = useState('general');
@@ -39,17 +38,18 @@ export default function StudentProfileView() {
     setCurrentTab(newValue);
   }, []);
 
-  useEffect(() => {
-    if (location?.hash) {
-      const hash = location?.hash?.split('#')[1];
-      setCurrentTab(hash);
-    }
-  }, [location?.hash]);
+  // useEffect(() => {
+  //   if (location?.hash) {
+  //     const hash = location?.hash?.split('#')[1];
+  //     setCurrentTab(hash);
+  //   }
+  // }, [location?.hash]);
 
   // console.log(currentTab);
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <>
 
       <Tabs
         value={currentTab}
@@ -66,6 +66,7 @@ export default function StudentProfileView() {
       {currentTab === 'general' && <AccountGeneral />}
 
       {currentTab === 'security' && <AccountChangePassword />}
-    </Container>
+      </>
+  </Container>
   );
 }

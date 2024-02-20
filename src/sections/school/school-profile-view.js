@@ -74,12 +74,12 @@ export default function SchoolProfileView() {
   }, [dispatch, params?.id, role]);
 
   const formData = {
-    data:handleData(),
-    schoolId:params?.id,
-    classCount:schoolDetails?.totalSchoolClassesCount,
-    divisionCount:schoolDetails?.totalSchoolDivisionsCount,
-    userRole:role
-  }
+    data: handleData(),
+    schoolId: params?.id,
+    classCount: schoolDetails?.totalSchoolClassesCount,
+    divisionCount: schoolDetails?.totalSchoolDivisionsCount,
+    userRole: role,
+  };
 
   const [currentTab, setCurrentTab] = useState('profile');
 
@@ -101,6 +101,7 @@ export default function SchoolProfileView() {
           avatarUrl={user?.photoURL}
           coverUrl={schoolImage}
         />
+
         <Tabs
           value={currentTab}
           onChange={handleChangeTab}
@@ -110,37 +111,42 @@ export default function SchoolProfileView() {
             zIndex: 9,
             position: 'absolute',
             bgcolor: 'background.paper',
+            alignItems: 'center',
             [`& .${tabsClasses.flexContainer}`]: {
               pr: { md: 3 },
               justifyContent: {
                 sm: 'center',
-                md: 'space-between',
+                md: 'flex-end',
               },
             },
           }}
         >
-          {handleData()?.is_subscribed ? (
-            <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
-              <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
-              <Typography fontSize={14} fontWeight={600} color="#1877F2">
-                Subscribed
-              </Typography>
-            </Box>
-          ) : (
-            <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
-              <InfoOutlinedIcon fontSize="large" sx={{ pr: '8px', color: '#B76E00' }} />
-              <Typography fontSize={14} fontWeight={600} color="#B76E00">
-                Not Subscribed
-              </Typography>
-            </Box>
-          )}
+          <Box sx={{ width: '100%', height: '100%', mt: 1 }}>
+            {handleData()?.is_subscribed ? (
+              <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
+                <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
+                <Typography fontSize={14} fontWeight={600} color="#1877F2">
+                  Subscribed
+                </Typography>
+              </Box>
+            ) : (
+              <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
+                <InfoOutlinedIcon fontSize="large" sx={{ pr: '8px', color: '#B76E00' }} />
+                <Typography fontSize={14} fontWeight={600} color="#B76E00">
+                  Not Subscribed
+                </Typography>
+              </Box>
+            )}
+          </Box>
           {TABS.map((tab) => (
             <Tab key={tab.value} value={tab.value} icon={tab.icon} label={tab.label} />
           ))}
         </Tabs>
       </Card>
       {currentTab === 'profile' && <ProfileDetails formData={formData} />}
-      {currentTab === 'update' && <UpdateSchoolProfile schoolData={schoolDetails?.findSchool} setCurrentTab={setCurrentTab}/>}
+      {currentTab === 'update' && (
+        <UpdateSchoolProfile schoolData={schoolDetails?.findSchool} setCurrentTab={setCurrentTab} />
+      )}
     </Stack>
   );
 }

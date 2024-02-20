@@ -38,11 +38,17 @@ function AcademyExams() {
 
   const mobile = useResponsive('down', 'md');
 
-  const [value, setValue] = useState('1');
+  const [value, setValue] = useState(params?.state?.examId || '1');
   const [pageCertificate, setPageCertificate] = useState(1);
 
   const total = certificates?.total;
   // const totalCertificatePages = Math.ceil(total / 9);
+
+  useEffect(() => {
+    if (params?.state) {
+      setValue(params?.state?.examId || '0');
+    }
+  }, [params?.state]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);

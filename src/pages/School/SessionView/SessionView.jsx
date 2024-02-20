@@ -24,6 +24,8 @@ import {
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useResponsive } from 'src/hooks/use-responsive';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
@@ -34,6 +36,7 @@ export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const theme = useTheme();
+  const isMobile = useResponsive('down', 'md');
 
   const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
@@ -128,8 +131,8 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container>
-          <Grid md="9">
+        <Grid container flexDirection={isMobile ? "column" : "row"}>
+          <Grid md="9" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
                 {contentDetails?.title}
@@ -185,7 +188,7 @@ export default function SessionView({ minimal }) {
             </Stack>
           </Grid>
 
-          <Grid md="3">
+          <Grid md="3" px={1}>
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
             {filteredContents?.map((item, key) => (
               <Link

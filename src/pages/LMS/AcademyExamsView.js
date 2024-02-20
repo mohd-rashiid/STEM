@@ -18,6 +18,7 @@ import {
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getSettingsDetails } from 'src/server/api/settings';
 import { getAllLmsExamContent } from 'src/server/api/lmsExam';
 
 import ExamInputSteppers from 'src/sections/lms/exams/exam-inputs';
@@ -28,13 +29,15 @@ function AcademyExamsView() {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
 
-  const { exams, loading, studentExamsLoading } = useSelector((state) => ({
+  const { exams, loading, studentExamsLoading, settingsDetails } = useSelector((state) => ({
     loading: state.lmsExam.loading,
     exams: state.lmsExam.exams,
     studentExamsLoading: state.studentExam.loading,
+    settingsDetails: state.settings.settingsDetails,
   }));
 
-  console.log(exams);
+  console.log(settingsDetails);
+  console.log(params);
 
   const currentExam = exams?.examContents?.[0]?.exam;
 
@@ -164,12 +167,19 @@ function AcademyExamsView() {
       page,
       search: '',
       limit: contentLimit,
-      exam: params?.id,
+      exam: params?.exam,
       shuffle: false,
       dispatch,
     };
     dispatch(getAllLmsExamContent(credentials));
-  }, [dispatch, page, params?.id]);
+  }, [dispatch, page, params?.exam]);
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+    };
+    dispatch(getSettingsDetails(credentials));
+  }, [dispatch]);
 
   const handleBeginExam = () => {
     setStartExam(true);
@@ -182,25 +192,7 @@ function AcademyExamsView() {
 
   const renderContentBeforeExam = (
     <Stack component={Card} spacing={3} sx={{ p: 3 }}>
-      <Typography variant="body2">
-        {`Welcome to the exam session! Before you begin, it's important to familiarize yourself with the terms and conditions of the exam. Understanding these terms will help ensure a smooth and fair examination process.`}
-      </Typography>
-      <Typography variant="body2">
-        {`Each set of questions in the exam will have a time limit of 3 minutes. This means that you'll have 3 minutes to review and answer each set of questions.`}
-      </Typography>
-      <Typography variant="body2">
-        {`
-      Each set will consist of 5 questions. You'll need to read and respond to all 5 questions within the allotted 3-minute time frame.`}
-      </Typography>
-      <Typography variant="body2">
-        {`During the exam, you'll be required to select one answer for each question within the set. Make sure to carefully read each question and select the most appropriate answer before the time runs out.`}
-      </Typography>
-      <Typography variant="body2">
-        {`If you encounter any technical issues or have questions during the exam, don't hesitate to seek assistance from the exam proctor or technical support staff.`}
-      </Typography>
-      <Typography variant="body2">
-        {`Now that you're familiar with the exam terms, you're ready to begin. Best of luck!`}
-      </Typography>
+      <Typography variant="body2">{settingsDetails?.settings?.exam_introduction}</Typography>
 
       <Button
         variant="contained"
