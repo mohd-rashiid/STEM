@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import {
-  loginApi,
   logoutApi,
   registerApi,
   adminLoginApi,
@@ -9,8 +8,10 @@ import {
   getUserProfile,
   forgotPassword,
   updatePassword,
+  loginSchoolApi,
   studentLoginApi,
   confirmPassword,
+  loginPartnerApi,
   updateUserProfile,
   studentRegisterApi,
 } from '../api/auth';
@@ -18,8 +19,8 @@ import {
 export const authSlice = createSlice({
   name: 'auth',
   initialState: {
-    passwordLoading:false,
-    forgottLoading:false,
+    passwordLoading: false,
+    forgottLoading: false,
     loading: false,
     loginLoading: false,
     error: {},
@@ -44,16 +45,28 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
-    // login
-    [loginApi.pending]: (state) => {
+    // login partner
+    [loginPartnerApi.pending]: (state) => {
       state.loginLoading = true;
     },
-    [loginApi.fulfilled]: (state, action) => {
+    [loginPartnerApi.fulfilled]: (state, action) => {
       state.loginLoading = false;
       state.user = action.payload;
       state.error = {};
     },
-    [loginApi.rejected]: (state, action) => {
+    [loginPartnerApi.rejected]: (state, action) => {
+      state.loginLoading = false;
+      state.error = action.error;
+    },
+    [loginSchoolApi.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [loginSchoolApi.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [loginSchoolApi.rejected]: (state, action) => {
       state.loginLoading = false;
       state.error = action.error;
     },

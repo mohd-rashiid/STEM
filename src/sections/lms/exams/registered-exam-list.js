@@ -1,5 +1,6 @@
-import React from 'react';
 import PropType from 'prop-types';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Box, Card, Grid, Button, Typography } from '@mui/material';
@@ -9,6 +10,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
+import { getSettingsDetails } from 'src/server/api/settings';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
@@ -17,6 +19,7 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 const RegisteredExamList = ({ materialData, attendedExams }) => {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleAttendedExams = (id) => {
     const isExamAttended =
@@ -24,6 +27,13 @@ const RegisteredExamList = ({ materialData, attendedExams }) => {
     return isExamAttended;
   };
   console.log(materialData?.exams);
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+    };
+    dispatch(getSettingsDetails(credentials));
+  }, [dispatch]);
 
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">

@@ -1,5 +1,5 @@
+import { useParams } from 'react-router';
 import React, { useState, useEffect } from 'react';
-import { useParams, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Tab, Container } from '@mui/material';
@@ -21,10 +21,6 @@ import RegisteredExamList from 'src/sections/lms/exams/registered-exam-list';
 function AcademyExams() {
   const dispatch = useDispatch();
   const params = useParams();
-  const location = useLocation();
-
-  console.log(params);
-  console.log(location);
 
   const { exams, studentExam, loading, certificates, attendedStudentExams, certificateLoading } =
     useSelector((state) => ({
@@ -41,8 +37,9 @@ function AcademyExams() {
   const [value, setValue] = useState(params?.state?.examId || '1');
   const [pageCertificate, setPageCertificate] = useState(1);
 
-  const total = certificates?.total;
-  // const totalCertificatePages = Math.ceil(total / 9);
+  const certificateTotal = certificates?.total;
+  const examTotal = exams?.total;
+  const studentExamTotal = studentExam?.total;
 
   useEffect(() => {
     if (params?.state) {
@@ -53,28 +50,30 @@ function AcademyExams() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  useEffect(() => {
+    const credentialsStudentExam = {
+      page: 1,
+      search: '',
+      limit: studentExamTotal || 10,
+      sort: 'pending',
+      dispatch,
+    };
+    if (value === '0') {
+      dispatch(getAllStudentExamList(credentialsStudentExam));
+    }
+  }, [dispatch, studentExamTotal, value]);
 
   useEffect(() => {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
+      limit: examTotal || 10,
       dispatch,
     };
-
-    const credentials2 = {
-      page: 1,
-      search: '',
-      limit: 10,
-      sort: 'pending',
-      dispatch,
-    };
-    if (value === '0') {
-      dispatch(getAllStudentExamList(credentials2));
-    } else {
+    if (value === '1') {
       dispatch(getAllLmsExam(credentials));
     }
-  }, [dispatch, value]);
+  }, [dispatch, examTotal, value]);
 
   useEffect(() => {
     const credentials = {
@@ -90,45 +89,13 @@ function AcademyExams() {
     const credentials = {
       page: pageCertificate,
       search: '',
-      limit: total || 9,
+      limit: certificateTotal || 9,
       dispatch,
     };
-    dispatch(getAllLmsExamCertificate(credentials));
-  }, [dispatch, pageCertificate, total]);
-
-  // const certificateData = [
-  //   {
-  //     _id: 1,
-  //     title: 'Electronics  Certificate',
-  //     description: 'present to you',
-  //   },
-  //   {
-  //     _id: 2,
-  //     title: 'Robotics Certificate',
-  //     description: 'present to you',
-  //   },
-  //   {
-  //     _id: 3,
-  //     title: 'STEM Certificate',
-  //     description: 'present to you',
-  //   },
-  //   {
-  //     _id: 4,
-  //     title: 'Electronics Certificate',
-  //     description: 'present to you',
-  //   },
-  //   {
-  //     _id: 5,
-  //     title: 'Robotics Certificate',
-  //     description: 'present to you',
-  //   },
-  //   {
-  //     _id: 6,
-  //     title: 'STEM Certificate',
-  //     description: 'present to you',
-  //   },
-  // ];
-  console.log(studentExam);
+    if (value === '2') {
+      dispatch(getAllLmsExamCertificate(credentials));
+    }
+  }, [dispatch, pageCertificate, certificateTotal, value]);
 
   const modifiedStudentExam = {
     exams: studentExam?.studentExams,
@@ -169,26 +136,12 @@ function AcademyExams() {
             {certificateLoading ? (
               <DashboardLoading />
             ) : (
-              <>
-                <CertificateList
-                  materialData={certificates}
-                  page={pageCertificate}
-                  setPage={setPageCertificate}
-                  total={total}
-                />
-                {/* <Pagination
-                  // eslint-disable-next-line no-shadow
-                  onChange={(e, value) => setPageCertificate(value)}
-                  count={totalCertificatePages}
-                  defaultValue={pageCertificate}
-                  sx={{
-                    mt: 8,
-                    [`& .${paginationClasses.ul}`]: {
-                      justifyContent: 'center',
-                    },
-                  }}
-                /> */}
-              </>
+              <CertificateList
+                materialData={certificates}
+                page={pageCertificate}
+                setPage={setPageCertificate}
+                total={certificateTotal}
+              />
             )}
           </TabPanel>
         </TabContext>

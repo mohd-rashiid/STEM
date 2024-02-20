@@ -18,7 +18,7 @@ import { paths, AuthRoles } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { colors } from 'src/theme/colors';
-import { loginApi, adminLoginApi, studentLoginApi } from 'src/server/api/auth';
+import { adminLoginApi, loginSchoolApi, studentLoginApi, loginPartnerApi } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -62,13 +62,24 @@ export default function LoginView({ role }) {
       navigate,
     };
 
-    // Assuming role is obtained from somewhere
-    if (role === AuthRoles.admin) {
-      dispatch(adminLoginApi(credentials));
-    } else if (role === AuthRoles.academy) {
-      dispatch(studentLoginApi(credentials));
-    } else {
-      dispatch(loginApi(credentials));
+    switch (role) {
+      case AuthRoles.admin:
+        dispatch(adminLoginApi(credentials));
+        break;
+      case AuthRoles.academy:
+        dispatch(studentLoginApi(credentials));
+        break;
+
+      case AuthRoles.partner:
+        dispatch(loginPartnerApi(credentials));
+        break;
+
+      case AuthRoles.school:
+        dispatch(loginSchoolApi(credentials));
+        break;
+
+      default:
+        break;
     }
   });
   console.log(role);

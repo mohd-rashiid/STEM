@@ -4,7 +4,6 @@ import { Outlet, Navigate } from 'react-router-dom';
 import { paths, AuthRoles } from 'src/routes/routes/paths';
 
 import MainLayout from 'src/layouts/main';
-import roleBg from 'src/assets/other/set-role1.jpg';
 import SettingsPage from 'src/pages/Admin/settings';
 import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PublicGuard from 'src/auth/guard/public-guard';
@@ -35,13 +34,10 @@ import { SplashScreen } from 'src/components/loading-screen';
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
 );
-const AuthGuard = lazy(() => import('src/auth/guard/auth-guard'));
 const AuthLayout = lazy(() => import('src/layouts/auth/authLayout'));
-const AuthRoleLayout = lazy(() => import('src/layouts/auth/setRole'));
 const LogoutPage = lazy(() => import('src/pages/Common/Auth/LogoutPage'));
 const SaleItemsListView = lazy(() => import('src/pages/Admin/SaleItems'));
 const LoginAdminPage = lazy(() => import('src/pages/Common/Auth/Login'));
-const ConfirmRole = lazy(() => import('src/pages/Common/Auth/ConfirmRole'));
 const RegisterLayout = lazy(() => import('src/layouts/auth/registorLayout'));
 const StudentProfile = lazy(() => import('src/pages/LMS/studentProfile'));
 
@@ -260,16 +256,16 @@ const authRoutes = [
         ],
       },
 
-      {
-        path: 'select-user-role',
-        element: (
-          <AuthGuard>
-            <AuthRoleLayout image={roleBg}>
-              <ConfirmRole />
-            </AuthRoleLayout>
-          </AuthGuard>
-        ),
-      },
+      // {
+      //   path: 'select-user-role',
+      //   element: (
+      //     <AuthGuard>
+      //       <AuthRoleLayout image={roleBg}>
+      //         <ConfirmRole />
+      //       </AuthRoleLayout>
+      //     </AuthGuard>
+      //   ),
+      // },
 
       {
         path: 'logout',
