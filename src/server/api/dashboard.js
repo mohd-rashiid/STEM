@@ -3,6 +3,19 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { get } from './http';
 
+export const getSidebarItemCountData = createAsyncThunk(
+  'static/sidebar/count',
+  async ({ enqueueSnackbar, userType }) => {
+    try {
+      const response = await get(`/static/dashboard/counts?user_type=${userType && userType}`);
+      return response;
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getDashboardData = createAsyncThunk(
   'static/dashboard',
   async ({ enqueueSnackbar }) => {

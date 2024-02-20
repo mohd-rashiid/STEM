@@ -34,10 +34,10 @@ export default function StudentSingleView() {
 
   return (
     <Box sx={{ position: "relative" }}>
-      <Box sx={{ position: "sticky", left: "78%", top: 80, zIndex: 99, width: "fit-content" }}>
+      {studentDetails?._id && <Box sx={{ position: "sticky", left: "78%", top: 80, zIndex: 99, width: "fit-content" }}>
         <StudentView studentData={studentDetails} />
-      </Box>
-      <Stack mb={10} mt={-20}>
+      </Box>}
+      <Stack mb={10} mt={studentDetails?._id ? -10 : 0}>
         <StudentExamList studentId={studentId} />
       </Stack>
       <Stack>

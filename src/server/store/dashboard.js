@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import {
   getDashboardData,
   getProgressionGraphData,
+  getSidebarItemCountData,
   getPartnerSalesChartData,
   getPartnerEarningChartData,
   getPartnerBalanceChartData,
@@ -19,6 +20,7 @@ export const dashboardSlice = createSlice({
     salesChart: [],
     balanceChart: [],
     progressionData: [],
+    sidebarCounts: {},
   },
   reducers: {
     clearDashboardError: (state) => {
@@ -26,6 +28,18 @@ export const dashboardSlice = createSlice({
     },
   },
   extraReducers: {
+    [getSidebarItemCountData.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSidebarItemCountData.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.sidebarCounts = action.payload;
+      state.error = {};
+    },
+    [getSidebarItemCountData.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     [getDashboardData.pending]: (state) => {
       state.loading = true;
     },

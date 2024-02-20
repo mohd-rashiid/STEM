@@ -41,7 +41,7 @@ export default function StudentExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { exam, createdAt, course, completion_percentage, pass_percentage, status,exam_grade,is_certificate_issued, _id } = row;
+  const { exam, createdAt, course, completion_percentage, pass_percentage, status, exam_grade, is_certificate_issued, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -65,6 +65,7 @@ export default function StudentExamTableRow({
     });
     // handleCloseMenu();
   };
+
   return (
     <>
       {loading ? (
@@ -75,12 +76,8 @@ export default function StudentExamTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
@@ -104,33 +101,33 @@ export default function StudentExamTableRow({
           <TableCell>{completion_percentage}</TableCell>
           <TableCell>{pass_percentage}</TableCell>
           <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (status === 'completed' && 'success') ||
-                (status === 'in progress' && 'warning') ||
-                (status === 'pending' && 'rejected') ||
-                'default'
-              }
-            >
-              {status}
-            </Label>
-            {is_certificate_issued && (
-            <Label
-              variant="soft"
-              color='warning'
-              sx={{ml:'10px'}}
-            >
-              Issued
-            </Label>
-            )}
+            <ListItemText
+              primary={<Label
+                variant="soft"
+                color={status === 'completed' ? 'success' : 'info'}
+              >
+                {status}
+              </Label>}
+              secondary={<>
+                {is_certificate_issued && (
+                  <Label
+                    variant="soft"
+                    color='warning'
+                  >
+                    Certificate Issued
+                  </Label>
+                )}
+              </>}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+
           </TableCell>
           <TableCell>{exam_grade?.grade}</TableCell>
-          {/* <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell> */}
         </TableRow>
       )}
 

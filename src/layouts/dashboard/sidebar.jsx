@@ -1,5 +1,6 @@
-import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import { useSnackbar } from 'notistack';
+import { useMemo, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
@@ -12,13 +13,15 @@ import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
-// import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import { getSidebarItemCountData } from 'src/server/api/dashboard';
+
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import SvgColor from 'src/components/svg-color';
 
@@ -30,124 +33,196 @@ const icon = (name) => (
 
 // ----------------------------------------------------------------------
 
-const adminSideBarData = [
-  {
-    subheader: 'Dashboard',
-    items: [
-      { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
-      {
-        title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
-        // info: <Label color="error">+32</Label>,
-      },
-      // { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
-    ],
-  },
-  {
-    subheader: 'PARTNER',
-    items: [
-      { title: 'Partners', path: paths.dashboard.partner, icon: icon('ic_user') },
-      { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
-      {
-        title: 'Partner Commission',
-        path: paths.dashboard.partner_commission,
-        icon: <ChecklistRtlIcon />,
-      },
-      { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
-    ],
-  },
-  {
-    subheader: 'LMS',
-    items: [
-      { title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon /> },
-      { title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon /> },
-      // { title: 'Old Schools', path: paths.dashboard.schoolOld, icon: <SchoolIcon /> },
-      { title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon /> },
-      {
-        title: 'Support Material',
-        path: paths.dashboard.supportMaterial,
-        icon: icon('ic_booking'),
-      },
-      { title: 'Course', path: paths.dashboard.course, icon: icon('ic_external') },
-      { title: 'Exams', path: paths.dashboard.exams, icon: <NoteAltIcon /> },
-      { title: 'Student', path: paths.dashboard.students, icon: <Person3Icon /> },
-      {
-        title: 'Student Certificates',
-        path: paths.dashboard.student_certificates,
-        icon: <RedeemIcon />,
-      },
-      // { title: 'Course Order ', path: paths.dashboard.course_orders, icon: <PortraitIcon /> },
-    ],
-  },
-
-  {
-    subheader: 'SETTINGS',
-    items: [
-      { title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon /> },
-      {
-        title: 'Settings',
-        path: paths.dashboard.settings,
-        icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
-      },
-      // { title: 'User', path: paths.dashboard.country, icon: <FlagIcon /> },
-
-      // {
-      //   title: 'users',
-      //   path: `user`,
-      //   icon: icon('ic_user'),
-      //   children: [
-      //     { title: 'four', path: `four` },
-      //     { title: 'five', path: `five` },
-      //   ],
-      // },
-    ],
-  },
-];
-
-const partnerSideBarData = [
-  {
-    items: [
-      {
-        title: 'Dashboard',
-        path: `${paths.dashboard.root}/app`,
-        icon: <DashboardIcon />,
-      },
-      { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
-      { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
-      { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
-      {
-        title: 'Partnered Schools',
-        path: paths.dashboard.partnership_schools,
-        icon: icon('ic_banking'),
-      },
-    ],
-  },
-];
-
-const schoolSideBarData = [
-  {
-    // subheader: 'Dashboard',
-    items: [
-      { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
-      { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
-      { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
-      { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
-    ],
-  },
-
-  // {
-  //   subheader: 'LMS',
-  //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
-  // },
-];
 
 export function useNavData() {
   const { role } = useGetRoles();
+  const dispatch = useDispatch()
+  const { enqueueSnackbar } = useSnackbar();
+
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
-  const { profile } = useSelector((state) => ({
+  const { profile, sidebarCounts } = useSelector((state) => ({
     profile: state.partner.profile,
+    sidebarCounts: state.dashboard.sidebarCounts,
   }));
 
+  const counts = sidebarCounts?.dashboardCounts
+
+
+  console.log(counts);
+
+  useEffect(() => {
+    const credentials = {
+      userType: role,
+      enqueueSnackbar,
+    };
+    dispatch(getSidebarItemCountData(credentials))
+
+  }, [dispatch, enqueueSnackbar, role])
+
+
   const type = partnerType || profile?.type;
+
+  // totalPartnerCount(pin):0
+  // totalPartnerTypesCount(pin):3
+  // totalPartnerCommissionsCount(pin):12
+  // totalLabModelsCount(pin):4
+  // totalEarningsCount(pin):2
+  // totalSchoolCount(pin):12
+  // totalSchoolUserCount(pin):12
+  // totalSupportMaterialCount(pin):5
+  // totalStudentsCount(pin):12
+  // totalCourseCount(pin):5
+  // totalExamCount(pin):4
+  // totalStudentCertificateCount(pin):2
+  // totalCountriesCount(pin):4
+
+  //   totalEarningsCount: 2
+  // totalSalesCount: 6
+  // totalSchoolCount: 2
+
+  // sidebar data block
+  const adminSideBarData = useMemo(() => [
+    {
+      subheader: 'Dashboard',
+      items: [
+        { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
+        {
+          title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
+          info: <Label color="warning">{counts?.totalSalesCount}</Label>,
+        },
+      ],
+    },
+    {
+      subheader: 'PARTNER',
+      items: [
+        {
+          title: 'Partners', path: paths.dashboard.partner, icon: icon('ic_user'),
+          info: <Label color="warning">{counts?.totalPartnerCount}</Label>,
+        },
+        {
+          title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon />,
+          info: <Label color="warning">{counts?.totalPartnerTypesCount}</Label>,
+
+        },
+        {
+          title: 'Partner Commission',
+          path: paths.dashboard.partner_commission,
+          icon: <ChecklistRtlIcon />,
+          info: <Label color="warning">{counts?.totalPartnerCommissionsCount}</Label>,
+        },
+        {
+          title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice'),
+          info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
+        },
+      ],
+    },
+    {
+      subheader: 'LMS',
+      items: [
+        {
+          title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon />,
+          info: <Label color="warning">{counts?.totalLabModelsCount}</Label>,
+        },
+        {
+          title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon />,
+          info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
+        },
+        {
+          title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon />,
+          info: <Label color="warning">{counts?.totalSchoolUserCount}</Label>,
+        },
+        {
+          title: 'Support Material',
+          path: paths.dashboard.supportMaterial,
+          icon: icon('ic_booking'),
+          info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
+        },
+        {
+          title: 'Course', path: paths.dashboard.course, icon: icon('ic_external'),
+          info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+        },
+        {
+          title: 'Exams', path: paths.dashboard.exams, icon: <NoteAltIcon />,
+          info: <Label color="warning">{counts?.totalExamCount}</Label>,
+        },
+        {
+          title: 'Student', path: paths.dashboard.students, icon: <Person3Icon />,
+          info: <Label color="warning">{counts?.totalStudentsCount}</Label>,
+        },
+        {
+          title: 'Student Certificates',
+          path: paths.dashboard.student_certificates,
+          icon: <RedeemIcon />,
+          info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
+        },
+      ],
+    },
+
+    {
+      subheader: 'SETTINGS',
+      items: [
+        {
+          title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon />,
+          info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+
+        },
+        {
+          title: 'Settings',
+          path: paths.dashboard.settings,
+          icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
+        },
+      ],
+    },
+  ], [counts]);
+
+  const partnerSideBarData = useMemo(() => [
+    {
+      items: [
+        {
+          title: 'Dashboard',
+          path: `${paths.dashboard.root}/app`,
+          icon: <DashboardIcon />,
+        },
+        {
+          title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice'),
+          info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
+
+        },
+        {
+          title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
+          info: <Label color="warning">{counts?.totalSalesCount}</Label>,
+
+        },
+        { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
+        {
+          title: 'Partnered Schools',
+          path: paths.dashboard.partnership_schools,
+          icon: icon('ic_banking'),
+          info: <Label color="warning">{counts?.totalSchoolCount}</Label>
+
+        },
+      ],
+    },
+  ], [counts]);
+
+  const schoolSideBarData = useMemo(() => [
+    {
+      // subheader: 'Dashboard',
+      items: [
+        { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
+        { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
+        { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
+        { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
+      ],
+    },
+
+    // {
+    //   subheader: 'LMS',
+    //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
+    // },
+  ], []);
+  // sidebar data block  
+
 
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
@@ -201,7 +276,7 @@ export function useNavData() {
     };
 
     return handleSideBarDataWithRole();
-  }, [role, type]);
+  }, [adminSideBarData, partnerSideBarData, role, schoolSideBarData, type]);
 
   return data;
 }

@@ -23,8 +23,6 @@ export const paths = {
 
     register: `${ROOTS.AUTH}/register`,
 
-    set_role: `${ROOTS.AUTH}/select-user-role`,
-
     logout: `${ROOTS.AUTH}/logout`,
 
     partner_registration: `${ROOTS.AUTH}/partner-registration`,

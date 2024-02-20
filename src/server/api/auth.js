@@ -9,13 +9,13 @@ import { activeSnack } from '../store/common';
 
 export const forgotPassword = createAsyncThunk(
   'auth/forgot',
-  async ({ state, enqueueSnackbar,handleRoles }) => {
+  async ({ state, enqueueSnackbar, handleRoles }) => {
     try {
       const response = await post(`/forgot`, state);
       if (response) {
         enqueueSnackbar('Email Sent Successfully!');
-        if (handleRoles){
-          localStorage.setItem('userRole',handleRoles())
+        if (handleRoles) {
+          localStorage.setItem('userRole', handleRoles());
         }
         useSetToken(response?.token);
         return response;
@@ -107,53 +107,58 @@ export const confirmPassword = createAsyncThunk(
   }
 );
 
-export const loginApi = createAsyncThunk('auth/login', async ({ state, dispatch, navigate }) => {
-  try {
-    const response = await post('dashboard/login', state);
-    dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
-    if (response) {
-      useSetToken(response?.token);
-      if (response?.role === 'user') {
-        if (response?.user_roles?.length >= 2) {
-          navigate(paths.auth.set_role, { replace: true });
-        } else {
-          useSetRole(response?.user_roles[0]);
-          navigate(paths.dashboard.root, { replace: true });
-        }
-      } else {
+export const loginPartnerApi = createAsyncThunk(
+  'auth/login',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post('partner/login', state);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      if (response) {
+        useSetToken(response?.token);
         useSetRole(response?.role);
         navigate(paths.dashboard.root, { replace: true });
+        return response;
       }
-      return response;
-    }
 
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
   }
-});
+);
+export const loginSchoolApi = createAsyncThunk(
+  'auth/login',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post('school-user/login', state);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      if (response) {
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+        navigate(paths.dashboard.root, { replace: true });
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 export const adminLoginApi = createAsyncThunk(
   'auth/login',
   async ({ state, dispatch, navigate }) => {
     try {
       const response = await post('admin/login', state);
-      console.log('Response role:', response?.role);
+
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
         useSetToken(response?.token);
-        if (response?.role === 'user') {
-          if (response?.user_roles?.length >= 2) {
-            navigate(paths.auth.set_role, { replace: true });
-          } else {
-            useSetRole(response?.user_roles[0]);
-            navigate(paths.dashboard.root, { replace: true });
-          }
-        } else {
-          useSetRole(response?.role);
-          navigate(paths.dashboard.root, { replace: true });
-        }
+        useSetRole(response?.role);
+        navigate(paths.dashboard.root, { replace: true });
         return response;
       }
 
@@ -244,10 +249,8 @@ export const studentLoginApi = createAsyncThunk(
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
         useSetToken(response?.token);
-        if (response?.role === 'user') {
-          useSetRole(response?.user_roles[0]);
-          navigate(paths.public.academy_landing, { replace: true });
-        }
+        useSetRole(response?.role);
+        navigate(paths.public.academy_landing, { replace: true });
         return response;
       }
 
@@ -268,7 +271,7 @@ export const studentRegisterApi = createAsyncThunk(
         enqueueSnackbar(response?.message);
       }
       if (response?.createStudentData?._id) {
-        localStorage.setItem('userRole','student')
+        localStorage.setItem('userRole', 'student');
         enqueueSnackbar(response?.setPasswordData?.message);
         navigate(paths.auth.login_academy, { replace: true });
         return response;

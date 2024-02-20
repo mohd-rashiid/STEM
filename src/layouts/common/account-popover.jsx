@@ -34,7 +34,7 @@ export default function AccountPopover({ changeTheme }) {
   const mdUp = useResponsive('up', 'md');
   const settings = useSettingsContext();
   const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account, partnerProfile, user } = useSelector((state) => ({
+  const { account, partnerProfile, } = useSelector((state) => ({
     account: state.auth.user,
     partnerProfile: state.partner.profile,
     user: state.auth.user,
@@ -52,14 +52,14 @@ export default function AccountPopover({ changeTheme }) {
       linkTo:
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
-    ...(user && user.user_roles && user.user_roles.length > 1
-      ? [
-          {
-            label: 'Change Role',
-            linkTo: `${paths.dashboard.profile}#security`,
-          },
-        ]
-      : []),
+    // ...(user && user.user_roles && user.user_roles.length > 1
+    //   ? [
+    //       {
+    //         label: 'Change Role',
+    //         linkTo: `${paths.dashboard.profile}#security`,
+    //       },
+    //     ]
+    //   : []),
     // {
     //   label: 'Change Role',
     //   linkTo: `${paths.dashboard.profile}#security`,

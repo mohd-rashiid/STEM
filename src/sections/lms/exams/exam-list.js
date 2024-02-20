@@ -1,5 +1,6 @@
-import React from 'react';
 import PropType from 'prop-types';
+import React, { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { Box, Card, Grid, Button, Typography } from '@mui/material';
@@ -9,6 +10,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
+import { getSettingsDetails } from 'src/server/api/settings';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
@@ -17,6 +19,7 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 const ExamList = ({ materialData, attendedExams }) => {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleAttendedExams = (id) => {
     const isExamAttended =
@@ -24,15 +27,39 @@ const ExamList = ({ materialData, attendedExams }) => {
     return isExamAttended;
   };
 
+  const finalDataForExam = materialData?.exams?.map((item) => {
+    const matchingItem = materialData?.examContentCounts?.find(
+      (secondItem) => secondItem.examId === item._id
+    );
+    if (matchingItem) {
+      return {
+        ...item,
+        examContentCount: matchingItem.examContentCount,
+      };
+    }
+    return item;
+  });
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+    };
+    dispatch(getSettingsDetails(credentials));
+  }, [dispatch]);
+
   return (
     <Grid container spacing={mobile ? 0 : 1} mt="5px">
-      {materialData?.exams <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+      {materialData?.exams?.length <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
-      {materialData?.exams?.map((item, key) => (
+      {finalDataForExam?.map((item, key) => (
         <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
           <Link
             key={key}
-            to={handleAttendedExams(item?._id) ? '#' : paths.auth.exams_register(item?._id)}
+            to={
+              handleAttendedExams(item?._id) || item?.examContentCount <= 0
+                ? '#'
+                : paths.auth.exams_register(item?._id)
+            }
             style={{ textDecoration: 'none' }}
           >
             <Card
