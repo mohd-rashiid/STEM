@@ -1,5 +1,5 @@
-import React from 'react';
 import { useSnackbar } from 'notistack';
+import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -15,7 +15,10 @@ import {
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getLmsExamDetails } from 'src/server/api/lmsExam';
 import { registerStudentExam } from 'src/server/api/studentExam';
+
+import TextMaxLine from 'src/components/text-max-line';
 
 function AcademyExamRegister() {
   const dispatch = useDispatch();
@@ -23,24 +26,30 @@ function AcademyExamRegister() {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
 
-  const { exams, loading, studentExamsLoading } = useSelector((state) => ({
+  const { examDetails, loading, studentExamsLoading } = useSelector((state) => ({
     loading: state.lmsExam.loading,
-    exams: state.lmsExam.exams,
+    examDetails: state.lmsExam.examDetails,
     studentExamsLoading: state.studentExam.loading,
   }));
-
-  console.log(exams);
 
   const handleRegisterExam = () => {
     const credentials = {
       state: {
-        exam: params?.id,
+        exam: examDetails?._id,
       },
       enqueueSnackbar,
       navigate,
     };
     dispatch(registerStudentExam(credentials));
   };
+
+  useEffect(() => {
+    const credentials = {
+      examId: params?.id,
+      dispatch,
+    };
+    dispatch(getLmsExamDetails(credentials));
+  }, [dispatch, params?.id]);
 
   const renderContentBeforeExam = (
     <Stack component={Card} spacing={3} sx={{ p: 3 }}>
@@ -86,6 +95,14 @@ function AcademyExamRegister() {
         </Box>
       )}
 
+      <Box p={2}>
+        <Typography fontSize={16} mb={1} fontWeight={600}>
+          {examDetails?.title}
+        </Typography>
+        <TextMaxLine line={3} variant="body2" sx={{ color: 'text.secondary' }}>
+          {examDetails?.description}
+        </TextMaxLine>
+      </Box>
       <Container maxWidth="md" className="exams_wrap" sx={{ ml: 0, mb: 10 }}>
         {renderContentBeforeExam}
       </Container>

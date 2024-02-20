@@ -154,7 +154,7 @@ const lmsRoutes = [
         ),
       },
       {
-        path: 'exams/:id',
+        path: 'exams/:studentExam/:exam',
         element: (
           <PublicGuard isProtected>
             <AcademyExamsView />
