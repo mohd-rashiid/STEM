@@ -62,7 +62,7 @@ export default function NavUpgrade() {
           )}
 
           <Typography variant="body2" noWrap sx={{ color: 'text.disabled' }}>
-            version 1.3.1
+            version 1.5.0
           </Typography>
         </Stack>
       </Stack>
