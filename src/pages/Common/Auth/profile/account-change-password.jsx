@@ -3,9 +3,9 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { Grid } from '@mui/material';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import { Grid, CardContent } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -18,7 +18,6 @@ import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
-import ConfirmRoleView from 'src/sections/auth/confirm-role';
 
 // ----------------------------------------------------------------------
 
@@ -27,7 +26,7 @@ export default function AccountChangePassword() {
   const dispatch = useDispatch();
 
   const password = useBoolean();
-  const { user, loading } = useSelector((state) => ({
+  const { loading } = useSelector((state) => ({
     loading: state.auth.loading,
     user: state.auth.user,
   }));
@@ -138,7 +137,7 @@ export default function AccountChangePassword() {
           </Stack>
         </FormProvider>
       </Grid>
-      <Grid item xs={4}>
+      {/* <Grid item xs={4}>
         {' '}
         {user?.user_roles.length > 1 && (
           <Card>
@@ -147,7 +146,7 @@ export default function AccountChangePassword() {
             </CardContent>
           </Card>
         )}
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 }

@@ -76,6 +76,10 @@ export function useNavData() {
   // totalStudentCertificateCount(pin):2
   // totalCountriesCount(pin):4
 
+  //   totalEarningsCount: 2
+  // totalSalesCount: 6
+  // totalSchoolCount: 2
+
   // sidebar data block
   const adminSideBarData = useMemo(() => [
     {
@@ -179,17 +183,27 @@ export function useNavData() {
           path: `${paths.dashboard.root}/app`,
           icon: <DashboardIcon />,
         },
-        { title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice') },
-        { title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order') },
+        {
+          title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice'),
+          info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
+
+        },
+        {
+          title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
+          info: <Label color="warning">{counts?.totalSalesCount}</Label>,
+
+        },
         { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
         {
           title: 'Partnered Schools',
           path: paths.dashboard.partnership_schools,
           icon: icon('ic_banking'),
+          info: <Label color="warning">{counts?.totalSchoolCount}</Label>
+
         },
       ],
     },
-  ], []);
+  ], [counts]);
 
   const schoolSideBarData = useMemo(() => [
     {
