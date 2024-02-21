@@ -139,24 +139,24 @@ export default function EarningListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: earningList?.total },
+    { value: 'all', label: 'All', color: 'default', count: earningList?.count?.allCount ?? 0 },
     {
       value: 'pending',
       label: 'Pending',
       color: 'info',
-      count: earningList?.count?.pending,
+      count: earningList?.count?.pending ?? 0,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: earningList?.count?.approved,
+      count: earningList?.count?.approved ?? 0,
     },
     {
       value: 'rejected',
       label: 'Rejected',
       color: 'error',
-      count: earningList?.count?.rejected,
+      count: earningList?.count?.rejected ?? 0,
     },
   ];
 

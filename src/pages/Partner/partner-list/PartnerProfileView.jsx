@@ -78,7 +78,7 @@ export default function PartnerProfileView() {
   const email = <>{partnerDetails?.email}</>;
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <CustomBreadcrumbs
         heading="Partner Details"
         links={[

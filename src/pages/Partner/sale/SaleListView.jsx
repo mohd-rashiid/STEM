@@ -162,24 +162,24 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: saleList?.total },
+    { value: '', label: 'All', color: 'default', count: saleList?.count?.allCount ?? 0 },
     {
       value: 'processing',
       label: 'Processing',
       color: 'info',
-      count: saleList?.count?.processing,
+      count: saleList?.count?.processing ?? 0,
     },
     {
       value: 'approved',
       label: 'Approved',
       color: 'success',
-      count: saleList?.count?.approved,
+      count: saleList?.count?.approved ?? 0,
     },
     {
       value: 'rejected',
       label: 'Rejected',
       color: 'error',
-      count: saleList?.count?.rejected,
+      count: saleList?.count?.rejected ?? 0,
     },
   ];
 
