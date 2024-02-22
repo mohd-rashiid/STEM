@@ -6,8 +6,6 @@ import Typography from '@mui/material/Typography';
 
 import { CurrencySwitch } from 'src/hooks/use-currency';
 
-import { fNumber } from 'src/utils/format-number';
-
 import { useSettingsContext } from 'src/components/settings';
 
 // ----------------------------------------------------------------------
@@ -15,7 +13,7 @@ import { useSettingsContext } from 'src/components/settings';
 export default function PartnerCheckInWidgets({ chart, ...other }) {
   const settings = useSettingsContext();
   const currency = CurrencySwitch();
-
+  console.log(currency);
   // const smUp = useResponsive('up', 'sm');
   const {
     // colors = [
@@ -39,13 +37,13 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
         >
           <Stack
             direction={{ xs: 'column', sm: 'column' }}
-          // divider={
-          //   <Divider
-          //     orientation={smUp ? 'vertical' : 'horizontal'}
-          //     flexItem
-          //     sx={{ borderStyle: 'dashed' }}
-          //   />
-          // }
+            // divider={
+            //   <Divider
+            //     orientation={smUp ? 'vertical' : 'horizontal'}
+            //     flexItem
+            //     sx={{ borderStyle: 'dashed' }}
+            //   />
+            // }
           >
             <Stack
               spacing={3}
@@ -76,7 +74,8 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                   style={{ width: '60px', height: '40px', objectFit: 'cover' }}
                 />
                 <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', color: '#A75A24' }}>
-                  {currency} {fNumber(item.total)}
+                  {/* {currency}  */}
+                  {item.total}
                 </Typography>
                 <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', color: '#A5471E' }}>
                   {' '}

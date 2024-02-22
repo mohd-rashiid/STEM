@@ -30,19 +30,37 @@ export const createStudentExam = createAsyncThunk(
   }
 );
 
+// export const getAllStudentExam = createAsyncThunk(
+//   'student-exam/list',
+//   async ({ page, limit, date, sort, student, status, course, dispatch }) => {
+//     try {
+//       const response = await get(
+//         `/student-exam/admin/all?page=${page || 1}&limit=${limit || 10}&student=${
+//           student || ''
+//         }&status=${status || ''}&course=${course ?? ''}&dateFrom=${date.from || ''}&dateTo=${
+//           date.to || ''
+//         }&sort=${sort || ''}`
+//       );
+//       // console.log(response);
+//       if (response) {
+//         return response;
+//       }
+//       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+//     } catch (error) {
+//       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+//       throw error?.response?.data?.message;
+//     }
+//   }
+// );
 export const getAllStudentExam = createAsyncThunk(
-  'student-exam/list',
-  async ({ page, search, limit, date, sort, status, student, course, dispatch }) => {
+  'certificate/list',
+  async ({ page, limit, date, sort, student, status, course, dispatch }) => {
     try {
-      const URL = `/student-exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
-        limit || 10
-      }&student=${student || ''}&status=${status || ''}&course=${course ?? ''}&dateFrom=${
-        date.from || ''
-      }&dateTo=${date.to || ''}&sort=${sort || ''}`;
-
-      const URL_DROPDOWN = `/student-exam//admin/all?search=${search && search}`;
-
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(
+        `/student-exam/admin/all?page=${page || 1}&limit=${limit || 10}&student=${
+          student || ''
+        }&sort=${sort || ''}&status=${status || ''}&dateTo=${date.to || ''}&course=${course || ''}`
+      );
       // console.log(response);
       if (response) {
         return response;

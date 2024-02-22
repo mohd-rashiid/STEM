@@ -1,5 +1,6 @@
 // import { useTheme } from '@emotion/react';
 import PropTypes from 'prop-types';
+import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -56,7 +57,9 @@ export default function StudentExamList({ studentId }) {
   const settings = useSettingsContext();
   const router = useRouter();
   const theme = useTheme();
-
+  console.log(studentId);
+  const params = useParams();
+  const parmsId = params.id;
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const [studentExamStatus, setStudentExamStatus] = useState('');
@@ -89,7 +92,7 @@ export default function StudentExamList({ studentId }) {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('');
+  const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentExams?.total;
@@ -110,22 +113,22 @@ export default function StudentExamList({ studentId }) {
   // if (role === 'super_admin') {
   //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   // }
-
+  console.log(parmsId);
   const identifier = 'admin-StudentExams';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       date: sortDate,
       sort,
+      student: parmsId || studentId,
       status: studentExamStatus,
-      student: studentId,
-      course:selectedCourse?.value,
+      course: selectedCourse?.value,
       dispatch,
     };
     dispatch(getAllStudentExam(credentials));
+    console.log('credentials =>', credentials);
   }, [
     dispatch,
     searchText,
@@ -136,7 +139,8 @@ export default function StudentExamList({ studentId }) {
     studentExamStatus,
     sortDate,
     sort,
-    selectedCourse
+    selectedCourse,
+    parmsId,
   ]);
 
   useEffect(() => {
@@ -166,7 +170,7 @@ export default function StudentExamList({ studentId }) {
       value: 'certificate-issued',
       label: 'Certificate Issued',
       color: 'success',
-      count: studentExams?.count?.certificateIssuedCount ?? 0, 
+      count: studentExams?.count?.certificateIssuedCount ?? 0,
     },
   ];
 
@@ -180,7 +184,7 @@ export default function StudentExamList({ studentId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -284,7 +288,7 @@ export default function StudentExamList({ studentId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
             setSelectedCourse={setSelectedCourse}
-          // isSearchAvailable
+            // isSearchAvailable
           />
           {!table?.dense &&
             (selectedStudent?.label ||
@@ -362,12 +366,12 @@ export default function StudentExamList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

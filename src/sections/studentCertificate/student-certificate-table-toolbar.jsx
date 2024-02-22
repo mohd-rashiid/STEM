@@ -92,20 +92,36 @@ export default function StudentCertificateTableToolbar({
   const handleTextFieldChangeStudentExam = (event) => {
     setStudentExamSearchText(event.target.value);
   };
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: studentExamSearchText,
+  //     date: '',
+  //     limit: 10,
+  //     sort: '',
+  //     status: '',
+  //     student: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getAllStudentExam(credentials));
+  // }, [dispatch, studentExamSearchText]);
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: studentExamSearchText,
-      date: '',
-      limit: 10,
-      sort: '',
-      status: '',
-      student: '',
-      dispatch,
-    };
-    dispatch(getAllStudentExam(credentials));
-  }, [dispatch, studentExamSearchText]);
-
+    // Check if studentId is not present
+    if (!studentId) {
+      const credentials = {
+        page: 1,
+        search: studentExamSearchText,
+        date: '',
+        limit: 10,
+        sort: '',
+        status: '',
+        student: '',
+        dispatch,
+      };
+      dispatch(getAllStudentExam(credentials));
+    }
+  }, [dispatch, studentId, studentExamSearchText]);
+  
   return (
     <>
       <Stack
