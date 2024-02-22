@@ -177,7 +177,7 @@ export default function LoginView({ role }) {
         Login to Account
       </LoadingButton>
 
-      {role !== AuthRoles.academy && <Typography
+      {/* {role !== AuthRoles.academy && <Typography
         sx={{ fontWeight: '600', color: '#767676', fontSize: '14px', textAlign: 'center' }}
       >
         Don’t have an account? &nbsp;
@@ -196,7 +196,7 @@ export default function LoginView({ role }) {
         >
           Register
         </Link>
-      </Typography>}
+      </Typography>} */}
     </Stack>
   );
 

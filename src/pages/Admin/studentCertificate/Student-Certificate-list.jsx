@@ -63,7 +63,7 @@ export default function StudentCertificateList({ studentId }) {
     loading: state.lmsExamCertificate.loading,
     studentCertificates: state.lmsExamCertificate.certificates,
   }));
-
+  console.log(studentCertificates);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -117,7 +117,7 @@ export default function StudentCertificateList({ studentId }) {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       student: studentId || selectedStudent?.value,
-      student_exam: selectedStudentExam?.value,
+      student_exam: selectedStudentExam?.value || '',
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
@@ -133,7 +133,7 @@ export default function StudentCertificateList({ studentId }) {
   ]);
 
   useEffect(() => {
-    setTableData(studentCertificates?.studentCertificates);
+    setTableData(studentCertificates?.studentExams);
   }, [studentCertificates]);
 
   const dataInPage = [];
