@@ -38,7 +38,7 @@ axios.interceptors.request.use(
         default:
           return '';
       }
-    };git 
+    };
 
     if (config && config.url && config.url.includes('/admin')) {
       const parts = config.url.split('/admin');
