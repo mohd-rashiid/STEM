@@ -6,14 +6,14 @@ import { activeSnack } from '../store/common';
 export const getAllExams = createAsyncThunk(
   'exam/list',
 
-  async ({ page, limit,sort,date, search, school, course, exam_type, dispatch }) => {
+  async ({ page, limit, sort, date, search, school, course, exam_type, dispatch }) => {
     try {
       const response = await get(
         `/exam/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&school=${school || ''}&course=${course || ''}&dateFrom=${
-          date?.from || ''
-        }&dateTo=${date?.to || ''}&exam_type=${exam_type || ''}&sort=${sort || ''}`
+        }&school=${school || ''}&course=${course || ''}&dateFrom=${date?.from || ''}&dateTo=${
+          date?.to || ''
+        }&exam_type=${exam_type || ''}&sort=${sort || ''}`
       );
       return response;
     } catch (error) {
@@ -70,6 +70,19 @@ export const updateExamDetails = createAsyncThunk(
         if (handleClear) {
           handleClear();
         }
+        dispatch(
+          getAllExams({
+            page: 1,
+            limit: 10,
+            sort: '',
+            date: '',
+            search: '',
+            school: '',
+            course: '',
+            exam_type: '',
+            dispatch,
+          })
+        );
         dispatch(activeSnack({ type: 'success', message: 'Exam updated Successfully' }));
         return response;
       }

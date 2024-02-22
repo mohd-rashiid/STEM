@@ -86,10 +86,20 @@ export const updateCourseDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
+
         if (handleClear) {
           handleClear();
         }
-
+        dispatch(
+          getAllCoursesList({
+            page: 1,
+            limit: 10,
+            search: '',
+            school: '',
+            sort: '',
+            dispatch,
+          })
+        );
         dispatch(activeSnack({ type: 'success', message: 'Course updated Successfully' }));
         return response;
       }
