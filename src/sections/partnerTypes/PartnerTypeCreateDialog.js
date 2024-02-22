@@ -186,7 +186,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
     const credentials = {
       state: {
         ...formData,
-        head_partner_type: selectedPartnerType?.value,
+        head_partner_type: selectedPartnerType?.value || null,
         country: selectedCountry?.value || partnerDetails?.country?._id,
         priority: parseInt(formData?.priority, 10),
       },
