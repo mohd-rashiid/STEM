@@ -31,7 +31,6 @@ export default function StudentSingleView() {
     };
     dispatch(getStudentDetails(credentials));
   }, [dispatch, studentId]);
-  console.log(studentId);
   return (
     <Box sx={{ position: 'relative' }}>
       {studentDetails?._id && (

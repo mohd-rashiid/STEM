@@ -49,7 +49,7 @@ import {
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
-import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
+// import SaleTableFiltersResult from 'src/sections/sale/sale-table-filters-result';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -71,10 +71,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   }));
 
   const [saleType, setSaleType] = useState('');
-  const [saleTypeLabel, setSaleTypeLabel] = useState();
+  // const [saleTypeLabel, setSaleTypeLabel] = useState('');
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedPartner, setSelectedPartner] = useState('');
-  const [searchText, setSearchText] = useState();
+  const [searchText, setSearchText] = useState('');
   const [sortDate, setSortDate] = useState({
     from: '',
     to: '',
@@ -196,7 +196,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -212,41 +212,35 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     [router]
   );
 
-  const handleFilters = (type) => {
-    switch (type) {
-      case 'Date':
-        setSortDate();
-        break;
-      case 'Search':
-        setSearchText();
-        break;
-      case 'Partner Type':
-        setSelectedPartnerType();
-        break;
-      case 'Partner':
-        setSelectedPartner();
-        break;
-      case 'Sale Type':
-        setSaleType();
-        setSaleTypeLabel();
-        break;
-      case 'Status':
-        setSort();
-        break;
+  // const handleFilters = (type) => {
+  //   switch (type) {
+  //     case 'Date':
+  //       setSortDate();
+  //       break;
+  //     case 'Search':
+  //       setSearchText();
+  //       break;
+  //     case 'Sale Type':
+  //       setSaleType();
+  //       setSaleTypeLabel();
+  //       break;
+  //     case 'Sort':
+  //       setSort();
+  //       break;
 
-      case 'Reset':
-        setSaleTypeLabel();
-        setSaleType();
-        setSearchText();
-        setSortDate();
-        setSelectedPartner();
+  //     case 'Reset':
+  //       setSaleTypeLabel();
+  //       setSaleType();
+  //       setSearchText();
+  //       setSortDate();
+  //       setSelectedPartner();
 
-        break;
+  //       break;
 
-      default:
-        break;
-    }
-  };
+  //     default:
+  //       break;
+  //   }
+  // };
   useEffect(() => {
     const credentials = {
       module_type: 'sale',
@@ -394,7 +388,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             isSearchAvailable
             type={saleType}
             setType={setSaleType}
-            setSaleTypeLabel={setSaleTypeLabel}
+            // setSaleTypeLabel={setSaleTypeLabel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ state: sortDate, setSate: setSortDate }}
@@ -402,12 +396,8 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
             setSelectedPartner={setSelectedPartner}
           />
 
-          {!table?.dense &&
-            (selectedPartnerType?.label ||
-              selectedPartner?.label ||
-              saleTypeLabel ||
-              sortDate ||
-              searchText) && (
+          {/* {!table?.dense &&
+            (saleTypeLabel || sort || sortDate || searchText) && (
               <SaleTableFiltersResult
                 filters={[
                   {
@@ -415,28 +405,24 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     value: saleTypeLabel,
                   },
                   {
-                    title: 'Partner Type',
-                    value: selectedPartnerType?.label,
+                    title: 'Sort',
+                    value: sort,
                   },
                   {
-                    title: 'Partner',
-                    value: selectedPartner?.label,
+                    title: 'Date',
+                    value: sortDate,
                   },
-                  // {
-                  //   title: 'Date',
-                  //   value: sortDate,
-                  // },
                   {
                     title: 'Search',
                     value: searchText,
                   },
                 ]}
                 onFilters={handleFilters}
-                onResetFilters={handleFilters}
+                onResetFilters={()=>handleFilters('Reset')}
                 results={tableData?.length}
                 sx={{ p: 2.5, pt: 0 }}
               />
-            )}
+            )} */}
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -487,12 +473,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody sx={{ minHeight: '500px' }}>

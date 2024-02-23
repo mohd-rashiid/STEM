@@ -244,7 +244,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
 
   // partner type
   const optionPartnerType = [
-    { label: 'All', value: '' },
     ...(partnerType?.partnerTypes || []).map((results) => ({
       label: results?.title,
       value: results?._id,
@@ -275,7 +274,6 @@ export default function CreatePartnerDialog({ open, setOpen }) {
     setSelectedPartner(newValue || '');
   };
   const optionPartner = [
-    { label: 'All', value: '' },
     ...(partnersList?.partners || []).map((results) => ({
       label: results?.name,
       value: results?._id,

@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
+// import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, IconButton, CircularProgress } from '@mui/material';
+import { Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -192,9 +192,9 @@ export default function SaleTableRow({
 
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
-              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                <Iconify icon="eva:more-vertical-fill" />
-              </IconButton>
+              {/* <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}> */}
+                <Iconify icon="solar:eye-bold" sx={{ cursor: 'pointer' }} onClick={() => handleEditClick(row)} />
+              {/* </IconButton> */}
             </TableCell>
           )}
 
@@ -220,9 +220,9 @@ export default function SaleTableRow({
           Edit
         </MenuItem> */}
 
-        <Divider sx={{ borderStyle: 'dashed' }} />
+        {/* <Divider sx={{ borderStyle: 'dashed' }} /> */}
 
-        <MenuItem
+        {/* <MenuItem
           onClick={() => {
             confirm.onTrue();
             popover.onClose();
@@ -231,7 +231,7 @@ export default function SaleTableRow({
         >
           <Iconify icon="solar:trash-bin-trash-bold" />
           Delete
-        </MenuItem>
+        </MenuItem> */}
       </CustomPopover>
 
       <ConfirmDialog

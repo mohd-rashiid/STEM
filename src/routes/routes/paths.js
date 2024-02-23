@@ -49,6 +49,7 @@ export const paths = {
     profile: `${ROOTS.DASHBOARD}/profile`,
 
     country: `${ROOTS.DASHBOARD}/country`,
+    certificate: `${ROOTS.DASHBOARD}/certificate`,
     settings: `${ROOTS.DASHBOARD}/settings`,
 
     partner_view: (id) => `${ROOTS.DASHBOARD}/partner/${id}`,

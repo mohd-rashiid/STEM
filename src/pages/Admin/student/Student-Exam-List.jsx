@@ -73,6 +73,8 @@ export default function StudentExamList({ studentId }) {
     studentExams: state.studentExam.studentExams,
   }));
 
+  console.log("exam",studentExams);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -92,9 +94,10 @@ export default function StudentExamList({ studentId }) {
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
 
   const [tableData, setTableData] = useState([]);
+  console.log("tableData",tableData);
   const totalPage = studentExams?.total;
 
   const TABLE_HEAD = [
