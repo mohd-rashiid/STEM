@@ -210,6 +210,7 @@ export default function StudentCertificateTableToolbar({
             <TextField
               fullWidth
               // value={filters.name}
+              className="small-select"
               onChange={handleFilterName}
               placeholder="Search a Exam"
               InputProps={{

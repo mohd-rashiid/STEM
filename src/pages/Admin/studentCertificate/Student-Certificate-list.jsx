@@ -87,13 +87,12 @@ export default function StudentCertificateList({ studentId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentCertificates?.total;
-  console.log(studentId);
+  console.log(tableData);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Issued Date' },
-
     { id: 'certificate_number', label: 'Certificate Number' },
-    { id: 'download', label: 'download' },
+    { id: 'download', label: 'Download' },
     { id: 'student', label: 'Student' },
     { id: 'email', label: 'email' },
     { id: 'exam', label: 'Exam' },
@@ -133,7 +132,9 @@ export default function StudentCertificateList({ studentId }) {
   ]);
 
   useEffect(() => {
-    setTableData(studentCertificates?.studentExams);
+    if (studentCertificates) {
+      setTableData(studentCertificates?.studentCertificates);
+    }
   }, [studentCertificates]);
 
   const dataInPage = [];
@@ -226,6 +227,7 @@ export default function StudentCertificateList({ studentId }) {
         break;
     }
   };
+
   return (
     <>
       {/* {openCreateExamDialog && (

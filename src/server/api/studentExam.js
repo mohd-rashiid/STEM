@@ -53,7 +53,7 @@ export const createStudentExam = createAsyncThunk(
 //   }
 // );
 export const getAllStudentExam = createAsyncThunk(
-  'certificate/list',
+  'student-exam/list',
   async ({ page, limit, date, sort, student, status, course, dispatch }) => {
     try {
       const response = await get(

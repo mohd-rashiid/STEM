@@ -50,6 +50,7 @@ export default function SalesTableToolbar({
   // );
 
   const statusOptions = [
+    { label: 'All', value: '' },
     { label: 'School', value: 'school' },
     { label: 'Course', value: 'course' },
     { label: 'Product', value: 'product' },
@@ -57,7 +58,7 @@ export default function SalesTableToolbar({
   ];
   const handleTypeChange = (event) => {
     setType(event.target.value);
-    setSaleTypeLabel(event?.target.value);
+    // setSaleTypeLabel(event?.target.value);
   };
 
   const optionPartnerType = [

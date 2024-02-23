@@ -12,6 +12,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { paths } from 'src/routes/routes/paths';
@@ -23,6 +24,8 @@ import { deleteExam } from 'src/server/api/exam';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import StudentCertificateDialog from './StudentCertificateDialog';
 
 // ----------------------------------------------------------------------
 
@@ -50,6 +53,8 @@ export default function StudentCertificateTableRow({
   const navigate = useNavigate();
   console.log(role);
 
+  const [certificateModal, setCertificateModal] = useState(false);
+
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       ExamId: id,
@@ -65,8 +70,16 @@ export default function StudentCertificateTableRow({
     });
     // handleCloseMenu();
   };
+
+  // const handleCertificateModal = () => {
+  //   setCertificateModal(true);
+  // };
+
   return (
     <>
+      {certificateModal && (
+        <StudentCertificateDialog setOpen={setCertificateModal} open={certificateModal} />
+      )}
       {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
@@ -100,7 +113,9 @@ export default function StudentCertificateTableRow({
           <TableCell>{certificate_number}</TableCell>
 
           <TableCell>
-            <Button variant="outlined">Download</Button>
+            <Button variant="outlined">
+              Download
+            </Button>
           </TableCell>
 
           <TableCell>{student?.name}</TableCell>
