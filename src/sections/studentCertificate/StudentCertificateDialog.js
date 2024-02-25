@@ -1,11 +1,18 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
+import jsPDF from 'jspdf';
 import * as React from 'react';
 import PropTypes from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { toPng } from 'html-to-image';
+import { useRef, useState } from 'react';
 
+import { LoadingButton } from '@mui/lab';
 // import { orange } from '@mui/material/colors';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import DownloadIcon from '@mui/icons-material/Download';
 import CollectionsIcon from '@mui/icons-material/Collections';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 // @mui
@@ -19,6 +26,9 @@ import {
   DialogContent,
 } from '@mui/material';
 
+import backgroundImage from 'src/assets/Dashboard/certificate.png'
+import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
+
 StudentCertificateDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -26,11 +36,58 @@ StudentCertificateDialog.propTypes = {
 
 export default function StudentCertificateDialog({ open, setOpen }) {
   const theme = useTheme();
+  const certificateRef = useRef(null);
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+
+  const [certificateType, setCertificateType] = useState('');
 
   const handleClose = () => {
     setOpen(false);
   };
+
+  const handleCertificateType = (type) => {
+    setCertificateType(type);
+  };
+
+  const handleDownloadImage = () => {
+    toPng(certificateRef.current)
+    .then((dataUrl) => {
+      const link = document.createElement('a');
+      link.download = 'certificate.png';
+      link.href = dataUrl;
+      link.click();
+    });
+  };
+
+  const handleDownloadPDF = () => {
+    // eslint-disable-next-line new-cap
+    const doc = new jsPDF();
+    const certificateContent = document.getElementById('certificate-content');
+
+    if (certificateContent) {
+      doc.addImage(backgroundImage, 'PNG', 0, 0, 210, 297); // Add background image
+      doc.setFontSize(50);
+      doc.setTextColor('#030303');
+      doc.text('MUHAMMED SHIBILI M', 105, 50, { align: 'center' }); // Add name
+      doc.setFontSize(30);
+      doc.text('in recognition of his/her participation in the', 105, 105, { align: 'center' }); // Add participation text
+      doc.text('STEM Aptitude Test SAT0.1', 105, 135, { align: 'center' }); // Add test name
+      doc.save('certificate.pdf');
+    }
+  };
+
+  const handleDownloadCertificate = () => {
+    if (certificateType === 'pdf') {
+      handleDownloadPDF()
+      setOpen(false);
+    }
+    if (certificateType === 'img') {
+      handleDownloadImage()
+      setTimeout(() => {
+        setOpen(false);
+      }, 5000)
+    }
+  }
 
   return (
     <div>
@@ -60,8 +117,8 @@ export default function StudentCertificateDialog({ open, setOpen }) {
         <DialogContent sx={{ minWidth: '500px' }}>
           <Stack direction="row" justifyContent="center" spacing={7}>
             <Button
-              // onClick={() => setCurrentRole(role?.role)}
-              variant="outlined"
+              onClick={() => handleCertificateType('pdf')}
+              variant={certificateType === 'pdf' ? 'contained' : 'outlined'}
               color="error"
               className="role-select-card"
               sx={{
@@ -83,8 +140,8 @@ export default function StudentCertificateDialog({ open, setOpen }) {
               </Typography>
             </Button>
             <Button
-              // onClick={() => setCurrentRole(role?.role)}
-              variant="outlined"
+              onClick={() => handleCertificateType('img')}
+              variant={certificateType === 'img' ? 'contained' : 'outlined'}
               color="info"
               className="role-select-card"
               sx={{
@@ -106,8 +163,16 @@ export default function StudentCertificateDialog({ open, setOpen }) {
               </Typography>
             </Button>
           </Stack>
+          <Stack direction="row" justifyContent="end" mb={3}>
+            <LoadingButton disabled={!certificateType} variant="contained" color="success" startIcon={<DownloadIcon />} onClick={handleDownloadCertificate}>
+              Download
+            </LoadingButton>
+          </Stack>
         </DialogContent>
       </Dialog>
+      <Stack display='none'> 
+        <StudentCertificate certificateRef={certificateRef} id='certificate-content' backgroundImage={backgroundImage}/>
+      </Stack>
     </div>
   );
 }

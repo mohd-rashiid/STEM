@@ -40,7 +40,7 @@ import CreatePartnerTypeDialog from 'src/sections/partnerTypes/PartnerTypeCreate
 
 const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
-  { _id: 'created_on', label: 'Created On', alignRight: false },
+  { _id: 'created_on', label: 'Date', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
 
   { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },

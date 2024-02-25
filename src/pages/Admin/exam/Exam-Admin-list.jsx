@@ -99,7 +99,7 @@ export default function Exams() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    { id: 'createDate', label: 'Date' },
     { id: 'title', label: 'Title' },
     { id: 'exam_type', label: 'Exam Type' },
     { id: 'is_active', label: 'Active' },

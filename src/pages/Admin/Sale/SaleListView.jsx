@@ -105,7 +105,7 @@ export default function SaleListView() {
   const totalPage = saleList?.total;
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Create' },
+    { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item ' },
     { id: 'saleType', label: 'Sale Type', align: 'center' },
     { id: 'total_price', label: 'Total Price ' },

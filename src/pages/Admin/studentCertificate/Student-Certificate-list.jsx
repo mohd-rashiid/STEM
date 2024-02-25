@@ -298,12 +298,12 @@ export default function StudentCertificateList({ studentId }) {
               <StudentCertificateFiltersResult
                 filters={[
                   {
-                    title: 'School',
+                    title: 'Student',
                     value: selectedStudent?.label,
                   },
 
                   {
-                    title: 'Course',
+                    title: 'Student Exam',
                     value: selectedStudentExam?.label,
                   },
                   {
