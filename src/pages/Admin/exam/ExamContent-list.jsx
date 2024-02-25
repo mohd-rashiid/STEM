@@ -94,7 +94,7 @@ export default function Content() {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Created at' },
+    { id: 'createDate', label: 'Date' },
     { id: 'question', label: 'Question' },
 
     { id: 'content_type', label: 'Content Type' },

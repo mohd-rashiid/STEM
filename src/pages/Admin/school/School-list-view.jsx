@@ -100,7 +100,7 @@ export default function EarningListView() {
   const totalPage = schoolList?.total;
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Create' },
+    { id: 'createDate', label: 'Date' },
     { id: 'name', label: 'Name ' },
     { id: 'phone', label: 'Phone ' },
     { id: 'email', label: 'Email' },

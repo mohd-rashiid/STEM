@@ -46,7 +46,7 @@ import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
 
 const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
-  { _id: 'created_on', label: 'Created On', alignRight: false },
+  { _id: 'created_on', label: 'Date', alignRight: false },
   // { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'name', label: 'Name ', alignRight: false },
   { _id: 'email', label: 'Email', alignRight: false },
