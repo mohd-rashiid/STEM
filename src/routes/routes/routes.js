@@ -359,7 +359,7 @@ const adminRoutes = [
   },
   {
     path: 'settings',
-    element: <SettingsPage/>,
+    element: <SettingsPage />,
   },
 
   // partner
@@ -373,7 +373,7 @@ const adminRoutes = [
     element: <PartnerTypePage />,
   },
   {
-    path: 'partner-commission',
+    path: 'partner-income',
     element: <PartnerCommissionAdmin />,
   },
   {

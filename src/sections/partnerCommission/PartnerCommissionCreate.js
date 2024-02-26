@@ -430,10 +430,10 @@ export default function CreatePartnerCommissionDialog({
       <Stack spacing={1.5}>
         <RHFTextField
           name="direct_commission"
-          label="Direct Commission"
+          label="Direct Income"
           type="number"
           required
-          placeholder="Direct Commission"
+          placeholder="Direct Income"
         />
       </Stack>
       <Stack spacing={1.5}>
@@ -441,13 +441,13 @@ export default function CreatePartnerCommissionDialog({
           name="hierarchy_commission"
           type="number"
           required
-          placeholder="Hierarchy Commission"
-          label="Hierarchy Commission"
+          placeholder="Hierarchy Income"
+          label="Hierarchy Income"
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
         <FormControl required name="type">
-          <InputLabel sx={{ backgroundColor: 'white' }}>Partner Commission Type</InputLabel>
+          <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -490,7 +490,7 @@ export default function CreatePartnerCommissionDialog({
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">
-          {isUpdate?._id ? 'Update Partner Commission' : 'Create Partner Commission'}
+          {isUpdate?._id ? 'Update Partner Income' : 'Create Partner Income'}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px' }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>

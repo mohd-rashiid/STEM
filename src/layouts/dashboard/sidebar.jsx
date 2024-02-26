@@ -48,7 +48,7 @@ const adminSideBarData = [
       { title: 'Partners', path: paths.dashboard.partner, icon: icon('ic_user') },
       { title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon /> },
       {
-        title: 'Partner Commission',
+        title: 'Partner Income',
         path: paths.dashboard.partner_commission,
         icon: <ChecklistRtlIcon />,
       },
@@ -170,7 +170,7 @@ export function useNavData() {
                       icon: <PeopleIcon />,
                     },
                     {
-                      title: 'Partner Commission',
+                      title: 'Income',
                       path: paths.dashboard.partner_commission,
                       icon: <ChecklistRtlIcon />,
                     },
