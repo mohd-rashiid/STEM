@@ -1,4 +1,8 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
+import jsPDF from 'jspdf';
 import PropTypes from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+// import { toPng } from 'html-to-image';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -6,7 +10,7 @@ import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Stack, Typography, ListItemText, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -20,6 +24,8 @@ import { paths } from 'src/routes/routes/paths';
 import { fDate, fTime } from 'src/utils/format-time';
 
 import { deleteExam } from 'src/server/api/exam';
+import backgroundImage from 'src/assets/Dashboard/certificate.png';
+import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -44,6 +50,7 @@ export default function StudentCertificateTableRow({
   rowsPerPage,
   studentId,
 }) {
+  // const certificateRef = useRef(null);
   const { certificate_number, createdAt, student, student_exam, _id } = row;
 
   const dispatch = useDispatch();
@@ -54,6 +61,14 @@ export default function StudentCertificateTableRow({
   console.log(role);
 
   const [certificateModal, setCertificateModal] = useState(false);
+  const certificateDate = fDate(createdAt);
+
+  const certificateData = {
+    name: student?.name,
+    date: certificateDate,
+    certificateNUmber: certificate_number,
+    exam: student_exam?.exam?.title,
+  };
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -75,10 +90,43 @@ export default function StudentCertificateTableRow({
   //   setCertificateModal(true);
   // };
 
+  const handleDownloadPDF = () => {
+    const contentWidth = 297; // Width of content in millimeters
+    const contentHeight = 210; 
+    // eslint-disable-next-line new-cap
+    const doc = new jsPDF({
+      orientation: contentWidth > contentHeight ? 'l' : 'p',
+    });
+    const certificateContent = document.getElementById('certificate-content');
+
+    if (certificateContent) {
+      doc.addImage(backgroundImage, 'PNG', 0, 0, 297, 210); // Add background image
+      doc.setFontSize(14);
+      doc.setTextColor('#030303');
+      doc.text(certificate_number, 90, 21.3, { align: 'left' });
+      doc.setFontSize(28);
+      doc.setTextColor('#030303');
+      doc.text(student?.name, 147, 118, { align: 'center' }); // Add name
+      doc.setFontSize(18);
+      doc.text('in recognition of his/her participation in the', 147, 133, { align: 'center' }); // Add participation text
+      doc.setFontSize(25);
+      doc.setTextColor('#030303');
+      doc.text(student_exam?.exam?.title, 147, 145, { align: 'center' }); // Add test name
+      doc.setFontSize(14);
+      doc.setTextColor('#030303');
+      doc.text(certificateDate, 68, 197.5, { align: 'left' });
+      doc.save(`${student_exam?.exam?.title}certificate.pdf`);
+    }
+  };
+
   return (
     <>
       {certificateModal && (
-        <StudentCertificateDialog setOpen={setCertificateModal} open={certificateModal} />
+        <StudentCertificateDialog
+          setOpen={setCertificateModal}
+          open={certificateModal}
+          certificateData={certificateData}
+        />
       )}
       {loading ? (
         <TableRow>
@@ -113,7 +161,7 @@ export default function StudentCertificateTableRow({
           <TableCell>{certificate_number}</TableCell>
 
           <TableCell>
-            <Button variant="outlined">
+            <Button variant="outlined" onClick={handleDownloadPDF}>
               Download
             </Button>
           </TableCell>
@@ -131,6 +179,10 @@ export default function StudentCertificateTableRow({
           </TableCell> */}
         </TableRow>
       )}
+
+      <Stack display="none">
+        <StudentCertificate id="certificate-content" backgroundImage={backgroundImage} />
+      </Stack>
 
       <CustomPopover
         open={popover.open}

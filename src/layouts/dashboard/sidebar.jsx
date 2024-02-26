@@ -105,7 +105,7 @@ export function useNavData() {
 
         },
         {
-          title: 'Partner Commission',
+          title: 'Partner Income',
           path: paths.dashboard.partner_commission,
           icon: <ChecklistRtlIcon />,
           info: <Label color="warning">{counts?.totalPartnerCommissionsCount}</Label>,
@@ -245,7 +245,7 @@ export function useNavData() {
                       icon: <PeopleIcon />,
                     },
                     {
-                      title: 'Partner Commission',
+                      title: 'Income',
                       path: paths.dashboard.partner_commission,
                       icon: <ChecklistRtlIcon />,
                     },

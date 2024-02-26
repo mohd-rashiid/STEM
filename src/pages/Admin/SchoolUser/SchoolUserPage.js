@@ -83,7 +83,7 @@ export default function SchoolUser() {
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState('');
+  const [limit, setLimit] = useState(5);
   const total = schoolUserList?.total;
   const identifier = 'admin-schoolUser';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);

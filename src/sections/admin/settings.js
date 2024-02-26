@@ -265,44 +265,44 @@ export default function SettingsForm() {
     </>
   );
 
-  const examDetails = (
-    <>
-      {mdUp && (
-        <Grid md={4}>
-          <Typography variant="h6" sx={{ mb: 0.5 }}>
-            Exam
-          </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Exam Details
-          </Typography>
-        </Grid>
-      )}
+  // const examDetails = (
+  //   <>
+  //     {mdUp && (
+  //       <Grid md={4}>
+  //         <Typography variant="h6" sx={{ mb: 0.5 }}>
+  //           Exam
+  //         </Typography>
+  //         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+  //           Exam Details
+  //         </Typography>
+  //       </Grid>
+  //     )}
 
-      <Grid xs={12} md={8}>
-        <Card>
-          {!mdUp && <CardHeader title="Details" />}
+  //     <Grid xs={12} md={8}>
+  //       <Card>
+  //         {!mdUp && <CardHeader title="Details" />}
 
-          <Stack direction="column" spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5} width="100%">
-              <RHFTextField
-                InputLabelProps={{ shrink: true }}
-                name="exam_introduction"
-                label="Exam Introduction"
-                multiline={4}
-              />
-            </Stack>
-            <Stack spacing={1.5}>
-              <RHFTextField
-                InputLabelProps={{ shrink: true }}
-                name="question_limit"
-                label="Questions per page"
-              />
-            </Stack>
-          </Stack>
-        </Card>
-      </Grid>
-    </>
-  );
+  //         <Stack direction="column" spacing={3} sx={{ p: 3 }}>
+  //           <Stack spacing={1.5} width="100%">
+  //             <RHFTextField
+  //               InputLabelProps={{ shrink: true }}
+  //               name="exam_introduction"
+  //               label="Exam Introduction"
+  //               multiline={4}
+  //             />
+  //           </Stack>
+  //           <Stack spacing={1.5}>
+  //             <RHFTextField
+  //               InputLabelProps={{ shrink: true }}
+  //               name="question_limit"
+  //               label="Questions per page"
+  //             />
+  //           </Stack>
+  //         </Stack>
+  //       </Card>
+  //     </Grid>
+  //   </>
+  // );
 
   const renderActions = (
     <>
@@ -331,7 +331,7 @@ export default function SettingsForm() {
 
         {currencyDetails}
 
-        {examDetails}
+        {/* {examDetails} */}
 
         {renderActions}
       </Grid>

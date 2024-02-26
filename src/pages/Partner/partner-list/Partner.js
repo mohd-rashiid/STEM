@@ -342,6 +342,7 @@ export default function PartnerPage() {
                 isSearchAvailable
                 onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
                 setSelectedPartnerType={setSelectedPartnerType}
+                setPage={setPage}
               />
             </Stack>
           </Stack>

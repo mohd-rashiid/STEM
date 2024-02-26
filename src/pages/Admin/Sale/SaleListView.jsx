@@ -69,11 +69,13 @@ export default function SaleListView() {
     loading: state.sale.loading,
     saleList: state.sale.sale,
     ExcelData: state.excel.ExcelData,
-
   }));
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   console.log(saleTypeLabel);
+
+  const [selectedPartner, setSelectedPartner] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('');
 
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
@@ -120,13 +122,14 @@ export default function SaleListView() {
       search: searchText || '',
       // date: sortDate,
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner: '',
+      partner: selectedPartner?.value,
       status: sort,
 
       type: saleType,
       date: sortDate,
       // sort,.
       dispatch,
+      country: selectedCountry?.value,
     };
     dispatch(getAllSale(credentials));
   }, [
@@ -138,11 +141,19 @@ export default function SaleListView() {
     table.rowsPerPage,
     storedRowsPerPage,
     saleType,
+    selectedPartner?.value,
+    selectedCountry?.value,
   ]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
   }, [saleList]);
+
+  // useEffect(() => {
+  //   if (saleType || selectedCountry?.value || selectedPartner?.value) {
+  //     table.setPage(0);
+  //   }
+  // }, [saleType, selectedCountry, selectedPartner, table]);
 
   const handleEditClick = (row) => {
     // console.log(row);
@@ -198,7 +209,7 @@ export default function SaleListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -346,7 +357,10 @@ export default function SaleListView() {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => setSort(newValue)}
+              onChange={(e, newValue) => {
+                setSort(newValue);
+                table.setPage(0);
+              }}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -384,10 +398,13 @@ export default function SaleListView() {
             type={saleType}
             setType={setSaleType}
             setSaleTypeLabel={setSaleTypeLabel}
+            setSelectedPartner={setSelectedPartner}
+            setSelectedCountry={setSelectedCountry}
+            setPage={table?.setPage}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ state: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
           {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
             <SaleTableFiltersResult
@@ -466,12 +483,12 @@ export default function SaleListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

@@ -344,7 +344,7 @@ export default function Course() {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => setSort(newValue)}
+              onChange={(e, newValue) => {setSort(newValue); table.setPage(0)}}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,

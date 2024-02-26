@@ -25,14 +25,14 @@ export const createSale = createAsyncThunk(
 
 export const getAllSale = createAsyncThunk(
   'Sale/list',
-  async ({ page, limit, partner, status, type, dispatch, partnerType, date }) => {
+  async ({ page, limit, partner, status, type, dispatch, partnerType, date, country }) => {
     try {
       const response = await get(
         `/sale/admin/all?page=${page && page}&limit=${limit || 5}&partner=${partner || ''}&status=${
           status || ''
         }&type=${type || ''}&partner_type=${partnerType || ''}&dateFrom=${date.from}&dateTo=${
           date.to
-        }`
+        }&country=${country || ''}`
       );
       if (response) {
         return response;
