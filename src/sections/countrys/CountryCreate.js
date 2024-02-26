@@ -135,7 +135,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
       const credentialsUpdate = {
         state: {
           ...formData,
-          //  flag_image: imagesPreview.length > 0 ? imagesPreview[0] : null
+          flag_image: flagImagePreview[0],
         },
         countryId: isUpdate?._id,
         dispatch,

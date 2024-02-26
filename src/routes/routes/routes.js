@@ -28,7 +28,7 @@ import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
-import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
+// import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -358,10 +358,10 @@ const authRoutes = [
 // super admin
 const adminRoutes = [
   // common
-  {
-    path: 'certificate',
-    element: <StudentCertificate />,
-  },
+  // {
+  //   path: 'certificate',
+  //   element: <StudentCertificate2 />,
+  // },
   {
     path: 'country',
     element: <CountryPage />,
@@ -382,7 +382,7 @@ const adminRoutes = [
     element: <PartnerTypePage />,
   },
   {
-    path: 'partner-commission',
+    path: 'partner-income',
     element: <PartnerCommissionAdmin />,
   },
   {

@@ -1,6 +1,8 @@
 import React from 'react';
 import PropType from 'prop-types';
 // import { Link } from 'react-router-dom';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import jsPDF from 'jspdf';
 
 import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 import CloudDownloadRoundedIcon from '@mui/icons-material/CloudDownloadRounded';
@@ -12,6 +14,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fDate } from 'src/utils/format-time';
 
 import { colors } from 'src/theme/colors';
+import backgroundImage from 'src/assets/Dashboard/certificate.png';
+import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
 
 import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
@@ -20,11 +24,38 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 const CertificateList = ({ materialData }) => {
   const mobile = useResponsive('down', 'md');
 
+  const handleDownloadPDF = (item) => {
+    const contentWidth = 297; // Width of content in millimeters
+    const contentHeight = 210;
+    // eslint-disable-next-line new-cap
+    const doc = new jsPDF({
+      orientation: contentWidth > contentHeight ? 'l' : 'p',
+    });
+    const certificateContent = document.getElementById('certificate-content');
+
+    if (certificateContent) {
+      doc.addImage(backgroundImage, 'PNG', 0, 0, 297, 210); // Add background image
+      doc.setFontSize(14);
+      doc.setTextColor('#030303');
+      doc.text(item?.certificate_number, 90, 21.3, { align: 'left' });
+      doc.setFontSize(28);
+      doc.setTextColor('#030303');
+      doc.text(item?.student?.name, 147, 118, { align: 'center' }); // Add name
+      doc.setFontSize(18);
+      doc.text('in recognition of his/her participation in the', 147, 133, { align: 'center' }); // Add participation text
+      doc.setFontSize(25);
+      doc.setTextColor('#030303');
+      doc.text(item?.student_exam?.exam?.title, 147, 145, { align: 'center' }); // Add test name
+      doc.setFontSize(14);
+      doc.setTextColor('#030303');
+      doc.text(fDate(item?.createdAt), 68, 197.5, { align: 'left' });
+      doc.save(`${item?.student_exam?.exam?.title}certificate.pdf`);
+    }
+  };
+
   return (
     <>
-      {materialData?.total <= 0 && (
-       <EmptyContent filled title="No Data" sx={{ py: 10 }} />
-      )}
+      {materialData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       <Grid container spacing={mobile ? 0 : 1} mt="5px">
         {materialData?.studentCertificates?.map((item, key) => (
           <Grid key={key} md="4" item sm={12} sx={{ width: mobile && '100%' }}>
@@ -86,6 +117,7 @@ const CertificateList = ({ materialData }) => {
                   px: 1,
                   mr: 1,
                 }}
+                onClick={() => handleDownloadPDF(item)}
                 color="info"
                 variant="contained"
                 size="small"
@@ -93,6 +125,9 @@ const CertificateList = ({ materialData }) => {
               >
                 Download
               </Button>
+              <Stack display="none">
+                <StudentCertificate id="certificate-content" backgroundImage={backgroundImage} />
+              </Stack>
             </Card>
             {/* </Link> */}
           </Grid>

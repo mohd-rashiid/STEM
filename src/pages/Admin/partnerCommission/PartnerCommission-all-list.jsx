@@ -103,8 +103,8 @@ export default function PartneredCommission() {
     { id: '', label: 'No.' },
     { id: 'country', label: 'Country ' },
     { id: 'partner_type', label: 'Partner Type ' },
-    { id: 'direct_commission', label: 'Direct Commission' },
-    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
+    { id: 'direct_commission', label: 'Direct Income' },
+    { id: 'hierarchy_commission', label: 'Hierarchy Income' },
     { id: 'type', label: 'Type ' },
     { id: 'priority', label: 'Priority ' },
     { id: '', label: '' },
@@ -146,6 +146,12 @@ export default function PartneredCommission() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
+    // {
+    //   value: '',
+    //   label: 'All',
+    //   color: 'default',
+    //   count: partnerCommissionList?.response?.count?.allCount ?? 0,
+    // },
     {
       value: 'school',
       label: 'School',
@@ -245,8 +251,8 @@ export default function PartneredCommission() {
   const headers = [
     { label: 'sl', key: 'sl' },
 
-    { label: 'Direct Commission', key: 'direct_commission' },
-    { label: 'Hierarchy Commission', key: 'hierarchy_commission' },
+    { label: 'Direct Income', key: 'direct_commission' },
+    { label: 'Hierarchy Income', key: 'hierarchy_commission' },
     { label: 'Priority', key: 'priority' },
     { label: 'Type', key: 'type' },
     { label: 'Partner Type', key: 'partner_type' },
@@ -263,7 +269,7 @@ export default function PartneredCommission() {
   }));
   return (
     <>
-      <MetaHelmet title="Partner Commission" />
+      <MetaHelmet title="Partner Income" />
       {openCreatePartnerCommissionDialog && (
         <CreatePartnerCommissionDialog
           isUpdate={openCountryId}
@@ -274,7 +280,7 @@ export default function PartneredCommission() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Commission"
+          heading="Income"
           links={[
             {
               name: 'Dashboard',
@@ -282,7 +288,7 @@ export default function PartneredCommission() {
             },
 
             {
-              name: 'Partner Commission',
+              name: 'Partner Income',
             },
           ]}
           action={
@@ -303,7 +309,7 @@ export default function PartneredCommission() {
                     <CSVLink
                       data={excelDownloadData}
                       headers={headers}
-                      filename="Partner Commission-List.csv"
+                      filename="Partner Income-List.csv"
                       style={{
                         textDecoration: 'none',
                         color: 'white',
@@ -321,7 +327,7 @@ export default function PartneredCommission() {
                 variant="contained"
                 startIcon={<Iconify icon="mingcute:add-line" />}
               >
-                New Partner Commission
+                New Partner Income
               </Button>
             </Stack>
           }
@@ -356,7 +362,7 @@ export default function PartneredCommission() {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => setSort(newValue)}
+              onChange={(e, newValue) => {setSort(newValue); table.setPage(0)}}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,

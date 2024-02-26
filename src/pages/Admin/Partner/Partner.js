@@ -115,6 +115,7 @@ export default function PartnerPage() {
 
   const handleSaleItemTypeChange = (event) => {
     setSaleItemType(event.target.value);
+    setPage(1)
   };
   useEffect(() => {
     const credentials = {
@@ -140,6 +141,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
+    setPage(1)
   };
 
   const optionCountry = [
@@ -174,6 +176,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
+    setPage(1)
   };
 
   const handleTextFieldChange = (event) => {

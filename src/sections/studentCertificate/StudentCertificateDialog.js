@@ -32,14 +32,17 @@ import StudentCertificate from 'src/pages/Common/Certificate/student-certificate
 StudentCertificateDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
+  certificateData:PropTypes.any
 };
 
-export default function StudentCertificateDialog({ open, setOpen }) {
+export default function StudentCertificateDialog({ open, setOpen, certificateData }) {
   const theme = useTheme();
   const certificateRef = useRef(null);
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const [certificateType, setCertificateType] = useState('');
+
+  const {name, date, certificateNUmber, exam} = certificateData
 
   const handleClose = () => {
     setOpen(false);
@@ -65,14 +68,20 @@ export default function StudentCertificateDialog({ open, setOpen }) {
     const certificateContent = document.getElementById('certificate-content');
 
     if (certificateContent) {
-      doc.addImage(backgroundImage, 'PNG', 0, 0, 210, 297); // Add background image
-      doc.setFontSize(50);
+      doc.addImage(backgroundImage, 'PNG', 0, 50, 210, 150); // Add background image
+      doc.setFontSize(12);
       doc.setTextColor('#030303');
-      doc.text('MUHAMMED SHIBILI M', 105, 50, { align: 'center' }); // Add name
-      doc.setFontSize(30);
-      doc.text('in recognition of his/her participation in the', 105, 105, { align: 'center' }); // Add participation text
-      doc.text('STEM Aptitude Test SAT0.1', 105, 135, { align: 'center' }); // Add test name
-      doc.save('certificate.pdf');
+      doc.text(certificateNUmber, 63, 65, { align: 'left' });
+      doc.setFontSize(28);
+      doc.setTextColor('#030303');
+      doc.text(name, 105, 133, { align: 'center' }); // Add name
+      doc.setFontSize(18);
+      doc.text('in recognition of his/her participation in the', 105, 148, { align: 'center' }); // Add participation text
+      doc.text(exam, 105, 158, { align: 'center' }); // Add test name
+      doc.setFontSize(12);
+      doc.setTextColor('#030303');
+      doc.text(date, 48, 191, { align: 'left' });
+      doc.save(`${exam}certificate.pdf`);
     }
   };
 

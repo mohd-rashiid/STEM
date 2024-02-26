@@ -356,7 +356,7 @@ export default function EarningListView({ minimal, partnerId }) {
             isSearchAvailable
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ state: sortDate, setSate: setSortDate }}
+            dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
           />

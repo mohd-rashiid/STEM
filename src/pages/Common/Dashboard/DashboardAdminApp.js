@@ -28,7 +28,7 @@ import DashboardContent from 'src/sections/app/admin';
 export default function DashboardAdminApp() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const [selectedYear, setSelectedYear] = useState('2023');
+  const [selectedYear, setSelectedYear] = useState('2024');
 
   const { dashLoading } = useSelector((state) => ({
     dashLoading: state.dashboard.loading,

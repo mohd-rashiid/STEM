@@ -251,7 +251,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
               onKeyPress={handleInputKeyPress}
               label="Multi Options"
               variant="outlined"
-              required
+              required={chipData?.length <=0}
             />
           </Stack>
           {chipData?.length >= 1 && (
