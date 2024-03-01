@@ -134,6 +134,13 @@ export default function SaleTableRow({
               >
                 {sale_item?.course?.title}
               </Typography>
+              <Typography
+                variant="caption"
+                sx={{ fontWeight: 600 }}
+                onClick={() => handleEditClick(row)}
+              >
+               {" "}({sale_item?.course?.lab_model?.title})
+              </Typography>
             </TableCell>
           )}
           {sale_item?.school && (
@@ -144,6 +151,13 @@ export default function SaleTableRow({
                 onClick={() => handleEditClick(row)}
               >
                 {sale_item?.school?.name}
+              </Typography>
+              <Typography
+                variant="caption"
+                sx={{ fontWeight: 600 }}
+                onClick={() => handleEditClick(row)}
+              >
+               {" "}({sale_item?.school?.lab_model?.title})
               </Typography>
             </TableCell>
           )}
