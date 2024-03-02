@@ -30,26 +30,20 @@ export const schoolClassSlice = createSlice({
       state.loading = true;
     },
     [createSchoolClass.fulfilled]: (state, action) => {
-      // const jsonState = covertToJSON(state)?.schoolClasses;
-      // const newSchoolList = jsonState?.schoolClasses;
-      // const modifiedSchoolUserList = {
-      //   ...jsonState,
-      //   schoolClasses: Array.isArray(newSchoolList)
-      //     ? [action.payload, ...newSchoolList]
-      //     : [action.payload],
-      // };
       const jsonState = covertToJSON(state)?.schoolClasses;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schoolClasses: action.payload
+        schoolClasses: action.payload,
       };
-      // const modifiedSchoolUserList = jsonState?.schoolClasses?.schoolClasses?.map(schoolClass => {
-      //   const updatedClass = action.payload.find(payloadClass => payloadClass._id === schoolClass._id);
-      //   return updatedClass ? { ...schoolClass, ...updatedClass } : schoolClass;
-      // });
+      // const modifiedSchoolUserList = {
+      //   ...jsonState,
+      //   schoolClasses: {
+      //     ...jsonState.schoolClasses,
+      //     schoolClasses: action.payload,
+      //   },
+      // };
+      state.schoolClasses = modifiedSchoolUserList;
       state.loading = false;
-      // state.schoolUserDetails = action.payload;
-      state.schoolClasses =modifiedSchoolUserList
       state.error = {};
     },
     [createSchoolClass.rejected]: (state, action) => {
@@ -105,7 +99,9 @@ export const schoolClassSlice = createSlice({
       const jsonState = covertToJSON(state)?.schoolClasses;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schoolClasses: jsonState.schoolClasses?.filter((schoolClasses) => schoolClasses._id !== action.payload),
+        schoolClasses: jsonState.schoolClasses?.filter(
+          (schoolClasses) => schoolClasses._id !== action.payload
+        ),
       };
 
       state.loading = false;

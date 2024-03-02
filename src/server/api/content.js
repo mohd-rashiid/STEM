@@ -119,7 +119,7 @@ export const getAcademyContentsByCourse = createAsyncThunk(
   async ({ page, search, limit, courseId, dispatch }) => {
     try {
       const response = await get(
-        `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}}&course=${
+        `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&course=${
           courseId || ''
         }`
       );

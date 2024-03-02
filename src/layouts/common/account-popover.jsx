@@ -157,7 +157,7 @@ export default function AccountPopover({ changeTheme }) {
           )}
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {userType?.replace('_', ' ')},{' '}
+              {userType?.replace('_', ' ')}{userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
             </Typography>
           )}

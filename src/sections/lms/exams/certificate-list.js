@@ -1,5 +1,5 @@
-import React from 'react';
 import PropType from 'prop-types';
+import React, { useState } from 'react';
 // import { Link } from 'react-router-dom';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import jsPDF from 'jspdf';
@@ -24,7 +24,11 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 const CertificateList = ({ materialData }) => {
   const mobile = useResponsive('down', 'md');
 
-  const handleDownloadPDF = (item) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleDownloadPDF = async (item) => {
+    setLoading(true);
+
     const contentWidth = 297; // Width of content in millimeters
     const contentHeight = 210;
     // eslint-disable-next-line new-cap
@@ -51,6 +55,7 @@ const CertificateList = ({ materialData }) => {
       doc.text(fDate(item?.createdAt), 68, 197.5, { align: 'left' });
       doc.save(`${item?.student_exam?.exam?.title}certificate.pdf`);
     }
+    setLoading(false);
   };
 
   return (
@@ -123,7 +128,7 @@ const CertificateList = ({ materialData }) => {
                 size="small"
                 startIcon={<CloudDownloadRoundedIcon fontSize="small" />}
               >
-                Download
+                {loading ? 'Downloading...' : 'Download'}
               </Button>
               <Stack display="none">
                 <StudentCertificate id="certificate-content" backgroundImage={backgroundImage} />

@@ -192,7 +192,19 @@ function AcademyExamsView() {
 
   const renderContentBeforeExam = (
     <Stack component={Card} spacing={3} sx={{ p: 3 }}>
-      <Typography variant="body2">{settingsDetails?.settings?.exam_introduction}</Typography>
+      <Typography variant="body2">
+        Welcome to the exam session! Before you begin, it is important to familiarize yourself with
+        the terms and conditions of the exam. Understanding these terms will help ensure a smooth
+        and fair examination process. Each set of questions in the exam will have a time limit of 3
+        minutes. This means that you will have 3 minutes to review and answer each set of questions.
+        Each set will consist of 5 questions. you will need to read and respond to all 5 questions
+        within the allotted 3-minute time frame. During the exam, you will be required to select one
+        answer for each question within the set. Make sure to carefully read each question and
+        select the most appropriate answer before the time runs out. If you encounter any technical
+        issues or have questions during the exam, dont hesitate to seek assistance from the exam
+        proctor or technical support staff. Now that you are familiar with the exam terms, you are
+        ready to begin. Best of luck!
+      </Typography>
 
       <Button
         variant="contained"

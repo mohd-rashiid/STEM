@@ -1,8 +1,14 @@
+import { enqueueSnackbar } from 'notistack';
+import { useNavigate } from 'react-router-dom';
+import CopyToClipboard from 'react-copy-to-clipboard';
+
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import { Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
+
+import { paths } from 'src/routes/routes/paths';
 
 import cover from 'src/assets/Dashboard/cover.png';
 
@@ -11,6 +17,7 @@ import Image from 'src/components/image';
 
 export default function EarnCourse({ ...other }) {
   const theme = useTheme();
+  const navigate = useNavigate();
   const renderImg = (
     <Image
       alt="ff"
@@ -25,6 +32,15 @@ export default function EarnCourse({ ...other }) {
       }}
     />
   );
+
+  const handleCourseList = () => {
+    sessionStorage.clear();
+    navigate(paths.public.academy_landing);
+  };
+
+  const handleCopy = () => {
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
 
   return (
     <Card sx={{ width: '100%', height: '100%' }}>
@@ -63,26 +79,31 @@ export default function EarnCourse({ ...other }) {
               marginTop: '10px',
             }}
           >
+            <CopyToClipboard text={`https://admin.stem-xpert.com${paths.public.academy_landing}`} onCopy={handleCopy}>
+              <Button
+                // component={Link}
+                // to={`${paths.public.academy_landing}`}
+                variant="contained"
+                color="primary"
+                size="small"
+                sx={{
+                  color: 'white',
+                  padding: '6px 10px',
+                  width: '143px',
+                  // marginY: '1rem',
+                  fontSize: '14px',
+                  '&:hover': {
+                    boxShadow: 'none',
+                  },
+                }}
+              >
+                Share All Courses
+              </Button>
+            </CopyToClipboard>
             <Button
               // component={Link}
-              // to={`${paths.auth.school_registration}`}
-              variant="contained"
-              color="primary"
-              size="small"
-              sx={{
-                color: 'white',
-                padding: '6px 10px',
-                width: '143px',
-                // marginY: '1rem',
-                fontSize: '14px',
-                '&:hover': {
-                  boxShadow: 'none',
-                },
-              }}
-            >
-              Share All Courses
-            </Button>
-            <Button
+              // to={`${paths.public.academy_landing}`}
+              onClick={handleCourseList}
               variant="outlined"
               color="inherit"
               size="small"

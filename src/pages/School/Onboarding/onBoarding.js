@@ -114,15 +114,17 @@ export default function OnBoarding() {
       handleNext();
     }
 
-    if (activeStep === 3 && schoolClassDivisions?.length > 0) {
-      const schoolCrud = {
-        state: {
-          school_divisions: schoolClassDivisions,
-        },
-        dispatch,
-      };
-      dispatch(createSchoolDivision(schoolCrud));
-      handleNext()
+    if (activeStep === 3) {
+      if (schoolClassDivisions?.length > 0) {
+        const schoolCrud = {
+          state: {
+            school_divisions: schoolClassDivisions,
+          },
+          dispatch,
+        };
+        dispatch(createSchoolDivision(schoolCrud));
+      }
+      handleNext();
     }
   };
 
@@ -286,7 +288,7 @@ export default function OnBoarding() {
                       (activeStep === 0 && !selectedLabModel?.id) ||
                       (activeStep === 1 && !selectedSession?.id) ||
                       (activeStep === 2 && selectedClasses?.length <= 0) ||
-                      (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
+                      // (activeStep === 3 && schoolClassDivisions?.length <= 0) ||
                       activeStep === 4
                     }
                   >
