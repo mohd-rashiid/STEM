@@ -137,7 +137,7 @@ export default function OnBoardingContent({ onBoardingData }) {
           division.school_class === newDivision.school_class && division.title === newDivision.title
       );
 
-      if (!titleExists) {
+      if (!titleExists && newDivision?.title?.length >= 1) {
         setSchoolClassDivisions((divisions) => [...divisions, newDivision]);
       } else {
         // Handle case where title already exists (e.g., show an error message)
