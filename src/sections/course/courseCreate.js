@@ -319,7 +319,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
       </Stack>
       <Stack spacing={1.5}>
         <FileUploadCustom
-          uploadUrl="/stemxpert"
+          uploadUrl="stemxpert"
           setImagesPreview={setCourseImagePreview}
           imagesPreview={courseImagePreview}
           title="Upload Image"
