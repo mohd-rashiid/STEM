@@ -87,7 +87,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   useEffect(() => {
     if (isUpdate?._id) {
       setFlagImagePreview(
-        [{ public_id: isUpdate.flag_image?.public_id, url: isUpdate.flag_image?.url }] || []
+        [{ public_id: isUpdate.flag_image?.public_id && isUpdate.flag_image?.public_id !== undefined && isUpdate.flag_image?.public_id , url: isUpdate.flag_image?.url && isUpdate.flag_image?.url !== undefined && isUpdate.flag_image?.url }] || []
       );
     }
   }, [isUpdate?._id, isUpdate.flag_image?.public_id, isUpdate.flag_image?.url]);
@@ -234,7 +234,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
               <Stack spacing={2} direction="row">
                 <FileUploadCustom
-                  uploadUrl="/stemxpert"
+                  uploadUrl="stemxpert"
                   setImagesPreview={setFlagImagePreview}
                   imagesPreview={flagImagePreview}
                   title="Upload Image"

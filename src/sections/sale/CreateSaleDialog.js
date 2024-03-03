@@ -326,7 +326,7 @@ export default function CreateSaleDialog({ open, setOpen }) {
               </Stack>
               <Stack spacing={2} direction="row">
                 <FileUploadCustom
-                  uploadUrl="/stemxpert"
+                  uploadUrl="stemxpert"
                   setImagesPreview={setImagesPreview}
                   imagesPreview={imagesPreview}
                   title="Upload Image"

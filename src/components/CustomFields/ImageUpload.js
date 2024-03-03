@@ -22,7 +22,7 @@ export const FileUploadCustom = ({
   theme,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/file/admin/upload`;
+  const uploadBaseUrl = `/file/admin/upload/${uploadUrl}`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = 2;
 
