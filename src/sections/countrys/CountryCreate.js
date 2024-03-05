@@ -46,6 +46,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
     error: state.country.error,
   }));
+  const isUpdateData = !!isUpdate?._id
   const [flagImagePreview, setFlagImagePreview] = useState([]);
   console.log(flagImagePreview);
   const initial = {
@@ -124,7 +125,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
     if (type === 'remove') {
       const newImage = flagImagePreview?.filter((i) => i?.public_id !== newImageId);
-      console.log(newImage);
       if (newImageId) {
         const credential = {
           state: {
@@ -284,6 +284,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
                   // isLogo={true}
                   imageSize={4}
                   onChangeUpdate={updateProductWhenImageChange}
+                  isUpdate={isUpdateData}
                 />
               </Stack>
               <DialogActions sx={{ mt: 2 }}>

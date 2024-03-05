@@ -403,7 +403,7 @@ export default function SaleListView() {
             setPage={table?.setPage}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
-            dateFilter={{ state: sortDate, setSate: setSortDate }}
+            dateFilter={{ state: sortDate, setState: setSortDate }}
             // add other filters dropdown
           />
           {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (

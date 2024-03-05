@@ -46,6 +46,8 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     labModelList: state.labModel.labModel,
   }));
 
+  const isUpdateData = !!isUpdate?._id
+
   console.log(role);
   const handleClose = () => {
     setOpen(false);
@@ -141,6 +143,31 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
       value: isUpdate?.lab_model?._id,
     });
   }, [defaultClass, isUpdate]);
+
+  const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
+    if (type === 'remove') {
+      const newImage = courseImagePreview?.filter((i) => i?.public_id !== newImageId);
+      if (newImageId) {
+        const credential = {
+          state: {
+            ...isUpdate,
+            images: newImage
+          },
+          CourseId: isUpdate?._id,
+          dispatch,
+        };
+        dispatch(updateCourseDetails(credential));
+      }
+    }
+    // if (type === "add") {
+    //   const newImage = [...imagesPreview, newImageObj]
+    //   if (newImageId && newImage) {
+    //     dispatch(
+    //       updateCountryDetails({ ...productDetails, images: newImage }, params.id)
+    //     )
+    //   }
+    // }
+  };
 
   const onSubmit = handleSubmit(async (data) => {
     const createCredentials = {
@@ -326,6 +353,8 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
           isMultiple
           // isLogo={true}
           imageSize={4}
+          onChangeUpdate={updateProductWhenImageChange}
+          isUpdate={isUpdateData}
         />
       </Stack>
 
