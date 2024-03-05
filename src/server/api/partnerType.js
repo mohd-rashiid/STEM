@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const createPartnerType = createAsyncThunk(
   'partnerType/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, identifier }) => {
     try {
       const URL = `/partner-type/admin/new`;
       const response = await post(URL, state);
@@ -18,7 +18,7 @@ export const createPartnerType = createAsyncThunk(
             page: 1,
             search: '',
             dispatch,
-            limit: 10,
+            limit: sessionStorage.getItem(`rowsPerPage_${identifier}`),
           })
         );
         return response;

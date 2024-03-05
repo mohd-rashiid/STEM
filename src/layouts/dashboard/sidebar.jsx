@@ -245,7 +245,7 @@ export function useNavData() {
                       icon: <PeopleIcon />,
                     },
                     {
-                      title: 'Income',
+                      title: 'Partner Income',
                       path: paths.dashboard.partner_commission,
                       icon: <ChecklistRtlIcon />,
                     },

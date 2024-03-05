@@ -469,7 +469,7 @@ const partnerRoutes = [
   },
   { path: 'partner/:id', element: <PartnerProfileView /> },
   {
-    path: 'partner-commission',
+    path: 'partner-income',
     element: <PartnerCommissionListView />,
   },
 

@@ -43,10 +43,11 @@ import { createPartner, getAllPartner } from 'src/server/api/partner';
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
+  identifier:PropTypes.any
 };
 const steps = ['Partner ', 'Profile ', 'Address '];
 
-export default function CreatePartnerDialog({ open, setOpen }) {
+export default function CreatePartnerDialog({ open, setOpen, identifier }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
@@ -179,6 +180,7 @@ export default function CreatePartnerDialog({ open, setOpen }) {
       dispatch,
       handleClose,
       handleClear,
+      identifier
     };
 
     console.log(credentials.state);

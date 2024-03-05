@@ -27,7 +27,7 @@ export const registerPartner = createAsyncThunk(
 
 export const createPartner = createAsyncThunk(
   'partner/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, identifier }) => {
     try {
       const URL = `/partner/admin/new`;
       const response = await post(URL, state);
@@ -40,7 +40,7 @@ export const createPartner = createAsyncThunk(
             page: 1,
             search: '',
             dispatch,
-            limit: 10,
+            limit: sessionStorage.getItem(`rowsPerPage_${identifier}`),
             sort: '',
           })
         );

@@ -20,9 +20,10 @@ export const FileUploadCustom = ({
   imagesPreview,
   isMultiple,
   theme,
+  onChangeUpdate
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/file/admin/upload/${uploadUrl}`;
+  const uploadBaseUrl = `/file/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = 2;
 
@@ -104,7 +105,7 @@ export const FileUploadCustom = ({
       const res = await post(deleteDefaultUrl, {
         public_id: id,
       });
-      if (res?.result === 'ok' || res?.result === 'not found') {
+      if (res?.result === 'ok' || res?.result === 'not found' || res?.message === 'File deleted successfully') {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
         dispatch(activeSnack({ type: 'success', message: 'Image removed' }));
       } else {
@@ -114,6 +115,9 @@ export const FileUploadCustom = ({
         status: false,
         id,
       });
+      if (onChangeUpdate) {
+        onChangeUpdate(id, "remove")
+      }
     } catch (error) {
       setDeleteLoad({
         status: false,
@@ -233,6 +237,7 @@ FileUploadCustom.propTypes = {
   setImagesPreview: PropTypes.func,
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
+  onChangeUpdate:PropTypes.any
 };
 
 FileUploadCustom.defaultProps = {
