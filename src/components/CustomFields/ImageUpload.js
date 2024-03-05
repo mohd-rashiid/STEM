@@ -20,7 +20,8 @@ export const FileUploadCustom = ({
   imagesPreview,
   isMultiple,
   theme,
-  onChangeUpdate
+  onChangeUpdate,
+  isUpdate
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -115,7 +116,7 @@ export const FileUploadCustom = ({
         status: false,
         id,
       });
-      if (onChangeUpdate) {
+      if (isUpdate && onChangeUpdate) {
         onChangeUpdate(id, "remove")
       }
     } catch (error) {
@@ -237,7 +238,8 @@ FileUploadCustom.propTypes = {
   setImagesPreview: PropTypes.func,
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
-  onChangeUpdate:PropTypes.any
+  onChangeUpdate:PropTypes.any,
+  isUpdate:PropTypes.any
 };
 
 FileUploadCustom.defaultProps = {

@@ -33,7 +33,7 @@ export default function AdminCheckInWidgets({
     balanceChartData: state.dashboard.balanceChart,
     dashboardData: state.dashboard.dashboardData,
   }));
-  // console.log(balanceChartData);
+  console.log(incrementBalance);
   // const smUp = useResponsive('up', 'sm');
 
   // const {
@@ -75,6 +75,8 @@ export default function AdminCheckInWidgets({
 
   const percentageIncrement = dashboardData?.percentageIncrement;
 
+  console.log(percentageIncrement);
+
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <Card {...other} sx={{ width: '100%' }}>
@@ -101,25 +103,19 @@ export default function AdminCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Courses
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalCourse}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalCourse}</Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   School
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalSchool}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalSchool}</Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Products
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalProduct}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalProduct}</Typography>
               </Grid>
             </Stack>
           </Stack>
@@ -137,9 +133,7 @@ export default function AdminCheckInWidgets({
           >
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
-                <Typography sx={{ fontSize: '12px', fontWeight: '600', }}>
-                  Progress
-                </Typography>
+                <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>Progress</Typography>
                 <Typography
                   sx={{
                     mb: 0.5,
@@ -192,10 +186,15 @@ export default function AdminCheckInWidgets({
                     <TrendingDownIcon sx={{ width: '13px', height: '13px', color: 'red' }} />
                   )}
                 </div>
-                <span style={{ fontWeight: '700' }}>
-                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}
-                  %&nbsp;&nbsp;
-                </span>{' '}
+                {percentageIncrement === null && (
+                  <span style={{ fontWeight: '700' }}>0 %&nbsp;&nbsp;</span>
+                )}
+                {percentageIncrement !== null && (
+                  <span style={{ fontWeight: '700' }}>
+                    {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}
+                    %&nbsp;&nbsp;
+                  </span>
+                )}
                 than last month
               </Typography>
             </Stack>

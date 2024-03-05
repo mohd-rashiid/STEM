@@ -89,7 +89,7 @@ export default function PartnerPage() {
   const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(5);
   const total = partnersList?.total;
 
   const TABLE_HEAD = [

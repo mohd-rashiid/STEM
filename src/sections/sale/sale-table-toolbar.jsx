@@ -43,7 +43,7 @@ export default function SalesTableToolbar({
     partnersList: state.partner.partner,
     countryList: state.country.country,
   }));
-  const { state, setSate } = dateFilter;
+  const { state, setState } = dateFilter;
 
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
@@ -155,6 +155,16 @@ export default function SalesTableToolbar({
     }
   }, [currentPartnerType,role, dispatch, partnerSearchText]);
 
+    // const handleDate = (value) => {
+  //   if (value?.length > 10) {
+  //     setState({ ...state, to: '' });
+  //   } else {
+  //     setState({ ...state, to: value });
+  //   }
+  // };
+
+  // console.log(state);
+
   return (
     <>
       <Stack
@@ -181,7 +191,7 @@ export default function SalesTableToolbar({
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
             onChange={(e) =>
-              setSate({
+              setState({
                 ...state,
                 from: e.target.value,
               })
@@ -198,7 +208,7 @@ export default function SalesTableToolbar({
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
             onChange={(e) =>
-              setSate({
+              setState({
                 ...state,
                 to: e.target.value,
               })
