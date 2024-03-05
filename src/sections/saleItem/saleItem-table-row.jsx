@@ -12,9 +12,11 @@ import TableCell from '@mui/material/TableCell';
 import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { Avatar, IconButton, CircularProgress } from '@mui/material';
+import { IconButton, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
+
+import noImage from 'src/assets/other/noImage.png';
 
 
 // ----------------------------------------------------------------------
@@ -60,7 +62,19 @@ export default function SaleItemTableRow({
       ) : (
         <TableRow hover selected={selected}>
           <TableCell>
-            <Avatar src={images[0]?.url} />
+          {images.length > 0 && images[0]?.url.length > 0 ? (
+            <img
+              src={images[0]?.url}
+              alt="Course"
+              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+            />
+          ) : (
+            <img
+              src={noImage}
+              alt="Default "
+              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+            />
+          )}
           </TableCell>
 
           <TableCell>

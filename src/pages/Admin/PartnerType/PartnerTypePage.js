@@ -183,6 +183,7 @@ export default function PartnerType() {
           open={openCreatePartnerTypeDialog}
           isUpdate={openPartnerTypeId}
           setOpenPartnerTypeId={setOpenPartnerTypeId}
+          identifier={identifier}
         />
       )}
 

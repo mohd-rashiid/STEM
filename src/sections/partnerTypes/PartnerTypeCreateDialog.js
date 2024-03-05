@@ -36,9 +36,10 @@ CreatePartnerTypeDialog.propTypes = {
   setOpen: PropTypes.func,
   setOpenPartnerTypeId: PropTypes.func,
   isUpdate: PropTypes.object,
+  identifier:PropTypes.any
 };
 
-export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId }) {
+export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId, identifier }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   console.log(isUpdate);
@@ -193,6 +194,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       dispatch,
       handleClose,
       handleClear,
+      identifier
     };
 
     if (isUpdate?._id) {

@@ -31,7 +31,7 @@ import PartnerDashboardContent from 'src/sections/app/partner';
 export default function DashboardPartnerApp() {
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
-  const [selectedYear, setSelectedYear] = useState('2023');
+  const [selectedYear, setSelectedYear] = useState('2024');
   const { role } = useGetRoles();
 
   const { dashLoading } = useSelector((state) => ({

@@ -401,7 +401,7 @@ export default function PartneredSchools() {
                   {(tableData || []).map((row, index) => (
                     <PartnerSchoolTableRow
                       page={table.page + 1}
-                      rowsPerPage={table.rowsPerPage}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       index={index}
                       handleEditClick={handleEditClick}
                       key={row.id}

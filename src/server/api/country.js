@@ -67,7 +67,9 @@ export const updateCountryDetails = createAsyncThunk(
 
       const response = await put(URL, state);
       if (response) {
-        handleClose();
+        if (handleClose){
+          handleClose();
+        }
         dispatch(activeSnack({ type: 'success', message: 'country updated Successfully' }));
         return response;
       }

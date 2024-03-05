@@ -47,6 +47,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     error: state.country.error,
   }));
   const [flagImagePreview, setFlagImagePreview] = useState([]);
+  console.log(flagImagePreview);
   const initial = {
     country_code: '',
     currency: '',
@@ -87,9 +88,14 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   useEffect(() => {
     if (isUpdate?._id) {
       setFlagImagePreview(
-        [{ public_id: isUpdate.flag_image?.public_id && isUpdate.flag_image?.public_id !== undefined && isUpdate.flag_image?.public_id , url: isUpdate.flag_image?.url && isUpdate.flag_image?.url !== undefined && isUpdate.flag_image?.url }] || []
+        [
+          {
+            public_id: isUpdate.flag_image?.public_id,
+            url: isUpdate.flag_image?.url,
+          },
+        ] || []
       );
-    }
+    } 
   }, [isUpdate?._id, isUpdate.flag_image?.public_id, isUpdate.flag_image?.url]);
   console.log(isUpdate?._id);
   const handleClear = () => {
@@ -114,6 +120,38 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
   }, [reset, isUpdate]);
 
   console.log(isUpdate);
+
+  const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
+    if (type === 'remove') {
+      const newImage = flagImagePreview?.filter((i) => i?.public_id !== newImageId);
+      console.log(newImage);
+      if (newImageId) {
+        const credential = {
+          state: {
+            ...isUpdate,
+            flag_image: newImage,
+          },
+          countryId: isUpdate?._id,
+          dispatch,
+        };
+        dispatch(updateCountryDetails(credential));
+      }
+    }
+    // if (type === "add") {
+    //   const newImage = [...imagesPreview, newImageObj]
+    //   if (newImageId && newImage) {
+    //     dispatch(
+    //       updateCountryDetails({ ...productDetails, images: newImage }, params.id)
+    //     )
+    //   }
+    // }
+  };
+
+  useEffect(()=>{
+    if (flagImagePreview[0] && flagImagePreview[0]?.public_id === undefined && flagImagePreview[0]?.url === undefined) {
+      setFlagImagePreview([])
+    }
+  },[flagImagePreview])
 
   const onSubmit = async (formData, e) => {
     console.log(formData);
@@ -241,6 +279,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
                   isMultiple
                   // isLogo={true}
                   imageSize={4}
+                  onChangeUpdate={updateProductWhenImageChange}
                 />
               </Stack>
               <DialogActions sx={{ mt: 2 }}>

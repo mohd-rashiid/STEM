@@ -10,6 +10,7 @@ import { Box, Card, Grid, Button } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+// import noImage from 'src/assets/other/noImage.png';
 import noImage from 'src/assets/other/noImage.png';
 import { getAllCourses } from 'src/server/api/courses';
 
@@ -121,7 +122,7 @@ export default function AllCourseShare({
                             objectFit: 'contain',
                           }}
                           src={noImage} // Replace with the path to your default image
-                          alt="default img"
+                          alt="default"
                         />
                       )}
                     </Grid>

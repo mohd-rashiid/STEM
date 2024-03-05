@@ -312,7 +312,7 @@ export default function PartnerPage() {
     <>
       <MetaHelmet title="Partners" />
       {openCreatePartnerDialog && (
-        <CreatePartnerDialog setOpen={setOpenCreatePartnerDialog} open={openCreatePartnerDialog} />
+        <CreatePartnerDialog setOpen={setOpenCreatePartnerDialog} open={openCreatePartnerDialog} identifier={identifier} />
       )}
 
       <DeleteConfirmDialog
