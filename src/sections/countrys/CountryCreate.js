@@ -95,7 +95,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
           },
         ] || []
       );
-    } 
+    }
   }, [isUpdate?._id, isUpdate.flag_image?.public_id, isUpdate.flag_image?.url]);
   console.log(isUpdate?._id);
   const handleClear = () => {
@@ -129,7 +129,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
         const credential = {
           state: {
             ...isUpdate,
-            flag_image: newImage,
+            flag_image: newImage?.length > 0 ? newImage : {},
           },
           countryId: isUpdate?._id,
           dispatch,
@@ -147,11 +147,15 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     // }
   };
 
-  useEffect(()=>{
-    if (flagImagePreview[0] && flagImagePreview[0]?.public_id === undefined && flagImagePreview[0]?.url === undefined) {
-      setFlagImagePreview([])
+  useEffect(() => {
+    if (
+      ((flagImagePreview[0] && flagImagePreview[0]?.public_id === undefined) ||
+        flagImagePreview[0]?.public_id === '') &&
+      (flagImagePreview[0]?.url === undefined || flagImagePreview[0]?.url === '')
+    ) {
+      setFlagImagePreview([]);
     }
-  },[flagImagePreview])
+  }, [flagImagePreview]);
 
   const onSubmit = async (formData, e) => {
     console.log(formData);
@@ -162,7 +166,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     //   handleClose,
     // };
     const credentialsCreate = {
-      state: { ...formData, flag_image: flagImagePreview[0] },
+      state: { ...formData, flag_image: flagImagePreview[0] || {} },
       dispatch,
       handleClose,
       handleClear,
@@ -173,7 +177,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
       const credentialsUpdate = {
         state: {
           ...formData,
-          flag_image: flagImagePreview[0],
+          flag_image: flagImagePreview[0] ?? {},
         },
         countryId: isUpdate?._id,
         dispatch,
