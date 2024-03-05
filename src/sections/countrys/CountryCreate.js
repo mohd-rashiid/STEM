@@ -129,7 +129,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
         const credential = {
           state: {
             ...isUpdate,
-            flag_image: newImage,
+            flag_image: newImage?.length > 0 ? newImage : {},
           },
           countryId: isUpdate?._id,
           dispatch,
@@ -166,7 +166,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
     //   handleClose,
     // };
     const credentialsCreate = {
-      state: { ...formData, flag_image: flagImagePreview[0] },
+      state: { ...formData, flag_image: flagImagePreview[0] || {} },
       dispatch,
       handleClose,
       handleClear,
@@ -177,7 +177,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
       const credentialsUpdate = {
         state: {
           ...formData,
-          flag_image: flagImagePreview[0],
+          flag_image: flagImagePreview[0] ?? {},
         },
         countryId: isUpdate?._id,
         dispatch,
