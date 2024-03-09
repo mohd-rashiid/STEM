@@ -35,6 +35,22 @@ export default function AcademyContentView({ minimal }) {
   const [activeTab, setActiveTab] = useState('video');
 
   useEffect(() => {
+    if (contentDetails?.video_url) {
+      setActiveTab('video');
+    }
+    if (!contentDetails?.video_url && contentDetails?.pdf_url) {
+      setActiveTab('document');
+    }
+    if (
+      !contentDetails?.video_url &&
+      !contentDetails?.pdf_url &&
+      contentDetails?.training_pdf_url
+    ) {
+      setActiveTab('document');
+    }
+  }, [contentDetails?.pdf_url, contentDetails?.training_pdf_url, contentDetails?.video_url]);
+
+  useEffect(() => {
     const credentials = {
       contentId: params?.id,
       dispatch,
@@ -57,17 +73,17 @@ export default function AcademyContentView({ minimal }) {
 
   const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
-  const TABS = [
-    { value: contentDetails?.video_url && 'video', label: contentDetails?.video_url && 'Video' },
-    {
-      value: contentDetails?.pdf_url && 'document',
-      label: contentDetails?.pdf_url && 'Document',
-    },
-    {
-      value: contentDetails?.training_pdf_url && 'training',
-      label: contentDetails?.training_pdf_url && 'Training Material',
-    },
-  ];
+  const TABS = [];
+
+  if (contentDetails?.video_url) {
+    TABS.push({ value: 'video', label: 'Video' });
+  }
+  if (contentDetails?.pdf_url) {
+    TABS.push({ value: 'document', label: 'Document' });
+  }
+  if (contentDetails?.training_pdf_url) {
+    TABS.push({ value: 'training', label: 'Training Material' });
+  }
 
   // const handleCompletedContent = () => {
   //   const credentials = {
