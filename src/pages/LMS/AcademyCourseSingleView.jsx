@@ -7,7 +7,7 @@ import { Box, Container, CardMedia, Typography } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
-import {  getPublicCourseDetails } from 'src/server/api/courses';
+import { getPublicCourseDetails } from 'src/server/api/courses';
 import { getAcademyContentsByCourse } from 'src/server/api/content';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -20,8 +20,7 @@ import ContentList from 'src/sections/lms/courses/contentList';
 export default function AcademyCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
-  const isWeb = useResponsive('up', 'sm')
-
+  const isWeb = useResponsive('up', 'sm');
 
   const { contents, loading, courseDetails } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
@@ -48,11 +47,11 @@ export default function AcademyCourseSingleView({ minimal }) {
     dispatch(getPublicCourseDetails(credentials));
   }, [dispatch, params?.id]);
 
-
-
   return (
     <>
-      {loading ? <DashboardLoading /> :
+      {loading ? (
+        <DashboardLoading />
+      ) : (
         <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
           {/* {!minimal && (
           <CustomBreadcrumbs
@@ -96,18 +95,26 @@ export default function AcademyCourseSingleView({ minimal }) {
 
               <CardMedia
                 component="img"
-                src={courseDetails?.course?.images[0]?.url || "/assets/images/lms/academy_bg.png"}
-
+                src={
+                  (courseDetails &&
+                    courseDetails?.images?.length > 0 &&
+                    courseDetails?.images[0]?.url) ||
+                  '/assets/images/lms/academy_bg.png'
+                }
                 sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
               />
             </Box>
           ) : (
             <Box mt="14px">
               <Box>
-
                 <CardMedia
                   component="img"
-                  src={courseDetails?.course?.images[0]?.url || "/assets/images/lms/academy_bg.png"}
+                  src={
+                    (courseDetails &&
+                      courseDetails?.images?.length > 0 &&
+                      courseDetails?.images[0]?.url) ||
+                    '/assets/images/lms/academy_bg.png'
+                  }
                   sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
                 />
               </Box>
@@ -128,7 +135,8 @@ export default function AcademyCourseSingleView({ minimal }) {
             </Box>
           )}
           <ContentList isStudent sessionData={contents} schoolCourseData={courseDetails} />
-        </Container >}
+        </Container>
+      )}
     </>
   );
 }

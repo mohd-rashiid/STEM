@@ -201,7 +201,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   });
 
   const optionClass = [
-    { label: 'All', value: '' },
     ...(classList?.classes || []).map((results) => ({
       label: results?.title,
       value: results?._id,
@@ -228,7 +227,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   }, [dispatch, schoolSearchText]);
 
   const optionLabModel = [
-    { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
       label: results?.title,
       value: results?._id,
@@ -288,6 +286,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
               {...params}
               label="Class"
               name="class"
+              required
               onChange={handleTextFieldChangeClass}
               inputProps={{
                 ...params.inputProps,
@@ -325,6 +324,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
               {...params}
               label="Lab Model"
               name="lab_model"
+              required
               onChange={handleTextFieldChange}
               inputProps={{
                 ...params.inputProps,
