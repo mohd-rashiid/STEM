@@ -96,7 +96,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent }) => {
                         display="flex"
                         flexDirection="column"
                       >
-                        {item?.course?.title}
+                        {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
                           {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}

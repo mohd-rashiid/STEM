@@ -74,7 +74,7 @@ export default function ContentTableRow({
     const UpdateCredentials = {
       state: {
         ...row,
-        course: row?.course?._id,
+        course: row?.course?._id || row?.course,
         is_locked: value,
       },
       ContentId: row?._id,
@@ -145,7 +145,7 @@ export default function ContentTableRow({
               <Box>
                 {video_url && (
                   <Tooltip title="Video available">
-                    <a href={video_url} target="_blank" rel="noreferrer">
+                    <a href={`https://www.youtube.com/watch?v=${video_url}`} target="_blank" rel="noreferrer">
                       <PlayCircleRoundedIcon
                         sx={{ cursor: 'pointer' }}
                         fontSize="medium"

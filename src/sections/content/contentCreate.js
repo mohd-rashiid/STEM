@@ -227,7 +227,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       </Stack>
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
         <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
-        <RHFTextField name="video_url" label="Video Url" type="text" placeholder="Video Url" />
+        <RHFTextField name="video_url" label="Video Id" type="text" placeholder="Video Url" />
       </Stack>
 
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
