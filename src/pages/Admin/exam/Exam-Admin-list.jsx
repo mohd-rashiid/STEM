@@ -298,7 +298,7 @@ export default function Exams() {
             <Tabs
               md={6}
               value={sort}
-              onChange={(e, newValue) => setSort(newValue)}
+              onChange={(e, newValue) => {setSort(newValue);setType('')}}
               sx={{
                 px: 2.5,
                 mb: 1,
@@ -318,7 +318,7 @@ export default function Exams() {
             <Tabs
               md={6}
               value={type}
-              onChange={(e, newValue) => {setSort(newValue); table.setPage(0)}}
+              onChange={(e, newValue) => {setType(newValue);setSort(""); table.setPage(0)}}
               sx={{
                 px: 2.5,
                 mb: 1,

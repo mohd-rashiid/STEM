@@ -24,6 +24,7 @@ import useResponsive from 'src/hooks/useResponsive';
 import { deleteSchoolClass } from 'src/server/api/schoolClass';
 import { deleteSchoolDivision } from 'src/server/api/schoolDivision';
 
+import LabModelViewDialog from './labModelView';
 import labModel1 from '../../../assets/labModel/img1.png';
 import classIcon from '../../../assets/labModel/file.png';
 import session from '../../../assets/labModel/session.png';
@@ -50,6 +51,9 @@ export default function OnBoardingContent({ onBoardingData }) {
   } = onBoardingData;
 
   const [divisionTitle, setDivisionTitle] = useState('');
+
+  const [labModelViewModal, setLabModelViewModal] = useState(false);
+  const [labModelDetails, setLabModelDetails] = useState({});
 
   const handleChange = (e) => {
     setDivisionTitle(e.target.value);
@@ -226,8 +230,20 @@ export default function OnBoardingContent({ onBoardingData }) {
     },
   });
 
+  const handleLabmodelData = (item) => {
+    setLabModelViewModal(true);
+    setLabModelDetails(item);
+  };
+
   return (
     <>
+      {labModelViewModal && (
+        <LabModelViewDialog
+          setOpen={setLabModelViewModal}
+          open={labModelViewModal}
+          data={labModelDetails}
+        />
+      )}
       {activeStep === 0 && (
         <Box ml={5} mt={5} minHeight="60vh">
           <Typography fontSize={24} fontWeight={700}>
@@ -239,14 +255,26 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Grid container spacing={1} mt={4} mb={isMobile && 15}>
             {labModel?.labModels?.map((item, key) => (
               <Grid key={key} xs="12" sm="6" md="4" lg="3">
-                <Card sx={{ marginRight: '24px', mb: 2 }}>
+                <Card sx={{ marginRight: '24px', mb: 2, minHeight:'200px' }}>
                   <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
                   <CardContent>
                     <Typography fontSize={15} fontWeight={600} component="div">
                       {item?.title}
                     </Typography>
-                    <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
-                      {item?.description?.slice(0, 170)} {item?.description?.length > 170 && '....'}
+                    <Typography
+                      onClick={() => handleLabmodelData(item)}
+                      fontSize={13}
+                      fontWeight={400}
+                      pt={2}
+                      color="text.secondary"
+                      sx={{ textDecoration: 'underline', cursor: 'pointer' }}
+                    >
+                      {item?.description?.slice(0, 150)}{' '}
+                      {item?.description?.length > 150 && (
+                        <Typography variant="caption" color="#2196f3">
+                          ...View More
+                        </Typography>
+                      )}
                     </Typography>
                     <Box display="flex" justifyContent="end" mt={5}>
                       <Button

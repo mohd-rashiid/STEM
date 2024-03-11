@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
 
 import Link from '@mui/material/Link';
 import Alert from '@mui/material/Alert';
@@ -27,6 +27,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const location = useLocation()
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
@@ -60,6 +61,7 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
+      isExam:location?.search.substring(1)
     };
 
     switch (role) {
