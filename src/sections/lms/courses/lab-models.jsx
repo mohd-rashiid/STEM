@@ -2,9 +2,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import { Button } from '@mui/material';
 import Paper from '@mui/material/Paper';
+import { Stack, Button } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -15,10 +19,20 @@ import Carousel, { useCarousel } from 'src/components/carousel';
 
 // ----------------------------------------------------------------------
 
-function LabModels({ title, subheader, list, selectedLabModel, setSelectedLabModel, sx, ...other }) {
+function LabModels({
+  title,
+  subheader,
+  list,
+  selectedLabModel,
+  setSelectedLabModel,
+  sx,
+  ...other
+}) {
   const theme = useTheme();
+  const isWeb = useResponsive('up', 'sm')
   const carousel = useCarousel({
     slidesToShow: 4,
+    arrows: true,
     responsive: [
       {
         breakpoint: theme.breakpoints.values.lg,
@@ -44,21 +58,40 @@ function LabModels({ title, subheader, list, selectedLabModel, setSelectedLabMod
   const modifiedList = [
     {
       title: 'All',
-      _id: 1
+      _id: 1,
     },
-    ...list
-  ]
+    ...list,
+  ];
 
   return (
-    <Box sx={{ py: 2, ...sx }} {...other}>
+    <Box sx={{ py: 2, ...sx }} {...other} position="relative">
+        {!isWeb && (
+      <Stack direction="row" spacing={1} justifyContent="end" mb={2}>
+          <ArrowBackIcon onClick={carousel.onPrev}/>
+          <ArrowForwardIcon onClick={carousel.onNext}/>
+      </Stack>
+      )}
       <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
         {modifiedList?.map((item) => (
-          <LabModelItem onClick={() => setSelectedLabModel({
-            title: item?.title,
-            _id: item?._id
-          })} selectedLabModel={selectedLabModel} key={item._id} item={item} />
+          <LabModelItem
+            onClick={() =>
+              setSelectedLabModel({
+                title: item?.title,
+                _id: item?._id,
+              })
+            }
+            selectedLabModel={selectedLabModel}
+            key={item._id}
+            item={item}
+          />
         ))}
       </Carousel>
+      {isWeb && (
+      <Stack direction="row" justifyContent="end" mr={1} mt={2}>
+          <ArrowBackIosNewIcon onClick={carousel.onPrev} sx={{cursor:'pointer', position:'absolute', top:30, left:-35, fontSize:35}}/>
+          <ArrowForwardIosIcon onClick={carousel.onNext} sx={{cursor:'pointer', position:'absolute', top:30, right:-13, fontSize:35}} />
+      </Stack>
+      )}
     </Box>
   );
 }
@@ -76,7 +109,7 @@ export default React.memo(LabModels);
 // ----------------------------------------------------------------------
 
 function LabModelItem({ item, selectedLabModel, onClick }) {
-  const check = selectedLabModel?._id === item?._id
+  const check = selectedLabModel?._id === item?._id;
   const mobile = useResponsive('down', 'md');
 
   return (
@@ -86,11 +119,21 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
         position: 'relative',
       }}
     >
-      <Button fullWidth variant={check ? 'contained' : "outlined"} size='large' color={check ? 'info' : 'inherit'}
-        sx={{ px: mobile ? 0 : '', fontWeight: 300, height: 65, backgroundColor: check ? colors.stem_blue : colors.white, color: check ? colors.white : colors.stem_blue }}
+      <Button
+        fullWidth
+        variant={check ? 'contained' : 'outlined'}
+        size="large"
+        color={check ? 'info' : 'inherit'}
+        sx={{
+          px: mobile ? 0 : '',
+          fontWeight: 300,
+          height: 65,
+          backgroundColor: check ? colors.stem_blue : colors.white,
+          color: check ? colors.white : colors.stem_blue,
+        }}
         onClick={onClick}
       >
-        <TextMaxLine variant='body2' line={mobile ? 2 : 1}>
+        <TextMaxLine variant="body2" line={mobile ? 2 : 1}>
           {item?.title}
         </TextMaxLine>
       </Button>

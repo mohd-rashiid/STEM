@@ -297,6 +297,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
         />
       </Stack>
       <Stack lg={3}>
+        {isUpdate?._id ? (
+          <RHFTextField name="lab_model" required label="Lab Model" type="text" value={selectedLabModel?.label} />
+        ) : (
         <Autocomplete
           id="support-material-select-demo"
           options={optionLabModel}
@@ -333,6 +336,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
             />
           )}
         />
+        )}
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField

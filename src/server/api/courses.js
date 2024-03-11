@@ -5,12 +5,12 @@ import { activeSnack } from '../store/common';
 
 export const getAllCourses = createAsyncThunk(
   'Courses/list',
-  async ({ page, limit, search, school, sort, dispatch }) => {
+  async ({ page, limit, search, school, sort, labModel, dispatch }) => {
     try {
       const response = await get(
         `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 10}&sort=${
           sort || ''
-        }&school=${school || ''}`
+        }&school=${school || ''}&lab_model=${labModel ?? ''}`
       );
       return response;
     } catch (error) {
@@ -47,6 +47,12 @@ export const createCourse = createAsyncThunk(
       if (response) {
         handleClose();
         handleClear();
+        const credentials = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
+          search: '',
+        };
+        dispatch(getAllCoursesList(credentials));
         dispatch(activeSnack({ type: 'success', message: 'Course created successfully' }));
 
         return response;
@@ -93,7 +99,7 @@ export const updateCourseDetails = createAsyncThunk(
         dispatch(
           getAllCoursesList({
             page: 1,
-            limit: 10,
+            limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
             search: '',
             school: '',
             sort: '',

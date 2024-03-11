@@ -243,14 +243,18 @@ export const updateUserProfile = createAsyncThunk(
 
 export const studentLoginApi = createAsyncThunk(
   'auth/student/login',
-  async ({ state, dispatch, navigate }) => {
+  async ({ state, dispatch, navigate, isExam }) => {
     try {
       const response = await post('student/login', state);
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
         useSetToken(response?.token);
         useSetRole(response?.role);
-        navigate(paths.public.academy_landing, { replace: true });
+        if (isExam === 'isExam') {
+          navigate(paths.auth.exams);
+        } else {
+          navigate(paths.public.academy_landing, { replace: true });
+        }
         return response;
       }
 
