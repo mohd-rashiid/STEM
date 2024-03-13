@@ -30,6 +30,7 @@ import schoolDivisionReducer from './schoolDivision';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
+import certificateTemplateReducer from './certificateTemplate';
 
 export default configureStore({
   reducer: {
@@ -63,5 +64,6 @@ export default configureStore({
     lmsExamCertificate: lmsExamCertificateReducer,
     studentExam: studentExamReducer,
     excel: excelReducer,
+    certificateTemplate:certificateTemplateReducer
   },
 });

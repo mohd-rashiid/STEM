@@ -41,7 +41,7 @@ export default function ExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, exam_type, _id, is_active, is_time_limited } = row;
+  const { title, createdAt, description, exam_type, _id, is_active, is_time_limited, duration } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -153,6 +153,7 @@ export default function ExamTableRow({
         <TableCell>
           <Switch checked={is_time_limited} onChange={handleToggleLimit} />
         </TableCell>
+        <TableCell>{duration ?? '___'}</TableCell>
         {/* <TableCell>
             <Label
               variant="soft"

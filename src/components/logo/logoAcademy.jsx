@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
+import { useParams, useLocation } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -19,6 +20,8 @@ import { useSettingsContext } from '../settings';
 
 const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
+  const location = useLocation();
+  const params = useParams();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
   const logoLight = (
@@ -97,15 +100,40 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
     return logoLight;
   }
 
+  console.log(paths.auth.exams);
+
+  console.log(location.pathname);
+
   return (
     <>
-      {theme === 'dark' ? <Link component={RouterLink} href={paths.public.academy_landing} sx={{ display: 'contents' }}>
-        {logoDark}
-      </Link> : <Link component={RouterLink} href={paths.public.academy_landing} sx={{ display: 'contents' }}>
-        {settings.themeMode === 'light' ? logoLight : logoDark}
-      </Link>}
+      {theme === 'dark' ? (
+        <Link
+          component={RouterLink}
+          href={
+            location?.pathname === `${paths.public.academy_landing}/home` ||
+            location?.pathname === paths.public.course_view(params?.id)
+              ? paths.public.academy_landing
+              : paths.auth.exams
+          }
+          sx={{ display: 'contents' }}
+        >
+          {logoDark}
+        </Link>
+      ) : (
+        <Link
+          component={RouterLink}
+          href={
+            location?.pathname === `${paths.public.academy_landing}/home` ||
+            location?.pathname === paths.public.course_view(params?.id)
+              ? paths.public.academy_landing
+              : paths.auth.exams
+          }
+          sx={{ display: 'contents' }}
+        >
+          {settings.themeMode === 'light' ? logoLight : logoDark}
+        </Link>
+      )}
     </>
-
   );
 });
 

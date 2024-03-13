@@ -1,17 +1,18 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect,useCallback  } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
-import {  Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
+import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCourses } from 'src/server/api/courses';
+import { getAllStudents } from 'src/server/api/student';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -29,18 +30,21 @@ export default function StudentExamTableToolbar({
   setStudentExamStatusLabel,
   setSelectedStudentExam,
   setSelectedStudent,
-  setSelectedCourse
+  setSelectedCourse,
+  studentId,
 
   // dateFilter,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
   const [courseSearchText, setCourseSearchText] = useState('');
+  const [studentSearchText, setStudentSearchText] = useState('');
   // const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { courseList } = useSelector((state) => ({
+  const { courseList, studentsList } = useSelector((state) => ({
     courseList: state.Course.course,
+    studentsList: state.student.students,
   }));
 
   const { role } = useGetRoles();
@@ -52,7 +56,7 @@ export default function StudentExamTableToolbar({
   );
   const { state, setSate } = dateFilter;
 
-  const optionStudent = [
+  const optionCourse = [
     { label: 'All', value: '' },
     ...(courseList?.courses || []).map((results) => ({
       label: results?.title,
@@ -68,6 +72,22 @@ export default function StudentExamTableToolbar({
     setCourseSearchText(event.target.value);
   };
 
+  const optionStudent = [
+    { label: 'All', value: '' },
+    ...(studentsList?.students || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeStudent = (e, newValue) => {
+    setSelectedStudent(newValue || '');
+  };
+
+  const handleTextFieldChangeStudent = (event) => {
+    setStudentSearchText(event.target.value);
+  };
+
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -79,6 +99,16 @@ export default function StudentExamTableToolbar({
     };
     dispatch(getAllCourses(credentials));
   }, [dispatch, courseSearchText]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      limit: 10,
+      search: studentSearchText,
+      dispatch,
+    };
+    dispatch(getAllStudents(credentials));
+  }, [dispatch, studentSearchText]);
 
   const studentExamTypeOptions = [
     { label: 'Pending', value: 'pending' },
@@ -106,11 +136,41 @@ export default function StudentExamTableToolbar({
       >
         {role === 'super_admin' && (
           <>
+            {!studentId && (
+              <Stack lg={3}>
+                <Autocomplete
+                  id="country-select-demo"
+                  sx={{ width: 250 }}
+                  options={optionStudent}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChangeStudent}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Student"
+                      onChange={handleTextFieldChangeStudent}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
+                />
+              </Stack>
+            )}
             <Stack lg={3}>
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: 250 }}
-                options={optionStudent}
+                options={optionCourse}
                 autoHighlight
                 size="small"
                 className="small-select"
@@ -255,4 +315,5 @@ StudentExamTableToolbar.propTypes = {
   setSelectedStudentExam: PropTypes.any,
   dateFilter: PropTypes.object,
   setSelectedStudent: PropTypes.any,
+  studentId: PropTypes.any,
 };

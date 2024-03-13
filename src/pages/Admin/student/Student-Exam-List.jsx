@@ -73,7 +73,7 @@ export default function StudentExamList({ studentId }) {
     studentExams: state.studentExam.studentExams,
   }));
 
-  console.log("exam",studentExams);
+  console.log('exam', studentExams);
 
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
@@ -97,13 +97,12 @@ export default function StudentExamList({ studentId }) {
   const [sort, setSort] = useState('');
 
   const [tableData, setTableData] = useState([]);
-  console.log("tableData",tableData);
+  console.log('tableData', tableData);
   const totalPage = studentExams?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Entrolled at' },
-
     { id: 'Exam', label: 'Exam' },
     { id: 'exam_grade', label: 'Exam Type' },
     { id: 'course', label: 'Course' },
@@ -113,19 +112,19 @@ export default function StudentExamList({ studentId }) {
     { id: 'exam_grade', label: 'Grade' },
     { id: '', label: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
-  console.log(parmsId);
+  const studentLabel = { id: 'student', label: 'Student' };
+  if (!studentId) {
+    TABLE_HEAD.splice(2, 0, studentLabel);
+  }
   const identifier = 'admin-StudentExams';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage || 5,
       date: sortDate,
       sort,
-      student: parmsId || studentId,
+      student: parmsId || studentId || selectedStudent?.value,
       status: studentExamStatus,
       course: selectedCourse?.value,
       dispatch,
@@ -144,6 +143,7 @@ export default function StudentExamList({ studentId }) {
     sort,
     selectedCourse,
     parmsId,
+    selectedStudent?.value,
   ]);
 
   useEffect(() => {
@@ -238,7 +238,7 @@ export default function StudentExamList({ studentId }) {
     <>
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Exams"
+          heading="Student Exams"
           links={[
             {
               name: 'Dashboard',
@@ -246,7 +246,7 @@ export default function StudentExamList({ studentId }) {
             },
 
             {
-              name: 'Exams',
+              name: 'Student Exams',
             },
           ]}
           // action={
@@ -291,6 +291,7 @@ export default function StudentExamList({ studentId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
             setSelectedCourse={setSelectedCourse}
+            studentId={studentId}
             // isSearchAvailable
           />
           {!table?.dense &&
@@ -301,7 +302,7 @@ export default function StudentExamList({ studentId }) {
               <StudentExamFiltersResult
                 filters={[
                   {
-                    title: 'School',
+                    title: 'Student',
                     value: selectedStudent?.label,
                   },
                   {
@@ -395,6 +396,7 @@ export default function StudentExamList({ studentId }) {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      studentId={studentId}
                     />
                   ))}
                 </TableBody>

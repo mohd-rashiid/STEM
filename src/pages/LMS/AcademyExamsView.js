@@ -17,8 +17,8 @@ import {
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { getExamDetails } from 'src/server/api/exam';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getSettingsDetails } from 'src/server/api/settings';
 import { getAllLmsExamContent } from 'src/server/api/lmsExam';
 
 import ExamInputSteppers from 'src/sections/lms/exams/exam-inputs';
@@ -29,19 +29,17 @@ function AcademyExamsView() {
   const mobile = useResponsive('down', 'md');
   const navigate = useNavigate();
 
-  const { exams, loading, studentExamsLoading, settingsDetails } = useSelector((state) => ({
+  const { exams, loading, studentExamsLoading, examDetails } = useSelector((state) => ({
     loading: state.lmsExam.loading,
     exams: state.lmsExam.exams,
     studentExamsLoading: state.studentExam.loading,
-    settingsDetails: state.settings.settingsDetails,
+    examDetails:state.exam.examDetails
   }));
 
-  console.log(settingsDetails);
-  console.log(params);
-
   const currentExam = exams?.examContents?.[0]?.exam;
+  const examDuration = parseInt(examDetails?.duration, 10)
 
-  const timeForOneSetQuestion = 3 * 60 * 1000;
+  const timeForOneSetQuestion = examDuration * 60 * 1000;
   const clearLocalData = () => localStorage.removeItem('t');
 
   const [currentTime, setCurrentTime] = useState(timeForOneSetQuestion);
@@ -176,10 +174,11 @@ function AcademyExamsView() {
 
   useEffect(() => {
     const credentials = {
+      ExamId:params?.exam,
       dispatch,
     };
-    dispatch(getSettingsDetails(credentials));
-  }, [dispatch]);
+    dispatch(getExamDetails(credentials));
+  }, [dispatch, params?.exam]);
 
   const handleBeginExam = () => {
     setStartExam(true);

@@ -88,8 +88,10 @@ export const paths = {
 
     students: `${ROOTS.DASHBOARD}/students`,
     student_view: (id) => `${ROOTS.DASHBOARD}/student/${id}`,
+    student_exams:`${ROOTS.DASHBOARD}/student-exams`,
 
     certificates: `${ROOTS.DASHBOARD}/certificates`,
+    certificate_template: `${ROOTS.DASHBOARD}/certificate-template`,
     student_certificates: `${ROOTS.DASHBOARD}/student-certificates`,
     course_orders: `${ROOTS.DASHBOARD}/course-orders`,
 
