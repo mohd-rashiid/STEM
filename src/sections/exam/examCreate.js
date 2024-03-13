@@ -59,6 +59,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string().required(),
     description: Yup.string(),
+    duration: Yup.number().required(),
   });
 
   const defaultValues = useMemo(() => {
@@ -66,13 +67,15 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       return {
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
+        duration: isUpdate?.duration || '',
       };
     }
     return {
       title: '',
       description: '',
+      duration:''
     };
-  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description]);
+  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.duration]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -114,6 +117,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
         ...data,
         exam_type: type,
         course: selectedCourse,
+        duration:data?.duration.toString()
       },
       dispatch,
       handleClose,
@@ -122,6 +126,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
     const UpdateCredentials = {
       state: {
         ...data,
+        duration:data?.duration.toString(),
         exam_type: type,
         course: selectedCourse || isUpdate?.course?._id,
       },
@@ -231,6 +236,9 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
             ))}
           </Select>
         </FormControl>
+      </Stack>
+      <Stack spacing={1.5}>
+        <RHFTextField name="duration" label="Duration (in minutes)" type="number" required placeholder="Duration" />
       </Stack>
       <Stack
         sx={{

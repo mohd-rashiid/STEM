@@ -104,6 +104,7 @@ export default function Exams() {
     { id: 'exam_type', label: 'Exam Type' },
     { id: 'is_active', label: 'Active' },
     { id: 'is_time_limited', label: 'Time Limited' },
+    { id: 'duration', label: 'Duration' },
     { id: 'description', label: 'Description' },
     { id: '', label: '' },
   ];

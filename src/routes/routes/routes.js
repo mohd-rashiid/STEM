@@ -30,6 +30,9 @@ import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
+import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
+import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
+
 import { SplashScreen } from 'src/components/loading-screen';
 
 const PartnerCommissionAdmin = lazy(
@@ -439,6 +442,14 @@ const adminRoutes = [
   {
     path: 'student-certificates',
     element: <StudentCertificatePage />,
+  },
+  {
+    path: 'certificate-template',
+    element: <CertificateTemplateList />,
+  },
+  {
+    path: 'student-exams',
+    element: <StudentExams />,
   },
 ];
 

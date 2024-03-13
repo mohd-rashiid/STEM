@@ -155,6 +155,10 @@ export function useNavData() {
           icon: <RedeemIcon />,
           info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
         },
+        {
+          title: 'Student Exams', path: paths.dashboard.student_exams, icon: <NoteAltIcon />,
+          info: <Label color="warning">{counts?.totalExamCount}</Label>,
+        },
       ],
     },
 
@@ -165,6 +169,12 @@ export function useNavData() {
           title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon />,
           info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
 
+        },
+        {
+          title: 'Certificate Templates',
+          path: paths.dashboard.certificate_template,
+          icon: <RedeemIcon />,
+          info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
         },
         {
           title: 'Settings',

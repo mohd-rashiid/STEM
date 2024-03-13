@@ -373,6 +373,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
+          disabled={!selectedClass?.value || !selectedLabModel?.value}
           sx={{ color: 'white', marginLeft: 'auto' }}
           color="warning"
         >

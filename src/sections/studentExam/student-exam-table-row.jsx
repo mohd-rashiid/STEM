@@ -40,8 +40,9 @@ export default function StudentExamTableRow({
   index,
   page,
   rowsPerPage,
+  studentId
 }) {
-  const { exam, createdAt, course, completion_percentage, pass_percentage, status, exam_grade, is_certificate_issued, _id } = row;
+  const { exam, createdAt, course, completion_percentage, pass_percentage, status, exam_grade, is_certificate_issued, _id, student } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -93,7 +94,8 @@ export default function StudentExamTableRow({
               }}
             />
           </TableCell>
-
+          
+          {!studentId && <TableCell>{student?.name}</TableCell>}
           <TableCell>{exam?.title}</TableCell>
           <TableCell>{exam?.exam_type}</TableCell>
 
@@ -189,4 +191,5 @@ StudentExamTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  studentId:PropTypes.any
 };

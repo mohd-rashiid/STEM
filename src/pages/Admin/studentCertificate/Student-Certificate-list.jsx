@@ -114,7 +114,7 @@ export default function StudentCertificateList({ studentId }) {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage || 5,
       student: studentId || selectedStudent?.value,
       student_exam: selectedStudentExam?.value || '',
       dispatch,
