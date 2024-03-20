@@ -36,10 +36,15 @@ function AcademyExams() {
 
   const [value, setValue] = useState(params?.state?.examId || '1');
   const [pageCertificate, setPageCertificate] = useState(1);
+  const [pageExam, setPageExam] = useState(1);
+  const [pageStudentExam, setPageStudentExam] = useState(1);
 
-  const certificateTotal = certificates?.total;
-  const examTotal = exams?.total;
-  const studentExamTotal = studentExam?.total;
+  // eslint-disable-next-line no-unsafe-optional-chaining
+  const certificateTotal = Math.ceil(certificates?.total / 12);
+  // eslint-disable-next-line no-unsafe-optional-chaining
+  const examTotal = Math.ceil(exams?.total / 12);
+  // eslint-disable-next-line no-unsafe-optional-chaining
+  const studentExamTotal = Math.ceil(studentExam?.total / 12);
 
   useEffect(() => {
     if (params?.state) {
@@ -52,28 +57,28 @@ function AcademyExams() {
   };
   useEffect(() => {
     const credentialsStudentExam = {
-      page: 1,
+      page: pageStudentExam,
       search: '',
-      limit: studentExamTotal || 10,
+      limit: 12,
       sort: 'pending',
       dispatch,
     };
     if (value === '0') {
       dispatch(getAllStudentExamList(credentialsStudentExam));
     }
-  }, [dispatch, studentExamTotal, value]);
+  }, [dispatch, pageStudentExam, value]);
 
   useEffect(() => {
     const credentials = {
-      page: 1,
+      page: pageExam,
       search: '',
-      limit: examTotal || 10,
+      limit: 12,
       dispatch,
     };
     if (value === '1') {
       dispatch(getAllLmsExam(credentials));
     }
-  }, [dispatch, examTotal, value]);
+  }, [dispatch, pageExam, value]);
 
   useEffect(() => {
     const credentials = {
@@ -89,13 +94,13 @@ function AcademyExams() {
     const credentials = {
       page: pageCertificate,
       search: '',
-      limit: certificateTotal || 9,
+      limit: 12,
       dispatch,
     };
     if (value === '2') {
       dispatch(getAllLmsExamCertificate(credentials));
     }
-  }, [dispatch, pageCertificate, certificateTotal, value]);
+  }, [dispatch, pageCertificate, value]);
 
   const modifiedStudentExam = {
     exams: studentExam?.studentExams,
@@ -120,6 +125,9 @@ function AcademyExams() {
               <RegisteredExamList
                 materialData={modifiedStudentExam}
                 attendedExams={attendedStudentExams}
+                pageExam={pageStudentExam}
+                setPageExam={setPageStudentExam}
+                examTotal={studentExamTotal}
               />
             )}
           </TabPanel>
@@ -128,7 +136,13 @@ function AcademyExams() {
             {loading ? (
               <DashboardLoading />
             ) : (
-              <ExamList materialData={exams} attendedExams={attendedStudentExams} />
+              <ExamList
+                materialData={exams}
+                attendedExams={attendedStudentExams}
+                pageExam={pageExam}
+                setPageExam={setPageExam}
+                examTotal={examTotal}
+              />
             )}
           </TabPanel>
 

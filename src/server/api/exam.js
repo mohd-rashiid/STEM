@@ -72,8 +72,8 @@ export const updateExamDetails = createAsyncThunk(
         }
         dispatch(
           getAllExams({
-            page: 1,
-            limit: 10,
+            page: sessionStorage.getItem('page-exam'),
+            limit: sessionStorage.getItem(`rowsPerPage_admin-exam`),
             sort: '',
             date: '',
             search: '',

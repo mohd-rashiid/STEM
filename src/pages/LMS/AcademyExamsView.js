@@ -33,11 +33,12 @@ function AcademyExamsView() {
     loading: state.lmsExam.loading,
     exams: state.lmsExam.exams,
     studentExamsLoading: state.studentExam.loading,
-    examDetails:state.exam.examDetails
+    examDetails: state.exam.examDetails,
   }));
 
   const currentExam = exams?.examContents?.[0]?.exam;
-  const examDuration = parseInt(examDetails?.duration, 10)
+  const examDuration = parseInt(examDetails?.duration, 10);
+  console.log("examDuration d", examDuration);
 
   const timeForOneSetQuestion = examDuration * 60 * 1000;
   const clearLocalData = () => localStorage.removeItem('t');
@@ -112,13 +113,15 @@ function AcademyExamsView() {
   }, []);
 
   useEffect(() => {
-    if (timeOver) {
-      setCurrentTime(timeForOneSetQuestion);
-      setTimeOver(false);
-      setStartCountDown(false);
-      setTimeout(() => setStartCountDown(true), 100);
+    if (examDuration !== 0) {
+      if (timeOver) {
+        setCurrentTime(timeForOneSetQuestion);
+        setTimeOver(false);
+        setStartCountDown(false);
+        setTimeout(() => setStartCountDown(true), 100);
+      }
     }
-  }, [timeForOneSetQuestion, timeOver]);
+  }, [examDuration, timeForOneSetQuestion, timeOver]);
 
   const renderer = ({ minutes, seconds, completed }) => {
     const isBelowOneMinute = minutes === 0 && seconds < 60;
@@ -174,19 +177,19 @@ function AcademyExamsView() {
 
   useEffect(() => {
     const credentials = {
-      ExamId:params?.exam,
+      ExamId: params?.exam,
       dispatch,
     };
     dispatch(getExamDetails(credentials));
   }, [dispatch, params?.exam]);
 
   const handleBeginExam = () => {
-    setStartExam(true);
-    setStartCountDown(true);
-    setCurrentTime(timeForOneSetQuestion);
-    clearLocalData();
-    localStorage?.setItem('b', true);
-    localStorage?.setItem('s', true);
+      setStartExam(true);
+      setStartCountDown(true);
+      setCurrentTime(timeForOneSetQuestion);
+      clearLocalData();
+      localStorage?.setItem('b', true);
+      localStorage?.setItem('s', true);
   };
 
   const renderContentBeforeExam = (
@@ -233,13 +236,16 @@ function AcademyExamsView() {
             <Typography variant="body2">{currentExam?.description}</Typography>
           </Typography>
           <Box>
-            {startCountDown && (
+            {startCountDown && examDuration !== 0 ? (
               <Countdown
                 date={Date.now() + currentTime}
                 renderer={renderer}
-                onComplete={() => setTimeOver(true)}
+                onComplete={() => examDuration !== 0 && setTimeOver(true)}
                 onTick={handleTick}
               />
+            ) : (
+              // eslint-disable-next-line react/jsx-no-useless-fragment
+              <></>
             )}
           </Box>
         </Stack>

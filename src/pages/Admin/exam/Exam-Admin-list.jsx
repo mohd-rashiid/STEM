@@ -144,6 +144,10 @@ export default function Exams() {
     setTableData(examList?.exams);
   }, [examList]);
 
+  useEffect(()=>{
+    sessionStorage.setItem('page-exam',table.page + 1)
+  },[table.page])
+
   const dataInPage = [];
 
   const canReset = false;
