@@ -4,8 +4,17 @@ import React, { useState } from 'react';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import jsPDF from 'jspdf';
 
-import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
 import CloudDownloadRoundedIcon from '@mui/icons-material/CloudDownloadRounded';
+import {
+  Box,
+  Card,
+  Grid,
+  Stack,
+  Button,
+  Typography,
+  Pagination,
+  paginationClasses,
+} from '@mui/material';
 
 // import { paths } from 'src/routes/routes/paths';
 
@@ -21,7 +30,7 @@ import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 import EmptyContent from 'src/components/empty-content/empty-content';
 
-const CertificateList = ({ materialData }) => {
+const CertificateList = ({ materialData, page, setPage, total }) => {
   const mobile = useResponsive('down', 'md');
 
   const [loading, setLoading] = useState(false);
@@ -138,17 +147,19 @@ const CertificateList = ({ materialData }) => {
           </Grid>
         ))}
       </Grid>
-      {/* <Pagination
-        onChange={(e, value) => setPage(value)}
-        count={totalCertificatePages}
-        defaultValue={page}
-        sx={{
-          mt: 8,
-          [`& .${paginationClasses.ul}`]: {
-            justifyContent: 'center',
-          },
-        }}
-      /> */}
+      {materialData?.total > 0 && (
+        <Pagination
+          onChange={(e, value) => setPage(value)}
+          count={total}
+          defaultValue={page}
+          sx={{
+            mt: 8,
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+          }}
+        />
+      )}
     </>
   );
 };
@@ -157,4 +168,7 @@ export default CertificateList;
 
 CertificateList.propTypes = {
   materialData: PropType.any,
+  page: PropType.any,
+  setPage: PropType.any,
+  total: PropType.any,
 };
