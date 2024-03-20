@@ -59,7 +59,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string().required(),
     description: Yup.string(),
-    duration: Yup.number().required(),
+    duration: Yup.number(),
   });
 
   const defaultValues = useMemo(() => {
@@ -67,13 +67,13 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       return {
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
-        duration: isUpdate?.duration || '',
+        duration: isUpdate?.duration || 0,
       };
     }
     return {
       title: '',
       description: '',
-      duration:''
+      duration: 0,
     };
   }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.duration]);
 
@@ -117,7 +117,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
         ...data,
         exam_type: type,
         course: selectedCourse,
-        duration:data?.duration.toString()
+        duration: data?.duration.toString(),
       },
       dispatch,
       handleClose,
@@ -126,7 +126,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
     const UpdateCredentials = {
       state: {
         ...data,
-        duration:data?.duration.toString(),
+        duration: data?.duration.toString(),
         exam_type: type,
         course: selectedCourse || isUpdate?.course?._id,
       },
@@ -238,7 +238,12 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
         </FormControl>
       </Stack>
       <Stack spacing={1.5}>
-        <RHFTextField name="duration" label="Duration (in minutes)" type="number" required placeholder="Duration" />
+        <RHFTextField
+          name="duration"
+          label="Duration (in minutes)"
+          type="number"
+          placeholder="Duration"
+        />
       </Stack>
       <Stack
         sx={{

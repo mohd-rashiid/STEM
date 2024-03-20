@@ -119,7 +119,8 @@ const ExamList = ({ materialData, attendedExams }) => {
                   color: '#fff',
                   fontWeight: 400,
                   minWidth: 100,
-                  px: 1,
+                  // px: 1,
+                  p:0,
                   mr: 2,
                 }}
                 disabled={handleAttendedExams(item?._id) || item?.examContentCount <= 0}

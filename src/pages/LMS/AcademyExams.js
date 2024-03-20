@@ -67,7 +67,7 @@ function AcademyExams() {
     const credentials = {
       page: 1,
       search: '',
-      limit: examTotal || 10,
+      limit: examTotal || 20,
       dispatch,
     };
     if (value === '1') {

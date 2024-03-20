@@ -119,10 +119,11 @@ export const updateCourseDetails = createAsyncThunk(
 
 export const deleteCourse = createAsyncThunk('course/delete', async ({ CourseId, dispatch }) => {
   try {
-    const response = await del(`/course/admin/${CourseId}/`);
+    // const response = await del(`/course/admin/${CourseId}/`);
+    const response = await del(`/course/admin/delete/${CourseId}/`);
     if (response) {
       dispatch(activeSnack({ type: 'success', message: 'Course deleted Successfully' }));
-      return response?._id;
+      return CourseId;
     }
     return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
   } catch (error) {
