@@ -1,13 +1,18 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import XIcon from '@mui/icons-material/X';
 import Container from '@mui/material/Container';
-import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { getSettingsDetails } from 'src/server/api/settings';
 
 import Logo from 'src/components/logo';
 // import { useDevice } from '../../hooks/useResponsive';
@@ -16,6 +21,16 @@ import Logo from 'src/components/logo';
 const Footer = () => {
   // const location = useLocation();
   // const { isMobile } = useDevice();
+  const dispatch = useDispatch();
+  const { settingsDetails } = useSelector((state) => ({
+    settingsDetails: state.settings.settingsDetails?.settings,
+  }));
+
+  const socialLinks = settingsDetails?.social_links;
+
+  useEffect(() => {
+    dispatch(getSettingsDetails({ dispatch }));
+  }, [dispatch]);
 
   // console.log('data :', scrollValue);
   const mdUp = useResponsive('up', 'md');
@@ -212,10 +227,31 @@ const Footer = () => {
                   justifyContent={mdUp ? 'flex-start' : 'center'}
                   sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}
                 >
-                  {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                  <FacebookIcon sx={{ marginRight: 1 }} />
-                  <TwitterIcon sx={{ marginRight: 1 }} />
-                  <LinkedInIcon sx={{ marginRight: 1 }} />
+                  {socialLinks?.whatsapp && (
+                    <a href={`https://wa.me/${socialLinks?.whatsapp}`}>
+                      <WhatsAppIcon sx={{ marginRight: 1 }} color="action" />
+                    </a>
+                  )}
+                  {socialLinks?.instagram && (
+                    <a href={socialLinks?.instagram}>
+                      <InstagramIcon sx={{ marginRight: 1 }} color="action" />
+                    </a>
+                  )}
+                  {socialLinks?.facebook && (
+                    <a href={socialLinks?.facebook}>
+                      <FacebookIcon sx={{ marginRight: 1 }} color="action" />
+                    </a>
+                  )}
+                  {socialLinks?.x && (
+                    <a href={socialLinks?.x}>
+                      <XIcon sx={{ marginRight: 1 }} color="action" />
+                    </a>
+                  )}
+                  {socialLinks?.linkedIn && (
+                    <a href={socialLinks?.linkedIn}>
+                      <LinkedInIcon sx={{ marginRight: 1 }} color="action" />
+                    </a>
+                  )}
                   {/* <YouTubeIcon /> */}
                 </Box>
               </Grid>
