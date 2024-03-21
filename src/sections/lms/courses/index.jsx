@@ -28,28 +28,28 @@ export default function CourseListView() {
   }));
   const [selectedLabModel, setSelectedLabModel] = useState({
     title: 'All',
-    _id: 1
+    _id: 1,
   });
   const [currentClass, setCurrentClass] = useState(1);
-  const [page, setPage] = useState(1);
+  const [coursePage, setCoursePage] = useState(1);
 
   const handleChange = (event, newValue) => {
-    console.log("data :", newValue)
+    console.log('data :', newValue);
     setCurrentClass(newValue);
   };
 
   const notFound = courseList?.total <= 0;
   useEffect(() => {
     const credentials = {
-      page: 1,
+      page: coursePage,
       limit: 8,
       search: '',
       dispatch,
-      labModel: selectedLabModel?._id !== 1 ? selectedLabModel?._id : "",
-      currentClass: currentClass !== 1 ? currentClass : ""
+      labModel: selectedLabModel?._id !== 1 ? selectedLabModel?._id : '',
+      currentClass: currentClass !== 1 ? currentClass : '',
     };
     dispatch(getAllPublicCourses(credentials));
-  }, [currentClass, dispatch, selectedLabModel?._id]);
+  }, [coursePage, currentClass, dispatch, selectedLabModel?._id]);
 
   useEffect(() => {
     const credentials = {
@@ -67,20 +67,20 @@ export default function CourseListView() {
       limit: 10,
       search: '',
       dispatch,
-      labModel: ""
+      labModel: '',
     };
     dispatch(getAllClasses(credentials));
   }, [dispatch]);
 
-  const classes = classList?.classes || []
+  const classes = classList?.classes || [];
 
   const modifiedClassList = [
     {
-      title: "All",
-      _id: 1
+      title: 'All',
+      _id: 1,
     },
-    ...classes
-  ]
+    ...classes,
+  ];
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
@@ -103,7 +103,16 @@ export default function CourseListView() {
       </Typography>
 
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
-      {loading ? <DashboardLoading /> : <CourseList page={page} setPage={setPage} total={courseList?.total} course={courseList?.courses} />}
+      {loading ? (
+        <DashboardLoading />
+      ) : (
+        <CourseList
+          page={coursePage}
+          setPage={setCoursePage}
+          total={courseList?.total}
+          course={courseList?.courses}
+        />
+      )}
     </Container>
   );
 }

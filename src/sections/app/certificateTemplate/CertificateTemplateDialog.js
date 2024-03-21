@@ -10,6 +10,7 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Dialog,
   Select,
@@ -24,7 +25,10 @@ import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 // components
 
-import { createCertificateTemplate, updateCertificateTemplateDetails } from 'src/server/api/certificateTemplate';
+import {
+  createCertificateTemplate,
+  updateCertificateTemplateDetails,
+} from 'src/server/api/certificateTemplate';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
@@ -69,7 +73,7 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
     return {
       name: '',
       remarks: '',
-      type:''
+      type: '',
     };
   }, [isUpdate?._id, isUpdate?.name, isUpdate?.remarks, isUpdate?.type]);
 
@@ -87,7 +91,7 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
   const handleClear = () => {
     reset(defaultValues);
   };
-  useEffect(()=>{
+  useEffect(() => {
     if (isUpdate?._id) {
       setTemplatePreview(
         [
@@ -97,16 +101,16 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
           },
         ] || []
       );
-      setTemplateType(isUpdate?.type)
+      setTemplateType(isUpdate?.type);
     }
-  },[isUpdate])
-  
+  }, [isUpdate]);
+
   const onSubmit = handleSubmit(async (data) => {
     const CreateCredentials = {
       state: {
         ...data,
         type: templateType,
-        background_image:templatePreview[0]
+        background_image: templatePreview[0],
       },
       dispatch,
       handleClose,
@@ -115,7 +119,7 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
       state: {
         ...data,
         type: templateType,
-        background_image:templatePreview[0]
+        background_image: templatePreview[0],
       },
       templateId: isUpdate?._id,
       dispatch,
@@ -180,23 +184,25 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
           // isUpdate={isUpdateData}
         />
       </Stack>
-      <Stack
-        sx={{
-          marginBottom: '1rem',
-          alignItems: 'center',
-        }}
-      >
-        <LoadingButton
-          type="submit"
-          variant="contained"
-          size="medium"
-          loading={isSubmitting || loading}
-          sx={{ color: 'white', marginLeft: 'auto' }}
-          color="warning"
+      {templatePreview?.length === 0 && (
+        <Stack
+          sx={{
+            marginBottom: '1rem',
+            alignItems: 'center',
+          }}
         >
-          Submit Form
-        </LoadingButton>
-      </Stack>
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            size="medium"
+            loading={isSubmitting || loading}
+            sx={{ color: 'white', marginLeft: 'auto' }}
+            color="warning"
+          >
+            Submit Form
+          </LoadingButton>
+        </Stack>
+      )}
     </Stack>
   );
   return (
@@ -206,15 +212,42 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
+        className="testnew"
+        sx={{ maxWidth: '80%' }}
       >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Template' : 'Create Template'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
-          <FormProvider methods={methods} onSubmit={onSubmit}>
-            {renderCourseForm}
-          </FormProvider>
-        </DialogContent>
+        {templatePreview && templatePreview[0] ? (
+          <DialogContent sx={{ minWidth: '1000px' }}>
+            <FormProvider methods={methods} onSubmit={onSubmit}>
+              <Stack direction="row" spacing={2}>
+                <Stack width="50%">{renderCourseForm}</Stack>
+                <Stack width="50%">
+                  <img src={templatePreview && templatePreview[0]?.url} alt="" />
+                </Stack>
+              </Stack>
+              <Box m={2} display="flex" justifyContent="end">
+                <LoadingButton
+                  type="submit"
+                  variant="contained"
+                  size="medium"
+                  loading={isSubmitting || loading}
+                  sx={{ color: 'white', marginLeft: 'auto' }}
+                  color="warning"
+                >
+                  Submit Form
+                </LoadingButton>
+              </Box>
+            </FormProvider>
+          </DialogContent>
+        ) : (
+          <DialogContent sx={{ minWidth: '450px' }}>
+            <FormProvider methods={methods} onSubmit={onSubmit}>
+              {renderCourseForm}
+            </FormProvider>
+          </DialogContent>
+        )}
       </Dialog>
     </div>
   );

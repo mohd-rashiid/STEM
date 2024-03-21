@@ -23,7 +23,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { fDate } from 'src/utils/format-time';
 
 import { colors } from 'src/theme/colors';
-import backgroundImage from 'src/assets/Dashboard/certificate.png';
+// import backgroundImage from 'src/assets/Dashboard/certificate.png';
 import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
 
 import Image from 'src/components/image';
@@ -47,7 +47,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
     const certificateContent = document.getElementById('certificate-content');
 
     if (certificateContent) {
-      doc.addImage(backgroundImage, 'PNG', 0, 0, 297, 210); // Add background image
+      doc.addImage(item?.certificate_template?.background_image?.url, 'PNG', 0, 0, 297, 210); // Add background image
       doc.setFontSize(14);
       doc.setTextColor('#030303');
       doc.text(item?.certificate_number, 90, 21.3, { align: 'left' });
@@ -62,7 +62,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
       doc.setFontSize(14);
       doc.setTextColor('#030303');
       doc.text(fDate(item?.createdAt), 68, 197.5, { align: 'left' });
-      doc.save(`${item?.student_exam?.exam?.title}certificate.pdf`);
+      doc.save(`${item?.student?.name}-${item?.student_exam?.exam?.title}-certificate.pdf`);
     }
     setLoading(false);
   };
@@ -140,7 +140,10 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
                 {loading ? 'Downloading...' : 'Download'}
               </Button>
               <Stack display="none">
-                <StudentCertificate id="certificate-content" backgroundImage={backgroundImage} />
+                <StudentCertificate
+                  id="certificate-content"
+                  backgroundImage={item?.certificate_template?.background_image?.url}
+                />
               </Stack>
             </Card>
             {/* </Link> */}

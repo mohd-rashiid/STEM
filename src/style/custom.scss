@@ -413,6 +413,9 @@ input {
     max-width: 80% !important;
   }
 }
+.type-div{
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%, 10% 50%);
+}
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;

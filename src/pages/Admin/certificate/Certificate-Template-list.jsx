@@ -1,70 +1,74 @@
 // import { useTheme } from '@emotion/react';
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Card from '@mui/material/Card';
-import Table from '@mui/material/Table';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
+// import Table from '@mui/material/Table';
+// import Stack from '@mui/material/Stack';
+// import Button from '@mui/material/Button';
+// import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
-import TableBody from '@mui/material/TableBody';
-import IconButton from '@mui/material/IconButton';
-import TableContainer from '@mui/material/TableContainer';
+// import TableBody from '@mui/material/TableBody';
+import EditNoteIcon from '@mui/icons-material/EditNote';
+// import IconButton from '@mui/material/IconButton';
+import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
+// import TableContainer from '@mui/material/TableContainer';
+import PeopleAltRoundedIcon from '@mui/icons-material/PeopleAltRounded';
 
-import { useRouter } from 'src/routes/hooks';
+// import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { useBoolean } from 'src/hooks/use-boolean';
+// import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
+
+import { Box, Grid, Typography } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCertificateTemplate } from 'src/server/api/certificateTemplate';
 
-import Iconify from 'src/components/iconify';
-import Scrollbar from 'src/components/scrollbar';
-import { useSnackbar } from 'src/components/snackbar';
-import { ConfirmDialog } from 'src/components/custom-dialog';
+// import Iconify from 'src/components/iconify';
+// import Scrollbar from 'src/components/scrollbar';
+// import { useSnackbar } from 'src/components/snackbar';
+// import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
   // emptyRows,
-  TableNoData,
+  // TableNoData,
   // TableEmptyRows,
-  TableHeadCustom,
-  TableSelectedAction,
-  TablePaginationCustom,
+  // TableHeadCustom,
+  // TableSelectedAction,
+  // TablePaginationCustom,
 } from 'src/components/table';
 
 import CertificateTemplateDialog from 'src/sections/app/certificateTemplate/CertificateTemplateDialog';
 // import CreateExamDialog from 'src/sections/exam/examCreate';
-import CertificateTemplateTableRow from 'src/sections/app/certificateTemplate/certificate-template--table-row';
+// import CertificateTemplateTableRow from 'src/sections/app/certificateTemplate/certificate-template--table-row';
 // import CertificateTemplateTableToolbar from 'src/sections/app/certificateTemplate/certificate-template-table-toolbar';
-import CertificateTemplateFiltersResult from 'src/sections/app/certificateTemplate/certificate-template-filters-result';
+// import CertificateTemplateFiltersResult from 'src/sections/app/certificateTemplate/certificate-template-filters-result';
 
 // ----------------------------------------------------------------------
 
 export default function CertificateTemplateList({ studentId }) {
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   // const theme = useTheme();
   const settings = useSettingsContext();
-  const router = useRouter();
+  // const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
-  const confirm = useBoolean();
+  // const confirm = useBoolean();
 
-  const [selectedStudent, setSelectedStudent] = useState('');
-  const [selectedStudentExam, setSelectedStudentExam] = useState('');
+  // const [selectedStudent, setSelectedStudent] = useState('');
+  // const [selectedStudentExam, setSelectedStudentExam] = useState('');
   const [openCreateTemplateDialog, setOpenCreateTemplateDialog] = useState(false);
   const [templateData, setTemplateData] = useState({});
   // const { role } = useGetRoles();
-  const { loading, certificateTemplates } = useSelector((state) => ({
+  const { certificateTemplates } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
     certificateTemplates: state.certificateTemplate.certificateTemplates,
   }));
-  console.log(certificateTemplates);
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -79,7 +83,7 @@ export default function CertificateTemplateList({ studentId }) {
   //   selectedServices,
   // };
 
-  const [searchText, setSearchText] = useState();
+  // const [searchText, setSearchText] = useState();
   // const [sortDate, setSortDate] = useState({
   //   from: '',
   //   to: '',
@@ -87,17 +91,17 @@ export default function CertificateTemplateList({ studentId }) {
   // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = certificateTemplates?.total;
+  // const totalPage = certificateTemplates?.total;
 
-  const TABLE_HEAD = [
-    { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Date' },
-    { id: 'name', label: 'Name' },
-    { id: 'type', label: 'Type' },
-    { id: 'image', label: 'Background Image' },
-    { id: 'remark', label: 'Remarks' },
-    { id: '', label: '' },
-  ];
+  // const TABLE_HEAD = [
+  //   { id: '', label: 'No.' },
+  //   { id: 'createDate', label: 'Date' },
+  //   { id: 'name', label: 'Name' },
+  //   { id: 'type', label: 'Type' },
+  //   { id: 'image', label: 'Background Image' },
+  //   { id: 'remark', label: 'Remarks' },
+  //   { id: '', label: '' },
+  // ];
   // if (studentId) {
   //   TABLE_HEAD.push({ id: 'download', label: 'download' });
   // }
@@ -114,12 +118,12 @@ export default function CertificateTemplateList({ studentId }) {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
+      search: '',
       limit: storedRowsPerPage || table.rowsPerPage || 5,
       dispatch,
     };
     dispatch(getAllCertificateTemplate(credentials));
-  }, [dispatch, searchText, storedRowsPerPage, table.page, table.rowsPerPage]);
+  }, [dispatch, storedRowsPerPage, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     if (certificateTemplates) {
@@ -127,11 +131,11 @@ export default function CertificateTemplateList({ studentId }) {
     }
   }, [certificateTemplates]);
 
-  const dataInPage = [];
+  // const dataInPage = [];
 
-  const canReset = false;
+  // const canReset = false;
 
-  const notFound = (!tableData?.length && canReset) || !tableData?.length;
+  // const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   // const TABS = [
   //   {
@@ -161,60 +165,80 @@ export default function CertificateTemplateList({ studentId }) {
   //   },
   // ];
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData?.filter((row) => row.id !== id);
-      enqueueSnackbar('Delete success!');
-      setTableData(deleteRow);
-      table.onUpdatePageDeleteRow(dataInPage?.length);
-    },
-    [dataInPage?.length, enqueueSnackbar, table, tableData]
-  );
+  // const handleDeleteRow = useCallback(
+  //   (id) => {
+  //     const deleteRow = tableData?.filter((row) => row.id !== id);
+  //     enqueueSnackbar('Delete success!');
+  //     setTableData(deleteRow);
+  //     table.onUpdatePageDeleteRow(dataInPage?.length);
+  //   },
+  //   [dataInPage?.length, enqueueSnackbar, table, tableData]
+  // );
 
-  const handleDeleteRows = () => {};
+  // const handleDeleteRows = () => {};
 
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
+  // const handleEditRow = useCallback(
+  //   (id) => {
+  //     router.push(paths.dashboard.invoice.edit(id));
+  //   },
+  //   [router]
+  // );
 
-  const handleViewRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.details(id));
-    },
-    [router]
-  );
+  // const handleViewRow = useCallback(
+  //   (id) => {
+  //     router.push(paths.dashboard.invoice.details(id));
+  //   },
+  //   [router]
+  // );
+  // const handleFilters = (Type) => {
+  //   switch (Type) {
+  //     case 'Status':
+  //       break;
+
+  //     case 'Student':
+  //       setSelectedStudent();
+  //       break;
+  //     case 'Student Exam':
+  //       setSelectedStudentExam();
+  //       break;
+
+  //     case 'Search':
+  //       setSearchText();
+  //       break;
+  //     case 'Reset':
+  //       setSelectedStudent();
+  //       setSelectedStudentExam();
+  //       setSearchText();
+  //       break;
+
+  //     default:
+  //       break;
+  //   }
+  // };
   const handleEditClick = (row) => {
     if (row) {
       setTemplateData(row);
     }
     setOpenCreateTemplateDialog(true);
   };
-  const handleFilters = (Type) => {
-    switch (Type) {
-      case 'Status':
-        break;
 
-      case 'Student':
-        setSelectedStudent();
-        break;
-      case 'Student Exam':
-        setSelectedStudentExam();
-        break;
-
-      case 'Search':
-        setSearchText();
-        break;
-      case 'Reset':
-        setSelectedStudent();
-        setSelectedStudentExam();
-        setSearchText();
-        break;
-
+  const handleColor = (type) => {
+    switch (type) {
+      case 'exam':
+        return {
+          color: '#007867',
+          icon: <EditNoteIcon fontSize="medium" sx={{ color: 'white' }} />,
+        };
+      case 'course':
+        return {
+          color: '#E02D69',
+          icon: <SchoolRoundedIcon fontSize="small" sx={{ color: 'white' }} />,
+        };
       default:
-        break;
+        return {
+          color: '#006C9C',
+          icon: <PeopleAltRoundedIcon fontSize="small" sx={{ color: 'white' }} />,
+        };
     }
   };
 
@@ -231,7 +255,7 @@ export default function CertificateTemplateList({ studentId }) {
       <MetaHelmet title="Student Certificate" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Templates"
+          heading="Certificate Templates"
           links={[
             {
               name: 'Dashboard',
@@ -239,50 +263,69 @@ export default function CertificateTemplateList({ studentId }) {
             },
 
             {
-              name: 'Templates',
+              name: 'Certificate Templates',
             },
           ]}
-          action={
-            <Button
-              onClick={() => setOpenCreateTemplateDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Template
-            </Button>
-          }
+          // action={
+          //   <Button
+          //     onClick={() => setOpenCreateTemplateDialog(true)}
+          //     variant="contained"
+          //     startIcon={<Iconify icon="mingcute:add-line" />}
+          //   >
+          //     New Template
+          //   </Button>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
+        <Grid item container spacing={3}>
+          {(tableData || [])?.map((item, key) => (
+            <Grid item md="6" lg="4" sm="6" key={key}>
+              <Card sx={{ p: 2, cursor: 'pointer' }} onClick={() => handleEditClick(item)}>
+                <img src={item?.background_image?.url} alt="" height={250} width="100%" />
+                <Box display="flex" alignItems="center" justifyContent="space-between">
+                  <Typography variant="h4" p={2}>
+                    {item?.name}
+                  </Typography>
+                  <Box
+                    pl={3}
+                    className="type-div"
+                    sx={{ backgroundColor: handleColor(item?.type)?.color }}
+                    height={35}
+                    width={200}
+                    display="flex"
+                    alignItems="center"
+                  >
+                    {handleColor(item?.type)?.icon}
+                    <Typography
+                      variant="caption"
+                      pl="5px"
+                      fontSize={15}
+                      fontWeight="bold"
+                      color="white"
+                      display="flex"
+                      alignItems="center"
+                      textTransform="capitalize"
+                    >
+                      {item?.type}
+                    </Typography>
+                  </Box>
+                </Box>
+                <Typography px={2} sx={{ color: 'gray' }}>
+                  {' '}
+                  Description
+                </Typography>
+                <Typography px={2} pt={1}>
+                  {' '}
+                  {item?.remarks}
+                </Typography>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
 
-        <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs> */}
-          {/* <CertificateTemplateTableToolbar
-            // filters={sort}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            setSelectedStudent={setSelectedStudent}
-            setSelectedStudentExam={setSelectedStudentExam}
-            studentId={studentId}
-            isSearchAvailable
-          /> */}
+        {/* <Card>
           {!table?.dense &&
             (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
               <CertificateTemplateFiltersResult
@@ -356,19 +399,11 @@ export default function CertificateTemplateList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
                 />
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <CertificateTemplateTableRow
-                      // setOpenCreateExamDialog={setOpenCreateExamDialog}
-                      // setOpenExamId={setOpenExamId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
@@ -386,10 +421,6 @@ export default function CertificateTemplateList({ studentId }) {
                     />
                   ))}
                 </TableBody>
-                {/* <TableEmptyRows
-                  height={denseHeight}
-                  emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />  */}
 
                 <TableNoData notFound={notFound} />
               </Table>
@@ -406,10 +437,10 @@ export default function CertificateTemplateList({ studentId }) {
             onChangeDense={table.onChangeDense}
             identifier={identifier}
           />
-        </Card>
+        </Card> */}
       </Container>
 
-      <ConfirmDialog
+      {/* <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
@@ -430,7 +461,7 @@ export default function CertificateTemplateList({ studentId }) {
             Delete
           </Button>
         }
-      />
+      /> */}
     </>
   );
 }
