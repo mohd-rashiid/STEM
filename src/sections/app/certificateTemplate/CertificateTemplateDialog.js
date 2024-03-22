@@ -16,6 +16,7 @@ import {
   Select,
   MenuItem,
   InputLabel,
+  Typography,
   DialogTitle,
   FormControl,
   DialogContent,
@@ -212,18 +213,19 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
-        className="testnew"
-        sx={{ maxWidth: '80%' }}
+        className="testnew template"
+        sx={{ maxWidth: '100%' }}
       >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Template' : 'Create Template'}
         </DialogTitle>
         {templatePreview && templatePreview[0] ? (
-          <DialogContent sx={{ minWidth: '1000px' }}>
+          <DialogContent className="" sx={{ minWidth: '1000px' }}>
             <FormProvider methods={methods} onSubmit={onSubmit}>
               <Stack direction="row" spacing={2}>
                 <Stack width="50%">{renderCourseForm}</Stack>
                 <Stack width="50%">
+                  <Typography textAlign="center">Preview</Typography>
                   <img src={templatePreview && templatePreview[0]?.url} alt="" />
                 </Stack>
               </Stack>
