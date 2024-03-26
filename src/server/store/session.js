@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { createSession, getAllSessions } from '../api/session';
-// import { covertToJSON } from '../../utils/stateToJson';
+import { covertToJSON } from 'src/utils/stateToJson';
+
+import { createSession, updateSession, getAllSessions } from '../api/session';
 
 export const sessionSlice = createSlice({
   name: 'session',
@@ -21,16 +22,14 @@ export const sessionSlice = createSlice({
       state.loading = true;
     },
     [createSession.fulfilled]: (state, action) => {
-      // const jsonState = covertToJSON(state)?.labModel;
-      // const oldLabModels = jsonState?.labModels;
-      // const modifiedLabModelList = {
-      //   ...jsonState,
-      //   labModels: Array.isArray(oldLabModels)
-      //     ? [action.payload, ...oldLabModels]
-      //     : [action.payload],
-      // };
+      const jsonState = covertToJSON(state)?.sessions;
+      const newSessions = jsonState?.sessions;
+      const modifiedSessionList = {
+        ...jsonState,
+        sessions: Array.isArray(newSessions) ? [action.payload, ...newSessions] : [action.payload],
+      };
       state.loading = false;
-      state.sessions = action.payload;
+      state.sessions = modifiedSessionList;
       state.error = {};
     },
     [createSession.rejected]: (state, action) => {
@@ -48,6 +47,26 @@ export const sessionSlice = createSlice({
       state.error = {};
     },
     [getAllSessions.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [updateSession.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateSession.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.sessions;
+      const modifiedSessionList = {
+        ...jsonState,
+        sessions: jsonState?.sessions?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+      state.loading = false;
+      state.sessions = modifiedSessionList;
+      state.error = {};
+    },
+    [updateSession.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
