@@ -272,7 +272,12 @@ export default function OnBoarding() {
             >
               {activeStep !== 0 && (
                 <Stack>
-                  <Button color="inherit" onClick={handleBack} sx={{ mr: 1 }}>
+                  <Button
+                    color="inherit"
+                    onClick={handleBack}
+                    sx={{ mr: 1 }}
+                    disabled={activeStep === 2 && schoolClassList?.schoolClasses?.length > 0}
+                  >
                     <KeyboardArrowLeftIcon fontSize="medium" />
                     Previous
                   </Button>

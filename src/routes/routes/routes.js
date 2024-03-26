@@ -30,6 +30,7 @@ import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
+import ClassList from 'src/pages/Admin/class/Class-list';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
@@ -407,6 +408,10 @@ const adminRoutes = [
   {
     path: 'school',
     element: <SchoolPage />,
+  },
+  {
+    path: 'class',
+    element: <ClassList />,
   },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },

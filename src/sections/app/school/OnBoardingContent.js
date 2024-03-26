@@ -332,7 +332,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                             {item?.count}
                           </Typography>
                           <Typography fontSize={16} fontWeight={400} color="#8A8A8A">
-                            Sessions
+                            {item?.title}
                           </Typography>
                         </Stack>
                       </Box>

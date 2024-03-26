@@ -1,13 +1,16 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, post } from './http';
+import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
-export const createSession = createAsyncThunk('session/create', async ({ state, dispatch }) => {
+export const createSession = createAsyncThunk('session/create', async ({ state, dispatch, handleClose }) => {
   try {
     const URL = `/session/admin/new`;
     const response = await post(URL, state);
     if (response) {
+      if (handleClose) {
+        handleClose()
+      }
       dispatch(activeSnack({ type: 'success', message: 'session created successfully' }));
       return response;
     }
@@ -35,3 +38,21 @@ export const getAllSessions = createAsyncThunk(
     }
   }
 );
+
+export const updateSession = createAsyncThunk('session/update', async ({ state, sessionId, dispatch, handleClose }) => {
+  try {
+    const URL = `/session/admin/${sessionId}`;
+    const response = await put(URL, state);
+    if (response) {
+      if (handleClose) {
+        handleClose()
+      }
+      dispatch(activeSnack({ type: 'success', message: 'session updated successfully' }));
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});

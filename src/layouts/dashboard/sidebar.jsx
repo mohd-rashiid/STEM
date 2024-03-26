@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import FlagIcon from '@mui/icons-material/Flag';
 import GroupIcon from '@mui/icons-material/Group';
+import ClassIcon from '@mui/icons-material/Class';
 import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
 import RedeemIcon from '@mui/icons-material/Redeem';
@@ -126,6 +127,10 @@ export function useNavData() {
         {
           title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon />,
           info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
+        },
+        {
+          title: 'Classes', path: paths.dashboard.class, icon: <ClassIcon />,
+          info: <Label color="warning">{counts?.totalClassCount || 0}</Label>,
         },
         {
           title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon />,

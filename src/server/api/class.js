@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, post } from './http';
+import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getAllClasses = createAsyncThunk(
@@ -27,7 +27,7 @@ export const getClasses = createAsyncThunk(
   async ({ page, search, limit, labModel, session, dispatch }) => {
     try {
       const response = await get(
-        `/class/school-user/all?lab_model=${labModel || ''}&session=${session || ''}&page=${
+        `/class/admin/all?lab_model=${labModel || ''}&session=${session || ''}&page=${
           page || 1
         }&search=${search || ''}&limit=${limit || 10}`
       );
@@ -43,13 +43,55 @@ export const getClasses = createAsyncThunk(
 );
 
 export const createClass = createAsyncThunk(
-  'school-class/school-user/new',
-  async ({ state, dispatch }) => {
+  'class/new',
+  async ({ state, dispatch, handleClose }) => {
     try {
-      const URL = `/school-class/school-user/new`;
+      const URL = `/class/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        dispatch(activeSnack({ type: 'success', message: 'class updated successfully' }));
+        if (handleClose) {
+          handleClose();
+        }
+        const credentials = {
+          page: 1,
+          search: '',
+          limit: 20,
+          labModel: response?.lab_model,
+          session: response?.session,
+          dispatch,
+        };
+        dispatch(getClasses(credentials));
+        dispatch(activeSnack({ type: 'success', message: 'Class updated successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateClass = createAsyncThunk(
+  'class/update',
+  async ({ state, classId, dispatch, handleClose }) => {
+    try {
+      const URL = `/class/admin/${classId}`;
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        const credentials = {
+          page: 1,
+          search: '',
+          limit: 20,
+          labModel: response?.lab_model,
+          session: response?.session,
+          dispatch,
+        };
+        dispatch(getClasses(credentials));
+        dispatch(activeSnack({ type: 'success', message: 'Class updated successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
