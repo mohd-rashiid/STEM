@@ -14,18 +14,22 @@ export default function ClassToolBar({ filterData }) {
     handleTextFieldChangeLabModel,
     handleAutocompleteChangeSession,
     handleTextFieldChangeSession,
+    selectedLabModel,
+    selectedSession
   } = filterData;
   return (
-    <Card>
+    <Card sx={{left:-10}}>
       <Stack direction="row" spacing={2} m={2}>
         <Autocomplete
           id="country-select-demo"
+          className='remove-clear'
           sx={{ width: '100%' }}
           options={optionLabmodel}
           autoHighlight
           getOptionLabel={(option) => option.label}
           // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangeLabModel}
+          defaultValue={selectedLabModel?.value && selectedLabModel}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
               {option.label}
@@ -45,12 +49,14 @@ export default function ClassToolBar({ filterData }) {
         />
         <Autocomplete
           id="country-select-demo"
+          className='remove-clear'
           sx={{ width: '100%' }}
           options={optionSession}
           autoHighlight
           getOptionLabel={(option) => option.label}
           // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangeSession}
+          defaultValue={selectedSession?.value && selectedSession}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
               {option.label}
