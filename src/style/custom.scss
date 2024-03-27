@@ -427,6 +427,14 @@ input {
 .type-div{
   clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%, 10% 50%);
 }
+.remove-clear{
+  .css-1ynrp2g-MuiButtonBase-root-MuiIconButton-root-MuiAutocomplete-clearIndicator{
+    display: none !important;
+  }
+  .css-mc4196 {
+    display: none !important;
+  } 
+}
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;

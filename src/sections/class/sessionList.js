@@ -53,7 +53,7 @@ export default function SessionList({ handleEditSession }) {
         {sessionList &&
           sessionList?.sessions?.length > 0 &&
           sessionList?.sessions?.map((item, key) => (
-            <Grid md="3" sm={6} xs={12}>
+            <Grid md="4" sm={6} xs={12}>
               <Card
                 variant="outlined"
                 key={key}

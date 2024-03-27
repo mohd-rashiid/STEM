@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
@@ -38,13 +38,51 @@ export default function ClassList({ studentId }) {
     sessionList: state.session.sessions,
   }));
 
-  const [selectedLabModel, setSelectedLabModel] = useState();
+  const defaultLabModel = useMemo(
+    () => ({
+      label: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?.title,
+      value: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?._id,
+    }),
+    [labModel]
+  );
+
+  const defaultSession = useMemo(
+    () => ({
+      label: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?.title,
+      value: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?._id,
+    }),
+    [sessionList]
+  );
+
+  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
   const [searchLabModel, setSearchLabModel] = useState('');
-  const [selectedCourse, setSelectedCourse] = useState();
+  const [selectedSession, setSelectedSession] = useState(defaultSession || {});
   const [searchSession, setSearchSession] = useState('');
   const [pageClass, setPageClass] = useState(1);
   const totalClass = classes?.total;
   const totalClassCount = Math.ceil(totalClass / 20);
+
+  useEffect(() => {
+    if (labModel && labModel?.labModels && labModel?.labModels[0]) {
+      setSelectedLabModel({
+        label: labModel?.labModels[0]?.title,
+        value: labModel?.labModels[0]?._id,
+      });
+    }
+  }, [labModel]);
+
+  useEffect(() => {
+    if (sessionList && sessionList?.sessions && sessionList?.sessions[0]) {
+      setSelectedSession({
+        label: sessionList?.sessions[0]?.title,
+        value: sessionList?.sessions[0]?._id,
+      });
+    }
+  }, [sessionList]);
+
+  console.log(selectedLabModel);
+
+  // console.log(labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?.title);
 
   const handleEditSession = (item) => {
     setSessionData(item);
@@ -82,7 +120,7 @@ export default function ClassList({ studentId }) {
   }, [dispatch, searchLabModel]);
 
   const handleAutocompleteChangeSession = (_, newValue) => {
-    setSelectedCourse(newValue?.value || '');
+    setSelectedSession(newValue?.value || '');
   };
 
   const handleTextFieldChangeSession = (event) => {
@@ -111,12 +149,12 @@ export default function ClassList({ studentId }) {
       page: pageClass,
       search: '',
       limit: 20,
-      labModel: selectedLabModel,
-      session: selectedCourse,
+      labModel: selectedLabModel?.value || selectedLabModel,
+      session: selectedSession?.value || selectedSession,
       dispatch,
     };
     dispatch(getClasses(credentials));
-  }, [dispatch, pageClass, selectedCourse, selectedLabModel]);
+  }, [dispatch, pageClass, selectedSession, selectedLabModel]);
 
   const filterData = {
     optionLabmodel,
@@ -125,6 +163,8 @@ export default function ClassList({ studentId }) {
     handleTextFieldChangeLabModel,
     handleAutocompleteChangeSession,
     handleTextFieldChangeSession,
+    selectedLabModel,
+    selectedSession
   };
 
   return (
