@@ -64,7 +64,7 @@ export default function OnBoardingContent({ onBoardingData }) {
   };
 
   const handleSession = (sessionData) => {
-    setSelectedSession({ ...selectedSession, count: sessionData?.count, id: sessionData?._id });
+    setSelectedSession({ ...selectedSession, count: sessionData?.count, title: sessionData?.title, id: sessionData?._id });
   };
 
   const handleClasses = (classDetails) => {
@@ -365,6 +365,44 @@ export default function OnBoardingContent({ onBoardingData }) {
       )}
       {activeStep === 2 && (
         <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15}>
+             <Box display="flex" mb={3}>
+            <Card
+              variant="outlined"
+              sx={{
+                minWidth: 348,
+                minHeight: 90,
+                marginRight: '24px',
+                marginTop: '20px',
+                boxShadow: 'none',
+                padding: '20px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={600} color="#00A76F">
+                Lab Model
+              </Typography>
+              <Typography pt="10px" fontSize={20} fontWeight={700} color="#212B36">
+                {selectedLabModel?.title}
+              </Typography>
+            </Card>
+            <Card
+              variant="outlined"
+              sx={{
+                minWidth: 144,
+                minHeight: 90,
+                marginRight: '24px',
+                marginTop: '20px',
+                boxShadow: 'none',
+                padding: '20px',
+              }}
+            >
+              <Typography fontSize={14} fontWeight={600} color="#00A76F">
+                Session
+              </Typography>
+              <Typography pt="10px" fontSize={20} fontWeight={700} color="#5119B7">
+                {selectedSession?.count} {selectedSession?.title}
+              </Typography>
+            </Card>
+          </Box>
           <Typography fontSize={24} fontWeight={700}>
             Choose your Classes
           </Typography>
@@ -570,10 +608,10 @@ export default function OnBoardingContent({ onBoardingData }) {
               }}
             >
               <Typography fontSize={14} fontWeight={600} color="#00A76F">
-                Sessions
+                Session
               </Typography>
               <Typography pt="10px" fontSize={20} fontWeight={700} color="#5119B7">
-                {selectedSession?.count} Sessions
+                {selectedSession?.count} {selectedSession?.title}
               </Typography>
             </Card>
           </Box>
