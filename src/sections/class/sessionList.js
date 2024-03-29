@@ -47,6 +47,14 @@ export default function SessionList({ handleEditSession }) {
     dispatch(getAllSessions(credentials));
   }, [dispatch, pageSession]);
 
+  // const handleDelete = (id) => {
+  //   const credentials = {
+  //     sessionId:id,
+  //     dispatch
+  //   }
+  //   dispatch(deleteSession(credentials))
+  // }
+
   return (
     <>
       <Grid container spacing={1}>
@@ -91,6 +99,7 @@ export default function SessionList({ handleEditSession }) {
                         sx={{ cursor: 'pointer' }}
                         icon="solar:pen-bold"
                       />
+                      {/* <Button onClick={()=> handleDelete(item?._id)}>Delete</Button> */}
                     </Tooltip>
                   </Grid>
                 </CardContent>

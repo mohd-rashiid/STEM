@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from 'src/utils/stateToJson';
 
-import { getClasses, createClass, updateClass, getAllClasses } from '../api/class';
+import { getClasses, createClass, updateClass, deleteClass, getAllClasses } from '../api/class';
 
 export const classesSlice = createSlice({
   name: 'class',
@@ -75,6 +75,24 @@ export const classesSlice = createSlice({
       state.error = {};
     },
     [updateClass.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [deleteClass.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteClass.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.classes;
+      const modifiedClassList = {
+        ...jsonState,
+        classes: jsonState?.classes?.filter((i) => i._id !== action?.payload),
+      };
+      state.loading = false;
+      state.classes = modifiedClassList;
+      state.error = {};
+    },
+    [deleteClass.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
