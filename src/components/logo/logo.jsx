@@ -7,6 +7,8 @@ import Link from '@mui/material/Link';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
 import logoDarkPng from 'src/assets/logo/logo_dark.png';
 import logoWhitePng from 'src/assets/logo/logo_white.png';
 import logoSmDarkPng from 'src/assets/logo/logo_sm_dark.png';
@@ -20,6 +22,7 @@ import { useSettingsContext } from '../settings';
 const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
+  const token = useGetToken();
 
   const logoLight = (
     <>
@@ -99,13 +102,24 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
 
   return (
     <>
-      {theme === 'dark' ? <Link component={RouterLink} href={paths.public.landing} sx={{ display: 'contents' }}>
-        {logoDark}
-      </Link> : <Link component={RouterLink} href={paths.public.landing} sx={{ display: 'contents' }}>
-        {settings.themeMode === 'light' ? logoLight : logoDark}
-      </Link>}
+      {theme === 'dark' ? (
+        <Link
+          component={RouterLink}
+          href={token ? paths.dashboard.root : paths.public.landing}
+          sx={{ display: 'contents' }}
+        >
+          {logoDark}
+        </Link>
+      ) : (
+        <Link
+          component={RouterLink}
+          href={token ? paths.dashboard.root : paths.public.landing}
+          sx={{ display: 'contents' }}
+        >
+          {settings.themeMode === 'light' ? logoLight : logoDark}
+        </Link>
+      )}
     </>
-
   );
 });
 

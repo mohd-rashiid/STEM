@@ -1,5 +1,4 @@
-import PropTypes from 'prop-types';
-import { useMemo, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
@@ -24,7 +23,7 @@ import SessionDialog from 'src/sections/class/SessionDialog';
 
 // ----------------------------------------------------------------------
 
-export default function ClassList({ studentId }) {
+export default function ClassList() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const [openCreateClassDialog, setOpenCreateClassDialog] = useState(false);
@@ -38,49 +37,47 @@ export default function ClassList({ studentId }) {
     sessionList: state.session.sessions,
   }));
 
-  const defaultLabModel = useMemo(
-    () => ({
-      label: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?.title,
-      value: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?._id,
-    }),
-    [labModel]
-  );
+  // const defaultLabModel = useMemo(
+  //   () => ({
+  //     label: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?.title,
+  //     value: labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?._id,
+  //   }),
+  //   [labModel]
+  // );
 
-  const defaultSession = useMemo(
-    () => ({
-      label: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?.title,
-      value: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?._id,
-    }),
-    [sessionList]
-  );
+  // const defaultSession = useMemo(
+  //   () => ({
+  //     label: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?.title,
+  //     value: sessionList && sessionList?.sessions && sessionList?.sessions[0] && sessionList?.sessions[0]?._id,
+  //   }),
+  //   [sessionList]
+  // );
 
-  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
+  const [selectedLabModel, setSelectedLabModel] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
-  const [selectedSession, setSelectedSession] = useState(defaultSession || {});
+  const [selectedSession, setSelectedSession] = useState('');
   const [searchSession, setSearchSession] = useState('');
   const [pageClass, setPageClass] = useState(1);
   const totalClass = classes?.total;
   const totalClassCount = Math.ceil(totalClass / 20);
 
-  useEffect(() => {
-    if (labModel && labModel?.labModels && labModel?.labModels[0]) {
-      setSelectedLabModel({
-        label: labModel?.labModels[0]?.title,
-        value: labModel?.labModels[0]?._id,
-      });
-    }
-  }, [labModel]);
+  // useEffect(() => {
+  //   if (labModel && labModel?.labModels && labModel?.labModels[0]) {
+  //     setSelectedLabModel({
+  //       label: labModel?.labModels[0]?.title,
+  //       value: labModel?.labModels[0]?._id,
+  //     });
+  //   }
+  // }, [labModel]);
 
-  useEffect(() => {
-    if (sessionList && sessionList?.sessions && sessionList?.sessions[0]) {
-      setSelectedSession({
-        label: sessionList?.sessions[0]?.title,
-        value: sessionList?.sessions[0]?._id,
-      });
-    }
-  }, [sessionList]);
-
-  console.log(selectedLabModel);
+  // useEffect(() => {
+  //   if (sessionList && sessionList?.sessions && sessionList?.sessions[0]) {
+  //     setSelectedSession({
+  //       label: sessionList?.sessions[0]?.title,
+  //       value: sessionList?.sessions[0]?._id,
+  //     });
+  //   }
+  // }, [sessionList]);
 
   // console.log(labModel && labModel?.labModels && labModel?.labModels[0] && labModel?.labModels[0]?.title);
 
@@ -103,6 +100,7 @@ export default function ClassList({ studentId }) {
   };
 
   const optionLabmodel = [
+    {label: 'All Lab Models', value: ''},
     ...(labModel?.labModels || []).map((results) => ({
       label: results?.title,
       value: results?._id,
@@ -128,6 +126,7 @@ export default function ClassList({ studentId }) {
   };
 
   const optionSession = [
+    {label: 'All Sessions', value: ''},
     ...(sessionList?.sessions || []).map((results) => ({
       label: results?.title,
       value: results?._id,
@@ -149,8 +148,8 @@ export default function ClassList({ studentId }) {
       page: pageClass,
       search: '',
       limit: 20,
-      labModel: selectedLabModel?.value || selectedLabModel,
-      session: selectedSession?.value || selectedSession,
+      labModel: selectedLabModel,
+      session: selectedSession,
       dispatch,
     };
     dispatch(getClasses(credentials));
@@ -248,7 +247,3 @@ export default function ClassList({ studentId }) {
     </>
   );
 }
-
-ClassList.propTypes = {
-  studentId: PropTypes.any,
-};

@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from 'src/utils/stateToJson';
 
-import { createSession, updateSession, getAllSessions } from '../api/session';
+import { createSession, updateSession, deleteSession, getAllSessions } from '../api/session';
 
 export const sessionSlice = createSlice({
   name: 'session',
@@ -67,6 +67,24 @@ export const sessionSlice = createSlice({
       state.error = {};
     },
     [updateSession.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [deleteSession.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteSession.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.sessions;
+      const modifiedSessionList = {
+        ...jsonState,
+        sessions: jsonState?.sessions?.filter((i) => i._id !== action?.payload),
+      };
+      state.loading = false;
+      state.sessions = modifiedSessionList;
+      state.error = {};
+    },
+    [deleteSession.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

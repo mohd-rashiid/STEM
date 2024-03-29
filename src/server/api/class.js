@@ -56,8 +56,8 @@ export const createClass = createAsyncThunk(
           page: 1,
           search: '',
           limit: 20,
-          labModel: response?.lab_model,
-          session: response?.session,
+          labModel: '',
+          session: '',
           dispatch,
         };
         dispatch(getClasses(credentials));
@@ -86,8 +86,8 @@ export const updateClass = createAsyncThunk(
           page: 1,
           search: '',
           limit: 20,
-          labModel: response?.lab_model,
-          session: response?.session,
+          labModel: '',
+          session: '',
           dispatch,
         };
         dispatch(getClasses(credentials));
@@ -101,3 +101,22 @@ export const updateClass = createAsyncThunk(
     }
   }
 );
+
+export const deleteClass = createAsyncThunk(
+  'class/delete',
+  async ({ classId, dispatch}) => {
+    try {
+      const URL = `/class/admin/${classId}`;
+      const response = await put(URL);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Class deleted successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+

@@ -26,6 +26,14 @@ ClassData.propTypes = {
 };
 
 export default function ClassData({ classes, handleEditClass, page, setPage, total }) {
+  // const dispatch = useDispatch()
+  // const handleDelete = (id) => {
+  //   const credentials = {
+  //     classId:id,
+  //     dispatch
+  //   }
+  //   dispatch(deleteClass(credentials))
+  // }
   return (
     <>
       <Grid container spacing={1}>
@@ -61,6 +69,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                         icon="solar:pen-bold"
                       />
                     </Tooltip>
+                    {/* <Button onClick={()=>handleDelete(item?._id)}>Delete</Button> */}
                   </Grid>
                 </CardContent>
               </Card>
