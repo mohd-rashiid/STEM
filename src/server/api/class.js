@@ -44,7 +44,15 @@ export const getClasses = createAsyncThunk(
 
 export const createClass = createAsyncThunk(
   'class/new',
-  async ({ state, dispatch, handleClose }) => {
+  async ({
+    state,
+    dispatch,
+    handleClose,
+    setSelectedLab,
+    setSelectedSesion,
+    labeModels,
+    sessions,
+  }) => {
     try {
       const URL = `/class/admin/new`;
       const response = await post(URL, state);
@@ -52,12 +60,26 @@ export const createClass = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
+        if (setSelectedLab) {
+          const labModel = labeModels?.filter((item) => item?._id === response?.lab_model);
+          setSelectedLab({
+            label: labModel && labModel[0] && labModel[0]?.title,
+            value: labModel && labModel[0] && labModel[0]?._id,
+          });
+        }
+        if (setSelectedSesion) {
+          const session = sessions?.filter((item) => item?._id === response?.session);
+          setSelectedSesion({
+            label: session && session[0] && session[0]?.title,
+            value: session && session[0] && session[0]?._id,
+          });
+        }
         const credentials = {
           page: 1,
           search: '',
           limit: 20,
-          labModel: '',
-          session: '',
+          labModel: response?.lab_model,
+          session: response?.session,
           dispatch,
         };
         dispatch(getClasses(credentials));
@@ -74,7 +96,16 @@ export const createClass = createAsyncThunk(
 
 export const updateClass = createAsyncThunk(
   'class/update',
-  async ({ state, classId, dispatch, handleClose }) => {
+  async ({
+    state,
+    classId,
+    dispatch,
+    handleClose,
+    setSelectedLab,
+    setSelectedSesion,
+    labeModels,
+    sessions,
+  }) => {
     try {
       const URL = `/class/admin/${classId}`;
       const response = await put(URL, state);
@@ -82,12 +113,26 @@ export const updateClass = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
+        if (setSelectedLab) {
+          const labModel = labeModels?.filter((item) => item?._id === response?.lab_model);
+          setSelectedLab({
+            label: labModel && labModel[0] && labModel[0]?.title,
+            value: labModel && labModel[0] && labModel[0]?._id,
+          });
+        }
+        if (setSelectedSesion) {
+          const session = sessions?.filter((item) => item?._id === response?.session);
+          setSelectedSesion({
+            label: session && session[0] && session[0]?.title,
+            value: session && session[0] && session[0]?._id,
+          });
+        }
         const credentials = {
           page: 1,
           search: '',
           limit: 20,
-          labModel: '',
-          session: '',
+          labModel: response?.lab_model,
+          session: response?.session,
           dispatch,
         };
         dispatch(getClasses(credentials));
@@ -102,21 +147,17 @@ export const updateClass = createAsyncThunk(
   }
 );
 
-export const deleteClass = createAsyncThunk(
-  'class/delete',
-  async ({ classId, dispatch}) => {
-    try {
-      const URL = `/class/admin/${classId}`;
-      const response = await put(URL);
-      if (response) {
-        dispatch(activeSnack({ type: 'success', message: 'Class deleted successfully' }));
-        return response?._id;
-      }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-    } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+export const deleteClass = createAsyncThunk('class/delete', async ({ classId, dispatch }) => {
+  try {
+    const URL = `/class/admin/${classId}`;
+    const response = await put(URL);
+    if (response) {
+      dispatch(activeSnack({ type: 'success', message: 'Class deleted successfully' }));
+      return response?._id;
     }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
   }
-);
-
+});

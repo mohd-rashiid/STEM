@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 
 import classIcon from '../../assets/labModel/file.png';
 
@@ -26,21 +27,13 @@ ClassData.propTypes = {
 };
 
 export default function ClassData({ classes, handleEditClass, page, setPage, total }) {
-  // const dispatch = useDispatch()
-  // const handleDelete = (id) => {
-  //   const credentials = {
-  //     classId:id,
-  //     dispatch
-  //   }
-  //   dispatch(deleteClass(credentials))
-  // }
   return (
     <>
       <Grid container spacing={1}>
         {classes &&
           classes?.classes?.length > 0 &&
           classes?.classes?.map((item, key) => (
-            <Grid lg="3" md="4" sm="6" xs="12">
+            <Grid lg="4" md="4" sm="6" xs="12">
               <Card
                 variant="outlined"
                 key={key}
@@ -59,17 +52,21 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                         <Typography fontSize={16} fontWeight={600}>
                           {item?.title}
                         </Typography>
-                        <Typography variant="caption">{item?.description}</Typography>
+                        <TextMaxLine variant="caption" line={4}>
+                          {item?.description}
+                        </TextMaxLine>
                       </Stack>
                     </Box>
                     <Tooltip title="Edit">
                       <Iconify
                         onClick={() => handleEditClass(item)}
-                        sx={{ cursor: 'pointer' }}
+                        sx={{
+                          cursor: 'pointer',
+                          width: item?.description?.length >= 50 ? '100px' : '20px',
+                        }}
                         icon="solar:pen-bold"
                       />
                     </Tooltip>
-                    {/* <Button onClick={()=>handleDelete(item?._id)}>Delete</Button> */}
                   </Grid>
                 </CardContent>
               </Card>

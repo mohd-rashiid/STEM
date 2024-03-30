@@ -18,6 +18,7 @@ import {
 import { getAllSessions } from 'src/server/api/session';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 
 import session from '../../assets/labModel/session.png';
 
@@ -88,9 +89,9 @@ export default function SessionList({ handleEditSession }) {
                             {item?.title}
                           </Typography>
                         </Typography>
-                        <Typography variant="caption" color="#8A8A8A">
+                        <TextMaxLine variant="caption" line={4}>
                           {item?.description}
-                        </Typography>
+                        </TextMaxLine>
                       </Stack>
                     </Box>
                     <Tooltip title="Edit">

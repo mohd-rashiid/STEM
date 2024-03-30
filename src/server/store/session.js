@@ -26,7 +26,7 @@ export const sessionSlice = createSlice({
       const newSessions = jsonState?.sessions;
       const modifiedSessionList = {
         ...jsonState,
-        sessions: Array.isArray(newSessions) ? [action.payload, ...newSessions] : [action.payload],
+        sessions: Array.isArray(newSessions) ? [...newSessions,action.payload,] : [action.payload],
       };
       state.loading = false;
       state.sessions = modifiedSessionList;

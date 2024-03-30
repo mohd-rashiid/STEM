@@ -33,9 +33,18 @@ ClassDialog.propTypes = {
   setOpen: PropTypes.func,
   setIsUpdate: PropTypes.func,
   isUpdate: PropTypes.object,
+  setSelectedLab: PropTypes.any,
+  setSelectedSesion: PropTypes.any,
 };
 
-export default function ClassDialog({ open, setOpen, isUpdate, setIsUpdate }) {
+export default function ClassDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setIsUpdate,
+  setSelectedLab,
+  setSelectedSesion,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -159,7 +168,10 @@ export default function ClassDialog({ open, setOpen, isUpdate, setIsUpdate }) {
   }, [dispatch, searchSession]);
 
   const handleAutocompleteChangeCourse = (_, newValue) => {
-    setSelectedCourse(newValue?.value || '');
+    setSelectedCourse({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
   };
 
   const handleTextFieldChangeCourse = (event) => {
@@ -193,6 +205,10 @@ export default function ClassDialog({ open, setOpen, isUpdate, setIsUpdate }) {
       },
       dispatch,
       handleClose,
+      setSelectedLab,
+      setSelectedSesion,
+      labeModels: labModel?.labModels,
+      sessions: sessionList?.sessions,
     };
     const UpdateCredentials = {
       state: {
@@ -205,6 +221,10 @@ export default function ClassDialog({ open, setOpen, isUpdate, setIsUpdate }) {
       dispatch,
       handleClose,
       handleClear,
+      setSelectedLab,
+      setSelectedSesion,
+      labeModels: labModel?.labModels,
+      sessions: sessionList?.sessions,
     };
 
     if (isUpdate?._id) {
