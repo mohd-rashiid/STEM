@@ -27,6 +27,7 @@ export default function ForgotPassward() {
   }));
 
   const { enqueueSnackbar } = useSnackbar();
+
   const RegisterSchema = Yup.object().shape({
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
   });

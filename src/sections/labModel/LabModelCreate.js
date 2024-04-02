@@ -1,6 +1,5 @@
-/* eslint-disable react/button-has-type */
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useForm, useFieldArray } from 'react-hook-form';
 
@@ -36,6 +35,7 @@ import { colors } from 'src/theme/colors';
 import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
 
 import FormProvider from 'src/components/hook-form/form-provider';
+import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateLabModelDialog.propTypes = {
   open: PropTypes.bool,
@@ -60,6 +60,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
+  const [labImagePreview, setLabImagePreview] = useState([]);
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
@@ -126,6 +127,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         lab_cost: isUpdate?.lab_cost,
         title: isUpdate?.title,
         equipment_list: isUpdate?.equipment_list,
+        images: isUpdate?.images,
       });
     } else {
       reset(initial);
@@ -140,6 +142,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     const credentialsCreate = {
       state: {
         ...formData,
+        images: labImagePreview,
       },
       dispatch,
       handleClose,
@@ -149,6 +152,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       const credentialsUpdate = {
         state: {
           ...formData,
+          images: isUpdate?.images,
         },
         labModelId: isUpdate?._id,
         dispatch,
@@ -178,6 +182,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
               <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
                 {error.message && <Alert severity="error">{error?.message}</Alert>}
               </Stack>
+
               <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
                 <TextField
                   required
@@ -213,7 +218,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                 />
               </Stack>
 
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '0rem' }}>
+              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
                 <TextField
                   name="description"
                   label="Description"
@@ -242,6 +247,21 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   type="text"
                   multiline
                   InputLabelProps={{ shrink: true }}
+                />
+              </Stack>
+              <Stack spacing={2} direction="column" sx={{ marginBottom: '1rem' }}>
+                <Typography variant="body2" sx={{ mb: 0, pb: 0 }}>
+                  Lab Image
+                </Typography>
+                <FileUploadCustom
+                  uploadUrl="stemxpert"
+                  setImagesPreview={setLabImagePreview}
+                  imagesPreview={labImagePreview}
+                  title="Upload Image"
+                  isMultiple
+                  // isLogo={true}
+                  imageSize={4}
+                  // isUpdate={isUpdateData}
                 />
               </Stack>
 

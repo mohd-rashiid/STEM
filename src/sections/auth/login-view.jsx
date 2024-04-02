@@ -11,6 +11,7 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import { alpha, useTheme } from '@mui/material/styles';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { paths, AuthRoles } from 'src/routes/routes/paths';
@@ -18,6 +19,7 @@ import { paths, AuthRoles } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { colors } from 'src/theme/colors';
+import { bgGradient } from 'src/theme/css';
 import { adminLoginApi, loginSchoolApi, studentLoginApi, loginPartnerApi } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
@@ -35,6 +37,7 @@ export default function LoginView({ role }) {
   }));
 
   const password = useBoolean();
+  const theme = useTheme();
 
   const LoginSchema = Yup.object().shape({
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
@@ -61,7 +64,7 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
-      isExam:location?.search.substring(1)
+      isExam: location?.search.substring(1)
     };
 
     switch (role) {
@@ -203,7 +206,17 @@ export default function LoginView({ role }) {
   );
 
   return (
-    <Stack sx={{ backgroundColor: 'white', padding: role !== AuthRoles.academy && '3rem 2rem', borderRadius: '10px ' }}>
+    <Stack sx={{
+      backgroundColor: 'white', padding: role !== AuthRoles.academy && '3rem 2rem', borderRadius: '10px ',
+      ...bgGradient({
+        color: alpha(
+          theme.palette.background.default,
+          theme.palette.mode === 'light' ? 0.88 : 0.94
+        ),
+        imgUrl: '/assets/background/overlay_2.jpg',
+      }),
+
+    }}>
       {role === AuthRoles.academy ? renderHeadAcademy : renderHead}
 
       {error?.message && (
