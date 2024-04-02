@@ -13,6 +13,9 @@ import LogoLg from 'src/components/logo/logoLg';
 export default function AuthClassicLayoutModified({ children, image, title, role }) {
   const mdUp = useResponsive('up', 'md');
 
+
+
+
   const renderContent = (
     <Stack
       sx={{
@@ -20,8 +23,7 @@ export default function AuthClassicLayoutModified({ children, image, title, role
         mx: 'auto',
         maxWidth: 580,
         px: { xs: 2, md: 10 },
-        // pt: { xs: 15, md: 20 },
-        // pb: { xs: 15, md: 0 },
+
       }}
     >
       {children}
@@ -44,7 +46,6 @@ export default function AuthClassicLayoutModified({ children, image, title, role
     <Stack flexGrow={0.5} spacing={5} alignItems="center" justifyContent="center">
       <Stack sx={{ justifyContent: 'flex-start', paddingLeft: '8rem' }}>
         <Typography
-          // variant="h3"
           sx={{
             maxWidth: 360,
             fontWeight: '700',
@@ -72,7 +73,7 @@ export default function AuthClassicLayoutModified({ children, image, title, role
         // alignItems: 'center',
         // justifyContent: 'center',
         // Replace with the path to your image
-        backgroundSize: 'cover', // Adjust as needed
+        backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
@@ -96,3 +97,6 @@ AuthClassicLayoutModified.propTypes = {
   title: PropTypes.string,
   role: PropTypes.string,
 };
+
+
+
