@@ -2,7 +2,7 @@ import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
-import { useMemo, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -18,6 +18,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -46,6 +47,10 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     courseList: state.Course.course,
   }));
   console.log(courseList);
+
+  const [pdfPreview, setPdfPreview] = useState([]);
+  const [trainingPdfPreview, setTrainingPdfPreview] = useState([]);
+
   const ContentSchema = Yup.object().shape({
     title: Yup.string().required(),
     description: Yup.string(),
@@ -74,8 +79,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       priority: '',
       type: '',
       video_url: '',
-      pdf_url: '',
-      training_pdf_url: '',
+      pdf_url: [],
+      training_pdf_url: [],
     };
   }, [
     isUpdate?._id,
@@ -123,7 +128,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     const CreateCredentials = {
       state: {
         ...data,
-
+        training_pdf_url: trainingPdfPreview,
+        pdf_url: pdfPreview,
         course: params?.id,
       },
       dispatch,
@@ -133,7 +139,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     const UpdateCredentials = {
       state: {
         ...data,
-
+        training_pdf_url: trainingPdfPreview,
+        pdf_url: pdfPreview,
         course: params?.id,
       },
       ContentId: isUpdate?._id,
@@ -155,6 +162,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   useEffect(() => {
     reset({});
   }, [reset]);
+
   // useEffect(() => {
   //   const credentials = {
   //     page: 1,
@@ -180,6 +188,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   //     value: results?._id,
   //   })),
   // ];
+
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       {/* <Stack>
@@ -230,15 +239,34 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         <RHFTextField name="video_url" label="Video Id" type="text" placeholder="Video Url" />
       </Stack>
 
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="pdf_url" label="Pdf Url" type="text" placeholder="Pdf Url" />
-
-        <RHFTextField
+      <Stack spacing={1.5} sx={{ flexDirection: 'column' }}>
+        <FileUploadCustom
+          uploadUrl="stemxpert"
+          setImagesPreview={setPdfPreview}
+          imagesPreview={pdfPreview}
+          title="Upload PDF"
+          isMultiple
+          // isLogo={true}
+          imageSize={4}
+          // isUpdate={isUpdateData}
+        />
+        {/* <RHFTextField name="pdf_url" label="Pdf Url" type="text" placeholder="Pdf Url" /> */}
+        <FileUploadCustom
+          uploadUrl="stemxpert"
+          setImagesPreview={setTrainingPdfPreview}
+          imagesPreview={trainingPdfPreview}
+          title="Upload Training PDF"
+          isMultiple
+          // isLogo={true}
+          imageSize={4}
+          // isUpdate={isUpdateData}
+        />
+        {/* <RHFTextField
           name="training_pdf_url"
           label="Training Pdf Url"
           type="text"
           placeholder="Training Pdf Url"
-        />
+        /> */}
       </Stack>
       <Stack
         sx={{
