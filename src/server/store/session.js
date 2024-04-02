@@ -10,6 +10,7 @@ export const sessionSlice = createSlice({
     loading: false,
     error: {},
     sessions: {},
+    deleteMessage:{}
   },
   reducers: {
     clearStaffError: (state) => {
@@ -75,13 +76,14 @@ export const sessionSlice = createSlice({
       state.loading = true;
     },
     [deleteSession.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.sessions;
-      const modifiedSessionList = {
-        ...jsonState,
-        sessions: jsonState?.sessions?.filter((i) => i._id !== action?.payload),
-      };
+      // const jsonState = covertToJSON(state)?.sessions;
+      // const modifiedSessionList = {
+      //   ...jsonState,
+      //   sessions: jsonState?.sessions?.filter((i) => i._id !== action?.payload),
+      // };
       state.loading = false;
-      state.sessions = modifiedSessionList;
+      // state.sessions = modifiedSessionList;
+      state.deleteMessage = action.payload
       state.error = {};
     },
     [deleteSession.rejected]: (state, action) => {

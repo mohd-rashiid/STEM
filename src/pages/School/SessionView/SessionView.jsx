@@ -69,17 +69,17 @@ export default function SessionView({ minimal }) {
 
   const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
-  const TABS = [
-    { value: contentDetails?.video_url && 'video', label: contentDetails?.video_url && 'Video' },
-    {
-      value: contentDetails?.pdf_url && 'document',
-      label: contentDetails?.pdf_url && 'Document',
-    },
-    {
-      value: contentDetails?.training_pdf_url && 'training',
-      label: contentDetails?.training_pdf_url && 'Training Material',
-    },
-  ];
+  const TABS = [];
+
+  if (contentDetails?.video_url) {
+    TABS.push({ value: 'video', label: 'Video' });
+  }
+  if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+    TABS.push({ value: 'document', label: 'Document' });
+  }
+  if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
+    TABS.push({ value: 'training', label: 'Training Material' });
+  }
 
   const handleCompletedContent = () => {
     const credentials = {
@@ -131,7 +131,7 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container flexDirection={isMobile ? "column" : "row"}>
+        <Grid container flexDirection={isMobile ? 'column' : 'row'}>
           <Grid md="9" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>

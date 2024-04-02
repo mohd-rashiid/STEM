@@ -251,7 +251,7 @@ export default function CreateSupportMaterialDialog({
         />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
-        <RHFTextField name="video_url" type="text" placeholder="Video Url" label="Video Url" />
+        <RHFTextField name="video_url" type="text" placeholder="YT Video Id" label="YT Video Id" />
       </Stack>
       <Stack lg={3} sx={{ width: '100%' }}>
         <PdfUploadCustom

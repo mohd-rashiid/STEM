@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
 
 import {
   Box,
   Card,
   Grid,
   Stack,
+  Button,
   Tooltip,
   CardMedia,
   Typography,
@@ -13,8 +16,11 @@ import {
   paginationClasses,
 } from '@mui/material';
 
+import { deleteClass } from 'src/server/api/class';
+
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
+import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import classIcon from '../../assets/labModel/file.png';
 
@@ -27,8 +33,41 @@ ClassData.propTypes = {
 };
 
 export default function ClassData({ classes, handleEditClass, page, setPage, total }) {
+  const dispatch = useDispatch();
+  const { deleteMessage } = useSelector((state) => ({
+    deleteMessage: state.class.deleteMessage,
+  }));
+  const [confirmDelete, setConfirmDelete] = useState({ value: '', status: false });
+
+  const handleDelete = (id) => {
+    setConfirmDelete({
+      value: id,
+      status: true,
+    });
+  };
+
+  const handleDeleteConfirmClick = () => {
+    const credentials = {
+      classId: confirmDelete?.value,
+      dispatch,
+    };
+    dispatch(deleteClass(credentials));
+  };
+
   return (
     <>
+      <ConfirmDialog
+        open={confirmDelete.status}
+        onClose={() => setConfirmDelete({ value: '', status: false })}
+        title="Delete"
+        content="Are you sure want to delete This Class ?"
+        deleteMessage={deleteMessage || {}}
+        action={
+          <Button variant="contained" color="error" onClick={handleDeleteConfirmClick}>
+            Delete
+          </Button>
+        }
+      />
       <Grid container spacing={1}>
         {classes &&
           classes?.classes?.length > 0 &&
@@ -57,16 +96,25 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                         </TextMaxLine>
                       </Stack>
                     </Box>
-                    <Tooltip title="Edit">
-                      <Iconify
-                        onClick={() => handleEditClass(item)}
-                        sx={{
-                          cursor: 'pointer',
-                          width: item?.description?.length >= 50 ? '100px' : '20px',
-                        }}
-                        icon="solar:pen-bold"
-                      />
-                    </Tooltip>
+                    <Stack direction="row" spacing={1}>
+                      <Tooltip title="Edit">
+                        <Iconify
+                          onClick={() => handleEditClass(item)}
+                          sx={{
+                            cursor: 'pointer',
+                            width: item?.description?.length >= 50 ? '100px' : '20px',
+                          }}
+                          icon="solar:pen-bold"
+                        />
+                      </Tooltip>
+                      <Tooltip title="Delete">
+                        <Iconify
+                          onClick={() => handleDelete(item?._id)}
+                          sx={{ cursor: 'pointer', color: 'red' }}
+                          icon="solar:trash-bin-trash-bold"
+                        />
+                      </Tooltip>
+                    </Stack>
                   </Grid>
                 </CardContent>
               </Card>

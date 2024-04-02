@@ -61,6 +61,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const [labImagePreview, setLabImagePreview] = useState([]);
+  console.log("labImagePreview", labImagePreview);
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
@@ -127,18 +128,18 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         lab_cost: isUpdate?.lab_cost,
         title: isUpdate?.title,
         equipment_list: isUpdate?.equipment_list,
-        images: isUpdate?.images,
       });
     } else {
       reset(initial);
     }
   }, [reset, isUpdate]);
 
+  useEffect(() => {
+    setLabImagePreview(isUpdate?.images || []);
+  }, [isUpdate?.images]);
+
   const onSubmit = async (formData, e) => {
-    console.log(formData);
-
     e?.preventDefault();
-
     const credentialsCreate = {
       state: {
         ...formData,
@@ -152,7 +153,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       const credentialsUpdate = {
         state: {
           ...formData,
-          images: isUpdate?.images,
+          images: labImagePreview,
         },
         labModelId: isUpdate?._id,
         dispatch,
@@ -160,7 +161,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       };
       dispatch(updateLabModelDetails(credentialsUpdate));
     } else {
-      console.log(credentialsCreate);
       dispatch(createLabModel(credentialsCreate));
     }
   };

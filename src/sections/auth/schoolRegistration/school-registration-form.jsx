@@ -189,7 +189,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    ...(stateList?.states || []).map((results) => ({
+    ...(searchValueState && stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -213,7 +213,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueDistrict(event.target.value);
   };
   const optionDistrict = [
-    ...(districtList?.districts || []).map((results) => ({
+    ...(searchValueDistrict && districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),

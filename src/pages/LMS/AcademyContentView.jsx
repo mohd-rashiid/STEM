@@ -78,10 +78,10 @@ export default function AcademyContentView({ minimal }) {
   if (contentDetails?.video_url) {
     TABS.push({ value: 'video', label: 'Video' });
   }
-  if (contentDetails?.pdf_url) {
+  if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
     TABS.push({ value: 'document', label: 'Document' });
   }
-  if (contentDetails?.training_pdf_url) {
+  if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
     TABS.push({ value: 'training', label: 'Training Material' });
   }
 

@@ -62,8 +62,8 @@ export const deleteSession = createAsyncThunk('session/delete', async ({ session
     const URL = `/session/admin/${sessionId}`;
     const response = await del(URL);
     if (response) {
-      dispatch(activeSnack({ type: 'success', message: 'session deleted successfully' }));
-      return response?._id;
+      dispatch(activeSnack({ type: 'success', message: response?.message }));
+      return response;
     }
     return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
   } catch (error) {
