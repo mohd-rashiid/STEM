@@ -4,12 +4,12 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import Box from '@mui/material/Box';
+import { Chip } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import { alpha } from '@mui/material/styles';
 import MenuItem from '@mui/material/MenuItem';
-import { Chip, Tooltip } from '@mui/material';
 import { orange } from '@mui/material/colors';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
@@ -70,14 +70,14 @@ export default function AccountPopover({ changeTheme }) {
     // },
   ];
 
-  const signOff = async () => {
-    popover.onClose();
-    navigate(paths.auth.logout);
-    if (changeTheme) {
-      changeTheme('light');
-    }
-    settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
-  };
+  // const signOff = async () => {
+  //   popover.onClose();
+  //   navigate(paths.auth.logout);
+  //   if (changeTheme) {
+  //     changeTheme('light');
+  //   }
+  //   settings.onUpdate('themeLayout', settings.themeLayout === 'mini' ? 'vertical' : 'vertical');
+  // };
 
   const logout = () => {
     popover.onClose();
@@ -225,11 +225,11 @@ export default function AccountPopover({ changeTheme }) {
           >
             Logout
           </MenuItem>
-          <Tooltip title="Logout from all device">
+          {/* <Tooltip title="Logout from all device">
             <MenuItem id="signOffId" onClick={signOff} sx={{ m: 1 }}>
               Sign Off
             </MenuItem>
-          </Tooltip>
+          </Tooltip> */}
         </Stack>
       </CustomPopover>
     </>

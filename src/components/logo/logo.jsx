@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
+import { useLocation } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -23,6 +24,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
   const settings = useSettingsContext();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
   const token = useGetToken();
+  const location = useLocation()
 
   const logoLight = (
     <>
@@ -105,7 +107,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
-          href={token ? paths.dashboard.root : paths.public.landing}
+          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.landing}
           sx={{ display: 'contents' }}
         >
           {logoDark}
@@ -113,7 +115,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       ) : (
         <Link
           component={RouterLink}
-          href={token ? paths.dashboard.root : paths.public.landing}
+          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.landing}
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}

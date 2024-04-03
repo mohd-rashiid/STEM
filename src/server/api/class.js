@@ -147,17 +147,23 @@ export const updateClass = createAsyncThunk(
   }
 );
 
-export const deleteClass = createAsyncThunk('class/delete', async ({ classId, dispatch }) => {
-  try {
-    const URL = `/class/admin/${classId}`;
-    const response = await put(URL);
-    if (response) {
-      dispatch(activeSnack({ type: 'success', message: 'Class deleted successfully' }));
-      return response?._id;
+export const deleteClass = createAsyncThunk(
+  'class/delete',
+  async ({ classId, dispatch, handleCloseModal }) => {
+    try {
+      const URL = `/class/admin/${classId}`;
+      const response = await put(URL);
+      if (response) {
+        if (response?._id && handleCloseModal) {
+          handleCloseModal();
+        }
+        dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);

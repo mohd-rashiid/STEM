@@ -268,6 +268,7 @@ export default function OnBoarding() {
                 paddingRight: '20px',
                 paddingLeft: '20px',
                 alignItems: isMobile && 'center',
+                marginBottom:'50px'
               }}
             >
               {activeStep !== 0 && (

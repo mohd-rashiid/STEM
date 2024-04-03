@@ -13,6 +13,14 @@ export const createSchoolClass = createAsyncThunk(
         dispatch(
           activeSnack({ type: 'success', message: 'School Class created successfully' })
         );
+        const credentials = {
+          page: 1,
+          search: '',
+          dispatch,
+          limit: 20,
+          school: response?.school,
+        };
+        dispatch(getAllSchoolClass(credentials));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

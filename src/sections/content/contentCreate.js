@@ -18,7 +18,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -235,23 +235,22 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         />
       </Stack>
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
-        <RHFTextField name="video_url" label="Video Id" type="text" placeholder="Video Url" />
+        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" sx={{width:'50%'}} />
+        <RHFTextField name="video_url" label="YT Video Id" type="text" placeholder="YT Video Url" />
       </Stack>
 
       <Stack spacing={1.5} sx={{ flexDirection: 'column' }}>
-        <FileUploadCustom
-          uploadUrl="stemxpert"
+        <PdfUploadCustom
+          uploadUrl="/stemxpert"
           setImagesPreview={setPdfPreview}
           imagesPreview={pdfPreview}
-          title="Upload PDF"
+          title="Upload Pdf"
           isMultiple
           // isLogo={true}
           imageSize={4}
-          // isUpdate={isUpdateData}
         />
         {/* <RHFTextField name="pdf_url" label="Pdf Url" type="text" placeholder="Pdf Url" /> */}
-        <FileUploadCustom
+        <PdfUploadCustom
           uploadUrl="stemxpert"
           setImagesPreview={setTrainingPdfPreview}
           imagesPreview={trainingPdfPreview}

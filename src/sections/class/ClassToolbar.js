@@ -27,9 +27,8 @@ export default function ClassToolBar({ filterData }) {
           options={optionLabmodel}
           autoHighlight
           getOptionLabel={(option) => option.label}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangeLabModel}
-          defaultValue={selectedLabModel?.value && selectedLabModel}
+          // defaultValue={selectedLabModel?.value && selectedLabModel}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
               {option.label}
@@ -54,9 +53,8 @@ export default function ClassToolBar({ filterData }) {
           options={optionSession}
           autoHighlight
           getOptionLabel={(option) => option.label}
-          // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
           onChange={handleAutocompleteChangeSession}
-          defaultValue={selectedSession?.value && selectedSession}
+          // defaultValue={selectedSession?.value && selectedSession?.labe}
           renderOption={(props, option) => (
             <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
               {option.label}

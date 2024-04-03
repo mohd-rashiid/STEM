@@ -67,19 +67,17 @@ export default function SessionView({ minimal }) {
     }
   }, [dispatch, contentDetails]);
 
-  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+  const TABS = [];
 
-  const TABS = [
-    { value: contentDetails?.video_url && 'video', label: contentDetails?.video_url && 'Video' },
-    {
-      value: contentDetails?.pdf_url && 'document',
-      label: contentDetails?.pdf_url && 'Document',
-    },
-    {
-      value: contentDetails?.training_pdf_url && 'training',
-      label: contentDetails?.training_pdf_url && 'Training Material',
-    },
-  ];
+  if (contentDetails?.video_url) {
+    TABS.push({ value: 'video', label: 'Video' });
+  }
+  if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+    TABS.push({ value: 'document', label: 'Document' });
+  }
+  if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
+    TABS.push({ value: 'training', label: 'Training Material' });
+  }
 
   const handleCompletedContent = () => {
     const credentials = {
@@ -131,7 +129,7 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
-        <Grid container flexDirection={isMobile ? "column" : "row"}>
+        <Grid container flexDirection={isMobile ? 'column' : 'row'}>
           <Grid md="9" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
@@ -157,6 +155,7 @@ export default function SessionView({ minimal }) {
                     p: '8px',
                     fontWeight: 500,
                     fontSize: '13px',
+                    width:'180px',
                     mr: 4,
                     '&:hover': {
                       backgroundColor: '#00A76F29',
@@ -190,13 +189,13 @@ export default function SessionView({ minimal }) {
 
           <Grid md="3" px={1}>
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
-            {filteredContents?.map((item, key) => (
+            {contents?.contents?.map((item, key) => (
               <Link
                 key={key}
                 to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
                 style={{ textDecoration: 'none' }}
               >
-                <Card sx={{ mb: 2 }}>
+                <Card sx={{ mb: 2, backgroundColor:item?._id === contentDetails?._id && '#fff4dd' }}>
                   <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                     <Typography
                       fontWeight={600}
@@ -204,7 +203,7 @@ export default function SessionView({ minimal }) {
                       display="flex"
                       flexDirection="column"
                     >
-                      {item?.title}
+                      {`${key + 1}. ${item?.title}`}
                       <Stack direction="row" spacing={0} my="12px">
                         {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
                         {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}

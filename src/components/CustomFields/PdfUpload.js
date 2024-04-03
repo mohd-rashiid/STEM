@@ -107,7 +107,7 @@ export const PdfUploadCustom = ({
       const res = await post(deleteDefaultUrl, {
         public_id: id,
       });
-      if (res?.result === 'ok' || res?.result === 'not found') {
+      if (res?.result === 'ok' || res?.result === 'not found' || res?.message === 'File deleted successfully') {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
         dispatch(activeSnack({ type: 'success', message: 'File removed' }));
       } else {

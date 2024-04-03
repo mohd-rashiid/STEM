@@ -7,6 +7,7 @@ import {
   Card,
   Grid,
   Stack,
+  Button,
   Tooltip,
   CardMedia,
   Typography,
@@ -15,10 +16,11 @@ import {
   paginationClasses,
 } from '@mui/material';
 
-import { getAllSessions } from 'src/server/api/session';
+import { deleteSession, getAllSessions } from 'src/server/api/session';
 
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
+import { ConfirmDialog } from 'src/components/custom-dialog';
 
 import session from '../../assets/labModel/session.png';
 
@@ -29,10 +31,13 @@ SessionList.propTypes = {
 export default function SessionList({ handleEditSession }) {
   const dispatch = useDispatch();
 
-  const { sessionList } = useSelector((state) => ({
+  const { sessionList, deleteMessage } = useSelector((state) => ({
     loading: state.session.loading,
     sessionList: state.session.sessions,
+    deleteMessage: state.session.deleteMessage,
   }));
+
+  const [confirmDelete, setConfirmDelete] = useState({ value: '', status: false });
 
   const [pageSession, setPageSession] = useState(1);
   const totalSessions = sessionList?.total;
@@ -48,34 +53,53 @@ export default function SessionList({ handleEditSession }) {
     dispatch(getAllSessions(credentials));
   }, [dispatch, pageSession]);
 
-  // const handleDelete = (id) => {
-  //   const credentials = {
-  //     sessionId:id,
-  //     dispatch
-  //   }
-  //   dispatch(deleteSession(credentials))
-  // }
+  const handleDelete = (id) => {
+    setConfirmDelete({
+      value: id,
+      status: true,
+    });
+  };
+
+  const handleDeleteConfirmClick = () => {
+    const credentials = {
+      sessionId: confirmDelete?.value,
+      dispatch,
+    };
+    dispatch(deleteSession(credentials));
+  };
 
   return (
     <>
+      <ConfirmDialog
+        open={confirmDelete.status}
+        onClose={() => setConfirmDelete({ value: '', status: false })}
+        title="Delete"
+        content="Are you sure want to delete This Session ?"
+        deleteMessage={deleteMessage || {}}
+        action={
+          <Button variant="contained" color="error" onClick={handleDeleteConfirmClick}>
+            Delete
+          </Button>
+        }
+      />
       <Grid container spacing={1}>
         {sessionList &&
           sessionList?.sessions?.length > 0 &&
           sessionList?.sessions?.map((item, key) => (
-            <Grid md="4" sm={6} xs={12}>
+            <Grid md="3" sm={6} xs={12}>
               <Card
                 variant="outlined"
                 key={key}
-                sx={{ minWidth: 200, marginRight: '12px', marginTop: '20px', boxShadow: 'none' }}
+                sx={{ minWidth: 200, marginRight: '12px', marginTop: '20px', boxShadow: 'none'}}
               >
-                <CardContent>
+                <CardContent sx={{py:'12px !important', px:'15px !important'}}>
                   <Grid display="flex" justifyContent="space-between" alignItems="center">
                     <Box display="flex" alignItems="center">
                       <CardMedia
                         component="img"
                         image={session}
                         alt="green iguana"
-                        sx={{ width: '64px', height: '64px' }}
+                        sx={{ width: '50px', height: '50px' }}
                       />
                       <Stack ml="16px">
                         <Typography
@@ -94,14 +118,22 @@ export default function SessionList({ handleEditSession }) {
                         </TextMaxLine>
                       </Stack>
                     </Box>
-                    <Tooltip title="Edit">
-                      <Iconify
-                        onClick={() => handleEditSession(item)}
-                        sx={{ cursor: 'pointer' }}
-                        icon="solar:pen-bold"
-                      />
-                      {/* <Button onClick={()=> handleDelete(item?._id)}>Delete</Button> */}
-                    </Tooltip>
+                    <Stack direction="row" spacing={1}>
+                      <Tooltip title="Edit">
+                        <Iconify
+                          onClick={() => handleEditSession(item)}
+                          sx={{ cursor: 'pointer' }}
+                          icon="solar:pen-bold"
+                        />
+                      </Tooltip>
+                      <Tooltip title="Delete">
+                        <Iconify
+                          onClick={() => handleDelete(item?._id)}
+                          sx={{ cursor: 'pointer', color: 'red' }}
+                          icon="solar:trash-bin-trash-bold"
+                        />
+                      </Tooltip>
+                    </Stack>
                   </Grid>
                 </CardContent>
               </Card>

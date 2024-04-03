@@ -64,7 +64,12 @@ export default function OnBoardingContent({ onBoardingData }) {
   };
 
   const handleSession = (sessionData) => {
-    setSelectedSession({ ...selectedSession, count: sessionData?.count, title: sessionData?.title, id: sessionData?._id });
+    setSelectedSession({
+      ...selectedSession,
+      count: sessionData?.count,
+      title: sessionData?.title,
+      id: sessionData?._id,
+    });
   };
 
   const handleClasses = (classDetails) => {
@@ -128,7 +133,7 @@ export default function OnBoardingContent({ onBoardingData }) {
       e.preventDefault();
 
       const newDivision = {
-        school: item?.school,
+        school: item?.school?._id,
         school_class: item?._id,
         course: item?.course,
         title: e.target.value,
@@ -255,28 +260,28 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Grid container spacing={1} mt={4} mb={isMobile && 15}>
             {labModel?.labModels?.map((item, key) => (
               <Grid key={key} xs="12" sm="6" md="4" lg="3">
-                <Card sx={{ marginRight: '24px', mb: 2, minHeight:'200px' }}>
-                  <CardMedia component="img" height="250" image={labModel1} alt="green iguana" />
+                <Card sx={{ marginRight: '24px', mb: 2, minHeight: '200px' }}>
+                  <CardMedia
+                    component="img"
+                    height="250"
+                    image={
+                      item && item?.images?.length > 0 && item?.images[0]?.url
+                        ? item?.images[0]?.url
+                        : labModel1
+                    }
+                    alt="green iguana"
+                  />
                   <CardContent>
                     <Typography fontSize={15} fontWeight={600} component="div">
                       {item?.title}
                     </Typography>
-                    <Typography
-                      onClick={() => handleLabmodelData(item)}
-                      fontSize={13}
-                      fontWeight={400}
-                      pt={2}
-                      color="text.secondary"
-                      sx={{ textDecoration: 'underline', cursor: 'pointer' }}
-                    >
-                      {item?.description?.slice(0, 150)}{' '}
-                      {item?.description?.length > 150 && (
-                        <Typography variant="caption" color="#2196f3">
-                          ...View More
-                        </Typography>
-                      )}
+                    <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
+                      {item?.description?.slice(0, 150)}
                     </Typography>
-                    <Box display="flex" justifyContent="end" mt={5}>
+                    <Stack direction="row" justifyContent="end" spacing={1} mt={5}>
+                      <Button onClick={() => handleLabmodelData(item)} type="button">
+                        View more
+                      </Button>
                       <Button
                         size="medium"
                         sx={{
@@ -294,7 +299,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                         {selectedLabModel?.id === item?._id && <CheckIcon />}
                         {selectedLabModel?.id === item?._id ? 'Selected' : 'Select'}
                       </Button>
-                    </Box>
+                    </Stack>
                   </CardContent>
                 </Card>
               </Grid>
@@ -365,7 +370,7 @@ export default function OnBoardingContent({ onBoardingData }) {
       )}
       {activeStep === 2 && (
         <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15}>
-             <Box display="flex" mb={3}>
+          <Box display="flex" mb={3}>
             <Card
               variant="outlined"
               sx={{

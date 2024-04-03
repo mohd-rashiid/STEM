@@ -19,6 +19,7 @@ import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Iconify from 'src/components/iconify';
+import EmptyContent from 'src/components/empty-content';
 
 import labModel1 from '../../assets/labModel/img1.png';
 
@@ -287,6 +288,7 @@ export default function ProfileDetails({ formData }) {
             </Stack>
           ))}
         </Stack>
+        {schoolClassList?.total <=0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       </Card>
     </>
   );
