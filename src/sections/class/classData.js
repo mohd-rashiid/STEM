@@ -39,6 +39,10 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
   }));
   const [confirmDelete, setConfirmDelete] = useState({ value: '', status: false });
 
+  const handleCloseModal = () => {
+    setConfirmDelete({ value: '', status: false })
+  }
+
   const handleDelete = (id) => {
     setConfirmDelete({
       value: id,
@@ -50,6 +54,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
     const credentials = {
       classId: confirmDelete?.value,
       dispatch,
+      handleCloseModal
     };
     dispatch(deleteClass(credentials));
   };
@@ -58,7 +63,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
     <>
       <ConfirmDialog
         open={confirmDelete.status}
-        onClose={() => setConfirmDelete({ value: '', status: false })}
+        onClose={handleCloseModal}
         title="Delete"
         content="Are you sure want to delete This Class ?"
         deleteMessage={deleteMessage || {}}
@@ -76,7 +81,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
               <Card
                 variant="outlined"
                 key={key}
-                sx={{ minWidth: 244, marginRight: '24px', marginTop: '40px', boxShadow: 'none' }}
+                sx={{ minWidth: 244, marginRight: '24px', marginTop: '40px', boxShadow: 'none', minHeight:'95px' }}
               >
                 <CardContent>
                   <Grid display="flex" justifyContent="space-between" alignItems="center">
@@ -91,6 +96,9 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                         <Typography fontSize={16} fontWeight={600}>
                           {item?.title}
                         </Typography>
+                        {!item?.course && (
+                        <Typography variant='caption' color="red">{`"No Course Added"`}</Typography>
+                        )}
                         <TextMaxLine variant="caption" line={4}>
                           {item?.description}
                         </TextMaxLine>

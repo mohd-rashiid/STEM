@@ -152,7 +152,7 @@ export default function ClassDialog({
 
   const optionSession = [
     ...(sessionList?.sessions || []).map((results) => ({
-      label: results?.title,
+      label: `${results?.title} (${results?.count})`,
       value: results?._id,
     })),
   ];
@@ -201,7 +201,7 @@ export default function ClassDialog({
         ...data,
         lab_model: selectedLabModel,
         session: selectedSession,
-        course: selectedCourse?.value,
+        course: selectedCourse?.value || null,
       },
       dispatch,
       handleClose,
@@ -215,7 +215,7 @@ export default function ClassDialog({
         ...data,
         lab_model: selectedLabModel,
         session: selectedSession,
-        course: selectedCourse?.value,
+        course: selectedCourse?.value || null,
       },
       classId: isUpdate?._id,
       dispatch,
@@ -343,6 +343,7 @@ export default function ClassDialog({
                 ...params.inputProps,
                 autoComplete: 'new-password', // disable autocomplete and autofill
               }}
+              helperText='Classes created without course will not be shown in onboarding'
             />
           )}
         />

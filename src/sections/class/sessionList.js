@@ -86,20 +86,20 @@ export default function SessionList({ handleEditSession }) {
         {sessionList &&
           sessionList?.sessions?.length > 0 &&
           sessionList?.sessions?.map((item, key) => (
-            <Grid md="4" sm={6} xs={12}>
+            <Grid md="3" sm={6} xs={12}>
               <Card
                 variant="outlined"
                 key={key}
-                sx={{ minWidth: 200, marginRight: '12px', marginTop: '20px', boxShadow: 'none' }}
+                sx={{ minWidth: 200, marginRight: '12px', marginTop: '20px', boxShadow: 'none'}}
               >
-                <CardContent>
+                <CardContent sx={{py:'12px !important', px:'15px !important'}}>
                   <Grid display="flex" justifyContent="space-between" alignItems="center">
                     <Box display="flex" alignItems="center">
                       <CardMedia
                         component="img"
                         image={session}
                         alt="green iguana"
-                        sx={{ width: '64px', height: '64px' }}
+                        sx={{ width: '50px', height: '50px' }}
                       />
                       <Stack ml="16px">
                         <Typography

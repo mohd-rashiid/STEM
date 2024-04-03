@@ -10,6 +10,7 @@ export const classesSlice = createSlice({
     loading: false,
     error: {},
     classes: {},
+    deleteMessage:{}
   },
   reducers: {
     clearStaffError: (state) => {
@@ -86,11 +87,12 @@ export const classesSlice = createSlice({
       const jsonState = covertToJSON(state)?.classes;
       const modifiedClassList = {
         ...jsonState,
-        classes: jsonState?.classes?.filter((i) => i._id !== action?.payload),
+        classes: jsonState?.classes?.filter((i) => i._id !== action?.payload?._id),
       };
       state.loading = false;
       state.classes = modifiedClassList;
       state.error = {};
+      state.deleteMessage = action.payload
     },
     [deleteClass.rejected]: (state, action) => {
       state.loading = false;

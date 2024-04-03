@@ -18,6 +18,7 @@ export const createSchoolCourse = createAsyncThunk(
         const getSchoolUserProfile = await get('/school-user');
         useSetEncryptLocalData('isOnBoarded', getSchoolUserProfile?.is_onboarded);
         // if (getSchoolUserProfile?.is_onboarded) {
+        // dispatch(getSchoolUserProfile({ dispatch }));
         navigate(paths.dashboard.root);
         return response;
         // }

@@ -83,7 +83,7 @@ export default function ClassList() {
   useEffect(() => {
     if (sessionList && sessionList?.sessions && sessionList?.sessions[0]) {
       setSelectedSession({
-        label: sessionList?.sessions[0]?.title,
+        label: `${sessionList?.sessions[0]?.title} (${sessionList?.sessions[0]?.count})`,
         value: sessionList?.sessions[0]?._id,
       });
     }
@@ -142,7 +142,7 @@ export default function ClassList() {
 
   const optionSession = [
     ...(sessionList?.sessions || []).map((results) => ({
-      label: results?.title,
+      label: `${results?.title} (${results?.count})`,
       value: results?._id,
     })),
   ];
