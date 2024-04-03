@@ -129,7 +129,6 @@ export default function CourseListView({ minimal, partnerId }) {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
       schoolClass: selectedClass,
       dispatch,
     };

@@ -1,21 +1,23 @@
 import PropTypes from 'prop-types';
 
-import Box from '@mui/material/Box';
+// import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import ScienceIcon from '@mui/icons-material/Science';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+// import { useResponsive } from 'src/hooks/use-responsive';
 
-import labModelImage from 'src/assets/labModel/labmodel.png';
+import { colors } from 'src/theme/colors';
+// import labModelImage from 'src/assets/labModel/labmodel.png';
 
-import Image from 'src/components/image';
+// import Image from 'src/components/image';
 import TextMaxLine from 'src/components/text-max-line';
 
 // ----------------------------------------------------------------------
 
 export default function LabModelItemHorizontal({ post }) {
 
-  const smUp = useResponsive('up', 'sm');
+  // const smUp = useResponsive('up', 'sm');
 
   const {
     name,
@@ -23,8 +25,8 @@ export default function LabModelItemHorizontal({ post }) {
   } = post;
 
   return (
-    <Stack component={Card} direction="row">
-      {smUp && (
+    <Stack component={Card} direction="row" alignItems="center" p={2}>
+      {/* {smUp && (
         <Box
           sx={{
             width: 120,
@@ -35,7 +37,8 @@ export default function LabModelItemHorizontal({ post }) {
         >
           <Image alt={name} src={labModelImage} sx={{ height: 1, borderRadius: 0 }} />
         </Box>
-      )}
+      )} */}
+      <ScienceIcon sx={{fontSize:'40px', ml:2, color: colors.secondary_1}}/>
       <Stack
         sx={{
           p: (theme) => theme.spacing(2, 2, 2, 2),

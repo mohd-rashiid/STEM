@@ -166,7 +166,7 @@ export const PdfUploadCustom = ({
             <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Stack flexDirection="row" alignItems="center">
-                <Button variant="outlined" color="inherit" sx={{ color: 'gray' }}>
+                <Button variant="outlined" color="inherit" sx={{ color: 'gray', width:'200px' }}>
                   {title || 'Select File'}{' '}
                   {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
                 </Button>

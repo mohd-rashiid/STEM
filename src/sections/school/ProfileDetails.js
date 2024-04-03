@@ -37,17 +37,6 @@ export default function ProfileDetails({ formData }) {
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
-  const handleDivisions = (classId) => {
-    const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
-      (item) => item?.school_class?._id === classId
-    );
-    return filteredDivisions;
-  };
-
-  console.log(() => handleDivisions('65ce166cd0781833ae442b48'));
-  console.log(schoolDivision);
-  console.log(schoolClassList);
-
   const contactDetails = [
     {
       name: data?.phone,
@@ -205,15 +194,27 @@ export default function ProfileDetails({ formData }) {
     const credentials = {
       page: 1,
       search: '',
-      limit: schoolDivision?.total || 10,
       schoolClass: '',
       dispatch,
       data: 'full',
+      school:schoolId
     };
     dispatch(getAllSchoolDivision(credentials));
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
+
+  const handleDivisions = (classId) => {
+      const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
+        (item) => item?.school_class?._id === classId
+      );
+      console.log('filteredDivisions', filteredDivisions);
+      return filteredDivisions;
+  };
+
+  // console.log(() => handleDivisions('65ce166cd0781833ae442b48'));
+  console.log("schoolDivision", schoolDivision);
+  console.log(schoolClassList);
 
   return (
     <>
@@ -266,29 +267,29 @@ export default function ProfileDetails({ formData }) {
                 :
               </Typography>
               {handleDivisions(item?._id)?.map((div) => (
-                <Chip
-                  label={div?.title}
-                  className="div-chip"
-                  sx={{
-                    width: 'max-content',
-                    height: '40px',
-                    borderRadius: '50px',
-                    color: '#212B36',
-                    backgroundColor: 'white',
-                    fontSize: '14px',
-                    fontWeight: 700,
-                    border: '1px solid #919EAB52',
-                    marginLeft: '12px',
-                    '&:hover': {
+                  <Chip
+                    label={div?.title}
+                    className="div-chip"
+                    sx={{
+                      width: 'max-content',
+                      height: '40px',
+                      borderRadius: '50px',
+                      color: '#212B36',
                       backgroundColor: 'white',
-                    },
-                  }}
-                />
-              ))}
+                      fontSize: '14px',
+                      fontWeight: 700,
+                      border: '1px solid #919EAB52',
+                      marginLeft: '12px',
+                      '&:hover': {
+                        backgroundColor: 'white',
+                      },
+                    }}
+                  />
+                ))}
             </Stack>
           ))}
         </Stack>
-        {schoolClassList?.total <=0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+        {schoolClassList?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       </Card>
     </>
   );
