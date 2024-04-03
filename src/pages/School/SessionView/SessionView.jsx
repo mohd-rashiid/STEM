@@ -1,12 +1,13 @@
 import PropType from 'prop-types';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
 import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
+import { useParams, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Check } from '@mui/icons-material';
 import LockIcon from '@mui/icons-material/Lock';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
@@ -34,9 +35,12 @@ import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
+  const location = useLocation()
   const params = useParams();
   const theme = useTheme();
   const isMobile = useResponsive('down', 'md');
+
+  const schoolCourseId = location?.search.replace('?search=', '')
 
   const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
@@ -129,6 +133,16 @@ export default function SessionView({ minimal }) {
             }}
           />
         )} */}
+        <Button
+          startIcon={<ArrowBackIcon />}
+          component={Link}
+          to={paths?.dashboard?.course_view(schoolCourseId)}
+          variant="outlined"
+          type='button'
+          sx={{ mb: 3, px: 2 }}
+        >
+          Go back to courses
+        </Button>
         <Grid container flexDirection={isMobile ? 'column' : 'row'}>
           <Grid md="9" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -155,7 +169,7 @@ export default function SessionView({ minimal }) {
                     p: '8px',
                     fontWeight: 500,
                     fontSize: '13px',
-                    width:'180px',
+                    width: '180px',
                     mr: 4,
                     '&:hover': {
                       backgroundColor: '#00A76F29',
@@ -195,7 +209,9 @@ export default function SessionView({ minimal }) {
                 to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
                 style={{ textDecoration: 'none' }}
               >
-                <Card sx={{ mb: 2, backgroundColor:item?._id === contentDetails?._id && '#fff4dd' }}>
+                <Card
+                  sx={{ mb: 2, backgroundColor: item?._id === contentDetails?._id && '#fff4dd' }}
+                >
                   <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                     <Typography
                       fontWeight={600}

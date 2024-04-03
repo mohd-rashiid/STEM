@@ -12,6 +12,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getDashboardData } from 'src/server/api/dashboard';
+import { getSchoolUserProfile } from 'src/server/api/schoolUser';
 
 import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -55,6 +56,10 @@ export default function DashboardSchoolApp() {
       navigate(paths.dashboard.onBoarding);
     }
   }, [isOnBoarded, isSuccess, navigate, schoolUserProfile]);
+
+  useEffect(()=> {
+    dispatch(getSchoolUserProfile ({dispatch}))
+  },[dispatch])
 
   const settings = useSettingsContext();
 

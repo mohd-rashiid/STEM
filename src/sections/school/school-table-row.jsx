@@ -142,12 +142,10 @@ export default function SchoolTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell align="center">{phone}</TableCell>
-          <TableCell align="center">{email}</TableCell>
-          <TableCell align="left">
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+          <TableCell align="start">{phone}</TableCell>
+          <TableCell align="start">{email}</TableCell>
+          <TableCell align="center">
               {lab_model?.title}
-            </Typography>
           </TableCell>
           {role === 'super_admin' && (
             <>

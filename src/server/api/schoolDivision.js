@@ -25,16 +25,17 @@ export const createSchoolDivision = createAsyncThunk(
 
 export const getAllSchoolDivision = createAsyncThunk(
   'school-division/list',
-  async ({ page, search, limit, schoolClass, dispatch, isFullData }) => {
+  async ({ page, search, limit, schoolClass, dispatch, isFullData, school }) => {
     try {
       const URL = `/school-division/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
-      }&school_class=${schoolClass || ''}&data=${isFullData || 'full'}`;
+      }&school_class=${schoolClass || ''}&school=${school || ''}`;
 
-      const URL_DROPDOWN = `/school-division/admin/all?search=${search && search}`;
+      const URL_NO_LIMIT = `/school-division/admin/all?page=${page || 1}&search=${
+        search || ''
+      }&school_class=${schoolClass || ''}&data=${isFullData || 'full'}&school=${school || ''}`;
 
-      const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      const response = await get(limit ? URL : URL_NO_LIMIT);
       if (response) {
         return response;
       }
@@ -93,9 +94,7 @@ export const deleteSchoolDivision = createAsyncThunk(
     try {
       const response = await del(`/school-division/admin/${schoolDivisionId}/`);
       if (response) {
-        dispatch(
-          activeSnack({ type: 'success', message: 'School Division deleted Successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'School Division deleted Successfully' }));
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

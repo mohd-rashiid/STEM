@@ -178,27 +178,25 @@ export default function OnBoarding() {
     if (activeStep === 2) {
       const credentials = {
         page: 1,
-        search: '',
         dispatch,
-        limit: 10,
+        limit: 20,
+        school: schoolId,
       };
       dispatch(getAllSchoolClass(credentials));
     }
-  }, [activeStep, dispatch]);
+  }, [activeStep, dispatch, schoolId]);
 
   useEffect(() => {
     if (activeStep === 3) {
       const credentials = {
         page: 1,
-        search: '',
-        limit: 10,
-        schoolClass: '',
         dispatch,
         data: 'full',
+        school: schoolId,
       };
       dispatch(getAllSchoolDivision(credentials));
     }
-  }, [activeStep, dispatch]);
+  }, [activeStep, dispatch, schoolId]);
 
   const { handleSubmit } = useForm({
     defaultValues: {},
@@ -268,7 +266,7 @@ export default function OnBoarding() {
                 paddingRight: '20px',
                 paddingLeft: '20px',
                 alignItems: isMobile && 'center',
-                marginBottom:'50px'
+                marginBottom: '50px',
               }}
             >
               {activeStep !== 0 && (

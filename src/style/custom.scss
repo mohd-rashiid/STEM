@@ -395,6 +395,10 @@ input {
       width: 1000px;
       height: 550px;
     }
+    @media screen and (max-width: 1800px) {
+      width: 750px;
+      height: 450px;
+    }
     @media screen and (max-width: 1440px) {
       width: 720px;
       height: 450px;
