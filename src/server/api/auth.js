@@ -268,7 +268,7 @@ export const studentLoginApi = createAsyncThunk(
 
 export const studentRegisterApi = createAsyncThunk(
   'auth/student/register',
-  async ({ state, enqueueSnackbar, navigate }) => {
+  async ({ state, enqueueSnackbar, navigate, isExam }) => {
     try {
       const response = await post('/student/register', state);
       if (response?.message) {
@@ -277,7 +277,11 @@ export const studentRegisterApi = createAsyncThunk(
       if (response?.createStudentData?._id) {
         localStorage.setItem('userRole', 'student');
         enqueueSnackbar(response?.setPasswordData?.message);
-        navigate(paths.auth.login_academy, { replace: true });
+        if (isExam) {
+          navigate(`${paths.auth.login_academy}?${isExam}`, { replace: true });
+        } else {
+          navigate(paths.auth.login_academy, { replace: true });
+        }
         return response;
       }
       return enqueueSnackbar('something went wrong', { variant: 'error' });

@@ -83,12 +83,12 @@ export const sessionSlice = createSlice({
       };
       state.loading = false;
       state.sessions = modifiedSessionList;
-      state.deleteMessage = action.payload
       state.error = {};
     },
     [deleteSession.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
+      state.deleteMessage = action.error
     },
   },
 });

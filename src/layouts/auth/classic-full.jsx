@@ -9,7 +9,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { colors } from 'src/theme/colors';
 import { bgGradient } from 'src/theme/css';
 
-import Logo from 'src/components/logo';
+import LogoAcademy from 'src/components/logo/logoAcademy';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ export default function AuthClassicLayoutFull({ children, image, role }) {
   const mdUp = useResponsive('up', 'md');
 
   const renderLogo = (
-    <Logo
+    <LogoAcademy
       sx={{
         zIndex: 9,
         position: 'absolute',

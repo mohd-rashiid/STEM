@@ -20,7 +20,12 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { colors } from 'src/theme/colors';
 import { bgGradient } from 'src/theme/css';
-import { adminLoginApi, loginSchoolApi, studentLoginApi, loginPartnerApi } from 'src/server/api/auth';
+import {
+  adminLoginApi,
+  loginSchoolApi,
+  studentLoginApi,
+  loginPartnerApi,
+} from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -29,12 +34,14 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const location = useLocation()
+  const location = useLocation();
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
     loading: state.auth.loginLoading,
   }));
+
+  const isAcadamyExam = location?.search.substring(1);
 
   const password = useBoolean();
   const theme = useTheme();
@@ -64,7 +71,7 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
-      isExam: location?.search.substring(1)
+      isExam: isAcadamyExam,
     };
 
     switch (role) {
@@ -91,15 +98,20 @@ export default function LoginView({ role }) {
 
   const renderHeadAcademy = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
-      <Typography color={colors.stem_blue} variant="h4">Login in to
-        STEM-Xpert academy</Typography>
+      <Typography color={colors.stem_blue} variant="h4">
+        Login in to STEM-Xpert academy
+      </Typography>
 
       <Typography
         sx={{ fontWeight: '200', color: '#767676', fontSize: '14px', textAlign: 'start' }}
       >
         New User? &nbsp;
         <Link
-          href={paths.auth.academy_registration}
+          href={
+            isAcadamyExam === 'isExam'
+              ? `${paths.auth.academy_registration}?${isAcadamyExam}`
+              : paths.auth.academy_registration
+          }
           variant="body2"
           sx={{
             alignSelf: 'flex-end',
@@ -171,7 +183,10 @@ export default function LoginView({ role }) {
       </Link>
 
       <LoadingButton
-        sx={{ backgroundColor: role === AuthRoles.academy ? colors.stem_blue : '#F49935', color: 'white' }}
+        sx={{
+          backgroundColor: role === AuthRoles.academy ? colors.stem_blue : '#F49935',
+          color: 'white',
+        }}
         fullWidth
         size="large"
         type="submit"
@@ -206,17 +221,20 @@ export default function LoginView({ role }) {
   );
 
   return (
-    <Stack sx={{
-      backgroundColor: 'white', padding: role !== AuthRoles.academy && '3rem 2rem', borderRadius: '10px ',
-      ...bgGradient({
-        color: alpha(
-          theme.palette.background.default,
-          theme.palette.mode === 'light' ? 0.88 : 0.94
-        ),
-        imgUrl: '/assets/background/overlay_2.jpg',
-      }),
-
-    }}>
+    <Stack
+      sx={{
+        backgroundColor: 'white',
+        padding: role !== AuthRoles.academy && '3rem 2rem',
+        borderRadius: '10px ',
+        ...bgGradient({
+          color: alpha(
+            theme.palette.background.default,
+            theme.palette.mode === 'light' ? 0.88 : 0.94
+          ),
+          imgUrl: '/assets/background/overlay_2.jpg',
+        }),
+      }}
+    >
       {role === AuthRoles.academy ? renderHeadAcademy : renderHead}
 
       {error?.message && (

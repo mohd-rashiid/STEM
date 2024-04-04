@@ -157,7 +157,7 @@ export const deleteClass = createAsyncThunk(
         if (response?._id && handleCloseModal) {
           handleCloseModal();
         }
-        dispatch(activeSnack({ type: 'success', message: response?.message }));
+        dispatch(activeSnack({ type: 'success', message: 'Class deleted successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
