@@ -61,7 +61,7 @@ export const passwordReset = createAsyncThunk(
           case 'school':
             return router.push(paths.auth.login_school);
           case 'student':
-            return router.push(paths.auth.login_academy);
+            return router.push(`${paths.auth.login_academy}?isExam`);
 
           default:
             router.push(paths.auth.login);
