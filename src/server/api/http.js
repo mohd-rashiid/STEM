@@ -13,7 +13,7 @@ export const DEV_BASE_URL = 'http://192.168.1.70:7000';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 
 const axios = axiosApi.create({
-  baseURL: DEV_BASE_URL,
+  baseURL: PRO_BASE_URL,
 });
 
 axios.interceptors.request.use(
