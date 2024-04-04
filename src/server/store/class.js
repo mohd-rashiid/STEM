@@ -92,11 +92,11 @@ export const classesSlice = createSlice({
       state.loading = false;
       state.classes = modifiedClassList;
       state.error = {};
-      state.deleteMessage = action.payload
     },
     [deleteClass.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
+      state.deleteMessage = action.error
     },
   },
 });

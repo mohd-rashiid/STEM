@@ -104,17 +104,32 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
 
   console.log(location.pathname);
 
+  const handleLogoRoute = () => {
+    switch (location?.pathname) {
+      case `${paths.public.academy_landing}/home`:
+      case `${paths.public.course_view(params?.id)}`:
+        return paths.public.academy_landing;
+      case paths.auth.login_academy:
+        return paths.auth.login_academy;
+      case paths.auth.academy_registration:
+        return paths.auth.academy_registration;
+      default:
+        return paths.auth.exams;
+    }
+  };
+
   return (
     <>
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
-          href={
-            location?.pathname === `${paths.public.academy_landing}/home` ||
-            location?.pathname === paths.public.course_view(params?.id)
-              ? paths.public.academy_landing
-              : paths.auth.exams
-          }
+          href={handleLogoRoute()}
+          // href={
+          //   location?.pathname === `${paths.public.academy_landing}/home` ||
+          //   location?.pathname === paths.public.course_view(params?.id)
+          //     ? paths.public.academy_landing
+          //     : paths.auth.exams
+          // }
           sx={{ display: 'contents' }}
         >
           {logoDark}
@@ -122,12 +137,13 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
       ) : (
         <Link
           component={RouterLink}
-          href={
-            location?.pathname === `${paths.public.academy_landing}/home` ||
-            location?.pathname === paths.public.course_view(params?.id)
-              ? paths.public.academy_landing
-              : paths.auth.exams
-          }
+          href={handleLogoRoute()}
+          // href={
+          //   location?.pathname === `${paths.public.academy_landing}/home` ||
+          //   location?.pathname === paths.public.course_view(params?.id)
+          //     ? paths.public.academy_landing
+          //     : paths.auth.exams
+          // }
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}

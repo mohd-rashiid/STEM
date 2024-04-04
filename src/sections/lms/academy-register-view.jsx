@@ -1,9 +1,9 @@
 import * as Yup from 'yup';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import { useLocation, useNavigate } from 'react-router';
 
 import Link from '@mui/material/Link';
 import { Alert } from '@mui/material';
@@ -25,6 +25,7 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function AcademyRegisterView() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const location = useLocation();
   const { enqueueSnackbar } = useSnackbar();
 
   const { error, loading } = useSelector((state) => ({
@@ -32,9 +33,12 @@ export default function AcademyRegisterView() {
     loading: state.auth.loginLoading,
   }));
 
+  const isAcadamyExam = location?.search.substring(1);
+
   const RegisterSchema = Yup.object().shape({
     name: Yup.string().required('Email is required'),
-    phone: Yup.string().required('Phone required')
+    phone: Yup.string()
+      .required('Phone required')
       .min(10, 'Phone must be at least 10 characters')
       .max(10, 'Phone must not exceed 10 characters'),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
@@ -62,19 +66,27 @@ export default function AcademyRegisterView() {
       state: data,
       enqueueSnackbar,
       navigate,
+      isExam: isAcadamyExam,
     };
     dispatch(studentRegisterApi(credentials));
   });
 
   const renderHead = (
     <Stack spacing={2} sx={{ mb: 5, position: 'relative' }}>
-      <Typography variant="h4">Create your account in
-        STEM-Xpert academy</Typography>
+      <Typography variant="h4">Create your account in STEM-Xpert academy</Typography>
 
       <Stack direction="row" spacing={0.5}>
         <Typography variant="body2"> Already have an account? </Typography>
 
-        <Link href={paths.auth.login_academy} component={RouterLink} variant="subtitle2">
+        <Link
+          href={
+            isAcadamyExam === 'isExam'
+              ? `${paths.auth.login_academy}?${isAcadamyExam}`
+              : paths.auth.login_academy
+          }
+          component={RouterLink}
+          variant="subtitle2"
+        >
           Login
         </Link>
       </Stack>
@@ -112,8 +124,8 @@ export default function AcademyRegisterView() {
       <RHFTextField required name="phone" label="Phone number" />
       <RHFTextField required name="email" label="Email address" />
 
-      <Typography variant='caption' color={colors.secondary_1} display="flex" alignItems="center">
-        <InfoRoundedIcon fontSize='small' sx={{ mx: 1 }} />
+      <Typography variant="caption" color={colors.secondary_1} display="flex" alignItems="center">
+        <InfoRoundedIcon fontSize="small" sx={{ mx: 1 }} />
         We will send a verification mail that includes the password of your account
       </Typography>
 
