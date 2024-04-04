@@ -20,7 +20,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useParams } from 'react-router';
 
-import { getAllContents } from 'src/server/api/content';
+import { getAllContents, getContentDetails } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -59,12 +59,12 @@ export default function Content() {
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
-  const { loading, contents } = useSelector((state) => ({
+  const { loading, contents, contentDetails } = useSelector((state) => ({
     loading: state.content.loading,
     contents: state.content.contents,
-
+    contentDetails: state.content.contentDetails,
   }));
-  console.log(contents);
+
   const identifier = 'admin-courseContent';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -195,10 +195,16 @@ export default function Content() {
     [router]
   );
   const handleEditClick = (row) => {
-    if (row) {
+    const credentials = {
+      contentId: row?._id,
+      dispatch,
+    };
+    dispatch(getContentDetails(credentials));
+
+    if (contentDetails?._id) {
       setOpenContentId(row);
+      setOpenCreateContentDialog(true);
     }
-    setOpenCreateContentDialog(true);
   };
   const handleFilters = (Type) => {
     switch (Type) {

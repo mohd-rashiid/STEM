@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
+import parse from 'html-react-parser';
 import { useDispatch } from 'react-redux';
 import { useState, useEffect } from 'react';
 
@@ -276,7 +277,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                       {item?.title}
                     </Typography>
                     <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
-                      {item?.description?.slice(0, 150)}
+                      {parse(item?.description?.slice(0, 150))}
                     </Typography>
                     <Stack direction="row" justifyContent="end" spacing={1} mt={5}>
                       <Button onClick={() => handleLabmodelData(item)} type="button">

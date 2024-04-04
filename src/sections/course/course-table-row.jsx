@@ -142,8 +142,9 @@ export default function CourseTableRow({
           </TextMaxLine>
         </TableCell>
 
-        <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
-          ?.title || '---'}</TableCell>
+        {/* <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
+          ?.title || '---'}</TableCell> */}
+
         <TableCell>{
           lab_model?.title || '---'}</TableCell>
 

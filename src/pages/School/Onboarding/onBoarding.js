@@ -262,7 +262,7 @@ export default function OnBoarding() {
                 backgroundColor: isMobile && '#f3f3f3',
                 left: isMobile && '0px',
                 paddingBottom: isMobile && '30px',
-                paddingTop: isMobile && '30px',
+                paddingTop: '30px',
                 paddingRight: '20px',
                 paddingLeft: '20px',
                 alignItems: isMobile && 'center',

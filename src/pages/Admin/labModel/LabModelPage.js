@@ -1,4 +1,5 @@
 import moment from 'moment';
+import parse from 'html-react-parser';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -22,7 +23,7 @@ import {
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
+import { getAllLabModel, deleteLabModel, getLabModelDetails } from 'src/server/api/labModel';
 
 // components
 import Iconify from 'src/components/iconify';
@@ -61,11 +62,12 @@ const TABLE_HEAD = [
 export default function LabModel() {
   const dispatch = useDispatch();
 
-  const { loading, labModelList, ExcelData } = useSelector((state) => ({
+  const { loading, labModelList, ExcelData, LabModelDetails } = useSelector((state) => ({
     loading: state.labModel.loading,
     labModelList: state.labModel.labModel,
     schoolList: state.school.school,
     ExcelData: state.excel.ExcelData,
+    LabModelDetails: state.labModel.LabModelDetails,
   }));
 
   console.log(ExcelData);
@@ -157,10 +159,16 @@ export default function LabModel() {
   };
 
   const handleEditClick = (item) => {
-    if (item) {
+    const credentialsCreate = {
+      labModelId: item?._id,
+      dispatch,
+    };
+    dispatch(getLabModelDetails(credentialsCreate));
+
+    if (LabModelDetails?._id) {
       setOpenLabModelId(item);
+      setOpenCreateLabModelDialog(true);
     }
-    setOpenCreateLabModelDialog(true);
   };
 
   // school
@@ -215,14 +223,14 @@ export default function LabModel() {
   ];
 
   const excelDownloadData = map(ExcelData?.labModels, (item, key) => {
-    console.log('Mapped item:', item); // Add this line
+    console.log('Mapped item:', item);
     return {
       ...item,
       sl: key,
       title: item.title,
       description: item?.description,
       lab_cost: item.lab_cost,
-      equipment_list: item.equipment_list?.map((eq) => eq.name), // Format the equipment list
+      equipment_list: item.equipment_list?.map((eq) => eq.name),
     };
   });
 
@@ -420,7 +428,8 @@ export default function LabModel() {
                           }}
                         >
                           <TextMaxLine variant="caption" line={3}>
-                            {description}
+                            {/* {description} */}
+                            {parse(description)}
                           </TextMaxLine>
                         </TableCell>
 

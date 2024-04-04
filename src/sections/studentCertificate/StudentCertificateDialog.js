@@ -1,13 +1,10 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import jsPDF from 'jspdf';
 import * as React from 'react';
 import PropTypes from 'prop-types';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { toPng } from 'html-to-image';
 import { useRef, useState } from 'react';
 
 import { LoadingButton } from '@mui/lab';
-// import { orange } from '@mui/material/colors';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
@@ -26,13 +23,13 @@ import {
   DialogContent,
 } from '@mui/material';
 
-import backgroundImage from 'src/assets/Dashboard/certificate.png'
+import backgroundImage from 'src/assets/Dashboard/certificate.png';
 import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
 
 StudentCertificateDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  certificateData:PropTypes.any
+  certificateData: PropTypes.any,
 };
 
 export default function StudentCertificateDialog({ open, setOpen, certificateData }) {
@@ -42,7 +39,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
 
   const [certificateType, setCertificateType] = useState('');
 
-  const {name, date, certificateNUmber, exam} = certificateData
+  const { name, date, certificateNUmber, exam } = certificateData;
 
   const handleClose = () => {
     setOpen(false);
@@ -53,8 +50,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
   };
 
   const handleDownloadImage = () => {
-    toPng(certificateRef.current)
-    .then((dataUrl) => {
+    toPng(certificateRef.current).then((dataUrl) => {
       const link = document.createElement('a');
       link.download = 'certificate.png';
       link.href = dataUrl;
@@ -87,16 +83,16 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
 
   const handleDownloadCertificate = () => {
     if (certificateType === 'pdf') {
-      handleDownloadPDF()
+      handleDownloadPDF();
       setOpen(false);
     }
     if (certificateType === 'img') {
-      handleDownloadImage()
+      handleDownloadImage();
       setTimeout(() => {
         setOpen(false);
-      }, 5000)
+      }, 5000);
     }
-  }
+  };
 
   return (
     <div>
@@ -173,14 +169,24 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
             </Button>
           </Stack>
           <Stack direction="row" justifyContent="end" mb={3}>
-            <LoadingButton disabled={!certificateType} variant="contained" color="success" startIcon={<DownloadIcon />} onClick={handleDownloadCertificate}>
+            <LoadingButton
+              disabled={!certificateType}
+              variant="contained"
+              color="success"
+              startIcon={<DownloadIcon />}
+              onClick={handleDownloadCertificate}
+            >
               Download
             </LoadingButton>
           </Stack>
         </DialogContent>
       </Dialog>
-      <Stack display='none'> 
-        <StudentCertificate certificateRef={certificateRef} id='certificate-content' backgroundImage={backgroundImage}/>
+      <Stack display="none">
+        <StudentCertificate
+          certificateRef={certificateRef}
+          id="certificate-content"
+          backgroundImage={backgroundImage}
+        />
       </Stack>
     </div>
   );

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import Masonry from 'react-masonry-css';
 
 import { useTheme } from '@mui/material/styles';
@@ -49,28 +48,28 @@ export default function LabModelViewDialog({ open, setOpen, data }) {
             Equipments
           </Typography>
           <Stack mx={5}>
-          <Grid item container spacing={2}>
-            <Masonry
-              breakpointCols={breakpointColumnsObj}
-              className="my-masonry-grid"
-              style={{ display: 'flex', width: '100%' }}
-              columnClassName="my-masonry-grid_column"
-            >
-              {data?.equipment_list?.map((item, key) => (
-                <Grid item md="12" my="15px" mx="10px">
-                  <Card key={key} sx={{ p: 2 }}>
-                    <Typography fontSize={18}>{item?.name}</Typography>
-                    <Typography variant="caption">{item?.description}</Typography>
-                  </Card>
-                </Grid>
-              ))}
-            </Masonry>
-            {data?.equipment_list?.length <= 0 && (
-              <Typography width="100%" textAlign="center" pt={2} color="#2196f3">
-                No Equipments Yet !
-              </Typography>
-            )}
-          </Grid>
+            <Grid item container spacing={2}>
+              <Masonry
+                breakpointCols={breakpointColumnsObj}
+                className="my-masonry-grid"
+                style={{ display: 'flex', width: '100%' }}
+                columnClassName="my-masonry-grid_column"
+              >
+                {data?.equipment_list?.map((item, key) => (
+                  <Grid item md="12" my="15px" mx="10px">
+                    <Card key={key} sx={{ p: 2 }}>
+                      <Typography fontSize={18}>{item?.name}</Typography>
+                      <Typography variant="caption">{item?.description}</Typography>
+                    </Card>
+                  </Grid>
+                ))}
+              </Masonry>
+              {data?.equipment_list?.length <= 0 && (
+                <Typography width="100%" textAlign="center" pt={2} color="#2196f3">
+                  No Equipments Yet !
+                </Typography>
+              )}
+            </Grid>
           </Stack>
         </DialogContent>
       </Dialog>

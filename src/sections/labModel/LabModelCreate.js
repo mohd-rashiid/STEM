@@ -1,5 +1,7 @@
+import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import { useForm, useFieldArray } from 'react-hook-form';
 
@@ -18,23 +20,19 @@ import {
   Typography,
   IconButton,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
 
-import Iconify from 'src/components/iconify';
-import { RHFTextField } from 'src/components/hook-form';
-
-// import ReactDragListView from 'react-drag-listview';
-
-import * as Yup from 'yup';
-import { yupResolver } from '@hookform/resolvers/yup';
-
 // components
 import { colors } from 'src/theme/colors';
+import { getAllSessions } from 'src/server/api/session';
 import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
 
+import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
+import { RHFEditor, RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateLabModelDialog.propTypes = {
@@ -46,6 +44,7 @@ CreateLabModelDialog.propTypes = {
 
 const initial = {
   description: '',
+  curriculum_data: '',
   lab_cost: '',
   name: '',
   equipment_list: [
@@ -61,10 +60,10 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const [labImagePreview, setLabImagePreview] = useState([]);
-  console.log("labImagePreview", labImagePreview);
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
+    curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
     equipment_list: Yup.lazy(() =>
@@ -83,10 +82,21 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     handleClear();
   };
 
-  const { loading, error } = useSelector((state) => ({
+  const { loading, error, LabModelDetails } = useSelector((state) => ({
     loading: state.country.loading,
     error: state.country.error,
+    LabModelDetails: state.labModel.LabModelDetails,
   }));
+
+  const defaultSession = useMemo(
+    () => ({
+      label: `${LabModelDetails?.default_session?.title} (${LabModelDetails?.default_session?.count})`,
+      value: LabModelDetails?.default_session?._id,
+    }),
+    [LabModelDetails]
+  );
+
+  const [selectedSession, setSelectedSession] = useState(defaultSession || '');
 
   const methods = useForm({
     resolver: yupResolver(LabModelSchema),
@@ -94,11 +104,10 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   });
 
   const {
-    register,
     reset,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { isSubmitting },
   } = methods;
 
   const { fields, append, remove } = useFieldArray({
@@ -125,6 +134,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     if (isUpdate?._id) {
       reset({
         description: isUpdate?.description,
+        curriculum_data: isUpdate?.curriculum_data,
         lab_cost: isUpdate?.lab_cost,
         title: isUpdate?.title,
         equipment_list: isUpdate?.equipment_list,
@@ -138,12 +148,20 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     setLabImagePreview(isUpdate?.images || []);
   }, [isUpdate?.images]);
 
+  useEffect(() => {
+    setSelectedSession({
+      label: `${LabModelDetails?.default_session?.title} (${LabModelDetails?.default_session?.count})`,
+      value: LabModelDetails?.default_session?._id,
+    });
+  }, [LabModelDetails]);
+
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
     const credentialsCreate = {
       state: {
         ...formData,
         images: labImagePreview,
+        default_session: selectedSession?.value,
       },
       dispatch,
       handleClose,
@@ -154,6 +172,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         state: {
           ...formData,
           images: labImagePreview,
+          default_session: selectedSession?.value,
         },
         labModelId: isUpdate?._id,
         dispatch,
@@ -165,6 +184,37 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     }
   };
 
+  const { sessionList } = useSelector((state) => ({
+    sessionList: state.session.sessions,
+  }));
+
+  const [searchSession, setSearchSession] = useState('');
+
+  const handleAutocompleteChangeSession = (_, newValue) => {
+    setSelectedSession(newValue || '');
+  };
+
+  const handleTextFieldChangeSession = (event) => {
+    setSearchSession(event.target.value);
+  };
+
+  const optionSession = [
+    ...(sessionList?.sessions || []).map((results) => ({
+      label: `${results?.title} (${results?.count})`,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchSession,
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllSessions(credentials));
+  }, [dispatch, searchSession]);
+
   return (
     <div>
       <Dialog
@@ -172,6 +222,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
+        className="width-full-modal"
       >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Lab Model' : 'Create Lab Model'}
@@ -179,93 +230,107 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         <DialogContent sx={{ minWidth: '450px' }}>
           <FormProvider methods={methods} onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
             <Stack direction="column">
-              <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
-                {error.message && <Alert severity="error">{error?.message}</Alert>}
-              </Stack>
+              {error.message && (
+                <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
+                  <Alert severity="error">{error?.message}</Alert>
+                </Stack>
+              )}
 
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
-                <TextField
-                  required
-                  name="title"
-                  label="Title"
-                  {...register('title', {
-                    required: {
-                      value: false,
-                      message: 'Title is required',
-                    },
-                  })}
-                  sx={{ width: '100%', mb: 2 }}
-                  error={!!errors?.title}
-                  helperText={errors?.title?.message}
-                  size="small"
-                  InputLabelProps={{ shrink: true }}
-                  type="text"
-                />
-
-                <TextField
-                  required
-                  name="lab_cost"
-                  label="Lab Cost"
-                  {...register('lab_cost', {
-                    required: { value: false, message: 'Lab Cost is required' },
-                  })}
-                  error={!!errors.lab_cost}
-                  helperText={errors?.lab_cost?.message}
-                  sx={{ width: '100%', mb: 2 }}
-                  size="small"
-                  type="number"
-                  InputLabelProps={{ shrink: true }}
-                />
-              </Stack>
-
-              <Stack spacing={2} direction="row" sx={{ marginBottom: '1rem' }}>
-                <TextField
-                  name="description"
-                  label="Description"
-                  {...register('description', {
-                    required: {
-                      value: false,
-                      message: 'Description is required',
-                    },
-                  })}
+              <Box sx={{ overflowY: 'auto', height: '500px', pt: 1 }}>
+                <Stack
                   sx={{
-                    width: '100%',
-                    mb: 1,
-                    '& .MuiInputBase-root': {
-                      minHeight: '90px', // Adjust this value as needed
-                      display: 'flex',
-                      alignItems: 'flex-start', // Align the text to the top
-                      flexWrap: 'wrap',
-                    },
-                    '& .MuiInputBase-input': {
-                      fontSize: '12px', // Remove padding
-                    },
+                    display: 'flex',
+                    flexDirection: 'row',
+                    mb: 2,
+                    justifyContent: 'space-between',
                   }}
-                  error={!!errors?.description}
-                  helperText={errors?.description?.message}
-                  size="small"
-                  type="text"
-                  multiline
-                  InputLabelProps={{ shrink: true }}
-                />
-              </Stack>
-              <Stack spacing={2} direction="column" sx={{ marginBottom: '1rem' }}>
-                <Typography variant="body2" sx={{ mb: 0, pb: 0 }}>
-                  Lab Image
-                </Typography>
-                <FileUploadCustom
-                  uploadUrl="stemxpert"
-                  setImagesPreview={setLabImagePreview}
-                  imagesPreview={labImagePreview}
-                  title="Upload Image"
-                  isMultiple
-                  // isLogo={true}
-                  imageSize={4}
-                  // isUpdate={isUpdateData}
-                />
-              </Stack>
+                >
+                  <Stack spacing={2} direction="column" width="100%">
+                    <RHFTextField
+                      required
+                      size="small"
+                      name="title"
+                      label="Title"
+                      InputLabelProps={{ shrink: true }}
+                    />
+                    <RHFTextField
+                      required
+                      size="small"
+                      name="lab_cost"
+                      label="Lab Cost"
+                      InputLabelProps={{ shrink: true }}
+                    />
 
-              <Box>
+                    <Stack spacing={1.5}>
+                      <Autocomplete
+                        id="session-select-demo"
+                        sx={{ width: '100%' }}
+                        options={optionSession}
+                        autoHighlight
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChangeSession}
+                        isOptionEqualToValue={(option, value) => option.value === value.value}
+                        defaultValue={
+                          selectedSession?.value
+                            ? selectedSession
+                            : {
+                                label: 'select default session...',
+                                value: '',
+                              }
+                        }
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="Default Session"
+                            size="small"
+                            required
+                            onChange={handleTextFieldChangeSession}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password',
+                            }}
+                          />
+                        )}
+                      />
+                    </Stack>
+                  </Stack>
+
+                  <Stack spacing={2} direction="column" width="100%" sx={{ px: 4 }}>
+                    <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
+                      Lab Image
+                    </Typography>
+                    <FileUploadCustom
+                      uploadUrl="stemxpert"
+                      setImagesPreview={setLabImagePreview}
+                      imagesPreview={labImagePreview}
+                      title="Upload Image"
+                      isMultiple
+                      // isLogo={true}
+                      imageSize={4}
+                      // isUpdate={isUpdateData}
+                    />
+                  </Stack>
+                </Stack>
+
+                <Stack spacing={1.5} mb={2}>
+                  <Typography variant="subtitle2">Content</Typography>
+                  <RHFEditor simple name="description" />
+                </Stack>
+
+                <Stack spacing={1.5}>
+                  <Typography variant="subtitle2">Curriculum</Typography>
+                  <RHFEditor simple name="curriculum_data" />
+                </Stack>
+
                 <Typography sx={{ marginY: '1rem', fontWeight: '600' }}>
                   Equipment Details
                 </Typography>
@@ -327,6 +392,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     </Button>
                   </Stack>
                 </Box>
+
+                {/* <SupportMaterial /> */}
               </Box>
 
               <DialogActions sx={{ mt: 2 }}>

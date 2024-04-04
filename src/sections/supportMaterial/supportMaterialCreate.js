@@ -48,21 +48,20 @@ export default function CreateSupportMaterialDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  // const { role } = useGetRoles();
-  // console.log(isUpdate);
+
   const handleClose = () => {
     setOpen(false);
     setOpenSupportMaterialId({});
   };
   const dispatch = useDispatch();
-  // const { enqueueSnackbar } = useSnackbar();
+
   const { loading, labModelList } = useSelector((state) => ({
     loading: state.country.loading,
     error: state.country.error,
     stateList: state.address.state,
     labModelList: state.labModel.labModel,
   }));
-  console.log(labModelList);
+
   const [flagImagePreview, setFlagImagePreview] = useState([]);
 
   //  Lab model
@@ -137,12 +136,12 @@ export default function CreateSupportMaterialDialog({
     // const videoUrlArray = [{ url: data.video_url }];
     const videoUrlArray = [];
     if (data.video_url) {
-        videoUrlArray.push({ url: data.video_url });
+      videoUrlArray.push({ url: data.video_url });
     }
 
     const modifiedData = {
       ...data,
-      video_url: videoUrlArray ,
+      video_url: videoUrlArray,
       lab_model: selectedLabModel,
       pdf_url: flagImagePreview,
     };
@@ -205,7 +204,6 @@ export default function CreateSupportMaterialDialog({
     })),
   ];
 
-  // console.log(isUpdate?.country?.name);
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
@@ -213,7 +211,7 @@ export default function CreateSupportMaterialDialog({
       </Stack>
       <Stack>
         <Autocomplete
-          id="country-select-demo"
+          id="model-select-demo"
           sx={{ width: '100%' }}
           options={optionPartnerType}
           autoHighlight

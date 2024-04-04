@@ -1,9 +1,8 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import jsPDF from 'jspdf';
+import { useState } from 'react';
 import PropTypes from 'prop-types';
-// eslint-disable-next-line import/no-extraneous-dependencies
-// import { toPng } from 'html-to-image';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -12,14 +11,10 @@ import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import { Stack, Typography, ListItemText, CircularProgress } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
-
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
-
-import { paths } from 'src/routes/routes/paths';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -92,7 +87,7 @@ export default function StudentCertificateTableRow({
 
   const handleDownloadPDF = () => {
     const contentWidth = 297; // Width of content in millimeters
-    const contentHeight = 210; 
+    const contentHeight = 210;
     // eslint-disable-next-line new-cap
     const doc = new jsPDF({
       orientation: contentWidth > contentHeight ? 'l' : 'p',

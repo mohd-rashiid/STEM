@@ -12,13 +12,12 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
 // components
+
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
+import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -30,23 +29,22 @@ CreateContentDialog.propTypes = {
 export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenContentId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { role } = useGetRoles();
   const params = useParams();
-  console.log(role);
+
+  const { loading, contentDetails } = useSelector((state) => ({
+    loading: state.country.loading,
+    contentDetails: state.content.contentDetails,
+  }));
+
   const handleClose = () => {
     setOpen(false);
     setOpenContentId({});
   };
   const dispatch = useDispatch();
+
   // partner type
   // const [selectedCourse, setSelectedCourse] = useState('');
   // const [searchValueCourse, setSearchValueCourse] = useState('');
-
-  const { loading, courseList } = useSelector((state) => ({
-    loading: state.country.loading,
-    courseList: state.Course.course,
-  }));
-  console.log(courseList);
 
   const [pdfPreview, setPdfPreview] = useState([]);
   const [trainingPdfPreview, setTrainingPdfPreview] = useState([]);
@@ -57,8 +55,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     priority: Yup.number(),
     type: Yup.string(),
     video_url: Yup.string(),
-    pdf_url: Yup.string(),
-    training_pdf_url: Yup.string(),
+    is_youtube: Yup.bool(),
   });
 
   const defaultValues = useMemo(() => {
@@ -66,21 +63,21 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       return {
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
-        priority: isUpdate?.priority || '',
+        priority: isUpdate?.priority || 0,
         type: isUpdate?.type || '',
         video_url: isUpdate?.video_url || '',
-        pdf_url: isUpdate?.pdf_url || '',
-        training_pdf_url: isUpdate?.training_pdf_url || '',
+        is_youtube: isUpdate?.is_youtube || true,
+        is_free: isUpdate?.is_free || true,
       };
     }
     return {
       title: '',
       description: '',
-      priority: '',
+      priority: 0,
       type: '',
       video_url: '',
-      pdf_url: [],
-      training_pdf_url: [],
+      is_youtube: true,
+      is_free: true,
     };
   }, [
     isUpdate?._id,
@@ -89,8 +86,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     isUpdate?.priority,
     isUpdate?.type,
     isUpdate?.video_url,
-    isUpdate?.pdf_url,
-    isUpdate?.training_pdf_url,
+    isUpdate?.is_youtube,
+    isUpdate?.is_free,
   ]);
   // const defaultCourse = useMemo(
   //   () => ({
@@ -99,14 +96,14 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   //   }),
   //   [isUpdate]
   // );
-  useEffect(() => {
-    if (isUpdate?._id) {
-      // setSelectedCourse(isUpdate?.course?._id);
-    } else {
-      // setSelectedCourse('');
-      /* empty */
-    }
-  }, [isUpdate]);
+  // useEffect(() => {
+  //   if (isUpdate?._id) {
+  //     // setSelectedCourse(isUpdate?.course?._id);
+  //   } else {
+  //     // setSelectedCourse('');
+  //     /* empty */
+  //   }
+  // }, [isUpdate]);
 
   const methods = useForm({
     resolver: yupResolver(ContentSchema),
@@ -116,15 +113,20 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   const {
     reset,
     handleSubmit,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
-  console.log(errors);
   const handleClear = () => {
     reset(defaultValues);
   };
 
+  useEffect(() => {
+    setPdfPreview(contentDetails?.pdf_url);
+    setTrainingPdfPreview(contentDetails?.training_pdf_url);
+  }, [contentDetails]);
+
   const onSubmit = handleSubmit(async (data) => {
+    console.log(data);
     const CreateCredentials = {
       state: {
         ...data,
@@ -136,6 +138,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       handleClose,
       handleClear,
     };
+
     const UpdateCredentials = {
       state: {
         ...data,
@@ -188,42 +191,25 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   //     value: results?._id,
   //   })),
   // ];
+  // is_free
+  // is_youtube
 
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      {/* <Stack>
-        <Autocomplete
-          id="country-select-demo"
-          sx={{ width: '100%' }}
-          options={optionCourse}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          defaultValue={defaultCourse}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          onChange={handleAutocompleteChangeCourse}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
-            </Box>
-          )}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Course"
-              onChange={handleTextFieldChangePartnerType}
-              inputProps={{
-                ...params.inputProps,
-                autoComplete: 'new-password', // disable autocomplete and autofill
-              }}
-            />
-          )}
-        />
-      </Stack> */}
+      <Stack flexDirection="row">
+        <Stack spacing={1.5} sx={{ flexDirection: 'row', alignItems: 'center' }}>
+          <RHFSwitch name="is_free" label="Free Content" />
+        </Stack>
+
+        <Stack spacing={1.5} sx={{ flexDirection: 'row', alignItems: 'center' }}>
+          <RHFSwitch name="is_youtube" label="Youtube" disabled />
+        </Stack>
+      </Stack>
+
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
         <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-
-        {/* <RHFTextField name="type" label="Type" type="text" placeholder="Type" /> */}
       </Stack>
+
       <Stack spacing={1.5}>
         <RHFTextField
           name="description"
@@ -235,8 +221,19 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         />
       </Stack>
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" sx={{width:'50%'}} />
-        <RHFTextField name="video_url" label="YT Video Id" type="text" placeholder="YT Video Url" />
+        <RHFTextField
+          name="priority"
+          label="Priority"
+          type="number"
+          placeholder="Priority"
+          sx={{ width: '50%' }}
+        />
+        <RHFTextField
+          name="video_url"
+          label="Youtube video url"
+          type="text"
+          placeholder="Youtube video url"
+        />
       </Stack>
 
       <Stack spacing={1.5} sx={{ flexDirection: 'column' }}>
@@ -249,7 +246,6 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           // isLogo={true}
           imageSize={4}
         />
-        {/* <RHFTextField name="pdf_url" label="Pdf Url" type="text" placeholder="Pdf Url" /> */}
         <PdfUploadCustom
           uploadUrl="stemxpert"
           setImagesPreview={setTrainingPdfPreview}
@@ -260,12 +256,6 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           imageSize={4}
           // isUpdate={isUpdateData}
         />
-        {/* <RHFTextField
-          name="training_pdf_url"
-          label="Training Pdf Url"
-          type="text"
-          placeholder="Training Pdf Url"
-        /> */}
       </Stack>
       <Stack
         sx={{

@@ -292,12 +292,11 @@ export default function ClassDialog({
       ) : (
         <Stack spacing={1.5}>
           <Autocomplete
-            id="country-select-demo"
+            id="session-select-demo"
             sx={{ width: '100%' }}
             options={optionSession}
             autoHighlight
             getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
             onChange={handleAutocompleteChangeSession}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -312,7 +311,7 @@ export default function ClassDialog({
                 onChange={handleTextFieldChangeSession}
                 inputProps={{
                   ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
+                  autoComplete: 'new-password',
                 }}
               />
             )}
@@ -321,7 +320,7 @@ export default function ClassDialog({
       )}
       <Stack spacing={1.5}>
         <Autocomplete
-          id="country-select-demo"
+          id="course-select-demo"
           sx={{ width: '100%' }}
           options={optionCourse}
           autoHighlight
@@ -343,7 +342,7 @@ export default function ClassDialog({
                 ...params.inputProps,
                 autoComplete: 'new-password', // disable autocomplete and autofill
               }}
-              helperText='Classes created without course will not be shown in onboarding'
+              helperText="Classes created without course will not be shown in onboarding"
             />
           )}
         />

@@ -1,3 +1,10 @@
+.width-full-modal {
+  .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
+    width: 60%;
+    max-width: none !important;
+  }
+}
+
 .css-1ajpnr9-MuiFormLabel-root-MuiInputLabel-root.MuiInputLabel-shrink {
   background-color: transparent !important;
 }

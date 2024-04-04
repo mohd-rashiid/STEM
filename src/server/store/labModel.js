@@ -25,7 +25,6 @@ export const labModelSlice = createSlice({
     },
   },
   extraReducers: {
-    // create labModel details
     [createLabModel.pending]: (state) => {
       state.loading = true;
     },

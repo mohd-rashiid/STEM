@@ -40,8 +40,8 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
   const [confirmDelete, setConfirmDelete] = useState({ value: '', status: false });
 
   const handleCloseModal = () => {
-    setConfirmDelete({ value: '', status: false })
-  }
+    setConfirmDelete({ value: '', status: false });
+  };
 
   const handleDelete = (id) => {
     setConfirmDelete({
@@ -54,7 +54,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
     const credentials = {
       classId: confirmDelete?.value,
       dispatch,
-      handleCloseModal
+      handleCloseModal,
     };
     dispatch(deleteClass(credentials));
   };
@@ -81,7 +81,13 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
               <Card
                 variant="outlined"
                 key={key}
-                sx={{ minWidth: 244, marginRight: '24px', marginTop: '40px', boxShadow: 'none', minHeight:'95px' }}
+                sx={{
+                  minWidth: 244,
+                  marginRight: '24px',
+                  marginTop: '40px',
+                  boxShadow: 'none',
+                  minHeight: '110px',
+                }}
               >
                 <CardContent>
                   <Grid display="flex" justifyContent="space-between" alignItems="center">
@@ -92,14 +98,17 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                         alt="green iguana"
                         sx={{ width: '24px', height: '24px' }}
                       />
-                      <Stack ml="16px">
+                      <Stack ml="16px" pr={1.5}>
                         <Typography fontSize={16} fontWeight={600}>
                           {item?.title}
                         </Typography>
                         {!item?.course && (
-                        <Typography variant='caption' color="red">{`"No Course Added"`}</Typography>
+                          <Typography
+                            variant="caption"
+                            color="red"
+                          >{`"No Course Added"`}</Typography>
                         )}
-                        <TextMaxLine variant="caption" line={4}>
+                        <TextMaxLine variant="caption" line={2}>
                           {item?.description}
                         </TextMaxLine>
                       </Stack>
@@ -110,7 +119,7 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                           onClick={() => handleEditClass(item)}
                           sx={{
                             cursor: 'pointer',
-                            width: item?.description?.length >= 50 ? '100px' : '20px',
+                            width: '20px',
                           }}
                           icon="solar:pen-bold"
                         />

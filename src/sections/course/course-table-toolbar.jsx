@@ -11,7 +11,6 @@ import InputAdornment from '@mui/material/InputAdornment';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllClasses } from 'src/server/api/class';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
@@ -32,13 +31,12 @@ export default function CourseTableToolbar({
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
 
   const dispatch = useDispatch();
 
-  const { classList, labModelList } = useSelector((state) => ({
-    classList: state.class.classes,
+  const { labModelList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
   }));
 
@@ -52,33 +50,32 @@ export default function CourseTableToolbar({
   );
   const { state, setState } = dateFilter;
 
-  const optionClass = [
-    { label: 'All', value: '' },
-    ...(classList?.classes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  // const optionClass = [
+  //   { label: 'All', value: '' },
+  //   ...(classList?.classes || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeClass = (e, newValue) => {
-    setSelectedClass(newValue || '');
-  };
+  // const handleAutocompleteChangeClass = (e, newValue) => {
+  //   setSelectedClass(newValue || '');
+  // };
 
-  const handleTextFieldChangeClass = (event) => {
-    setSchoolSearchText(event.target.value);
-  };
+  // const handleTextFieldChangeClass = (event) => {
+  //   setSchoolSearchText(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: schoolSearchText,
-
-      limit: 10,
-      labModel: '',
-      dispatch,
-    };
-    dispatch(getAllClasses(credentials));
-  }, [dispatch, schoolSearchText]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: '',
+  //     limit: 10,
+  //     labModel: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getAllClasses(credentials));
+  // }, [dispatch]);
 
   const optionLabModel = [
     { label: 'All', value: '' },
@@ -123,7 +120,7 @@ export default function CourseTableToolbar({
       >
         {role === 'super_admin' && (
           <>
-            <Stack lg={3}>
+            {/* <Stack lg={3}>
               <Autocomplete
                 id="class-select-demo"
                 sx={{ width: 200 }}
@@ -150,7 +147,7 @@ export default function CourseTableToolbar({
                   />
                 )}
               />
-            </Stack>
+            </Stack> */}
             <Stack lg={3}>
               <Autocomplete
                 id="support-material-select-demo"
