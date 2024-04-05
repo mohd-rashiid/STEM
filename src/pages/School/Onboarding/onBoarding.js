@@ -28,12 +28,12 @@ import OnBoardingStepper from 'src/components/stepper/stepper';
 
 import OnBoardingContent from 'src/sections/app/school/OnBoardingContent';
 
-const steps = ['Lab Model ', 'Session', 'Classes', 'Division', 'Finish'];
-
 export default function OnBoarding() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const isMobile = useResponsive('down', 'md');
+
+  const steps = ['Lab Model ', 'Classes', 'Division', 'Finish'];
 
   const {
     labModel,
@@ -60,12 +60,20 @@ export default function OnBoarding() {
   }));
 
   const schoolId = schoolUserProfile?.school?._id;
-  const [selectedLabModel, setSelectedLabModel] = useState({ title: '', id: '' });
-  const [selectedSession, setSelectedSession] = useState({ count: '', id: '' });
+  const [selectedLabModel, setSelectedLabModel] = useState({
+    title: '',
+    id: '',
+    defaultSession: {},
+  });
+  const [selectedSession, setSelectedSession] = useState({ count: 0, title: '', id: '' });
   const [selectedClasses, setSelectedClasses] = useState([]);
   const [schoolClassDivisions, setSchoolClassDivisions] = useState([]);
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed, setCompleted] = React.useState({});
+
+  if (!selectedLabModel?.defaultSession?._id) {
+    steps.splice(1, 0, 'Session');
+  }
 
   const totalSteps = () => steps.length;
 
@@ -81,6 +89,14 @@ export default function OnBoarding() {
         ? steps.findIndex((step, i) => !(i in completed))
         : activeStep + 1;
     setActiveStep(newActiveStep);
+    if (activeStep === 0 && selectedLabModel?.defaultSession?._id) {
+      setActiveStep(2);
+      setSelectedSession({
+        id: selectedLabModel?.defaultSession?._id,
+        count: selectedLabModel?.defaultSession?.count,
+        title: selectedLabModel?.defaultSession?.title,
+      });
+    }
     const newCompleted = completed;
     newCompleted[activeStep] = true;
     setCompleted(newCompleted);
@@ -97,6 +113,11 @@ export default function OnBoarding() {
         handleNext,
       };
       dispatch(updateSchoolDetails(schoolCrud));
+      setSelectedSession({
+        id: selectedLabModel?.defaultSession?._id,
+        count: selectedLabModel?.defaultSession?.count,
+        title: selectedLabModel?.defaultSession?.title,
+      });
     }
 
     if (activeStep === 1 && selectedSession) {
@@ -130,6 +151,9 @@ export default function OnBoarding() {
 
   const handleBack = () => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    if (activeStep === 2 && selectedLabModel?.defaultSession?._id) {
+      setActiveStep(0);
+    }
     setCompleted({});
   };
 
@@ -149,7 +173,7 @@ export default function OnBoarding() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (activeStep === 1) {
+    if (activeStep === 1 && !selectedLabModel?.defaultSession?._id) {
       const credentials = {
         page: 1,
         search: '',
@@ -158,7 +182,7 @@ export default function OnBoarding() {
       };
       dispatch(getAllSessions(credentials));
     }
-  }, [activeStep, dispatch]);
+  }, [activeStep, dispatch, selectedLabModel]);
 
   useEffect(() => {
     if (activeStep === 2) {

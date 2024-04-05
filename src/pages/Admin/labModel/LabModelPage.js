@@ -1,4 +1,5 @@
 import moment from 'moment';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import parse from 'html-react-parser';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
