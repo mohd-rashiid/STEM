@@ -1,12 +1,19 @@
 import PropTypes from 'prop-types';
-import Masonry from 'react-masonry-css';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 
 import { useTheme } from '@mui/material/styles';
+import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 // @mui
-import { Card, Grid, Stack, Dialog, Typography, DialogContent } from '@mui/material';
+import { Box, Grid, Dialog, Tooltip, Typography, DialogContent } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
+
+// import TextMaxLine from 'src/components/text-max-line';
+
+import LabImages from './labModelImageCarousal';
 
 LabModelViewDialog.propTypes = {
   open: PropTypes.bool,
@@ -19,11 +26,6 @@ export default function LabModelViewDialog({ open, setOpen, data }) {
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const handleClose = () => {
     setOpen(false);
-  };
-
-  const breakpointColumnsObj = {
-    default: 2,
-    700: 1,
   };
 
   return (
@@ -39,38 +41,44 @@ export default function LabModelViewDialog({ open, setOpen, data }) {
         {/* <DialogTitle id="responsive-dialog-title">
           Lab Model Details
         </DialogTitle> */}
-        <DialogContent sx={{ minWidth: '600px', py: 3 }}>
-          <Typography variant="h5" display="flex" alignItems="center">
-            {data?.title}
-          </Typography>
-          <Typography variant="caption">{data?.description}</Typography>
-          <Typography pt={3} pb={1} variant="h6" color={colors.secondary_1}>
-            Equipments
-          </Typography>
-          <Stack mx={5}>
-            <Grid item container spacing={2}>
-              <Masonry
-                breakpointCols={breakpointColumnsObj}
-                className="my-masonry-grid"
-                style={{ display: 'flex', width: '100%' }}
-                columnClassName="my-masonry-grid_column"
-              >
-                {data?.equipment_list?.map((item, key) => (
-                  <Grid item md="12" my="15px" mx="10px">
-                    <Card key={key} sx={{ p: 2 }}>
-                      <Typography fontSize={18}>{item?.name}</Typography>
-                      <Typography variant="caption">{item?.description}</Typography>
-                    </Card>
-                  </Grid>
-                ))}
-              </Masonry>
-              {data?.equipment_list?.length <= 0 && (
-                <Typography width="100%" textAlign="center" pt={2} color="#2196f3">
-                  No Equipments Yet !
-                </Typography>
+        <Box display="flex" justifyContent="end" mt={2} mr={3}>
+          <Tooltip title="Close">
+            <CloseIcon onClick={handleClose} fontSize="large" sx={{ cursor: 'pointer' }} />
+          </Tooltip>
+        </Box>
+        <DialogContent sx={{ minWidth: '600px', py: 3, mx: 5, mb: 5 }}>
+          <Grid item spacing={2} container>
+            <Grid item md="6">
+              <Typography variant="h4" display="flex" alignItems="center">
+                {data?.title}
+              </Typography>
+              <Typography variant="caption">
+                {data?.description ? parse(data.description) : null}
+              </Typography>
+              {data?.curriculum_data && (
+                <>
+                  <Typography pt={3} variant="h6" color={colors.secondary_1}>
+                    Curriculum
+                  </Typography>
+                  <Typography variant="caption">
+                    {data?.curriculum_data ? parse(data.curriculum_data) : null}
+                  </Typography>
+                </>
               )}
             </Grid>
-          </Stack>
+            <Grid item md="6">
+              <LabImages list={data?.images} />
+              <Typography pt={3} pb={1} variant="h6" color={colors.secondary_1}>
+                Lab Includes
+              </Typography>
+              {data?.equipment_list?.map((item, key) => (
+                <Typography key={key} display="flex" alignItems="center">
+                  <FiberManualRecordIcon sx={{ fontSize: '13px', mr: 1 }} />
+                  {item?.name}
+                </Typography>
+              ))}
+            </Grid>
+          </Grid>
         </DialogContent>
       </Dialog>
     </div>

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import parse from 'html-react-parser';
 import { useDispatch } from 'react-redux';
 import { useState, useEffect } from 'react';
@@ -61,7 +62,7 @@ export default function OnBoardingContent({ onBoardingData }) {
   };
 
   const handleLabModel = (labModelData) => {
-    setSelectedLabModel({ ...selectedLabModel, title: labModelData?.title, id: labModelData?._id });
+    setSelectedLabModel({ ...selectedLabModel, title: labModelData?.title, id: labModelData?._id, defaultSession: labModelData?.default_session });
   };
 
   const handleSession = (sessionData) => {
