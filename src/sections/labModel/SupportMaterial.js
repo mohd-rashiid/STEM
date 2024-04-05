@@ -1,28 +1,90 @@
-import React from 'react';
-import { useFieldArray, useFormContext } from 'react-hook-form';
+import * as Yup from 'yup';
+import PropTypes from 'prop-types';
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
+import { yupResolver } from '@hookform/resolvers/yup';
 
-import { Box, Stack, Button, Divider, Typography, IconButton } from '@mui/material';
+import { Box, Stack, Button, Divider, Typography } from '@mui/material';
 
-import Iconify from 'src/components/iconify';
-import { RHFTextField } from 'src/components/hook-form';
+import { createSupportMaterial } from 'src/server/api/supportMaterial';
 
-function SupportMaterial() {
-  const { control } = useFormContext();
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
 
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: 'support_material',
+function SupportMaterial({ lab_model }) {
+  const dispatch = useDispatch();
+
+  const SupportMaterialSchema = Yup.object().shape({
+    title: Yup.string().required('Title is required'),
+    description: Yup.string(),
+    video_url: Yup.string(),
   });
 
-  const handleAdd = () => {
-    append({
-      name: '',
-      description: '',
-    });
+  const defaultValues = {
+    title: '',
+    description: '',
+    video_url: '',
+    lab_model,
   };
 
-  const handleRemove = (index) => {
-    remove(index);
+  const methods = useForm({
+    resolver: yupResolver(SupportMaterialSchema),
+    defaultValues,
+  });
+
+  const {
+    reset,
+    handleSubmit,
+    formState: { isSubmitting, errors },
+  } = methods;
+
+  console.log(errors);
+
+  const handleClear = () => {
+    reset(defaultValues);
+  };
+
+  const onSubmit = handleSubmit(async (data) => {
+    const modifiedData = {
+      ...data,
+      pdf_url: flagImagePreview,
+    };
+
+    const createCredentials = {
+      state: modifiedData,
+    };
+
+    console.log(createCredentials);
+    const CreateCredentials = {
+      state: modifiedData,
+
+      dispatch,
+      handleClose: '',
+      handleClear,
+    };
+
+    // const UpdateCredentials = {
+    //   state: modifiedData,
+    //   supportMaterialId: isUpdate?._id,
+    //   dispatch,
+    //   handleClose,
+    //   handleClear,
+    // };
+
+    // if (isUpdate?._id) {
+    //   dispatch(updateSupportMaterialDetails(UpdateCredentials));
+    // } else {
+    dispatch(createSupportMaterial(CreateCredentials));
+    // }
+  });
+
+  const [flagImagePreview, setFlagImagePreview] = useState([]);
+
+  console.log(flagImagePreview);
+
+  const handleImageUp = (image) => {
+    setFlagImagePreview(image);
   };
 
   return (
@@ -30,50 +92,80 @@ function SupportMaterial() {
       <Typography sx={{ marginY: '1rem', fontWeight: '600' }}>Support Material</Typography>
 
       <Box sx={{ py: 1 }}>
-        <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={2.5}>
-          {fields?.length >= 1 &&
-            fields?.map((item, index) => (
-              <Stack key={item.id} alignItems="flex-end" p={0}>
-                <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
-                  <RHFTextField
-                    size="small"
-                    name={`support_material[${index}].name`}
-                    label="Name"
-                    InputLabelProps={{ shrink: true }}
-                  />
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={2.5}>
+            <Stack
+              alignItems="flex-end"
+              p={2}
+              py={3}
+              borderRadius={2}
+              sx={{ backgroundColor: '#f3f3f3bd' }}
+            >
+              <Stack direction="row" spacing={3} mb={3} lg={3} sx={{ width: '100%' }}>
+                <RHFTextField
+                  size="small"
+                  name="title"
+                  label="Title"
+                  required
+                  InputLabelProps={{ shrink: true }}
+                />
+                <RHFTextField
+                  name="video_url"
+                  type="text"
+                  placeholder="Youtube Video Id"
+                  label="Youtube Video Id"
+                  size="small"
+                />
+              </Stack>
 
-                  <RHFTextField
-                    size="small"
-                    name={`support_material[${index}].description`}
-                    label="Description"
-                    InputLabelProps={{ shrink: true }}
-                  />
+              <Stack direction="row" spacing={3} mb={3} width="100%">
+                <RHFTextField
+                  size="small"
+                  name="description"
+                  label="Description"
+                  InputLabelProps={{ shrink: true }}
+                  multiline
+                  rows={4}
+                />
 
-                  <IconButton size="small" color="error" onClick={() => handleRemove(index)}>
-                    <Iconify icon="solar:trash-bin-trash-bold" />
-                  </IconButton>
+                <Stack sx={{ width: '100%' }}>
+                  <PdfUploadCustom
+                    uploadUrl="/stemxpert"
+                    setImagesPreview={handleImageUp}
+                    imagesPreview={flagImagePreview}
+                    title="Upload Pdf"
+                    isMultiple
+                    imageSize={4}
+                  />
                 </Stack>
               </Stack>
-            ))}
-        </Stack>
 
-        <Divider sx={{ my: 3, borderStyle: 'dashed' }} />
-
-        <Stack
-          spacing={3}
-          direction={{ xs: 'column', md: 'row' }}
-          alignItems={{ xs: 'flex-end', md: 'center' }}
-        >
-          <Button
-            size="small"
-            color="primary"
-            startIcon={<Iconify icon="mingcute:add-line" />}
-            onClick={handleAdd}
-            sx={{ flexShrink: 0 }}
-          >
-            Add Support Material
-          </Button>
-        </Stack>
+              <Stack
+                sx={{
+                  display: 'flex',
+                  direction: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'end',
+                  mt: 2,
+                }}
+                spacing={2}
+              >
+                {/* <IconButton size="small" color="error" onClick={() => handleRemove(index)}>
+                  </IconButton> */}
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="success"
+                  sx={{ flexShrink: 0 }}
+                  type="submit"
+                  loading={isSubmitting}
+                >
+                  Add Support Material
+                </Button>
+              </Stack>
+            </Stack>
+          </Stack>
+        </FormProvider>
       </Box>
     </div>
   );
@@ -81,4 +173,6 @@ function SupportMaterial() {
 
 export default SupportMaterial;
 
-SupportMaterial.propTypes = {};
+SupportMaterial.propTypes = {
+  lab_model: PropTypes.any,
+};
