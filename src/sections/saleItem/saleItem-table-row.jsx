@@ -1,15 +1,14 @@
 import PropTypes from 'prop-types';
-import { useSelector } from 'react-redux';
+// import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
 import { useNavigate } from 'react-router';
-import { enqueueSnackbar } from 'notistack';
-import CopyToClipboard from 'react-copy-to-clipboard';
+// import { enqueueSnackbar } from 'notistack';
+// import CopyToClipboard from 'react-copy-to-clipboard';
 
-import Button from '@mui/material/Button';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import ShareIcon from '@mui/icons-material/Share';
+// import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { IconButton, CircularProgress } from '@mui/material';
@@ -40,17 +39,17 @@ export default function SaleItemTableRow({
     _id
   } = row;
 
-  const { profile } = useSelector((state) => ({
-    profile: state.partner.profile,
-  }));
+  // const { profile } = useSelector((state) => ({
+  //   profile: state.partner.profile,
+  // }));
 
   const handleEditClick = (id) => {
     navigate(paths.public.course_view(id));
   };
 
-  const handleCopy = () => {
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   return (
     <>
       {loading ? (
@@ -109,7 +108,7 @@ export default function SaleItemTableRow({
               <VisibilityIcon />
             </IconButton>
           </TableCell>
-          <TableCell>
+          {/* <TableCell>
             <CopyToClipboard text={`${paths.public.landing}?ref=${profile?.partner_code}`} onCopy={handleCopy}>
               <Button
                 variant="text"
@@ -123,7 +122,7 @@ export default function SaleItemTableRow({
               </Button>
             </CopyToClipboard>
 
-          </TableCell>
+          </TableCell> */}
 
         </TableRow>
       )}
