@@ -20,7 +20,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useParams } from 'react-router';
 
-import { getAllContents, getContentDetails } from 'src/server/api/content';
+import { getAllContents } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -59,10 +59,9 @@ export default function Content() {
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
   // const { role } = useGetRoles();
-  const { loading, contents, contentDetails } = useSelector((state) => ({
+  const { loading, contents } = useSelector((state) => ({
     loading: state.content.loading,
     contents: state.content.contents,
-    contentDetails: state.content.contentDetails,
   }));
 
   const identifier = 'admin-courseContent';
@@ -181,13 +180,6 @@ export default function Content() {
 
   const handleDeleteRows = () => { };
 
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
-
   const handleViewRow = useCallback(
     (id) => {
       router.push(paths.dashboard.invoice.details(id));
@@ -195,16 +187,14 @@ export default function Content() {
     [router]
   );
   const handleEditClick = (row) => {
-    const credentials = {
-      contentId: row?._id,
-      dispatch,
-    };
-    dispatch(getContentDetails(credentials));
+    // const credentials = {
+    //   contentId: row?._id,
+    //   dispatch,
+    // };
+    // dispatch(getContentDetails(credentials));
 
-    if (contentDetails?._id) {
       setOpenContentId(row);
       setOpenCreateContentDialog(true);
-    }
   };
   const handleFilters = (Type) => {
     switch (Type) {
@@ -364,13 +354,13 @@ export default function Content() {
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
+                      // handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
+                      onEditRow={() => handleEditClick(row)}
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}

@@ -31,9 +31,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
 
-  const { loading, contentDetails } = useSelector((state) => ({
+  const { loading } = useSelector((state) => ({
     loading: state.country.loading,
-    contentDetails: state.content.contentDetails,
   }));
 
   const handleClose = () => {
@@ -47,6 +46,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   // const [searchValueCourse, setSearchValueCourse] = useState('');
 
   const [pdfPreview, setPdfPreview] = useState([]);
+  console.log("pdfPreview", pdfPreview);
   const [trainingPdfPreview, setTrainingPdfPreview] = useState([]);
 
   const ContentSchema = Yup.object().shape({
@@ -121,9 +121,11 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   };
 
   useEffect(() => {
-    setPdfPreview(contentDetails?.pdf_url);
-    setTrainingPdfPreview(contentDetails?.training_pdf_url);
-  }, [contentDetails]);
+    if (isUpdate?._id) {
+    setPdfPreview(isUpdate?.pdf_url);
+    setTrainingPdfPreview(isUpdate?.training_pdf_url);
+    }
+  }, [isUpdate]);
 
   const onSubmit = handleSubmit(async (data) => {
     console.log(data);
@@ -230,7 +232,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         />
         <RHFTextField
           name="video_url"
-          label="Youtube video url"
+          label="Youtube Video Id"
           type="text"
           placeholder="Youtube video url"
         />
