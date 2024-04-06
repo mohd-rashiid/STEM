@@ -81,7 +81,7 @@ export default function ContentTableRow({
       dispatch,
     };
     dispatch(updateContentDetails(UpdateCredentials));
-  }
+  };
 
   return (
     <>
@@ -128,11 +128,11 @@ export default function ContentTableRow({
           </TableCell>
 
           <TableCell>
-            <Stack sx={{ display: "flex", flexDirection: "row" }} >
+            <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box>
-                {pdf_url && (
+                {pdf_url?.length > 0 && (
                   <Tooltip title="PDF available, view pdf">
-                    <a href={pdf_url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                    <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
                       <TextSnippetRoundedIcon
                         sx={{ mr: 1.5, cursor: 'pointer' }}
                         fontSize="medium"
@@ -145,7 +145,11 @@ export default function ContentTableRow({
               <Box>
                 {video_url && (
                   <Tooltip title="Video available">
-                    <a href={`https://www.youtube.com/watch?v=${video_url}`} target="_blank" rel="noreferrer">
+                    <a
+                      href={`https://www.youtube.com/watch?v=${video_url}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <PlayCircleRoundedIcon
                         sx={{ cursor: 'pointer' }}
                         fontSize="medium"
@@ -155,9 +159,7 @@ export default function ContentTableRow({
                   </Tooltip>
                 )}
               </Box>
-
             </Stack>
-
           </TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
@@ -179,7 +181,12 @@ export default function ContentTableRow({
           View
         </MenuItem> */}
 
-        <MenuItem onClick={() => handleEditClick(row)}>
+        <MenuItem
+          onClick={() => {
+            popover.onClose();
+            onEditRow();
+          }}
+        >
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
