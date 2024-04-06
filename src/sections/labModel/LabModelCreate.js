@@ -292,7 +292,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                             {...params}
                             label="Default Session"
                             size="small"
-                            required
                             onChange={handleTextFieldChangeSession}
                             inputProps={{
                               ...params.inputProps,
@@ -306,7 +305,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
 
                   <Stack spacing={2} direction="column" width="100%" sx={{ px: 4 }}>
                     <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
-                      Lab Image
+                      Images
                     </Typography>
                     <FileUploadCustom
                       uploadUrl="stemxpert"
