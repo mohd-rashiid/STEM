@@ -136,12 +136,12 @@ export function useNavData() {
           title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon />,
           info: <Label color="warning">{counts?.totalSchoolUserCount}</Label>,
         },
-        {
-          title: 'Support Material',
-          path: paths.dashboard.supportMaterial,
-          icon: icon('ic_booking'),
-          info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
-        },
+        // {
+        //   title: 'Support Material',
+        //   path: paths.dashboard.supportMaterial,
+        //   icon: icon('ic_booking'),
+        //   info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
+        // },
         {
           title: 'Course', path: paths.dashboard.course, icon: icon('ic_external'),
           info: <Label color="warning">{counts?.totalCourseCount}</Label>,

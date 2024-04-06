@@ -29,16 +29,16 @@ export const supportMaterialSlice = createSlice({
       state.loading = true;
     },
     [createSupportMaterial.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.schools;
-      const newSupportMaterialList = jsonState?.schools;
+      const jsonState = covertToJSON(state)?.supportMaterial;
+      const newSupportMaterialList = jsonState?.supportMaterials;
       const modifiedSupportMaterialList = {
         ...jsonState,
-        schools: Array.isArray(newSupportMaterialList)
+        supportMaterials: Array.isArray(newSupportMaterialList)
           ? [action.payload, ...newSupportMaterialList]
           : [action.payload],
       };
       state.loading = false;
-      state.supportMaterial = action.payload;
+      // state.supportMaterial = action.payload;
       state.supportMaterial = modifiedSupportMaterialList;
       state.error = {};
     },
@@ -79,8 +79,15 @@ export const supportMaterialSlice = createSlice({
       state.loading = true;
     },
     [updateSupportMaterialDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.supportMaterial;
+      const modifiedSupportMaterialList = {
+        ...jsonState,
+        supportMaterials: jsonState.supportMaterials?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
       state.loading = false;
-      state.materialDetails = action.payload;
+      state.supportMaterial = modifiedSupportMaterialList;
       state.error = {};
     },
     [updateSupportMaterialDetails.rejected]: (state, action) => {
@@ -91,7 +98,7 @@ export const supportMaterialSlice = createSlice({
     [deleteSupportMaterial.pending]: (state) => {
       state.loading = true;
     },
-   
+
     [deleteSupportMaterial.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.supportMaterial;
       console.log('JSON State :', jsonState);

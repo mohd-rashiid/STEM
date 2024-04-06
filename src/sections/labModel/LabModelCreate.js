@@ -28,7 +28,7 @@ import {
 // components
 import { colors } from 'src/theme/colors';
 import { getAllSessions } from 'src/server/api/session';
-import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
+import { createLabModel, getLabModelDetails, updateLabModelDetails } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
@@ -216,6 +216,16 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     };
     dispatch(getAllSessions(credentials));
   }, [dispatch, searchSession]);
+
+  useEffect(() => {
+    if (isUpdate?._id) {
+      const credentialsCreate = {
+        labModelId: isUpdate?._id,
+        dispatch,
+      };
+      dispatch(getLabModelDetails(credentialsCreate));
+    }
+  },[dispatch, isUpdate?._id]);
 
   return (
     <div>
