@@ -12,21 +12,25 @@ export const createSupportMaterial = createAsyncThunk(
       const URL = `/support-material/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        handleClose();
-        handleClear();
+        if (handleClose) {
+          handleClose();
+        }
+        if (handleClear) {
+          handleClear();
+        }
         dispatch(
           activeSnack({ type: 'success', message: 'Support Material created successfully' })
         );
-        dispatch(
-          getAllSupportMaterial({
-            page: 1,
-            search: '',
-            limit: 10,
-            labModelId: '',
-            school: '',
-            dispatch,
-          })
-        );
+        // dispatch(
+        //   getAllSupportMaterial({
+        //     page: 1,
+        //     search: '',
+        //     limit: 10,
+        //     labModelId: '',
+        //     school: '',
+        //     dispatch,
+        //   })
+        // );
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -76,26 +80,25 @@ export const getSupportMaterialDetails = createAsyncThunk(
 
 export const updateSupportMaterialDetails = createAsyncThunk(
   'support-material/update',
-  async ({ state, supportMaterialId, dispatch, handleClose, handleClear }) => {
+  async ({ state, supportMaterialId, dispatch, handleClose }) => {
     try {
       const URL = `/support-material/admin/${supportMaterialId}`;
 
       const response = await put(URL, state);
       if (response) {
-        handleClose();
-        // if (navigate) {
-        //   navigate();
-        // }
-        dispatch(
-          getAllSupportMaterial({
-            page: 1,
-            search: '',
-            limit: 10,
-            labModelId: '',
-            school: '',
-            dispatch,
-          })
-        );
+        if (handleClose) {
+          handleClose();
+        }
+        // dispatch(
+        //   getAllSupportMaterial({
+        //     page: 1,
+        //     search: '',
+        //     limit: 10,
+        //     labModelId: '',
+        //     school: '',
+        //     dispatch,
+        //   })
+        // );
         dispatch(
           activeSnack({ type: 'success', message: 'Support Material updated Successfully' })
         );

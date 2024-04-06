@@ -28,12 +28,14 @@ import {
 // components
 import { colors } from 'src/theme/colors';
 import { getAllSessions } from 'src/server/api/session';
-import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
+import { createLabModel, getLabModelDetails, updateLabModelDetails } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFEditor, RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+
+import SupportMaterial from './SupportMaterial';
 
 CreateLabModelDialog.propTypes = {
   open: PropTypes.bool,
@@ -215,6 +217,16 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     dispatch(getAllSessions(credentials));
   }, [dispatch, searchSession]);
 
+  useEffect(() => {
+    if (isUpdate?._id) {
+      const credentialsCreate = {
+        labModelId: isUpdate?._id,
+        dispatch,
+      };
+      dispatch(getLabModelDetails(credentialsCreate));
+    }
+  },[dispatch, isUpdate?._id]);
+
   return (
     <div>
       <Dialog
@@ -224,10 +236,35 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         aria-labelledby="responsive-dialog-title"
         className="width-full-modal"
       >
-        <DialogTitle id="responsive-dialog-title">
+        <DialogTitle
+          id="responsive-dialog-title"
+          sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+        >
           {isUpdate?._id ? 'Update Lab Model' : 'Create Lab Model'}
+          {isUpdate?._id && (
+            <Stack spacing={2} display="flex" alignItems="center" flexDirection="row">
+              <Button autoFocus onClick={handleClose}>
+                Close
+              </Button>
+              <LoadingButton
+                sx={{
+                  backgroundColor: colors.green,
+                  color: 'white',
+                  padding: '5px 20px',
+                }}
+                size="small"
+                type="submit"
+                variant="contained"
+                color="info"
+                loading={loading || isSubmitting}
+                autoFocus
+              >
+                Save Changes
+              </LoadingButton>
+            </Stack>
+          )}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
+        <DialogContent sx={{ minWidth: '450px', pb: isUpdate?._id ? 5 : 0 }}>
           <FormProvider methods={methods} onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
             <Stack direction="column">
               {error.message && (
@@ -391,32 +428,34 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     </Button>
                   </Stack>
                 </Box>
-
-                {/* <SupportMaterial /> */}
+                <Divider sx={{ py: 2 }} />
               </Box>
 
-              <DialogActions sx={{ mt: 2 }}>
-                <Button autoFocus onClick={handleClose}>
-                  Cancel
-                </Button>
-                <LoadingButton
-                  sx={{
-                    backgroundColor: colors.green,
-                    color: 'white',
-                    padding: '5px 20px',
-                  }}
-                  size="small"
-                  type="submit"
-                  variant="contained"
-                  color="info"
-                  loading={loading || isSubmitting}
-                  autoFocus
-                >
-                  {isUpdate?._id ? 'Update ' : 'Create '}
-                </LoadingButton>
-              </DialogActions>
+              {!isUpdate?._id && (
+                <DialogActions sx={{ mt: 2 }}>
+                  <Button autoFocus onClick={handleClose}>
+                    Cancel
+                  </Button>
+                  <LoadingButton
+                    sx={{
+                      backgroundColor: colors.green,
+                      color: 'white',
+                      padding: '5px 20px',
+                    }}
+                    size="small"
+                    type="submit"
+                    variant="contained"
+                    color="info"
+                    loading={loading || isSubmitting}
+                    autoFocus
+                  >
+                    {isUpdate?._id ? 'Update ' : 'Create '}
+                  </LoadingButton>
+                </DialogActions>
+              )}
             </Stack>
           </FormProvider>
+          {isUpdate?._id && <SupportMaterial lab_model={isUpdate?._id} />}
         </DialogContent>
       </Dialog>
     </div>

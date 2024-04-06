@@ -107,6 +107,7 @@ export default function CreateSupportMaterialDialog({
     };
   }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.video_url, defaultLabModel]);
   console.log(isUpdate);
+
   useEffect(() => {
     if (isUpdate?._id) {
       setSelectedLabModel(isUpdate?.lab_model?._id);
@@ -286,6 +287,7 @@ export default function CreateSupportMaterialDialog({
       </Stack> */}
     </Stack>
   );
+
   return (
     <div>
       <Dialog

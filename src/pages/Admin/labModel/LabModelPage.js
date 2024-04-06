@@ -24,7 +24,7 @@ import {
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllLabModel, deleteLabModel, getLabModelDetails } from 'src/server/api/labModel';
+import { getAllLabModel, deleteLabModel } from 'src/server/api/labModel';
 
 // components
 import Iconify from 'src/components/iconify';
@@ -63,12 +63,11 @@ const TABLE_HEAD = [
 export default function LabModel() {
   const dispatch = useDispatch();
 
-  const { loading, labModelList, ExcelData, LabModelDetails } = useSelector((state) => ({
+  const { loading, labModelList, ExcelData } = useSelector((state) => ({
     loading: state.labModel.loading,
     labModelList: state.labModel.labModel,
     schoolList: state.school.school,
     ExcelData: state.excel.ExcelData,
-    LabModelDetails: state.labModel.LabModelDetails,
   }));
 
   console.log(ExcelData);
@@ -160,13 +159,7 @@ export default function LabModel() {
   };
 
   const handleEditClick = (item) => {
-    const credentialsCreate = {
-      labModelId: item?._id,
-      dispatch,
-    };
-    dispatch(getLabModelDetails(credentialsCreate));
-
-    if (LabModelDetails?._id) {
+    if (item) {
       setOpenLabModelId(item);
       setOpenCreateLabModelDialog(true);
     }
