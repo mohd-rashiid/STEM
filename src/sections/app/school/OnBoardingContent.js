@@ -26,6 +26,8 @@ import useResponsive from 'src/hooks/useResponsive';
 import { deleteSchoolClass } from 'src/server/api/schoolClass';
 import { deleteSchoolDivision } from 'src/server/api/schoolDivision';
 
+import TextMaxLine from 'src/components/text-max-line';
+
 import LabModelViewDialog from './labModelView';
 import labModel1 from '../../../assets/labModel/img1.png';
 import classIcon from '../../../assets/labModel/file.png';
@@ -62,7 +64,12 @@ export default function OnBoardingContent({ onBoardingData }) {
   };
 
   const handleLabModel = (labModelData) => {
-    setSelectedLabModel({ ...selectedLabModel, title: labModelData?.title, id: labModelData?._id, defaultSession: labModelData?.default_session });
+    setSelectedLabModel({
+      ...selectedLabModel,
+      title: labModelData?.title,
+      id: labModelData?._id,
+      defaultSession: labModelData?.default_session,
+    });
   };
 
   const handleSession = (sessionData) => {
@@ -262,7 +269,7 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Grid container spacing={1} mt={4} mb={isMobile && 15}>
             {labModel?.labModels?.map((item, key) => (
               <Grid key={key} xs="12" sm="6" md="4" lg="3">
-                <Card sx={{ marginRight: '24px', mb: 2, minHeight: '200px' }}>
+                <Card sx={{ marginRight: '24px', mb: 2, minHeight: '500px' }}>
                   <CardMedia
                     component="img"
                     height="250"
@@ -277,10 +284,23 @@ export default function OnBoardingContent({ onBoardingData }) {
                     <Typography fontSize={15} fontWeight={600} component="div">
                       {item?.title}
                     </Typography>
-                    <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
+                    <TextMaxLine
+                      fontSize={13}
+                      fontWeight={400}
+                      pt={2}
+                      color="text.secondary"
+                      line={3}
+                    >
                       {parse(item?.description?.slice(0, 150))}
-                    </Typography>
-                    <Stack direction="row" justifyContent="end" spacing={1} mt={5}>
+                    </TextMaxLine>
+                    <Stack
+                      direction="row"
+                      justifyContent="end"
+                      spacing={1}
+                      position="absolute"
+                      bottom={20}
+                      right={20}
+                    >
                       <Button onClick={() => handleLabmodelData(item)} type="button">
                         View more
                       </Button>

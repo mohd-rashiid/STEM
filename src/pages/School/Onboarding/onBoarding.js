@@ -97,6 +97,9 @@ export default function OnBoarding() {
         title: selectedLabModel?.defaultSession?.title,
       });
     }
+    if (activeStep === 3) {
+      setActiveStep(4);
+    }
     const newCompleted = completed;
     newCompleted[activeStep] = true;
     setCompleted(newCompleted);
