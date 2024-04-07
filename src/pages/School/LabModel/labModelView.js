@@ -1,3 +1,5 @@
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -67,7 +69,7 @@ function LabModelView() {
         <Typography fontSize={24} fontWeight={700}>
           {LabModelDetails?.title}
           <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-            {LabModelDetails?.description}
+            {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
           </Typography>
         </Typography>
         <CardMedia
