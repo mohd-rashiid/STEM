@@ -10,7 +10,16 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Stack,
+  Button,
+  Typography,
+  Pagination,
+  paginationClasses,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -21,7 +30,7 @@ import { createCompletedContent } from 'src/server/api/schoolCourse';
 
 import EmptyContent from 'src/components/empty-content';
 
-const ContentList = ({ sessionData, schoolCourseData, isStudent }) => {
+const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, total }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
@@ -73,7 +82,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent }) => {
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
         Sessions
       </Typography>
-      {sessionData?.total <=0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+      {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md={12}>
@@ -257,6 +266,19 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent }) => {
           </Grid>
         ))}
       </Grid>
+      {sessionData?.total > 10 && (
+        <Pagination
+          onChange={(e, value) => setPage(value)}
+          count={total}
+          defaultValue={page}
+          sx={{
+            mt: 8,
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+          }}
+        />
+      )}
     </>
   );
 };
@@ -267,4 +289,7 @@ ContentList.propTypes = {
   sessionData: PropType.any,
   schoolCourseData: PropType.any,
   isStudent: PropType.bool,
+  page: PropType.any,
+  setPage: PropType.any,
+  total: PropType.any,
 };

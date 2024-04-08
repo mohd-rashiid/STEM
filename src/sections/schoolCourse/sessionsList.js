@@ -9,7 +9,16 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import { Box, Card, Grid, Stack, Button, Typography } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Stack,
+  Button,
+  Typography,
+  Pagination,
+  paginationClasses,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -17,7 +26,7 @@ import { createCompletedContent } from 'src/server/api/schoolCourse';
 
 import EmptyContent from 'src/components/empty-content/empty-content';
 
-const SessionsList = ({ sessionData, schoolCourseData }) => {
+const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total }) => {
   const dispatch = useDispatch();
 
   const [isDescription, setIsDescription] = useState({});
@@ -209,6 +218,19 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
           </Grid>
         ))}
       </Grid>
+      {sessionData?.total > 10 && (
+        <Pagination
+          onChange={(e, value) => setPage(value)}
+          count={total}
+          defaultValue={page}
+          sx={{
+            mt: 8,
+            [`& .${paginationClasses.ul}`]: {
+              justifyContent: 'center',
+            },
+          }}
+        />
+      )}
     </>
   );
 };
@@ -218,4 +240,7 @@ export default SessionsList;
 SessionsList.propTypes = {
   sessionData: PropType.any,
   schoolCourseData: PropType.any,
+  page: PropType.any,
+  setPage: PropType.any,
+  total: PropType.any,
 };

@@ -1,6 +1,6 @@
 import PropType from 'prop-types';
-import { useEffect } from 'react';
 import { useParams } from 'react-router';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Container, CardMedia, Typography } from '@mui/material';
@@ -28,16 +28,20 @@ export default function AcademyCourseSingleView({ minimal }) {
     loading: state.content.loading,
   }));
 
+  const [pageContent, setPageContent] = useState(1);
+  const totalContent = contents?.total;
+  const totalClassCount = Math.ceil(totalContent / 10);
+
   useEffect(() => {
     const credentials = {
-      page: 1,
+      page: pageContent,
       search: '',
       limit: 10,
       courseId: params?.id,
       dispatch,
     };
     dispatch(getAcademyContentsByCourse(credentials));
-  }, [dispatch, params?.id]);
+  }, [dispatch, pageContent, params?.id]);
 
   useEffect(() => {
     const credentials = {
@@ -134,7 +138,14 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Box>
             </Box>
           )}
-          <ContentList isStudent sessionData={contents} schoolCourseData={courseDetails} />
+          <ContentList
+            isStudent
+            sessionData={contents}
+            schoolCourseData={courseDetails}
+            page={pageContent}
+            setPage={setPageContent}
+            total={totalClassCount}
+          />
         </Container>
       )}
     </>

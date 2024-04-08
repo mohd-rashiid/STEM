@@ -21,6 +21,8 @@ import {
   Button,
   Container,
   Typography,
+  Pagination,
+  paginationClasses,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
@@ -31,22 +33,28 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
 
+import Scrollbar from 'src/components/scrollbar';
+
 import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
-  const location = useLocation()
+  const location = useLocation();
   const params = useParams();
   const theme = useTheme();
   const isMobile = useResponsive('down', 'md');
 
-  const schoolCourseId = location?.search.replace('?search=', '')
+  const schoolCourseId = location?.search.replace('?search=', '');
 
   const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
     contents: state.content.contents,
     schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
   }));
+
+  const [pageContent, setPageContent] = useState(1);
+  const totalContent = contents?.total;
+  const totalClassCount = Math.ceil(totalContent / 10);
 
   const [activeTab, setActiveTab] = useState('video');
 
@@ -61,7 +69,7 @@ export default function SessionView({ minimal }) {
   useEffect(() => {
     if (contentDetails && contentDetails?.course?._id) {
       const credentials = {
-        page: 1,
+        page: pageContent,
         search: '',
         limit: 10,
         courseId: contentDetails?.course?._id,
@@ -69,7 +77,7 @@ export default function SessionView({ minimal }) {
       };
       dispatch(getAllContents(credentials));
     }
-  }, [dispatch, contentDetails]);
+  }, [dispatch, contentDetails, pageContent]);
 
   const TABS = [];
 
@@ -138,7 +146,7 @@ export default function SessionView({ minimal }) {
           component={Link}
           to={paths?.dashboard?.course_view(schoolCourseId)}
           variant="outlined"
-          type='button'
+          type="button"
           sx={{ mb: 3, px: 2 }}
         >
           Go back to courses
@@ -203,37 +211,58 @@ export default function SessionView({ minimal }) {
 
           <Grid md="3" px={1}>
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
-            {contents?.contents?.map((item, key) => (
-              <Link
-                key={key}
-                to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
-                style={{ textDecoration: 'none' }}
-              >
-                <Card
-                  sx={{ mb: 2, backgroundColor: item?._id === contentDetails?._id && '#fff4dd' }}
+            <Scrollbar sx={{ maxHeight: '700px' }}>
+              {contents?.contents?.map((item, key) => (
+                <Link
+                  key={key}
+                  to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
+                  style={{ textDecoration: 'none' }}
                 >
-                  <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                    <Typography
-                      fontWeight={600}
-                      fontSize={14}
-                      display="flex"
-                      flexDirection="column"
-                    >
-                      {`${key + 1}. ${item?.title}`}
-                      <Stack direction="row" spacing={0} my="12px">
-                        {(item?.pdf_url || item?.pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                        {(item?.video_url || item?.video_url?.length > 0) && <PlayCircleIcon sx={{ color: '#795192' }} />}
-                      </Stack>
-                    </Typography>
-                    {item?.is_locked && (
-                      <LockIcon
-                        sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
-                      />
-                    )}
-                  </Box>
-                </Card>
-              </Link>
-            ))}
+                  <Card
+                    sx={{ mb: 2, backgroundColor: item?._id === contentDetails?._id && '#fff4dd' }}
+                  >
+                    <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                      <Typography
+                        fontWeight={600}
+                        fontSize={14}
+                        display="flex"
+                        flexDirection="column"
+                      >
+                        {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
+                        <Stack direction="row" spacing={0} my="12px">
+                          {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                            <TextSnippetIcon sx={{ color: '#795192' }} />
+                          )}
+                          {(item?.video_url || item?.video_url?.length > 0) && (
+                            <PlayCircleIcon sx={{ color: '#795192' }} />
+                          )}
+                        </Stack>
+                      </Typography>
+                      {item?.is_locked && (
+                        <LockIcon
+                          sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                        />
+                      )}
+                    </Box>
+                  </Card>
+                </Link>
+              ))}
+            </Scrollbar>
+            {contents?.total > 10 && (
+              <Stack position="absolute" bottom={20} right={120}>
+                <Pagination
+                  onChange={(e, value) => setPageContent(value)}
+                  count={totalClassCount}
+                  defaultValue={pageContent}
+                  sx={{
+                    mt: 8,
+                    [`& .${paginationClasses.ul}`]: {
+                      justifyContent: 'center',
+                    },
+                  }}
+                />
+              </Stack>
+            )}
           </Grid>
         </Grid>
       </Container>

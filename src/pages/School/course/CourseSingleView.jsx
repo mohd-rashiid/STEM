@@ -1,6 +1,6 @@
 import PropType from 'prop-types';
-import { useEffect } from 'react';
 import { useParams } from 'react-router';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Container, CardMedia, Typography } from '@mui/material';
@@ -20,17 +20,21 @@ import SessionsList from 'src/sections/schoolCourse/sessionsList';
 export default function CourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
-  const isWeb = useResponsive('up','sm')
+  const isWeb = useResponsive('up', 'sm');
 
   const { schoolCourseDetails, contents } = useSelector((state) => ({
     schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
     contents: state.content.contents,
   }));
 
+  const [pageContent, setPageContent] = useState(1);
+  const totalContent = contents?.total;
+  const totalClassCount = Math.ceil(totalContent / 10);
+
   useEffect(() => {
     if (schoolCourseDetails && schoolCourseDetails?.course?._id) {
       const credentials = {
-        page: 1,
+        page: pageContent,
         search: '',
         limit: 10,
         courseId: schoolCourseDetails?.course?._id,
@@ -38,7 +42,7 @@ export default function CourseSingleView({ minimal }) {
       };
       dispatch(getAllContents(credentials));
     }
-  }, [dispatch, schoolCourseDetails]);
+  }, [dispatch, pageContent, schoolCourseDetails]);
 
   useEffect(() => {
     const credentials = {
@@ -76,63 +80,69 @@ export default function CourseSingleView({ minimal }) {
           />
         )} */}
         {isWeb ? (
-        <Box display="flex" justifyContent="space-between" mt="14px">
-          <Box>
-            <Typography fontSize={24} fontWeight={700}>
-              {schoolCourseDetails?.title}
-            </Typography>
-            <Label variant="soft" color="success">
-              {schoolCourseDetails?.completion_percentage}% Completed
-            </Label>
-            <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-              {contents?.total} Sessions{' '}
-            </Typography>
-            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
-              {schoolCourseDetails?.description}
-            </Typography>
+          <Box display="flex" justifyContent="space-between" mt="14px">
+            <Box>
+              <Typography fontSize={24} fontWeight={700}>
+                {schoolCourseDetails?.title}
+              </Typography>
+              <Label variant="soft" color="success">
+                {schoolCourseDetails?.completion_percentage}% Completed
+              </Label>
+              <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+                {contents?.total} Sessions{' '}
+              </Typography>
+              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+                {schoolCourseDetails?.description}
+              </Typography>
+            </Box>
+            {schoolCourseDetails &&
+              schoolCourseDetails?.course &&
+              schoolCourseDetails?.course?.images &&
+              schoolCourseDetails?.course?.images[0] && (
+                <CardMedia
+                  component="img"
+                  src={schoolCourseDetails?.course?.images[0]?.url}
+                  sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+                />
+              )}
           </Box>
-          {schoolCourseDetails &&
-            schoolCourseDetails?.course &&
-            schoolCourseDetails?.course?.images &&
-            schoolCourseDetails?.course?.images[0] && (
-              <CardMedia
-                component="img"
-                src={schoolCourseDetails?.course?.images[0]?.url}
-                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
-              />
-            )}
-        </Box>
         ) : (
           <Box mt="14px">
             <Box>
-          {schoolCourseDetails &&
-            schoolCourseDetails?.course &&
-            schoolCourseDetails?.course?.images &&
-            schoolCourseDetails?.course?.images[0] && (
-              <CardMedia
-                component="img"
-                src={schoolCourseDetails?.course?.images[0]?.url}
-                sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
-              />
-            )}
+              {schoolCourseDetails &&
+                schoolCourseDetails?.course &&
+                schoolCourseDetails?.course?.images &&
+                schoolCourseDetails?.course?.images[0] && (
+                  <CardMedia
+                    component="img"
+                    src={schoolCourseDetails?.course?.images[0]?.url}
+                    sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
+                  />
+                )}
             </Box>
-          <Box mt={2}>
-          <Typography fontSize={24} fontWeight={700}>
-            {schoolCourseDetails?.title}
-          </Typography>
-          <Label variant="soft" color="success">
-            {schoolCourseDetails?.completion_percentage}% Completed
-          </Label>
-          <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-            {contents?.total} Sessions{' '}
-          </Typography>
-          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
-            {schoolCourseDetails?.description}
-          </Typography>
-        </Box>
-        </Box>
+            <Box mt={2}>
+              <Typography fontSize={24} fontWeight={700}>
+                {schoolCourseDetails?.title}
+              </Typography>
+              <Label variant="soft" color="success">
+                {schoolCourseDetails?.completion_percentage}% Completed
+              </Label>
+              <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
+                {contents?.total} Sessions{' '}
+              </Typography>
+              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%">
+                {schoolCourseDetails?.description}
+              </Typography>
+            </Box>
+          </Box>
         )}
-        <SessionsList sessionData={contents} schoolCourseData={schoolCourseDetails} />
+        <SessionsList
+          sessionData={contents}
+          schoolCourseData={schoolCourseDetails}
+          page={pageContent}
+          setPage={setPageContent}
+          total={totalClassCount}
+        />
       </Container>
     </>
   );
