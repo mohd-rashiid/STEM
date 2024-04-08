@@ -157,6 +157,9 @@ export default function OnBoarding() {
     if (activeStep === 2 && selectedLabModel?.defaultSession?._id) {
       setActiveStep(0);
     }
+    if (activeStep === 3) {
+      setActiveStep(2);
+    }
     setCompleted({});
   };
 

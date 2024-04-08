@@ -221,8 +221,8 @@ export default function SessionView({ minimal }) {
                     >
                       {`${key + 1}. ${item?.title}`}
                       <Stack direction="row" spacing={0} my="12px">
-                        {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                        {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                        {(item?.pdf_url || item?.pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                        {(item?.video_url || item?.video_url?.length > 0) && <PlayCircleIcon sx={{ color: '#795192' }} />}
                       </Stack>
                     </Typography>
                     {item?.is_locked && (

@@ -12,6 +12,13 @@ export default function TabContent({ activeTab }) {
     contentDetails: state.content.contentDetails,
   }));
 
+  const pdfUrl =
+    contentDetails?.pdf_url?.length > 0 ? contentDetails?.pdf_url[0]?.url : contentDetails?.pdf_url;
+  const trainingPdfUrl =
+    contentDetails?.training_pdf_url?.length > 0
+      ? contentDetails?.training_pdf_url[0]?.url
+      : contentDetails?.training_pdf_url;
+
   return (
     <Container maxWidth="xl">
       <Stack container mt="30px">
@@ -20,12 +27,7 @@ export default function TabContent({ activeTab }) {
           <div className="my-pdf-reader">
             <Box display="flex" justifyContent="center">
               <iframe
-                src={`https://docs.google.com/viewer?url=${
-                  contentDetails?.pdf_url ||
-                  (contentDetails &&
-                    contentDetails?.pdf_url?.length > 0 &&
-                    contentDetails?.pdf_url[0]?.url)
-                }&embedded=true`}
+                src={`https://docs.google.com/viewer?url=${pdfUrl}&embedded=true`}
                 width="1200"
                 height="580"
                 title="pdf-viewer"
@@ -41,12 +43,7 @@ export default function TabContent({ activeTab }) {
           <div className="my-pdf-reader">
             <Box display="flex" justifyContent="center">
               <iframe
-                src={`https://docs.google.com/viewer?url=${
-                  contentDetails?.training_pdf_url ||
-                  (contentDetails &&
-                    contentDetails?.training_pdf_url?.length > 0 &&
-                    contentDetails?.training_pdf_url[0]?.url)
-                }&embedded=true`}
+                src={`https://docs.google.com/viewer?url=${trainingPdfUrl}&embedded=true`}
                 width="1200"
                 height="580"
                 title="pdf-viewer"
