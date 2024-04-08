@@ -44,9 +44,7 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
         Sessions
       </Typography>
-      {sessionData?.total <= 0 && (
-       <EmptyContent filled title="No Data" sx={{ py: 10 }} />
-      )}
+      {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">
@@ -54,7 +52,9 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Link
-                    to={`${paths?.dashboard?.session_view(item?._id)}?search=${schoolCourseData?._id}`}
+                    to={`${paths?.dashboard?.session_view(item?._id)}?search=${
+                      schoolCourseData?._id
+                    }`}
                     style={{ textDecoration: 'none', color: '#212B36', width: '70%' }}
                   >
                     <Stack>
@@ -66,8 +66,12 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                          {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                          {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                            <TextSnippetIcon sx={{ color: '#795192' }} />
+                          )}
+                          {(item?.video_url || item?.video_url?.length > 0) && (
+                            <PlayCircleIcon sx={{ color: '#795192' }} />
+                          )}
                         </Stack>
                       </Typography>
                     </Stack>
@@ -159,8 +163,12 @@ const SessionsList = ({ sessionData, schoolCourseData }) => {
                     >
                       {item?.title}
                       <Stack direction="row" spacing={0} mt="12px">
-                        {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                        {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                        {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                          <TextSnippetIcon sx={{ color: '#795192' }} />
+                        )}
+                        {(item?.video_url || item?.video_url?.length > 0) && (
+                          <PlayCircleIcon sx={{ color: '#795192' }} />
+                        )}
                       </Stack>
                     </Typography>
                   </Stack>

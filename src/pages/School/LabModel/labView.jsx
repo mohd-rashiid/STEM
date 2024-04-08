@@ -30,17 +30,17 @@ export default function LabView({ minimal }) {
     dispatch(getSupportMaterialDetails(credentials));
   }, [dispatch, params?.id]);
 
-  const TABS = [
-    { value: 'video', label: 'Video' },
-    {
-      value: 'document',
-      label: 'Document',
-    },
-    {
-      value: materialDetails?.training_pdf_url?.length >0 && 'training',
-      label:materialDetails?.training_pdf_url?.length >0 && 'Training Material',
-    },
-  ];
+  const TABS =[]
+
+  if (materialDetails?.video_url || materialDetails?.video_url?.length > 0) {
+    TABS.push({ value: 'video', label: 'Video' });
+  }
+  if (materialDetails?.pdf_url || materialDetails?.pdf_url?.length > 0) {
+    TABS.push({ value: 'document', label: 'Document' });
+  }
+  if (materialDetails?.training_pdf_url || materialDetails?.training_pdf_url?.length > 0) {
+    TABS.push({ value: 'training', label: 'Training Material' });
+  }
 
   return (
     <Container maxWidth="xl">
