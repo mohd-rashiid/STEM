@@ -8,13 +8,26 @@ import { useDispatch, useSelector } from 'react-redux';
 import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Tab, Grid, Card, Tabs, Stack, alpha, Container, Typography } from '@mui/material';
+import {
+  Box,
+  Tab,
+  Grid,
+  Card,
+  Tabs,
+  Stack,
+  alpha,
+  Container,
+  Typography,
+  Pagination,
+  paginationClasses,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server/api/content';
 
+import Scrollbar from 'src/components/scrollbar';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import TabContent from '../School/SessionView/TabContent';
@@ -31,6 +44,10 @@ export default function AcademyContentView({ minimal }) {
   }));
 
   const courseDetails = contentDetails?.course;
+
+  const [pageContent, setPageContent] = useState(1);
+  const totalContent = contents?.total;
+  const totalClassCount = Math.ceil(totalContent / 10);
 
   const [activeTab, setActiveTab] = useState('video');
 
@@ -61,7 +78,7 @@ export default function AcademyContentView({ minimal }) {
   useEffect(() => {
     if (courseDetails?._id) {
       const credentials = {
-        page: 1,
+        page: pageContent,
         search: '',
         limit: 10,
         courseId: courseDetails?._id,
@@ -69,7 +86,7 @@ export default function AcademyContentView({ minimal }) {
       };
       dispatch(getAcademyContentsByCourse(credentials));
     }
-  }, [dispatch, contentDetails, courseDetails?._id]);
+  }, [dispatch, contentDetails, courseDetails?._id, pageContent]);
 
   const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
@@ -196,35 +213,52 @@ export default function AcademyContentView({ minimal }) {
 
             <Grid md="3">
               {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
-              {filteredContents?.map((item, key) => (
-                <Link
-                  key={key}
-                  to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Card sx={{ mb: 2 }}>
-                    <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                      <Typography
-                        fontWeight={600}
-                        fontSize={14}
-                        display="flex"
-                        flexDirection="column"
-                      >
-                        {item?.title}
-                        <Stack direction="row" spacing={0} my="12px">
-                          {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                          {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
-                        </Stack>
-                      </Typography>
-                      {item?.is_locked && (
-                        <LockIcon
-                          sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
-                        />
-                      )}
-                    </Box>
-                  </Card>
-                </Link>
-              ))}
+              <Scrollbar sx={{ maxHeight: '700px' }}>
+                {filteredContents?.map((item, key) => (
+                  <Link
+                    key={key}
+                    to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Card sx={{ mb: 2 }}>
+                      <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                        <Typography
+                          fontWeight={600}
+                          fontSize={14}
+                          display="flex"
+                          flexDirection="column"
+                        >
+                          {item?.title}
+                          <Stack direction="row" spacing={0} my="12px">
+                            {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                            {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                          </Stack>
+                        </Typography>
+                        {item?.is_locked && (
+                          <LockIcon
+                            sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                          />
+                        )}
+                      </Box>
+                    </Card>
+                  </Link>
+                ))}
+              </Scrollbar>
+              {contents?.total > 10 && (
+                <Stack position="absolute" bottom={20} right={120}>
+                  <Pagination
+                    onChange={(e, value) => setPageContent(value)}
+                    count={totalClassCount}
+                    defaultValue={pageContent}
+                    sx={{
+                      mt: 8,
+                      [`& .${paginationClasses.ul}`]: {
+                        justifyContent: 'center',
+                      },
+                    }}
+                  />
+                </Stack>
+              )}
             </Grid>
           </Grid>
         </Container>
