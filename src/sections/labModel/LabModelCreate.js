@@ -225,7 +225,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       };
       dispatch(getLabModelDetails(credentialsCreate));
     }
-  },[dispatch, isUpdate?._id]);
+  }, [dispatch, isUpdate?._id]);
 
   return (
     <div>
@@ -241,7 +241,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
           sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
         >
           {isUpdate?._id ? 'Update Lab Model' : 'Create Lab Model'}
-          {isUpdate?._id && (
+          {/* {isUpdate?._id && (
             <Stack spacing={2} display="flex" alignItems="center" flexDirection="row">
               <Button autoFocus onClick={handleClose}>
                 Close
@@ -262,7 +262,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                 Save Changes
               </LoadingButton>
             </Stack>
-          )}
+          )} */}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px', pb: isUpdate?._id ? 5 : 0 }}>
           <FormProvider methods={methods} onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
@@ -270,6 +270,37 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
               {error.message && (
                 <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
                   <Alert severity="error">{error?.message}</Alert>
+                </Stack>
+              )}
+
+              {isUpdate?._id && (
+                <Stack
+                  spacing={2}
+                  display="flex"
+                  alignItems="center"
+                  flexDirection="row"
+                  position="absolute"
+                  top={20}
+                  right={30}
+                >
+                  <Button autoFocus onClick={handleClose}>
+                    Close
+                  </Button>
+                  <LoadingButton
+                    sx={{
+                      backgroundColor: colors.green,
+                      color: 'white',
+                      padding: '5px 20px',
+                    }}
+                    size="small"
+                    type="submit"
+                    variant="contained"
+                    color="info"
+                    loading={loading || isSubmitting}
+                    autoFocus
+                  >
+                    Save Changes
+                  </LoadingButton>
                 </Stack>
               )}
 
