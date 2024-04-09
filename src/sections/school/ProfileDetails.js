@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Box from '@mui/material/Box';
@@ -9,7 +11,7 @@ import Stack from '@mui/material/Stack';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
-import { Chip, CardMedia, Typography, CardContent } from '@mui/material';
+import { Chip, Button, CardMedia, Typography, CardContent } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -19,9 +21,11 @@ import { getAllSchoolClass } from 'src/server/api/schoolClass';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import EmptyContent from 'src/components/empty-content';
 
 import labModel1 from '../../assets/labModel/img1.png';
+import LabModelViewDialog from '../app/school/labModelView';
 
 // ----------------------------------------------------------------------
 
@@ -36,6 +40,14 @@ export default function ProfileDetails({ formData }) {
     schoolClassList: state.schoolClass.schoolClasses,
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
+
+  const [labModelViewModal, setLabModelViewModal] = useState(false);
+  const [labModelDetails, setLabModelDetails] = useState({});
+
+  const handleLabmodelData = (item) => {
+    setLabModelViewModal(true);
+    setLabModelDetails(item);
+  };
 
   const contactDetails = [
     {
@@ -80,23 +92,37 @@ export default function ProfileDetails({ formData }) {
   );
 
   const labModel = (
-    <Link
-      to={userRole === 'school_user' ? paths?.dashboard?.lab : '#'}
-      style={{ textDecoration: 'none' }}
-    >
-      <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px' }}>
-        <CardMedia component="img" height="160px" image={labModel1} alt="green iguana" />
-        <CardContent>
-          <Typography fontSize={15} fontWeight={600} component="div">
-            {data?.lab_model?.title}
-          </Typography>
-          <Typography fontSize={13} fontWeight={400} pt={2} color="text.secondary">
-            {data?.lab_model?.description?.slice(0, 200)}{' '}
-            {data?.lab_model?.description?.length > 200 && '.....'}
-          </Typography>
-        </CardContent>
-      </Card>
-    </Link>
+    <Card sx={{ width: '100%', marginRight: '24px', minHeight: '306px', cursor: 'pointer' }}>
+      <CardMedia
+        component="img"
+        height="160px"
+        image={
+          data?.lab_model && data?.lab_model?.images?.length > 0
+            ? data?.lab_model?.images[0]?.url
+            : labModel1
+        }
+        alt="green iguana"
+      />
+      <CardContent>
+        <Typography fontSize={15} fontWeight={600} component="div">
+          {data?.lab_model?.title}
+        </Typography>
+        <TextMaxLine fontSize={13} fontWeight={400} pt={2} color="text.secondary" line={3}>
+          {/* {data?.lab_model?.description?.slice(0, 200)}{' '}
+            {data?.lab_model?.description?.length > 200 && '.....'} */}
+          {data?.lab_model?.description ? parse(data?.lab_model?.description) : null}
+        </TextMaxLine>
+      </CardContent>
+      <Stack direction="row" justifyContent="end" m={2}>
+        <Button
+          onClick={() => userRole === 'super_admin' && handleLabmodelData(data?.lab_model)}
+          component={userRole === 'school_user' && Link}
+          to={paths?.dashboard?.lab}
+        >
+          View More
+        </Button>
+      </Stack>
+    </Card>
   );
 
   const renderContact = (
@@ -197,7 +223,7 @@ export default function ProfileDetails({ formData }) {
       schoolClass: '',
       dispatch,
       data: 'full',
-      school:schoolId
+      school: schoolId,
     };
     dispatch(getAllSchoolDivision(credentials));
 
@@ -205,19 +231,26 @@ export default function ProfileDetails({ formData }) {
   }, [dispatch]);
 
   const handleDivisions = (classId) => {
-      const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
-        (item) => item?.school_class?._id === classId
-      );
-      console.log('filteredDivisions', filteredDivisions);
-      return filteredDivisions;
+    const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
+      (item) => item?.school_class?._id === classId
+    );
+    console.log('filteredDivisions', filteredDivisions);
+    return filteredDivisions;
   };
 
   // console.log(() => handleDivisions('65ce166cd0781833ae442b48'));
-  console.log("schoolDivision", schoolDivision);
+  console.log('schoolDivision', schoolDivision);
   console.log(schoolClassList);
 
   return (
     <>
+      {labModelViewModal && (
+        <LabModelViewDialog
+          setOpen={setLabModelViewModal}
+          open={labModelViewModal}
+          data={labModelDetails}
+        />
+      )}
       <Grid container spacing={3}>
         <Grid xs={12} md={4}>
           <Stack spacing={3}>
@@ -267,25 +300,25 @@ export default function ProfileDetails({ formData }) {
                 :
               </Typography>
               {handleDivisions(item?._id)?.map((div) => (
-                  <Chip
-                    label={div?.title}
-                    className="div-chip"
-                    sx={{
-                      width: 'max-content',
-                      height: '40px',
-                      borderRadius: '50px',
-                      color: '#212B36',
+                <Chip
+                  label={div?.title}
+                  className="div-chip"
+                  sx={{
+                    width: 'max-content',
+                    height: '40px',
+                    borderRadius: '50px',
+                    color: '#212B36',
+                    backgroundColor: 'white',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    border: '1px solid #919EAB52',
+                    marginLeft: '12px',
+                    '&:hover': {
                       backgroundColor: 'white',
-                      fontSize: '14px',
-                      fontWeight: 700,
-                      border: '1px solid #919EAB52',
-                      marginLeft: '12px',
-                      '&:hover': {
-                        backgroundColor: 'white',
-                      },
-                    }}
-                  />
-                ))}
+                    },
+                  }}
+                />
+              ))}
             </Stack>
           ))}
         </Stack>

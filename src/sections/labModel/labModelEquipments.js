@@ -28,7 +28,7 @@ const LabModelEquipments = ({ labModelData }) => {
 
   return (
     <>
-      <Box mt="40px" display="flex" justifyContent="space-between" alignItems="center">
+      <Box display="flex" justifyContent="space-between" alignItems="center">
         <Typography fontSize={18} fontWeight={700}>
           My Lab Name
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
@@ -46,7 +46,8 @@ const LabModelEquipments = ({ labModelData }) => {
           display="grid"
           gridTemplateColumns={{
             xs: 'repeat(1, 1fr)',
-            md: 'repeat(3, 1fr)',
+            md: 'repeat(1, 1fr)',
+            lg: 'repeat(2, 1fr)',
           }}
         >
           {renderList}
