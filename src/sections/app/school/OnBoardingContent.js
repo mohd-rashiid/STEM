@@ -307,7 +307,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                       <Button
                         size="medium"
                         sx={{
-                          color: selectedLabModel?.id === item?._id ? 'white' : '#212B36',
+                          color: selectedLabModel?.id === item?._id ? 'white' : '',
                           borderRadius: '50px',
                           border: selectedLabModel?.id === item?._id ? 'none' : '1px solid grey',
                           backgroundColor: selectedLabModel?.id === item?._id && '#007867',

@@ -48,7 +48,7 @@ export default function AccountPopover({ changeTheme }) {
       linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
     {
-      label: 'Profile',
+      label:role === 'school_user' ? 'Account' : 'Profile',
       linkTo:
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },

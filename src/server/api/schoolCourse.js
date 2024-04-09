@@ -125,7 +125,7 @@ export const createCompletedContent = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         dispatch(
-          activeSnack({ type: 'success', message: 'School course Item created successfully' })
+          activeSnack({ type: 'success', message: 'Session Completed' })
         );
         return response;
       }

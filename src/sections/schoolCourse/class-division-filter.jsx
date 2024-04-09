@@ -22,7 +22,7 @@ export default function ClassAndDivisionFilter({ filterData }) {
 
   return (
     <Stack>
-      <Typography fontSize={18} fontWeight={700} pb="24px" color="#212B36">
+      <Typography fontSize={18} fontWeight={700} pb="24px">
         Select Class & Divisions
       </Typography>
       <Stack direction="row" spacing={2}>

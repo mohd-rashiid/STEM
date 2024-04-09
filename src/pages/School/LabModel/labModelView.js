@@ -3,7 +3,7 @@ import parse from 'html-react-parser';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, CardMedia, Container, Typography } from '@mui/material';
+import { Box, Grid, Stack, CardMedia, Container, Typography } from '@mui/material';
 
 import { colors } from 'src/theme/colors';
 import labModel from 'src/assets/labModel/course.png';
@@ -104,10 +104,12 @@ function LabModelView() {
           )}
         </Grid>
         <Grid item md="6">
+          <SupportMaterials materialData={supportMaterial} />
+          <Stack mt={8}>
           <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
+          </Stack>
         </Grid>
       </Grid>
-      <SupportMaterials materialData={supportMaterial} />
     </Container>
   );
 }

@@ -34,6 +34,7 @@ import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
 
 import Scrollbar from 'src/components/scrollbar';
+import { useSettingsContext } from 'src/components/settings';
 
 import TabContent from './TabContent';
 
@@ -42,6 +43,7 @@ export default function SessionView({ minimal }) {
   const location = useLocation();
   const params = useParams();
   const theme = useTheme();
+  const settings = useSettingsContext();
   const isMobile = useResponsive('down', 'md');
 
   const schoolCourseId = location?.search.replace('?search=', '');
@@ -85,10 +87,10 @@ export default function SessionView({ minimal }) {
     TABS.push({ value: 'video', label: 'Video' });
   }
   if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
-    TABS.push({ value: 'document', label: 'Document' });
+    TABS.push({ value: 'document', label: 'Trainer PPT' });
   }
   if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
-    TABS.push({ value: 'training', label: 'Training Material' });
+    TABS.push({ value: 'training', label: 'Trainer Material' });
   }
 
   const handleCompletedContent = () => {
@@ -219,7 +221,14 @@ export default function SessionView({ minimal }) {
                   style={{ textDecoration: 'none' }}
                 >
                   <Card
-                    sx={{ mb: 2, backgroundColor: item?._id === contentDetails?._id && '#fff4dd' }}
+                    sx={{
+                      mb: 2,
+                      backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                      color:
+                        item?._id === contentDetails?._id &&
+                        settings?.themeMode === 'dark' &&
+                        'black',
+                    }}
                   >
                     <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                       <Typography

@@ -17,7 +17,7 @@ const SupportMaterials = ({ materialData }) => {
 
   return (
     <>
-      <Box mt="40px" display="flex" justifyContent="space-between" alignItems="center">
+      <Box display="flex" justifyContent="space-between" alignItems="center">
         <Typography fontSize={18} fontWeight={700}>
           Support Materials
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
@@ -31,7 +31,7 @@ const SupportMaterials = ({ materialData }) => {
       {isMaterials && (
         <Grid container spacing={1} mt="32px">
           {materialData?.supportMaterials?.map((item, key) => (
-            <Grid key={key} md="6">
+            <Grid key={key} md="6" lg='6' sm='12' xs='12'>
               <Link
                 key={key}
                 to={paths?.dashboard?.lab_single(item?._id)}

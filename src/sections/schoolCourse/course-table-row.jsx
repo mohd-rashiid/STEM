@@ -187,7 +187,7 @@ export default function CourseTableRow({
               sx={{ height: 8, width: '75%' }}
             />
             <Typography pt={1} variant="body2">
-              {completion_percentage}% completed
+              {completion_percentage.toFixed(2)}% completed
             </Typography>
           </TableCell>
 
@@ -214,7 +214,7 @@ export default function CourseTableRow({
           <TableCell align="left">
             <Link
               to={paths?.dashboard?.course_view(_id)}
-              style={{ textDecoration: 'none', color: '#212B36' }}
+              style={{ textDecoration: 'none', color:'unset' }}
             >
               <Button
                 variant="outlined"

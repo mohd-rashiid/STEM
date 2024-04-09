@@ -275,7 +275,7 @@ export default function ProfileDetails({ formData }) {
           padding: '28px',
         }}
       >
-        <Typography fontSize={18} fontWeight={700} color="#212B36">
+        <Typography fontSize={18} fontWeight={700}>
           Class and divisions
         </Typography>
         <Stack mt="20px">

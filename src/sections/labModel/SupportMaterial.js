@@ -53,13 +53,13 @@ function SupportMaterial({ lab_model }) {
 
   const onSubmit = handleSubmit(async (data) => {
     const videoUrlArray = [];
-    if (data.video_url) {
+    if (data?.video_url) {
       videoUrlArray.push({ url: data.video_url });
     }
     const modifiedData = {
       ...data,
       pdf_url: flagImagePreview,
-      video_url: videoUrlArray,
+      video_url: videoUrlArray?.length > 0 ? videoUrlArray : '',
     };
 
     const CreateCredentials = {
