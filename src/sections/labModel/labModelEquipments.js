@@ -30,7 +30,7 @@ const LabModelEquipments = ({ labModelData }) => {
     <>
       <Box display="flex" justifyContent="space-between" alignItems="center">
         <Typography fontSize={18} fontWeight={700}>
-          My Lab Name
+          Equipments
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
             {labModelData?.length} Equipments
           </Typography>

@@ -66,7 +66,7 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
       ...data,
       lab_model: materialUpdateData?.lab_model?._id,
       pdf_url: pdfUploadPreview,
-      video_url: videoUrlArray,
+      video_url: videoUrlArray?.length > 0 ? videoUrlArray : '',
     };
 
     const UpdateCredentials = {

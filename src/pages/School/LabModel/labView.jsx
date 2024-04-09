@@ -36,10 +36,10 @@ export default function LabView({ minimal }) {
     TABS.push({ value: 'video', label: 'Video' });
   }
   if (materialDetails?.pdf_url || materialDetails?.pdf_url?.length > 0) {
-    TABS.push({ value: 'document', label: 'Document' });
+    TABS.push({ value: 'document', label: 'Trainer PPT' });
   }
   if (materialDetails?.training_pdf_url || materialDetails?.training_pdf_url?.length > 0) {
-    TABS.push({ value: 'training', label: 'Training Material' });
+    TABS.push({ value: 'training', label: 'Trainer Material' });
   }
 
   return (

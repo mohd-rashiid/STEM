@@ -239,7 +239,7 @@ export default function CourseListView({ minimal, partnerId }) {
           />
         )}
         <ClassAndDivisionFilter filterData={filterData} />
-        <Typography fontSize={18} fontWeight={700} py="24px" color="#212B36">
+        <Typography fontSize={18} fontWeight={700} py="24px">
           Courses
         </Typography>
         <Card>

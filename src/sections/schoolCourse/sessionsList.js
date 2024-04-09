@@ -50,7 +50,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total }) =
 
   return (
     <>
-      <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
+      <Typography fontSize={18} fontWeight={700} pt="32px">
         Sessions
       </Typography>
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
@@ -64,7 +64,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total }) =
                     to={`${paths?.dashboard?.session_view(item?._id)}?search=${
                       schoolCourseData?._id
                     }`}
-                    style={{ textDecoration: 'none', color: '#212B36', width: '70%' }}
+                    style={{ textDecoration: 'none', color: 'unset', width: '70%' }}
                   >
                     <Stack>
                       <Typography
