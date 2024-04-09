@@ -3,14 +3,16 @@ import parse from 'html-react-parser';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, CardMedia, Container, Typography } from '@mui/material';
+import { Box, Grid, CardMedia, Container, Typography } from '@mui/material';
 
+import { colors } from 'src/theme/colors';
 import labModel from 'src/assets/labModel/course.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getLabModelDetails } from 'src/server/api/labModel';
 import { getAllSupportMaterial } from 'src/server/api/supportMaterial';
 
 import SupportMaterials from 'src/sections/labModel/supportMaterials';
+import LabImages from 'src/sections/app/school/labModelImageCarousal';
 import LabModelEquipments from 'src/sections/labModel/labModelEquipments';
 
 function LabModelView() {
@@ -65,20 +67,46 @@ function LabModelView() {
           mb: { xs: 3, md: 5 },
         }}
       /> */}
-      <Box display="flex" justifyContent="space-between">
-        <Typography fontSize={24} fontWeight={700}>
-          {LabModelDetails?.title}
-          <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
-            {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
+      <Grid item container spacing={3}>
+        <Grid item md="6">
+          <Typography fontSize={24} fontWeight={700}>
+            {LabModelDetails?.title}
+            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
+              {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
+            </Typography>
           </Typography>
-        </Typography>
-        <CardMedia
-          component="img"
-          src={labModel}
-          sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
-        />
-      </Box>
-      <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
+        </Grid>
+        <Grid item md="6">
+          {LabModelDetails?.images?.length > 0 ? (
+            <LabImages list={LabModelDetails?.images} />
+          ) : (
+            <Box display="flex" justifyContent="end">
+              <CardMedia
+                component="img"
+                src={labModel}
+                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+              />
+            </Box>
+          )}
+        </Grid>
+      </Grid>
+      <Grid item container spacing={3}>
+        <Grid item md="6">
+          {LabModelDetails?.curriculum_data && (
+            <>
+              <Typography pt={3} variant="h6" color={colors.secondary_1}>
+                Curriculum
+              </Typography>
+              <Typography variant="caption">
+                {LabModelDetails?.curriculum_data ? parse(LabModelDetails.curriculum_data) : null}
+              </Typography>
+            </>
+          )}
+        </Grid>
+        <Grid item md="6">
+          <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
+        </Grid>
+      </Grid>
       <SupportMaterials materialData={supportMaterial} />
     </Container>
   );
