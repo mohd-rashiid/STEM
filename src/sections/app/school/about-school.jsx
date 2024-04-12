@@ -33,8 +33,8 @@ export default function AboutSchool({ data, title }) {
                     {item?.icon}
                   </Typography> */}
                     <TextMaxLine
-                      sx={{ color: '#212B36', fontWeight: '400', fontSize: '14px' }}
-                      line={1}
+                      sx={{ fontWeight: '400', fontSize: '14px' }}
+                      line={2}
                     >
                       {item?.title}
                     </TextMaxLine>
@@ -51,7 +51,7 @@ export default function AboutSchool({ data, title }) {
                     sx={{ display: 'flex', justifyContent: 'start', marginBottom: '10px' }}
                   >
                     <Typography sx={{ fontWeight: '400', mr: 2 }}>{item?.icon}</Typography>
-                    <Typography sx={{ color: '#212B36', fontWeight: '400', fontSize: '14px' }}>
+                    <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                       {item?.title}
                     </Typography>
                   </Grid>

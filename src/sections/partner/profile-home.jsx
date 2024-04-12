@@ -10,7 +10,9 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import { Chip, Tooltip, Typography } from '@mui/material';
 
-import { fDate } from 'src/utils/format-time';
+// import { fDate } from 'src/utils/format-time';
+
+import moment from 'moment';
 
 import Iconify from 'src/components/iconify';
 
@@ -89,7 +91,8 @@ export default function ProfileHome({ info, posts }) {
         </Stack>
 
         <Box sx={{ typography: 'body2', maxWidth: 500 }}>
-          joined on {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}.
+          {/* joined on {fDate(partnerDetails?.createdAt, 'dd/mm/yyyy')}. */}
+          joined on {moment(partnerDetails?.createdAt).format('DD/MM/YYYY')}.
         </Box>
       </Stack>
     </Card>

@@ -125,7 +125,7 @@ export default function CourseSingleView({ minimal }) {
                 {schoolCourseDetails?.title}
               </Typography>
               <Label variant="soft" color="success">
-                {schoolCourseDetails?.completion_percentage}% Completed
+                {schoolCourseDetails?.completion_percentage?.toFixed(2)}% Completed
               </Label>
               <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                 {contents?.total} Sessions{' '}
