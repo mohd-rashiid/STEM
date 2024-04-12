@@ -34,10 +34,11 @@ export default function AccountPopover({ changeTheme }) {
   const mdUp = useResponsive('up', 'md');
   const settings = useSettingsContext();
   const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { account, partnerProfile, } = useSelector((state) => ({
+  const { account, partnerProfile, schoolUserProfile } = useSelector((state) => ({
     account: state.auth.user,
     partnerProfile: state.partner.profile,
     user: state.auth.user,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));
 
   const { role } = useGetRoles();
@@ -48,7 +49,7 @@ export default function AccountPopover({ changeTheme }) {
       linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
     {
-      label:role === 'school_user' ? 'Account' : 'Profile',
+      label: role === 'school_user' ? 'Account' : 'Profile',
       linkTo:
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
@@ -146,21 +147,38 @@ export default function AccountPopover({ changeTheme }) {
           </Typography>
 
           {role === 'school_user' && (
-            <Typography
-              variant="subtitle2"
-              color={orange[500]}
-              noWrap
-              sx={{ textTransform: 'capitalize' }}
-            >
-              {role.replace('_', ' ')}
-            </Typography>
+            <>
+              <Typography
+                variant="subtitle2"
+                color={orange[500]}
+                noWrap
+                sx={{ textTransform: 'capitalize' }}
+              >
+                {role.replace('_', ' ')}
+              </Typography>
+              {schoolUserProfile?.school?.partner?._id && (
+                <Typography
+                  color={orange[500]}
+                  variant="caption"
+                  sx={{ textTransform: 'capitalize' }}
+                >
+                  {schoolUserProfile?.school?.partner?.name}
+                </Typography>
+              )}
+            </>
           )}
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {userType?.replace('_', ' ')}{userType === 'country_head' && ' , '}{' '}
+              {userType?.replace('_', ' ')}
+              {userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
             </Typography>
           )}
+          {/* {role === 'school_user' && (
+            <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
+              {account?.school?.partner?._id ? account?.school?.partner?.name : ''}
+            </Typography>
+          )} */}
         </Stack>
       )}
 

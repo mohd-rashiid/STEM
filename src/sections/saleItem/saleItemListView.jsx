@@ -45,6 +45,7 @@ export default function SaleItemListView({ minimal }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const identifier = 'sale_item';
 
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
@@ -65,6 +66,7 @@ export default function SaleItemListView({ minimal }) {
   // console.log(tableData);
 
   const totalPage = courses?.total;
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const TABLE_HEAD = [
     { id: 'images', label: '' },
     { id: 'title', label: 'Course' },
@@ -77,14 +79,14 @@ export default function SaleItemListView({ minimal }) {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      limit: table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText || '',
       school: selectedSchool,
       sort:'',
       dispatch,
     };
     dispatch(getAllCourses(credentials));
-  }, [dispatch, searchText, selectedSchool, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, selectedSchool, storedRowsPerPage, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(courses?.courses);
@@ -222,6 +224,7 @@ export default function SaleItemListView({ minimal }) {
         onRowsPerPageChange={table.onChangeRowsPerPage}
         dense={table.dense}
         onChangeDense={table.onChangeDense}
+        identifier={identifier}
       />
 
       <ConfirmDialog
