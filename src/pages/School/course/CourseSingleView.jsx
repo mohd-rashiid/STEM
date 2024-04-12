@@ -34,12 +34,12 @@ export default function CourseSingleView({ minimal }) {
   const totalClassCount = Math.ceil(totalContent / 10);
 
   useEffect(() => {
-    if (schoolCourseDetails && courseData?._id) {
+    if (schoolCourseDetails && (courseData?._id || schoolCourseDetails?.course?._id)) {
       const credentials = {
         page: pageContent,
         search: '',
         limit: 10,
-        courseId: courseData?._id,
+        courseId: courseData?._id || schoolCourseDetails?.course?._id,
         dispatch,
       };
       dispatch(getAllContents(credentials));
@@ -85,7 +85,7 @@ export default function CourseSingleView({ minimal }) {
           <Box display="flex" justifyContent="space-between" mt="14px">
             <Box>
               <Typography fontSize={24} fontWeight={700}>
-                {courseData?.title}
+                {courseData?.title || schoolCourseDetails?.title}
               </Typography>
               <Label variant="soft" color="success">
                 {schoolCourseDetails?.completion_percentage}% Completed
