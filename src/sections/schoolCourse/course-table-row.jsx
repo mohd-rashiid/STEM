@@ -44,7 +44,6 @@ export default function CourseTableRow({
   sort,
 }) {
   const {
-    title,
     school_class,
     school_division,
     is_completed,
@@ -147,7 +146,7 @@ export default function CourseTableRow({
           </TableCell> */}
           <TableCell>
             <ListItemText
-              primary={title}
+              primary={school_class?.class?.course?.title}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,

@@ -73,18 +73,16 @@ export default function CourseTableRow({
       state: {
         title: row?.title,
         is_active: value,
-
       },
       CourseId: _id,
       dispatch,
     };
 
     dispatch(updateCourseDetails(UpdateCredentials));
-  }
+  };
 
   return (
     <>
-
       <TableRow hover selected={selected}>
         {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
@@ -136,8 +134,8 @@ export default function CourseTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-        <TableCell sx={{ maxWidth: "400px" }}>
-          <TextMaxLine line={3} variant="caption" >
+        <TableCell sx={{ maxWidth: '400px' }}>
+          <TextMaxLine line={3} variant="caption">
             {description}
           </TextMaxLine>
         </TableCell>
@@ -145,8 +143,7 @@ export default function CourseTableRow({
         {/* <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
           ?.title || '---'}</TableCell> */}
 
-        <TableCell>{
-          lab_model?.title || '---'}</TableCell>
+        <TableCell>{lab_model?.title || '---'}</TableCell>
 
         <TableCell>
           <Switch checked={is_active} onChange={handleToggleActive} />
@@ -159,7 +156,6 @@ export default function CourseTableRow({
         </TableCell>
       </TableRow>
 
-
       <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
@@ -171,7 +167,12 @@ export default function CourseTableRow({
           View
         </MenuItem>
 
-        <MenuItem onClick={() => handleEditClick(row)}>
+        <MenuItem
+          onClick={() => {
+            handleEditClick(row);
+            popover.onClose();
+          }}
+        >
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
