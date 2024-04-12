@@ -27,22 +27,24 @@ export default function CourseSingleView({ minimal }) {
     contents: state.content.contents,
   }));
 
+  const courseData = schoolCourseDetails?.school_class?.class?.course
+
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
 
   useEffect(() => {
-    if (schoolCourseDetails && schoolCourseDetails?.course?._id) {
+    if (schoolCourseDetails && (courseData?._id || schoolCourseDetails?.course?._id)) {
       const credentials = {
         page: pageContent,
         search: '',
         limit: 10,
-        courseId: schoolCourseDetails?.course?._id,
+        courseId: courseData?._id || schoolCourseDetails?.course?._id,
         dispatch,
       };
       dispatch(getAllContents(credentials));
     }
-  }, [dispatch, pageContent, schoolCourseDetails]);
+  }, [dispatch, pageContent, schoolCourseDetails, courseData]);
 
   useEffect(() => {
     const credentials = {
@@ -83,7 +85,7 @@ export default function CourseSingleView({ minimal }) {
           <Box display="flex" justifyContent="space-between" mt="14px">
             <Box>
               <Typography fontSize={24} fontWeight={700}>
-                {schoolCourseDetails?.title}
+                {courseData?.title || schoolCourseDetails?.title}
               </Typography>
               <Label variant="soft" color="success">
                 {schoolCourseDetails?.completion_percentage}% Completed
@@ -95,13 +97,11 @@ export default function CourseSingleView({ minimal }) {
                 {schoolCourseDetails?.description}
               </Typography>
             </Box>
-            {schoolCourseDetails &&
-              schoolCourseDetails?.course &&
-              schoolCourseDetails?.course?.images &&
-              schoolCourseDetails?.course?.images[0] && (
+            {courseData &&
+              courseData?.images[0] && (
                 <CardMedia
                   component="img"
-                  src={schoolCourseDetails?.course?.images[0]?.url}
+                  src={courseData?.images[0]?.url}
                   sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
                 />
               )}
@@ -109,20 +109,18 @@ export default function CourseSingleView({ minimal }) {
         ) : (
           <Box mt="14px">
             <Box>
-              {schoolCourseDetails &&
-                schoolCourseDetails?.course &&
-                schoolCourseDetails?.course?.images &&
-                schoolCourseDetails?.course?.images[0] && (
+            {courseData &&
+              courseData?.images[0] && (
                   <CardMedia
                     component="img"
-                    src={schoolCourseDetails?.course?.images[0]?.url}
+                    src={courseData?.images[0]?.url}
                     sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
                   />
                 )}
             </Box>
             <Box mt={2}>
               <Typography fontSize={24} fontWeight={700}>
-                {schoolCourseDetails?.title}
+                {courseData?.title}
               </Typography>
               <Label variant="soft" color="success">
                 {schoolCourseDetails?.completion_percentage?.toFixed(2)}% Completed

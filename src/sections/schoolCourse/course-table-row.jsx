@@ -147,7 +147,7 @@ export default function CourseTableRow({
           </TableCell> */}
           <TableCell>
             <ListItemText
-              primary={title}
+              primary={school_class?.class?.course?.title || title}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
