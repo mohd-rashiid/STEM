@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import { useParams, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -21,7 +21,7 @@ import { useSettingsContext } from '../settings';
 const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
   const location = useLocation();
-  const params = useParams();
+  // const params = useParams();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
   const logoLight = (
@@ -104,26 +104,26 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
 
   console.log(location.pathname);
 
-  const handleLogoRoute = () => {
-    switch (location?.pathname) {
-      case `${paths.public.academy_landing}/home`:
-      case `${paths.public.course_view(params?.id)}`:
-        return paths.public.academy_landing;
-      case paths.auth.login_academy:
-        return paths.auth.login_academy;
-      case paths.auth.academy_registration:
-        return paths.auth.academy_registration;
-      default:
-        return paths.auth.exams;
-    }
-  };
+  // const handleLogoRoute = () => {
+  //   switch (location?.pathname) {
+  //     case `${paths.public.academy_landing}/home`:
+  //     case `${paths.public.course_view(params?.id)}`:
+  //       return paths.public.academy_landing;
+  //     case paths.auth.login_academy:
+  //       return paths.auth.login_academy;
+  //     case paths.auth.academy_registration:
+  //       return paths.auth.academy_registration;
+  //     default:
+  //       return paths.auth.exams;
+  //   }
+  // };
 
   return (
     <>
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
-          href={handleLogoRoute()}
+          href={paths.public.academy_landing}
           // href={
           //   location?.pathname === `${paths.public.academy_landing}/home` ||
           //   location?.pathname === paths.public.course_view(params?.id)
@@ -137,7 +137,7 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
       ) : (
         <Link
           component={RouterLink}
-          href={handleLogoRoute()}
+          href={paths.public.academy_landing}
           // href={
           //   location?.pathname === `${paths.public.academy_landing}/home` ||
           //   location?.pathname === paths.public.course_view(params?.id)

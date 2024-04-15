@@ -132,7 +132,7 @@ export const loginSchoolApi = createAsyncThunk(
   async ({ state, dispatch, navigate }) => {
     try {
       const response = await post('school-user/login', state);
-      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      dispatch(activeSnack({ type: 'success', message: 'Welcome Onboard !' }));
       if (response) {
         useSetToken(response?.token);
         useSetRole(response?.role);

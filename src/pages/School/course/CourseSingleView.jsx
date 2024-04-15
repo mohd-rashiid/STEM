@@ -27,7 +27,7 @@ export default function CourseSingleView({ minimal }) {
     contents: state.content.contents,
   }));
 
-  const courseData = schoolCourseDetails?.school_class?.class?.course
+  const courseData = schoolCourseDetails?.school_class?.class?.course;
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -53,6 +53,8 @@ export default function CourseSingleView({ minimal }) {
     };
     dispatch(getSchoolCourseDetails(credentials));
   }, [dispatch, params?.id]);
+
+  const completionPercentage = schoolCourseDetails?.completion_percentage;
 
   return (
     <>
@@ -88,7 +90,10 @@ export default function CourseSingleView({ minimal }) {
                 {courseData?.title || schoolCourseDetails?.title}
               </Typography>
               <Label variant="soft" color="success">
-                {schoolCourseDetails?.completion_percentage}% Completed
+                {completionPercentage === 0
+                  ? completionPercentage
+                  : completionPercentage?.toFixed(2)}
+                % Completed
               </Label>
               <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                 {contents?.total} Sessions{' '}
@@ -97,26 +102,24 @@ export default function CourseSingleView({ minimal }) {
                 {schoolCourseDetails?.description}
               </Typography>
             </Box>
-            {courseData &&
-              courseData?.images[0] && (
-                <CardMedia
-                  component="img"
-                  src={courseData?.images[0]?.url}
-                  sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
-                />
-              )}
+            {courseData && courseData?.images[0] && (
+              <CardMedia
+                component="img"
+                src={courseData?.images[0]?.url}
+                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
+              />
+            )}
           </Box>
         ) : (
           <Box mt="14px">
             <Box>
-            {courseData &&
-              courseData?.images[0] && (
-                  <CardMedia
-                    component="img"
-                    src={courseData?.images[0]?.url}
-                    sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
-                  />
-                )}
+              {courseData && courseData?.images[0] && (
+                <CardMedia
+                  component="img"
+                  src={courseData?.images[0]?.url}
+                  sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
+                />
+              )}
             </Box>
             <Box mt={2}>
               <Typography fontSize={24} fontWeight={700}>

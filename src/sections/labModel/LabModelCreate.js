@@ -371,7 +371,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     </Stack>
                   </Stack>
 
-                  <Stack spacing={2} direction="column" width="100%" sx={{ px: 4 }}>
+                  <Stack spacing={2} direction="column" width="100%" sx={{ px: 4}}>
                     <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
                       Images
                     </Typography>

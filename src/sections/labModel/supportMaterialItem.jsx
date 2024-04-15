@@ -90,10 +90,10 @@ export default function SupportMaterialItem({ material, onDelete, sx, ...other }
           </a>
         </Tooltip>
       )}
-      {material && material?.video_url?.length > 0 && material?.video_url?.[0]?._id && (
+      {material && material?.video_url && (
         <Tooltip title="Video available">
           <a
-            href={`https://www.youtube.com/watch?v=${material?.video_url?.[0]?.url}`}
+            href={`https://www.youtube.com/watch?v=${material?.video_url}`}
             target="_blank"
             rel="noreferrer"
             download={material?.video_url?.[0]?.url}
