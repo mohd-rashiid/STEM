@@ -187,7 +187,7 @@ export default function CourseTableRow({
               sx={{ height: 8, width: '75%' }}
             />
             <Typography pt={1} variant="body2">
-              {completion_percentage.toFixed(2)}% completed
+              {completion_percentage?.toFixed(2)}% completed
             </Typography>
           </TableCell>
 

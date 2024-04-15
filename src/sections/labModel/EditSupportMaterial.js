@@ -28,10 +28,7 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
   const defaultValues = {
     title: materialUpdateData?.title,
     description: materialUpdateData?.description,
-    video_url:
-      materialUpdateData?.video_url && materialUpdateData?.video_url?.length > 0
-        ? materialUpdateData?.video_url[0]?.url
-        : '',
+    video_url: materialUpdateData?.video_url
   };
 
   useEffect(() => {
@@ -58,15 +55,10 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    const videoUrlArray = [];
-    if (data.video_url) {
-      videoUrlArray.push({ url: data.video_url });
-    }
     const modifiedData = {
       ...data,
       lab_model: materialUpdateData?.lab_model?._id,
       pdf_url: pdfUploadPreview,
-      video_url: videoUrlArray?.length > 0 ? videoUrlArray : '',
     };
 
     const UpdateCredentials = {

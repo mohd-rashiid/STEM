@@ -63,7 +63,7 @@ export default function SchoolDashboardCard({ post }) {
             pl="4px"
             sx={{ display: 'flex', alignItems: 'center' }}
           >
-            {post?.school?.name}
+            {post?.school?.name?.toUpperCase()}
             {post?.school?.is_subscribed && (
                <Tooltip title="subscribed">
               <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />

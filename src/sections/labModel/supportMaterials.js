@@ -17,7 +17,7 @@ const SupportMaterials = ({ materialData }) => {
 
   return (
     <>
-      <Box display="flex" justifyContent="space-between" alignItems="center">
+      <Box display="flex" justifyContent="space-between" alignItems="center" mt={10}>
         <Typography fontSize={18} fontWeight={700}>
           Support Materials
           <Typography fontSize={14} fontWeight={400} color="#919EAB" pt="4px">
@@ -53,7 +53,7 @@ const SupportMaterials = ({ materialData }) => {
                       {item && item?.pdf_url && item?.pdf_url[0] && (
                         <TextSnippetIcon fontSize="medium" sx={{ color: '#795192' }} />
                       )}
-                      {item && item?.video_url && item?.video_url[0] && (
+                      {item && item?.video_url && (
                         <PlayCircleIcon fontSize="medium" sx={{ color: '#795192' }} />
                       )}
                     </Stack>

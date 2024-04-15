@@ -258,13 +258,13 @@ export default function SessionView({ minimal }) {
               ))}
             </Scrollbar>
             {contents?.total > 10 && (
-              <Stack position="absolute" bottom={20} right={120}>
+              <Stack>
                 <Pagination
                   onChange={(e, value) => setPageContent(value)}
                   count={totalClassCount}
                   defaultValue={pageContent}
                   sx={{
-                    mt: 8,
+                    mt: 2,
                     [`& .${paginationClasses.ul}`]: {
                       justifyContent: 'center',
                     },

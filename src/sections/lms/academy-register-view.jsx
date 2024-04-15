@@ -118,7 +118,7 @@ export default function AcademyRegisterView() {
   const renderForm = (
     <Stack spacing={2.5}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <RHFTextField required name="name" label="Username" />
+        <RHFTextField required name="name" label="Name" />
       </Stack>
 
       <RHFTextField required name="phone" label="Phone number" />
