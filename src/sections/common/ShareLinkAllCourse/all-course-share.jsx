@@ -1,15 +1,19 @@
 import PropTypes from 'prop-types';
-// import { useSnackbar } from 'notistack';
+import { useSnackbar } from 'notistack';
 import { useState, useEffect } from 'react';
+import CopyToClipboard from 'react-copy-to-clipboard';
 // import CopyToClipboard from 'react-copy-to-clipboard';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
-import { Box, Card, Grid } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import { Box, Card, Grid, Button } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
+import { frontEndUrl } from 'src/server/api/http';
 // import noImage from 'src/assets/other/noImage.png';
 import noImage from 'src/assets/other/noImage.png';
 import { getAllCourses } from 'src/server/api/courses';
@@ -27,7 +31,7 @@ export default function AllCourseShare({
   ...other
 }) {
   // const theme = useTheme();
-  // const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
   const { courseList, partnerDetails } = useSelector((state) => ({
@@ -36,10 +40,10 @@ export default function AllCourseShare({
   }));
   const [searchText, setSearchText] = useState();
   console.log(partnerDetails);
-  // const handleCopy = () => {
-  //   console.log('Link copied to clipboard');
-  //   enqueueSnackbar('Link copied!', { variant: 'success' });
-  // };
+  const handleCopy = () => {
+    console.log('Link copied to clipboard');
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   useEffect(() => {
     const credentials = {
       page: '',
@@ -138,11 +142,11 @@ export default function AllCourseShare({
                     </Grid>
                   </Grid>
                   <Grid>
-                    {/* <CopyToClipboard
-                    text={`${course?._id}?ref=${partnerDetails?.partner_code}`}
+                    <CopyToClipboard
+                    text={`${frontEndUrl}${paths.public.course_view(course?._id)}`}
                     onCopy={handleCopy}
-                  > */}
-                    {/* <Button
+                  >
+                    <Button
                       variant="outlined"
                       color="inherit"
                       size="small"
@@ -157,8 +161,8 @@ export default function AllCourseShare({
                       }}
                     >
                       Share Course
-                    </Button> */}
-                    {/* </CopyToClipboard> */}
+                    </Button>
+                    </CopyToClipboard>
                   </Grid>
                 </Stack>
               ))}

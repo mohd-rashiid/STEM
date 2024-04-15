@@ -556,7 +556,7 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">{phone}</TableCell>
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                          <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                          <Chip label={type === 'country_head' ? 'Partner' : type?.replace('_', ' ')} color="warning" size="small" />
                         </TableCell>
                         <TableCell align="left">{partner_type?.title || '---'}</TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
