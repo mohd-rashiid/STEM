@@ -3,18 +3,21 @@ import PropTypes from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
 import { useNavigate } from 'react-router';
-// import { enqueueSnackbar } from 'notistack';
+import { enqueueSnackbar } from 'notistack';
 // import CopyToClipboard from 'react-copy-to-clipboard';
+
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-// import ShareIcon from '@mui/icons-material/Share';
+import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { IconButton, CircularProgress } from '@mui/material';
+import { Button, IconButton, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { frontEndUrl } from 'src/server/api/http';
 import noImage from 'src/assets/other/noImage.png';
 
 
@@ -47,9 +50,9 @@ export default function SaleItemTableRow({
     navigate(paths.public.course_view(id));
   };
 
-  // const handleCopy = () => {
-  //   enqueueSnackbar('Link copied!', { variant: 'success' });
-  // };
+  const handleCopy = () => {
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
   return (
     <>
       {loading ? (
@@ -108,8 +111,8 @@ export default function SaleItemTableRow({
               <VisibilityIcon />
             </IconButton>
           </TableCell>
-          {/* <TableCell>
-            <CopyToClipboard text={`${paths.public.landing}?ref=${profile?.partner_code}`} onCopy={handleCopy}>
+          <TableCell>
+            <CopyToClipboard text={`${frontEndUrl}${paths.public.course_view(_id)}`}  onCopy={handleCopy}>
               <Button
                 variant="text"
                 color="inherit"
@@ -122,7 +125,7 @@ export default function SaleItemTableRow({
               </Button>
             </CopyToClipboard>
 
-          </TableCell> */}
+          </TableCell>
 
         </TableRow>
       )}
