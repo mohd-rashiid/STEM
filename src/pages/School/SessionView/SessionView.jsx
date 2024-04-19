@@ -58,7 +58,7 @@ export default function SessionView({ minimal }) {
   const totalContent = contents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
 
-  const [activeTab, setActiveTab] = useState('video');
+  const [activeTab, setActiveTab] = useState('');
 
   useEffect(() => {
     const credentials = {
@@ -80,6 +80,16 @@ export default function SessionView({ minimal }) {
       dispatch(getAllContents(credentials));
     }
   }, [dispatch, contentDetails, pageContent]);
+
+  useEffect(() => {
+    if (contentDetails?.video_url || contentDetails?.video_url?.length > 0) {
+      setActiveTab('video');
+    } else if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+      setActiveTab('document');
+    } else {
+      setActiveTab('training');
+    }
+  }, [contentDetails?.pdf_url, contentDetails?.training_pdf_url, contentDetails?.video_url]);
 
   const TABS = [];
 

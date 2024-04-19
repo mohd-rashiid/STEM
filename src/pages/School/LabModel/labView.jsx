@@ -20,7 +20,7 @@ export default function LabView({ minimal }) {
     materialDetails: state.supportMaterial.materialDetails,
   }));
 
-  const [activeTab, setActiveTab] = useState('video');
+  const [activeTab, setActiveTab] = useState('');
 
   useEffect(() => {
     const credentials = {
@@ -30,7 +30,17 @@ export default function LabView({ minimal }) {
     dispatch(getSupportMaterialDetails(credentials));
   }, [dispatch, params?.id]);
 
-  const TABS =[]
+  useEffect(() => {
+    if (materialDetails?.video_url || materialDetails?.video_url?.length > 0) {
+      setActiveTab('video');
+    } else if (materialDetails?.pdf_url || materialDetails?.pdf_url?.length > 0) {
+      setActiveTab('document');
+    } else {
+      setActiveTab('training');
+    }
+  }, [materialDetails?.pdf_url, materialDetails?.training_pdf_url, materialDetails?.video_url]);
+
+  const TABS = [];
 
   if (materialDetails?.video_url || materialDetails?.video_url?.length > 0) {
     TABS.push({ value: 'video', label: 'Video' });
