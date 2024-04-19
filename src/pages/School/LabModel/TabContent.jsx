@@ -10,6 +10,8 @@ export default function TabContent({ activeTab }) {
     materialDetails: state.supportMaterial.materialDetails,
   }));
 
+  console.log("activeTab",activeTab);
+
   const pdfUrl =
     materialDetails &&
     materialDetails?.pdf_url &&
@@ -31,7 +33,7 @@ export default function TabContent({ activeTab }) {
   return (
     <Container maxWidth="xl">
       <Stack mt="30px">
-        {activeTab === 'video' && <Youtube link={videoUrl} />}
+        {activeTab === 'video' && <Youtube link={videoUrl || materialDetails?.video_url} />}
         {activeTab === 'document' && (
           <div className="my-pdf-reader">
             <Box display="flex" justifyContent="center">
