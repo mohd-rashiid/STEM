@@ -451,7 +451,7 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">
                           {partner_type?.title ? (
-                            <Chip label={partner_type?.title} color="warning" size="small" />
+                            <Chip label={partner_type?.title === 'country_head' ? 'Partner' : partner_type?.title} color="warning" size="small" />
                           ) : (
                             '---'
                           )}

@@ -72,7 +72,6 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
 
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
-  console.log(selectedPartnerType);
   // useEffect(() => {
   //   const credentials = {
   //     search: countrySearchText,
@@ -202,7 +201,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
         state: {
           ...isUpdate,
           ...formData,
-          head_partner_type: selectedPartnerType?.value,
+          head_partner_type: selectedPartnerType?.value || null,
           country: selectedCountry?.value || partnerDetails?.country?._id,
           priority: parseInt(formData?.priority, 10),
         },
