@@ -54,7 +54,7 @@ export default function ShareLinkAllCourse() {
                 <Grid sx={{ padding: '0' }}>
                   <Button
                     component={Link}
-                    to={`${paths.auth.school_registration}`}
+                    to={`${paths.auth.school_registration}?ref_id=${partnerDetails?.partner_code}`}
                     variant="contained"
                     color="primary"
                     sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
