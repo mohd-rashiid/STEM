@@ -49,7 +49,7 @@ export default function AccountPopover({ changeTheme }) {
       linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
     {
-      label: role === 'school_user' ? 'Account' : 'Profile',
+      label: 'Account',
       linkTo:
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
@@ -95,7 +95,7 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
-  console.log(account);
+  // console.log(account);
   return (
     <>
       <IconButton
