@@ -447,6 +447,12 @@ input {
     display: none !important;
   }
 }
+.autoFill-field {
+  .css-qt7vre-MuiInputBase-input-MuiOutlinedInput-input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px white inset !important;
+    -webkit-text-fill-color : #434242 !important
+  }
+}
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;

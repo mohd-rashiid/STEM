@@ -63,7 +63,7 @@ export default function ModernForgotPasswordView() {
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-  
+
   const onSubmit = handleSubmit(async (data) => {
     const credentials = {
       state: { ...data, user_type: handleRoles() },
@@ -91,7 +91,7 @@ export default function ModernForgotPasswordView() {
 
       <Link
         component={RouterLink}
-        href={paths.auth.login}
+        href={paths.public.landing}
         color="inherit"
         variant="subtitle2"
         sx={{
