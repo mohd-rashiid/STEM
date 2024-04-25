@@ -62,12 +62,13 @@ export default function PartnerPage() {
   const { role } = useGetRoles();
   const theme = useTheme();
 
-  const { loading, partnersList, ExcelData } = useSelector((state) => ({
+  const { loading, partnersList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
+    partnerProfile: state.partner.profile,
   }));
 
   const [sort, setSort] = useState('');
@@ -114,9 +115,10 @@ export default function PartnerPage() {
       limit: storedRowsPerPage || limit,
       type: sort,
       partner_type: selectedPartnerType?.value,
+      country: partnerProfile?.country?._id && partnerProfile?.country?._id
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage]);
+  }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage, partnerProfile]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -218,10 +220,11 @@ export default function PartnerPage() {
       lab_model: '',
       status: '',
       type: sort,
+      country: partnerProfile?.country?._id && partnerProfile?.country?._id,
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedPartnerType?.value, sort]);
+  }, [dispatch, searchText, selectedPartnerType?.value, sort, partnerProfile]);
   const headers = [
     { label: 'sl', key: 'sl' },
 

@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
+import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -11,11 +11,20 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, TextField, Autocomplete } from '@mui/material';
+import {
+  Box,
+  Select,
+  MenuItem,
+  TextField,
+  InputLabel,
+  FormControl,
+  Autocomplete,
+} from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCountries } from 'src/server/api/country';
 import { updatePartnerDetails } from 'src/server/api/partner';
@@ -29,9 +38,9 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const router = useRouter();
   const dispatch = useDispatch();
+  const { role } = useGetRoles();
 
   const mdUp = useResponsive('up', 'md');
-
 
   const { partnerDetails, partnerTypesList, loading, stateList, districtList } = useSelector(
     (state) => ({
@@ -50,7 +59,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const [selectedStateId, setSelectedStateId] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
-
   // partner type
   const defaultPartnerType = useMemo(
     () => ({
@@ -64,8 +72,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const [selectedPartnerType, setSelectedPartnerType] = useState(defaultPartnerType);
 
   useEffect(() => {
-    setSelectedPartnerType(defaultPartnerType)
-  }, [defaultPartnerType, partnerDetails])
+    setSelectedPartnerType(defaultPartnerType);
+  }, [defaultPartnerType, partnerDetails]);
 
   useEffect(() => {
     const credentials = {
@@ -85,7 +93,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   ];
 
   // partner type end
-
 
   const defaultCountry = useMemo(
     () => ({
@@ -115,7 +122,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     setSelectedCountryId(partnerDetails?.country?._id);
     setSelectedStateId(partnerDetails?.district?._id);
   }, [partnerDetails]);
-
 
   useEffect(() => {
     const credentials = {
@@ -177,6 +183,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
         district: defaultDistrict || {},
       },
       partner_type: partnerDetails?.partner_type !== null ? selectedPartnerType : {},
+      // type: partnerDetails?.type === 'country_head' ? 'Partner' : partnerDetails?.type || '',
       country: defaultCountry || {},
     }),
     [partnerDetails, selectedPartnerType, defaultDistrict, defaultCountry, defaultState]
@@ -189,7 +196,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const {
     handleSubmit,
-    formState: { isSubmitting },
+    control,
+    formState: { isSubmitting, errors },
   } = methods;
 
   // useEffect(() => {
@@ -210,6 +218,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       phone: data?.phone?.toString(),
       country: data?.country?.value,
       partner_type: selectedPartnerType?.value,
+      type:
+        role === 'partner' && partnerDetails?.type === 'country_head'
+          ? partnerDetails?.type
+          : data?.type,
     };
 
     const credentials = {
@@ -221,8 +233,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     };
     dispatch(updatePartnerDetails(credentials));
   });
-
-
 
   // country
   // const optionCountry = [
@@ -282,10 +292,14 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   </Box>
                 )}
                 onChange={(e, values) => setSelectedPartnerType(values)}
-                defaultValue={selectedPartnerType?.value ? selectedPartnerType : {
-                  label: 'select partner type...',
-                  value: ""
-                }}
+                defaultValue={
+                  selectedPartnerType?.value
+                    ? selectedPartnerType
+                    : {
+                        label: 'select partner type...',
+                        value: '',
+                      }
+                }
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -299,6 +313,36 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 )}
               />
             </Stack>
+            {role === 'partner' && partnerDetails?.type === 'country_head' ? (
+              <TextField disabled name="type" label="Type" defaultValue="Partner" />
+            ) : (
+              <FormControl fullWidth className="custom-select-ui">
+                <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
+                <Controller
+                  name="type"
+                  control={control}
+                  defaultValue={partnerDetails?.type}
+                  rules={{ required: 'Type is required' }}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      label="Type"
+                      size="medium"
+                      error={!!errors.type}
+                      helperText={errors?.type?.message}
+                      sx={{ width: '100%', mb: 2 }}
+                      defaultValue={partnerDetails?.type}
+                      className="custom-select-ui-child"
+                    >
+                      <MenuItem value="affiliate">Affiliate</MenuItem>
+                      <MenuItem value="franchise">Learning Center</MenuItem>
+                      {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
+                      <MenuItem value="sub_head">Sub Partner</MenuItem>
+                    </Select>
+                  )}
+                />
+              </FormControl>
+            )}
             <Stack spacing={1.5}>
               <RHFTextField name="name" required label="Name" />
             </Stack>
@@ -351,9 +395,13 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
             </Stack>
 
             <Stack spacing={1.5}>
-              <RHFTextField required name="address.pincode"
+              <RHFTextField
+                required
+                name="address.pincode"
                 label="Pincode"
-                type="number" placeholder="Pincode" />
+                type="number"
+                placeholder="Pincode"
+              />
             </Stack>
 
             {/* <Stack>

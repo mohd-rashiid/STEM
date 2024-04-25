@@ -140,12 +140,11 @@ export default function LoginView({ role }) {
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
       </Typography>
-      <Stack direction="row" spacing={0.5}>
-        {/* <Typography variant="body2">Continue as a Administrator</Typography> */}
-        {/* <Link component={RouterLink} href="/auth/register" variant="subtitle2">
-          Create an account
-        </Link> */}
-      </Stack>
+      {/* <Stack direction="row" spacing={0.5} justifyContent="end">
+        <Link href="/auth/register" variant="subtitle2">
+          Register
+        </Link>
+      </Stack> */}
     </Stack>
   );
 

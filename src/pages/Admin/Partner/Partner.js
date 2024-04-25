@@ -115,7 +115,7 @@ export default function PartnerPage() {
 
   const handleSaleItemTypeChange = (event) => {
     setSaleItemType(event.target.value);
-    setPage(1)
+    setPage(1);
   };
   useEffect(() => {
     const credentials = {
@@ -141,7 +141,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
-    setPage(1)
+    setPage(1);
   };
 
   const optionCountry = [
@@ -176,7 +176,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
-    setPage(1)
+    setPage(1);
   };
 
   const handleTextFieldChange = (event) => {
@@ -312,7 +312,11 @@ export default function PartnerPage() {
     <>
       <MetaHelmet title="Partners" />
       {openCreatePartnerDialog && (
-        <CreatePartnerDialog setOpen={setOpenCreatePartnerDialog} open={openCreatePartnerDialog} identifier={identifier} />
+        <CreatePartnerDialog
+          setOpen={setOpenCreatePartnerDialog}
+          open={openCreatePartnerDialog}
+          identifier={identifier}
+        />
       )}
 
       <DeleteConfirmDialog
@@ -556,7 +560,15 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">{phone}</TableCell>
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-                          <Chip label={type === 'country_head' ? 'Partner' : type?.replace('_', ' ')} color="warning" size="small" />
+                          {type === 'country_head' && (
+                            <Chip label="Partner" color="warning" size="small" />
+                          )}
+                          {type === 'sub_head' && (
+                            <Chip label="Sub Partner" color="warning" size="small" />
+                          )}
+                          {type !== 'country_head' && type !== 'sub_head' && (
+                            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                          )}
                         </TableCell>
                         <TableCell align="left">{partner_type?.title || '---'}</TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>

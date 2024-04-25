@@ -89,7 +89,7 @@ const Footer = () => {
                     alignContent={mdUp ? 'flex-start' : 'center'}
                     display={mdUp ? 'block' : 'flex'}
                     flexDirection={mdUp ? '' : 'column'}
-                    alignItems={mdUp ? '' : 'center'}
+                    alignItems={mdUp ? 'start' : 'center'}
                   >
                     {/* <img
                       className="footerlogo"
@@ -106,28 +106,28 @@ const Footer = () => {
                       sx={{
                         zIndex: 9,
                         // No need for absolute positioning here
-                        m: { xs: 2, md: 5 },
+                        m: { xs: 2, md: 5, },
                       }}
                     />
-                    <ul>
+                  </Box>
                       <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                         Be sure to take a look at our Terms of Use and Privacy Policy
                       </Typography>
                       <br />
                       <Typography
                         sx={{ color: '#A9A9A9' }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                        // textAlign={mdUp ? 'flex-start' : 'center'}
+                        textAlign='flex-start'
                       >
                         +91 9400 451 133
                       </Typography>
                       <Typography
                         sx={{ color: '#A9A9A9', fontSize: '12px' }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                          // textAlign={mdUp ? 'flex-start' : 'center'}
+                          textAlign='flex-start'
                       >
                         contact@stem-xpert.com
                       </Typography>
-                    </ul>
-                  </Box>
                 </Grid>
               </Grid>
 
@@ -142,13 +142,14 @@ const Footer = () => {
                 <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
-                      justifyContent={mdUp ? 'flex-start' : 'center'}
+                      // justifyContent={mdUp ? 'flex-start' : 'center'}
+                      justifyContent='flex-start'
                       sx={{
                         color: '#FFF',
                         display: 'flex',
                         // alignItems: 'center',
                         // justifyContent: 'flex-start',
-                        paddingBottom: '25px',
+                        paddingBottom: mdUp ? '25px' : '10px',
                         marginLeft: 2,
                       }}
                     >
@@ -157,11 +158,13 @@ const Footer = () => {
                     {footerCompanyItems?.map((item, key) => (
                       <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
                         <ListItem
-                          TextAlign={mdUp ? 'flex-start' : 'center'}
+                          // TextAlign={mdUp ? 'flex-start' : 'center'}
+                          TextAlign='flex-start'
                           sx={{
                             display: 'flex',
                             // alignItems: 'flex-start',
-                            textAlign: mdUp ? 'flex-start' : 'center',
+                            // textAlign: mdUp ? 'flex-start' : 'center',
+                            textAlign:'flex-start'
                           }}
                         >
                           <ListItemText
@@ -179,13 +182,14 @@ const Footer = () => {
                 <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
-                      justifyContent={mdUp ? 'flex-start' : 'center'}
+                       // justifyContent={mdUp ? 'flex-start' : 'center'}
+                       justifyContent='flex-start'
                       sx={{
                         color: '#FFF',
                         display: 'flex',
                         alignItems: 'center',
 
-                        paddingBottom: '25px',
+                        paddingBottom: mdUp ? '25px' : '10px',
                         marginLeft: 2,
                       }}
                     >
@@ -197,7 +201,8 @@ const Footer = () => {
                           sx={{
                             display: 'flex',
                             alignItems: 'center',
-                            textAlign: mdUp ? 'flex-start' : 'center',
+                            // textAlign: mdUp ? 'flex-start' : 'center',
+                            textAlign:'flex-start'
                           }}
                         >
                           <ListItemText sx={{ color: '#A9A9A9' }} primary={item?.itemName} />
@@ -218,7 +223,7 @@ const Footer = () => {
                     display: 'flex',
                     alignItems: 'center',
 
-                    paddingBottom: '30px',
+                    paddingBottom: mdUp ? '30px' : '15px',
                   }}
                 >
                   Follow Us!
