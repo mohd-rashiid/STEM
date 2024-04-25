@@ -49,7 +49,7 @@ export default function AccountPopover({ changeTheme }) {
       linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
     {
-      label: 'Account',
+      label: 'Profile',
       linkTo:
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     },
@@ -125,7 +125,7 @@ export default function AccountPopover({ changeTheme }) {
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         >
-          {account?.name?.charAt(0).toUpperCase()}
+          {partnerProfile?.name?.charAt(0).toUpperCase() || schoolUserProfile?.name?.charAt(0).toUpperCase()}
         </Avatar>
         {/* <Avatar
           src={account?.photoURL}
@@ -143,19 +143,19 @@ export default function AccountPopover({ changeTheme }) {
       {mdUp && (
         <Stack onClick={popover.onOpen} alignItems="center" px={2}>
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
-            {account?.name}
+            {partnerProfile?.name || schoolUserProfile?.name}
           </Typography>
 
           {role === 'school_user' && (
             <>
-              <Typography
+              {/* <Typography
                 variant="subtitle2"
                 color={orange[500]}
                 noWrap
                 sx={{ textTransform: 'capitalize' }}
               >
                 {role.replace('_', ' ')}
-              </Typography>
+              </Typography> */}
               {schoolUserProfile?.school?.partner?._id && (
                 <Typography
                   color={orange[500]}
@@ -194,15 +194,15 @@ export default function AccountPopover({ changeTheme }) {
               noWrap
               sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
-              <TextTruncate text={account?.name} width={97} />
-              <Chip sx={{ ml: 1 }} label={role} variant="outlined" color="warning" size="small" />
+              <TextTruncate text={partnerProfile?.name || schoolUserProfile?.name} width={97} />
+              <Chip sx={{ ml: 1 }} label={role.replace('_', ' ')} variant="outlined" color="warning" size="small" />
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {account?.email}
+              {partnerProfile?.email || schoolUserProfile?.email}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {account?.phone}
+              {partnerProfile?.phone || schoolUserProfile?.phone}
             </Typography>
           </Box>
           {account?.is_guest && (

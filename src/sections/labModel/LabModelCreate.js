@@ -232,7 +232,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       <Dialog
         fullScreen={fullScreen}
         open={open}
-        onClose={handleClose}
+        // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
         className="width-full-modal"
       >

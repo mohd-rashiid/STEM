@@ -71,7 +71,7 @@ function LabModelView() {
         <Grid item md="6">
           <Typography fontSize={24} fontWeight={700}>
             {LabModelDetails?.title}
-            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="75%">
+            <Typography fontSize={15} fontWeight={400} textAlign="justify" color="#637381" pt="8px" pr={3}>
               {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
             </Typography>
           </Typography>

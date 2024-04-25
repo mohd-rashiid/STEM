@@ -91,7 +91,8 @@ export default function ModernForgotPasswordView() {
 
       <Link
         component={RouterLink}
-        href={paths.public.landing}
+        // eslint-disable-next-line no-nested-ternary
+        href={Role === 'Partner' ? paths.auth.login_partner : Role === 'School' ? paths.auth.login_school : Role === 'Student' ? paths.auth.login_academy : paths.auth.login}
         color="inherit"
         variant="subtitle2"
         sx={{

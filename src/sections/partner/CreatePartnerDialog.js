@@ -380,7 +380,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
                             <MenuItem value="franchise">Learning Center</MenuItem>
-                            {role === 'admin' && <MenuItem value="country_head">Partner</MenuItem>}
+                            {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
                             <MenuItem value="sub_head">Sub Partner</MenuItem>
                           </Select>
                         )}

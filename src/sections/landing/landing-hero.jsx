@@ -103,7 +103,7 @@ export default function LandingHero() {
           imgUrl: landingBg,
         }),
         height: { md: '100vh' },
-        py: { xs: 10, md: 0 },
+        py: { xs: 2, md: 0 },
         overflow: 'hidden',
         backgroundSize: 'cover',
         // position: 'relative',
@@ -111,7 +111,8 @@ export default function LandingHero() {
     >
       <Grid container spacing={2} alignItems="center" justifyContent="space-between">
         <Grid item>
-          <Logo color="light"
+          <Logo
+            color="light"
             sx={{
               zIndex: 9,
               // No need for absolute positioning here
@@ -311,20 +312,19 @@ export default function LandingHero() {
             </Stack>
           </Box>
         </Grid>
-
-
-
       </Container>
-      <Box sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        mt: 20
-      }}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          mt: 7,
+        }}
+      >
         <Button
           onClick={() => route?.push(paths.public.academy_landing)}
-          variant='outlined'
-          color='info'
+          variant="outlined"
+          color="info"
         >
           Academy Home
         </Button>
