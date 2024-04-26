@@ -54,11 +54,11 @@ export default function AccountView() {
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
       <CustomBreadcrumbs
-        heading="Account"
+        heading="Profile"
         links={[
           { name: 'Dashboard', href: paths.dashboard.root },
           { name: 'User', href: paths.dashboard.root },
-          { name: 'Account' },
+          { name: 'Profile' },
         ]}
         sx={{
           mb: { xs: 3, md: 5 },

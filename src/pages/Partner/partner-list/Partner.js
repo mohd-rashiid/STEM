@@ -446,7 +446,9 @@ export default function PartnerPage() {
                             color="default"
                             variant="outlined"
                             size="small"
-                            label={type === 'country_head' ? 'Partner' : type?.replace('_', ' ')}
+                            label={
+                              // eslint-disable-next-line no-nested-ternary
+                              type === 'country_head' ? 'Partner' : type === 'sub_head' ? 'Sub Partner' : type?.replace('_', ' ')}
                             sx={{
                               textTransform: 'capitalize',
                             }}

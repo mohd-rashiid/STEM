@@ -10,7 +10,7 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
+import { Stack, Dialog, Button, DialogTitle, DialogContent } from '@mui/material';
 
 // components
 
@@ -259,18 +259,19 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           // isUpdate={isUpdateData}
         />
       </Stack>
-      <Stack
+      <Stack direction="row" justifyContent="end" spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
+        <Button variant='outlined' onClick={handleClose}>Close</Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white', marginLeft: 'auto' }}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form
@@ -283,7 +284,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       <Dialog
         fullScreen={fullScreen}
         open={open}
-        onClose={handleClose}
+        // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">

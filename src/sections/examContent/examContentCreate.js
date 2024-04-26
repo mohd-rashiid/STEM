@@ -17,6 +17,7 @@ import {
   Paper,
   Dialog,
   Select,
+  Button,
   MenuItem,
   TextField,
   InputLabel,
@@ -291,18 +292,19 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
         </FormControl>
       </Stack>
 
-      <Stack
+      <Stack direction="row" justifyContent="end" spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
+        <Button variant='outlined' onClick={handleClose}>Close</Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white', marginLeft: 'auto' }}
+          sx={{ color: 'white'}}
           color="warning"
         >
           Submit Form
@@ -315,7 +317,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
       <Dialog
         fullScreen={fullScreen}
         open={open}
-        onClose={handleClose}
+        // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
         <DialogTitle id="responsive-dialog-title">

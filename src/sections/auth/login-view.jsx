@@ -140,6 +140,25 @@ export default function LoginView({ role }) {
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
       </Typography>
+      {role !== 'Admin' && (
+      <Stack direction="row" spacing={0.5} my={1}>
+        <Typography variant="body2">New user?</Typography>
+
+        <Link
+          // eslint-disable-next-line no-nested-ternary
+          href={role === AuthRoles.partner
+              ? paths.auth.partner_registration
+              : role === AuthRoles.school
+                ? paths.auth.school_registration
+                : paths.auth.academy_registration
+          }
+          variant="subtitle2"
+          color="#00A76F"
+        >
+          Register Now
+        </Link>
+      </Stack>
+      )}
       {/* <Stack direction="row" spacing={0.5} justifyContent="end">
         <Link href="/auth/register" variant="subtitle2">
           Register
