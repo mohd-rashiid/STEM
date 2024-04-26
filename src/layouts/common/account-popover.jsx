@@ -169,7 +169,10 @@ export default function AccountPopover({ changeTheme }) {
           )}
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {userType?.replace('_', ' ')}
+              {
+              // eslint-disable-next-line no-nested-ternary
+              userType === 'country_head' ? 'Partner' : userType === 'sub_head' ? 'Sub Partner' : userType?.replace('_', ' ')
+              }
               {userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
             </Typography>
