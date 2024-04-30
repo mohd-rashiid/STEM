@@ -47,7 +47,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
     setOpenExamId({});
   };
   const dispatch = useDispatch();
-  const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState();
   const [searchValueCourse, setSearchValueCourse] = useState('');
 
   const { loading, courseList } = useSelector((state) => ({
@@ -116,7 +116,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       state: {
         ...data,
         exam_type: type,
-        course: selectedCourse,
+        course: selectedCourse || null,
         duration: data?.duration.toString(),
       },
       dispatch,
