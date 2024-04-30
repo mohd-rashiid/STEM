@@ -85,7 +85,6 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
     } else {
       setSelectedCourse('');
       setType('');
-      /* empty */
     }
   }, [isUpdate]);
 
@@ -180,50 +179,9 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   const handleTypeChange = (event) => {
     setType(event.target.value);
   };
+
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      <Stack>
-        <Autocomplete
-          id="country-select-demo"
-          sx={{ width: '100%' }}
-          options={optionCourse}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          defaultValue={defaultCourse}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          onChange={handleAutocompleteChangeCourse}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
-            </Box>
-          )}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Course"
-              required
-              onChange={handleTextFieldChangePartnerType}
-              inputProps={{
-                ...params.inputProps,
-                autoComplete: 'new-password', // disable autocomplete and autofill
-              }}
-            />
-          )}
-        />
-      </Stack>
-      <Stack spacing={1.5}>
-        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-      </Stack>
-      <Stack spacing={1.5}>
-        <RHFTextField
-          name="description"
-          type="text"
-          placeholder="Description"
-          label="Description"
-          multiline
-          rows={4}
-        />
-      </Stack>
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
           <InputLabel sx={{ backgroundColor: 'white' }} required>
@@ -238,6 +196,51 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
           </Select>
         </FormControl>
       </Stack>
+      {type === 'course' && (
+        <Stack>
+          <Autocomplete
+            id="course-select-demo"
+            sx={{ width: '100%' }}
+            options={optionCourse}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            defaultValue={defaultCourse}
+            isOptionEqualToValue={(option, value) => option.value === value.value}
+            onChange={handleAutocompleteChangeCourse}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Course"
+                name="course"
+                onChange={handleTextFieldChangePartnerType}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+        </Stack>
+      )}
+      <Stack spacing={1.5}>
+        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+      </Stack>
+      <Stack spacing={1.5}>
+        <RHFTextField
+          name="description"
+          type="text"
+          placeholder="Description"
+          label="Description"
+          multiline
+          rows={4}
+        />
+      </Stack>
+
       <Stack spacing={1.5}>
         <RHFTextField
           name="duration"
@@ -246,19 +249,24 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
           placeholder="Duration"
         />
       </Stack>
-      <Stack direction="row" justifyContent="end" spacing={1}
+      <Stack
+        direction="row"
+        justifyContent="end"
+        spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
-        <Button variant='outlined' onClick={handleClose}>Close</Button>
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white'}}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form

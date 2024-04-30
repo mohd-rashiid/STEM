@@ -74,6 +74,7 @@ function AcademyExams() {
       search: '',
       limit: 12,
       dispatch,
+      exam_type: 'common',
     };
     if (value === '1') {
       dispatch(getAllLmsExam(credentials));
