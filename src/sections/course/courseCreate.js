@@ -21,7 +21,6 @@ import {
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllClasses } from 'src/server/api/class';
 import { getAllLabModel } from 'src/server/api/labModel';
 // components
 
@@ -41,8 +40,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  const { classList, labModelList } = useSelector((state) => ({
-    classList: state.class.classes,
+  const { labModelList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
   }));
 
@@ -55,13 +53,13 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   };
   const dispatch = useDispatch();
 
-  const defaultClass = useMemo(
-    () => ({
-      label: isUpdate?.class?.title,
-      value: isUpdate?.class?._id,
-    }),
-    [isUpdate]
-  );
+  // const defaultClass = useMemo(
+  //   () => ({
+  //     label: isUpdate?.class?.title,
+  //     value: isUpdate?.class?._id,
+  //   }),
+  //   [isUpdate]
+  // );
   const defaultLabModel = useMemo(
     () => ({
       label: isUpdate?.lab_model?.title,
@@ -71,9 +69,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   );
 
   const [courseImagePreview, setCourseImagePreview] = useState([]);
-  const [schoolSearchText, setSchoolSearchText] = useState('');
+  // const [schoolSearchText, setSchoolSearchText] = useState('');
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
-  const [selectedClass, setSelectedClass] = useState(defaultClass || {});
+  // const [selectedClass, setSelectedClass] = useState(defaultClass || {});
   const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
 
   const { loading } = useSelector((state) => ({
@@ -134,15 +132,15 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   };
 
   useEffect(() => {
-    setSelectedClass({
-      label: isUpdate?.class?.title,
-      value: isUpdate?.class?._id,
-    });
+    // setSelectedClass({
+    //   label: isUpdate?.class?.title,
+    //   value: isUpdate?.class?._id,
+    // });
     setSelectedLabModel({
       label: isUpdate?.lab_model?.title,
       value: isUpdate?.lab_model?._id,
     });
-  }, [defaultClass, isUpdate]);
+  }, [isUpdate]);
 
   const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
     if (type === 'remove') {
@@ -174,7 +172,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
       state: {
         ...data,
         images: courseImagePreview,
-        class: selectedClass?.value,
         lab_model: selectedLabModel?.value,
       },
       dispatch,
@@ -200,31 +197,31 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     }
   });
 
-  const optionClass = [
-    ...(classList?.classes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  // const optionClass = [
+  //   ...(classList?.classes || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeClass = (e, newValue) => {
-    setSelectedClass(newValue || '');
-  };
+  // const handleAutocompleteChangeClass = (e, newValue) => {
+  //   setSelectedClass(newValue || '');
+  // };
 
-  const handleTextFieldChangeClass = (event) => {
-    setSchoolSearchText(event.target.value);
-  };
+  // const handleTextFieldChangeClass = (event) => {
+  //   setSchoolSearchText(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: schoolSearchText,
-      limit: 10,
-      labModel: '',
-      dispatch,
-    };
-    dispatch(getAllClasses(credentials));
-  }, [dispatch, schoolSearchText]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: schoolSearchText,
+  //     limit: 10,
+  //     labModel: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getAllClasses(credentials));
+  // }, [dispatch, schoolSearchText]);
 
   const optionLabModel = [
     ...(labModelList?.labModels || []).map((results) => ({
@@ -251,14 +248,12 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValueLabModel]);
 
-  console.log(selectedClass);
-
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
         <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
       </Stack>
-      <Stack lg={3}>
+      {/* <Stack lg={3}>
         <Autocomplete
           id="class-select-demo"
           options={optionClass}
@@ -295,7 +290,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
             />
           )}
         />
-      </Stack>
+      </Stack> */}
       <Stack lg={3}>
         <Autocomplete
           id="support-material-select-demo"
@@ -369,7 +364,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          disabled={!selectedClass?.value}
           sx={{ color: 'white', marginLeft: 'auto' }}
           color="warning"
         >
