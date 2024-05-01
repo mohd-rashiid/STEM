@@ -103,7 +103,7 @@ export function AptitudeTest() {
                   <b className="" style={{ color: 'white', fontWeight: 600 }}>
                     STEM Aptitude Test(SAT)?
                   </b>{' '}
-                  Its your ticket to a vibrant <br /> world of STEM (Science, Technology, Engineering, and
+                  {`It's your ticket to a vibrant`} <br /> world of STEM (Science, Technology, Engineering, and
                   <br /> Mathematics) opportunities.
                 </Typography>
                 <Stack marginTop={3}>

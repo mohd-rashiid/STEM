@@ -15,7 +15,6 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useResponsive } from 'src/hooks/use-responsive';
 import { useEventListener } from 'src/hooks/use-event-listener';
 
 import { getAllPublicCourses } from 'src/server/api/courses';
@@ -38,7 +37,7 @@ function CourseSearchBar() {
 
   const search = useBoolean();
 
-  const lgUp = useResponsive('up', 'lg');
+  // const lgUp = useResponsive('up', 'lg');
 
   const { courseList, } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -121,11 +120,11 @@ function CourseSearchBar() {
           placeholder="Search a Course"
           InputProps={{
             startAdornment: (
-              <div style={{ width: "120px", }}>
+              <div style={{}}>
                 <IconButton onClick={search.onTrue}>
                   <Iconify icon="eva:search-fill" />
                 </IconButton>
-                {lgUp && <Label sx={{ px: 0.75, mx: 0.5, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>}
+                {/* {lgUp && <Label sx={{ px: 0.75, mx: 0.5, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>} */}
               </div>
             ),
           }}

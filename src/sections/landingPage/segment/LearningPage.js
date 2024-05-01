@@ -27,7 +27,7 @@ function LearningPage({ featuresBoxes }) {
                 style={{
                   backgroundColor: '#212121',
                   border: 'none',
-                  height: isMobile ? 'auto' : '500px',
+                  height: isMobile ? 'auto' : '550px',
                   borderRadius: '15px',
                   padding: '10px',
                   margin: '10px',
@@ -53,7 +53,7 @@ function LearningPage({ featuresBoxes }) {
                       <Stack textAlign="" spacing={2} padding={0}>
                         <Stack display="flex" alignItems="center">
                           <img
-                            src="/assets/images/partner/Learning-Center.png"
+                            src="/assets/imagesWeb/partner/Learning-Center.png"
                             alt="mainimg"
                             style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 10 }}
                           />

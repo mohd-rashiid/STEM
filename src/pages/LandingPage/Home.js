@@ -11,6 +11,7 @@ import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import BranchSearch from 'src/sections/landingPage/segment/branchSearch';
 import MiniImageCarousel from 'src/sections/landingPage/segment/carousel';
 
+// import '../../style/customWeb.scss'
 import HomePageSwipeMobile from './HomePageSwipeMobile';
 import { MetaHelmet } from '../../layouts/Helmet/Helmet';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -444,7 +445,7 @@ export default function HomePage() {
                                 paddingRight: 3,
                                 marginTop: 1,
                                 width: '90%',
-                                minHeight: 210,
+                                minHeight: 180,
                               }}
                             >
                               <Stack className="mini-flip-data-benefits">

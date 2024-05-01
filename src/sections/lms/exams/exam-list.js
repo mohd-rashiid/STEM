@@ -79,29 +79,29 @@ const ExamList = ({ materialData, attendedExams, pageExam, setPageExam, examTota
                 {attendedExams && attendedExams?.length > 0 && handleAttendedExams(item?._id) && (
                   <Box
                     sx={{
-                      p: 3,
+                      pr: 3,
+                      pl: 2,
                       top: 0,
                       right: 0,
                       width: '100%',
                       height: '100%',
-                      backgroundColor: '#faa74ae0',
+                      backgroundColor: '#faa74a7a',
                       zIndex: 10,
                       position: 'absolute',
                       display: 'flex',
-                      alignItems: 'center',
+                      alignItems: 'end',
                       justifyContent: 'space-between',
                     }}
                   >
-                    <Typography variant="h6" color={colors.white}>
-                      You already attended
-                      <br /> this exam!
+                    <Typography variant="caption" sx={{ mb: 1 }} color={colors.secondary}>
+                      You already attended this exam!
                     </Typography>
                     <Image
                       alt="file preview"
                       src="/assets/images/lms/stamp.png"
                       sx={{
-                        width: '80px',
-                        height: '80px',
+                        width: '60px',
+                        height: '60px',
                         borderRadius: 1,
                       }}
                     />

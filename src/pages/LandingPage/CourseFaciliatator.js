@@ -109,7 +109,7 @@ export default function FacilitatorPage() {
           >
             <Box sx={{ width: '80%', height: '100%' }}>
               <img
-                src="/assets/images/Faciliatoter/rocket.png"
+                src="/assets/imagesWeb/Faciliatoter/rocket.png"
                 alt="mainimg"
                 style={{ width: '60%', height: '100%', objectFit: 'contain' }}
               />
@@ -249,7 +249,7 @@ export default function FacilitatorPage() {
               >
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/images/Faciliatoter/image 2.png"
+                    src="/assets/imagesWeb/Faciliatoter/image 2.png"
                     alt="mainimg"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
@@ -314,7 +314,7 @@ export default function FacilitatorPage() {
                     </a>
                   </Stack>
                   <Stack
-                    sx={{ marginLeft: isMobile ? 2 : 5 }}
+                    sx={{ marginLeft: isMobile ? 2 : 0 }}
                     display="flex"
                     alignItems="start"
                     justifyContent="center"
@@ -375,7 +375,7 @@ export default function FacilitatorPage() {
                 >
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
-                      src="/assets/images/Faciliatoter/image 2.png"
+                      src="/assets/imagesWeb/Faciliatoter/image 2.png"
                       alt="mainimg"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
@@ -423,7 +423,7 @@ export default function FacilitatorPage() {
               >
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/images/Faciliatoter/image 3.png"
+                    src="/assets/imagesWeb/Faciliatoter/image 3.png"
                     alt="mainimg"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />

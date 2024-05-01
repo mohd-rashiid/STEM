@@ -1,8 +1,8 @@
 import React from 'react';
-// eslint-disable-next-line import/no-unresolved
-import { useDevice } from 'hooks/useResponsive';
 
 import { Box, Card, Grid, Stack, Button, Typography, CardContent } from '@mui/material';
+
+import { useDevice } from '../hooks/useResponsive';
 
 function Form() {
   const { isMobile } = useDevice();

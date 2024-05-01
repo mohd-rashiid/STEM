@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { Box, Grid, Link, Stack, Container, Typography, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Box, Grid, Stack, Container, Typography, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import CountryPage from 'src/sections/landingPage/segment/CountryPage';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
@@ -302,10 +302,11 @@ function PartnerWithUs() {
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid',
-            padding: 10,
-            borderRadius: 30,
+            padding: 4,
+            borderRadius: 45,
             width: 'auto',
           }}
+          className='btn-group'
         >
           <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
             <ToggleButton
@@ -314,9 +315,9 @@ function PartnerWithUs() {
               className={`lab-switch-button ${alignment === 'affiliateMarketing' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 10 : 14 }}
             >
-              <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}>
+              {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
                 Affiliate Marketing
-              </a>
+              {/* </a> */}
             </ToggleButton>
             {/* <Link to={'#'}> */}
             <ToggleButton
@@ -326,9 +327,9 @@ function PartnerWithUs() {
               sx={{ fontSize: isMobile ? 10 : 14 }}
               className={`lab-switch-button ${alignment === 'learningCenter' ? 'active' : ''}`}
             >
-              <Link className="scroll-smooth" href="#sectionId">
+              {/* <Link className="scroll-smooth" href="#sectionId"> */}
                 Learning Center
-              </Link>
+              {/* </Link> */}
             </ToggleButton>
             <ToggleButton
               id="countryPartner"
@@ -337,9 +338,9 @@ function PartnerWithUs() {
               sx={{ fontSize: isMobile ? 10 : 14 }}
               className={`lab-switch-button ${alignment === 'countryPartner' ? 'active' : ''}`}
             >
-              <Link className="scroll-smooth" href="#sectionId">
+              {/* <Link className="scroll-smooth" href="#sectionId"> */}
                 Country Partner
-              </Link>
+              {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
           </ToggleButtonGroup>

@@ -226,7 +226,7 @@ export default function LabPage() {
                     style={{ textDecoration: 'none', color: 'white' }}
                   >
                     <Stack>
-                      <Button className="lab-main-button1">Go to School Login</Button>
+                      <Button className="lab-main-button1">Go To School Login</Button>
                     </Stack>
                   </a>
                   <a
@@ -236,7 +236,7 @@ export default function LabPage() {
                     rel="noreferrer"
                   >
                     <Stack ml={2}>
-                      <Button className="lab-main-button2">Register a free Demo</Button>
+                      <Button className="lab-main-button2">Register A School</Button>
                     </Stack>
                   </a>
                 </Grid>
@@ -282,10 +282,11 @@ export default function LabPage() {
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid',
-            padding: 10,
-            borderRadius: 30,
-            width: isMobile ? 400 : 500,
+            padding: 4,
+            borderRadius: 45,
+            // width: isMobile ? 400 : 450,
           }}
+          className='btn-group'
         >
           <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
             <ToggleButton

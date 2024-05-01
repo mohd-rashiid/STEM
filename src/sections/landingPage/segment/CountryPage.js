@@ -38,7 +38,7 @@ function CountryPage({ featuresBoxes }) {
             style={{
               backgroundColor: '#212121',
               border: 'none',
-              height: isMobile ? 'auto' : '500px',
+              height: isMobile ? 'auto' : '550px',
               borderRadius: '15px',
               padding: '10px',
               margin: '10px',

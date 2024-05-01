@@ -30,8 +30,20 @@ import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
+import LabPage from 'src/pages/LandingPage/Lab';
+import Terms from 'src/pages/LandingPage/Terms';
+import HomePage from 'src/pages/LandingPage/Home';
+import Privacy from 'src/pages/LandingPage/Privacy';
+import AboutUs from 'src/pages/LandingPage/AboutUs';
+import CoursePage from 'src/pages/LandingPage/Courses';
+import CollagePage from 'src/pages/LandingPage/Collage';
+import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import SimpleLayout from 'src/layouts/simple/SimpleLayout';
+import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
+import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -85,7 +97,7 @@ const PartnerCommissionListView = lazy(
 // const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/SupportMaterial'));
-const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
+const CourseListPage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
 const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
 const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
@@ -176,6 +188,69 @@ const lmsRoutes = [
 ];
 
 const publicRoutes = [
+  {
+    element: <SimpleLayout />,
+    children: [
+      { element: <Navigate to="/home" />, index: true },
+      {
+        path: '/',
+        children: [
+          {
+            path: 'home',
+            element: <HomePage />,
+          },
+          {
+            path: 'course',
+            element: <CoursePage />,
+          },
+          {
+            path: 'steam&Tinkering-lab',
+            element: <LabPage />,
+          },
+          {
+            path: 'for-collages',
+            element: <CollagePage />,
+          },
+          {
+            path: 'stem-facilitator',
+            element: <FacilitatorPage />,
+          },
+          // {
+          //   path: 'DIY-kits',
+          //   element: <KitPage />,
+          // },
+          {
+            path: 'stem-aptitude-test',
+            element: <AptitudeTest />,
+          },
+          {
+            path: 'terms&condition',
+            element: <Terms />,
+          },
+          {
+            path: 'privacy&policy',
+            element: <Privacy />,
+          },
+          {
+            path: 'partner-with-us',
+            element: <PartnerWithUs />,
+          },
+          {
+            path: 'contactUs',
+            element: <ContactUs />,
+          },
+          {
+            path: 'aboutUs',
+            element: <AboutUs />,
+          },
+          // add other routes here
+        ],
+      },
+
+      { path: '404', element: <Page404 /> },
+      { path: '*', element: <Navigate to="/404" /> },
+    ],
+  },
   {
     element: (
       <Suspense fallback={<SplashScreen />}>
@@ -431,7 +506,7 @@ const adminRoutes = [
   },
   {
     path: 'course',
-    element: <CoursePage />,
+    element: <CourseListPage />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {

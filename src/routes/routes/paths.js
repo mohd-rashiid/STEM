@@ -11,6 +11,7 @@ const ROOTS = {
 export const paths = {
   public: {
     landing: '/landing',
+    home: '/home',
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
   },

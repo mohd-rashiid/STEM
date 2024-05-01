@@ -204,11 +204,11 @@ export default function CollagePage() {
                   className="image-box"
                   sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
-                  <Box sx={{ width: '100%', height: '100%' }}>
+                    <Box sx={{ width: '100%', padding: 3 }}>
                     <img
                       src="/assets/imagesWeb/collage/image-container.png"
                       alt="mainimg"
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 25 }}
                     />
                   </Box>
                 </Grid>
@@ -261,14 +261,14 @@ export default function CollagePage() {
                     padding: 2,
                   }}
                 >
-                  <Typography className="collage-box-content-header" pb={2}>
+                  <Typography className="collage-box-content-header" pt={4} pb={2}>
                     {' '}
                     Basic Internship Course
                   </Typography>
                   <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
 
                   <Typography className="collage-description">
-                    <ul>
+                    <ul style={{padding:'0px'}}>
                       <li style={{ paddingBottom: 10 }}>
                         Provide a foundational understanding of key emerging technologies, including Artificial
                         Intelligence, Robotics, Python Coding etc.
@@ -438,7 +438,7 @@ export default function CollagePage() {
                     <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
 
                     <Typography className="collage-description" sx={{ p: 2 }}>
-                      <ul>
+                      <ul className='ul-advanced'>
                         <li style={{ paddingBottom: 10 }}>
                           Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D
                           Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python
@@ -492,14 +492,14 @@ export default function CollagePage() {
                     padding: 5,
                   }}
                 >
-                  <Typography className="collage-box-content-header" pb={2}>
+                  <Typography className="collage-box-content-header" pb={2} pt={4}>
                     {' '}
                     Advanced Internship Course
                   </Typography>
                   <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
 
                   <Typography className="collage-description">
-                    <ul>
+                    <ul className='ul-advanced'>
                       <li style={{ paddingBottom: 10 }}>
                         Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D
                         Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python
@@ -527,7 +527,7 @@ export default function CollagePage() {
                 sx={{
                   fontSize: 20,
                   color: '#f1f1f1',
-                  marginLeft: 30,
+                  marginLeft: 15,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

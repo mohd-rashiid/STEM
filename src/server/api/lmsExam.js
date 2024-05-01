@@ -5,9 +5,11 @@ import { activeSnack } from '../store/common';
 
 export const getAllLmsExam = createAsyncThunk(
   'exam/list',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, limit, dispatch, exam_type }) => {
     try {
-      const URL = `/exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 10}`;
+      const URL = `/exam/admin/all?page=${page || 1}&search=${search || ''}&limit=${
+        limit || 10
+      }&exam_type=${exam_type || ''}`;
 
       const URL_DROPDOWN = `/exam/admin/all?search=${search && search}`;
 

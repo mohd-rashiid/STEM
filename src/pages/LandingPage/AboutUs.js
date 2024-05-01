@@ -13,7 +13,7 @@ import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import BranchSearch from 'src/sections/landingPage/segment/branchSearch';
 import MyGoogleMap from 'src/sections/landingPage/segment/GMap/googleMap';
 
-function ContactUs() {
+function AboutUs() {
   const isMobile = useDevice();
   const [markers, setMarkers] = useState();
 
@@ -123,4 +123,4 @@ function ContactUs() {
   );
 }
 
-export default ContactUs;
+export default AboutUs;

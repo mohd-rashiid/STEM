@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import {
   Box,
   Grid,
-  Link,
   Stack,
   styled,
   Button,
@@ -232,7 +231,7 @@ export default function CoursePage() {
                     <Grid item xs={5} md={5}>
                       <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
-                          Locate our offline centers
+                          Locate Our Offline Centers
                         </Button>
                       </a>
                     </Grid>
@@ -328,10 +327,11 @@ export default function CoursePage() {
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid',
-            padding: 10,
-            borderRadius: 30,
+            padding: 4,
+            borderRadius: 45,
             width: 300,
           }}
+          className='btn-group'
         >
           <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
             <ToggleButton
@@ -340,9 +340,9 @@ export default function CoursePage() {
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
-              <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}>
+              {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
                 Online Course
-              </a>
+              {/* </a> */}
             </ToggleButton>
             {/* <Link to={'#'}> */}
             <ToggleButton
@@ -352,9 +352,9 @@ export default function CoursePage() {
               sx={{ fontSize: isMobile ? 12 : 14 }}
               className={`lab-switch-button ${alignment === 'offline' ? 'active' : ''}`}
             >
-              <Link className="scroll-smooth" href="#sectionId">
+              {/* <Link className="scroll-smooth" href="#sectionId"> */}
                 Offline Center
-              </Link>
+              {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
           </ToggleButtonGroup>
@@ -615,7 +615,7 @@ export default function CoursePage() {
       <Stack textAlign="center" justifyContent="center" alignItems="center">
         <Button variant="outlined" style={{ width: 550, backgroundColor: '#f49935' }} size="small" className="buttons">
           <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer" className="course-link">
-            click here for more courses and details
+            Click here for more courses and details
           </a>
         </Button>
       </Stack>

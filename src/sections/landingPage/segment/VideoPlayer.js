@@ -41,10 +41,10 @@ function VideoPlayer({ videoId, height, width }) {
         paddingTop: 0,
       }}
     >
-      <Grid className="react-player" sx={{ p: 0 }}>
+      <Grid className="react-player-web" sx={{ p: 0 }}>
         <YouTube
           videoId={videoId || 'nVGT15qSBMo'}
-          className=" react-player-video"
+          className=" react-player-video-web"
           containerClassName=""
           opts={opts}
           onReady={onReady}

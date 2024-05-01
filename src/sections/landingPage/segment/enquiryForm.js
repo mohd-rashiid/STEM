@@ -150,7 +150,7 @@ function EnquiryForm() {
                     </Typography>
                     <Stack display="flex" alignItems="center">
                       <img
-                        src="/assets/images/Home/chat.png"
+                        src="/assets/imagesWeb/Home/chat.png"
                         alt="mainimg"
                         style={{ width: '200px', height: '80%', objectFit: 'contain' }}
                       />
