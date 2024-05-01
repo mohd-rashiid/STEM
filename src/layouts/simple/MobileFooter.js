@@ -1,0 +1,135 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+// eslint-disable-next-line import/no-unresolved
+import { Link } from 'react-router-dom';
+
+import TwitterIcon from '@mui/icons-material/Twitter';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
+
+function MobileFooter({ company, quick }) {
+  return (
+    <div>
+      <footer style={{ backgroundColor: '#1A1A1A', padding: '20px 0', color: '#FFF', border: '1px solid #212121' }}>
+        <Container>
+          <Grid container spacing={2}>
+            <Grid item xs={12} md={6}>
+              <Box>
+                <img
+                  className="footerlogo"
+                  src="/assets/logo-black.png"
+                  alt="Logo"
+                  style={{ height: '80px', width: '100%', objectFit: 'contain', marginRight: 2 }}
+                />
+                <ul style={{ display: '', alignItems: 'center', justifyContent: '' }}>
+                  {/* <Typography
+                    sx={{
+                      color: 'rgba(255, 255, 255, 0.40)',
+                      px: 2,
+
+                      textAlign: 'center',
+                    }}
+                  >
+                    Be sure to take a look at our Terms of Use and Privacy Policy
+                  </Typography> */}
+                  <br />
+                  <Typography sx={{ color: '#A9A9A9' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      contact@stem-xpert.com
+                    </span>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      +91 9400 451 133
+                    </span>
+                  </Typography>
+                </ul>
+              </Box>
+            </Grid>
+
+            <Grid item xs={6} md={6}>
+              <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
+                <Typography
+                  sx={{
+                    color: '#FFF',
+                    px: 2,
+                  }}
+                >
+                  Company
+                </Typography>
+                {company?.map((item, key) => (
+                  <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                    <ListItem>
+                      <ListItemText sx={{ color: '#A9A9A9', padding: 0 }} primary={item?.itemName} />
+                    </ListItem>
+                  </Link>
+                ))}
+              </List>
+            </Grid>
+
+            <Grid item xs={6} md={6}>
+              <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
+                <Typography
+                  sx={{
+                    color: '#FFF',
+                    px: 2,
+                  }}
+                >
+                  Quick Links
+                </Typography>
+                {quick?.map((item, key) => (
+                  <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                    <ListItem sx={{}}>
+                      <ListItemText sx={{ color: '#A9A9A9' }} primary={item?.itemName} />
+                    </ListItem>
+                  </Link>
+                ))}
+              </List>
+            </Grid>
+
+            <Grid item xs={12} md={6} display="flex" alignItems="center" justifyContent="center">
+              <Typography
+                sx={{
+                  marginTop: 1,
+                  color: '#FFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                Follow Us! &nbsp;
+              </Typography>
+              <Box sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}>
+                <TwitterIcon sx={{ marginRight: 1 }} />
+                <FacebookIcon sx={{ marginRight: 1 }} />
+                <LinkedInIcon sx={{ marginRight: 1 }} />
+              </Box>
+            </Grid>
+          </Grid>
+        </Container>
+
+        {/* Footer Copyrights */}
+        <Box display="flex" alignItems="center" justifyContent="center" padding={3}>
+          <Typography className="footer-copyrights">
+            <span style={{ color: '#767676', fontSize: 14 }}>© 2024</span>
+            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEMxpert.com</span>{' '}
+            <span style={{ color: '#767676', fontSize: 12 }}>
+              All rights reserved.
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                Powered by &nbsp;
+                <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
+                  osperb
+                </a>
+              </span>
+            </span>
+          </Typography>
+        </Box>
+      </footer>
+    </div>
+  );
+}
+
+export default MobileFooter;
+
+MobileFooter.propTypes = {
+  company: PropTypes.array,
+  quick: PropTypes.array,
+};
