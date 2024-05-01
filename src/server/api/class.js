@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, put, post } from './http';
+import { get, put, del, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getAllClasses = createAsyncThunk(
@@ -152,7 +152,7 @@ export const deleteClass = createAsyncThunk(
   async ({ classId, dispatch, handleCloseModal }) => {
     try {
       const URL = `/class/admin/${classId}`;
-      const response = await put(URL);
+      const response = await del(URL);
       if (response) {
         if (response?._id && handleCloseModal) {
           handleCloseModal();
