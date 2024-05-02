@@ -18,6 +18,7 @@ import {
   MenuItem,
   TextField,
   InputLabel,
+  Typography,
   DialogTitle,
   FormControl,
   Autocomplete,
@@ -28,7 +29,7 @@ import { getAllCoursesList } from 'src/server/api/courses';
 // components
 import { createExam, updateExamDetails } from 'src/server/api/exam';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 CreateExamDialog.propTypes = {
   open: PropTypes.bool,
@@ -69,6 +70,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
         duration: isUpdate?.duration || 0,
+        is_time_limited: isUpdate?.is_time_limited || false,
       };
     }
     return {
@@ -76,7 +78,13 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
       description: '',
       duration: 0,
     };
-  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.duration]);
+  }, [
+    isUpdate?._id,
+    isUpdate?.title,
+    isUpdate?.description,
+    isUpdate?.duration,
+    isUpdate?.is_time_limited,
+  ]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -181,7 +189,7 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
   };
 
   const renderCourseForm = (
-    <Stack spacing={3} sx={{ p: 1, px: 0 }}>
+    <Stack spacing={2.5} sx={{ p: 1, px: 0 }}>
       <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
           <InputLabel sx={{ backgroundColor: 'white' }} required>
@@ -239,6 +247,13 @@ export default function CreateExamDialog({ open, setOpen, isUpdate, setOpenExamI
           multiline
           rows={4}
         />
+      </Stack>
+
+      <Stack spacing={1} flexDirection="row" alignItems="center">
+        <Typography variant="caption" color="GrayText">
+          Time Limited
+        </Typography>
+        <RHFSwitch name="is_time_limited" />
       </Stack>
 
       <Stack spacing={1.5}>

@@ -252,7 +252,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
               onKeyPress={handleInputKeyPress}
               label="Multi Options"
               variant="outlined"
-              required={chipData?.length <=0}
+              required={chipData?.length <= 0}
             />
           </Stack>
           {chipData?.length >= 1 && (
@@ -262,7 +262,7 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
                   key={data.key}
                   label={data}
                   onDelete={handleDeleteChip(data)}
-                  sx={{ marginRight: '5px', width: 'max-content' }}
+                  sx={{ marginRight: '5px', mb: 1, width: 'max-content' }}
                 />
               ))}
             </Box>
@@ -292,19 +292,24 @@ export default function CreateExamContentDialog({ open, setOpen, isUpdate, setOp
         </FormControl>
       </Stack>
 
-      <Stack direction="row" justifyContent="end" spacing={1}
+      <Stack
+        direction="row"
+        justifyContent="end"
+        spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
-        <Button variant='outlined' onClick={handleClose}>Close</Button>
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white'}}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form
