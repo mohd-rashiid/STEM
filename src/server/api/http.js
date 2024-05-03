@@ -8,7 +8,7 @@ export const TOKEN_PREFIX = 'token';
 
 export const frontEndUrl = 'https://admin.stem-xpert.com';
 
-export const DEV_BASE_URL = 'http://192.168.1.70:7000';
+export const DEV_BASE_URL = 'http://192.168.1.37:5000';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 
 const axios = axiosApi.create({

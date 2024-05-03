@@ -93,7 +93,11 @@ const ExamList = ({ materialData, attendedExams, pageExam, setPageExam, examTota
                       justifyContent: 'space-between',
                     }}
                   >
-                    <Typography variant="caption" sx={{ mb: 1 }} color={colors.secondary}>
+                    <Typography
+                      variant="caption"
+                      sx={{ mb: 1, fontSize: '10px' }}
+                      color={colors.secondary}
+                    >
                       You already attended this exam!
                     </Typography>
                     <Image
@@ -115,25 +119,29 @@ const ExamList = ({ materialData, attendedExams, pageExam, setPageExam, examTota
                     {item?.description}
                   </TextMaxLine>
                 </Box>
-                <Button
-                  sx={{
-                    borderRadius: 100,
-                    backgroundColor: colors.stem_blue,
-                    color: '#fff',
-                    fontWeight: 400,
-                    minWidth: 100,
-                    // px: 1,
-                    p: 0,
-                    mr: 2,
-                  }}
-                  disabled={handleAttendedExams(item?._id) || item?.examContentCount <= 0}
-                  color="info"
-                  variant="contained"
-                  size="small"
-                  onClick={() => navigate(paths.auth.exams_register(item?._id))}
-                >
-                  Register Exam
-                </Button>
+                {attendedExams && attendedExams?.length > 0 && handleAttendedExams(item?._id) ? (
+                  ''
+                ) : (
+                  <Button
+                    sx={{
+                      borderRadius: 100,
+                      backgroundColor: colors.stem_blue,
+                      color: '#fff',
+                      fontWeight: 400,
+                      minWidth: 100,
+                      // px: 1,
+                      p: 0,
+                      mr: 2,
+                    }}
+                    disabled={handleAttendedExams(item?._id) || item?.examContentCount <= 0}
+                    color="info"
+                    variant="contained"
+                    size="small"
+                    onClick={() => navigate(paths.auth.exams_register(item?._id))}
+                  >
+                    Register Exam
+                  </Button>
+                )}
               </Card>
             </Link>
           </Grid>
