@@ -28,6 +28,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server/api/content';
 
 import Scrollbar from 'src/components/scrollbar';
+import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import TabContent from '../School/SessionView/TabContent';
@@ -36,6 +37,7 @@ export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const theme = useTheme();
+  const settings = useSettingsContext();
 
   const { contentDetails, contents, loading } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
@@ -220,7 +222,16 @@ export default function AcademyContentView({ minimal }) {
                     to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
                     style={{ textDecoration: 'none' }}
                   >
-                    <Card sx={{ mb: 2 }}>
+                    <Card
+                      sx={{
+                        mb: 2,
+                        backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                        color:
+                          item?._id === contentDetails?._id &&
+                          settings?.themeMode === 'dark' &&
+                          'black',
+                      }}
+                    >
                       <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                         <Typography
                           fontWeight={600}
@@ -229,9 +240,14 @@ export default function AcademyContentView({ minimal }) {
                           flexDirection="column"
                         >
                           {item?.title}
+                          {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                           <Stack direction="row" spacing={0} my="12px">
-                            {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
-                            {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
+                            {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                              <TextSnippetIcon sx={{ color: '#795192' }} />
+                            )}
+                            {(item?.video_url || item?.video_url?.length > 0) && (
+                              <PlayCircleIcon sx={{ color: '#795192' }} />
+                            )}
                           </Stack>
                         </Typography>
                         {item?.is_locked && (
@@ -245,13 +261,13 @@ export default function AcademyContentView({ minimal }) {
                 ))}
               </Scrollbar>
               {contents?.total > 10 && (
-                <Stack position="absolute" bottom={20} right={120}>
+                <Stack>
                   <Pagination
                     onChange={(e, value) => setPageContent(value)}
                     count={totalClassCount}
                     defaultValue={pageContent}
                     sx={{
-                      mt: 8,
+                      mt: 2,
                       [`& .${paginationClasses.ul}`]: {
                         justifyContent: 'center',
                       },
