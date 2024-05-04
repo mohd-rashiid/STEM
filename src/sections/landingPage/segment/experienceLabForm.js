@@ -146,7 +146,7 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                  <a href="https://admin.stem-xpert.com/auth/login/school" target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="medium"

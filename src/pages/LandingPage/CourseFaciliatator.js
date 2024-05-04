@@ -15,7 +15,7 @@ export default function FacilitatorPage() {
       <MetaHelmet title="STEM Facilitator" />
 
       {isMobile === true ? (
-        <Container className="landgmainsection" maxWidth="" sx={{ pb: 5, pt: 2 }}>
+        <Container className="landgmainsection" maxWidth="" sx={{ pt: 2 }}>
           <Grid
             container
             spacing={2}
@@ -29,7 +29,7 @@ export default function FacilitatorPage() {
                   STEM Facilitator
                 </Typography>
                 <Typography className="course-subtitle-mobile">
-                  Our STEM Facilitator course up skills Graduates and Educators through experiential training on Coding,
+                  Our STEM Facilitator course upskills Graduates and Educators through experiential training on Coding,
                   Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator.
                 </Typography>
                 <Stack py={1}>
@@ -55,7 +55,7 @@ export default function FacilitatorPage() {
             >
               <Box sx={{ width: '100%', height: '100%' }}>
                 <img
-                  src="/assets/images/Faciliatoter/rocket.png"
+                  src="/assets/imagesWeb/Faciliatoter/rocket.png"
                   alt="mainimg"
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
@@ -81,8 +81,8 @@ export default function FacilitatorPage() {
                 STEM Facilitator
               </Typography>
               <Typography className="facilitator-subtitle">
-                Our STEM Facilitator course up skills Graduates and Educators through experiential training on Coding,
-                Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator.
+                Our STEM Facilitator course upskills graduates and educators through experiential training on coding,
+                Robotics, AI, IoT and 3D Printing to become a certified STEM Facilitator.
               </Typography>
               <Stack py={1}>
                 <Button className="login-button-stem" variant="outlined" size="lg">
@@ -121,7 +121,7 @@ export default function FacilitatorPage() {
         <Stack className={isMobile ? 'enroll-card-mobile' : 'enroll-card'}>
           <Box>
             <Stack className="enroll-card-title-layout">
-              <Typography className="enroll-card-title">Who can Enroll ?</Typography>
+              <Typography className="enroll-card-title">who can enroll ?</Typography>
             </Stack>
             <Stack className="enroll-card-description-parent">
               <Typography className="enroll-card-description">
@@ -137,7 +137,7 @@ export default function FacilitatorPage() {
         </Stack>
       </Container>
       <Stack sx={{ py: isMobile ? '' : 6 }}>
-        <VideoPlayer />
+        <VideoPlayer videoId="th9UOGAhCog" />
       </Stack>
       <Box display="flex" alignItems="center" justifyContent="center" padding={2}>
         <Card
@@ -163,7 +163,7 @@ export default function FacilitatorPage() {
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
                   <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
                     <Typography className="stem-facilitator-advancer-mobile">STEM Facilitator Basic</Typography>
-                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 4 Months</Typography>
+                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 4 Months :</Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
                       {`
                       The STEM Facilitator Basic course is designed for Science & Engineering graduates, Educators, Tech
@@ -188,7 +188,7 @@ export default function FacilitatorPage() {
                 >
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
-                      src="/assets/images/Faciliatoter/image 2.png"
+                      src="/assets/imagesWeb/collage/facilitator1.jpeg"
                       alt="mainimg"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
@@ -218,7 +218,7 @@ export default function FacilitatorPage() {
                   }}
                 >
                   <Typography className="facilitator-box-content-header"> STEM Facilitator Basic</Typography>
-                  <Typography className="facilitator-box-content-sub-header">Duration 4 Months</Typography>
+                  <Typography className="facilitator-box-content-sub-header">Duration 4 Months :</Typography>
 
                   <Typography className="facilitator-description">
                     {`
@@ -249,7 +249,7 @@ export default function FacilitatorPage() {
               >
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/imagesWeb/Faciliatoter/image 2.png"
+                    src="/assets/imagesWeb/collage/facilitator1.jpeg"
                     alt="mainimg"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
@@ -264,7 +264,7 @@ export default function FacilitatorPage() {
                 {/* Image Column */}
 
                 {/* Text Column */}
-                <Grid
+                <Box
                   item
                   xs={12}
                   sm={6}
@@ -281,7 +281,7 @@ export default function FacilitatorPage() {
                     <li>Electronics & Paper Circuits</li>
                     <li>Arduino Circuits Programming</li>
                   </ul>
-                </Grid>
+                </Box>
                 <Grid
                   item
                   xs={12}
@@ -292,9 +292,10 @@ export default function FacilitatorPage() {
                     alignItems: 'center',
                     justifyContent: 'space-around',
                   }}
+                  ml={!isMobile && '90px'}
                 >
                   <Stack>
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="lg"
@@ -375,7 +376,7 @@ export default function FacilitatorPage() {
                 >
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
-                      src="/assets/imagesWeb/Faciliatoter/image 2.png"
+                      src="/assets/imagesWeb/collage/facilitator2.jpeg"
                       alt="mainimg"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
@@ -385,7 +386,7 @@ export default function FacilitatorPage() {
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
                   <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
                     <Typography className="stem-facilitator-advancer-mobile">STEM Facilitator Advanced</Typography>
-                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 3 Months</Typography>
+                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 3 Months :</Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
                       The STEM Facilitator Advanced course is designed for aspirants who have completed the basic course
                       and interested to upskill their knowledge and expertise to the next level. Training on 3D design,
@@ -423,7 +424,7 @@ export default function FacilitatorPage() {
               >
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/imagesWeb/Faciliatoter/image 3.png"
+                    src="/assets/imagesWeb/collage/facilitator2.jpeg"
                     alt="mainimg"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
@@ -446,7 +447,7 @@ export default function FacilitatorPage() {
                   }}
                 >
                   <Typography className="facilitator-box-content-header"> STEM Facilitator Advanced</Typography>
-                  <Typography className="facilitator-box-content-sub-header">Duration 3 Months</Typography>
+                  <Typography className="facilitator-box-content-sub-header">Duration 3 Months :</Typography>
 
                   <Typography className="facilitator-description">
                     The STEM Facilitator Advanced course is designed for aspirants who have completed the basic course
@@ -549,7 +550,7 @@ export default function FacilitatorPage() {
                     Curriculum
                   </Typography>
                 )}
-                <Grid
+                <Box
                   item
                   xs={12}
                   sm={6}
@@ -572,7 +573,7 @@ export default function FacilitatorPage() {
                     <li>Internet of Things (IoT)</li>
                     {/* <li>Internet of Things (IoT)</li> */}
                   </ul>
-                </Grid>
+                </Box>
               </Grid>
             </Grid>
           </Stack>

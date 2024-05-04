@@ -51,7 +51,7 @@ function EnquiryForm() {
                       </Typography>
                       <Stack display="flex" alignItems="center">
                         <img
-                          src="/assets/images/Home/chat.png"
+                          src="/assets/imagesWeb/Home/chat.png"
                           alt="mainimg"
                           style={{ width: '100%', height: 'auto', maxWidth: '150px', objectFit: 'contain' }}
                         />

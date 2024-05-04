@@ -57,7 +57,7 @@ function Header() {
       link: '/stem-aptitude-test',
       icon: <DriveFileRenameOutlineRoundedIcon sx={{ color: '#E59946' }} />,
     },
-    { item: 'Partner WithUs', link: 'partner-with-us', icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} /> },
+    { item: 'Partner With Us', link: 'partner-with-us', icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} /> },
   ];
 
   const toggleDrawer = (anchor, open) => (event) => {

@@ -133,14 +133,14 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <a href="https://admin.stem-xpert.com/auth/academy-registration " target="_blank" rel="noreferrer">
+                  <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="large"
                       className="px-5"
-                      sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
+                      sx={{ backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Try Our Free Class
+                      Try Our Free Online Classes now !
                     </Button>
                   </a>
                 </Stack>

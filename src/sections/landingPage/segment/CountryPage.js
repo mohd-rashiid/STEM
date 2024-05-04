@@ -38,7 +38,7 @@ function CountryPage({ featuresBoxes }) {
             style={{
               backgroundColor: '#212121',
               border: 'none',
-              height: isMobile ? 'auto' : '550px',
+              height: isMobile ? 'auto' : '620px',
               borderRadius: '15px',
               padding: '10px',
               margin: '10px',
@@ -82,21 +82,16 @@ function CountryPage({ featuresBoxes }) {
               <Grid item xs={12} md={6}>
                 {/* Add your inputs here */}
                 <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
-                  <Typography className="lab-experience-box-title">Country Partner </Typography>
+                  <Typography className="lab-experience-box-title"> Partner </Typography>
                   <Stack>
-                    <Typography className="affiliate-box-title-description" sx={{ py: 2 }}>
-                      An incredible prospect awaits as a Country Partner, offering the chance to wield significant
-                      influence on the STEM education landscape in your country and achieve substantial income.
-                      Partnering with STEM-Xpert provides access to cutting-edge products, services, comprehensive
-                      training, ongoing support, a proven business model, and a supportive network of franchisees.
+                    <Typography py={2} className="affiliate-box-title-description" >
+                    Exciting opportunities await as a Partner with STEM-Xpert, offering the chance to influence the STEM education landscape in various capacities and achieve substantial income. Partnering with STEM-Xpert provides access to cutting-edge products, services, comprehensive training, ongoing support, a proven business model, and a supportive network of franchisees.
+                    </Typography>
+                    <Typography  pb={2} className="affiliate-box-title-description">
+                      {`As a Partner, whether you're operating at the country, state, regional, or district level, you will play a pivotal role in developing and executing marketing plans aligned with the Company's vision and goals. Collaborating closely with regional teams, you'll identify and foster strategic alliances with organizations, drive impactful marketing campaigns, and closely monitor key performance metrics. Your efforts will contribute to blueprinting highly successful ventures in STEM education.`}
                     </Typography>
                     <Typography className="affiliate-box-title-description">
-                      {`As a Country Partner, you will be entrusted with developing and executing a marketing plan aligned
-                      with the Company's vision and goals, in coordination with regional teams. Additionally, you'll
-                      identify and foster strategic alliances with organizations, drive impactful marketing campaigns,
-                      monitor key performance metrics, and blueprint a highly successful business in STEM education.
-                      Furthermore, you'll have the opportunity to mentor affiliate marketers and partners, contributing
-                      to their success and earning a significant income in the process.`}
+                      {`Furthermore, as a Partner, you'll have the gratifying opportunity to mentor affiliate marketers and partners, facilitating their success while also enhancing your own earning potential. Join us as we revolutionize STEM education together.`}
                     </Typography>
                   </Stack>
                 </Stack>
@@ -109,7 +104,7 @@ function CountryPage({ featuresBoxes }) {
                       className="px-5"
                       sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Become Country Partner
+                      Become Partner
                     </Button>
                   </a>
                 </Stack>

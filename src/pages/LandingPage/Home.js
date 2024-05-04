@@ -54,7 +54,12 @@ export default function HomePage() {
       description: `STEM & Innovation' course trains students on skills such as Coding, Robotics, AI, IoT
       and more. Curriculum is designed on STEM topics that nurtures creativity and fosters
       innovation.`,
-      FeaturesLists: ['Hands-On Learning', 'Interdisciplinary Approach', 'Customized Cirriculum', 'Expert Instructors'],
+      FeaturesLists: [
+        'Hands-On Learning',
+        'Interdisciplinary Approach',
+        'Customized Cirriculum',
+        'Expert Instructors',
+      ],
       BenefitLists: [
         'Project Based Learning',
         'Develop 21st Century skills',
@@ -90,7 +95,12 @@ export default function HomePage() {
 
       description:
         'Our STEM Facilitator course up skills Graduates and Educators through experiential training on Coding, Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator. ',
-      FeaturesLists: ['Expert Instruction', 'Collaborative Learning', 'Hands-On Activities:', 'Access to Resources:'],
+      FeaturesLists: [
+        'Expert Instruction',
+        'Collaborative Learning',
+        'Hands-On Activities:',
+        'Access to Resources:',
+      ],
       BenefitLists: [
         ' Inspire Future Innovators',
         'New Career Opportunities ',
@@ -112,7 +122,12 @@ export default function HomePage() {
         ' Cross-Disciplinary Learning',
         'Hands-On Learning:',
       ],
-      BenefitLists: ['Career Advancement', 'Holistic Education', 'Advanced Facilities', 'Preparedness for the Future'],
+      BenefitLists: [
+        'Career Advancement',
+        'Holistic Education',
+        'Advanced Facilities',
+        'Preparedness for the Future',
+      ],
     },
     {
       img: '/assets/imagesWeb/Home/walkie-talkie.png',
@@ -123,7 +138,12 @@ export default function HomePage() {
       description:
         'Our kit Deepens understanding of STEM, Coding, Robotics, AI, 3D design, Electronics concepts with project based learning for better retention.',
 
-      FeaturesLists: ['Comprehensive Kit', 'User-Friendly', 'Educational Content', 'Interactive Learning'],
+      FeaturesLists: [
+        'Comprehensive Kit',
+        'User-Friendly',
+        'Educational Content',
+        'Interactive Learning',
+      ],
       BenefitLists: [
         'Deepens STEM Understanding',
         'Hands-On Learning',
@@ -139,7 +159,12 @@ export default function HomePage() {
 
       description:
         'Partner with STEM-Xpert and boost your income at Zero Risk ! Become a driving force in empowering Coding , Robotics , AI, IoT and STEM education among student communities.',
-      FeaturesLists: ['Flexible options', 'Access to all our products', 'ERP access', 'lMS for students'],
+      FeaturesLists: [
+        'Flexible options',
+        'Access to all our products',
+        'ERP access',
+        'lMS for students',
+      ],
       BenefitLists: [
         'Low Investment- High Returns',
         'Established brand',
@@ -161,16 +186,17 @@ export default function HomePage() {
               {isMobile ? (
                 <HomePageSwipeMobile />
               ) : (
-                  <div className="slider">
-                    <div className="caption">
-                      Say Hello to &nbsp;
-                      <div className="text-box">
-                        <div>Coding</div>
-                        <div>Robotics</div>
-                        <div>IoT&AI</div>
-                      </div>
+                <div className="slider">
+                  <div className="caption">
+                    Say Hello to &nbsp;
+                    <div className="text-box">
+                      <div>Coding</div>
+                      <div>Robotics</div>
+                      <div>Artificial Intelligence</div>
+                      <div>IoT</div>
                     </div>
                   </div>
+                </div>
               )}
             </Box>
           </Grid>
@@ -199,26 +225,22 @@ export default function HomePage() {
                   <Box>
                     <Typography color="#d9cbcb" fontSize={16} textAlign="justify">
                       {`
-                      We specialized in providing training centered 'STEM pedagogy', focusing on emerging technologies
-                      like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our
-                      programscaters for students of Grade 1 to 12 and graduates, also offering hands-on learning
-                      experiences for schools and colleges as Robotics & AIoT Labs, Tinkering labs and Innovation Space.`
-                    }
+                      We specialize in providing training centered on 'STEM pedagogy', focusing on emerging technologies like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our programs cater to students from Grade 1 to 12 and graduates, also offering hands-on learning experiences for schools and colleges such as Robotics & AIoT Labs, Tinkering Labs, and Innovation Space.`}
                     </Typography>
                   </Box>
                 </Stack>
               ) : (
                 <>
                   <Stack display="flex" alignItems="center" justifyContent="center" padding={5}>
-                    <span className="home-page-mini-header"> STEM-Xpert, Your gateway to Emerging Technologies.</span>
+                    <span className="home-page-mini-header">
+                      {' '}
+                      STEM-Xpert, Your gateway to Emerging Technologies.
+                    </span>
                   </Stack>
                   <Box display="flex" justifyContent="center" textAlign="center">
-                    <Typography color="#d9cbcb" fontSize={21} textAlign="justify">
+                    <Typography color="#d9cbcb" fontSize={21} textAlign="justify" lineHeight={1.3}>
                       {`
-                      We specialized in providing training centered 'STEM pedagogy', focusing on emerging technologies
-                      like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our
-                      programs caters for students of Grade 1 to 12 and graduates, also offering hands-on learning
-                      experiences for schools and colleges as Robotics & AIoT Labs, Tinkering labs and Innovation Space.
+                     We specialize in providing training centered on 'STEM pedagogy', focusing on emerging technologies like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our programs cater to students from Grade 1 to 12 and graduates, also offering hands-on learning experiences for schools and colleges such as Robotics & AIoT Labs, Tinkering Labs, and Innovation Space.
                       `}
                     </Typography>
                   </Box>
@@ -238,7 +260,7 @@ export default function HomePage() {
             justifyContent="center"
           >
             <Stack display="flex" justifyContent="center" padding={5}>
-              <VideoPlayer videoId="nVGT15qSBMo" height={300} width={500} />
+              <VideoPlayer videoId="45DYk9-ox38" height={300} width={500} />
             </Stack>
           </Grid>
         </Grid>
@@ -276,7 +298,10 @@ export default function HomePage() {
             className="font-normal-common"
           >
             {isMobile ? (
-              <span>Are you prepared to delve into the realms of programming, robotics, AI, IoT, and beyond?</span>
+              <span>
+                Are you prepared to delve into the realms of programming, robotics, AI, IoT, and
+                beyond?
+              </span>
             ) : (
               <span>
                 Are you prepared to delve into the realms of programming,
@@ -288,184 +313,198 @@ export default function HomePage() {
       </Stack>
       {/* technologies */}
       {isMobile ? (
-          <Container>
-            <Grid container spacing={2}>
-              {miniCardsDatas?.map((item, key) => (
-                <Grid key={key} item xs={12}>
-                  <Link to={item?.link}>
-                    <Box className="flip-card-mobile" style={{ Width: '100%' }}>
-                      <Box className="flip-card-inner-mobile">
-                        <Box className="flip-card-front-mobile">
-                          <Stack
-                            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', pt: 3 }}
-                            className="front"
-                          >
-                            <Stack>
-                              <img
-                                src={item?.img}
-                                alt="mainimg"
-                                style={{ width: '120px', height: '100px', objectFit: 'contain' }}
-                              />
-                            </Stack>
-                            <Stack textAlign="center" padding={1}>
-                              <Typography className="mini-card-last-header-mobile">{item?.heading}</Typography>
-                              <Typography variant="subtitle2" className="mini-description">
-                                {item?.subHead}
-                              </Typography>
-                              <Typography variant="body2" className="main-description">
-                                {item?.description}
-                              </Typography>
-                            </Stack>
+        <Container>
+          <Grid container spacing={2}>
+            {miniCardsDatas?.map((item, key) => (
+              <Grid key={key} item xs={12}>
+                <Link to={item?.link}>
+                  <Box className="flip-card-mobile" style={{ Width: '100%' }}>
+                    <Box className="flip-card-inner-mobile">
+                      <Box className="flip-card-front-mobile">
+                        <Stack
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            pt: 3,
+                          }}
+                          className="front"
+                        >
+                          <Stack>
+                            <img
+                              src={item?.img}
+                              alt="mainimg"
+                              style={{ width: '120px', height: '100px', objectFit: 'contain' }}
+                            />
                           </Stack>
-                          {/* </Card> */}
-                        </Box>
-                        <Box className="flip-card-back-mobile">
+                          <Stack textAlign="center" padding={1}>
+                            <Typography className="mini-card-last-header-mobile">
+                              {item?.heading}
+                            </Typography>
+                            <Typography variant="subtitle2" className="mini-description">
+                              {item?.subHead}
+                            </Typography>
+                            <Typography variant="body2" className="main-description">
+                              {item?.description}
+                            </Typography>
+                          </Stack>
+                        </Stack>
+                        {/* </Card> */}
+                      </Box>
+                      <Box className="flip-card-back-mobile">
+                        <Stack
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            marginTop: 2,
+                          }}
+                          className=""
+                        >
                           <Stack
                             sx={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              marginTop: 2,
+                              border: '1px solid  rgba(255, 255, 255, 0.04)',
+                              borderRadius: '10px',
+                              paddingLeft: 3,
+                              paddingRight: 3,
+                              width: '90%',
                             }}
-                            className=""
                           >
-                            <Stack
-                              sx={{
-                                border: '1px solid  rgba(255, 255, 255, 0.04)',
-                                borderRadius: '10px',
-                                paddingLeft: 3,
-                                paddingRight: 3,
-                                width: '90%',
-                              }}
-                            >
-                              <Stack className="mini-flip-data-features-mobile">
-                                <Stack className="flip-card-back-title-1-mobile">Features</Stack>
-                                <ul className="mini-card-last-list">
-                                  {item?.FeaturesLists?.map((feature, index) => (
-                                    <li key={index} className="text-white">
-                                      {feature}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </Stack>
-                            </Stack>
-                            <Stack
-                              sx={{
-                                border: '1px solid  rgba(255, 255, 255, 0.04)',
-                                borderRadius: '10px',
-                                paddingLeft: 3,
-                                paddingRight: 3,
-                                marginTop: 1,
-                                width: '90%',
-                              }}
-                            >
-                              <Stack className="mini-flip-data-benefits-mobile">
-                                <Stack className="flip-card-back-title-2-mobile">Benefits</Stack>
-                                <ul className="mini-card-last-list">
-                                  {item?.BenefitLists?.map((benifit, index) => (
-                                    <li key={index}>{benifit}</li>
-                                  ))}
-                                </ul>
-                              </Stack>
+                            <Stack className="mini-flip-data-features-mobile">
+                              <Stack className="flip-card-back-title-1-mobile">Features</Stack>
+                              <ul className="mini-card-last-list">
+                                {item?.FeaturesLists?.map((feature, index) => (
+                                  <li key={index} className="text-white">
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
                             </Stack>
                           </Stack>
-                        </Box>
+                          <Stack
+                            sx={{
+                              border: '1px solid  rgba(255, 255, 255, 0.04)',
+                              borderRadius: '10px',
+                              paddingLeft: 3,
+                              paddingRight: 3,
+                              marginTop: 1,
+                              width: '90%',
+                            }}
+                          >
+                            <Stack className="mini-flip-data-benefits-mobile">
+                              <Stack className="flip-card-back-title-2-mobile">Benefits</Stack>
+                              <ul className="mini-card-last-list">
+                                {item?.BenefitLists?.map((benifit, index) => (
+                                  <li key={index}>{benifit}</li>
+                                ))}
+                              </ul>
+                            </Stack>
+                          </Stack>
+                        </Stack>
                       </Box>
                     </Box>
-                  </Link>
-                </Grid>
-              ))}
-            </Grid>
-          </Container>
+                  </Box>
+                </Link>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
       ) : (
-          <Container sx={{ px: 10 }}>
-            <Grid container spacing={3}>
-              {miniCardsDatas?.map((item, key) => (
-                <Grid key={key} item md={4} lg={4}>
-                  <Link to={item?.link}>
-                    <Box className="flip-card">
-                      <Box className="flip-card-inner">
-                        <Box className="flip-card-front">
-                          <Stack
-                            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', pt: 3 }}
-                            className="front"
-                          >
-                            <Stack sx={{ minHeight: 120, maxHeight: 150 }}>
-                              <img
-                                src={item?.img}
-                                alt="mainimg"
-                                style={{ width: '120px', height: '100px', objectFit: 'contain' }}
-                              />
-                            </Stack>
-                            <Stack textAlign="center" padding={1}>
-                              <Typography className="mini-card-last-header">{item?.heading}</Typography>
-                              <Typography variant="subtitle2" className="mini-description">
-                                {item?.subHead}
-                              </Typography>
-                              <Typography variant="body2" className="main-description">
-                                {item?.description}
-                              </Typography>
-                            </Stack>
+        <Container sx={{ px: 10 }}>
+          <Grid container spacing={3}>
+            {miniCardsDatas?.map((item, key) => (
+              <Grid key={key} item md={4} lg={4}>
+                <Link to={item?.link}>
+                  <Box className="flip-card">
+                    <Box className="flip-card-inner">
+                      <Box className="flip-card-front">
+                        <Stack
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            pt: 3,
+                          }}
+                          className="front"
+                        >
+                          <Stack sx={{ minHeight: 120, maxHeight: 150 }}>
+                            <img
+                              src={item?.img}
+                              alt="mainimg"
+                              style={{ width: '120px', height: '100px', objectFit: 'contain' }}
+                            />
                           </Stack>
-                          {/* </Card> */}
-                        </Box>
-                        <Box className="flip-card-back">
+                          <Stack textAlign="center" padding={1}>
+                            <Typography className="mini-card-last-header">
+                              {item?.heading}
+                            </Typography>
+                            <Typography variant="subtitle2" className="mini-description">
+                              {item?.subHead}
+                            </Typography>
+                            <Typography variant="body2" className="main-description">
+                              {item?.description}
+                            </Typography>
+                          </Stack>
+                        </Stack>
+                        {/* </Card> */}
+                      </Box>
+                      <Box className="flip-card-back">
+                        <Stack
+                          sx={{
+                            // display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginTop: 2,
+                          }}
+                        >
                           <Stack
                             sx={{
-                              // display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              marginTop: 2,
+                              border: '1px solid  rgba(255, 255, 255, 0.04)',
+                              borderRadius: '10px',
+                              paddingLeft: 3,
+                              paddingRight: 3,
+                              width: '90%',
                             }}
                           >
-                            <Stack
-                              sx={{
-                                border: '1px solid  rgba(255, 255, 255, 0.04)',
-                                borderRadius: '10px',
-                                paddingLeft: 3,
-                                paddingRight: 3,
-                                width: '90%',
-                              }}
-                            >
-                              <Stack className="mini-flip-data-features">
-                                <Stack className="flip-card-back-title-1">Features</Stack>
-                                <ul className="mini-card-last-list">
-                                  {item?.FeaturesLists?.map((feature, index) => (
-                                    <li key={index} className="">
-                                      {feature}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </Stack>
-                            </Stack>
-                            <Stack
-                              sx={{
-                                border: '1px solid  rgba(255, 255, 255, 0.04)',
-                                borderRadius: '10px',
-                                paddingLeft: 3,
-                                paddingRight: 3,
-                                marginTop: 1,
-                                width: '90%',
-                                minHeight: 180,
-                              }}
-                            >
-                              <Stack className="mini-flip-data-benefits">
-                                <Stack className="flip-card-back-title-2">Benefits</Stack>
-                                <ul className="mini-card-last-list">
-                                  {item?.BenefitLists?.map((benifit, index) => (
-                                    <li key={index}>{benifit}</li>
-                                  ))}
-                                </ul>
-                              </Stack>
+                            <Stack className="mini-flip-data-features">
+                              <Stack className="flip-card-back-title-1">Features</Stack>
+                              <ul className="mini-card-last-list">
+                                {item?.FeaturesLists?.map((feature, index) => (
+                                  <li key={index} className="">
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
                             </Stack>
                           </Stack>
-                        </Box>
+                          <Stack
+                            sx={{
+                              border: '1px solid  rgba(255, 255, 255, 0.04)',
+                              borderRadius: '10px',
+                              paddingLeft: 3,
+                              paddingRight: 3,
+                              marginTop: 1,
+                              width: '90%',
+                              minHeight: 180,
+                            }}
+                          >
+                            <Stack className="mini-flip-data-benefits">
+                              <Stack className="flip-card-back-title-2">Benefits</Stack>
+                              <ul className="mini-card-last-list">
+                                {item?.BenefitLists?.map((benifit, index) => (
+                                  <li key={index}>{benifit}</li>
+                                ))}
+                              </ul>
+                            </Stack>
+                          </Stack>
+                        </Stack>
                       </Box>
                     </Box>
-                  </Link>
-                </Grid>
-              ))}
-            </Grid>
-          </Container>
+                  </Box>
+                </Link>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
       )}
 
       <Stack>

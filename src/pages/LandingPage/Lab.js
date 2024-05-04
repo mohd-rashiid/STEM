@@ -8,6 +8,7 @@ import {
   styled,
   Button,
   Container,
+  CardMedia,
   Typography,
   ToggleButton,
   ToggleButtonGroup,
@@ -58,7 +59,10 @@ export default function LabPage() {
           { img: '/assets/imagesWeb/Lab/python.png', title: 'Python' },
           { img: '/assets/imagesWeb/Lab/github.png', title: 'Coding' },
           { img: '/assets/imagesWeb/Lab/mechine.png', title: 'Robotics' },
-          { img: '/assets/imagesWeb/Lab/electronics.png', title: 'Artificial Intelligence & Machine Learning' },
+          {
+            img: '/assets/imagesWeb/Lab/electronics.png',
+            title: 'Artificial Intelligence & Machine Learning',
+          },
           { img: '/assets/imagesWeb/Lab/mobile.png', title: 'AIoT' },
           { img: '/assets/imagesWeb/Lab/3d.png', title: '3D Printing' },
         ]
@@ -66,7 +70,10 @@ export default function LabPage() {
           // { img: '/assets/images/Lab/python.png', title: 'Python' },
           { img: '/assets/imagesWeb/Lab/github.png', title: 'Coding' },
           { img: '/assets/imagesWeb/Lab/mechine.png', title: 'Robotics' },
-          { img: '/assets/imagesWeb/Lab/electronics.png', title: 'Artificial Intelligence & Machine Learning' },
+          {
+            img: '/assets/imagesWeb/Lab/electronics.png',
+            title: 'Artificial Intelligence & Machine Learning',
+          },
           { img: '/assets/imagesWeb/Lab/mobile.png', title: 'AIoT' },
           // { img: '/assets/images/Lab/3d.png', title: '3d Printing' },
         ];
@@ -94,11 +101,17 @@ export default function LabPage() {
       ? [
           { img: '/assets/imagesWeb/Lab/cbse.png', title: 'CBSE, ICSE recommended Curriculum' },
           { img: '/assets/imagesWeb/Lab/learning.png', title: 'Learning Management System' },
-          { img: '/assets/imagesWeb/Lab/advanced.png', title: 'Advanced Technology Kits & Safety Equipments' },
-          { img: '/assets/imagesWeb/Lab/engaged.png', title: 'Engage in real-world problem-solving exercises.' },
+          {
+            img: '/assets/imagesWeb/Lab/advanced.png',
+            title: 'Advanced Technology Kits & Safety Equipments',
+          },
+          {
+            img: '/assets/imagesWeb/Lab/engaged.png',
+            title: 'Engage in real-world problem-solving exercises',
+          },
           {
             img: '/assets/imagesWeb/Lab/oppertunity.png',
-            title: 'Opportunity to learn emerging technologies in the fast-paced era.-',
+            title: 'Opportunity to learn emerging technologies in the fast-paced era',
           },
           {
             img: '/assets/imagesWeb/Lab/national.png',
@@ -110,21 +123,27 @@ export default function LabPage() {
           },
         ]
       : [
-          { img: '/assets/imagesWeb/Lab/learning.png', title: 'Integrated Curriculum aligned with CBSE and ICSE' },
+          {
+            img: '/assets/imagesWeb/Lab/learning.png',
+            title: 'Integrated Curriculum aligned with CBSE and ICSE',
+          },
           { img: '/assets/imagesWeb/Lab/cbse.png', title: 'Learning Management System' },
 
           {
             img: '/assets/imagesWeb/Lab/national.png',
             title: 'Inspire students with DIY kits for meaningful projects',
           }, // { img: '/assets/imagesWeb/Lab/advanced.png', title: 'Advanced Technology Kits and Safety Equipment' },
-          { img: '/assets/imagesWeb/Lab/engaged.png', title: 'National and International Level events & competitions.' },
+          {
+            img: '/assets/imagesWeb/Lab/engaged.png',
+            title: 'National and International Level events & competitions',
+          },
           {
             img: '/assets/imagesWeb/Lab/oppertunity.png',
-            title: 'Engage in real-world problem-solving exercises.',
+            title: 'Engage in real-world problem-solving exercises',
           },
           {
             img: '/assets/imagesWeb/Lab/advanced.png',
-            title: 'Opportunity to learn emerging technologies in the fast-paced era.',
+            title: 'Opportunity to learn emerging technologies in the fast-paced era',
           },
         ];
 
@@ -134,7 +153,7 @@ export default function LabPage() {
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (
-          <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+          <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
             <Grid
               container
               spacing={2}
@@ -142,24 +161,61 @@ export default function LabPage() {
               sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 2 }}
             >
               {/* Text Column */}
-              <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{ display: 'flex', alignItems: 'center' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: '',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Typography sx={{ color: '#E1E1E1', fontSize: 15, fontWeight: 600 }}>
-                    Say Hello to <br /> <span className="lab-main-container-texts-mobile">STEM & Tinkering Lab</span>
+                    Say Hello to <br />{' '}
+                    <span className="lab-main-container-texts-mobile">STEM & Tinkering Lab</span>
                   </Typography>
                   <Typography className="course-subtitle-mobile">
-                    STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding, Robotics ,
-                    AI , IoT. Our structured Curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools
+                    STEM Labs are innovation spaces to tinker and learn emerging technologies such
+                    as Coding, Robotics, AI, IoT. Our structured curriculum is aligned with NEP
+                    2020, CBSE, ICSE, IB Schools.
                   </Typography>
-                  <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3}>
-                    <Grid container spacing={2}>
-                      <Grid item xs={6} md={6}>
-                        <Button className="lab-main-button1-mobile">Locate our offline centers</Button>
-                      </Grid>
-                      <Grid item xs={6} md={6}>
-                        <Button className="lab-main-button2-mobile">Try Our Free Class</Button>
-                      </Grid>
-                    </Grid>
+                  <Stack
+                    alignItems="center"
+                    justifyContent="center"
+                    direction="row"
+                    py={3}
+                    spacing={2}
+                  >
+                    <a
+                      href="https://admin.stem-xpert.com/auth/login/school"
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                    >
+                      <Button
+                        size="medium"
+                        variant="filled"
+                        sx={{ backgroundColor: '#072256', color: 'white' }}
+                      >
+                        Go To School Login
+                      </Button>
+                    </a>
+                    <a
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      href="https://admin.stem-xpert.com/auth/school-registration"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Button size="medium" variant="outlined" sx={{ color: 'white' }}>
+                        Register As School
+                      </Button>
+                    </a>
                   </Stack>
                 </Box>
               </Grid>
@@ -199,13 +255,14 @@ export default function LabPage() {
               }}
             >
               <Box paddingLeft={25}>
-                <Typography sx={{ color: '#E1E1E1', fontSize: 42, fontWeight: 600 }}>
+                <Typography className="stem-exp-course-head">
                   Say Hello to &nbsp;
                   <span className="lab-main-container-texts">STEM & Tinkering Lab</span>
                 </Typography>
                 <Typography className="course-subtitle">
-                  STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding, Robotics ,
-                  AI , IoT. Our structured Curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools
+                  STEM Labs are innovation spaces to tinker and learn emerging technologies such as
+                  Coding, Robotics, AI, IoT. Our structured curriculum is aligned with NEP 2020,
+                  CBSE, ICSE, IB Schools.
                 </Typography>
                 {/* <Stack alignItems="center" justifyContent="center" py={3}>
                   <Grid container spacing={2}>
@@ -236,7 +293,7 @@ export default function LabPage() {
                     rel="noreferrer"
                   >
                     <Stack ml={2}>
-                      <Button className="lab-main-button2">Register A School</Button>
+                      <Button className="lab-main-button2">Register As School</Button>
                     </Stack>
                   </a>
                 </Grid>
@@ -266,7 +323,7 @@ export default function LabPage() {
       </StyledRoot>
       {/* video player */}
       <Stack>
-        <VideoPlayer videoId="F-WRjzlpWv4" />
+        <VideoPlayer videoId="0LUcQPLwN8E" />
       </Stack>
       <Grid
         display="flex"
@@ -286,16 +343,21 @@ export default function LabPage() {
             borderRadius: 45,
             // width: isMobile ? 400 : 450,
           }}
-          className='btn-group'
+          className="btn-group"
         >
-          <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
+          <ToggleButtonGroup
+            value={alignment}
+            exclusive
+            onChange={handleChange}
+            aria-label="Platform"
+          >
             <ToggleButton
               style={{ borderRadius: 25, marginLeft: 5 }}
               value="thinkering"
               sx={{ fontSize: isMobile ? 12 : 14 }}
               className={`lab-switch-button ${alignment === 'thinkering' ? 'active' : ''}`}
             >
-              Tinkering Center
+              Tinkering Centre
             </ToggleButton>
             <ToggleButton
               value="innovation"
@@ -341,20 +403,33 @@ export default function LabPage() {
                   <Grid item xs={12} sm={6} className="image-box-lab-mobile">
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
-                        src="/assets/imagesWeb/Lab/innovation.png"
+                        src="/assets/imagesWeb/Lab/innovationNew.jpeg"
                         alt="mainimg"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
                   </Grid>
-                  <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                      <Typography className="lab-box-content-header-mobile">Innovation Space</Typography>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    className="content-box"
+                    sx={{ display: 'flex', alignItems: 'center' }}
+                  >
+                    <Box
+                      sx={{
+                        width: '100%',
+                        display: '',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Typography className="lab-box-content-header-mobile">
+                        Innovation Space
+                      </Typography>
                       <Typography className="lab-box-content-subtitle-mobile">
                         {`
-                        “Innovation Space" focuses on futuristic technology such as Robotics, Python, AIoT, 3D printing,
-                        and many more. The state-of-the-art equipment and teaching methodologies prepare students for
-                        the challenges and opportunities of becoming new Innovators.
+                        The "Innovation Space" focuses on futuristic technologies such as Robotics, Python, AIoT, 3D printing, and many more. The state-of-the-art equipment and teaching methodologies prepare students for the challenges and opportunities of becoming new innovators.
                         `}
                       </Typography>
                     </Box>
@@ -388,7 +463,7 @@ export default function LabPage() {
                     }}
                   >
                     <img
-                      src="/assets/imagesWeb/Lab/innovation.png"
+                      src="/assets/imagesWeb/Lab/innovationNew.jpeg"
                       alt="mainimg"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
@@ -413,9 +488,7 @@ export default function LabPage() {
                     <Typography className="lab-box-content-header">Innovation Space</Typography>
                     <Typography className="lab-box-content-subtitle">
                       {`
-                      “Innovation Space" focuses on futuristic technology such as Robotics, Python, AIoT, 3D printing,
-                      and many more. The state-of-the-art equipment and teaching methodologies prepare students for the
-                      challenges and opportunities of becoming new Innovators.
+                      The "Innovation Space" focuses on futuristic technologies such as Robotics, Python, AIoT, 3D printing, and many more. The state-of-the-art equipment and teaching methodologies prepare students for the challenges and opportunities of becoming new innovators.
                       `}
                     </Typography>
                   </Box>
@@ -424,7 +497,7 @@ export default function LabPage() {
             )}
           </Card>
         </Box>
-      )} 
+      )}
       {alignment === 'robotics' && (
         <Box display="flex" alignItems="center" justifyContent="center" padding={2}>
           <Card
@@ -463,15 +536,26 @@ export default function LabPage() {
                       />
                     </Box>
                   </Grid>
-                  <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                      <Typography className="lab-box-content-header-mobile">Robotics & AloT Lab</Typography>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    className="content-box"
+                    sx={{ display: 'flex', alignItems: 'center' }}
+                  >
+                    <Box
+                      sx={{
+                        width: '100%',
+                        display: '',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Typography className="lab-box-content-header-mobile">
+                        Robotics & AloT Lab
+                      </Typography>
                       <Typography className="lab-box-content-subtitle-mobile">
-                        “Robotics and AIoT Lab” serves as an innovative environment where cutting-edge STEM concepts,
-                        Robotics, and Coding converge with the transformative world of Artificial Intelligence of Things
-                        (AIoT). Within the lab, students engage in immersive, hands-on experiments with IoT technology,
-                        and through the integration of machine learning, they are empowered to cultivate critical
-                        thinking and the ability to tackle complex problem-solving tasks.
+                        {`The "Robotics and AIoT Lab" serves as an innovative environment where cutting-edge STEM concepts, Robotics, and Coding converge with the transformative world of Artificial Intelligence of Things (AIoT). Within the lab, students engage in immersive, hands-on experiments with IoT technology, and through the integration of machine learning, they are empowered to cultivate critical thinking and the ability to tackle complex problem-solving tasks.`}
                       </Typography>
                     </Box>
                   </Grid>
@@ -528,11 +612,7 @@ export default function LabPage() {
                   >
                     <Typography className="lab-box-content-header">Robotics & Alot Lab</Typography>
                     <Typography className="lab-box-content-subtitle">
-                      “Robotics and AIoT Lab” serves as an innovative environment where cutting-edge STEM concepts,
-                      Robotics, and Coding converge with the transformative world of Artificial Intelligence of Things
-                      (AIoT). Within the lab, students engage in immersive, hands-on experiments with IoT technology,
-                      and through the integration of machine learning, they are empowered to cultivate critical thinking
-                      and the ability to tackle complex problem-solving tasks.
+                      {`The "Robotics and AIoT Lab" serves as an innovative environment where cutting-edge STEM concepts, Robotics, and Coding converge with the transformative world of Artificial Intelligence of Things (AIoT). Within the lab, students engage in immersive, hands-on experiments with IoT technology, and through the integration of machine learning, they are empowered to cultivate critical thinking and the ability to tackle complex problem-solving tasks.`}
                     </Typography>
                   </Box>
                 </Grid>
@@ -540,8 +620,8 @@ export default function LabPage() {
             )}
           </Card>
         </Box>
-      )} 
-      {(alignment !== 'robotics' || alignment !== 'innovation') && (
+      )}
+      {alignment !== 'robotics' && alignment !== 'innovation' && (
         <Box display="flex" alignItems="center" justifyContent="center" padding={2}>
           <Card
             sx={{
@@ -573,21 +653,35 @@ export default function LabPage() {
                   >
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
-                        src="/assets/imagesWeb/Lab/thinkering.png"
+                        src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
                         alt="mainimg"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
                   </Grid>
-                  <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                    <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                      <Typography className="lab-box-content-header-mobile">Robotics & AloT Lab</Typography>
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    className="content-box"
+                    sx={{ display: 'flex', alignItems: 'center' }}
+                  >
+                    <Box
+                      sx={{
+                        width: '100%',
+                        display: '',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Typography className="lab-box-content-header-mobile">
+                        Thinkering Centre
+                      </Typography>
                       <Typography className="lab-box-content-subtitle-mobile">
-                        “Robotics and AIoT Lab” serves as an innovative environment where cutting-edge STEM concepts,
-                        Robotics, and Coding converge with the transformative world of Artificial Intelligence of Things
-                        (AIoT). Within the lab, students engage in immersive, hands-on experiments with IoT technology,
-                        and through the integration of machine learning, they are empowered to cultivate critical
-                        thinking and the ability to tackle complex problem-solving tasks.
+                        The Tinkering Center provides a level-wise STEM training platform for the
+                        1-5 and 6-12 categories in various subjects like Coding, Robotics, AI, IoT,
+                        3D Printing, and many more. It contains sophisticated, quality kits on
+                        various emerging technologies for upcoming Tinkerers.
                       </Typography>
                     </Box>
                   </Grid>
@@ -620,7 +714,7 @@ export default function LabPage() {
                     }}
                   >
                     <img
-                      src="/assets/imagesWeb/Lab/thinkering.png"
+                      src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
                       alt="mainimg"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
@@ -642,11 +736,12 @@ export default function LabPage() {
                       padding: 5,
                     }}
                   >
-                    <Typography className="lab-box-content-header">Thinkering Center</Typography>
+                    <Typography className="lab-box-content-header">Thinkering Centre</Typography>
                     <Typography className="lab-box-content-subtitle">
-                      Tinkering Center provides Level wise STEM training platform for 1-5 and 6-12 categories in various
-                      subjects like Coding, Robotics, AI, IoT, 3D Printing, and many more. Contains sophisticated
-                      quality kits on various emerging technologies for upcoming Tinkerers.
+                      The Tinkering Center provides a level-wise STEM training platform for the 1-5
+                      and 6-12 categories in various subjects like Coding, Robotics, AI, IoT, 3D
+                      Printing, and many more. It contains sophisticated, quality kits on various
+                      emerging technologies for upcoming Tinkerers.
                     </Typography>
                   </Box>
                 </Grid>
@@ -662,9 +757,9 @@ export default function LabPage() {
         </Grid>
         <Stack sx={{ px: isMobile ? '' : 10, py: 2 }}>
           <VideoCarousel
-            videoId="3dSMBjKwdB4"
-            videoId2="2nfa5AeusHw"
-            videoId3="tKnbS-PJHPs"
+            videoId="zqu2p2FB3Kg"
+            videoId2="vyTuY58hsL0"
+            videoId3="PnFmgcyEGQA"
             videoId4="JKTXreGbuKw"
           />
         </Stack>
@@ -685,7 +780,7 @@ export default function LabPage() {
               <Grid item xs={6} md={6}>
                 {curriculumImages?.slice?.(0, 3)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
-                    <Stack className="lab-Curriculum-boxes">
+                    <Stack className="lab-Curriculum-boxes" pb={2}>
                       <Stack display="flex" alignItems="center" justifyItems="center">
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
@@ -724,7 +819,12 @@ export default function LabPage() {
             </Grid>
           </Grid>
 
-          <Grid item xs={12} md={6} className={isMobile ? 'curriculum-image-mobile' : 'curriculum-image'}>
+          <Grid
+            item
+            xs={12}
+            md={6}
+            className={isMobile ? 'curriculum-image-mobile' : 'curriculum-image'}
+          >
             <Stack className={isMobile === true ? 'curriculum-image-mobile' : 'curriculum-image'}>
               <img
                 src="/assets/imagesWeb/Lab/curriculum.png"
@@ -744,29 +844,54 @@ export default function LabPage() {
       <Container>
         <Grid container spacing={isMobile ? '0' : 5} paddingY={3} paddingX={isMobile ? 0 : 5}>
           {featuresBoxes?.map((i, k) => (
+            <>
+            {isMobile ? (
+                <Stack px={1.5} direction="row" justifyContent="center" alignItems="center" className={isMobile ? 'feature-lab-boxes-mobile' : 'feature-lab-boxes'} mb={3}>
+                <img
+                  alt={i?.title}
+                  src={i?.img}
+                  style={{
+                    height: isMobile ? ' 50px' : '100%',
+                    width: isMobile ? '50%' : '100%',
+                    objectFit: 'contain',
+                  }}
+                  // className="img-container-feature-lab"
+                />
+                <Typography width="400px" className={ isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}>
+                {i?.title}
+                </Typography>
+              </Stack>
+            ) : (
             <Grid key={k} item sm={6} xs={12}>
               <Box paddingTop={2}>
-                <Stack className={isMobile ? 'feature-lab-boxes-mobile' : 'feature-lab-boxes'}>
+                <Stack className="feature-lab-boxes">
                   <Grid display="flex" alignItems="center" justifyContent="center">
-                    <Stack paddingTop={3} className={isMobile ? 'img-parent-feature-mobile' : 'img-parent-feature'}>
+                    <Stack
+                      paddingTop={3}
+                      className="img-parent-feature"
+                    >
                       <img
                         alt={i?.title}
                         src={i?.img}
                         style={{
-                          height: isMobile ? ' 30%' : '100%',
-                          width: isMobile ? '50%' : '100%',
+                          height:'100%',
+                          width: '100%',
                           objectFit: 'contain',
                         }}
                         className="img-container-feature-lab"
                       />
                     </Stack>
-                    <Stack className={isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}>
+                    <Stack
+                      className="feature-lab-box-title"
+                    >
                       {i?.title}
                     </Stack>
                   </Grid>
                 </Stack>
               </Box>
             </Grid>
+            )}
+            </>
           ))}
         </Grid>
       </Container>
@@ -777,7 +902,13 @@ export default function LabPage() {
           Lab Equipments
         </Typography>
       </Stack>
-      <Box display="flex" alignItems="center" justifyContent="center" padding={2} className="LabEquipment">
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        padding={2}
+        className="LabEquipment"
+      >
         <Card
           sx={{
             backgroundColor: '#1A1A1A',
@@ -811,7 +942,7 @@ export default function LabPage() {
                               <img
                                 alt={i?.title}
                                 src={i?.img}
-                                style={{ height: '100%', width: '100%', objectFit: 'contain' }}
+                                style={{ height: '70px', width: '100%', objectFit: 'contain' }}
                                 className="img-container-course"
                               />
                             </Stack>
@@ -834,41 +965,57 @@ export default function LabPage() {
                     }}
                   >
                     <img
-                      src="/assets/images/Lab/box-image.png"
+                      src="/assets/imagesWeb/Lab/box-image.png"
                       alt="mainimg"
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                      style={{ width: '100%', objectFit: 'contain' }}
                     />
                   </Box>
                 </Grid>
               </Grid>
             </Container>
           ) : (
-            <Grid container spacing={2} className="image-container">
-              <Container>
-                <Grid container spacing={alignment === 'robotics' ? 20 : 1} paddingY={3} paddingX={1}>
-                  {LabEquipmentImages?.map((i, k) => (
-                    <Grid key={k} item xs={12} sm={3}>
-                      <Box paddingTop={2}>
-                        <Stack className="">
-                          <Stack display="flex" alignItems="center" justifyItems="center">
-                            <Stack paddingTop={3} className="img-parent">
-                              <img
-                                alt={i?.title}
-                                src={i?.img}
-                                style={{ height: '100%', width: '100%', objectFit: 'contain' }}
-                                className="img-container-course"
-                              />
-                            </Stack>
-                            <Stack className="course-box-title">{i?.title}</Stack>
-                          </Stack>
-                        </Stack>
-                      </Box>
-                    </Grid>
-                  ))}
-                </Grid>
-                {/* ) : ( */}
-              </Container>
-            </Grid>
+            // <Grid container spacing={2} className="image-container">
+            //   <Container>
+            //     <Grid container spacing={alignment === 'robotics' ? 20 : 1} paddingY={3} paddingX={1}>
+            //       {LabEquipmentImages?.map((i, k) => (
+            //         <Grid key={k} item xs={12} sm={3}>
+            //           <Box paddingTop={2}>
+            //             <Stack className="">
+            //               <Stack display="flex" alignItems="center" justifyItems="center">
+            //                 <Stack paddingTop={3} className="img-parent">
+            //                   <img
+            //                     alt={i?.title}
+            //                     src={i?.img}
+            //                     style={{ height: '80px', width: '100%', objectFit: 'contain' }}
+            //                     className="img-container-course"
+            //                   />
+            //                 </Stack>
+            //                 <Stack className="course-box-title">{i?.title}</Stack>
+            //               </Stack>
+            //             </Stack>
+            //           </Box>
+            //         </Grid>
+            //       ))}
+            //     </Grid>
+            //     {/* ) : ( */}
+            //   </Container>
+            // </Grid>
+            <Stack direction="row" justifyContent="center" alignItems="center" spacing={10}>
+              {LabEquipmentImages?.map((i, k) => (
+                <Box>
+                  <CardMedia
+                    component="img"
+                    alt={i?.title}
+                    src={i?.img}
+                    sx={{ height: '100px', width: '100%' }}
+                    // className="img-container-course"
+                  />
+                  <Typography className="course-box-title" fontWeight={700} pt={2}>
+                    {i?.title}
+                  </Typography>
+                </Box>
+              ))}
+            </Stack>
           )}
         </Card>
       </Box>
@@ -885,7 +1032,12 @@ export default function LabPage() {
           justifyContent="space-evenly"
         >
           {ClientImageUrls.map((url, index) => (
-            <img key={index} src={url?.url} alt={`mainimg-${index}`} style={{ maxWidth: '100%', height: 'auto' }} />
+            <img
+              key={index}
+              src={url?.url}
+              alt={`mainimg-${index}`}
+              style={{ maxWidth: '100%', height: 'auto' }}
+            />
           ))}
         </Stack>
       </Grid>

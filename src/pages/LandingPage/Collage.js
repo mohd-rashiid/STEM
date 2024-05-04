@@ -33,7 +33,7 @@ export default function CollagePage() {
   const featuresBoxes = [
     {
       img: '/assets/imagesWeb/collage/Benefits/benefits-1.png',
-      title: 'Focuse on Practical approach over theory for competitiveness in today’s era',
+      title: 'Focus on Practical approach over theory for competitiveness in today’s era',
     },
     {
       img: '/assets/imagesWeb/collage/Benefits/benefits-2.png',
@@ -46,7 +46,7 @@ export default function CollagePage() {
     {
       img: '/assets/imagesWeb/collage/Benefits/benefits-4.png',
       title:
-        'Develop practical expertise applying these technologies in real-life, recognizing their tangible impact .',
+        'Develop practical expertise applying these technologies in real-life, recognizing their tangible impact',
     },
     // {
     //   img: '/assets/imagesWeb/collage/Benefits/benefits-5.png',
@@ -69,7 +69,7 @@ export default function CollagePage() {
 
       <StyledRoot>
         {isMobile === true ? (
-          <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+          <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
             <Grid
               container
               spacing={2}
@@ -122,7 +122,7 @@ export default function CollagePage() {
             >
               <Box paddingLeft={17} paddingBottom={10}>
                 <Typography className="lab-image-container-title">
-                  Explore The World
+                  Explore The World Of
                   <br /> Emerging Technologies
                 </Typography>
                 <Typography className="lab-image-container-1">
@@ -161,7 +161,7 @@ export default function CollagePage() {
         <Typography className={isMobile ? 'collage-after-main-content-mobile' : 'collage-after-main-content'}>
           {/* We are providing internships */}
           {/*  */}
-          Workshops for graduates and college students
+          For Engineering, Diploma, Computer Science graduates
         </Typography>
       </Stack>
       {/* <Stack>
@@ -186,12 +186,12 @@ export default function CollagePage() {
             height: isMobile ? 'auto' : '500px',
             width: isMobile ? 'auto' : '1000px',
             py: 1,
-            px: 3,
+            px: 2,
           }}
         >
           {isMobile === true ? (
-            <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
-              <Grid
+            <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
+              {/* <Grid
                 container
                 spacing={2}
                 className="image-container"
@@ -204,31 +204,28 @@ export default function CollagePage() {
                   className="image-box"
                   sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
-                    <Box sx={{ width: '100%', padding: 3 }}>
                     <img
-                      src="/assets/imagesWeb/collage/image-container.png"
+                      src="/assets/imagesWeb/collage/collage1.jpeg"
                       alt="mainimg"
                       style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 25 }}
                     />
-                  </Box>
                 </Grid>
-                {/* Text Column */}
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
                   <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
                     <Typography className="collage-box-content-header"> Basic Internship Course</Typography>
                     <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
 
                     <Typography className="collage-description">
-                      <ul>
-                        <li style={{ paddingBottom: 10 }}>
+                      <ul style={{paddingLeft:'0px'}}>
+                        <li style={{ paddingBottom: 5 }}>
                           Provide a foundational understanding of key emerging technologies, including Artificial
                           Intelligence, Robotics, Python Coding etc.
                         </li>
-                        <li style={{ paddingTop: 10 }}>
+                        <li style={{ paddingTop: 5 }}>
                           Engage students in practical exercises to develop basic technical skills required in all
                           emerging technologies.
                         </li>
-                        <li style={{ paddingTop: 10 }}>
+                        <li style={{ paddingTop: 5 }}>
                           Foster problem-solving skills by presenting real-world challenges and guiding students through
                           the process of applying theoretical knowledge to practical scenarios.
                         </li>
@@ -236,9 +233,33 @@ export default function CollagePage() {
                     </Typography>
                   </Box>
                 </Grid>
+              </Grid> */}
+                  <img
+                      src="/assets/imagesWeb/collage/collage1.jpeg"
+                      alt="mainimg"
+                      style={{ objectFit: 'cover', borderRadius: 25 }}
+                    />
+                     <Box mt={2}>
+                    <Typography className="collage-box-content-header"> Basic Internship Course</Typography>
+                    <Typography className="collage-box-content-sub-header">Duration 3 Months :</Typography>
 
-                {/* Image Column */}
-              </Grid>
+                    <Typography className="collage-description">
+                      <ul style={{paddingLeft:'14px'}}>
+                        <li style={{ paddingBottom: 5 }}>
+                          Provide a foundational understanding of key emerging technologies, including Artificial
+                          Intelligence, Robotics, Python Coding etc
+                        </li>
+                        <li style={{ paddingTop: 5 }}>
+                          Engage students in practical exercises to develop basic technical skills required in all
+                          emerging technologies
+                        </li>
+                        <li style={{ paddingTop: 5 }}>
+                          Foster problem-solving skills by presenting real-world challenges and guiding students through
+                          the process of applying theoretical knowledge to practical scenarios
+                        </li>
+                      </ul>
+                    </Typography>
+                  </Box>
             </Container>
           ) : (
             <Grid container spacing={2} className="image-container">
@@ -261,25 +282,25 @@ export default function CollagePage() {
                     padding: 2,
                   }}
                 >
-                  <Typography className="collage-box-content-header" pt={4} pb={2}>
+                  <Typography className="collage-box-content-header" pt={2} pb={2}>
                     {' '}
                     Basic Internship Course
                   </Typography>
-                  <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
+                  <Typography className="collage-box-content-sub-header">Duration 3 Months :</Typography>
 
                   <Typography className="collage-description">
                     <ul style={{padding:'0px'}}>
-                      <li style={{ paddingBottom: 10 }}>
+                      <li style={{ paddingBottom: 5 }}>
                         Provide a foundational understanding of key emerging technologies, including Artificial
-                        Intelligence, Robotics, Python Coding etc.
+                        Intelligence, Robotics, Python Coding etc
                       </li>
-                      <li style={{ paddingTop: 10 }}>
+                      <li style={{ paddingTop: 5 }}>
                         Engage students in practical exercises to develop basic technical skills required in all
-                        emerging technologies.
+                        emerging technologies
                       </li>
-                      <li style={{ paddingTop: 10 }}>
+                      <li style={{ paddingTop: 5 }}>
                         Foster problem-solving skills by presenting real-world challenges and guiding students through
-                        the process of applying theoretical knowledge to practical scenarios.
+                        the process of applying theoretical knowledge to practical scenarios
                       </li>
                     </ul>
                   </Typography>
@@ -299,9 +320,9 @@ export default function CollagePage() {
               >
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/imagesWeb/Faciliatoter/Robotics&Aiot-Labs-1.jpg"
+                    src="/assets/imagesWeb/collage/collage1.jpeg"
                     alt="mainimg"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 25 }}
+                    style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 25 }}
                   />
                 </Box>
               </Grid>
@@ -316,24 +337,24 @@ export default function CollagePage() {
                 {/* Image Column */}
 
                 {/* Text Column */}
-                <Grid
+                <Box
                   item
                   xs={12}
                   sm={6}
                   className="content-box"
-                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}
+                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start'}}
                 >
                   <ul className="list-items">
                     <li>Electronics</li>
                     <li>Python Coding</li>
-                    <li>Arduino Cricuits Programming</li>
+                    <li>Arduino Circuits Programming</li>
                   </ul>
                   <ul className="list-items">
                     <li> Artificial Intelligence (AI)</li>
                     <li>Robotics Programming</li>
                     <li>Internet of Things (IoT)</li>
                   </ul>
-                </Grid>
+                </Box>
                 <Grid
                   item
                   xs={12}
@@ -345,8 +366,8 @@ export default function CollagePage() {
                   //   justifyContent: 'space-around',
                   // }}
                 >
-                  <Stack>
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                  <Stack ml={!isMobile && 15}>
+                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -405,12 +426,14 @@ export default function CollagePage() {
             boxShadow: 'none',
             height: 'auto',
             width: isMobile ? 'auto' : '1000px',
+            py: 1,
+            px: 2,
           }}
-          className="mini-basic-card"
+          // className="mini-basic-card"
         >
           {isMobile === true ? (
-            <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
-              <Grid
+            <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
+              {/* <Grid
                 container
                 spacing={2}
                 className="image-container"
@@ -425,13 +448,12 @@ export default function CollagePage() {
                 >
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
-                      src="/assets/imagesWeb/Faciliatoter/image-card-2.png"
+                      src="/assets/imagesWeb/collage/collage2.jpeg"
                       alt="mainimg"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </Box>
                 </Grid>
-                {/* Text Column */}
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
                   <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
                     <Typography className="collage-box-content-header"> Advanced Internship Course</Typography>
@@ -439,17 +461,17 @@ export default function CollagePage() {
 
                     <Typography className="collage-description" sx={{ p: 2 }}>
                       <ul className='ul-advanced'>
-                        <li style={{ paddingBottom: 10 }}>
+                        <li style={{ paddingBottom: 5 }}>
                           Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D
                           Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python
                           coding concepts allowing students to achieve a comprehensive understanding and mastery of
                           advanced concepts and tools.
                         </li>
-                        <li style={{ paddingBottom: 10 }}>
+                        <li style={{ paddingBottom: 5 }}>
                           Provide opportunities for students to work on complex projects that simulate real-world
                           challenges, encouraging creativity and innovation.
                         </li>
-                        <li style={{ paddingBottom: 10 }}>
+                        <li style={{ paddingBottom: 5 }}>
                           Encourage students to explore the latest advancements in emerging technologies through
                           independent research, promoting a forward-thinking mindset.
                         </li>
@@ -457,9 +479,35 @@ export default function CollagePage() {
                     </Typography>
                   </Box>
                 </Grid>
+              </Grid> */}
+                 <img
+                      src="/assets/imagesWeb/collage/collage2.jpeg"
+                      alt="mainimg"
+                      style={{ objectFit: 'cover', borderRadius: 25 }}
+                    />
+                             <Box mt={2}>
+                    <Typography className="collage-box-content-header"> Advanced Internship Course</Typography>
+                    <Typography className="collage-box-content-sub-header">Duration 3 Months :</Typography>
 
-                {/* Image Column */}
-              </Grid>
+                    <Typography className="collage-description" sx={{ p: 2 }}>
+                      <ul className='ul-advanced'>
+                        <li style={{ paddingBottom: 5 }}>
+                          Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D
+                          Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python
+                          coding concepts allowing students to achieve a comprehensive understanding and mastery of
+                          advanced concepts and tools
+                        </li>
+                        <li style={{ paddingBottom: 5 }}>
+                          Provide opportunities for students to work on complex projects that simulate real-world
+                          challenges, encouraging creativity and innovation
+                        </li>
+                        <li style={{ paddingBottom: 5 }}>
+                          Encourage students to explore the latest advancements in emerging technologies through
+                          independent research, promoting a forward-thinking mindset
+                        </li>
+                      </ul>
+                    </Typography>
+                  </Box>
             </Container>
           ) : (
             <Grid container spacing={2} className="image-container">
@@ -467,12 +515,12 @@ export default function CollagePage() {
 
               {/* Text Column */}
 
-              <Grid item xs={12} sm={6} className="image-box">
+              <Grid item xs={12} sm={6} className="image-box" mt={2}>
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
-                    src="/assets/imagesWeb/Faciliatoter/InnovationSpace.png"
+                    src="/assets/imagesWeb/collage/collage2.jpeg"
                     alt="mainimg"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 60 }}
+                    style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 25 }}
                   />
                 </Box>
               </Grid>
@@ -496,23 +544,23 @@ export default function CollagePage() {
                     {' '}
                     Advanced Internship Course
                   </Typography>
-                  <Typography className="collage-box-content-sub-header">Duration 3 Months</Typography>
+                  <Typography className="collage-box-content-sub-header">Duration 3 Months :</Typography>
 
                   <Typography className="collage-description">
                     <ul className='ul-advanced'>
-                      <li style={{ paddingBottom: 10 }}>
+                      <li style={{ paddingBottom: 5 }}>
                         Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D
                         Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python
                         coding concepts allowing students to achieve a comprehensive understanding and mastery of
-                        advanced concepts and tools.
+                        advanced concepts and tools
                       </li>
-                      <li style={{ paddingBottom: 10 }}>
+                      <li style={{ paddingBottom: 5 }}>
                         Provide opportunities for students to work on complex projects that simulate real-world
-                        challenges, encouraging creativity and innovation.
+                        challenges, encouraging creativity and innovation
                       </li>
-                      <li style={{ paddingBottom: 10 }}>
+                      <li style={{ paddingBottom: 5 }}>
                         Encourage students to explore the latest advancements in emerging technologies through
-                        independent research, promoting a forward-thinking mindset.
+                        independent research, promoting a forward-thinking mindset
                       </li>
                     </ul>
                   </Typography>
@@ -543,7 +591,7 @@ export default function CollagePage() {
               <Grid container spacing={2} className="">
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'start' }}>
                   <Stack>
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -601,7 +649,7 @@ export default function CollagePage() {
                   <ul className="list-items">
                     <li>Electronics</li>
                     <li> Python Coding</li>
-                    <li>Arduino Cricuits Programming</li>
+                    <li>Arduino Circuits Programming</li>
                     <li>Robotics Programming</li>
                   </ul>
                   <ul className="list-items">
@@ -618,7 +666,7 @@ export default function CollagePage() {
       </Box>
       <Stack sx={{ py: 3 }}>
         <Typography className="collage-after-main-content-second">
-          For engineering, Diploma, Computer science graduates and {isMobile ? '' : <br />} final year students for
+          For Engineering, Diploma, Computer science graduates and {isMobile ? '' : <br />} final year students for
           CS/CSE/ESE/IT/EEE/MCA/MSC/BSC/
           <br />
           Diploma/BCA

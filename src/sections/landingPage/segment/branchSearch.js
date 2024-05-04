@@ -135,7 +135,7 @@ function BranchSearch({ px }) {
             style={{ width: '80px', height: '70px', objectFit: 'contain' }}
           />
           <Typography sx={{ mx: 1, color: '#FFF', fontSize: '20px', fontWeight: 0 }} className="font-normal-common">
-            Discover our nearby STEM-Xpert Centers !
+            Discover our Nearby centers !
           </Typography>
         </Box>
         {/* </Container> */}
@@ -416,7 +416,7 @@ function BranchSearch({ px }) {
         )}
       </Stack> */}
 
-      <Typography sx={{ paddingLeft: isMobile === true ? 2 : 20, color: '#d9cbcb' }}>Nearby centers :</Typography>
+      {/* <Typography sx={{ paddingLeft: isMobile === true ? 2 : 20, color: '#d9cbcb' }}>Nearby centers :</Typography> */}
       <Grid container justifyContent="center" padding={2}>
         <Box
           sx={{

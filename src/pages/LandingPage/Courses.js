@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import {
   Box,
@@ -27,7 +27,7 @@ export default function CoursePage() {
     },
   }));
   const { isMobile } = useDevice();
-  const [alignment, setAlignment] = useState('online');
+  const [alignment, setAlignment] = useState('offline');
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
   };
@@ -103,7 +103,7 @@ export default function CoursePage() {
     {
       heading: 'IoT',
       img: '/assets/imagesWeb/Courses/learner.png',
-      description: `It's evident that children today are going to grow up with IOT in their lives, so it only makes sense that they prepare themselves for the revolution early on our lot course enhances their understanding of technology Introducing them to the Interconnectedness of devices and how data is exchanged, fostering digital iteracy at a young agus children understand the basics of let now, then a whole vista of opportunities open up for them as they make their college and career,choices. `,
+      description: `It's evident that children today are going to grow up with IoT in their lives, so it only makes sense that they prepare themselves for the revolution early on our IoT course enhances their understanding of technology Introducing them to the Interconnectedness of devices and how data is exchanged, fostering digital literacy at a young age children understand the basics of let now, then a whole vista of opportunities open up for them as they make their college and career,choices. `,
       sessions: '20 Sessions',
       basic: ['Home Automation System', 'Smart Agriculture System', 'Weather Monitoring System'],
       advanced: [
@@ -125,12 +125,20 @@ export default function CoursePage() {
     { img: '/assets/imagesWeb/Courses/3d.png', title: '3D Design' },
   ];
 
+  const scrollTargetRef = useRef(null);
+
+  const handleClick = () => {
+    if (scrollTargetRef.current) {
+      scrollTargetRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <>
       <MetaHelmet title="Innovation Courses" />
       <StyledRoot>
         {isMobile === true ? (
-          <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+          <Container className="landgmainsection" maxWidth="lg" sx={{  pt: 2 }}>
             <Grid
               container
               spacing={2}
@@ -145,20 +153,19 @@ export default function CoursePage() {
                   </Typography>
                   <Typography className="course-subtitle-mobile">
                     {`
-                    STEM & Innovation' course trains students on skills such as Coding, Robotics, AI, IoT and more.
-                    Curriculum is designed on STEM topics that nurtures creativity and fosters innovation.
+                    STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                     `}
                   </Typography>
-                  <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3}>
+                  <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3} mt={2}>
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
                         <a href="https://admin.stem-xpert.com/academy/home">
-                          <Button className="course-main-button1-mobile">Locate our offline centers</Button>
+                          <Button className="course-main-button1-mobile">Locate Our Offline Centers</Button>
                         </a>
                       </Grid>
                       <Grid item xs={4} md={4}>
                         <a
-                          href="https://admin.stem-xpert.com/auth/academy-registration"
+                          href="https://admin.stem-xpert.com/academy/home"
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -171,7 +178,7 @@ export default function CoursePage() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <Button className="course-main-button1-mobile">Login</Button>
+                          <Button className="course-main-button1-mobile">Register</Button>
                         </a>
                       </Grid>
                     </Grid>
@@ -222,8 +229,7 @@ export default function CoursePage() {
                 </Typography>
                 <Typography className="course-subtitle">
                   {`
-                  STEM & Innovation' course trains students on skills such as Coding, Robotics, AI, IoT and more.
-                  Curriculum is designed on STEM topics that nurtures creativity and fosters innovation.
+                  STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                   `}
                 </Typography>
                 <Stack alignItems="center" justifyContent="center" py={3}>
@@ -231,12 +237,12 @@ export default function CoursePage() {
                     <Grid item xs={5} md={5}>
                       <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
-                          Locate Our Offline Centers
+                          Locate Our Offline Centres
                         </Button>
                       </a>
                     </Grid>
                     <Grid item xs={5} md={4}>
-                      <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                      <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
                         <Button className="course-main-button2" fullWidth>
                           Try Our Free Class
                         </Button>
@@ -245,7 +251,7 @@ export default function CoursePage() {
                     <Grid item xs={2} md={3}>
                       <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
-                          Login
+                          Register
                         </Button>
                       </a>
                     </Grid>
@@ -285,7 +291,7 @@ export default function CoursePage() {
       </StyledRoot>
       {/* video section */}
       <Stack>
-        <VideoPlayer videoId="-aPAfP9tQ2Y" />
+        <VideoPlayer videoId="IKrtJozW1CA" />
       </Stack>
       {/* switch button */}
       {/* <Grid display={'flex'} alignItems={'center'} justifyContent={'center'} textAlign={'center'} flexDirection={'row'}>
@@ -329,7 +335,7 @@ export default function CoursePage() {
             border: '2px solid',
             padding: 4,
             borderRadius: 45,
-            width: 300,
+            // width: 300,
           }}
           className='btn-group'
         >
@@ -340,9 +346,9 @@ export default function CoursePage() {
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
-              {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
+              <a href="https://admin.stem-xpert.com/academy/home" target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
                 Online Course
-              {/* </a> */}
+              </a>
             </ToggleButton>
             {/* <Link to={'#'}> */}
             <ToggleButton
@@ -351,6 +357,7 @@ export default function CoursePage() {
               value="offline"
               sx={{ fontSize: isMobile ? 12 : 14 }}
               className={`lab-switch-button ${alignment === 'offline' ? 'active' : ''}`}
+              onClick={handleClick}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
                 Offline Center
@@ -380,7 +387,7 @@ export default function CoursePage() {
                       </Stack>
                       <Stack textAlign="center" padding={1}>
                         <Typography className="mini-card-course-page-head">{item?.heading}</Typography>
-                        <Typography variant="subtitle2" className="main-description-course">
+                        <Typography variant="subtitle2" className="main-description-course" px={2} lineHeight={1.3}>
                           {item?.description}
                         </Typography>
                         <Typography variant="body2" className="mini-card-course-page">
@@ -513,7 +520,7 @@ export default function CoursePage() {
 
       {isMobile ? (
         <Container>
-          <Grid container spacing={1} paddingY={3} paddingX={isMobile ? 0 : 6} className="course-alignment-curriculum">
+          <Grid container spacing={1} paddingY={3} className="course-alignment-curriculum">
             {alignment === 'offline' ? (
               <>
                 {courseIcons?.slice(0, 7).map((i, k) => (
@@ -619,7 +626,7 @@ export default function CoursePage() {
           </a>
         </Button>
       </Stack>
-      <Stack>
+      <Stack ref={scrollTargetRef}>
         <BranchSearch />
       </Stack>
       {/* enquiry Form */}

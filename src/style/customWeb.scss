@@ -527,7 +527,7 @@ button {
   border-radius: 10px;
 }
 .mini-card-last-header-mobile {
-  font-size: 15px;
+  font-size: 15px !important;
   color: #fff;
   font-family: 'Mail Sans Roman';
 }
@@ -772,10 +772,10 @@ button {
   color: #fff !important;
   text-align: center;
   font-family: 'DM Sans';
-  font-size: 18px;
+  font-size: 18px !important;
   font-style: normal;
-  font-weight: 700;
-  line-height: 32.029px;
+  font-weight: 700 !important;
+  line-height: 32.029px !important;
   text-transform: uppercase;
   padding-bottom: 8px;
 }
@@ -783,7 +783,7 @@ button {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  line-height: 25.029px;
+  line-height: 25.029px !important;
   text-transform: uppercase !important;
   color: #d9cbcb;
 }
@@ -796,20 +796,20 @@ button {
   line-height: 107.523%;
 }
 .enquiry-box-heading-mobile {
-  font-size: 32px;
+  font-size: 32px !important;
   color: #fff;
   font-family: ' Mail Sans Roman';
   font-style: normal;
-  font-weight: 600;
-  line-height: 107.523%;
+  font-weight: 600 !important;
+  line-height: 107.523% !important;
 }
 .enquiry-box-description {
   color: #d9cbcb;
   font-family: 'DM Sans';
   font-size: 20px !important;
   font-style: normal;
-  font-weight: 400;
-  line-height: 23px;
+  font-weight: 400 !important;
+  line-height: 23px !important;
 }
 .card-img-samesize {
   width: 250px;
@@ -888,10 +888,10 @@ button {
   color: #d9cbcb;
   // text-align: justify;
   font-family: 'DM Sans';
-  font-size: 14px !important;
+  font-size: 15px !important;
   font-style: normal;
   font-weight: 000 !important;
-  // line-height: normal;
+  line-height: 25px !important;
 }
 .lab-switch-button {
   border-radius: 25px !important;
@@ -987,22 +987,23 @@ button {
 .benefits-title-mobile {
   color: #fff;
   font-family: ' Mail Sans Roman';
-  font-size: 18px;
+  font-size: 18px !important;
   font-style: normal;
-  font-weight: 500;
-  line-height: normal;
+  font-weight: 500 !important;
+  line-height: normal !important;
   text-transform: capitalize;
+  padding-left: 10px;
 }
 .main-description-course {
   max-height: 200px;
   min-height: 150px;
   color: #d9cbcb;
-  text-align: center;
+  text-align: justify;
   font-family: 'DM Sans';
   font-size: 14px !important;
   font-style: normal;
   font-weight: 400 !important;
-  line-height: normal !important;
+  // line-height: normal !important;
 }
 .mini-card-course-page {
   color: #f49935;
@@ -1098,10 +1099,10 @@ button {
     color: #fff;
     text-align: center;
     font-family: 'Mail Sans Roman';
-    font-size: 22px;
+    font-size: 22px !important;
     font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+    font-weight: 400 !important;
+    line-height: normal !important;
     text-transform: capitalize;
   }
 }
@@ -1241,9 +1242,9 @@ button {
   color: #e1e1e1;
   text-align: center;
   font-family: 'Mail Sans Roman';
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 500;
+  font-size: 18px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
 }
 .collage-mini-box-content-header {
   color: #fff;
@@ -1299,9 +1300,9 @@ button {
   font-weight: 700 !important;
   line-height: 40px !important; /* 218.75% */
 }
-.MuiOutlinedInput-notchedOutline {
-  border-color: transparent !important;
-}
+// .MuiOutlinedInput-notchedOutline {
+//   border-color: transparent !important;
+// }
 .facilitator-box-content-sub-header {
   color: #e1e1e1;
   font-family: 'Mail Sans Roman';
@@ -1436,9 +1437,9 @@ button {
 .header-div-content-mobile {
   color: #fff;
   font-family: 'DM Sans';
-  font-size: 12px;
+  font-size: 12px !important; 
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 !important;
   text-transform: capitalize;
 }
 .rules-and-regulations {
@@ -2643,14 +2644,14 @@ button {
 }
 .course-main-button1-mobile {
   border-radius: 8px;
-  background: #072256;
-  color: white;
-  height: 45px;
-  width: auto;
+  background: #072256 !important;
+  color: white !important;
+  height: 45px !important;
+  width: auto !important;
   @media (max-width: 1024px) {
-    height: 35px;
-    padding: 5px; 
-    font-size: 10px;
+    height: 35px !important;
+    padding: 5px !important; 
+    font-size: 10px !important;
   }
 }
 .d-flex {
@@ -2660,25 +2661,25 @@ button {
   padding: 15px;
 }
 .course-main-button2-mobile {
-  border-radius: 8px;
-  border: 2px solid #393939;
-  margin-left: 25px;
-  height: 35px;
+  border-radius: 8px !important;
+  border: 2px solid #393939 !important;
+  margin-left: 25px !important;
+  height: 35px !important;
 
-  width: auto;
-  color: white;
+  width: auto !important;
+  color: white !important;
   @media (max-width: 1024px) {
-    height: 35px;
-    padding: 5px;
-    font-size: 10px;
-    margin-left: 0px;
+    height: 35px !important;
+    padding: 5px !important; 
+    font-size: 10px !important;
+    margin-left: 0px !important;
   }
 }
 
 .lab-main-button1-mobile {
   border-radius: 8px;
-  background: #072256;
-  color: white;
+  background: #072256 !important;
+  color: white !important;
   height: 45px;
   width: auto;
   @media (max-width: 1024px) {
@@ -2689,15 +2690,15 @@ button {
 }
 
 .lab-main-button2-mobile {
-  border-radius: 8px;
-  border: 2px solid #393939;
+  border-radius: 8px !important;
+  border: 2px solid #393939 !important;
   height: 35px;
 
   width: auto;
-  color: white;
+  color: white !important;
   @media (max-width: 1024px) {
     height: 35px;
-    padding: 5px;
+    padding: 5px !important;
     font-size: 10px;
   }
 }
@@ -2770,8 +2771,8 @@ button {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    padding-left: 15px;
-    padding-right: 15px;
+    margin-left: 8px !important;
+  
   }
 }
 .course-box-title {
@@ -2853,10 +2854,10 @@ button {
 .stem-facilitator-advancer-duration-mobile {
   color: #e1e1e1;
   font-family: 'Mail Sans Roman';
-  font-size: 14px;
+  font-size: 14px !important;  
   font-style: normal;
-  font-weight: 400;
-  line-height: normal;
+  font-weight: 400 !important;
+  line-height: normal !important;
 }
 
 .lab-curriculum-box-title {
@@ -2952,6 +2953,7 @@ button {
   line-height: 35.455px; /* 147.727% */
   padding-right: 25px;
   padding-left: 25px;
+  width: 400px !important;
 }
 .feature-lab-box-title-mobile {
   color: #fff;
@@ -3064,7 +3066,7 @@ button {
   color: #d9cbcb;
   text-align: center;
   font-family: 'Mail Sans Roman';
-  font-size: 18px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 600;
   line-height: normal;
@@ -3224,7 +3226,7 @@ button {
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
-  line-height: 23px; /* 115% */
+  line-height: 23px; 
   @media (max-width: 1024px) {
     color: #d9cbcb;
     font-family: 'DM Sans';
@@ -3265,10 +3267,10 @@ button {
   color: #f49935;
   text-align: center;
   font-family: 'Mail Sans Roman';
-  font-size: 18px;
+  font-size: 18px !important;
   font-style: normal;
-  font-weight: 600;
-  line-height: normal;
+  font-weight: 600 !important;
+  line-height: normal !important;
 }
 .test-boxes {
   border-radius: 30px;
@@ -3423,10 +3425,10 @@ button {
   opacity: 1;
   color: #d9cbcb;
   font-family: DM Sans;
-  font-size: 15px !important;
+  font-size: 16px !important;
   font-style: normal;
   font-weight: 400 !important;
-  line-height: 20px !important;
+  line-height: 30px !important;
 }
 .enroll-card-title {
   color: #e1e1e1;
@@ -3438,7 +3440,7 @@ button {
   line-height: 70px !important;
 }
 .enroll-card-description-parent {
-  text-align: center;
+  text-align: justify;
 }
 .video-carousal {
   iframe {
@@ -3581,4 +3583,9 @@ button {
   background-color: unset !important;
   border: none !important;
 }
+}
+.footer-item {
+  .css-1okii5-MuiTypography-root{
+    font-weight: 300 !important;
+  }
 }

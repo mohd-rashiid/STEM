@@ -50,7 +50,7 @@ export function AptitudeTest() {
       <MetaHelmet title="STEM Test" />
       <StyledRoot>
         {isMobile === true ? (
-          <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+          <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
             <Grid
               container
               spacing={2}
@@ -99,9 +99,9 @@ export function AptitudeTest() {
               <Box paddingLeft={20}>
                 <Typography className="test-main-header">STEM Aptitude Test (SAT)</Typography>
                 <Typography className="test-sub-header">
-                  What is{' '}
+                  What is {' '}
                   <b className="" style={{ color: 'white', fontWeight: 600 }}>
-                    STEM Aptitude Test(SAT)?
+                    STEM Aptitude Test(SAT) ?
                   </b>{' '}
                   {`It's your ticket to a vibrant`} <br /> world of STEM (Science, Technology, Engineering, and
                   <br /> Mathematics) opportunities.
@@ -158,7 +158,7 @@ export function AptitudeTest() {
             {`receive expert tech course guidance. Your future in STEM starts here! Don't miss this incredible
             opportunity.`}
             {isMobile ? '' : <br />}
-            {`Take SAT and seize your destiny!'`}
+            Take SAT and seize your destiny !
           </Typography>
         </Box>
       </Container>
@@ -289,13 +289,12 @@ export function AptitudeTest() {
               margin: 0,
             }}
           >
-            <li>Guidelines for STEM Aptitude test</li>
-            <li>25 Questions will be asked for this aptitude test.</li>
-            <li>To win the test, students must attempt as many questions as possible within the time limit.</li>
-            <li>This test is of 5 minutes in duration.</li>
-            <li>No extra time will be allotted so be careful while attending the Exam.</li>
-            <li>One mark will be awarded for each correct Answer.</li>
-            <li>Questions will be on the topic of Science, Technology, and Mathematics.</li>
+            <li>25 Questions will be asked for this aptitude test</li>
+            <li>To win the test, students must attempt as many questions as possible within the time limit</li>
+            <li>This test is of 5 minutes in duration</li>
+            <li>No extra time will be allotted so be careful while attending the Exam</li>
+            <li>One mark will be awarded for each correct Answer</li>
+            <li>Questions will be on the topic of Science, Technology, and Mathematics</li>
           </ul>
         </Stack>
       </Grid>

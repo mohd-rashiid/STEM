@@ -12,7 +12,7 @@ function LearningPage({ featuresBoxes }) {
     <div>
       <div>
           <Stack py={isMobile ? 0 : 3}>
-            <VideoPlayer videoId="zqu2p2FB3Kg" />
+            <VideoPlayer videoId="eT_jtgOyXFc" />
           </Stack>
           <Stack py={isMobile ? 0 : 3}>
             <Box
@@ -77,7 +77,7 @@ function LearningPage({ featuresBoxes }) {
                         </Typography>
                         <Typography className="affiliate-box-title-description">
                           This venture requires minimal investment and space, making it an ideal opportunity with
-                          substantial profit potential. As pioneer in the industry, we offer a rapidly expanding
+                          substantial profit potential. As a pioneer in the industry, we offer a rapidly expanding
                           business model, providing services such as camps, workshops, and events focused on AI,
                           Robotics, IoT, Coding, and 3D Printing. Partnering with us not only ensures a mutually
                           beneficial collaboration but also affords you the chance to contribute to shaping the next

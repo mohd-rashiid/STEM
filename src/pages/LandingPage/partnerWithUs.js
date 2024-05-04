@@ -21,7 +21,7 @@ function PartnerWithUs() {
     //   ?
 
     [
-      { img: '/assets/imagesWeb/partner/partner1.png', title: 'STEM & Tinkering Homes' },
+      { img: '/assets/imagesWeb/partner/partner1.png', title: 'STEM & Tinkering Centre' },
       { img: '/assets/imagesWeb/partner/partner2.png', title: 'STEM Facilitator Course' },
       { img: '/assets/imagesWeb/partner/partner4.png', title: 'STEM & Innovation Course' },
       { img: '/assets/imagesWeb/partner/partner3.png', title: ' DIY Kits' },
@@ -64,37 +64,37 @@ function PartnerWithUs() {
     // eslint-disable-next-line no-nested-ternary
     alignment === 'affiliateMarketing'
       ? [
-          { img: '/assets/imagesWeb/partner/zero.png', title: 'User-Friendly Affiliate Portal: Easily Track Progress.' },
-          { img: '/assets/imagesWeb/partner/risk.png', title: 'Zero Risk & No Investment' },
-          { img: '/assets/imagesWeb/partner/support.png', title: 'Training and Marketing Support. ' },
-          { img: '/assets/imagesWeb/partner/coll.png', title: 'Joint Marketing Campaigns and Collaborations' },
-          { img: '/assets/imagesWeb/partner/perfomance.png', title: 'Performance-based Bonuses ' },
-          { img: '/assets/imagesWeb/partner/brand.png', title: 'Cutting-edge technology Products and Services' },
+          { img: '/assets/imagesWeb/partner/zero.png', title: 'User-friendly affiliate portal: easily track progress' },
+          { img: '/assets/imagesWeb/partner/risk.png', title: 'Zero risk & no investment' },
+          { img: '/assets/imagesWeb/partner/support.png', title: 'Training and marketing support' },
+          { img: '/assets/imagesWeb/partner/coll.png', title: 'Joint marketing campaigns and collaborations' },
+          { img: '/assets/imagesWeb/partner/perfomance.png', title: 'Performance-based bonuses ' },
+          { img: '/assets/imagesWeb/partner/brand.png', title: 'Cutting-edge technology products and services' },
         ]
       : alignment === 'learningCenter'
       ? [
-          { img: '/assets/imagesWeb/partner/money.png', title: 'Low Investment High Return' },
-          { img: '/assets/imagesWeb/partner/price.png', title: 'Best Margins in the Market' },
+          { img: '/assets/imagesWeb/partner/money.png', title: 'Low investment high return' },
+          { img: '/assets/imagesWeb/partner/price.png', title: 'Best margins in the market' },
           { img: '/assets/imagesWeb/partner/data.png', title: 'Get full access to Learning Management System ' },
-          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and Operational Guidance' },
+          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and operational guidance' },
           {
             img: '/assets/imagesWeb/partner/diy.png',
-            title: 'Get access to Technical and Training Resources, Video-recorded Sessions and DIY Kits ',
+            title: 'Get access to technical and training resources, video-recorded sessions and DIY Kits ',
           },
-          { img: '/assets/imagesWeb/partner/megaphone.png', title: 'Marketing and Advertising Resources' },
+          { img: '/assets/imagesWeb/partner/megaphone.png', title: 'Marketing and advertising resources' },
         ]
       : [
-          { img: '/assets/imagesWeb/partner/rights.png', title: 'Exclusive territorial rights ' },
-          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and Operational Guidance' },
+          { img: '/assets/imagesWeb/partner/rights.png', title: 'Exclusive territorial rights' },
+          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and operational guidance' },
           { img: '/assets/imagesWeb/partner/model.png', title: 'Implement a proven business model' },
-          { img: '/assets/imagesWeb/partner/partnerGraph.png', title: 'Low Capital investment & Strategic advantage' },
+          { img: '/assets/imagesWeb/partner/partnerGraph.png', title: 'Low capital investment & strategic advantage' },
           {
             img: '/assets/imagesWeb/partner/affiliates.png',
-            title: 'Guidance to Affiliate Marketeers and Learning Center to Boost your Business ',
+            title: 'Guidance to affiliate marketers and learning center to boost your business ',
           },
           {
             img: '/assets/imagesWeb/partner/edu.png',
-            title: 'Cutting edge Products in STEM Education with huge business potential',
+            title: 'Cutting edge products in STEM education with huge business potential',
           },
         ];
 
@@ -218,12 +218,12 @@ function PartnerWithUs() {
         </Grid>
       </Container>
 
-      <Stack className="franchisee-products-title" py={!isMobile && 1}>
+      <Stack className="franchisee-products-title" py={1}>
         Why Partner with STEM-Xpert?
       </Stack>
 
       {isMobile ? (
-        <Grid container spacing={2} p={1}>
+        <Grid item container spacing={2} p={1}>
           {partnerDatas.map((item, index) => (
             <Grid key={index} item xs={6} md={6}>
               <Stack
@@ -339,7 +339,7 @@ function PartnerWithUs() {
               className={`lab-switch-button ${alignment === 'countryPartner' ? 'active' : ''}`}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Country Partner
+                Partner
               {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}

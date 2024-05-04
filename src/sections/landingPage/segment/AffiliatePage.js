@@ -95,7 +95,7 @@ function AffiliatePage({ featuresBoxes }) {
                         className="px-5"
                         sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                       >
-                        Become A Affiliate Marketer
+                        Become an Affiliate Partner 
                       </Button>
                     </a>
                   </Stack>
