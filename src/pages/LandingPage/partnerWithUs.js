@@ -124,11 +124,9 @@ function PartnerWithUs() {
                 Do you envision establishing your own enterprise to enhance your earnings?
               </Typography>
               <Typography className="course-subtitle-mobile" py={1}>
-                Embrace the opportunity to join our partner program and contribute to the Robotics
-                <br /> and Artificial Intelligence revolution. Revel in the gratification of owning a business that
-                <br />
+                Embrace the opportunity to join our partner program and contribute to the Robotics and Artificial Intelligence revolution. Revel in the gratification of owning a business that
                 positively impacts the lives of children while generating substantial income! The STEM-Xpert Partner
-                Program provides a Risk-free and Investment-free avenue for anyone <br />
+                Program provides a Risk-free and Investment-free avenue for anyone
                 aspiring to venture into the Robotics and AI Education sector.
               </Typography>
               <Typography className="course-subtitle-mobile" py={1}>
@@ -350,6 +348,41 @@ function PartnerWithUs() {
       {alignment === 'affiliateMarketing' && <AffiliatePage featuresBoxes={featuresBoxes} />}
       {alignment === 'learningCenter' && <LearningPage featuresBoxes={featuresBoxes} />}
       {alignment === 'countryPartner' && <CountryPage featuresBoxes={featuresBoxes} />}
+      <Box
+          flexDirection={isMobile ? 'column' : 'row'}
+          alignItems="center"
+          sx={{ display: 'flex', justifyContent: 'center' }}
+          py={5}
+        >
+          <Box px={isMobile && 1}>
+            <img
+              src="/assets/imagesWeb/franchisee/man.jpeg"
+              alt=""
+              style={{ objectFit: 'contain', height: isMobile ? 'auto' : '350px', width: '100%', borderRadius: 10 }}
+            />
+          </Box>
+          <Box width={isMobile ? '100%' : '50%'} px={isMobile ? 2 : 3} pt={isMobile && 1}>
+            <Stack py={1}>
+              <Typography sx={{ color: '#d9cbcb', fontSize: 18 }}>Mohammed Shihab P S </Typography>
+              <Typography sx={{ color: '#d9cbcb', fontSize: 14 }} py={0}>
+                {' '}
+                Director, Global Sales
+              </Typography>
+            </Stack>
+            <Typography sx={{ color: '#d9cbcb', fontSize: 16 }} py={1}>
+              {`Shihab, a Dubai-based Entrepreneur and seasoned Trainer, boasts a stellar 13-year career, globally
+              acknowledged as an employability expert. He shaped the UAE's market for seven years, holding 70+
+              certifications, including NLP Master Practitioner and Emotional Intelligence Coach, blending business
+              acumen with IT and psychology expertise.`}
+            </Typography>
+            <Typography sx={{ color: '#d9cbcb' }}>
+              Founder and Managing Director of Skill Nest Training and Coaching Pvt Ltd, Mohammed Shihab seamlessly
+              integrates education and business. Known for dynamic programs, he is a certified leader and behavioral
+              trainer who leaves a lasting impact. Embrace Shihab, the STEM-Xpert, for a transformative journey in
+              education and business coaching.
+            </Typography>
+          </Box>
+        </Box>
     </div>
   );
 }

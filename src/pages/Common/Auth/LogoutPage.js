@@ -42,7 +42,7 @@ export default function LogoutPage() {
 
   useEffect(() => {
     if (isSuccess && !token) {
-      navigate(paths.public.landing);
+      navigate(paths.public.home);
       sessionStorage.clear();
     }
   }, [isSuccess, token, navigate]);

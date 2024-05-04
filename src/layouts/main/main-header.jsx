@@ -143,7 +143,7 @@ export default function MainHeader() {
           <Box sx={{ display: "flex", alignItems: 'center' }}>
             <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
               {!token && mdUp && <LoginButton variant='contained' sx={{ backgroundColor: colors.stem_blue, color: colors?.white }} title='Sign up' path={paths.auth.academy_registration} />}
-              {!token && mdUp && <LoginButton path={paths.auth.login_academy} sx={{ color: colors?.stem_blue }} />}
+              {!token && mdUp && <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />}
               {mdUp &&
                 <Button
                   onClick={handleExamViewClick}

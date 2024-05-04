@@ -87,7 +87,7 @@ function LearningPage({ featuresBoxes }) {
                     </Stack>
                     {/* Submit Button */}
                     <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                      <a href="https://admin.stem-xpert.com/landing" target="_blank" rel="noreferrer">
+                      <a href="https://admin.stem-xpert.com/partner-registration" target="_blank" rel="noreferrer">
                         <Button
                           variant="contained"
                           size="medium"

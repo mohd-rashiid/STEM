@@ -42,13 +42,15 @@ function BrandImages() {
           flexWrap={isMobile ? 'nowrap' : 'wrap'}
         >
           {imageUrls.map((url, index) => (
-            <a href={url?.link} key={index} style={{ textDecoration: 'none' }} target="_blank" rel="noreferrer">
+            // <a href={url?.link} key={index} style={{ textDecoration: 'none' }} target="_blank" rel="noreferrer">
+              <Stack key={index} >
               <img
                 src={url?.url}
                 alt={`mainimg-${index}`}
                 style={{ width: isMobile ? '100%' : '100%', height: '80px', objectFit: 'contain' }}
               />
-            </a>
+              </Stack>
+            // </a>
           ))}
         </Stack>
       </Grid>

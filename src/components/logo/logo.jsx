@@ -107,7 +107,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
-          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.landing}
+          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.home}
           sx={{ display: 'contents' }}
         >
           {logoDark}
@@ -115,7 +115,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       ) : (
         <Link
           component={RouterLink}
-          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.landing}
+          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.home}
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}

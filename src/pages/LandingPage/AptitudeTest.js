@@ -107,7 +107,7 @@ export function AptitudeTest() {
                   <br /> Mathematics) opportunities.
                 </Typography>
                 <Stack marginTop={3}>
-                  <a href="https://admin.stem-xpert.com/auth/academy-registration?isExam" target="_blank" rel="noreferrer">
+                  <a href="https://admin.stem-xpert.com/academy-registration?isExam" target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       className="px-1"
@@ -299,7 +299,7 @@ export function AptitudeTest() {
         </Stack>
       </Grid>
       <Stack marginTop={3} flexDirection="row" justifyContent="center">
-        <a href="https://admin.stem-xpert.com/auth/login/academy?isExam" target="_blank" rel="noreferrer">
+        <a href="https://admin.stem-xpert.com/academy-login?isExam" target="_blank" rel="noreferrer">
           <Button
             variant="contained"
             className="px-1"

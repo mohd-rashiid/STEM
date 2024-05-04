@@ -23,24 +23,35 @@ export default function FacilitatorPage() {
             sx={{ position: '', minHeight: '200px', display: 'flex', padding: 2 }}
           >
             {/* Text Column */}
-            <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-              <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                <Typography sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}>
+            <Grid
+              item
+              xs={12}
+              sm={6}
+              className="content-box"
+              sx={{ display: 'flex', alignItems: 'center' }}
+            >
+              <Box
+                sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Typography
+                  sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}
+                >
                   STEM Facilitator
                 </Typography>
                 <Typography className="course-subtitle-mobile">
-                  Our STEM Facilitator course upskills Graduates and Educators through experiential training on Coding,
-                  Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator.
+                  Our STEM Facilitator course upskills Graduates and Educators through experiential
+                  training on Coding, Robotics, AI, IoT and 3D Printing to Become a Certified STEM
+                  Facilitator.
                 </Typography>
                 <Stack py={1}>
-                  <Button className="login-button-stem" variant="outlined" size="lg">
-                    <a
-                      style={{ textDecoration: 'none', color: '#fff' }}
-                      href="https://admin.stem-xpert.com/auth/login/academy"
-                    >
+                  <a
+                    style={{ textDecoration: 'none', color: '#fff' }}
+                    href="https://admin.stem-xpert.com/auth/login/academy"
+                  >
+                    <Button className="login-button-stem" variant="outlined" size="lg">
                       Login
-                    </a>
-                  </Button>
+                    </Button>
+                  </a>
                 </Stack>
               </Box>
             </Grid>
@@ -64,7 +75,12 @@ export default function FacilitatorPage() {
           </Grid>
         </Container>
       ) : (
-        <Grid container spacing={2} className="image-container" sx={{ my: isMobile === true ? '' : 5 }}>
+        <Grid
+          container
+          spacing={2}
+          className="image-container"
+          sx={{ my: isMobile === true ? '' : 5 }}
+        >
           <Grid
             item
             xs={12}
@@ -77,22 +93,25 @@ export default function FacilitatorPage() {
             }}
           >
             <Box paddingLeft={isMobile ? 1 : 25}>
-              <Typography sx={{ color: '#E1E1E1', fontSize: 38, fontWeight: 600, lineHeight: '40px' }}>
+              <Typography
+                sx={{ color: '#E1E1E1', fontSize: 38, fontWeight: 600, lineHeight: '40px' }}
+              >
                 STEM Facilitator
               </Typography>
               <Typography className="facilitator-subtitle">
-                Our STEM Facilitator course upskills graduates and educators through experiential training on coding,
-                Robotics, AI, IoT and 3D Printing to become a certified STEM Facilitator.
+                Our STEM Facilitator course upskills graduates and educators through experiential
+                training on coding, Robotics, AI, IoT and 3D Printing to become a certified STEM
+                Facilitator.
               </Typography>
               <Stack py={1}>
-                <Button className="login-button-stem" variant="outlined" size="lg">
-                  <a
-                    style={{ textDecoration: 'none', color: '#fff' }}
-                    href="https://admin.stem-xpert.com/auth/login/academy"
-                  >
+                <a
+                  style={{ textDecoration: 'none', color: '#fff' }}
+                  href="https://admin.stem-xpert.com/auth/login/academy"
+                >
+                  <Button className="login-button-stem" variant="outlined" size="lg">
                     Login
-                  </a>
-                </Button>
+                  </Button>
+                </a>
               </Stack>
             </Box>
           </Grid>
@@ -125,12 +144,12 @@ export default function FacilitatorPage() {
             </Stack>
             <Stack className="enroll-card-description-parent">
               <Typography className="enroll-card-description">
-                Engineering & Science Students: Complement your academic studies with practical skills that set you
-                apart in a competitive job market.
-                <br /> Educators: Enhance your teaching methods and classroom engagement with our comprehensive training
-                program. <br />
-                Tech Enthusiasts: Fuel your passion for technology and robotics by diving into hands-on projects and
-                advanced concepts
+                Engineering & Science Students: Complement your academic studies with practical
+                skills that set you apart in a competitive job market.
+                <br /> Educators: Enhance your teaching methods and classroom engagement with our
+                comprehensive training program. <br />
+                Tech Enthusiasts: Fuel your passion for technology and robotics by diving into
+                hands-on projects and advanced concepts
               </Typography>
             </Stack>
           </Box>
@@ -160,10 +179,27 @@ export default function FacilitatorPage() {
                 sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 1 }}
               >
                 {/* Text Column */}
-                <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                  <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                    <Typography className="stem-facilitator-advancer-mobile">STEM Facilitator Basic</Typography>
-                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 4 Months :</Typography>
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  className="content-box"
+                  sx={{ display: 'flex', alignItems: 'center' }}
+                >
+                  <Box
+                    sx={{
+                      width: '100%',
+                      display: '',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Typography className="stem-facilitator-advancer-mobile">
+                      STEM Facilitator Basic
+                    </Typography>
+                    <Typography className="stem-facilitator-advancer-duration-mobile">
+                      Duration 4 Months :
+                    </Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
                       {`
                       The STEM Facilitator Basic course is designed for Science & Engineering graduates, Educators, Tech
@@ -217,8 +253,13 @@ export default function FacilitatorPage() {
                     padding: 5,
                   }}
                 >
-                  <Typography className="facilitator-box-content-header"> STEM Facilitator Basic</Typography>
-                  <Typography className="facilitator-box-content-sub-header">Duration 4 Months :</Typography>
+                  <Typography className="facilitator-box-content-header">
+                    {' '}
+                    STEM Facilitator Basic
+                  </Typography>
+                  <Typography className="facilitator-box-content-sub-header">
+                    Duration 4 Months :
+                  </Typography>
 
                   <Typography className="facilitator-description">
                     {`
@@ -295,7 +336,11 @@ export default function FacilitatorPage() {
                   ml={!isMobile && '90px'}
                 >
                   <Stack>
-                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://admin.stem-xpert.com/auth/academy-registration"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <Button
                         variant="contained"
                         size="lg"
@@ -320,7 +365,11 @@ export default function FacilitatorPage() {
                     alignItems="start"
                     justifyContent="center"
                   >
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://admin.stem-xpert.com/academy/home"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <Button
                         // variant="contained"
                         className=""
@@ -347,7 +396,13 @@ export default function FacilitatorPage() {
           </Stack>
         </Card>
       </Box>
-      <Box display="flex" alignItems="center" justifyContent="center" padding={2} flexDirection="row-reverse">
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        padding={2}
+        flexDirection="row-reverse"
+      >
         <Card
           sx={{
             backgroundColor: '#212121',
@@ -383,21 +438,40 @@ export default function FacilitatorPage() {
                   </Box>
                 </Grid>
                 {/* Text Column */}
-                <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                  <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-                    <Typography className="stem-facilitator-advancer-mobile">STEM Facilitator Advanced</Typography>
-                    <Typography className="stem-facilitator-advancer-duration-mobile">Duration 3 Months :</Typography>
+                <Grid
+                  item
+                  xs={12}
+                  sm={6}
+                  className="content-box"
+                  sx={{ display: 'flex', alignItems: 'center' }}
+                >
+                  <Box
+                    sx={{
+                      width: '100%',
+                      display: '',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Typography className="stem-facilitator-advancer-mobile">
+                      STEM Facilitator Advanced
+                    </Typography>
+                    <Typography className="stem-facilitator-advancer-duration-mobile">
+                      Duration 3 Months :
+                    </Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
-                      The STEM Facilitator Advanced course is designed for aspirants who have completed the basic course
-                      and interested to upskill their knowledge and expertise to the next level. Training on 3D design,
-                      AI, Advanced Ai Robotics, IoT, PCB printing, advanced Electronics ensures students stay up-to-date
-                      with the latest developments and become well-positioned for a successful career in the field of
-                      STEM education.
+                      The STEM Facilitator Advanced course is designed for aspirants who have
+                      completed the basic course and interested to upskill their knowledge and
+                      expertise to the next level. Training on 3D design, AI, Advanced Ai Robotics,
+                      IoT, PCB printing, advanced Electronics ensures students stay up-to-date with
+                      the latest developments and become well-positioned for a successful career in
+                      the field of STEM education.
                       <br />
-                      Led by our passionate and experienced instructors, this course offers hands-on experience,
-                      flexible learning options, exciting opportunities to deepen your understanding of STEM
-                      technologies and effective facilitation techniques. Become a Certified STEM Facilitator and
-                      inspire the next generation of Innovators.
+                      Led by our passionate and experienced instructors, this course offers hands-on
+                      experience, flexible learning options, exciting opportunities to deepen your
+                      understanding of STEM technologies and effective facilitation techniques.
+                      Become a Certified STEM Facilitator and inspire the next generation of
+                      Innovators.
                     </Typography>
                   </Box>
                 </Grid>
@@ -446,19 +520,26 @@ export default function FacilitatorPage() {
                     padding: 5,
                   }}
                 >
-                  <Typography className="facilitator-box-content-header"> STEM Facilitator Advanced</Typography>
-                  <Typography className="facilitator-box-content-sub-header">Duration 3 Months :</Typography>
+                  <Typography className="facilitator-box-content-header">
+                    {' '}
+                    STEM Facilitator Advanced
+                  </Typography>
+                  <Typography className="facilitator-box-content-sub-header">
+                    Duration 3 Months :
+                  </Typography>
 
                   <Typography className="facilitator-description">
-                    The STEM Facilitator Advanced course is designed for aspirants who have completed the basic course
-                    and interested to upskill their knowledge and expertise to the next level. Training on 3D design,
-                    AI, Advanced Ai Robotics, IoT, PCB printing, advanced Electronics ensures students stay up-to-date
-                    with the latest developments and become well-positioned for a successful career in the field of STEM
-                    education.
-                    <br /> Led by our passionate and experienced instructors, this course offers hands-on experience,
-                    flexible learning options, exciting opportunities to deepen your understanding of STEM technologies
-                    and effective facilitation techniques. Become a Certified STEM Facilitator and inspire the next
-                    generation of Innovators.
+                    The STEM Facilitator Advanced course is designed for aspirants who have
+                    completed the basic course and interested to upskill their knowledge and
+                    expertise to the next level. Training on 3D design, AI, Advanced Ai Robotics,
+                    IoT, PCB printing, advanced Electronics ensures students stay up-to-date with
+                    the latest developments and become well-positioned for a successful career in
+                    the field of STEM education.
+                    <br /> Led by our passionate and experienced instructors, this course offers
+                    hands-on experience, flexible learning options, exciting opportunities to deepen
+                    your understanding of STEM technologies and effective facilitation techniques.
+                    Become a Certified STEM Facilitator and inspire the next generation of
+                    Innovators.
                   </Typography>
                 </Box>
               </Grid>
@@ -498,7 +579,11 @@ export default function FacilitatorPage() {
                   }}
                 >
                   <Stack>
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://admin.stem-xpert.com/academy/home"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <Button
                         variant="contained"
                         size="lg"
@@ -523,7 +608,11 @@ export default function FacilitatorPage() {
                     alignItems="start"
                     justifyContent="center"
                   >
-                    <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                    <a
+                      href="https://admin.stem-xpert.com/academy/home"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <Button
                         // variant="contained"
                         className=""

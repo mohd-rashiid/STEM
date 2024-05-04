@@ -249,7 +249,7 @@ export default function CoursePage() {
                       </a>
                     </Grid>
                     <Grid item xs={2} md={3}>
-                      <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                      <a href="https://admin.stem-xpert.com/academy-registration" target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
                           Register
                         </Button>

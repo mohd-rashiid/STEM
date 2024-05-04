@@ -56,7 +56,7 @@ const LogoLg = forwardRef(({ disabledLink = false, color, sx, ...other }, ref) =
   }
 
   return (
-    <Link component={RouterLink} href={paths.public.landing} sx={{ display: 'contents' }}>
+    <Link component={RouterLink} href={paths.public.home} sx={{ display: 'contents' }}>
       {settings.themeMode === 'light' ? logoLight : logoDark}
     </Link>
   );

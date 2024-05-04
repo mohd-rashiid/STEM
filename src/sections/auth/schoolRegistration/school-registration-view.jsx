@@ -23,7 +23,7 @@ export default function SchoolRegistrationView({ id }) {
 
   const closeDialogFun = () => {
     openDialogBool.onFalse();
-    router.push(paths.auth.login);
+    router.push(paths.public.admin_login);
   };
 
   return (

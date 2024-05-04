@@ -55,16 +55,16 @@ export const passwordReset = createAsyncThunk(
         enqueueSnackbar('Password Updated Successfully!');
         switch (type) {
           case 'admin':
-            return router.push(paths.auth.login);
+            return router.push(paths.public.admin_login);
           case 'partner':
-            return router.push(paths.auth.login_partner);
+            return router.push(paths.public.partner_login);
           case 'school':
-            return router.push(paths.auth.login_school);
+            return router.push(paths.public.school_login);
           case 'student':
-            return router.push(`${paths.auth.login_academy}?isExam`);
+            return router.push(`${paths.public.academy_login}?isExam`);
 
           default:
-            router.push(paths.auth.login);
+            router.push(paths.public.admin_login);
         }
         return response;
       }
@@ -86,16 +86,16 @@ export const confirmPassword = createAsyncThunk(
         enqueueSnackbar('Password Verified Successfully!');
         switch (type) {
           case 'admin':
-            return router.push(paths.auth.login);
+            return router.push(paths.public.admin_login);
           case 'partner':
-            return router.push(paths.auth.login_partner);
+            return router.push(paths.public.partner_login);
           case 'school':
-            return router.push(paths.auth.login_school);
+            return router.push(paths.public.school_login);
           case 'student':
-            return router.push(paths.auth.login_academy);
+            return router.push(paths.public.academy_login);
 
           default:
-            router.push(paths.auth.login);
+            router.push(paths.public.admin_login);
         }
         return response;
       }
@@ -176,13 +176,13 @@ export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navi
     if (response) {
       sessionStorage.clear();
       dispatch(activeSnack({ type: 'success', message: 'logged out successfully' }));
-      navigate(paths.public.landing, { replace: true });
+      navigate(paths.public.home, { replace: true });
       return response;
     }
     return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
   } catch (error) {
     sessionStorage.clear();
-    navigate(paths.public.landing, { replace: true });
+    navigate(paths.public.home, { replace: true });
     dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
     throw error?.response?.data?.message;
   }
@@ -197,7 +197,7 @@ export const registerApi = createAsyncThunk(
 
       if (response) {
         dispatch(activeSnack({ type: 'success', message: response.message }));
-        navigate(paths.auth.login, { replace: true });
+        navigate(paths.public.admin_login, { replace: true });
         return response?.user;
       }
 
@@ -278,9 +278,9 @@ export const studentRegisterApi = createAsyncThunk(
         localStorage.setItem('userRole', 'student');
         enqueueSnackbar(response?.setPasswordData?.message);
         if (isExam) {
-          navigate(`${paths.auth.login_academy}?${isExam}`, { replace: true });
+          navigate(`${paths.public.academy_login}?${isExam}`, { replace: true });
         } else {
-          navigate(paths.auth.login_academy, { replace: true });
+          navigate(paths.public.academy_login, { replace: true });
         }
         return response;
       }

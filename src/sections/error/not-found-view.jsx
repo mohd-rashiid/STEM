@@ -40,7 +40,7 @@ export default function NotFoundView({ isInner }) {
           />
         </m.div>
 
-        <Button component={RouterLink} href={paths.public.landing} size="large" variant="contained">
+        <Button component={RouterLink} href={paths.public.home} size="large" variant="contained">
           Go to Home
         </Button>
       </MotionContainer>

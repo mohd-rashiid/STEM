@@ -8,8 +8,7 @@ function HomePageSwipeMobile() {
         <div className="text-box-mobile">
           <div>Coding</div>
           <div>Robotics</div>
-          <div>Artificial Intelligence</div>
-          <div>IoT</div>
+          <div>IoT & AI</div>
         </div>
       </div>
     </div>

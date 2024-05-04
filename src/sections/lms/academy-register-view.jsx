@@ -81,8 +81,8 @@ export default function AcademyRegisterView() {
         <Link
           href={
             isAcadamyExam === 'isExam'
-              ? `${paths.auth.login_academy}?${isAcadamyExam}`
-              : paths.auth.login_academy
+              ? `${paths.public.academy_login}?${isAcadamyExam}`
+              : paths.public.academy_login
           }
           component={RouterLink}
           variant="subtitle2"

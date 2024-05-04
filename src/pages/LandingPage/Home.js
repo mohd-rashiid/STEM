@@ -133,7 +133,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/walkie-talkie.png',
       heading: 'DIY STEM and Robotics KIT',
       subHead: 'For Grade 1-12  Students & Graduates',
-      link: '/DIY-kits',
+      link: '#',
 
       description:
         'Our kit Deepens understanding of STEM, Coding, Robotics, AI, 3D design, Electronics concepts with project based learning for better retention.',
@@ -155,7 +155,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/partner.png',
       heading: 'Partner with us ',
       subHead: '',
-      link: '/#',
+      link: '/partner-with-us',
 
       description:
         'Partner with STEM-Xpert and boost your income at Zero Risk ! Become a driving force in empowering Coding , Robotics , AI, IoT and STEM education among student communities.',

@@ -88,7 +88,7 @@ function AffiliatePage({ featuresBoxes }) {
                   </Stack>
                   {/* Submit Button */}
                   <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                    <a href="https://admin.stem-xpert.com/landing" target="_blank" rel="noreferrer">
+                    <a href="https://admin.stem-xpert.com/partner-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="medium"
@@ -137,7 +137,7 @@ function AffiliatePage({ featuresBoxes }) {
             </Grid>
           </Container>
         </Stack>
-        <Box
+        {/* <Box
           flexDirection={isMobile ? 'column' : 'row'}
           alignItems="center"
           sx={{ display: 'flex', justifyContent: 'center' }}
@@ -171,7 +171,7 @@ function AffiliatePage({ featuresBoxes }) {
               education and business coaching.
             </Typography>
           </Box>
-        </Box>
+        </Box> */}
     </div>
   );
 }

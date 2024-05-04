@@ -367,7 +367,7 @@ export default function CollagePage() {
                   // }}
                 >
                   <Stack ml={!isMobile && 15}>
-                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                    <a href="https://admin.stem-xpert.com/academy-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -591,7 +591,7 @@ export default function CollagePage() {
               <Grid container spacing={2} className="">
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'start' }}>
                   <Stack>
-                    <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
+                    <a href="https://admin.stem-xpert.com/academy-registration" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
