@@ -484,7 +484,7 @@ export default function HomePage() {
                               paddingRight: 3,
                               marginTop: 1,
                               width: '90%',
-                              minHeight: 180,
+                              minHeight: 200,
                             }}
                           >
                             <Stack className="mini-flip-data-benefits">
