@@ -200,19 +200,19 @@ const publicRoutes = [
             element: <HomePage />,
           },
           {
-            path: 'course',
+            path: 'robotics-ai-course',
             element: <CoursePage />,
           },
           {
-            path: 'steam&Tinkering-lab',
+            path: 'robotics-atl-tinkering-lab',
             element: <LabPage />,
           },
           {
-            path: 'for-collages',
+            path: 'college-robotics-ai',
             element: <CollagePage />,
           },
           {
-            path: 'stem-facilitator',
+            path: 'robotics-trainer',
             element: <FacilitatorPage />,
           },
           // {
@@ -220,7 +220,7 @@ const publicRoutes = [
           //   element: <KitPage />,
           // },
           {
-            path: 'stem-aptitude-test',
+            path: 'stem-exam',
             element: <AptitudeTest />,
           },
           {
@@ -232,7 +232,7 @@ const publicRoutes = [
             element: <Privacy />,
           },
           {
-            path: 'partner-with-us',
+            path: 'partner-program',
             element: <PartnerWithUs />,
           },
           {

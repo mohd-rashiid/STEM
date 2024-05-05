@@ -43,21 +43,21 @@ function Header() {
 
   const pages = [
     { item: 'Home', link: '/', icon: <HomeRoundedIcon sx={{ color: '#E59946' }} /> },
-    { item: 'Course', link: '/course', icon: <AutoStoriesRoundedIcon sx={{ color: '#E59946' }} /> },
+    { item: 'Course', link: '/robotics-ai-course', icon: <AutoStoriesRoundedIcon sx={{ color: '#E59946' }} /> },
     {
       item: 'STEM & Tinkering LAB',
-      link: '/steam&Tinkering-lab',
+      link: '/robotics-atl-tinkering-lab',
       icon: <BiotechRoundedIcon sx={{ color: '#E59946' }} />,
     },
-    { item: 'For Colleges', link: '/for-collages', icon: <SchoolRoundedIcon sx={{ color: '#E59946' }} /> },
-    { item: 'STEM Facilitator', link: '/stem-facilitator', icon: <MenuBookRoundedIcon sx={{ color: '#E59946' }} /> },
+    { item: 'For Colleges', link: '/college-robotics-ai', icon: <SchoolRoundedIcon sx={{ color: '#E59946' }} /> },
+    { item: 'STEM Facilitator', link: '/robotics-trainer ', icon: <MenuBookRoundedIcon sx={{ color: '#E59946' }} /> },
     // { item: 'DIY Kits', link: '/DIY-kits' },
     {
       item: 'STEM Aptitude Test',
-      link: '/stem-aptitude-test',
+      link: '/stem-exam',
       icon: <DriveFileRenameOutlineRoundedIcon sx={{ color: '#E59946' }} />,
     },
-    { item: 'Partner With Us', link: 'partner-with-us', icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} /> },
+    { item: 'Partner With Us', link: '/partner-program', icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} /> },
   ];
 
   const toggleDrawer = (anchor, open) => (event) => {
@@ -116,7 +116,7 @@ function Header() {
         pt: { xs: 1 },
       }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth="xxl">
         <Toolbar disableGutters>
           {/* mobile view */}
           {/* <Grid className="header-links">
@@ -146,7 +146,7 @@ function Header() {
                 </Box>
               ) : (
                 <Stack>
-                  {location?.pathname === '/course' ? (
+                  {location?.pathname === '/robotics-ai-course' ? (
                     <Stack className="header-links">
                       {pages?.map((page, key) => (
                         <Button

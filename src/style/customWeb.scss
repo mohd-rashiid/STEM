@@ -52,6 +52,11 @@
   color: white;
   box-shadow: rgba(92, 87, 87, 0.16) 0px 1px 4px;
 }
+// .css-19r6kue-MuiContainer-root {
+// @media (min-width: 1536px) {
+//   max-width: 2000px;
+// }
+// }
 
 .css-10nakn3-MuiModal-root-MuiPopover-root-MuiMenu-root {
   .css-ac28eu-MuiPaper-root-MuiPopover-paper-MuiMenu-paper {
@@ -1743,7 +1748,7 @@ button {
 }
 .RighrArrow {
   position: absolute;
-  right: 0;
+  right: -40px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
@@ -1751,7 +1756,7 @@ button {
 }
 .LeftArrow {
   position: absolute;
-  left: 0;
+  left: -20px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;

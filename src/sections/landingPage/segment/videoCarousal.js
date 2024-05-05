@@ -86,7 +86,7 @@ export default function VideoCarousel({ videoId, videoId2, videoId3, videoId4 })
 
   const optsVideo1 = {
     height: isMobile ? 250 : 260,
-    width: isMobile ? '100%' : 420,
+    width: isMobile ? '100%' : 400,
     playerVars: {
       autoplay: 5,
     },

@@ -24,20 +24,20 @@ const Footer = () => {
   const footerCompanyItems = [
     {
       itemName: 'Course',
-      link: '/course',
+      link: '/robotics-ai-course',
     },
     {
       itemName: 'STEM Aptitude Test',
-      link: '/stem-aptitude-test',
+      link: '/stem-exam',
     },
 
     {
       itemName: 'Stem & Tinkering LAB',
-      link: '/steam&Tinkering-lab',
+      link: '/robotics-atl-tinkering-lab',
     },
     {
       itemName: 'STEM Facilitator',
-      link: '/stem-facilitator',
+      link: '/robotics-trainer ',
     },
   ];
 
@@ -68,7 +68,7 @@ const Footer = () => {
       ) : (
         <>
           <footer style={{ backgroundColor: '#1A1A1A', padding: '20px 0', color: '#FFF', border: '1px solid #212121' }}>
-            <Container>
+            <Container maxWidth='xxl'>
               <Grid container spacing={3}>
                 {/* Company Info */}
                 <Grid item xs={12} md={6}>

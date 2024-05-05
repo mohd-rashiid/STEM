@@ -777,9 +777,9 @@ export default function LabPage() {
               </Typography>
             </Stack>
             <Grid container spacing={isMobile ? 1 : 0} className="curriculum-alignment">
-              <Grid item xs={6} md={6}>
-                {curriculumImages?.slice?.(0, 3)?.map((i, k) => (
-                  <Box key={k} paddingTop={3}>
+                {curriculumImages?.map((i, k) => (
+              <Grid item xs={6} md={6}  key={k}>
+                  <Box paddingTop={3}>
                     <Stack className="lab-Curriculum-boxes" pb={2}>
                       <Stack display="flex" alignItems="center" justifyItems="center">
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
@@ -794,10 +794,10 @@ export default function LabPage() {
                       </Stack>
                     </Stack>
                   </Box>
-                ))}
               </Grid>
+                ))}
 
-              <Grid item xs={6} md={6}>
+              {/* <Grid item xs={6} md={6}>
                 {curriculumImages?.slice?.(3, 6)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
                     <Stack className="lab-Curriculum-boxes">
@@ -815,7 +815,7 @@ export default function LabPage() {
                     </Stack>
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </Grid>
 
@@ -830,7 +830,8 @@ export default function LabPage() {
                 src="/assets/imagesWeb/Lab/curriculum.png"
                 style={{ objectFit: 'contain' }}
                 alt="curriculum"
-                height={isMobile ? '100%' : '750px'}
+                // eslint-disable-next-line no-nested-ternary
+                height={isMobile ? '100%' : (alignment === 'innovation' ? '750px' : '600px')}
                 width={isMobile ? '50%' : '70%'}
               />
             </Stack>

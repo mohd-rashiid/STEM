@@ -41,7 +41,7 @@ function EnquiryForm() {
                   >
                     <Stack textAlign="" spacing={5} padding={0}>
                       <Typography variant="h6" className="enquiry-box-heading-mobile">
-                        {location?.pathname === '/for-collages' ? (
+                        {location?.pathname === '/college-robotics-ai' ? (
                           <Stack>Get in touch with us for hands-on workshop at your Institution</Stack>
                         ) : (
                           <Stack>
@@ -138,7 +138,7 @@ function EnquiryForm() {
                 >
                   <Stack textAlign="" spacing={5} padding={0}>
                     <Typography variant="h6" className="enquiry-box-heading">
-                      {location?.pathname === '/for-collages' ? (
+                      {location?.pathname === '/college-robotics-ai' ? (
                         <Stack sx={{ fontSize: 34 }}>
                           Get in touch with us for hands-on workshop at your Institution
                         </Stack>

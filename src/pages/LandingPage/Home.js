@@ -50,7 +50,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/cyborg 3.png',
       heading: 'STEM & Innovation Course',
       subHead: 'For Grade 1-12  Students',
-      link: '/course',
+      link: '/robotics-ai-course',
       description: `STEM & Innovation' course trains students on skills such as Coding, Robotics, AI, IoT
       and more. Curriculum is designed on STEM topics that nurtures creativity and fosters
       innovation.`,
@@ -71,7 +71,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/lens.png',
       heading: 'STEM & Tinkering Lab',
       subHead: 'For CBSE/ICSE/ INTERNATIONAL SCHOOLS',
-      link: '/steam&Tinkering-lab',
+      link: '/robotics-atl-tinkering-lab',
 
       description:
         'STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding,Robotics , AI , IoT. Our structured Curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools  ',
@@ -91,7 +91,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/mouse.png',
       heading: 'STEM Facilitator / Educator Course',
       subHead: 'For Science & Engineering Graduates',
-      link: '/stem-facilitator',
+      link: '/robotics-trainer',
 
       description:
         'Our STEM Facilitator course up skills Graduates and Educators through experiential training on Coding, Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator. ',
@@ -112,7 +112,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/vr-headset.png',
       heading: 'Emerging Technologies for Future Engineers',
       subHead: 'For Science , Diploma and Engineering Colleges',
-      link: '/for-collages',
+      link: '/college-robotics-ai',
       description: `This course enhances the Engineering and Science skills for College Students,
       preparing them for the career challenges and futuristic opportunities in Robotics, AI,
       Coding, 3D Design, and Electronics.`,
@@ -155,7 +155,7 @@ export default function HomePage() {
       img: '/assets/imagesWeb/Home/partner.png',
       heading: 'Partner with us ',
       subHead: '',
-      link: '/partner-with-us',
+      link: '/partner-program',
 
       description:
         'Partner with STEM-Xpert and boost your income at Zero Risk ! Become a driving force in empowering Coding , Robotics , AI, IoT and STEM education among student communities.',
