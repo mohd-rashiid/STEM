@@ -40,7 +40,7 @@ export default function SchoolRegistrationSuccessDialog({ open, onClose }) {
         </DialogTitle>
 
         <DialogActions>
-          <Button variant="outlined" onClick={() => router.push(paths.auth.login_school)}>
+          <Button variant="outlined" onClick={() => router.push(paths.public.school_login)}>
             Login
           </Button>
         </DialogActions>

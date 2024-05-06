@@ -13,7 +13,7 @@ export const navConfig = [
   {
     title: 'Login',
     icon: <Iconify icon="solar:atom-bold-duotone" />,
-    path: paths.auth.login_academy,
+    path: paths.public.academy_login,
   },
   {
     title: 'Sign up',

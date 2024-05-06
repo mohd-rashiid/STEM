@@ -42,7 +42,7 @@ function Container({ children }) {
 
   const check = useCallback(() => {
     if (!token) {
-      router.replace(paths.public.landing);
+      router.replace(paths.public.home);
     } else {
       setChecked(true);
       const credentials = {

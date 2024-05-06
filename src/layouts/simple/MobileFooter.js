@@ -6,12 +6,20 @@ import { Link } from 'react-router-dom';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
 
 function MobileFooter({ company, quick }) {
   return (
     <div>
-      <footer style={{ backgroundColor: '#1A1A1A', padding: '20px 0', color: '#FFF', border: '1px solid #212121' }}>
+      <footer
+        style={{
+          backgroundColor: '#1A1A1A',
+          padding: '20px 0',
+          color: '#FFF',
+          border: '1px solid #212121',
+        }}
+      >
         <Container>
           <Grid container spacing={2}>
             <Grid item xs={12} md={6}>
@@ -35,10 +43,14 @@ function MobileFooter({ company, quick }) {
                   </Typography> */}
                   <br />
                   <Typography sx={{ color: '#A9A9A9' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
                       contact@stem-xpert.com
                     </span>
-                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
                       +91 9400 451 133
                     </span>
                   </Typography>
@@ -59,7 +71,11 @@ function MobileFooter({ company, quick }) {
                 {company?.map((item, key) => (
                   <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
                     <ListItem>
-                      <ListItemText sx={{ color: '#A9A9A9', padding: 0 }} primary={item?.itemName} />
+                      <ListItemText
+                        className="footer-item"
+                        sx={{ color: '#A9A9A9', padding: 0 }}
+                        primary={item?.itemName}
+                      />
                     </ListItem>
                   </Link>
                 ))}
@@ -79,7 +95,11 @@ function MobileFooter({ company, quick }) {
                 {quick?.map((item, key) => (
                   <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
                     <ListItem sx={{}}>
-                      <ListItemText sx={{ color: '#A9A9A9' }} primary={item?.itemName} />
+                      <ListItemText
+                        className="footer-item"
+                        sx={{ color: '#A9A9A9' }}
+                        primary={item?.itemName}
+                      />
                     </ListItem>
                   </Link>
                 ))}
@@ -98,9 +118,39 @@ function MobileFooter({ company, quick }) {
                 Follow Us! &nbsp;
               </Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}>
-                <TwitterIcon sx={{ marginRight: 1 }} />
-                <FacebookIcon sx={{ marginRight: 1 }} />
-                <LinkedInIcon sx={{ marginRight: 1 }} />
+                <a
+                  href="https://twitter.com/STEMXpert"
+                  target="_blank"
+                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                  rel="noreferrer"
+                >
+                  {' '}
+                  <TwitterIcon sx={{ marginRight: 1 }} />
+                </a>
+                <a
+                  href="https://www.facebook.com/StemXpert"
+                  target="_blank"
+                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                  rel="noreferrer"
+                >
+                  <FacebookIcon sx={{ marginRight: 1 }} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/techgeniusinnovations/"
+                  target="_blank"
+                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                  rel="noreferrer"
+                >
+                  <LinkedInIcon sx={{ marginRight: 1 }} />
+                </a>
+                <a
+                  href="https://api.whatsapp.com/send?phone=9400451133"
+                  target="_blank"
+                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                  rel="noreferrer"
+                >
+                  <WhatsAppIcon sx={{ marginRight: 1 }} />
+                </a>
               </Box>
             </Grid>
           </Grid>

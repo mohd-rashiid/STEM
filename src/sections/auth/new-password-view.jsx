@@ -136,7 +136,7 @@ export default function NewPasswordView({ type }) {
 
       <Link
         component={RouterLink}
-        href={paths.auth.login}
+        href={paths.public.home}
         color="inherit"
         variant="subtitle2"
         sx={{

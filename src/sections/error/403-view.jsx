@@ -35,7 +35,7 @@ export default function View403() {
           <ForbiddenIllustration sx={{ height: 260, my: { xs: 5, sm: 10 } }} />
         </m.div>
 
-        <Button component={RouterLink} href={paths.public.landing} size="large" variant="contained">
+        <Button component={RouterLink} href={paths.public.home} size="large" variant="contained">
           Go to Home
         </Button>
       </MotionContainer>

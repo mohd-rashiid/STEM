@@ -131,7 +131,7 @@ export default function Router() {
   return useRoutes([
     {
       path: '/',
-      element: <Navigate to="/landing" replace />,
+      element: <Navigate to="/home" replace />,
     },
 
     ...handleRouteByRoles(),

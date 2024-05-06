@@ -30,8 +30,20 @@ import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
+import LabPage from 'src/pages/LandingPage/Lab';
+import Terms from 'src/pages/LandingPage/Terms';
+import HomePage from 'src/pages/LandingPage/Home';
+import Privacy from 'src/pages/LandingPage/Privacy';
+import AboutUs from 'src/pages/LandingPage/AboutUs';
+import CoursePage from 'src/pages/LandingPage/Courses';
+import CollagePage from 'src/pages/LandingPage/Collage';
+import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import SimpleLayout from 'src/layouts/simple/SimpleLayout';
+import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
+import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -85,7 +97,7 @@ const PartnerCommissionListView = lazy(
 // const SchoolOldPage = lazy(() => import('src/pages/School/School'));
 const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/SupportMaterial'));
-const CoursePage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
+const CourseListPage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
 const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
 const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
@@ -177,12 +189,153 @@ const lmsRoutes = [
 
 const publicRoutes = [
   {
+    element: <SimpleLayout />,
+    children: [
+      { element: <Navigate to="/home" />, index: true },
+      {
+        path: '/',
+        children: [
+          {
+            path: 'home',
+            element: <HomePage />,
+          },
+          {
+            path: 'robotics-ai-course',
+            element: <CoursePage />,
+          },
+          {
+            path: 'robotics-atl-tinkering-lab',
+            element: <LabPage />,
+          },
+          {
+            path: 'college-robotics-ai',
+            element: <CollagePage />,
+          },
+          {
+            path: 'robotics-trainer',
+            element: <FacilitatorPage />,
+          },
+          // {
+          //   path: 'DIY-kits',
+          //   element: <KitPage />,
+          // },
+          {
+            path: 'stem-exam',
+            element: <AptitudeTest />,
+          },
+          {
+            path: 'terms&condition',
+            element: <Terms />,
+          },
+          {
+            path: 'privacy&policy',
+            element: <Privacy />,
+          },
+          {
+            path: 'partner-program',
+            element: <PartnerWithUs />,
+          },
+          {
+            path: 'contactUs',
+            element: <ContactUs />,
+          },
+          {
+            path: 'aboutUs',
+            element: <AboutUs />,
+          },
+          // add other routes here
+        ],
+      },
+
+      { path: '404', element: <Page404 /> },
+      { path: '*', element: <Navigate to="/404" /> },
+    ],
+  },
+  {
     element: (
       <Suspense fallback={<SplashScreen />}>
         <Outlet />
       </Suspense>
     ),
     children: [{ path: 'landing', element: <LandingPage /> }, ...lmsRoutes],
+  },
+  {
+    path: 'admin-login',
+    element: (
+      <AuthLayout
+        image={LoginAdmin}
+        title="Authenticate as an administrator"
+        userRole="admin"
+      >
+        <LoginAdminPage role={AuthRoles.admin} />
+      </AuthLayout>
+    ),
+  },
+  {
+    path: 'partner-login',
+    element: (
+      <AuthLayout
+        image={LoginPartner}
+        title="Authenticate as an partner"
+        userRole="partner"
+      >
+        <LoginAdminPage role={AuthRoles.partner} />
+      </AuthLayout>
+    ),
+  },
+  {
+    path: 'school-login',
+    element: (
+      <AuthLayout
+        image={LoginSchool}
+        title="Authenticate as an school admin"
+        userRole="school"
+      >
+        <LoginAdminPage role={AuthRoles.school} />
+      </AuthLayout>
+    ),
+  },
+  {
+    path: 'academy-login',
+    element: (
+      <AuthClassicLayoutFull>
+        <LoginAdminPage role={AuthRoles.academy} />
+      </AuthClassicLayoutFull>
+    ),
+  },
+  {
+    path: 'partner-registration',
+    element: (
+      <RegisterLayout
+        name="Partner"
+        image={PartnerBg}
+        text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+        route={paths.auth.login_partner}
+      >
+        <PartnerRegistration />
+      </RegisterLayout>
+    ),
+  },
+  {
+    path: 'school-registration',
+    element: (
+      <RegisterLayout
+        name="School"
+        image={SchoolBg}
+        text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
+        route={paths.auth.login_school}
+      >
+        <SchoolRegistration />
+      </RegisterLayout>
+    ),
+  },
+  {
+    path: 'academy-registration',
+    element: (
+      <AuthClassicLayoutFull route={paths.auth.academy_registration}>
+        <AcademyRegisterPage />
+      </AuthClassicLayoutFull>
+    ),
   },
   {
     element: (
@@ -318,7 +471,7 @@ const authRoutes = [
             name="Partner"
             image={PartnerBg}
             text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-            route={paths.auth.login_partner}
+            route={paths.public.partner_regstration}
           >
             <PartnerRegistration />
           </RegisterLayout>
@@ -431,7 +584,7 @@ const adminRoutes = [
   },
   {
     path: 'course',
-    element: <CoursePage />,
+    element: <CourseListPage />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {

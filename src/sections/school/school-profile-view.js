@@ -13,8 +13,8 @@ import { useMockedUser } from 'src/hooks/use-mocked-user';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { _userAbout } from 'src/_mock';
-import schoolImage from 'src/assets/labModel/school.png';
 import { getSchoolDetails } from 'src/server/api/school';
+import schoolImage from 'src/assets/other/schoolCover.jpg';
 
 import Iconify from 'src/components/iconify';
 

@@ -82,7 +82,15 @@ export default function AccountPopover({ changeTheme }) {
 
   const logout = () => {
     popover.onClose();
-    navigate(paths.public.landing);
+    if (role === 'super_admin') {
+      navigate(paths.public.admin_login)
+    } else if (role === 'partner') {
+      navigate(paths.public.partner_login);
+    } else if (role === 'school_user') {
+      navigate(paths.public.school_login);
+    } else {
+      navigate(paths.public.academy_landing);
+    }
     sessionStorage.clear();
     if (changeTheme) {
       changeTheme('light');

@@ -19,8 +19,9 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
         height: 1,
         color: 'common.white',
         // backgroundPosition: 'unset',
+        backgroundSize: '100% 100%',
         // backgroundSize: 'contain',
-        // width: '100%',
+        backgroundPosition: 'center',
       }}
     >
       <Stack

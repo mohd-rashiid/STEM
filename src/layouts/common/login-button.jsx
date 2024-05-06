@@ -10,7 +10,7 @@ import { RouterLink } from 'src/routes/components';
 
 export default function LoginButton({ sx, path, title, variant }) {
   return (
-    <Button component={RouterLink} href={path || paths.auth.login} variant={variant || "outlined"} sx={{ mr: 1, ...sx, }}>
+    <Button component={RouterLink} href={path || paths.public.admin_login} variant={variant || "outlined"} sx={{ mr: 1, ...sx, }}>
       {title || "Login"}
     </Button>
   );

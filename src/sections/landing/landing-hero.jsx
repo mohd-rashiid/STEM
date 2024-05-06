@@ -33,7 +33,7 @@ const REGISTER_DATA = [
         theme: 'warning',
       },
       {
-        link: paths.auth.login_partner,
+        link: paths.public.partner_login,
         text: 'Login',
         theme: '#rgba(0, 0, 0, 0) !important',
       },
@@ -49,7 +49,7 @@ const REGISTER_DATA = [
         theme: 'warning',
       },
       {
-        link: paths.auth.login_school,
+        link: paths.public.school_login,
         text: 'Login',
         theme: 'transparent',
       },
@@ -121,7 +121,7 @@ export default function LandingHero() {
           />
         </Grid>
         <Grid item sx={{ m: { xs: 2, md: 5 } }}>
-          <Link href={paths.auth.login} component={RouterLink}>
+          <Link href={paths.public.admin_login} component={RouterLink}>
             <Button
               sx={{
                 border: '1px solid rgba(255, 255, 255, 0.3)',

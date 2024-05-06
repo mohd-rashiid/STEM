@@ -100,7 +100,7 @@ export default function PasswordVerificationView({ type }) {
 
       <Link
         component={RouterLink}
-        href={paths.auth.login}
+        href={paths.public.admin_login}
         color="inherit"
         variant="subtitle2"
         sx={{

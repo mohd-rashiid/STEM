@@ -24,20 +24,20 @@ const Footer = () => {
   const footerCompanyItems = [
     {
       itemName: 'Course',
-      link: '/course',
+      link: '/robotics-ai-course',
     },
     {
       itemName: 'STEM Aptitude Test',
-      link: '/',
+      link: '/stem-exam',
     },
 
     {
       itemName: 'Stem & Tinkering LAB',
-      link: '/steam&Tinkering-lab',
+      link: '/robotics-atl-tinkering-lab',
     },
     {
       itemName: 'STEM Facilitator',
-      link: '/stem-facilitator',
+      link: '/robotics-trainer ',
     },
   ];
 
@@ -52,11 +52,11 @@ const Footer = () => {
     },
 
     {
-      itemName: 'Terms&Condition',
+      itemName: 'Terms & Conditions',
       link: '/terms&condition',
     },
     {
-      itemName: 'Privacy&Policy',
+      itemName: 'Privacy & Policy',
       link: '/privacy&policy',
     },
   ];
@@ -68,7 +68,7 @@ const Footer = () => {
       ) : (
         <>
           <footer style={{ backgroundColor: '#1A1A1A', padding: '20px 0', color: '#FFF', border: '1px solid #212121' }}>
-            <Container>
+            <Container maxWidth='xxl'>
               <Grid container spacing={3}>
                 {/* Company Info */}
                 <Grid item xs={12} md={6}>
@@ -80,7 +80,7 @@ const Footer = () => {
                         alt="Logo"
                         style={{ height: '80px', width: '300px', objectFit: 'contain', marginLeft: -13 }}
                       />
-                      <ul>
+                      <ul style={{paddingLeft:'0px'}}>
                         {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                           Be sure to take a look at
                           <br /> our Terms of Use and Privacy Policy
@@ -107,7 +107,7 @@ const Footer = () => {
 
                 {/* Quick Links */}
                 <Grid item xs={12} md={2}>
-                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
+                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin:0 }}>
                     <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                       <Typography
                         sx={{
@@ -123,8 +123,8 @@ const Footer = () => {
                       </Typography>
                       {footerCompanyItems?.map((item, key) => (
                         <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
-                          <ListItem sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-start' }}>
-                            <ListItemText sx={{ color: '#d9cbcb' }} primary={item?.itemName} />
+                          <ListItem sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-start', paddingBottom:'13px'}}>
+                            <ListItemText className='footer-item' sx={{ color: '#d9cbcb'}} primary={item?.itemName} />
                           </ListItem>
                         </Link>
                       ))}
@@ -132,7 +132,7 @@ const Footer = () => {
                   </ul>
                 </Grid>
                 <Grid item xs={12} md={2}>
-                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
+                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin:0 }}>
                     <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                       <Typography
                         sx={{
@@ -148,8 +148,8 @@ const Footer = () => {
                       </Typography>
                       {footerQuickItems?.map((item, key) => (
                         <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
-                          <ListItem sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <ListItemText sx={{ color: '#d9cbcb' }} primary={item?.itemName} />
+                          <ListItem sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingBottom:'13px' }}>
+                            <ListItemText className='footer-item' sx={{ color: '#d9cbcb' }} primary={item?.itemName} />
                           </ListItem>
                         </Link>
                       ))}
@@ -173,22 +173,24 @@ const Footer = () => {
                   </Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', color: '#d9cbcb' }}>
                     {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                    <a href="https://www.facebook.com/StemXpert" style={{ textDecoration: 'none', color: '#d9cbcb' }}>
+                    <a href="https://www.facebook.com/StemXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
                       <FacebookIcon sx={{ marginRight: 1 }} />
                     </a>
-                    <a href="https://twitter.com/STEMXpert" style={{ textDecoration: 'none', color: '#d9cbcb' }}>
+                    <a href="https://twitter.com/STEMXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
                       {' '}
                       <TwitterIcon sx={{ marginRight: 1 }} />
                     </a>
                     <a
                       href="https://www.linkedin.com/company/techgeniusinnovations/"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      target='_blank'
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
                     >
                       <LinkedInIcon sx={{ marginRight: 1 }} />
                     </a>
                     <a
                       href="https://api.whatsapp.com/send?phone=9400451133"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      target='_blank'
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
                     >
                       <WhatsAppIcon sx={{ marginRight: 1 }} />
                     </a>

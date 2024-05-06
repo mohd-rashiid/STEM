@@ -40,7 +40,7 @@ export default function PartnerRegistrationSuccessDialog({ open, onClose }) {
         </DialogTitle>
 
         <DialogActions>
-          <Button variant="outlined" onClick={() => router.push(paths.auth.login_partner)}>
+          <Button variant="outlined" onClick={() => router.push(paths.public.partner_login)}>
             Login
           </Button>
         </DialogActions>
