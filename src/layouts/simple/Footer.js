@@ -52,11 +52,11 @@ const Footer = () => {
     },
 
     {
-      itemName: 'Terms&Condition',
+      itemName: 'Terms & Conditions',
       link: '/terms&condition',
     },
     {
-      itemName: 'Privacy&Policy',
+      itemName: 'Privacy & Policy',
       link: '/privacy&policy',
     },
   ];

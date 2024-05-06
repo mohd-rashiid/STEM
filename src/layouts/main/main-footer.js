@@ -5,6 +5,7 @@ import Container from '@mui/material/Container';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -23,32 +24,41 @@ const MainFooter = () => {
   const mdUp = useResponsive('up', 'md');
   const footerCompanyItems = [
     {
-      itemName: 'Terms and Condition',
-      link: '/',
+      itemName: 'Course',
+      link: '/robotics-ai-course',
     },
     {
-      itemName: 'Privacy Policy',
-      link: '/',
+      itemName: 'STEM Aptitude Test',
+      link: '/stem-exam',
+    },
+
+    {
+      itemName: 'Stem & Tinkering LAB',
+      link: '/robotics-atl-tinkering-lab',
+    },
+    {
+      itemName: 'STEM Facilitator',
+      link: '/robotics-trainer ',
     },
   ];
 
   const footerQuickItems = [
     {
       itemName: 'About Us',
-      link: '/',
+      link: '/aboutUs',
     },
     {
       itemName: 'Contact Us',
-      link: '/',
+      link: '/contactUs',
     },
 
     {
-      itemName: 'Help Desk',
-      link: '/',
+      itemName: 'Terms & Conditions',
+      link: '/terms&condition',
     },
     {
-      itemName: 'FAQ',
-      link: '/',
+      itemName: 'Privacy & Policy',
+      link: '/privacy&policy',
     },
   ];
 
@@ -66,7 +76,7 @@ const MainFooter = () => {
             borderBottom: '1px solid #FFFFFF1A',
           }}
         >
-          <Container>
+          <Container maxWidth='xxl'>
             <Grid container spacing={3}>
               {/* Company Info */}
               <Grid item xs={12} md={6}>
@@ -98,10 +108,10 @@ const MainFooter = () => {
                       }}
                     />
                     <ul>
-                      <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
+                      {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                         Be sure to take a look at our Terms of Use and Privacy Policy
                       </Typography>
-                      <br />
+                      <br /> */}
                       <Typography
                         sx={{ color: colors.white }}
                         textAlign={mdUp ? 'flex-start' : 'center'}
@@ -109,7 +119,7 @@ const MainFooter = () => {
                         +91 9400 451 133
                       </Typography>
                       <Typography
-                        sx={{ color: colors.white, fontSize: '12px' }}
+                        sx={{ color: colors.white, fontSize: '14px' }}
                         textAlign={mdUp ? 'flex-start' : 'center'}
                       >
                         contact@stem-xpert.com
@@ -131,6 +141,7 @@ const MainFooter = () => {
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
                       justifyContent={mdUp ? 'flex-start' : 'center'}
+                      fontWeight={600}
                       sx={{
                         color: '#FFF',
                         display: 'flex',
@@ -140,7 +151,7 @@ const MainFooter = () => {
                         marginLeft: 2,
                       }}
                     >
-                      Legal
+                      Company
                     </Typography>
                     {footerCompanyItems?.map((item, key) => (
                       <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
@@ -150,12 +161,14 @@ const MainFooter = () => {
                             display: 'flex',
                             // alignItems: 'flex-start',
                             textAlign: mdUp ? 'flex-start' : 'center',
+                            pb:1
                           }}
                         >
                           <ListItemText
                             justifyContent={mdUp ? 'flex-start' : 'center'}
                             sx={{ color: '#FFFFFFB2' }}
                             primary={item?.itemName}
+                            className='footer-item'
                           />
                         </ListItem>
                       </Link>
@@ -168,6 +181,7 @@ const MainFooter = () => {
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
                       justifyContent={mdUp ? 'flex-start' : 'center'}
+                      fontWeight={600}
                       sx={{
                         color: '#FFF',
                         display: 'flex',
@@ -187,9 +201,10 @@ const MainFooter = () => {
                             alignItems: 'center',
                             textAlign: mdUp ? 'flex-start' : 'center',
                             fontWeight: '300',
+                            pb:1
                           }}
                         >
-                          <ListItemText sx={{ color: '#FFFFFFB2' }} primary={item?.itemName} />
+                          <ListItemText className='footer-item' sx={{ color: '#FFFFFFB2' }} primary={item?.itemName} />
                         </ListItem>
                       </Link>
                     ))}
@@ -217,9 +232,27 @@ const MainFooter = () => {
                   sx={{ display: 'flex', alignItems: 'center', color: colors.white }}
                 >
                   {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                  <FacebookIcon sx={{ marginRight: 1 }} />
-                  <TwitterIcon sx={{ marginRight: 1 }} />
-                  <LinkedInIcon sx={{ marginRight: 1 }} />
+                  <a href="https://www.facebook.com/StemXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
+                      <FacebookIcon sx={{ marginRight: 1 }} />
+                    </a>
+                    <a href="https://twitter.com/STEMXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
+                      {' '}
+                      <TwitterIcon sx={{ marginRight: 1 }} />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/company/techgeniusinnovations/"
+                      target='_blank'
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
+                    >
+                      <LinkedInIcon sx={{ marginRight: 1 }} />
+                    </a>
+                    <a
+                      href="https://api.whatsapp.com/send?phone=9400451133"
+                      target='_blank'
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
+                    >
+                      <WhatsAppIcon sx={{ marginRight: 1 }} />
+                    </a>
                   {/* <YouTubeIcon /> */}
                 </Box>
               </Grid>
