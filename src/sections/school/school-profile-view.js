@@ -14,7 +14,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { _userAbout } from 'src/_mock';
 import { getSchoolDetails } from 'src/server/api/school';
-import schoolImage from 'src/assets/other/schoolProfile.jpeg';
+import schoolImage from 'src/assets/other/schoolCover.jpg';
 
 import Iconify from 'src/components/iconify';
 
