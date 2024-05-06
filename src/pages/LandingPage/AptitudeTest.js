@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 
 import { Box, Grid, Stack, Button, Container, Typography } from '@mui/material';
 
+import { frontEndUrl } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
@@ -107,7 +108,7 @@ export function AptitudeTest() {
                   <br /> Mathematics) opportunities.
                 </Typography>
                 <Stack marginTop={3}>
-                  <a href="https://admin.stem-xpert.com/academy-registration?isExam" target="_blank" rel="noreferrer">
+                  <a href={`${frontEndUrl}/academy-registration?isExam`} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       className="px-1"
@@ -299,7 +300,7 @@ export function AptitudeTest() {
         </Stack>
       </Grid>
       <Stack marginTop={3} flexDirection="row" justifyContent="center">
-        <a href="https://admin.stem-xpert.com/academy-login?isExam" target="_blank" rel="noreferrer">
+        <a href={`${frontEndUrl}/academy-login?isExam`} target="_blank" rel="noreferrer">
           <Button
             variant="contained"
             className="px-1"
