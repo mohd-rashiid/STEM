@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 
 import { Box, Card, Grid, Stack, Button, Container, Typography, CardContent } from '@mui/material';
 
+import { frontEndUrl } from 'src/server/api/http';
+
 import { useDevice } from '../hooks/useResponsive';
 
 function AffiliatePage({ featuresBoxes }) {
@@ -88,7 +90,7 @@ function AffiliatePage({ featuresBoxes }) {
                   </Stack>
                   {/* Submit Button */}
                   <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                    <a href="https://admin.stem-xpert.com/partner-registration" target="_blank" rel="noreferrer">
+                    <a href={`${frontEndUrl}/partner-registration`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="medium"

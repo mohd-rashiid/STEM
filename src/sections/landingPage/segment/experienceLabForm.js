@@ -2,6 +2,8 @@ import React from 'react';
 
 import { Box, Card, Grid, Stack, Button, Typography, CardContent } from '@mui/material';
 
+import { frontEndUrl } from 'src/server/api/http';
+
 import { useDevice } from '../hooks/useResponsive';
 
 function Form() {
@@ -63,7 +65,7 @@ function Form() {
                   </Stack>
                   {/* Submit Button */}
                   <Stack display="flex" sx={{ pt: 3 }}>
-                    <a href="https://admin.stem-xpert.com/academy-registration" target="_blank" rel="noreferrer">
+                    <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="large"
@@ -146,7 +148,7 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <a href="https://admin.stem-xpert.com/school-login" target="_blank" rel="noreferrer">
+                  <a href={`${frontEndUrl}/school-login`} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="medium"

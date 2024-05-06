@@ -12,6 +12,7 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
+import { frontEndUrl } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -159,7 +160,7 @@ export default function CoursePage() {
                   <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3} mt={2}>
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
-                        <a href="https://admin.stem-xpert.com/academy/home">
+                        <a href={`${frontEndUrl}/academy/home`}>
                           <Button className="course-main-button1-mobile">Locate Our Offline Centers</Button>
                         </a>
                       </Grid>
@@ -235,21 +236,21 @@ export default function CoursePage() {
                 <Stack alignItems="center" justifyContent="center" py={3}>
                   <Grid container spacing={1}>
                     <Grid item xs={5} md={5}>
-                      <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                      <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
                           Locate Our Offline Centres
                         </Button>
                       </a>
                     </Grid>
                     <Grid item xs={5} md={4}>
-                      <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer">
+                      <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button2" fullWidth>
                           Try Our Free Class
                         </Button>
                       </a>
                     </Grid>
                     <Grid item xs={2} md={3}>
-                      <a href="https://admin.stem-xpert.com/academy-registration" target="_blank" rel="noreferrer">
+                      <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
                           Register
                         </Button>
@@ -346,7 +347,7 @@ export default function CoursePage() {
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
-              <a href="https://admin.stem-xpert.com/academy/home" target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
+              <a href={`${frontEndUrl}/academy/home`} target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
                 Online Course
               </a>
             </ToggleButton>
@@ -621,7 +622,7 @@ export default function CoursePage() {
       )}
       <Stack textAlign="center" justifyContent="center" alignItems="center">
         <Button variant="outlined" style={{ width: 550, backgroundColor: '#f49935' }} size="small" className="buttons">
-          <a href="https://admin.stem-xpert.com/academy/home" target="_blank" rel="noreferrer" className="course-link">
+          <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer" className="course-link">
             Click here for more courses and details
           </a>
         </Button>
