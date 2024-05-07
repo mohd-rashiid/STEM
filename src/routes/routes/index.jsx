@@ -128,6 +128,8 @@ export default function Router() {
     }
   };
 
+  console.log("partner-registration", publicRoutes);
+
   return useRoutes([
     {
       path: '/',
