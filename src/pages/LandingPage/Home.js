@@ -238,7 +238,7 @@ export default function HomePage() {
                     </span>
                   </Stack>
                   <Box display="flex" justifyContent="center" textAlign="center">
-                    <Typography color="#d9cbcb" fontSize={21} textAlign="justify" lineHeight={1.3}>
+                    <Typography color="#d9cbcb" fontSize={19} textAlign="justify" lineHeight={1.3}>
                       {`
                      We specialize in providing training centered on 'STEM pedagogy', focusing on emerging technologies like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our programs cater to students from Grade 1 to 12 and graduates, also offering hands-on learning experiences for schools and colleges such as Robotics & AIoT Labs, Tinkering Labs, and Innovation Space.
                       `}

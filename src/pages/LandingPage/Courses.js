@@ -240,7 +240,7 @@ export default function CoursePage() {
                     <Grid item xs={5} md={5}>
                       <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
-                          Locate Our Offline Centres
+                         Locate our offline centres
                         </Button>
                       </Link>
                     </Grid>
@@ -363,7 +363,7 @@ export default function CoursePage() {
               onClick={handleClick}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Offline Center
+                Offline Centre
               {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
@@ -623,7 +623,7 @@ export default function CoursePage() {
         </Container>
       )}
       <Stack textAlign="center" justifyContent="center" alignItems="center">
-        <Button variant="outlined" style={{ width: 550, backgroundColor: '#f49935' }} size="small" className="buttons">
+        <Button variant="outlined" style={{ backgroundColor: '#f49935' }} size="small" className="buttons">
           <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer" className="course-link">
             Click here for more courses and details
           </Link>
