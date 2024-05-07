@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 
-import { Box, Grid, Stack, Container, Typography, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Stack,
+  Container,
+  Typography,
+  ToggleButton,
+  ToggleButtonGroup,
+} from '@mui/material';
 
 import CountryPage from 'src/sections/landingPage/segment/CountryPage';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
@@ -25,7 +33,10 @@ function PartnerWithUs() {
       { img: '/assets/imagesWeb/partner/partner2.png', title: 'STEM Facilitator Course' },
       { img: '/assets/imagesWeb/partner/partner4.png', title: 'STEM & Innovation Course' },
       { img: '/assets/imagesWeb/partner/partner3.png', title: ' DIY Kits' },
-      { img: '/assets/imagesWeb/partner/partner5.png', title: 'Emerging Technologies for College Students' },
+      {
+        img: '/assets/imagesWeb/partner/partner5.png',
+        title: 'Emerging Technologies for College Students',
+      },
       { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers' },
     ];
   // : [
@@ -46,8 +57,14 @@ function PartnerWithUs() {
     { img: '/assets/imagesWeb/partner/network.png', title: ' Established Brand & Huge Network' },
     { img: '/assets/imagesWeb/partner/model.png', title: 'Proven Business Model' },
     { img: '/assets/imagesWeb/partner/profit.png', title: 'Accelerated Growth Potential' },
-    { img: '/assets/imagesWeb/partner/support.png', title: 'Guidance & Support From Professionals' },
-    { img: '/assets/imagesWeb/partner/self.png', title: 'Government Initiatives to Skill Education' },
+    {
+      img: '/assets/imagesWeb/partner/support.png',
+      title: 'Guidance & Support From Professionals',
+    },
+    {
+      img: '/assets/imagesWeb/partner/self.png',
+      title: 'Government Initiatives to Skill Education',
+    },
   ];
   // : [
   //     { img: '/assets/images/Lab/python.png', title: 'Low Cost & High Return Business' },
@@ -64,39 +81,67 @@ function PartnerWithUs() {
     // eslint-disable-next-line no-nested-ternary
     alignment === 'affiliateMarketing'
       ? [
-          { img: '/assets/imagesWeb/partner/zero.png', title: 'User-friendly affiliate portal: easily track progress' },
+          {
+            img: '/assets/imagesWeb/partner/zero.png',
+            title: 'User-friendly affiliate portal: easily track progress',
+          },
           { img: '/assets/imagesWeb/partner/risk.png', title: 'Zero risk & no investment' },
           { img: '/assets/imagesWeb/partner/support.png', title: 'Training and marketing support' },
-          { img: '/assets/imagesWeb/partner/coll.png', title: 'Joint marketing campaigns and collaborations' },
+          {
+            img: '/assets/imagesWeb/partner/coll.png',
+            title: 'Joint marketing campaigns and collaborations',
+          },
           { img: '/assets/imagesWeb/partner/perfomance.png', title: 'Performance-based bonuses ' },
-          { img: '/assets/imagesWeb/partner/brand.png', title: 'Cutting-edge technology products and services' },
+          {
+            img: '/assets/imagesWeb/partner/brand.png',
+            title: 'Cutting-edge technology products and services',
+          },
         ]
       : alignment === 'learningCenter'
-      ? [
-          { img: '/assets/imagesWeb/partner/money.png', title: 'Low investment high return' },
-          { img: '/assets/imagesWeb/partner/price.png', title: 'Best margins in the market' },
-          { img: '/assets/imagesWeb/partner/data.png', title: 'Get full access to Learning Management System ' },
-          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and operational guidance' },
-          {
-            img: '/assets/imagesWeb/partner/diy.png',
-            title: 'Get access to technical and training resources, video-recorded sessions and DIY Kits ',
-          },
-          { img: '/assets/imagesWeb/partner/megaphone.png', title: 'Marketing and advertising resources' },
-        ]
-      : [
-          { img: '/assets/imagesWeb/partner/rights.png', title: 'Exclusive territorial rights' },
-          { img: '/assets/imagesWeb/partner/training.png', title: 'Training and operational guidance' },
-          { img: '/assets/imagesWeb/partner/model.png', title: 'Implement a proven business model' },
-          { img: '/assets/imagesWeb/partner/partnerGraph.png', title: 'Low capital investment & strategic advantage' },
-          {
-            img: '/assets/imagesWeb/partner/affiliates.png',
-            title: 'Guidance to affiliate marketers and learning center to boost your business ',
-          },
-          {
-            img: '/assets/imagesWeb/partner/edu.png',
-            title: 'Cutting edge products in STEM education with huge business potential',
-          },
-        ];
+        ? [
+            { img: '/assets/imagesWeb/partner/money.png', title: 'Low investment high return' },
+            { img: '/assets/imagesWeb/partner/price.png', title: 'Best margins in the market' },
+            {
+              img: '/assets/imagesWeb/partner/data.png',
+              title: 'Get full access to Learning Management System ',
+            },
+            {
+              img: '/assets/imagesWeb/partner/training.png',
+              title: 'Training and operational guidance',
+            },
+            {
+              img: '/assets/imagesWeb/partner/diy.png',
+              title:
+                'Get access to technical and training resources, video-recorded sessions and DIY Kits ',
+            },
+            {
+              img: '/assets/imagesWeb/partner/megaphone.png',
+              title: 'Marketing and advertising resources',
+            },
+          ]
+        : [
+            { img: '/assets/imagesWeb/partner/rights.png', title: 'Exclusive territorial rights' },
+            {
+              img: '/assets/imagesWeb/partner/training.png',
+              title: 'Training and operational guidance',
+            },
+            {
+              img: '/assets/imagesWeb/partner/model.png',
+              title: 'Implement a proven business model',
+            },
+            {
+              img: '/assets/imagesWeb/partner/partnerGraph.png',
+              title: 'Low capital investment & strategic advantage',
+            },
+            {
+              img: '/assets/imagesWeb/partner/affiliates.png',
+              title: 'Guidance to affiliate marketers and learning center to boost your business ',
+            },
+            {
+              img: '/assets/imagesWeb/partner/edu.png',
+              title: 'Cutting edge products in STEM education with huge business potential',
+            },
+          ];
 
   return (
     <div>
@@ -115,22 +160,29 @@ function PartnerWithUs() {
             className="content-box"
             sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
-              <Typography sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}>
+            <Box
+              sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}
+            >
+              <Typography
+                sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}
+              >
                 Join Hands With Us !
               </Typography>
               <Typography className="course-subtitle-mobile" py={1}>
-                Are you enthusiastic about advancing STEM education and motivating children to explore careers in STEM?{' '}
-                Do you envision establishing your own enterprise to enhance your earnings?
+                Are you enthusiastic about advancing STEM education and motivating children to
+                explore careers in STEM? Do you envision establishing your own enterprise to enhance
+                your earnings?
               </Typography>
               <Typography className="course-subtitle-mobile" py={1}>
-                Embrace the opportunity to join our partner program and contribute to the Robotics and Artificial Intelligence revolution. Revel in the gratification of owning a business that
-                positively impacts the lives of children while generating substantial income! The STEM-Xpert Partner
-                Program provides a Risk-free and Investment-free avenue for anyone
-                aspiring to venture into the Robotics and AI Education sector.
+                Embrace the opportunity to join our partner program and contribute to the Robotics
+                and Artificial Intelligence revolution. Revel in the gratification of owning a
+                business that positively impacts the lives of children while generating substantial
+                income! The STEM-Xpert Partner Program provides a Risk-free and Investment-free
+                avenue for anyone aspiring to venture into the Robotics and AI Education sector.
               </Typography>
               <Typography className="course-subtitle-mobile" py={1}>
-                Collaborate with STEM-Xpert to foster the next generation of innovators and brilliant thinkers!
+                Collaborate with STEM-Xpert to foster the next generation of innovators and
+                brilliant thinkers!
               </Typography>
             </Box>
           </Grid>
@@ -146,7 +198,12 @@ function PartnerWithUs() {
               <img
                 src="/assets/imagesWeb/partner/share.png"
                 alt="mainimg"
-                style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scaleX(-1)' }}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  transform: 'scaleX(-1)',
+                }}
               />
             </Box>
           </Grid>
@@ -154,7 +211,12 @@ function PartnerWithUs() {
       </Stack>
       <Container>
         <Grid container spacing={1} paddingY={5}>
-          <Grid item xs={12} md={6} className={isMobile ? 'curriculum-image-mobile' : 'curriculum-image'}>
+          <Grid
+            item
+            xs={12}
+            md={6}
+            className={isMobile ? 'curriculum-image-mobile' : 'curriculum-image'}
+          >
             <Stack className={isMobile === true ? 'curriculum-image-mobile' : 'curriculum-image'}>
               <img
                 src="/assets/imagesWeb/Lab/main-image.png"
@@ -249,7 +311,13 @@ function PartnerWithUs() {
         </Grid>
       ) : (
         <>
-          <Grid sx={{ display: isMobile ? 'flex' : 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Grid
+            sx={{
+              display: isMobile ? 'flex' : 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             {partnerDatas.slice(0, 4).map((item, index) => (
               <Stack key={index} className="franchisee-partner-boxes" mx={2} my={3}>
                 <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
@@ -266,7 +334,13 @@ function PartnerWithUs() {
               </Stack>
             ))}
           </Grid>
-          <Grid sx={{ display: isMobile ? 'flex' : 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Grid
+            sx={{
+              display: isMobile ? 'flex' : 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             {partnerDatas.slice(4, 8).map((item, index) => (
               <Stack key={index} className="franchisee-partner-boxes" mx={2} my={3}>
                 <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
@@ -304,17 +378,23 @@ function PartnerWithUs() {
             borderRadius: 45,
             width: 'auto',
           }}
-          className='btn-group'
+          className="btn-group"
         >
-          <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
+          <ToggleButtonGroup
+            value={alignment}
+            exclusive
+            // onChange={handleChange}
+            aria-label="Platform"
+          >
             <ToggleButton
               id="affiliateMarketing"
               value="affiliateMarketing"
+              onChange={handleChange}
               className={`lab-switch-button ${alignment === 'affiliateMarketing' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 10 : 14 }}
             >
               {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
-                Affiliate Marketing
+              Affiliate Marketing
               {/* </a> */}
             </ToggleButton>
             {/* <Link to={'#'}> */}
@@ -323,10 +403,11 @@ function PartnerWithUs() {
               style={{ borderRadius: 25, marginLeft: 5 }}
               value="learningCenter"
               sx={{ fontSize: isMobile ? 10 : 14 }}
+              onChange={handleChange}
               className={`lab-switch-button ${alignment === 'learningCenter' ? 'active' : ''}`}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Learning Center
+              Learning Center
               {/* </Link> */}
             </ToggleButton>
             <ToggleButton
@@ -334,10 +415,11 @@ function PartnerWithUs() {
               style={{ borderRadius: 25, marginLeft: 5 }}
               value="countryPartner"
               sx={{ fontSize: isMobile ? 10 : 14 }}
+              onChange={handleChange}
               className={`lab-switch-button ${alignment === 'countryPartner' ? 'active' : ''}`}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Partner
+              Partner
               {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
@@ -349,40 +431,45 @@ function PartnerWithUs() {
       {alignment === 'learningCenter' && <LearningPage featuresBoxes={featuresBoxes} />}
       {alignment === 'countryPartner' && <CountryPage featuresBoxes={featuresBoxes} />}
       <Box
-          flexDirection={isMobile ? 'column' : 'row'}
-          alignItems="center"
-          sx={{ display: 'flex', justifyContent: 'center' }}
-          py={5}
-        >
-          <Box px={isMobile && 1}>
-            <img
-              src="/assets/imagesWeb/franchisee/man.jpeg"
-              alt=""
-              style={{ objectFit: 'contain', height: isMobile ? 'auto' : '350px', width: '100%', borderRadius: 10 }}
-            />
-          </Box>
-          <Box width={isMobile ? '100%' : '50%'} px={isMobile ? 2 : 3} pt={isMobile && 1}>
-            <Stack py={1}>
-              <Typography sx={{ color: '#d9cbcb', fontSize: 18 }}>Mohammed Shihab P S </Typography>
-              <Typography sx={{ color: '#d9cbcb', fontSize: 14 }} py={0}>
-                {' '}
-                Director, Global Sales
-              </Typography>
-            </Stack>
-            <Typography sx={{ color: '#d9cbcb', fontSize: 16 }} py={1}>
-              {`Shihab, a Dubai-based Entrepreneur and seasoned Trainer, boasts a stellar 13-year career, globally
+        flexDirection={isMobile ? 'column' : 'row'}
+        alignItems="center"
+        sx={{ display: 'flex', justifyContent: 'center' }}
+        py={5}
+      >
+        <Box px={isMobile && 1}>
+          <img
+            src="/assets/imagesWeb/franchisee/man.jpeg"
+            alt=""
+            style={{
+              objectFit: 'contain',
+              height: isMobile ? 'auto' : '350px',
+              width: '100%',
+              borderRadius: 10,
+            }}
+          />
+        </Box>
+        <Box width={isMobile ? '100%' : '50%'} px={isMobile ? 2 : 3} pt={isMobile && 1}>
+          <Stack py={1}>
+            <Typography sx={{ color: '#d9cbcb', fontSize: 18 }}>Mohammed Shihab P S </Typography>
+            <Typography sx={{ color: '#d9cbcb', fontSize: 14 }} py={0}>
+              {' '}
+              Director, Global Sales
+            </Typography>
+          </Stack>
+          <Typography sx={{ color: '#d9cbcb', fontSize: 16 }} py={1}>
+            {`Shihab, a Dubai-based Entrepreneur and seasoned Trainer, boasts a stellar 13-year career, globally
               acknowledged as an employability expert. He shaped the UAE's market for seven years, holding 70+
               certifications, including NLP Master Practitioner and Emotional Intelligence Coach, blending business
               acumen with IT and psychology expertise.`}
-            </Typography>
-            <Typography sx={{ color: '#d9cbcb' }}>
-              Founder and Managing Director of Skill Nest Training and Coaching Pvt Ltd, Mohammed Shihab seamlessly
-              integrates education and business. Known for dynamic programs, he is a certified leader and behavioral
-              trainer who leaves a lasting impact. Embrace Shihab, the STEM-Xpert, for a transformative journey in
-              education and business coaching.
-            </Typography>
-          </Box>
+          </Typography>
+          <Typography sx={{ color: '#d9cbcb' }}>
+            Founder and Managing Director of Skill Nest Training and Coaching Pvt Ltd, Mohammed
+            Shihab seamlessly integrates education and business. Known for dynamic programs, he is a
+            certified leader and behavioral trainer who leaves a lasting impact. Embrace Shihab, the
+            STEM-Xpert, for a transformative journey in education and business coaching.
+          </Typography>
         </Box>
+      </Box>
     </div>
   );
 }
