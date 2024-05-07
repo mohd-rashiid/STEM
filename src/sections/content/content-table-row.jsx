@@ -1,4 +1,6 @@
 import PropTypes from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -25,6 +27,7 @@ import { deleteContent, updateContentDetails } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Label from 'src/components/label/label';
+import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -117,7 +120,12 @@ export default function ContentTableRow({
 
           <TableCell>{title}</TableCell>
 
-          <TableCell width="50%">{description}</TableCell>
+          <TableCell width="50%">
+            <TextMaxLine variant="caption" line={3}>
+              {/* {description} */}
+              {parse(description)}
+            </TextMaxLine>
+          </TableCell>
 
           <TableCell>
             <Label color={is_free ? 'success' : 'error'}>{is_free ? 'Free' : 'Paid'}</Label>
@@ -132,7 +140,12 @@ export default function ContentTableRow({
               <Box>
                 {pdf_url?.length > 0 && (
                   <Tooltip title="PDF available, view pdf">
-                    <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+                    <a
+                      href={pdf_url?.[0]?.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      download={pdf_url?.[0]?.url}
+                    >
                       <TextSnippetRoundedIcon
                         sx={{ mr: 1.5, cursor: 'pointer' }}
                         fontSize="medium"

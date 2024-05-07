@@ -530,7 +530,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label="State"
+                      label="State/Emirates/Province"
                       required
                       // name="head_partner_type"
                       onChange={(e) => setSearchStateText(e.target.value)}

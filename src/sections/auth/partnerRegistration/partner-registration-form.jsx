@@ -353,7 +353,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="State"
+                    label="State/Emirates/Province"
                     required
                     name="address.state"
                     onChange={handleTextFieldChangeState}

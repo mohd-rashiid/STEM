@@ -418,7 +418,7 @@ export default function UpdateSchoolDialog({ open, setOpen }) {
               <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                 <TextField
                   name="address.state"
-                  label="State"
+                  label="State/Emirates/Province"
                   {...register('address.state', {
                     required: {
                       value: false,

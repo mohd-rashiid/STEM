@@ -344,7 +344,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="State"
+                  label="State/Emirates/Province"
                   required
                   onChange={handleTextFieldChangeState}
                   inputProps={{

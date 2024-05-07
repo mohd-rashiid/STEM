@@ -779,7 +779,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="State"
+                  label="State/Emirates/Province"
                   // name="head_partner_type"
                   onChange={(e) => setSearchStateText(e.target.value)}
                   inputProps={{

@@ -16,8 +16,8 @@ import { Stack, Dialog, Button, Switch, Typography, DialogTitle, DialogContent }
 
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
+import FormProvider, { RHFEditor, RHFTextField } from 'src/components/hook-form';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -228,14 +228,16 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       </Stack>
 
       <Stack spacing={1.5}>
-        <RHFTextField
+        {/* <RHFTextField
           name="description"
           type="text"
           placeholder="Description"
           label="Description"
           multiline
           rows={4}
-        />
+        /> */}
+        <Typography variant="subtitle2">Description</Typography>
+        <RHFEditor simple name="description" />
       </Stack>
       <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
         <RHFTextField

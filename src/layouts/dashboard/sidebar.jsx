@@ -267,6 +267,27 @@ export function useNavData() {
                   ],
                 },
               ];
+              case 'sub_head':
+              return [
+                ...partnerSideBarData,
+                {
+                  subheader: 'Extra',
+                  isCountryHead: true,
+                  items: [
+                    { title: 'Partners', path: paths.dashboard.partner, icon: <HandshakeIcon /> },
+                    // {
+                    //   title: 'Partner Type',
+                    //   path: paths.dashboard.partner_type,
+                    //   icon: <PeopleIcon />,
+                    // },
+                    // {
+                    //   title: 'Partner Income',
+                    //   path: paths.dashboard.partner_commission,
+                    //   icon: <ChecklistRtlIcon />,
+                    // },
+                  ],
+                },
+              ];
 
             // case 'sub_head':
             //   return [

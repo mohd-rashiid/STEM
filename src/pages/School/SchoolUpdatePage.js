@@ -705,7 +705,7 @@ export default function SchoolDetailsPage() {
                 <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                   <TextField
                     name="state"
-                    label="State"
+                    label="State/Emirates/Province"
                     {...register('state', {
                       required: {
                         value: false,

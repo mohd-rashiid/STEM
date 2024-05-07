@@ -451,7 +451,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="State"
+                    label="State/Emirates/Province"
                     required
                     name="state"
                     onChange={(e) => setSearchValueSate(e.target.value)}
