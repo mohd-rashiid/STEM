@@ -1,7 +1,9 @@
 import React from 'react';
 import styled from '@emotion/styled';
 
-import { Box, Grid, Stack, Button, Container, Typography } from '@mui/material';
+import { Box, Grid, Link, Stack, Button, Container, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { frontEndUrl } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -108,7 +110,7 @@ export function AptitudeTest() {
                   <br /> Mathematics) opportunities.
                 </Typography>
                 <Stack marginTop={3}>
-                  <a href={`${frontEndUrl}/academy-registration?isExam`} target="_blank" rel="noreferrer">
+                  <Link href={`${paths.public.academy_regstration}?isExam`} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       className="px-1"
@@ -124,7 +126,7 @@ export function AptitudeTest() {
                     >
                       Take STEM Aptitude Test Now
                     </Button>
-                  </a>
+                  </Link>
                 </Stack>
               </Box>
             </Grid>
