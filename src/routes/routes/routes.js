@@ -304,7 +304,7 @@ const publicRoutes = [
     ),
   },
   {
-    path: 'partner-registration',
+    path: 'partner/registration',
     element: (
       <RegisterLayout
         name="Partner"

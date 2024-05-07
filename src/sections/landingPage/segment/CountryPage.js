@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Box, Card, Grid, Stack, Button, Container, Typography, CardContent } from '@mui/material';
+import { Box, Card, Grid, Link, Stack, Button, Container, Typography, CardContent } from '@mui/material';
 
-import { frontEndUrl } from 'src/server/api/http';
+import { paths } from 'src/routes/routes/paths';
 
 import { useDevice } from '../hooks/useResponsive';
 
@@ -99,7 +99,7 @@ function CountryPage({ featuresBoxes }) {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                  <a href={`${frontEndUrl}/partner-registration`} target="_blank" rel="noreferrer">
+                  <Link href={`${paths.public.partner_regstration}`} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="medium"
@@ -108,7 +108,7 @@ function CountryPage({ featuresBoxes }) {
                     >
                       Become Partner
                     </Button>
-                  </a>
+                  </Link>
                 </Stack>
               </Grid>
             </Grid>

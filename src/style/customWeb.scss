@@ -2417,6 +2417,11 @@ button {
   animation: rollDown3 8s forwards infinite;
   margin-top: 24px;
 }
+.text-box div:nth-child(4) {
+  animation: rollDown4 8s forwards infinite;
+  margin-top: 24px;
+}
+
 .text-box-mobile div:nth-child(1) {
   animation: rollDown 8s forwards infinite;
   margin-top: 24px;
@@ -2437,17 +2442,17 @@ button {
     top: -200px;
     transform: rotateX(-90deg);
   }
-  11% {
+  8% {
     top: -74px;
     transform: rotateX(0deg);
     opacity: 1;
   }
-  22% {
+  16% {
     top: -74px;
     transform: rotateX(0deg);
     opacity: 1;
   }
-  33% {
+  24% {
     top: 50px;
     transform: rotateX(30deg);
     opacity: 0;
@@ -2455,21 +2460,21 @@ button {
 }
 
 @keyframes rollDown2 {
-  33% {
+  24% {
     top: -200px;
     transform: rotateX(-90deg);
   }
-  44% {
+  32% {
     top: -74px;
     transform: rotateX(0deg);
     opacity: 1;
   }
-  55% {
+  40% {
     top: -74px;
     transform: rotateX(0deg);
     opacity: 1;
   }
-  66% {
+  48% {
     top: 50px;
     transform: rotateX(30deg);
     opacity: 0;
@@ -2477,11 +2482,33 @@ button {
 }
 
 @keyframes rollDown3 {
-  66% {
+  48% {
     top: -200px;
     transform: rotateX(-90deg);
   }
-  77% {
+  56% {
+    top: -74px;
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  64% {
+    top: -74px;
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  72% {
+    top: 50px;
+    transform: rotateX(30deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rollDown4 {
+  72% {
+    top: -200px;
+    transform: rotateX(-90deg);
+  }
+  80% {
     top: -74px;
     transform: rotateX(0deg);
     opacity: 1;
@@ -2491,7 +2518,7 @@ button {
     transform: rotateX(0deg);
     opacity: 1;
   }
-  99% {
+  96% {
     top: 50px;
     transform: rotateX(30deg);
     opacity: 0;
