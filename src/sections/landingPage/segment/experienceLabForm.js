@@ -1,8 +1,8 @@
 import React from 'react';
 
-import { Box, Card, Grid, Stack, Button, Typography, CardContent } from '@mui/material';
+import { Box, Card, Grid, Link, Stack, Button, Typography, CardContent } from '@mui/material';
 
-import { frontEndUrl } from 'src/server/api/http';
+import { paths } from 'src/routes/routes/paths';
 
 import { useDevice } from '../hooks/useResponsive';
 
@@ -65,7 +65,7 @@ function Form() {
                   </Stack>
                   {/* Submit Button */}
                   <Stack display="flex" sx={{ pt: 3 }}>
-                    <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
+                    <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="large"
@@ -74,7 +74,7 @@ function Form() {
                       >
                         Experience Lab for free
                       </Button>
-                    </a>
+                    </Link>
                   </Stack>
                 </Grid>
               </Grid>
@@ -148,7 +148,7 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <a href={`${frontEndUrl}/school-login`} target="_blank" rel="noreferrer">
+                  <Link href={`${paths.public.school_login}`} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="medium"
@@ -157,7 +157,7 @@ function Form() {
                     >
                       Experience Lab for free
                     </Button>
-                  </a>
+                  </Link>
                 </Stack>
               </Grid>
             </Grid>

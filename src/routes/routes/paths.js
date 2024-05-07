@@ -15,7 +15,7 @@ export const paths = {
     partner_login: '/partner-login',
     school_login: '/school-login',
     academy_login: '/academy-login',
-    partner_regstration:'/partner-registration',
+    partner_regstration:'/partner/registration',
     school_regstration:'/school-registration',
     academy_regstration:'/academy-registration',
     home: '/home',

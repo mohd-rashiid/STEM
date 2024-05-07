@@ -1,9 +1,10 @@
 import React from 'react';
 
 import { styled } from '@mui/material/styles';
-import { Box, Grid, Card, Stack, Button, Container, Typography } from '@mui/material';
+import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mui/material';
 
-import { frontEndUrl } from 'src/server/api/http';
+import { paths } from 'src/routes/routes/paths';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
@@ -368,7 +369,7 @@ export default function CollagePage() {
                   // }}
                 >
                   <Stack ml={!isMobile && 15}>
-                    <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
+                    <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -387,10 +388,10 @@ export default function CollagePage() {
                       >
                         Enroll Now
                       </Button>
-                    </a>
+                    </Link>
                   </Stack>
                   <Stack sx={{ marginLeft: isMobile === true ? 2 : 2 }}>
-                    <a href={`${frontEndUrl}academy/home`} target="_blank" rel="noreferrer">
+                    <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
                       <Button
                         // variant="contained"
                         className=""
@@ -410,7 +411,7 @@ export default function CollagePage() {
                       >
                         Free Class
                       </Button>
-                    </a>
+                    </Link>
                   </Stack>
                 </Grid>
               </Grid>
@@ -592,7 +593,7 @@ export default function CollagePage() {
               <Grid container spacing={2} className="">
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'start' }}>
                   <Stack>
-                    <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
+                    <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -610,10 +611,10 @@ export default function CollagePage() {
                       >
                         Enroll Now
                       </Button>
-                    </a>
+                    </Link>
                   </Stack>
                   <Stack sx={{ marginLeft: isMobile ? 2 : 2 }}>
-                    <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer">
+                    <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
                       <Button
                         // variant="contained"
                         className=""
@@ -632,7 +633,7 @@ export default function CollagePage() {
                       >
                         Free Class
                       </Button>
-                    </a>
+                    </Link>
                   </Stack>
                 </Grid>
 
