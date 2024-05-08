@@ -149,7 +149,7 @@ export default function LabPage() {
 
   return (
     <>
-      <MetaHelmet title="Steam & Tinkering-lab" />
+      <MetaHelmet title="Stem & Tinkering-lab" />
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (
@@ -213,7 +213,7 @@ export default function LabPage() {
                       rel="noreferrer"
                     >
                       <Button size="medium" variant="outlined" sx={{ color: 'white' }}>
-                        Register As School
+                        Register As a School
                       </Button>
                     </a>
                   </Stack>
@@ -254,7 +254,7 @@ export default function LabPage() {
                 justifyContent: 'center',
               }}
             >
-              <Box paddingLeft={25}>
+              <Box paddingLeft={13}>
                 <Typography className="stem-exp-course-head">
                   Say Hello to &nbsp;
                   <span className="lab-main-container-texts">STEM & Tinkering Lab</span>
@@ -293,7 +293,7 @@ export default function LabPage() {
                     rel="noreferrer"
                   >
                     <Stack ml={2}>
-                      <Button className="lab-main-button2">Register As School</Button>
+                      <Button className="lab-main-button2">Register As a School</Button>
                     </Stack>
                   </a>
                 </Grid>
@@ -348,13 +348,14 @@ export default function LabPage() {
           <ToggleButtonGroup
             value={alignment}
             exclusive
-            onChange={handleChange}
+            // onChange={handleChange}
             aria-label="Platform"
           >
             <ToggleButton
               style={{ borderRadius: 25, marginLeft: 5 }}
               value="thinkering"
               sx={{ fontSize: isMobile ? 12 : 14 }}
+              onClick={handleChange}
               className={`lab-switch-button ${alignment === 'thinkering' ? 'active' : ''}`}
             >
               Tinkering Centre
@@ -362,6 +363,7 @@ export default function LabPage() {
             <ToggleButton
               value="innovation"
               sx={{ fontSize: isMobile ? 12 : 14 }}
+              onClick={handleChange}
               className={`lab-switch-button ${alignment === 'innovation' ? 'active' : ''}`}
             >
               Innovation Space
@@ -370,6 +372,7 @@ export default function LabPage() {
               style={{ borderRadius: 25, marginLeft: 5 }}
               value="robotics"
               sx={{ fontSize: isMobile ? 12 : 14 }}
+              onClick={handleChange}
               className={`lab-switch-button ${alignment === 'robotics' ? 'active' : ''}`}
             >
               Robotics & AIoT Lab
@@ -675,7 +678,7 @@ export default function LabPage() {
                       }}
                     >
                       <Typography className="lab-box-content-header-mobile">
-                        Thinkering Centre
+                        Tinkering Centre
                       </Typography>
                       <Typography className="lab-box-content-subtitle-mobile">
                         The Tinkering Center provides a level-wise STEM training platform for the
@@ -736,7 +739,7 @@ export default function LabPage() {
                       padding: 5,
                     }}
                   >
-                    <Typography className="lab-box-content-header">Thinkering Centre</Typography>
+                    <Typography className="lab-box-content-header">Tinkering Centre</Typography>
                     <Typography className="lab-box-content-subtitle">
                       The Tinkering Center provides a level-wise STEM training platform for the 1-5
                       and 6-12 categories in various subjects like Coding, Robotics, AI, IoT, 3D

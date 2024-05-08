@@ -15,7 +15,7 @@ export const paths = {
     partner_login: '/partner-login',
     school_login: '/school-login',
     academy_login: '/academy-login',
-    partner_regstration:'/partner-registration',
+    partner_regstration:'/partner/registration',
     school_regstration:'/school-registration',
     academy_regstration:'/academy-registration',
     home: '/home',
@@ -24,18 +24,17 @@ export const paths = {
   },
   // AUTH
   auth: {
-    login: `${ROOTS.AUTH}/login/admin`,
-    login_partner: `${ROOTS.AUTH}/login/partner`,
-    login_school: `${ROOTS.AUTH}/login/school`,
-    login_academy: `${ROOTS.AUTH}/login/academy`,
-
-    register: `${ROOTS.AUTH}/register`,
+    // login: `${ROOTS.AUTH}/login/admin`,
+    // login_partner: `${ROOTS.AUTH}/login/partner`,
+    // login_school: `${ROOTS.AUTH}/login/school`,
+    // login_academy: `${ROOTS.AUTH}/login/academy`,
+    // register: `${ROOTS.AUTH}/register`,
 
     logout: `${ROOTS.AUTH}/logout`,
 
-    partner_registration: `${ROOTS.AUTH}/partner-registration`,
-    school_registration: `${ROOTS.AUTH}/school-registration`,
-    academy_registration: `${ROOTS.AUTH}/academy-registration`,
+    // partner_registration: `${ROOTS.AUTH}/partner-registration`,
+    // school_registration: `${ROOTS.AUTH}/school-registration`,
+    // academy_registration: `${ROOTS.AUTH}/academy-registration`,
 
     create_password: (type, token) => `${ROOTS.AUTH}/create-password/:${type}/:${token}`,
     forgot_password_email: (type, token) => `${ROOTS.AUTH}/password/reset/:${type}/:${token}`,

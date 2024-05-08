@@ -74,9 +74,9 @@ export default function HomePage() {
       link: '/robotics-atl-tinkering-lab',
 
       description:
-        'STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding,Robotics , AI , IoT. Our structured Curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools  ',
+        'STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding,Robotics , AI , IoT. Our structured curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools.  ',
       FeaturesLists: [
-        'Align with National Education Policy.',
+        'Align with National Education Policy',
         'Integrated curriculum for skill development',
         'learning management System',
       ],
@@ -98,8 +98,8 @@ export default function HomePage() {
       FeaturesLists: [
         'Expert Instruction',
         'Collaborative Learning',
-        'Hands-On Activities:',
-        'Access to Resources:',
+        'Hands-On Activities',
+        'Access to Resources',
       ],
       BenefitLists: [
         ' Inspire Future Innovators',
@@ -110,7 +110,7 @@ export default function HomePage() {
     },
     {
       img: '/assets/imagesWeb/Home/vr-headset.png',
-      heading: 'Emerging Technologies for Future Engineers',
+      heading: 'Emerging Technologies for Colleges',
       subHead: 'For Science , Diploma and Engineering Colleges',
       link: '/college-robotics-ai',
       description: `This course enhances the Engineering and Science skills for College Students,
@@ -118,9 +118,9 @@ export default function HomePage() {
       Coding, 3D Design, and Electronics.`,
       FeaturesLists: [
         'Career Enhancement',
-        'Advanced College Lab.',
+        'Advanced College Lab',
         ' Cross-Disciplinary Learning',
-        'Hands-On Learning:',
+        'Hands-On Learning',
       ],
       BenefitLists: [
         'Career Advancement',
@@ -238,7 +238,7 @@ export default function HomePage() {
                     </span>
                   </Stack>
                   <Box display="flex" justifyContent="center" textAlign="center">
-                    <Typography color="#d9cbcb" fontSize={21} textAlign="justify" lineHeight={1.3}>
+                    <Typography color="#d9cbcb" fontSize={19} textAlign="justify" lineHeight={1.3}>
                       {`
                      We specialize in providing training centered on 'STEM pedagogy', focusing on emerging technologies like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our programs cater to students from Grade 1 to 12 and graduates, also offering hands-on learning experiences for schools and colleges such as Robotics & AIoT Labs, Tinkering Labs, and Innovation Space.
                       `}

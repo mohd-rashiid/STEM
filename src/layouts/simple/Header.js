@@ -1,9 +1,9 @@
 import * as React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import AppBar from '@mui/material/AppBar';
-import Button from '@mui/material/Button';
+// import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import Container from '@mui/material/Container';
 import ListIcon from '@mui/icons-material/List';
@@ -26,7 +26,7 @@ import Logo from './logo/Logo';
 
 function Header() {
   const { isMobile } = useDevice();
-  const location = useLocation();
+  // const location = useLocation();
 
   // const [setAnchorElNav] = React.useState(null);
 
@@ -146,7 +146,7 @@ function Header() {
                 </Box>
               ) : (
                 <Stack>
-                  {location?.pathname === '/robotics-ai-course' ? (
+                  {/* {location?.pathname === '/robotics-ai-course' ? (
                     <Stack className="header-links">
                       {pages?.map((page, key) => (
                         <Button
@@ -154,14 +154,14 @@ function Header() {
                           key={key}
                           component={Link}
                           to={page?.link}
-                          // onClick={handleCloseNavMenu}
+                          onClick={handleCloseNavMenu}
                           sx={{ my: 2, color: '#fff', mx: 1, fontFamily: '' }}
                         >
                           {page?.item}
                         </Button>
                       ))}
                     </Stack>
-                  ) : (
+                  ) : ( */}
                     <Stack className="header-links">
                       {pages?.map((page, key) => (
                         // <Button
@@ -187,7 +187,7 @@ function Header() {
                         </a>
                       ))}
                     </Stack>
-                  )}
+                  {/* )} */}
                 </Stack>
               )}
             </Stack>

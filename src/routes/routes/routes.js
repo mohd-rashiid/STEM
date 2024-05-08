@@ -304,13 +304,13 @@ const publicRoutes = [
     ),
   },
   {
-    path: 'partner-registration',
+    path: 'partner/registration',
     element: (
       <RegisterLayout
         name="Partner"
         image={PartnerBg}
         text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-        route={paths.auth.login_partner}
+        route={paths.public.partner_login}
       >
         <PartnerRegistration />
       </RegisterLayout>
@@ -323,7 +323,7 @@ const publicRoutes = [
         name="School"
         image={SchoolBg}
         text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
-        route={paths.auth.login_school}
+        route={paths.public.school_login}
       >
         <SchoolRegistration />
       </RegisterLayout>
@@ -332,7 +332,7 @@ const publicRoutes = [
   {
     path: 'academy-registration',
     element: (
-      <AuthClassicLayoutFull route={paths.auth.academy_registration}>
+      <AuthClassicLayoutFull route={paths.public.academy_regstration}>
         <AcademyRegisterPage />
       </AuthClassicLayoutFull>
     ),
@@ -363,56 +363,56 @@ const authRoutes = [
     ),
 
     children: [
-      {
-        path: 'login',
-        element: <Outlet />,
-        children: [
-          {
-            path: 'admin',
-            element: (
-              <AuthLayout
-                image={LoginAdmin}
-                title="Authenticate as an administrator"
-                userRole="admin"
-              >
-                <LoginAdminPage role={AuthRoles.admin} />
-              </AuthLayout>
-            ),
-          },
-          {
-            path: 'partner',
-            element: (
-              <AuthLayout
-                image={LoginPartner}
-                title="Authenticate as an partner"
-                userRole="partner"
-              >
-                <LoginAdminPage role={AuthRoles.partner} />
-              </AuthLayout>
-            ),
-          },
-          {
-            path: 'school',
-            element: (
-              <AuthLayout
-                image={LoginSchool}
-                title="Authenticate as an school admin"
-                userRole="school"
-              >
-                <LoginAdminPage role={AuthRoles.school} />
-              </AuthLayout>
-            ),
-          },
-          {
-            path: 'academy',
-            element: (
-              <AuthClassicLayoutFull>
-                <LoginAdminPage role={AuthRoles.academy} />
-              </AuthClassicLayoutFull>
-            ),
-          },
-        ],
-      },
+      // {
+      //   path: 'login',
+      //   element: <Outlet />,
+      //   children: [
+      //     {
+      //       path: 'admin',
+      //       element: (
+      //         <AuthLayout
+      //           image={LoginAdmin}
+      //           title="Authenticate as an administrator"
+      //           userRole="admin"
+      //         >
+      //           <LoginAdminPage role={AuthRoles.admin} />
+      //         </AuthLayout>
+      //       ),
+      //     },
+      //     {
+      //       path: 'partner',
+      //       element: (
+      //         <AuthLayout
+      //           image={LoginPartner}
+      //           title="Authenticate as an partner"
+      //           userRole="partner"
+      //         >
+      //           <LoginAdminPage role={AuthRoles.partner} />
+      //         </AuthLayout>
+      //       ),
+      //     },
+      //     {
+      //       path: 'school',
+      //       element: (
+      //         <AuthLayout
+      //           image={LoginSchool}
+      //           title="Authenticate as an school admin"
+      //           userRole="school"
+      //         >
+      //           <LoginAdminPage role={AuthRoles.school} />
+      //         </AuthLayout>
+      //       ),
+      //     },
+      //     {
+      //       path: 'academy',
+      //       element: (
+      //         <AuthClassicLayoutFull>
+      //           <LoginAdminPage role={AuthRoles.academy} />
+      //         </AuthClassicLayoutFull>
+      //       ),
+      //     },
+      //   ],
+      // },
 
       // {
       //   path: 'select-user-role',
@@ -464,40 +464,40 @@ const authRoutes = [
           </AuthModernCompactLayout>
         ),
       },
-      {
-        path: 'partner-registration',
-        element: (
-          <RegisterLayout
-            name="Partner"
-            image={PartnerBg}
-            text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-            route={paths.public.partner_regstration}
-          >
-            <PartnerRegistration />
-          </RegisterLayout>
-        ),
-      },
-      {
-        path: 'school-registration',
-        element: (
-          <RegisterLayout
-            name="School"
-            image={SchoolBg}
-            text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
-            route={paths.auth.login_school}
-          >
-            <SchoolRegistration />
-          </RegisterLayout>
-        ),
-      },
-      {
-        path: 'academy-registration',
-        element: (
-          <AuthClassicLayoutFull route={paths.auth.academy_registration}>
-            <AcademyRegisterPage />
-          </AuthClassicLayoutFull>
-        ),
-      },
+      // {
+      //   path: 'partner-registration',
+      //   element: (
+      //     <RegisterLayout
+      //       name="Partner"
+      //       image={PartnerBg}
+      //       text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+      //       route={paths.public.partner_regstration}
+      //     >
+      //       <PartnerRegistration />
+      //     </RegisterLayout>
+      //   ),
+      // },
+      // {
+      //   path: 'school-registration',
+      //   element: (
+      //     <RegisterLayout
+      //       name="School"
+      //       image={SchoolBg}
+      //       text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
+      //       route={paths.auth.login_school}
+      //     >
+      //       <SchoolRegistration />
+      //     </RegisterLayout>
+      //   ),
+      // },
+      // {
+      //   path: 'academy-registration',
+      //   element: (
+      //     <AuthClassicLayoutFull route={paths.auth.academy_registration}>
+      //       <AcademyRegisterPage />
+      //     </AuthClassicLayoutFull>
+      //   ),
+      // },
       {
         path: 'create-password/:id',
         element: (

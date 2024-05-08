@@ -3,6 +3,7 @@ import React, { useRef, useState } from 'react';
 import {
   Box,
   Grid,
+  Link,
   Stack,
   styled,
   Button,
@@ -12,7 +13,8 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
-import { frontEndUrl } from 'src/server/api/http';
+import { paths } from 'src/routes/routes/paths';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -104,7 +106,7 @@ export default function CoursePage() {
     {
       heading: 'IoT',
       img: '/assets/imagesWeb/Courses/learner.png',
-      description: `It's evident that children today are going to grow up with IoT in their lives, so it only makes sense that they prepare themselves for the revolution early on our IoT course enhances their understanding of technology Introducing them to the Interconnectedness of devices and how data is exchanged, fostering digital literacy at a young age children understand the basics of let now, then a whole vista of opportunities open up for them as they make their college and career,choices. `,
+      description: `Children today will grow up with Internet of Things(IoT), so it's crucial they prepare early. Our course enhances their understanding, introducing device interconnectedness and data exchange, fostering digital literacy. Mastering these basics opens up countless opportunities for their future choices in higher education and career, paving the way for a tech-savvy generation. `,
       sessions: '20 Sessions',
       basic: ['Home Automation System', 'Smart Agriculture System', 'Weather Monitoring System'],
       advanced: [
@@ -160,27 +162,27 @@ export default function CoursePage() {
                   <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3} mt={2}>
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
-                        <a href={`${frontEndUrl}/academy/home`}>
+                        <Link href={`${paths.public.academy_landing}`}>
                           <Button className="course-main-button1-mobile">Locate Our Offline Centers</Button>
-                        </a>
+                        </Link>
                       </Grid>
                       <Grid item xs={4} md={4}>
-                        <a
-                          href="https://admin.stem-xpert.com/academy/home"
+                        <Link
+                          href={`${paths.public.academy_landing}`}
                           target="_blank"
                           rel="noreferrer"
                         >
                           <Button className="course-main-button2-mobile">Try Our Free Class</Button>
-                        </a>
+                        </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
-                        <a
-                          href="https://admin.stem-xpert.com/auth/academy-registration"
+                        <Link
+                          href={`${paths.public.academy_regstration}`}
                           target="_blank"
                           rel="noreferrer"
                         >
                           <Button className="course-main-button1-mobile">Register</Button>
-                        </a>
+                        </Link>
                       </Grid>
                     </Grid>
                   </Stack>
@@ -236,25 +238,25 @@ export default function CoursePage() {
                 <Stack alignItems="center" justifyContent="center" py={3}>
                   <Grid container spacing={1}>
                     <Grid item xs={5} md={5}>
-                      <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer">
+                      <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
-                          Locate Our Offline Centres
+                         Locate our offline centres
                         </Button>
-                      </a>
+                      </Link>
                     </Grid>
                     <Grid item xs={5} md={4}>
-                      <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer">
+                      <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button2" fullWidth>
                           Try Our Free Class
                         </Button>
-                      </a>
+                      </Link>
                     </Grid>
                     <Grid item xs={2} md={3}>
-                      <a href={`${frontEndUrl}/academy-registration`} target="_blank" rel="noreferrer">
+                      <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
                         <Button className="course-main-button1" fullWidth>
                           Register
                         </Button>
-                      </a>
+                      </Link>
                     </Grid>
 
                     {/* <Grid item xs={4} md={4}>
@@ -347,9 +349,9 @@ export default function CoursePage() {
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
-              <a href={`${frontEndUrl}/academy/home`} target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
+              <Link href={`${paths.public.academy_landing}`} target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
                 Online Course
-              </a>
+              </Link>
             </ToggleButton>
             {/* <Link to={'#'}> */}
             <ToggleButton
@@ -361,7 +363,7 @@ export default function CoursePage() {
               onClick={handleClick}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Offline Center
+                Offline Centre
               {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
@@ -621,10 +623,10 @@ export default function CoursePage() {
         </Container>
       )}
       <Stack textAlign="center" justifyContent="center" alignItems="center">
-        <Button variant="outlined" style={{ width: 550, backgroundColor: '#f49935' }} size="small" className="buttons">
-          <a href={`${frontEndUrl}/academy/home`} target="_blank" rel="noreferrer" className="course-link">
+        <Button variant="outlined" style={{ backgroundColor: '#f49935' }} size="small" className="buttons">
+          <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer" className="course-link">
             Click here for more courses and details
-          </a>
+          </Link>
         </Button>
       </Stack>
       <Stack ref={scrollTargetRef}>
