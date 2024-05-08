@@ -106,7 +106,7 @@ export default function CoursePage() {
     {
       heading: 'IoT',
       img: '/assets/imagesWeb/Courses/learner.png',
-      description: `It's evident that children today are going to grow up with IoT in their lives, so it only makes sense that they prepare themselves for the revolution early on our IoT course enhances their understanding of technology Introducing them to the Interconnectedness of devices and how data is exchanged, fostering digital literacy at a young age children understand the basics of let now, then a whole vista of opportunities open up for them as they make their college and career,choices. `,
+      description: `Children today will grow up with Internet of Things(IoT), so it's crucial they prepare early. Our course enhances their understanding, introducing device interconnectedness and data exchange, fostering digital literacy. Mastering these basics opens up countless opportunities for their future choices in higher education and career, paving the way for a tech-savvy generation. `,
       sessions: '20 Sessions',
       basic: ['Home Automation System', 'Smart Agriculture System', 'Weather Monitoring System'],
       advanced: [
