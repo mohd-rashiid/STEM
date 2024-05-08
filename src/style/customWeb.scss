@@ -1748,7 +1748,7 @@ button {
 }
 .RighrArrow {
   position: absolute;
-  right: -40px;
+  right: -22px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
@@ -2310,6 +2310,7 @@ button {
 .caption {
   // line-height: 100px;
   font-size: 50px;
+  font-weight: 600;
   color: #fff;
   position: relative;
   top: 50% !important;

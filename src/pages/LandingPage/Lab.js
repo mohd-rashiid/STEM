@@ -254,7 +254,7 @@ export default function LabPage() {
                 justifyContent: 'center',
               }}
             >
-              <Box paddingLeft={25}>
+              <Box paddingLeft={13}>
                 <Typography className="stem-exp-course-head">
                   Say Hello to &nbsp;
                   <span className="lab-main-container-texts">STEM & Tinkering Lab</span>

@@ -571,7 +571,7 @@ export default function CollagePage() {
             </Grid>
           )}
           <Container>
-            {!isMobile && (
+            {/* {!isMobile && (
               <Typography
                 className=""
                 sx={{
@@ -586,11 +586,12 @@ export default function CollagePage() {
               >
                 Curriculum
               </Typography>
-            )}
+            )} */}
           </Container>
           <Stack sx={{ padding: '0px 25px 25px 25px' }}>
             <Grid container spacing={0} width="100%">
               <Grid container spacing={2} className="">
+                {!isMobile && (
                 <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'start' }}>
                   <Stack>
                     <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
@@ -636,18 +637,35 @@ export default function CollagePage() {
                     </Link>
                   </Stack>
                 </Grid>
+                )}
 
                 <Grid
                   item
                   xs={12}
                   sm={6}
-                  className="image-box"
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-around',
-                  }}
+                  // className="image-box"
+                  // sx={{
+                  //   display: 'flex',
+                  //   alignItems: 'center',
+                  //   justifyContent: 'space-around',
+                  // }}
                 >
+                  <Box>
+                    <Typography
+                className=""
+                sx={{
+                  fontSize: 20,
+                  color: '#f1f1f1',
+                  // marginLeft: 15,
+                  // display: 'flex',
+                  // alignItems: 'center',
+                  // justifyContent: 'center',
+                  fontWeight: 700,
+                }}
+              >
+                Curriculum
+              </Typography>
+              <Stack direction='row' spacing={1}>
                   <ul className="list-items">
                     <li>Electronics</li>
                     <li> Python Coding</li>
@@ -660,7 +678,56 @@ export default function CollagePage() {
                     <li>Internet of Things (IoT)</li>
                     <li>3D designing and printing</li>
                   </ul>
+                  </Stack>
+                  </Box>
                 </Grid>
+                {isMobile && (
+                <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'start' }}>
+                  <Stack>
+                    <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
+                      <Button
+                        variant="contained"
+                        className="px-1"
+                        size="lg"
+                        style={{
+                          width: isMobile ? '100%' : 'auto',
+                          minWidth: isMobile ? 120 : 200,
+                          borderRadius: 8,
+                          backgroundColor: '#05286C',
+                          boxShadow: 'none',
+                          height: '40px',
+                          paddingLeft: isMobile ? 15 : 30,
+                          paddingRight: isMobile ? 15 : 30,
+                        }}
+                      >
+                        Enroll Now
+                      </Button>
+                    </Link>
+                  </Stack>
+                  <Stack sx={{ marginLeft: isMobile ? 2 : 2 }}>
+                    <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                      <Button
+                        // variant="contained"
+                        className=""
+                        size="lg"
+                        style={{
+                          width: isMobile ? '100%' : 'auto',
+                          minWidth: isMobile ? 120 : 200,
+                          boxShadow: 'none',
+                          height: '40px',
+                          border: '2px solid #393939',
+                          backgroundColor: '',
+                          color: '#fff',
+                          paddingLeft: isMobile ? 15 : 30,
+                          paddingRight: isMobile ? 15 : 30,
+                        }}
+                      >
+                        Free Class
+                      </Button>
+                    </Link>
+                  </Stack>
+                </Grid>
+                )}
               </Grid>
             </Grid>
           </Stack>
