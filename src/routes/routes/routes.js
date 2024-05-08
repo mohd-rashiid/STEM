@@ -310,7 +310,7 @@ const publicRoutes = [
         name="Partner"
         image={PartnerBg}
         text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
-        route={paths.auth.login_partner}
+        route={paths.public.partner_login}
       >
         <PartnerRegistration />
       </RegisterLayout>
@@ -323,7 +323,7 @@ const publicRoutes = [
         name="School"
         image={SchoolBg}
         text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
-        route={paths.auth.login_school}
+        route={paths.public.school_login}
       >
         <SchoolRegistration />
       </RegisterLayout>
@@ -332,7 +332,7 @@ const publicRoutes = [
   {
     path: 'academy-registration',
     element: (
-      <AuthClassicLayoutFull route={paths.auth.academy_registration}>
+      <AuthClassicLayoutFull route={paths.public.academy_regstration}>
         <AcademyRegisterPage />
       </AuthClassicLayoutFull>
     ),
