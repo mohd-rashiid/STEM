@@ -3,12 +3,15 @@ import React, { useState } from 'react';
 import {
   Box,
   Grid,
+  Link,
   Stack,
   Container,
   Typography,
   ToggleButton,
   ToggleButtonGroup,
 } from '@mui/material';
+
+import { frontEndUrl } from 'src/server/api/http';
 
 import CountryPage from 'src/sections/landingPage/segment/CountryPage';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
@@ -29,15 +32,16 @@ function PartnerWithUs() {
     //   ?
 
     [
-      { img: '/assets/imagesWeb/partner/partner1.png', title: 'STEM & Tinkering Centre' },
-      { img: '/assets/imagesWeb/partner/partner2.png', title: 'STEM Facilitator Course' },
-      { img: '/assets/imagesWeb/partner/partner4.png', title: 'STEM & Innovation Course' },
-      { img: '/assets/imagesWeb/partner/partner3.png', title: ' DIY Kits' },
+      { img: '/assets/imagesWeb/partner/partner1.png', title: 'STEM & Tinkering Centre', link: `${frontEndUrl}/robotics-atl-tinkering-lab` },
+      { img: '/assets/imagesWeb/partner/partner2.png', title: 'STEM Facilitator Course', link: `${frontEndUrl}/robotics-trainer` },
+      { img: '/assets/imagesWeb/partner/partner4.png', title: 'STEM & Innovation Course', link: `${frontEndUrl}/robotics-ai-course` },
+      { img: '/assets/imagesWeb/partner/partner3.png', title: ' DIY Kits', link: '#' },
       {
         img: '/assets/imagesWeb/partner/partner5.png',
         title: 'Emerging Technologies for College Students',
+        link: `${frontEndUrl}/robotics-ai-course` 
       },
-      { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers' },
+      { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers', link:'#' },
     ];
   // : [
   //     // { img: '/assets/images/Lab/python.png', title: 'Python' },
@@ -237,7 +241,7 @@ function PartnerWithUs() {
               <Grid item xs={6} md={6}>
                 {curriculumImages?.slice?.(0, 3)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
-                    <Stack className="franchisee-products-boxes">
+                    <Stack component={Link} href={i?.link} className="franchisee-products-boxes">
                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
@@ -257,7 +261,7 @@ function PartnerWithUs() {
               <Grid item xs={6} md={6}>
                 {curriculumImages?.slice?.(3, 6)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
-                    <Stack className="franchisee-products-boxes" height={200}>
+                    <Stack component={Link} href={i?.link} className="franchisee-products-boxes" height={200}>
                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
