@@ -43,19 +43,19 @@ function MobileFooter({ company, quick }) {
                   </Typography> */}
                   <br />
                   <Typography sx={{ color: '#A9A9A9' }}>
-                    <a style={{ color: '#d9cbcb', textDecoration: 'none' }} href="tel:9400 451 133">
-                      <span
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                      >
-                        contact@stem-xpert.com
-                      </span>
-                    </a>
                     <a
                       target="_blank"
                       href="mailto:contact@stem-xpert.com"
                       style={{ color: '#d9cbcb', textDecoration: 'none' }}
                       rel="noreferrer"
                     >
+                      <span
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        contact@stem-xpert.com
+                      </span>
+                    </a>
+                    <a style={{ color: '#d9cbcb', textDecoration: 'none' }} href="tel:9400 451 133">
                       <span
                         style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                       >

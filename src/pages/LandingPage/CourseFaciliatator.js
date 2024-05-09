@@ -1,4 +1,6 @@
-import { Box, Grid, Card, Stack, Button, Container, Typography } from '@mui/material';
+import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -44,14 +46,14 @@ export default function FacilitatorPage() {
                   Facilitator.
                 </Typography>
                 <Stack py={1}>
-                  <a
+                  <Link
                     style={{ textDecoration: 'none', color: '#fff' }}
-                    href="https://admin.stem-xpert.com/auth/login/academy"
+                    href={paths.public.academy_login}
                   >
                     <Button className="login-button-stem" variant="outlined" size="lg">
                       Login
                     </Button>
-                  </a>
+                  </Link>
                 </Stack>
               </Box>
             </Grid>
@@ -104,14 +106,16 @@ export default function FacilitatorPage() {
                 Facilitator.
               </Typography>
               <Stack py={1}>
-                <a
+                <Link
                   style={{ textDecoration: 'none', color: '#fff' }}
-                  href="https://admin.stem-xpert.com/auth/login/academy"
+                  href={paths.public.academy_login}
+                  target="_blank"
+                  rel="noreferrer"
                 >
                   <Button className="login-button-stem" variant="outlined" size="lg">
                     Login
                   </Button>
-                </a>
+                </Link>
               </Stack>
             </Box>
           </Grid>
@@ -198,7 +202,7 @@ export default function FacilitatorPage() {
                       STEM Facilitator Basic
                     </Typography>
                     <Typography className="stem-facilitator-advancer-duration-mobile">
-                      Duration 4 Months :
+                      Duration: 4 Months
                     </Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
                       {`
@@ -258,7 +262,7 @@ export default function FacilitatorPage() {
                     STEM Facilitator Basic
                   </Typography>
                   <Typography className="facilitator-box-content-sub-header">
-                    Duration 4 Months :
+                    Duration: 4 Months
                   </Typography>
 
                   <Typography className="facilitator-description">
@@ -457,7 +461,7 @@ export default function FacilitatorPage() {
                       STEM Facilitator Advanced
                     </Typography>
                     <Typography className="stem-facilitator-advancer-duration-mobile">
-                      Duration 3 Months :
+                      Duration: 3 Months
                     </Typography>
                     <Typography className="lab-box-content-subtitle-mobile">
                       The STEM Facilitator Advanced course is designed for aspirants who have
@@ -525,7 +529,7 @@ export default function FacilitatorPage() {
                     STEM Facilitator Advanced
                   </Typography>
                   <Typography className="facilitator-box-content-sub-header">
-                    Duration 3 Months :
+                    Duration: 3 Months
                   </Typography>
 
                   <Typography className="facilitator-description">

@@ -51,7 +51,7 @@ export default function HomePage() {
       heading: 'STEM & Innovation Course',
       subHead: 'For Grade 1-12  Students',
       link: '/robotics-ai-course',
-      description: `STEM & Innovation' course trains students on skills such as Coding, Robotics, AI, IoT
+      description: `STEM & Innovation course trains students on skills such as Coding, Robotics, AI, IoT
       and more. Curriculum is designed on STEM topics that nurtures creativity and fosters
       innovation.`,
       FeaturesLists: [
@@ -211,17 +211,32 @@ export default function HomePage() {
       </StyledRoot>
 
       <Container>
+        {isMobile ? (
+          <Stack pt={10}>
+            <span className="home-page-mini-header-mobile">
+              {' '}
+              STEM-Xpert, Your gateway to Emerging Technologies.
+            </span>
+          </Stack>
+        ) : (
+          <Stack display="flex" alignItems="center" justifyContent="center" pt={10}>
+            <span className="home-page-mini-header">
+              {' '}
+              STEM-Xpert, Your gateway to Emerging Technologies.
+            </span>
+          </Stack>
+        )}
         <Grid container>
           <Grid item md={6} lg={6} xs={12}>
-            <Container sx={{ p: isMobile ? 2 : 8 }}>
+            <Container sx={{ p: isMobile ? 2 : 6 }}>
               {isMobile ? (
                 <Stack>
-                  <Stack padding>
+                  {/* <Stack padding>
                     <span className="home-page-mini-header-mobile">
                       {' '}
                       STEM-Xpert, Your gateway to Emerging Technologies.
                     </span>
-                  </Stack>
+                  </Stack> */}
                   <Box>
                     <Typography color="#d9cbcb" fontSize={16} textAlign="justify">
                       {`
@@ -231,14 +246,14 @@ export default function HomePage() {
                 </Stack>
               ) : (
                 <>
-                  <Stack display="flex" alignItems="center" justifyContent="center" padding={5}>
+                  {/* <Stack display="flex" alignItems="center" justifyContent="center" padding={5}>
                     <span className="home-page-mini-header">
                       {' '}
                       STEM-Xpert, Your gateway to Emerging Technologies.
                     </span>
-                  </Stack>
+                  </Stack> */}
                   <Box display="flex" justifyContent="center" textAlign="center">
-                    <Typography color="#d9cbcb" fontSize={19} textAlign="justify" lineHeight={1.3}>
+                    <Typography color="#d9cbcb" fontSize={19} textAlign="justify" lineHeight={1.5}>
                       {`
                      We specialize in providing training centered on 'STEM pedagogy', focusing on emerging technologies like Coding, Robotics, Artificial Intelligence, Internet of Things, 3D Printing, and more. Our programs cater to students from Grade 1 to 12 and graduates, also offering hands-on learning experiences for schools and colleges such as Robotics & AIoT Labs, Tinkering Labs, and Innovation Space.
                       `}
