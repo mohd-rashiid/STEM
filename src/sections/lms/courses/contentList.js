@@ -107,7 +107,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                          {(item?.pdf_url && item?.pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                         </Stack>
                       </Typography>
@@ -200,7 +200,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Box
-                    onClick={() => handleContentViewClick(item?._id)}
+                    // onClick={() => handleContentViewClick(item?._id)}
                     style={{
                       textDecoration: 'none',
                       color: '#212B36',
@@ -217,7 +217,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {item?.pdf_url && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                          {(item?.pdf_url && item?.pdf_url?.length > 0)  && <TextSnippetIcon sx={{ color: '#795192' }} />}
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                         </Stack>
                       </Typography>

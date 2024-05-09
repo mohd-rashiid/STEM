@@ -769,7 +769,7 @@ export default function CollagePage() {
               <Box paddingTop={1}>
                 <Stack className={isMobile ? 'feature-collage-boxes-mobile' : 'feature-collage-boxes'}>
                   <Grid display="flex" alignItems="center" justifyContent="space-between">
-                    <Stack paddingTop={3} className="img-parent-collage">
+                    <Stack paddingTop={!isMobile && 3} className="img-parent-collage">
                       <img
                         alt={i?.title}
                         src={i?.img}
