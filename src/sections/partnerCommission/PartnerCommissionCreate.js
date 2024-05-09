@@ -7,7 +7,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
@@ -15,11 +14,11 @@ import {
   Box,
   Stack,
   Dialog,
-  Select,
+  Checkbox,
   TextField,
   InputLabel,
+  Typography,
   DialogTitle,
-  FormControl,
   Autocomplete,
   DialogContent,
 } from '@mui/material';
@@ -73,6 +72,17 @@ export default function CreatePartnerCommissionDialog({
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
+
+  const [typeData, setTypeData] = useState([]);
+
+  const handleTypeData = (value, checked)=> {
+    if (checked) {
+      setTypeData((prevData) => [...prevData, value]);
+    } else {
+      // Remove the value from the array
+      setTypeData((prevData) => prevData.filter(item => item !== value));
+    }
+  }
 
   const [type, setType] = useState('');
   // console.log(selectedCountry);
@@ -267,11 +277,14 @@ export default function CreatePartnerCommissionDialog({
   const onSubmit = handleSubmit(async (data) => {
     const CreateCredentials = {
       state: {
+        types: typeData,
+        data: {
         country: selectedCountry,
         partner_type: selectedPartnerType,
-        type,
+        // type,
         direct_commission: parseInt(data?.direct_commission),
         hierarchy_commission: parseInt(data?.hierarchy_commission),
+        }
       },
       dispatch,
       handleClose,
@@ -356,15 +369,14 @@ export default function CreatePartnerCommissionDialog({
       value: results?._id,
     })),
   ];
-  const statusOptions = [
-    { label: 'SCHOOL', value: 'school' },
-    { label: 'COURSE', value: 'course' },
-    // { label: 'PRODUCT', value: 'product' },
-    { label: 'OTHER', value: 'other' },
-  ];
-  const handleTypeChange = (event) => {
-    setType(event.target.value);
-  };
+  // const statusOptions = [
+  //   { label: 'SCHOOL', value: 'school' },
+  //   { label: 'COURSE', value: 'course' },
+  //   { label: 'OTHER', value: 'other' },
+  // ];
+  // const handleTypeChange = (event) => {
+  //   setType(event.target.value);
+  // };
   // console.log(isUpdate?.country?.name);
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
@@ -445,8 +457,9 @@ export default function CreatePartnerCommissionDialog({
           label="Hierarchy Income"
         />
       </Stack>
-      <Stack lg={3} sx={{ width: '100%' }}>
-        <FormControl required name="type">
+      <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel>
+      <Stack lg={3} sx={{ width: '100%' }} direction="row" spacing={2}>
+        {/* <FormControl required name="type">
           <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
@@ -455,7 +468,19 @@ export default function CreatePartnerCommissionDialog({
               </MenuItem>
             ))}
           </Select>
-        </FormControl>
+        </FormControl> */}
+        <Typography display="flex" alignItems="center">
+        <Checkbox value='school' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          School
+        </Typography>
+        <Typography display="flex" alignItems="center">
+        <Checkbox value='course' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          Course
+        </Typography>
+        <Typography display="flex" alignItems="center">
+        <Checkbox value='other' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          Other
+        </Typography>
       </Stack>
       <Stack
         sx={{ marginBottom: '1rem' }}

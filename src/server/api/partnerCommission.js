@@ -7,11 +7,18 @@ export const createPartnerCommission = createAsyncThunk(
   'partner-commission/create',
   async ({ state, dispatch, handleClose, handleClear }) => {
     try {
-      const URL = `/partner-commission/admin/new`;
+      const URL = `/partner-commission/admin/new/bulk`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
         handleClear();
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
+          type: 'school',
+          dispatch
+        }
+        dispatch(getAllPartnerCommission(cred))
         dispatch(
           activeSnack({ type: 'success', message: 'partner commission created successfully' })
         );
