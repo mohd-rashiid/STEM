@@ -46,7 +46,13 @@ export default function CoursePage() {
       description:
         'Specifically designed for kids who are interested in programming and want to explore the exciting world of coding. This software-based course provides a strong foundation in programming skills and is tailored to beginners, making it an ideal starting point for young learners.',
       sessions: '10 SESSIONS',
-      flipData: ['Block Coding', 'Animation Making', '3D Designing', 'Mobile App Development', 'Circuit Simulation'],
+      flipData: [
+        'Block Coding',
+        'Animation Making',
+        '3D Designing',
+        'Mobile App Development',
+        'Circuit Simulation',
+      ],
     },
     {
       heading: 'Maker',
@@ -85,7 +91,11 @@ export default function CoursePage() {
       description:
         'Prepare for an exciting future in robotics with our comprehensive course. Gain the skills needed to excel in prestigious competitions like the World Robo Cup and Robotics Olympiad. Join us and unlock a world of innovation and endless opportunities in this thrilling field.',
       sessions: '20 Sessions',
-      basic: ['PWM Free Running AI Robot', 'Beep Sound Moving AI Robot', 'Light Following AI Robot'],
+      basic: [
+        'PWM Free Running AI Robot',
+        'Beep Sound Moving AI Robot',
+        'Light Following AI Robot',
+      ],
       advanced: [
         'Object Avoidance AI Robot',
         'Object Follower AI Robot',
@@ -101,7 +111,11 @@ export default function CoursePage() {
       description: `Our AI course offers an interactive platform where young learners can explore AI's potential to innovate, create, and shape the future.The course introduces core AI concepts such as algorithms, data, and machine learning through interactive activities and real-world examples.It provides the knowledge and skills to stay up-to-date and trains on the various application.`,
       sessions: '20 Sessions',
       basic: ['Al Chat bot', 'Al based Image classification using teachable machine'],
-      advanced: ['Plant health prediction system', 'Al based Fire detection using open CV', 'Face detection using Al.'],
+      advanced: [
+        'Plant health prediction system',
+        'Al based Fire detection using open CV',
+        'Face detection using Al',
+      ],
     },
     {
       heading: 'IoT',
@@ -110,7 +124,7 @@ export default function CoursePage() {
       sessions: '20 Sessions',
       basic: ['Home Automation System', 'Smart Agriculture System', 'Weather Monitoring System'],
       advanced: [
-        'IOT Based Parking Slot System',
+        'IoT Based Parking Slot System',
         'Detecting Motion With PIR Sensor',
         'Air Pollution Meter',
         'NodeMCU MQTT Client With Arduino IDE',
@@ -141,7 +155,7 @@ export default function CoursePage() {
       <MetaHelmet title="Innovation Courses" />
       <StyledRoot>
         {isMobile === true ? (
-          <Container className="landgmainsection" maxWidth="lg" sx={{  pt: 2 }}>
+          <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
             <Grid
               container
               spacing={2}
@@ -149,21 +163,44 @@ export default function CoursePage() {
               sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 2 }}
             >
               {/* Text Column */}
-              <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{ display: 'flex', alignItems: 'center' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: '',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Typography sx={{ color: '#E1E1E1', fontSize: 20, fontWeight: 600 }}>
-                    Say Hello to <Stack className="course-edited-main-head">STEM & Innovation Courses</Stack>
+                    Say Hello to{' '}
+                    <Stack className="course-edited-main-head">STEM & Innovation Courses</Stack>
                   </Typography>
                   <Typography className="course-subtitle-mobile">
                     {`
                     STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                     `}
                   </Typography>
-                  <Stack alignItems="center" justifyContent="center" display="flex" textAlign="center" py={3} mt={2}>
+                  <Stack
+                    alignItems="center"
+                    justifyContent="center"
+                    display="flex"
+                    textAlign="center"
+                    py={3}
+                    mt={2}
+                  >
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
                         <Link href={`${paths.public.academy_landing}`}>
-                          <Button className="course-main-button1-mobile">Locate Our Offline Centers</Button>
+                          <Button className="course-main-button1-mobile">
+                            Locate Our Offline Centers
+                          </Button>
                         </Link>
                       </Grid>
                       <Grid item xs={4} md={4}>
@@ -208,7 +245,13 @@ export default function CoursePage() {
             </Grid>
           </Container>
         ) : (
-          <Grid container spacing={2} className="image-container" style={{ marginTop: 20 }} padding={5}>
+          <Grid
+            container
+            spacing={2}
+            className="image-container"
+            style={{ marginTop: 20 }}
+            padding={5}
+          >
             {/* Image Column */}
 
             {/* Text Column */}
@@ -230,7 +273,7 @@ export default function CoursePage() {
                     STEM &<br /> Innovation Courses
                   </span>
                 </Typography>
-                <Typography className="course-subtitle">
+                <Typography className="course-subtitle" lineHeight={1.5}> 
                   {`
                   STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                   `}
@@ -238,21 +281,33 @@ export default function CoursePage() {
                 <Stack alignItems="center" justifyContent="center" py={3}>
                   <Grid container spacing={1}>
                     <Grid item xs={5} md={5}>
-                      <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                      <Link
+                        href={`${paths.public.academy_landing}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <Button className="course-main-button1" fullWidth>
-                         Locate our offline centres
+                          Locate our offline centres
                         </Button>
                       </Link>
                     </Grid>
                     <Grid item xs={5} md={4}>
-                      <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                      <Link
+                        href={`${paths.public.academy_landing}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <Button className="course-main-button2" fullWidth>
-                          Try Our Free Class
+                          try our free class
                         </Button>
                       </Link>
                     </Grid>
                     <Grid item xs={2} md={3}>
-                      <Link href={`${paths.public.academy_regstration}`} target="_blank" rel="noreferrer">
+                      <Link
+                        href={`${paths.public.academy_regstration}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <Button className="course-main-button1" fullWidth>
                           Register
                         </Button>
@@ -340,16 +395,26 @@ export default function CoursePage() {
             borderRadius: 45,
             // width: 300,
           }}
-          className='btn-group'
+          className="btn-group"
         >
-          <ToggleButtonGroup value={alignment} exclusive onChange={handleChange} aria-label="Platform">
+          <ToggleButtonGroup
+            value={alignment}
+            exclusive
+            onChange={handleChange}
+            aria-label="Platform"
+          >
             <ToggleButton
               id="online"
               value="online"
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
-              <Link href={`${paths.public.academy_landing}`} target='_blank' style={{ textDecoration: 'none', color: 'white' }} rel="noreferrer">
+              <Link
+                href={`${paths.public.academy_landing}`}
+                target="_blank"
+                style={{ textDecoration: 'none', color: 'white' }}
+                rel="noreferrer"
+              >
                 Online Course
               </Link>
             </ToggleButton>
@@ -363,7 +428,7 @@ export default function CoursePage() {
               onClick={handleClick}
             >
               {/* <Link className="scroll-smooth" href="#sectionId"> */}
-                Offline Centre
+              Offline Centre
               {/* </Link> */}
             </ToggleButton>
             {/* </Link> */}
@@ -378,7 +443,12 @@ export default function CoursePage() {
                 <Box className="flip-card-inner-course">
                   <Box className="flip-card-front-course">
                     <Stack
-                      sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', pt: 3 }}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        pt: 3,
+                      }}
                       className="front"
                     >
                       <Stack>
@@ -389,8 +459,15 @@ export default function CoursePage() {
                         />
                       </Stack>
                       <Stack textAlign="center" padding={1}>
-                        <Typography className="mini-card-course-page-head">{item?.heading}</Typography>
-                        <Typography variant="subtitle2" className="main-description-course" px={2} lineHeight={1.3}>
+                        <Typography className="mini-card-course-page-head">
+                          {item?.heading}
+                        </Typography>
+                        <Typography
+                          variant="subtitle2"
+                          className="main-description-course"
+                          px={2}
+                          lineHeight={1.3}
+                        >
                           {item?.description}
                         </Typography>
                         <Typography variant="body2" className="mini-card-course-page">
@@ -623,9 +700,19 @@ export default function CoursePage() {
         </Container>
       )}
       <Stack textAlign="center" justifyContent="center" alignItems="center">
-        <Button variant="outlined" style={{ backgroundColor: '#f49935' }} size="small" className="buttons">
-          <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer" className="course-link">
-            Click here for more courses and details
+        <Button
+          variant="outlined"
+          style={{ backgroundColor: '#f49935' }}
+          size="small"
+          className="buttons"
+        >
+          <Link
+            href={`${paths.public.academy_landing}`}
+            target="_blank"
+            rel="noreferrer"
+            className="course-link"
+          >
+            Join Free Courses
           </Link>
         </Button>
       </Stack>
@@ -634,7 +721,12 @@ export default function CoursePage() {
       </Stack>
       {/* enquiry Form */}
       <Stack
-        sx={{ paddingLeft: isMobile ? '' : 15, paddingRight: isMobile ? '' : 15, paddingTop: 2, paddingBottom: 2 }}
+        sx={{
+          paddingLeft: isMobile ? '' : 15,
+          paddingRight: isMobile ? '' : 15,
+          paddingTop: 2,
+          paddingBottom: 2,
+        }}
       >
         <Form />
       </Stack>

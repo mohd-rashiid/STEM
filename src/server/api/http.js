@@ -4,7 +4,7 @@ import axiosApi from 'axios';
 import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 // apply base url for axios
-export const TOKEN_PREFIX = 'token';
+export const TOKEN_PREFIX = 'token'
 // prod
 // dev
 const env = 'dev'

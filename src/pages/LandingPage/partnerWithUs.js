@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import {
   Box,
@@ -147,6 +147,14 @@ function PartnerWithUs() {
             },
           ];
 
+          const scrollTargetRef = useRef(null);
+
+          const handleClick = () => {
+            if (scrollTargetRef.current) {
+              scrollTargetRef.current.scrollIntoView({ behavior: 'smooth' });
+            }
+          };
+
   return (
     <div>
       <Stack px={isMobile ? 2 : 10} py={isMobile ? 0 : 4}>
@@ -261,6 +269,21 @@ function PartnerWithUs() {
               <Grid item xs={6} md={6}>
                 {curriculumImages?.slice?.(3, 6)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
+                    {i?.title === 'Learning Centers' ? (
+                       <Stack component="button" onClick={handleClick} className="franchisee-products-boxes" height={200}>
+                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
+                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
+                           <img
+                             alt={i?.title}
+                             src={i?.img}
+                             style={{ height: '100%', width: '100%', objectFit: 'contain' }}
+                             className="img-container-lab-curriculum"
+                           />
+                         </Stack>
+                         <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
+                       </Stack>
+                     </Stack>
+                    ) : (
                     <Stack component={Link} href={i?.link} className="franchisee-products-boxes" height={200}>
                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
@@ -274,6 +297,7 @@ function PartnerWithUs() {
                         <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
                       </Stack>
                     </Stack>
+                    )}
                   </Box>
                 ))}
               </Grid>
@@ -432,7 +456,7 @@ function PartnerWithUs() {
       </Grid>
 
       {alignment === 'affiliateMarketing' && <AffiliatePage featuresBoxes={featuresBoxes} />}
-      {alignment === 'learningCenter' && <LearningPage featuresBoxes={featuresBoxes} />}
+      {alignment === 'learningCenter' && <LearningPage refValue={scrollTargetRef} featuresBoxes={featuresBoxes} />}
       {alignment === 'countryPartner' && <CountryPage featuresBoxes={featuresBoxes} />}
       <Box
         flexDirection={isMobile ? 'column' : 'row'}

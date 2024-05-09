@@ -8,7 +8,7 @@ import { paths } from 'src/routes/routes/paths';
 import VideoPlayer from './VideoPlayer';
 import { useDevice } from '../hooks/useResponsive';
 
-function LearningPage({ featuresBoxes }) {
+function LearningPage({ featuresBoxes, refValue }) {
   const isMobile = useDevice()?.isMobile;
   return (
     <div>
@@ -16,7 +16,7 @@ function LearningPage({ featuresBoxes }) {
           <Stack py={isMobile ? 0 : 3}>
             <VideoPlayer videoId="eT_jtgOyXFc" />
           </Stack>
-          <Stack py={isMobile ? 0 : 3}>
+          <Stack ref={refValue} py={isMobile ? 0 : 3}>
             <Box
               sx={{
                 display: 'flex',
@@ -147,4 +147,5 @@ export default LearningPage;
 
 LearningPage.propTypes = {
   featuresBoxes: PropTypes.array,
+  refValue: PropTypes.any
 };
