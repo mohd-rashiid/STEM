@@ -213,7 +213,7 @@ export default function LabPage() {
                       rel="noreferrer"
                     >
                       <Button size="medium" variant="outlined" sx={{ color: 'white' }}>
-                        Register As a School
+                        Experience Lab For Free
                       </Button>
                     </a>
                   </Stack>
@@ -259,7 +259,7 @@ export default function LabPage() {
                   Say Hello to &nbsp;
                   <span className="lab-main-container-texts">STEM & Tinkering Lab</span>
                 </Typography>
-                <Typography className="course-subtitle">
+                <Typography className="course-subtitle" lineHeight={1.5}>
                   STEM Labs are innovation spaces to tinker and learn emerging technologies such as
                   Coding, Robotics, AI, IoT. Our structured curriculum is aligned with NEP 2020,
                   CBSE, ICSE, IB Schools.
@@ -293,7 +293,7 @@ export default function LabPage() {
                     rel="noreferrer"
                   >
                     <Stack ml={2}>
-                      <Button className="lab-main-button2">Register As a School</Button>
+                      <Button className="lab-main-button2">Experience Lab For Free</Button>
                     </Stack>
                   </a>
                 </Grid>
@@ -681,10 +681,10 @@ export default function LabPage() {
                         Tinkering Centre
                       </Typography>
                       <Typography className="lab-box-content-subtitle-mobile">
-                        The Tinkering Center provides a level-wise STEM training platform for the
+                        {`The "Tinkering Center" provides a level-wise STEM training platform for the
                         1-5 and 6-12 categories in various subjects like Coding, Robotics, AI, IoT,
                         3D Printing, and many more. It contains sophisticated, quality kits on
-                        various emerging technologies for upcoming Tinkerers.
+                        various emerging technologies for upcoming Tinkerers.`}
                       </Typography>
                     </Box>
                   </Grid>
@@ -741,10 +741,10 @@ export default function LabPage() {
                   >
                     <Typography className="lab-box-content-header">Tinkering Centre</Typography>
                     <Typography className="lab-box-content-subtitle">
-                      The Tinkering Center provides a level-wise STEM training platform for the 1-5
+                      {`The "Tinkering Center" provides a level-wise STEM training platform for the 1-5
                       and 6-12 categories in various subjects like Coding, Robotics, AI, IoT, 3D
                       Printing, and many more. It contains sophisticated, quality kits on various
-                      emerging technologies for upcoming Tinkerers.
+                      emerging technologies for upcoming Tinkerers.`}
                     </Typography>
                   </Box>
                 </Grid>
@@ -763,7 +763,7 @@ export default function LabPage() {
             videoId="zqu2p2FB3Kg"
             videoId2="vyTuY58hsL0"
             videoId3="PnFmgcyEGQA"
-            videoId4="JKTXreGbuKw"
+            // videoId4="JKTXreGbuKw"
           />
         </Stack>
       </Stack>
