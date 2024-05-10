@@ -14,6 +14,8 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import Form from 'src/sections/landingPage/segment/experienceLabForm';
@@ -193,7 +195,7 @@ export default function LabPage() {
                     spacing={2}
                   >
                     <a
-                      href="https://admin.stem-xpert.com/auth/login/school"
+                      href={paths.public.school_login}
                       target="_blank"
                       rel="noreferrer"
                       style={{ textDecoration: 'none', color: 'white' }}
@@ -208,7 +210,7 @@ export default function LabPage() {
                     </a>
                     <a
                       style={{ textDecoration: 'none', color: 'white' }}
-                      href="https://admin.stem-xpert.com/auth/school-registration"
+                      href={paths.public.school_regstration}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -277,7 +279,7 @@ export default function LabPage() {
 
                 <Grid display="flex" mt={3}>
                   <a
-                    href="https://admin.stem-xpert.com/auth/login/school"
+                    href={paths.public.school_login}
                     target="_blank"
                     rel="noreferrer"
                     style={{ textDecoration: 'none', color: 'white' }}
@@ -288,7 +290,7 @@ export default function LabPage() {
                   </a>
                   <a
                     style={{ textDecoration: 'none', color: 'white' }}
-                    href="https://admin.stem-xpert.com/auth/school-registration"
+                    href={paths.public.school_regstration}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -763,7 +765,6 @@ export default function LabPage() {
             videoId="zqu2p2FB3Kg"
             videoId2="vyTuY58hsL0"
             videoId3="PnFmgcyEGQA"
-            // videoId4="JKTXreGbuKw"
           />
         </Stack>
       </Stack>
