@@ -19,7 +19,7 @@ VideoCarousel.propTypes = {
   videoId3: propTypes.string,
   videoId4: propTypes.string,
 };
-export default function VideoCarousel({ videoId, videoId2, videoId3, videoId4 }) {
+export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
   const { isMobile } = useDevice();
 
   // eslint-disable-next-line react/no-unstable-nested-components
@@ -101,7 +101,6 @@ export default function VideoCarousel({ videoId, videoId2, videoId3, videoId4 })
     { id: videoId2 },
     { id: videoId3 },
     { id: videoId },
-    { id: videoId4 },
     { id: videoId2 },
   ];
 

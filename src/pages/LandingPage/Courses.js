@@ -701,19 +701,23 @@ export default function CoursePage() {
       )}
       <Stack textAlign="center" justifyContent="center" alignItems="center">
         <Button
+          component={Link}
+          href={`${paths.public.academy_landing}`}
+          target="_blank"
+          rel="noreferrer"
           variant="outlined"
-          style={{ backgroundColor: '#f49935' }}
+          style={{ backgroundColor: '#f49935', color:'white' }}
           size="small"
           className="buttons"
         >
-          <Link
+          {/* <Link
             href={`${paths.public.academy_landing}`}
             target="_blank"
             rel="noreferrer"
             className="course-link"
-          >
+          > */}
             Join Free Courses
-          </Link>
+          {/* </Link> */}
         </Button>
       </Stack>
       <Stack ref={scrollTargetRef}>
