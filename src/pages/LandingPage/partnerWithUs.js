@@ -39,7 +39,7 @@ function PartnerWithUs() {
       {
         img: '/assets/imagesWeb/partner/partner5.png',
         title: 'Emerging Technologies for College Students',
-        link: `${frontEndUrl}/robotics-ai-course` 
+        link: `${frontEndUrl}/college-robotics-ai` 
       },
       { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers', link:'#' },
     ];
