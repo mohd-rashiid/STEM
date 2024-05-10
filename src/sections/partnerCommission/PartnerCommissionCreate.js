@@ -75,14 +75,20 @@ export default function CreatePartnerCommissionDialog({
 
   const [typeData, setTypeData] = useState([]);
 
-  const handleTypeData = (value, checked)=> {
+  const handleTypeData = (value, checked) => {
     if (checked) {
       setTypeData((prevData) => [...prevData, value]);
     } else {
       // Remove the value from the array
-      setTypeData((prevData) => prevData.filter(item => item !== value));
+      setTypeData((prevData) => prevData.filter((item) => item !== value));
     }
-  }
+  };
+
+  useEffect(() => {
+    if (isUpdate?._id) {
+      setTypeData((prevData) => [...prevData, isUpdate?.type]);
+    }
+  }, [isUpdate]);
 
   const [type, setType] = useState('');
   // console.log(selectedCountry);
@@ -279,12 +285,12 @@ export default function CreatePartnerCommissionDialog({
       state: {
         types: typeData,
         data: {
-        country: selectedCountry,
-        partner_type: selectedPartnerType,
-        // type,
-        direct_commission: parseInt(data?.direct_commission),
-        hierarchy_commission: parseInt(data?.hierarchy_commission),
-        }
+          country: selectedCountry,
+          partner_type: selectedPartnerType,
+          // type,
+          direct_commission: parseInt(data?.direct_commission),
+          hierarchy_commission: parseInt(data?.hierarchy_commission),
+        },
       },
       dispatch,
       handleClose,
@@ -470,15 +476,30 @@ export default function CreatePartnerCommissionDialog({
           </Select>
         </FormControl> */}
         <Typography display="flex" alignItems="center">
-        <Checkbox value='school' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          <Checkbox
+            value="school"
+            checked={typeData?.includes('school')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
           School
         </Typography>
         <Typography display="flex" alignItems="center">
-        <Checkbox value='course' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          <Checkbox
+            value="course"
+            checked={typeData?.includes('course')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
           Course
         </Typography>
         <Typography display="flex" alignItems="center">
-        <Checkbox value='other' onChange={(e)=> handleTypeData(e.target.value, e.target.checked)} size='medium' />
+          <Checkbox
+            value="other"
+            checked={typeData?.includes('other')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
           Other
         </Typography>
       </Stack>
