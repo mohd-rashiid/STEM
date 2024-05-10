@@ -209,7 +209,7 @@ export default function CoursePage() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <Button className="course-main-button2-mobile"> Try our free class</Button>
+                          <Button className="course-main-button2-mobile"> Join Free Courses</Button>
                         </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
@@ -273,7 +273,7 @@ export default function CoursePage() {
                     STEM &<br /> Innovation Courses
                   </span>
                 </Typography>
-                <Typography className="course-subtitle" lineHeight={1.5}> 
+                <Typography className="course-subtitle" lineHeight={1.5}>
                   {`
                   STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                   `}
@@ -298,7 +298,7 @@ export default function CoursePage() {
                         rel="noreferrer"
                       >
                         <Button className="course-main-button2" fullWidth>
-                          Try our free class
+                          Join Free Courses
                         </Button>
                       </Link>
                     </Grid>
@@ -706,7 +706,7 @@ export default function CoursePage() {
           target="_blank"
           rel="noreferrer"
           variant="outlined"
-          style={{ backgroundColor: '#f49935', color:'white' }}
+          style={{ backgroundColor: '#f49935', color: 'white' }}
           size="small"
           className="buttons"
         >
@@ -716,7 +716,7 @@ export default function CoursePage() {
             rel="noreferrer"
             className="course-link"
           > */}
-            Join Free Courses
+          Join Free Courses
           {/* </Link> */}
         </Button>
       </Stack>
