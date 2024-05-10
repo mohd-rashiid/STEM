@@ -372,7 +372,7 @@ export default function FacilitatorPage() {
                         size="lg"
                         style={{
                           width: isMobile === true ? '100%' : 'auto',
-                          minWidth: '170px',
+                          minWidth: isMobile ? '0px' : '170px',
                           boxShadow: 'none',
                           height: '40px',
                           border: '2px solid #393939',
@@ -701,7 +701,7 @@ export default function FacilitatorPage() {
                           size="lg"
                           style={{
                             width: isMobile === true ? '100%' : 'auto',
-                            minWidth: '170px',
+                            // minWidth: '170px',
                             boxShadow: 'none',
                             height: '40px',
                             border: '2px solid #393939',
