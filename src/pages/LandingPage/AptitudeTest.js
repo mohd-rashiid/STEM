@@ -5,7 +5,6 @@ import { Box, Grid, Link, Stack, Button, Container, Typography } from '@mui/mate
 
 import { paths } from 'src/routes/routes/paths';
 
-import { frontEndUrl } from 'src/server/api/http';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
@@ -302,7 +301,7 @@ export function AptitudeTest() {
         </Stack>
       </Grid>
       <Stack marginTop={3} flexDirection="row" justifyContent="center">
-        <a href={`${frontEndUrl}/academy-login?isExam`} target="_blank" rel="noreferrer">
+        <a href={`${paths.public.academy_login}?isExam`} target="_blank" rel="noreferrer">
           <Button
             variant="contained"
             className="px-1"
