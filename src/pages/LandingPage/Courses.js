@@ -209,7 +209,7 @@ export default function CoursePage() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <Button className="course-main-button2-mobile">Try Our Free Class</Button>
+                          <Button className="course-main-button2-mobile"> Try our free class</Button>
                         </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
@@ -298,7 +298,7 @@ export default function CoursePage() {
                         rel="noreferrer"
                       >
                         <Button className="course-main-button2" fullWidth>
-                          try our free class
+                          Try our free class
                         </Button>
                       </Link>
                     </Grid>
