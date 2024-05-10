@@ -337,14 +337,10 @@ export default function FacilitatorPage() {
                     alignItems: 'center',
                     justifyContent: 'space-around',
                   }}
-                  ml={!isMobile && '90px'}
+                  ml={!isMobile && '80px'}
                 >
                   <Stack>
-                    <a
-                      href="https://admin.stem-xpert.com/auth/academy-registration"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="lg"
@@ -369,11 +365,7 @@ export default function FacilitatorPage() {
                     alignItems="start"
                     justifyContent="center"
                   >
-                    <a
-                      href="https://admin.stem-xpert.com/academy/home"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
                       <Button
                         // variant="contained"
                         className=""
@@ -419,7 +411,11 @@ export default function FacilitatorPage() {
           className="mini-basic-card"
         >
           {isMobile === true ? (
-            <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+            <Container
+              className="landgmainsection"
+              maxWidth="lg"
+              sx={{ pb: !isMobile && 7, pt: 2 }}
+            >
               <Grid
                 container
                 spacing={2}
@@ -570,76 +566,69 @@ export default function FacilitatorPage() {
             <Grid container spacing={0} width="100%">
               <Grid container spacing={2} className="image-container">
                 {/* Text Column */}
-
-                <Grid
-                  item
-                  xs={12}
-                  sm={6}
-                  className="image-box"
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-around',
-                  }}
-                >
-                  <Stack>
-                    <a
-                      href="https://admin.stem-xpert.com/academy/home"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Button
-                        variant="contained"
-                        size="lg"
-                        style={{
-                          width: isMobile === true ? '100%' : 'auto',
-                          minWidth: '170px',
-                          borderRadius: 8,
-                          backgroundColor: '#05286C',
-                          boxShadow: 'none',
-                          height: '40px',
-                          paddingLeft: isMobile ? 10 : 30,
-                          paddingRight: isMobile ? 15 : 30,
-                        }}
-                      >
-                        Enroll Now
-                      </Button>
-                    </a>
-                  </Stack>
-                  <Stack
-                    sx={{ marginLeft: isMobile ? 2 : 5 }}
-                    display="flex"
-                    alignItems="start"
-                    justifyContent="center"
+                {!isMobile && (
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    className="image-box"
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-around',
+                    }}
                   >
-                    <a
-                      href="https://admin.stem-xpert.com/academy/home"
-                      target="_blank"
-                      rel="noreferrer"
+                    <Stack>
+                      <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
+                        <Button
+                          variant="contained"
+                          size="lg"
+                          style={{
+                            width: isMobile === true ? '100%' : 'auto',
+                            minWidth: '170px',
+                            borderRadius: 8,
+                            backgroundColor: '#05286C',
+                            boxShadow: 'none',
+                            height: '40px',
+                            paddingLeft: isMobile ? 10 : 30,
+                            paddingRight: isMobile ? 15 : 30,
+                          }}
+                        >
+                          Enroll Now
+                        </Button>
+                      </a>
+                    </Stack>
+                    <Stack
+                      sx={{ marginLeft: isMobile ? 2 : 5 }}
+                      display="flex"
+                      alignItems="start"
+                      justifyContent="center"
                     >
-                      <Button
-                        // variant="contained"
-                        className=""
-                        size="lg"
-                        style={{
-                          width: isMobile === true ? '100%' : 'auto',
-                          minWidth: '170px',
-                          boxShadow: 'none',
-                          height: '40px',
-                          border: '2px solid #393939',
-                          backgroundColor: '',
-                          color: '#fff',
-                          paddingLeft: isMobile === true ? 15 : 30,
-                          paddingRight: isMobile === true ? 15 : 30,
-                        }}
-                      >
-                        Free Class
-                      </Button>
-                    </a>
-                  </Stack>
-                </Grid>
+                      <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
+                        <Button
+                          // variant="contained"
+                          className=""
+                          size="lg"
+                          style={{
+                            width: isMobile === true ? '100%' : 'auto',
+                            minWidth: '170px',
+                            boxShadow: 'none',
+                            height: '40px',
+                            border: '2px solid #393939',
+                            backgroundColor: '',
+                            color: '#fff',
+                            paddingLeft: isMobile === true ? 15 : 30,
+                            paddingRight: isMobile === true ? 15 : 30,
+                          }}
+                        >
+                          Free Class
+                        </Button>
+                      </a>
+                    </Stack>
+                  </Grid>
+                )}
                 {isMobile && (
-                  <Typography className="mini-card-curriculum" sx={{ padding: 5 }}>
+                  <Typography className="mini-card-curriculum" sx={{ pt: 4 }}>
                     Curriculum
                   </Typography>
                 )}
@@ -667,6 +656,67 @@ export default function FacilitatorPage() {
                     {/* <li>Internet of Things (IoT)</li> */}
                   </ul>
                 </Box>
+                {isMobile && (
+                  <Grid
+                    item
+                    xs={12}
+                    sm={6}
+                    className="image-box"
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-around',
+                    }}
+                  >
+                    <Stack>
+                      <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
+                        <Button
+                          variant="contained"
+                          size="lg"
+                          style={{
+                            width: isMobile === true ? '100%' : 'auto',
+                            minWidth: '170px',
+                            borderRadius: 8,
+                            backgroundColor: '#05286C',
+                            boxShadow: 'none',
+                            height: '40px',
+                            paddingLeft: isMobile ? 10 : 30,
+                            paddingRight: isMobile ? 15 : 30,
+                          }}
+                        >
+                          Enroll Now
+                        </Button>
+                      </a>
+                    </Stack>
+                    <Stack
+                      sx={{ marginLeft: isMobile ? 2 : 5 }}
+                      display="flex"
+                      alignItems="start"
+                      justifyContent="center"
+                    >
+                      <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
+                        <Button
+                          // variant="contained"
+                          className=""
+                          size="lg"
+                          style={{
+                            width: isMobile === true ? '100%' : 'auto',
+                            minWidth: '170px',
+                            boxShadow: 'none',
+                            height: '40px',
+                            border: '2px solid #393939',
+                            backgroundColor: '',
+                            color: '#fff',
+                            paddingLeft: isMobile === true ? 15 : 30,
+                            paddingRight: isMobile === true ? 15 : 30,
+                          }}
+                        >
+                          Free Class
+                        </Button>
+                      </a>
+                    </Stack>
+                  </Grid>
+                )}
               </Grid>
             </Grid>
           </Stack>
