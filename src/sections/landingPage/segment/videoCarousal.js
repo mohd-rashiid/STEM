@@ -67,7 +67,7 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
     dots: false,
     infinite: true,
     speed: 300,
-    slidesToShow: screenWidth === 1024 ? 2 : 4,
+    slidesToShow: screenWidth === 1024 ? 2 : 3,
     slidesToScroll: 3,
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
