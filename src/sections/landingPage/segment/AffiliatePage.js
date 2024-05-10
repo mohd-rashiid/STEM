@@ -74,13 +74,13 @@ function AffiliatePage({ featuresBoxes }) {
                   <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
                     <Typography className="lab-experience-box-title">Affiliate Marketing</Typography>
                     <Stack>
-                      <Typography className="affiliate-box-title-description" sx={{ py: 2 }}>
+                      <Typography className="affiliate-box-title-description" textAlign="justify" sx={{ py: 2, pr:1 }}>
                         {`Elevate your income by showcasing STEM-Xpert products within your local community, network, or
                         on social media platforms. If you're a marketing enthusiast with influential skills, adept at
                         driving traffic, and skilled in building relationships with potential customers, seize the
                         opportunity to collaborate with STEM-Xpert and thrive as a successful Affiliate Marketer.`}
                       </Typography>
-                      <Typography className="affiliate-box-title-description">
+                      <Typography className="affiliate-box-title-description" textAlign="justify" pr={1}>
                         Our commitment extends to providing comprehensive operational and marketing support, along with
                         the necessary resources for your success. Each partner will receive a personalized dashboard for
                         tracking sales activity and monitoring referral income. Join forces with STEM-Xpert and embark

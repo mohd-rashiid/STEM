@@ -57,8 +57,7 @@ function Form() {
                     <Stack>
                       <Typography className="online-offline-course-banner-description" sx={{ py: 2 }}>
                         Discover the future firsthand by immersing yourself in our state-of-the-art lab, where curiosity
-                        meets cutting-edge technology.
-                        <br /> Explore, experiment, and experience the thrill of discovery—all at no cost. Join us and
+                        meets cutting-edge technology. Explore, experiment, and experience the thrill of discovery—all at no cost. Join us and
                         witness the limitless possibilities at our lab!
                       </Typography>
                     </Stack>
