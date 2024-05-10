@@ -70,14 +70,14 @@ function LearningPage({ featuresBoxes, refValue }) {
                     <Stack className="" sx={{ pt: 3 }}>
                       <Typography className="lab-experience-box-title">Learning Center </Typography>
                       <Stack>
-                        <Typography className="affiliate-box-title-description" sx={{ py: 2 }}>
+                        <Typography className="affiliate-box-title-description" textAlign="justify" sx={{ py: 2, pr:1 }}>
                           STEM-Xpert Learning Center is an innovative hub dedicated to delivering interdisciplinary and
                           experiential education for students and graduates from Grade 1 to 12 in the realms of STEM,
                           Robotics, Artificial Intelligence, Machine Learning, Internet of Things, 3D Printing, and
                           Coding. With our unique approach to interdisciplinary and experiential learning, the Learning
                           Center presents a remarkable business prospect in STEM education.
                         </Typography>
-                        <Typography className="affiliate-box-title-description">
+                        <Typography className="affiliate-box-title-description" textAlign="justify" pr={1}>
                           This venture requires minimal investment and space, making it an ideal opportunity with
                           substantial profit potential. As a pioneer in the industry, we offer a rapidly expanding
                           business model, providing services such as camps, workshops, and events focused on AI,

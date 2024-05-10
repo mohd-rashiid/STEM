@@ -21,6 +21,7 @@ VideoCarousel.propTypes = {
 };
 export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
   const { isMobile } = useDevice();
+  const screenWidth = window.screen.width;
 
   // eslint-disable-next-line react/no-unstable-nested-components
   const CustomPrevArrow = (props) => {
@@ -66,7 +67,7 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
     dots: false,
     infinite: true,
     speed: 300,
-    slidesToShow: 3,
+    slidesToShow: screenWidth === 1024 ? 2 : 4,
     slidesToScroll: 3,
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
