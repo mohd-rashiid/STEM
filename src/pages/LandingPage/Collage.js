@@ -386,14 +386,14 @@ export default function CollagePage() {
                   xs={12}
                   sm={6}
                   className="content-box"
-                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}
+                  sx={{ display: 'flex', alignItems: 'start', justifyContent: 'flex-start' }}
                 >
-                  <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px' }}>
+                  <ul className="list-items" style={{ paddingLeft: isMobile ? '30px' : '35px' }}>
                     <li>Electronics</li>
                     <li>Python Coding</li>
                     <li>Arduino Circuits Programming</li>
                   </ul>
-                  <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px' }}>
+                  <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '215px' }}>
                     <li> Artificial Intelligence (AI)</li>
                     <li>Robotics Programming</li>
                     <li>Internet of Things (IoT)</li>
@@ -747,7 +747,7 @@ export default function CollagePage() {
                         <li>Arduino Circuits Programming</li>
                         <li>Robotics Programming</li>
                       </ul>
-                      <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px' }}>
+                      <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '230px' }}>
                         <li>Artificial Intelligence (AI)</li>
                         <li>PCB Fabrication</li>
                         <li>Internet of Things (IoT)</li>
