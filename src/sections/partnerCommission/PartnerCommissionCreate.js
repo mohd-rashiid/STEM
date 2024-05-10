@@ -16,7 +16,6 @@ import {
   Dialog,
   Checkbox,
   TextField,
-  InputLabel,
   Typography,
   DialogTitle,
   Autocomplete,
@@ -386,7 +385,7 @@ export default function CreatePartnerCommissionDialog({
   // console.log(isUpdate?.country?.name);
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      {role === 'admin' && (
+      {role === 'super_admin' && (
         <Stack>
           <Autocomplete
             id="country-select-demo"
@@ -406,6 +405,7 @@ export default function CreatePartnerCommissionDialog({
               <TextField
                 {...params}
                 label="Country"
+                required
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -445,7 +445,16 @@ export default function CreatePartnerCommissionDialog({
           )}
         />
       </Stack>
-      <Stack spacing={1.5}>
+      <Typography display="flex" alignItems="center">
+          <Checkbox
+            value="school"
+            checked={typeData?.includes('school')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
+          School
+        </Typography>
+      <Stack direction='row' spacing={1.5}>
         <RHFTextField
           name="direct_commission"
           label="Direct Income"
@@ -453,9 +462,7 @@ export default function CreatePartnerCommissionDialog({
           required
           placeholder="Direct Income"
         />
-      </Stack>
-      <Stack spacing={1.5}>
-        <RHFTextField
+          <RHFTextField
           name="hierarchy_commission"
           type="number"
           required
@@ -463,9 +470,59 @@ export default function CreatePartnerCommissionDialog({
           label="Hierarchy Income"
         />
       </Stack>
-      <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel>
-      <Stack lg={3} sx={{ width: '100%' }} direction="row" spacing={2}>
-        {/* <FormControl required name="type">
+      <Typography display="flex" alignItems="center">
+          <Checkbox
+            value="course"
+            checked={typeData?.includes('course')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
+          Course
+        </Typography>
+        <Stack direction='row' spacing={1.5}>
+        <RHFTextField
+          name="direct_commission"
+          label="Direct Income"
+          type="number"
+          required
+          placeholder="Direct Income"
+        />
+          <RHFTextField
+          name="hierarchy_commission"
+          type="number"
+          required
+          placeholder="Hierarchy Income"
+          label="Hierarchy Income"
+        />
+      </Stack>
+      <Typography display="flex" alignItems="center">
+          <Checkbox
+            value="other"
+            checked={typeData?.includes('other')}
+            onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
+            size="medium"
+          />
+          Product
+        </Typography>
+        <Stack direction='row' spacing={1.5}>
+        <RHFTextField
+          name="direct_commission"
+          label="Direct Income"
+          type="number"
+          required
+          placeholder="Direct Income"
+        />
+          <RHFTextField
+          name="hierarchy_commission"
+          type="number"
+          required
+          placeholder="Hierarchy Income"
+          label="Hierarchy Income"
+        />
+      </Stack>
+      {/* <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel> */}
+      {/* <Stack lg={3} sx={{ width: '100%' }} direction="row" spacing={2}>
+        <FormControl required name="type">
           <InputLabel sx={{ backgroundColor: 'white' }}>Partner Income Type</InputLabel>
           <Select value={type} onChange={handleTypeChange}>
             {statusOptions.map((option) => (
@@ -474,7 +531,7 @@ export default function CreatePartnerCommissionDialog({
               </MenuItem>
             ))}
           </Select>
-        </FormControl> */}
+        </FormControl>
         <Typography display="flex" alignItems="center">
           <Checkbox
             value="school"
@@ -502,7 +559,7 @@ export default function CreatePartnerCommissionDialog({
           />
           Other
         </Typography>
-      </Stack>
+      </Stack> */}
       <Stack
         sx={{ marginBottom: '1rem' }}
         alignItems="center"
