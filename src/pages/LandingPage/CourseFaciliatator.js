@@ -346,7 +346,7 @@ export default function FacilitatorPage() {
                         size="lg"
                         style={{
                           width: isMobile === true ? '100%' : 'auto',
-                          minWidth: '170px',
+                          minWidth:  isMobile ? '100px' : '170px',
                           borderRadius: 8,
                           backgroundColor: '#05286C',
                           boxShadow: 'none',
@@ -372,7 +372,7 @@ export default function FacilitatorPage() {
                         size="lg"
                         style={{
                           width: isMobile === true ? '100%' : 'auto',
-                          minWidth: isMobile ? '0px' : '170px',
+                          minWidth: isMobile ? '100px' : '170px',
                           boxShadow: 'none',
                           height: '40px',
                           border: '2px solid #393939',
@@ -585,7 +585,7 @@ export default function FacilitatorPage() {
                           size="lg"
                           style={{
                             width: isMobile === true ? '100%' : 'auto',
-                            minWidth: '170px',
+                            minWidth: isMobile ? '100px' : '170px',
                             borderRadius: 8,
                             backgroundColor: '#05286C',
                             boxShadow: 'none',
@@ -675,7 +675,7 @@ export default function FacilitatorPage() {
                           size="lg"
                           style={{
                             width: isMobile === true ? '100%' : 'auto',
-                            minWidth: '170px',
+                            minWidth: isMobile ? '100px' : '170px',
                             borderRadius: 8,
                             backgroundColor: '#05286C',
                             boxShadow: 'none',
