@@ -71,7 +71,14 @@ function LabModelView() {
         <Grid item md="6">
           <Typography fontSize={24} fontWeight={700}>
             {LabModelDetails?.title}
-            <Typography fontSize={15} fontWeight={400} textAlign="justify" color="#637381" pt="8px" pr={3}>
+            <Typography
+              fontSize={15}
+              fontWeight={400}
+              textAlign="justify"
+              color="#637381"
+              pt="8px"
+              pr={3}
+            >
               {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
             </Typography>
           </Typography>
@@ -105,11 +112,14 @@ function LabModelView() {
         </Grid>
         <Grid item md="6">
           <SupportMaterials materialData={supportMaterial} />
-          <Stack mt={8}>
+          {/* <Stack mt={8}>
           <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
-          </Stack>
+          </Stack> */}
         </Grid>
       </Grid>
+      <Stack mt={8}>
+        <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
+      </Stack>
     </Container>
   );
 }

@@ -62,6 +62,15 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const [labImagePreview, setLabImagePreview] = useState([]);
+  const [labEquipmentImagePreview, setLabEquipmentImagePreview] = useState([]);
+
+  const setLabEquipmentImagePreviews = (index, imageUrl) => {
+    setLabEquipmentImagePreview(prevState => {
+      const updatedPreviews = [...prevState];
+      updatedPreviews[index] = imageUrl;
+      return updatedPreviews;
+    });
+  };
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
@@ -371,7 +380,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     </Stack>
                   </Stack>
 
-                  <Stack spacing={2} direction="column" width="100%" sx={{ px: 4}}>
+                  <Stack spacing={2} direction="column" width="100%" sx={{ px: 4 }}>
                     <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
                       Images
                     </Typography>
@@ -420,6 +429,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               name={`equipment_list[${index}].name`}
                               label="Name"
                               InputLabelProps={{ shrink: true }}
+                              sx={{ width: '35%' }}
                             />
 
                             <RHFTextField
@@ -427,6 +437,18 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               name={`equipment_list[${index}].description`}
                               label="Description"
                               InputLabelProps={{ shrink: true }}
+                              sx={{ width: '35%' }}
+                            />
+                            <FileUploadCustom
+                              key={`fileUpload-${index}`} // Key added to ensure proper rendering
+                              uploadUrl="stemxpert"
+                              setImagesPreview={(imageUrl) => setLabEquipmentImagePreviews(index, imageUrl)}
+                              imagesPreview={labEquipmentImagePreview[index]}
+                              title="Upload Image"
+                              isMultiple
+                              // isLogo={true}
+                              imageSize={4}
+                              // isUpdate={isUpdateData}
                             />
 
                             <IconButton

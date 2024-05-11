@@ -322,7 +322,10 @@ const publicRoutes = [
       <RegisterLayout
         name="School"
         image={SchoolBg}
-        text="Empower your students with cutting-edge technology education. Register your school to unlock a world of possibilities in coding, robotics, and beyond."
+        text="Become a STEAM based Futuristic School. Empower your students with
+        Coding,
+        Robotics, Artificial Intelligence and beyond, prepare them for the Robotics &
+        Artificial Intelligence era! Register Now"
         route={paths.public.school_login}
       >
         <SchoolRegistration />

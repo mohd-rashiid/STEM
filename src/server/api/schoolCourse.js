@@ -125,7 +125,27 @@ export const createCompletedContent = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         dispatch(
-          activeSnack({ type: 'success', message: 'Session Completed' })
+          activeSnack({ type: 'success', message: 'Completion status updated!' })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createUnCompletedContent = createAsyncThunk(
+  'school-course/create',
+  async ({ contentId, schoolCourseId, dispatch }) => {
+    try {
+      const URL = `school-course/admin/${contentId}/${schoolCourseId}`;
+      const response = await post(URL);
+      if (response) {
+        dispatch(
+          activeSnack({ type: 'success', message: 'Completion status updated!' })
         );
         return response;
       }

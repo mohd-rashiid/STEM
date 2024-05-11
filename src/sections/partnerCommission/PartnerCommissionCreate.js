@@ -14,7 +14,7 @@ import {
   Box,
   Stack,
   Dialog,
-  Checkbox,
+  // Checkbox,
   TextField,
   Typography,
   DialogTitle,
@@ -72,22 +72,23 @@ export default function CreatePartnerCommissionDialog({
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
 
-  const [typeData, setTypeData] = useState([]);
+  // const [typeData, setTypeData] = useState([]);
 
-  const handleTypeData = (value, checked) => {
-    if (checked) {
-      setTypeData((prevData) => [...prevData, value]);
-    } else {
-      // Remove the value from the array
-      setTypeData((prevData) => prevData.filter((item) => item !== value));
-    }
-  };
+  // const handleTypeData = (value, checked) => {
+  //   if (checked) {
+  //     setTypeData((prevData) => [...prevData, value]);
+  //   } else {
+  //     // Remove the value from the array
+  //     setTypeData((prevData) => prevData.filter((item) => item !== value));
+  //   }
 
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setTypeData((prevData) => [...prevData, isUpdate?.type]);
-    }
-  }, [isUpdate]);
+  // };
+
+  // useEffect(() => {
+  //   if (isUpdate?._id) {
+  //     setTypeData((prevData) => [...prevData, isUpdate?.type]);
+  //   }
+  // }, [isUpdate]);
 
   const [type, setType] = useState('');
   // console.log(selectedCountry);
@@ -190,6 +191,7 @@ export default function CreatePartnerCommissionDialog({
     direct_commission: Yup.string(),
     hierarchy_commission: Yup.string(),
     type: Yup.string(),
+    
   });
 
   // const defaultValues = useMemo(
@@ -206,8 +208,12 @@ export default function CreatePartnerCommissionDialog({
       return {
         // country: isUpdate?.country_code || '',
         // partner_type: isUpdate?.partner_type || '',
-        direct_commission: isUpdate?.direct_commission || '',
-        hierarchy_commission: isUpdate?.hierarchy_commission || '',
+        direct_commission_school: isUpdate?.direct_commission_school || '',
+        hierarchy_commission_school: isUpdate?.hierarchy_commission_school || '',
+        direct_commission_course: isUpdate?.direct_commission_course || '',
+        hierarchy_commission_course: isUpdate?.hierarchy_commission_course || '',
+        direct_commission_product: isUpdate?.direct_commission_product || '',
+        hierarchy_commission_product: isUpdate?.hierarchy_commission_product || '',
         setType: isUpdate?.type || '',
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
@@ -223,10 +229,7 @@ export default function CreatePartnerCommissionDialog({
   }, [
     defaultCountry,
     defaultPartnertype,
-    isUpdate?._id,
-    isUpdate?.direct_commission,
-    isUpdate?.hierarchy_commission,
-    isUpdate?.type,
+    isUpdate
   ]);
 
   useEffect(() => {
@@ -279,22 +282,69 @@ export default function CreatePartnerCommissionDialog({
   //   handleClear();
   //   // console.log(data);
   // });
+
+
   const onSubmit = handleSubmit(async (data) => {
+    const dataArray =[]
+    if (data?.direct_commission_school || data?.hierarchy_commission_school) {
+      dataArray.push(
+        {
+        country: selectedCountry,
+        partner_type: selectedPartnerType,
+        direct_commission: parseInt(data?.direct_commission_school),
+        hierarchy_commission: parseInt(data?.hierarchy_commission_school),
+        type:'school'
+      },
+      )
+    }
+    if (data?.direct_commission_course || data?.hierarchy_commission_course) {
+      dataArray.push(
+        {
+        country: selectedCountry,
+        partner_type: selectedPartnerType,
+        direct_commission: parseInt(data?.direct_commission_course),
+        hierarchy_commission: parseInt(data?.hierarchy_commission_course),
+        type:'course'
+      },
+      )
+    }
+    if (data?.direct_commission_product || data?.hierarchy_commission_product) {
+      dataArray.push(
+        {
+        country: selectedCountry,
+        partner_type: selectedPartnerType,
+        direct_commission: parseInt(data?.direct_commission_product),
+        hierarchy_commission: parseInt(data?.hierarchy_commission_product),
+        type:'product'
+      },
+      )
+    }
+      // {
+      //   direct_commission: parseInt(data?.direct_commission_course),
+      //   hierarchy_commission: parseInt(data?.hierarchy_commission_course),
+      //   type:'course'
+      // },
+      // {
+      //   direct_commission: parseInt(data?.direct_commission_product),
+      //   hierarchy_commission: parseInt(data?.hierarchy_commission_product),
+      //   type:'product'
+      // },
     const CreateCredentials = {
       state: {
-        types: typeData,
-        data: {
-          country: selectedCountry,
-          partner_type: selectedPartnerType,
-          // type,
-          direct_commission: parseInt(data?.direct_commission),
-          hierarchy_commission: parseInt(data?.hierarchy_commission),
-        },
+        partner_commission_data: dataArray
+        // types: typeData,
+        // data: {
+        //   country: selectedCountry,
+        //   partner_type: selectedPartnerType,
+        //   direct_commission: parseInt(data?.direct_commission),
+        //   hierarchy_commission: parseInt(data?.hierarchy_commission),
+        // },
       },
       dispatch,
       handleClose,
       handleClear,
     };
+    console.log('CreateCredentials', CreateCredentials);
     const UpdateCredentials = {
       state: {
         // ...data,
@@ -445,25 +495,26 @@ export default function CreatePartnerCommissionDialog({
           )}
         />
       </Stack>
+
       <Typography display="flex" alignItems="center">
-          <Checkbox
+          {/* <Checkbox
             value="school"
             checked={typeData?.includes('school')}
             onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
             size="medium"
-          />
+          /> */}
           School
         </Typography>
       <Stack direction='row' spacing={1.5}>
         <RHFTextField
-          name="direct_commission"
+          name="direct_commission_school"
           label="Direct Income"
           type="number"
           required
           placeholder="Direct Income"
         />
           <RHFTextField
-          name="hierarchy_commission"
+          name="hierarchy_commission_school"
           type="number"
           required
           placeholder="Hierarchy Income"
@@ -471,24 +522,24 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Typography display="flex" alignItems="center">
-          <Checkbox
+          {/* <Checkbox
             value="course"
             checked={typeData?.includes('course')}
             onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
             size="medium"
-          />
+          /> */}
           Course
         </Typography>
         <Stack direction='row' spacing={1.5}>
         <RHFTextField
-          name="direct_commission"
+          name="direct_commission_course"
           label="Direct Income"
           type="number"
           required
           placeholder="Direct Income"
         />
           <RHFTextField
-          name="hierarchy_commission"
+          name="hierarchy_commission_course"
           type="number"
           required
           placeholder="Hierarchy Income"
@@ -496,24 +547,24 @@ export default function CreatePartnerCommissionDialog({
         />
       </Stack>
       <Typography display="flex" alignItems="center">
-          <Checkbox
-            value="other"
-            checked={typeData?.includes('other')}
+          {/* <Checkbox
+            value="product"
+            checked={typeData?.includes('product')}
             onChange={(e) => handleTypeData(e.target.value, e.target.checked)}
             size="medium"
-          />
+          /> */}
           Product
         </Typography>
         <Stack direction='row' spacing={1.5}>
         <RHFTextField
-          name="direct_commission"
+          name="direct_commission_product"
           label="Direct Income"
           type="number"
           required
           placeholder="Direct Income"
         />
           <RHFTextField
-          name="hierarchy_commission"
+          name="hierarchy_commission_product"
           type="number"
           required
           placeholder="Hierarchy Income"

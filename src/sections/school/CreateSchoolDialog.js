@@ -17,6 +17,7 @@ import {
   Alert,
   Dialog,
   TextField,
+  Typography,
   DialogTitle,
   Autocomplete,
   DialogContent,
@@ -30,6 +31,8 @@ import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+
+import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateSchoolDialog.propTypes = {
   open: PropTypes.bool,
@@ -58,6 +61,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   // const [selectedPartnerId, setSelectedPartnerId] = useState();
   // const [partnerSearchText, setPartnerSearchText] = useState('');
   // LabModel
+
+  const [profileImage, setProfileImage] = useState([]);
 
   const [selectedLabModel, setSelectedLabModel] = useState();
   const [searchLabModelText, setSearchLabModelText] = useState('');
@@ -569,6 +574,21 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       size="small"
                     />
                   )}
+                />
+              </Stack>
+              <Stack spacing={2} direction="column" width="100%" pl={1}>
+                <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
+                  Images
+                </Typography>
+                <FileUploadCustom
+                  uploadUrl="stemxpert"
+                  setImagesPreview={setProfileImage}
+                  imagesPreview={profileImage}
+                  title="Upload Image"
+                  isMultiple
+                  // isLogo={true}
+                  imageSize={4}
+                  // isUpdate={isUpdateData}
                 />
               </Stack>
               <DialogActions>

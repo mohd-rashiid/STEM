@@ -10,11 +10,8 @@ import LogoLg from 'src/components/logo/logoLg';
 
 // ----------------------------------------------------------------------
 
-export default function AuthClassicLayoutModified({ children, image, title, role }) {
+export default function AuthClassicLayoutModified({ children, image, title, userRole }) {
   const mdUp = useResponsive('up', 'md');
-
-
-
 
   const renderContent = (
     <Stack
@@ -23,7 +20,6 @@ export default function AuthClassicLayoutModified({ children, image, title, role
         mx: 'auto',
         maxWidth: 580,
         px: { xs: 2, md: 10 },
-
       }}
     >
       {children}
@@ -56,10 +52,16 @@ export default function AuthClassicLayoutModified({ children, image, title, role
         >
           Hey, Welcome <br /> back!
         </Typography>
-        <Typography variant="body1" sx={{ maxWidth: 360, textAlign: 'left', color: 'white' }}>
-          Greetings, esteemed Administrator! Your presence is pivotal in navigating the realm of our
+        <Typography variant="body1" sx={{ maxWidth: 380, textAlign: 'left', color: 'white' }}>
+          {userRole === 'school'
+            ? `Experience Our Lab For Free! Skill-Based Education : Future of
+           EducationDive into a creative space, the launch pad for mastering future
+           technologies like Artificial Intelligence, Robotics, and Coding. Gain complete
+           access to training materials and on-demand videos with an individual school
+           dashboard.`
+            : `Greetings, esteemed Administrator! Your presence is pivotal in navigating the realm of our
           system. Please proceed by entering your designated credentials to unlock access to the
-          administrative panel.
+          administrative panel.`}
         </Typography>
       </Stack>
     </Stack>
@@ -95,8 +97,5 @@ AuthClassicLayoutModified.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
   title: PropTypes.string,
-  role: PropTypes.string,
+  userRole: PropTypes.string,
 };
-
-
-

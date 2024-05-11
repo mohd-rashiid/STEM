@@ -22,9 +22,10 @@ export default function CourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { schoolCourseDetails, contents } = useSelector((state) => ({
+  const { schoolCourseDetails, contents, schoolUserProfile } = useSelector((state) => ({
     schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
     contents: state.content.contents,
+    schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
   }));
 
   const courseData = schoolCourseDetails?.school_class?.class?.course;
@@ -143,6 +144,7 @@ export default function CourseSingleView({ minimal }) {
           page={pageContent}
           setPage={setPageContent}
           total={totalClassCount}
+          schoolProfile={schoolUserProfile}
         />
       </Container>
     </>

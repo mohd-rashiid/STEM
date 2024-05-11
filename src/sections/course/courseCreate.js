@@ -183,6 +183,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
       state: {
         ...data,
         images: courseImagePreview,
+        lab_model: selectedLabModel?.value,
       },
       CourseId: isUpdate?._id,
       dispatch,
