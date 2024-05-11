@@ -52,7 +52,7 @@ export default function ShareLinkAllCourse() {
                 <Grid sx={{ padding: '0' }}>
                   <Button
                     component={Link}
-                    to={`${frontEndUrl}${paths.auth.school_registration}?ref_id=${partnerDetails?.partner_code}`}
+                    to={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.partner_code}`}
                     variant="contained"
                     color="primary"
                     sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
@@ -62,7 +62,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${frontEndUrl}${paths.auth.school_registration}?ref_id=${partnerDetails?.partner_code}`}
+                    text={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
