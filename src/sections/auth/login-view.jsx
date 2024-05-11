@@ -147,11 +147,11 @@ export default function LoginView({ role }) {
         <Link
           // eslint-disable-next-line no-nested-ternary
           href={role === AuthRoles.partner
-              ? paths.auth.partner_registration
-              : role === AuthRoles.school
-                ? paths.auth.school_registration
-                : paths.auth.academy_registration
-          }
+            ? paths.public.partner_regstration
+            : role === AuthRoles.school
+              ? paths.public.school_regstration
+              : paths.public.academy_regstration
+        }
           variant="subtitle2"
           color="#00A76F"
         >
