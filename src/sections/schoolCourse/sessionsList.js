@@ -67,7 +67,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">
-            {!item?.is_locked && (
+            {schoolProfile?.is_subscribed || item?.is_free  && (
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px', width: '75%' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
