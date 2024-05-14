@@ -39,7 +39,7 @@ import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-export default function SaleItemListView({ minimal }) {
+export default function SaleItemListView({ minimal, partnerCode }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -207,6 +207,7 @@ export default function SaleItemListView({ minimal }) {
                   onDeleteRow={() => handleDeleteRow(row.id)}
                   loading={loading}
                   colSpan={TABLE_HEAD?.length}
+                  partner_code={partnerCode}
                 />
               ))}
             </TableBody>
@@ -255,4 +256,5 @@ export default function SaleItemListView({ minimal }) {
 
 SaleItemListView.propTypes = {
   minimal: PropTypes.any,
+  partnerCode: PropTypes.any
 };

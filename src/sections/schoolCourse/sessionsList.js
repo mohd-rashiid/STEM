@@ -75,7 +75,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total }) =
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                          {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && (
                             <TextSnippetIcon sx={{ color: '#795192' }} />
                           )}
                           {(item?.video_url || item?.video_url?.length > 0) && (
@@ -172,7 +172,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total }) =
                     >
                       {item?.title}
                       <Stack direction="row" spacing={0} mt="12px">
-                        {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                        {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && (
                           <TextSnippetIcon sx={{ color: '#795192' }} />
                         )}
                         {(item?.video_url || item?.video_url?.length > 0) && (

@@ -84,7 +84,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       page: 1,
       search: searchPartnerTypeText,
       dispatch,
-      limit: 10,
+      limit: sessionStorage.getItem(`rowsPerPage_partnerType`),
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, searchPartnerTypeText]);
@@ -309,7 +309,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                       {...params}
                       label=" Head Partner Type"
                       // name="head_partner_type"
-                      required
+                      // required
                       onChange={(e) => setSearchPartnerTypeText(e.target.value)}
                       inputProps={{
                         ...params.inputProps,

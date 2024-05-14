@@ -18,7 +18,7 @@ export const createPartnerType = createAsyncThunk(
             page: 1,
             search: '',
             dispatch,
-            limit: sessionStorage.getItem(`rowsPerPage_${identifier}`),
+            limit: sessionStorage.getItem(`rowsPerPage_admin-partnerType`),
           })
         );
         return response;
@@ -39,7 +39,7 @@ export const getAllPartnerType = createAsyncThunk(
         limit || 5
       }`;
 
-      const URL_DROPDOWN = `/partner-type/admin/all?search=${search && search}`;
+      const URL_DROPDOWN = `/partner-type/admin/all?search=${search && search}&limit=${limit || 5}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       if (response) {
@@ -84,7 +84,7 @@ export const updatePartnerTypeDetails = createAsyncThunk(
             page: 1,
             search: '',
             dispatch,
-            limit: 10,
+            limit: sessionStorage.getItem(`rowsPerPage_admin-partnerType`),
           })
         );
         return response;
