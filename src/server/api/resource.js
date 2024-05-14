@@ -1,0 +1,100 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+
+import { del, get, put, post } from './http';
+import { activeSnack } from '../store/common';
+
+export const createResource = createAsyncThunk(
+  'resource/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/resource/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(activeSnack({ type: 'success', message: 'Resource created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllResources = createAsyncThunk(
+  'resource/list',
+  async ({ page, search, dispatch, limit }) => {
+    try {
+      const response = await get(
+        `/resource/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+      );
+      console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getResourceDetails = createAsyncThunk(
+  'resource/single',
+  async ({ resourceId, dispatch }) => {
+    try {
+      console.log('ID:', resourceId);
+      const response = await get(`/resource/admin/${resourceId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateResourceDetails = createAsyncThunk(
+  'resource/update',
+  async ({ state, resourceId, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/resource/admin/${resourceId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose){
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Resource updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteResource = createAsyncThunk(
+  'resource/delete',
+  async ({ resourceId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/resource/admin/${resourceId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'Resource deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

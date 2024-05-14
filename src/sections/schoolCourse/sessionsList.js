@@ -2,6 +2,7 @@ import React from 'react';
 import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import parse from 'html-react-parser';
+import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import { Check } from '@mui/icons-material';
@@ -14,7 +15,6 @@ import {
   Box,
   Card,
   Grid,
-  Link,
   Stack,
   Button,
   Typography,
@@ -67,94 +67,97 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md="12">
-            {schoolProfile?.is_subscribed || item?.is_free  && (
-              <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px', width: '75%' }}>
-                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                  <Stack>
-                    <Typography
-                      fontWeight={600}
-                      fontSize={16}
-                      display="flex"
-                      flexDirection="column"
-                    >
-                      {item?.title}
-                    </Typography>
-                  </Stack>
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    <Button
-                      component={Link}
-                      href={`${paths?.dashboard?.session_view(item?._id)}?search=${
-                        schoolCourseData?._id
-                      }`}
-                      variant="outlined"
-                      size="medium"
-                      sx={{
-                        border: '1px solid #919EAB52',
-                        px: 1,
-                        py: 0.5,
-                        '&:hover': {
-                          border: 'none',
-                        },
-                      }}
-                    >
-                      <Stack direction="row" spacing={0.5} alignItems="center">
-                        {(item?.pdf_url || item?.pdf_url?.length > 0) && (
-                          <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
-                        )}
-                        {(item?.video_url || item?.video_url?.length > 0) && (
-                          <PlayCircleIcon fontSize="small" sx={{ color: '#795192' }} />
-                        )}
-                        Go to lesson
-                      </Stack>
-                    </Button>
-                    {handleCompletedStatus(item?._id) && (
+            {(schoolProfile?.is_subscribed || item?.is_free) && (
+                <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px', width: '75%' }}>
+                  <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                    <Stack>
+                      <Typography
+                        fontWeight={600}
+                        fontSize={16}
+                        display="flex"
+                        flexDirection="column"
+                      >
+                        {item?.title}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems="center" spacing={1}>
                       <Button
+                        component={Link}
+                        // href={`${paths?.dashboard?.session_view(item?._id)}?search=${
+                        //   schoolCourseData?._id
+                        // }`}
+                        to={paths?.dashboard?.session_view(item?._id)}
+                        state={{ schoolCourseId: schoolCourseData?._id }}
+                        variant="outlined"
                         size="medium"
-                        onClick={() => handleUnCompletedContent(item?._id)}
                         sx={{
-                          border: 'none',
-                          px: '8px',
-                          py: '4px',
-                          fontWeight: 700,
-                          fontSize: '13px',
-                          color: '#22C55E',
+                          border: '1px solid #919EAB52',
+                          px: 1,
+                          py: 0.5,
+                          '&:hover': {
+                            border: 'none',
+                          },
                         }}
                       >
-                        <Check
-                          sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }}
-                        />
-                        Completed
+                        <Stack direction="row" spacing={0.5} alignItems="center">
+                          {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                            (item?.training_pdf_url && item?.training_pdf_url > 0)) && (
+                            <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
+                          )}
+                          {(item?.video_url || item?.video_url?.length > 0) && (
+                            <PlayCircleIcon fontSize="small" sx={{ color: '#795192' }} />
+                          )}
+                          Go to lesson
+                        </Stack>
                       </Button>
-                    )}
-                    {!handleCompletedStatus(item?._id) && (
-                      <Box display="flex" alignItems="center">
+                      {handleCompletedStatus(item?._id) && (
                         <Button
                           size="medium"
-                          onClick={() => handleCompletedContent(item?._id)}
+                          onClick={() => handleUnCompletedContent(item?._id)}
                           sx={{
-                            border: '1px solid #919EAB52',
+                            border: 'none',
                             px: '8px',
                             py: '4px',
-                            fontWeight: 600,
+                            fontWeight: 700,
                             fontSize: '13px',
-                            '&:hover': {
-                              backgroundColor: '#00A76F29',
-                              color: '#00A76F',
-                              border: 'none',
-                            },
+                            color: '#22C55E',
                           }}
                         >
-                          Mark as completed
+                          <Check
+                            sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }}
+                          />
+                          Completed
                         </Button>
-                      </Box>
-                    )}
-                  </Stack>
-                </Box>
-                <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
-                  {parse(item?.description)}
-                </Typography>
-              </Card>
-            )}
+                      )}
+                      {!handleCompletedStatus(item?._id) && (
+                        <Box display="flex" alignItems="center">
+                          <Button
+                            size="medium"
+                            onClick={() => handleCompletedContent(item?._id)}
+                            sx={{
+                              border: '1px solid #919EAB52',
+                              px: '8px',
+                              py: '4px',
+                              fontWeight: 600,
+                              fontSize: '13px',
+                              '&:hover': {
+                                backgroundColor: '#00A76F29',
+                                color: '#00A76F',
+                                border: 'none',
+                              },
+                            }}
+                          >
+                            Mark as completed
+                          </Button>
+                        </Box>
+                      )}
+                    </Stack>
+                  </Box>
+                  <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
+                    {parse(item?.description)}
+                  </Typography>
+                </Card>
+              )}
             {!schoolProfile?.is_subscribed && !item?.is_free && (
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px', width: '75%' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
@@ -195,7 +198,8 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       }}
                     >
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                        {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                          (item?.training_pdf_url && item?.training_pdf_url > 0)) && (
                           <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
                         )}
                         {(item?.video_url || item?.video_url?.length > 0) && (
@@ -251,5 +255,5 @@ SessionsList.propTypes = {
   page: PropType.any,
   setPage: PropType.any,
   total: PropType.any,
-  schoolProfile: PropType.any
+  schoolProfile: PropType.any,
 };

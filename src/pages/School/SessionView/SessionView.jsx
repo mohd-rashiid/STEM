@@ -30,8 +30,12 @@ import { paths } from 'src/routes/routes/paths';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { createCompletedContent } from 'src/server/api/schoolCourse';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
+import {
+  createCompletedContent,
+  getSchoolCourseDetails,
+  createUnCompletedContent,
+} from 'src/server/api/schoolCourse';
 
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
@@ -46,7 +50,7 @@ export default function SessionView({ minimal }) {
   const settings = useSettingsContext();
   const isMobile = useResponsive('down', 'md');
 
-  const schoolCourseId = location?.search.replace('?search=', '');
+  const school_course_id = location?.state?.schoolCourseId;
 
   const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
     contentDetails: state.content.contentDetails,
@@ -82,6 +86,14 @@ export default function SessionView({ minimal }) {
   }, [dispatch, contentDetails, pageContent]);
 
   useEffect(() => {
+    const credentials = {
+      schoolCourseId: school_course_id,
+      dispatch,
+    };
+    dispatch(getSchoolCourseDetails(credentials));
+  }, [dispatch, school_course_id]);
+
+  useEffect(() => {
     if (contentDetails?.video_url || contentDetails?.video_url?.length > 0) {
       setActiveTab('video');
     } else if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
@@ -96,10 +108,10 @@ export default function SessionView({ minimal }) {
   if (contentDetails?.video_url) {
     TABS.push({ value: 'video', label: 'Video' });
   }
-  if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+  if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
     TABS.push({ value: 'document', label: 'Trainer PPT' });
   }
-  if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
+  if (contentDetails?.training_pdf_url && contentDetails?.training_pdf_url?.length > 0) {
     TABS.push({ value: 'training', label: 'Trainer Material' });
   }
 
@@ -112,6 +124,16 @@ export default function SessionView({ minimal }) {
       dispatch,
     };
     dispatch(createCompletedContent(credentials));
+  };
+
+  const handleUnCompletedContent = (id) => {
+    const finalId = schoolCourseDetails?.completed_contents?.find((item) => item?.content === id);
+    const credentials = {
+      contentId: finalId?._id,
+      schoolCourseId: schoolCourseDetails?._id,
+      dispatch,
+    };
+    dispatch(createUnCompletedContent(credentials));
   };
 
   const handleCompletedStatus = () => {
@@ -156,7 +178,7 @@ export default function SessionView({ minimal }) {
         <Button
           startIcon={<ArrowBackIcon />}
           component={Link}
-          to={paths?.dashboard?.course_view(schoolCourseId)}
+          to={paths?.dashboard?.course_view(schoolCourseDetails?._id)}
           variant="outlined"
           type="button"
           sx={{ mb: 3, px: 2 }}
@@ -170,16 +192,21 @@ export default function SessionView({ minimal }) {
                 {contentDetails?.title}
               </Typography>
               {handleCompletedStatus() ? (
-                <Typography
-                  fontWeight={700}
-                  fontSize={15}
-                  color="#22C55E"
-                  display="flex"
-                  alignItems="center"
+                <Button
+                  size="medium"
+                  onClick={() => handleUnCompletedContent(contentDetails?._id)}
+                  sx={{
+                    border: 'none',
+                    px: '8px',
+                    py: '4px',
+                    fontWeight: 700,
+                    fontSize: '13px',
+                    color: '#22C55E',
+                  }}
                 >
-                  <Check sx={{ color: '#22C55E', mr: '8px', width: '20px', height: '20px' }} />
+                  <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
                   Completed
-                </Typography>
+                </Button>
               ) : (
                 <Button
                   size="small"
@@ -225,46 +252,80 @@ export default function SessionView({ minimal }) {
             {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
             <Scrollbar sx={{ maxHeight: '700px' }}>
               {contents?.contents?.map((item, key) => (
-                <Link
-                  key={key}
-                  to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <Card
-                    sx={{
-                      mb: 2,
-                      backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
-                      color:
-                        item?._id === contentDetails?._id &&
-                        settings?.themeMode === 'dark' &&
-                        'black',
-                    }}
-                  >
-                    <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                      <Typography
-                        fontWeight={600}
-                        fontSize={14}
-                        display="flex"
-                        flexDirection="column"
+                <>
+                  {item?.is_free ? (
+                    <Link
+                      key={key}
+                      to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Card
+                        sx={{
+                          mb: 2,
+                          backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                          color:
+                            item?._id === contentDetails?._id &&
+                            settings?.themeMode === 'dark' &&
+                            'black',
+                        }}
                       >
-                        {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
-                        <Stack direction="row" spacing={0} my="12px">
-                          {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && (
-                            <TextSnippetIcon sx={{ color: '#795192' }} />
-                          )}
-                          {(item?.video_url || item?.video_url?.length > 0) && (
-                            <PlayCircleIcon sx={{ color: '#795192' }} />
-                          )}
-                        </Stack>
-                      </Typography>
-                      {!item?.is_free && (
+                        <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                          <Typography
+                            fontWeight={600}
+                            fontSize={14}
+                            display="flex"
+                            flexDirection="column"
+                          >
+                            {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
+                            <Stack direction="row" spacing={0} my="12px">
+                              {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                                (item?.training_pdf_url && item?.training_pdf_url?.length > 0)) && (
+                                <TextSnippetIcon sx={{ color: '#795192' }} />
+                              )}
+                              {(item?.video_url || item?.video_url?.length > 0) && (
+                                <PlayCircleIcon sx={{ color: '#795192' }} />
+                              )}
+                            </Stack>
+                          </Typography>
+                        </Box>
+                      </Card>
+                    </Link>
+                  ) : (
+                    <Card
+                      sx={{
+                        mb: 2,
+                        backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                        color:
+                          item?._id === contentDetails?._id &&
+                          settings?.themeMode === 'dark' &&
+                          'black',
+                      }}
+                    >
+                      <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                        <Typography
+                          fontWeight={600}
+                          fontSize={14}
+                          display="flex"
+                          flexDirection="column"
+                        >
+                          {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
+                          <Stack direction="row" spacing={0} my="12px">
+                            {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                              (item?.training_pdf_url && item?.training_pdf_url?.length > 0)) && (
+                              <TextSnippetIcon sx={{ color: '#795192' }} />
+                            )}
+                            {(item?.video_url || item?.video_url?.length > 0) && (
+                              <PlayCircleIcon sx={{ color: '#795192' }} />
+                            )}
+                          </Stack>
+                        </Typography>
                         <LockIcon
                           sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
                         />
-                      )}
-                    </Box>
-                  </Card>
-                </Link>
+                      </Box>
+                    </Card>
+                  )}
+                </>
               ))}
             </Scrollbar>
             {contents?.total > 10 && (

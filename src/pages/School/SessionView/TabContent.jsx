@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 
 import { Box, Stack, Container } from '@mui/material';
 
+import EmptyContent from 'src/components/empty-content/empty-content';
+
 import Youtube from 'src/sections/common/youtube';
 
 // import Youtube from 'src/sections/common/youtube';
@@ -12,18 +14,18 @@ export default function TabContent({ activeTab }) {
     contentDetails: state.content.contentDetails,
   }));
 
-  const pdfUrl =
-    contentDetails?.pdf_url?.length > 0 ? contentDetails?.pdf_url[0]?.url : contentDetails?.pdf_url;
+  const pdfUrl = contentDetails?.pdf_url?.length > 0 && contentDetails?.pdf_url[0]?.url;
   const trainingPdfUrl =
-    contentDetails?.training_pdf_url?.length > 0
-      ? contentDetails?.training_pdf_url[0]?.url
-      : contentDetails?.training_pdf_url;
+    contentDetails?.training_pdf_url?.length > 0 && contentDetails?.training_pdf_url[0]?.url;
 
   return (
     <Container maxWidth="xl">
+       {!pdfUrl && !contentDetails?.video_url && !trainingPdfUrl && (
+          <EmptyContent filled title="No Data" sx={{ py: 10 }} />
+        )}
       <Stack container mt="30px">
         {activeTab === 'video' && <Youtube link={contentDetails?.video_url} />}
-        {activeTab === 'document' && (
+        {activeTab === 'document' && pdfUrl && (
           <div className="my-pdf-reader">
             <Box display="flex" justifyContent="center">
               <iframe
@@ -39,7 +41,7 @@ export default function TabContent({ activeTab }) {
             </Box>
           </div>
         )}
-        {activeTab === 'training' && (
+        {activeTab === 'training' && trainingPdfUrl && (
           <div className="my-pdf-reader">
             <Box display="flex" justifyContent="center">
               <iframe

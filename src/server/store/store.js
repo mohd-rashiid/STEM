@@ -19,6 +19,7 @@ import lmsExamReducer from './lmsExam';
 import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
+import resourceReducer from './resource';
 import dashboardReducer from './dashboard';
 import excelReducer from './excelDownload';
 import schoolUserReducer from './schoolUser';
@@ -26,6 +27,7 @@ import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
 import studentExamReducer from './studentExam';
 import schoolCourseReducer from './schoolCourse';
+import subscriptionReducer from './subscription';
 import schoolDivisionReducer from './schoolDivision';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
@@ -64,6 +66,8 @@ export default configureStore({
     lmsExamCertificate: lmsExamCertificateReducer,
     studentExam: studentExamReducer,
     excel: excelReducer,
-    certificateTemplate:certificateTemplateReducer
+    certificateTemplate:certificateTemplateReducer,
+    resource: resourceReducer,
+    subscription: subscriptionReducer,
   },
 });
