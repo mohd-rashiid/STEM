@@ -116,20 +116,14 @@ function Form() {
                 {/* Add your inputs here */}
                 <Stack className="online-offline-course-banner" sx={{ pt: 10 }}>
                   <Typography className="online-offline-course-banner-title">
-                    Try our free online
-                    <br />
-                    classes now!
+                    Try our free online classes now!
                   </Typography>
 
                   <Stack>
-                    <Typography className="online-offline-course-banner-description" sx={{ py: 2 }}>
-                      Discover a world of knowledge with our free,
-                      <br /> interactive online classes! Dive into engaging
-                      <br />
-                      lessons, learn new skills, and expand your
-                      <br /> horizons—all at your own pace. Get started <br />
-                      today and embark on a learning journey
-                      <br /> tailored just for you!
+                    <Typography className="online-offline-course-banner-description" textAlign="justify" pr={10} lineHeight={1.8} sx={{ py: 2 }}>
+                      Discover a world of knowledge with our free, interactive online classes! Dive into engaging
+                      lessons, learn new skills, and expand your horizons—all at your own pace. Get started 
+                      today and embark on a learning journey tailored just for you!
                     </Typography>
                   </Stack>
                 </Stack>

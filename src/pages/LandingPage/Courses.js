@@ -209,7 +209,7 @@ export default function CoursePage() {
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <Button className="course-main-button2-mobile">Try Our Free Class</Button>
+                          <Button className="course-main-button2-mobile"> Join Free Courses</Button>
                         </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
@@ -273,46 +273,46 @@ export default function CoursePage() {
                     STEM &<br /> Innovation Courses
                   </span>
                 </Typography>
-                <Typography className="course-subtitle" lineHeight={1.5}> 
+                <Typography className="course-subtitle" lineHeight={1.5}>
                   {`
                   STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                   `}
                 </Typography>
-                <Stack alignItems="center" justifyContent="center" py={3}>
-                  <Grid container spacing={1}>
-                    <Grid item xs={5} md={5}>
+                <Stack direction="row" spacing={3} alignItems="center" py={3}>
+                  {/* <Grid container spacing={1}>
+                    <Grid item xs={5} md={5}> */}
                       <Link
                         href={`${paths.public.academy_landing}`}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        <Button className="course-main-button1" fullWidth>
+                        <Button className="course-main-button1" sx={{px:3, width:220}} fullWidth>
                           Locate our offline centres
                         </Button>
                       </Link>
-                    </Grid>
-                    <Grid item xs={5} md={4}>
+                    {/* </Grid>
+                    <Grid item xs={5} md={4}> */}
                       <Link
                         href={`${paths.public.academy_landing}`}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        <Button className="course-main-button2" fullWidth>
-                          try our free class
+                        <Button className="course-main-button2" sx={{px:3, width:220}} fullWidth>
+                          Join Free Courses
                         </Button>
                       </Link>
-                    </Grid>
-                    <Grid item xs={2} md={3}>
+                    {/* </Grid>
+                    <Grid item xs={2} md={3}> */}
                       <Link
                         href={`${paths.public.academy_regstration}`}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        <Button className="course-main-button1" fullWidth>
+                        <Button className="course-main-button1"  sx={{px:3}}  fullWidth>
                           Register
                         </Button>
                       </Link>
-                    </Grid>
+                    {/* </Grid> */}
 
                     {/* <Grid item xs={4} md={4}>
                       <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
@@ -321,7 +321,7 @@ export default function CoursePage() {
                         </Button>
                       </a>
                     </Grid> */}
-                  </Grid>
+                  {/* </Grid> */}
                 </Stack>
               </Box>
             </Grid>
@@ -706,7 +706,7 @@ export default function CoursePage() {
           target="_blank"
           rel="noreferrer"
           variant="outlined"
-          style={{ backgroundColor: '#f49935', color:'white' }}
+          style={{ backgroundColor: '#f49935', color: 'white' }}
           size="small"
           className="buttons"
         >
@@ -716,7 +716,7 @@ export default function CoursePage() {
             rel="noreferrer"
             className="course-link"
           > */}
-            Join Free Courses
+          Join Free Courses
           {/* </Link> */}
         </Button>
       </Stack>

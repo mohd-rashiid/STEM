@@ -53,12 +53,11 @@ function Form() {
                 <Grid item xs={12} md={6}>
                   {/* Add your inputs here */}
                   <Stack className="online-offline-course-banner" sx={{ pt: 10 }}>
-                    <Typography className="online-offline-course-banner-title">Experience our Lab for free!</Typography>
+                    <Typography className="online-offline-course-banner-title">Experience our Lab for Free!</Typography>
                     <Stack>
                       <Typography className="online-offline-course-banner-description" sx={{ py: 2 }}>
                         Discover the future firsthand by immersing yourself in our state-of-the-art lab, where curiosity
-                        meets cutting-edge technology.
-                        <br /> Explore, experiment, and experience the thrill of discovery—all at no cost. Join us and
+                        meets cutting-edge technology. Explore, experiment, and experience the thrill of discovery—all at no cost. Join us and
                         witness the limitless possibilities at our lab!
                       </Typography>
                     </Stack>
@@ -72,7 +71,7 @@ function Form() {
                         className="px-5"
                         sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                       >
-                        Experience Lab for free
+                        Experience Lab for Free
                       </Button>
                     </Link>
                   </Stack>
@@ -135,7 +134,7 @@ function Form() {
                   <Typography className="lab-experience-box-title">
                     Experience our Lab
                     <br />
-                    for free!
+                    for Free!
                   </Typography>
                   <Stack>
                     <Typography className="lab-experience-box-title-description" sx={{ py: 2 }}>
@@ -155,7 +154,7 @@ function Form() {
                       className="px-5"
                       sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Experience Lab for free
+                      Experience Lab for Free
                     </Button>
                   </Link>
                 </Stack>
