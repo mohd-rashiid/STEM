@@ -40,7 +40,7 @@ export const createPartner = createAsyncThunk(
             page: 1,
             search: '',
             dispatch,
-            limit: sessionStorage.getItem(`rowsPerPage_${identifier}`),
+            limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
             sort: '',
           })
         );
@@ -60,7 +60,7 @@ export const getAllPartner = createAsyncThunk(
     try {
       const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
 
-      const URL_DROPDOWN = `/partner/admin/all?search=${search && search}`;
+      const URL_DROPDOWN = `/partner/admin/all?search=${search && search}&limit=${limit || 5}`;
 
       const response = await get(page ? URL : URL_DROPDOWN);
       // console.log(response);

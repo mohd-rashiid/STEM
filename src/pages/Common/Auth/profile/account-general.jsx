@@ -21,8 +21,9 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const { account } = useSelector((state) => ({
+  const { account, partnerProfile } = useSelector((state) => ({
     account: state.auth.user,
+    partnerProfile: state.partner.profile,
     loading: state.auth.loading,
   }));
   const [flagImagePreview, setFlagImagePreview] = useState([]);
@@ -81,11 +82,11 @@ export default function AccountGeneral() {
 
   useEffect(() => {
     reset({
-      name: account?.name,
-      email: account?.email,
-      phone: account?.phone,
+      name: partnerProfile?.name,
+      email: partnerProfile?.email,
+      phone: partnerProfile?.phone,
     });
-  }, [reset, account]);
+  }, [reset, partnerProfile]);
 
   useEffect(() => {
     if (account?.image?.length >= 0) {

@@ -32,6 +32,7 @@ export default function SaleItemTableRow({
   onDeleteRow,
   loading,
   colSpan,
+  partner_code
 }) {
   const navigate = useNavigate();
   const {
@@ -39,7 +40,7 @@ export default function SaleItemTableRow({
     images,
     price,
     offer_price,
-    _id
+    _id,
   } = row;
 
   // const { profile } = useSelector((state) => ({
@@ -112,7 +113,7 @@ export default function SaleItemTableRow({
             </IconButton>
           </TableCell>
           <TableCell>
-            <CopyToClipboard text={`${frontEndUrl}${paths.public.course_view(_id)}`}  onCopy={handleCopy}>
+            <CopyToClipboard text={`${frontEndUrl}${paths.public.course_view(_id)}?ref_id=${partner_code}`}  onCopy={handleCopy}>
               <Button
                 variant="text"
                 color="inherit"
@@ -143,4 +144,5 @@ SaleItemTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
+  partner_code: PropTypes.any
 };

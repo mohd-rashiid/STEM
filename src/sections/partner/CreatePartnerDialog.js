@@ -292,7 +292,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
         page: '',
         search: partnerSearchText,
         dispatch,
-        limit: '',
+        limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
         type: '',
         partner_type: '',
         country: '',

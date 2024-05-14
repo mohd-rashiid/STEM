@@ -92,7 +92,7 @@ export default function ShareLinkAllCourse() {
         {location?.pathname === `${paths.dashboard.root}/app` ? (
           <AllCourseShare />
         ) : (
-          <SaleItemListView />
+          <SaleItemListView partnerCode={partnerDetails?.partner_code} />
         )}
       </Stack>
     </>

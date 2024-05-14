@@ -188,7 +188,7 @@ export default function PartnerPage() {
       page: '',
       search: partnerTypeSearchText,
       dispatch,
-      limit: '',
+      limit: 10,
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);

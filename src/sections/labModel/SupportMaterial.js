@@ -23,6 +23,8 @@ function SupportMaterial({ lab_model }) {
 
   const labModelId = lab_model;
 
+  const [materialPreview, setMaterialPreview] = useState([]);
+
   const SupportMaterialSchema = Yup.object().shape({
     title: Yup.string().required('Title is required'),
     description: Yup.string(),
@@ -49,12 +51,13 @@ function SupportMaterial({ lab_model }) {
 
   const handleClear = () => {
     reset(defaultValues);
+    setMaterialPreview([])
   };
 
   const onSubmit = handleSubmit(async (data) => {
     const modifiedData = {
       ...data,
-      pdf_url: flagImagePreview,
+      pdf_url: materialPreview,
     };
 
     const CreateCredentials = {
@@ -65,10 +68,8 @@ function SupportMaterial({ lab_model }) {
     dispatch(createSupportMaterial(CreateCredentials));
   });
 
-  const [flagImagePreview, setFlagImagePreview] = useState([]);
-
   const handleImageUp = (image) => {
-    setFlagImagePreview(image);
+    setMaterialPreview(image);
   };
 
   useEffect(() => {
@@ -133,7 +134,7 @@ function SupportMaterial({ lab_model }) {
                   <PdfUploadCustom
                     uploadUrl="/stemxpert"
                     setImagesPreview={handleImageUp}
-                    imagesPreview={flagImagePreview}
+                    imagesPreview={materialPreview}
                     title="Upload Pdf"
                     isMultiple
                     imageSize={4}
