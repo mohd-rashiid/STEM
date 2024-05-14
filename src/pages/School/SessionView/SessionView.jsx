@@ -227,7 +227,7 @@ export default function SessionView({ minimal }) {
               {contents?.contents?.map((item, key) => (
                 <Link
                   key={key}
-                  to={item?.is_locked ? '#' : paths?.dashboard?.session_view(item?._id)}
+                  to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
                   style={{ textDecoration: 'none' }}
                 >
                   <Card
@@ -249,7 +249,7 @@ export default function SessionView({ minimal }) {
                       >
                         {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                         <Stack direction="row" spacing={0} my="12px">
-                          {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                          {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && (
                             <TextSnippetIcon sx={{ color: '#795192' }} />
                           )}
                           {(item?.video_url || item?.video_url?.length > 0) && (
@@ -257,7 +257,7 @@ export default function SessionView({ minimal }) {
                           )}
                         </Stack>
                       </Typography>
-                      {item?.is_locked && (
+                      {!item?.is_free && (
                         <LockIcon
                           sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
                         />

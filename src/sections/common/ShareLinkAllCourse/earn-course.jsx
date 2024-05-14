@@ -1,15 +1,16 @@
 import { enqueueSnackbar } from 'notistack';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import { Grid, Button } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import { Grid, Link, Button } from '@mui/material';
 import { alpha, useTheme } from '@mui/material/styles';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { frontEndUrl } from 'src/server/api/http';
 import cover from 'src/assets/Dashboard/cover.png';
 
 import Image from 'src/components/image';
@@ -17,7 +18,7 @@ import Image from 'src/components/image';
 
 export default function EarnCourse({ ...other }) {
   const theme = useTheme();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const renderImg = (
     <Image
       alt="ff"
@@ -33,10 +34,10 @@ export default function EarnCourse({ ...other }) {
     />
   );
 
-  const handleCourseList = () => {
-    sessionStorage.clear();
-    navigate(paths.public.academy_landing);
-  };
+  // const handleCourseList = () => {
+  //   sessionStorage.clear();
+  //   navigate(paths.public.academy_landing);
+  // };
 
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
@@ -79,7 +80,7 @@ export default function EarnCourse({ ...other }) {
               marginTop: '10px',
             }}
           >
-            <CopyToClipboard text={`https://admin.stem-xpert.com${paths.public.academy_landing}`} onCopy={handleCopy}>
+            <CopyToClipboard text={`${frontEndUrl}${paths.public.academy_landing}?ref_id=${other?.partnerCode}`} onCopy={handleCopy}>
               <Button
                 // component={Link}
                 // to={`${paths.public.academy_landing}`}
@@ -101,9 +102,9 @@ export default function EarnCourse({ ...other }) {
               </Button>
             </CopyToClipboard>
             <Button
-              // component={Link}
-              // to={`${paths.public.academy_landing}`}
-              onClick={handleCourseList}
+              component={Link}
+              href={`${paths.public.academy_landing}`}
+              target='_blank'
               variant="outlined"
               color="inherit"
               size="small"
