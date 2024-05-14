@@ -107,7 +107,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {(item?.pdf_url && item?.pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                          {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                         </Stack>
                       </Typography>
@@ -217,7 +217,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                       >
                         {item?.title}
                         <Stack direction="row" spacing={0} mt="12px">
-                          {(item?.pdf_url && item?.pdf_url?.length > 0)  && <TextSnippetIcon sx={{ color: '#795192' }} />}
+                          {(item?.pdf_url && item?.pdf_url?.length > 0 || item?.training_pdf_url && item?.training_pdf_url?.length > 0) && <TextSnippetIcon sx={{ color: '#795192' }} />}
                           {item?.video_url && <PlayCircleIcon sx={{ color: '#795192' }} />}
                         </Stack>
                       </Typography>
