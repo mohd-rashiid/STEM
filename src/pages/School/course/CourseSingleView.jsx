@@ -13,6 +13,7 @@ import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 import Label from 'src/components/label';
 
 import SessionsList from 'src/sections/schoolCourse/sessionsList';
+
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------

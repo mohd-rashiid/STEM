@@ -96,7 +96,7 @@ export default function SessionView({ minimal }) {
   useEffect(() => {
     if (contentDetails?.video_url || contentDetails?.video_url?.length > 0) {
       setActiveTab('video');
-    } else if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+    } else if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
       setActiveTab('document');
     } else {
       setActiveTab('training');

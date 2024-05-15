@@ -5,7 +5,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import { Check } from '@mui/icons-material';
-import LockIcon from '@mui/icons-material/Lock';
+// import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
@@ -86,7 +86,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
           <Grid key={key} md={12}>
-            {!item?.is_locked && (
+            {/* {!item?.is_locked && ( */}
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Box
@@ -195,8 +195,8 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                   </Typography>
                 )}
               </Card>
-            )}
-            {item?.is_locked && (
+            {/* )} */}
+            {/* {item?.is_locked && (
               <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Box
@@ -262,7 +262,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                   </Typography>
                 )}
               </Card>
-            )}
+            )} */}
           </Grid>
         ))}
       </Grid>

@@ -57,6 +57,7 @@ const SaleItemsListView = lazy(() => import('src/pages/Admin/SaleItems'));
 const LoginAdminPage = lazy(() => import('src/pages/Common/Auth/Login'));
 const RegisterLayout = lazy(() => import('src/layouts/auth/registorLayout'));
 const StudentProfile = lazy(() => import('src/pages/LMS/studentProfile'));
+const ResourceView = lazy(() => import('src/pages/Admin/resource/Resource-view'));
 
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
@@ -611,6 +612,10 @@ const adminRoutes = [
   {
     path: 'student-exams',
     element: <StudentExams />,
+  },
+  {
+    path: 'resource',
+    element: <ResourceView />,
   },
 ];
 

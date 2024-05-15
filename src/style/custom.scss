@@ -453,6 +453,11 @@ input {
     -webkit-text-fill-color : #434242 !important
   }
 }
+.bg-color-remove {
+  span {
+    background-color: unset !important;
+  }
+}
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;

@@ -5,7 +5,7 @@ import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import LockIcon from '@mui/icons-material/Lock';
+// import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import {
@@ -90,17 +90,27 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [dispatch, contentDetails, courseDetails?._id, pageContent]);
 
-  const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+  useEffect(() => {
+    if (contentDetails?.video_url || contentDetails?.video_url?.length > 0) {
+      setActiveTab('video');
+    } else if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
+      setActiveTab('document');
+    } else {
+      setActiveTab('training');
+    }
+  }, [contentDetails?.pdf_url, contentDetails?.training_pdf_url, contentDetails?.video_url]);
+
+  // const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
   const TABS = [];
 
   if (contentDetails?.video_url) {
     TABS.push({ value: 'video', label: 'Video' });
   }
-  if (contentDetails?.pdf_url || contentDetails?.pdf_url?.length > 0) {
+  if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
     TABS.push({ value: 'document', label: 'Document' });
   }
-  if (contentDetails?.training_pdf_url || contentDetails?.training_pdf_url?.length > 0) {
+  if (contentDetails?.training_pdf_url && contentDetails?.training_pdf_url?.length > 0) {
     TABS.push({ value: 'training', label: 'Training Material' });
   }
 
@@ -216,10 +226,11 @@ export default function AcademyContentView({ minimal }) {
             <Grid md="3">
               {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
               <Scrollbar sx={{ maxHeight: '700px' }}>
-                {filteredContents?.map((item, key) => (
+                {contents?.contents?.map((item, key) => (
                   <Link
                     key={key}
-                    to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
+                    // to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
+                    to={paths.auth.course_content_view(item?._id)}
                     style={{ textDecoration: 'none' }}
                   >
                     <Card
@@ -242,7 +253,7 @@ export default function AcademyContentView({ minimal }) {
                           {item?.title}
                           {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                           <Stack direction="row" spacing={0} my="12px">
-                            {(item?.pdf_url || item?.pdf_url?.length > 0) && (
+                            {(item?.pdf_url && item?.pdf_url?.length > 0) && (
                               <TextSnippetIcon sx={{ color: '#795192' }} />
                             )}
                             {(item?.video_url || item?.video_url?.length > 0) && (
@@ -250,11 +261,11 @@ export default function AcademyContentView({ minimal }) {
                             )}
                           </Stack>
                         </Typography>
-                        {item?.is_locked && (
+                        {/* {item?.is_locked && (
                           <LockIcon
                             sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
                           />
-                        )}
+                        )} */}
                       </Box>
                     </Card>
                   </Link>

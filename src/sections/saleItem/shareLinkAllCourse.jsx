@@ -84,7 +84,7 @@ export default function ShareLinkAllCourse() {
           />
         </Box>
         <Box sx={{ width: mdUp ? '37%' : '100%' }}>
-          <EarnCourse />
+          <EarnCourse partnerCode={partnerDetails?.partner_code} />
         </Box>
       </Stack>
 

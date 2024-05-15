@@ -186,6 +186,11 @@ export function useNavData() {
           path: paths.dashboard.settings,
           icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
         },
+        {
+          title: 'Resources', path: paths.dashboard.resource, icon: <FlagIcon />,
+          info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+
+        },
       ],
     },
   ], [counts]);

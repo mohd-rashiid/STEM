@@ -78,6 +78,7 @@ function LabModelView() {
               color="#637381"
               pt="8px"
               pr={3}
+              className='bg-color-remove'
             >
               {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
             </Typography>
