@@ -187,7 +187,7 @@ export function useNavData() {
           icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
         },
         {
-          title: 'Resources', path: paths.dashboard.resource, icon: <FlagIcon />,
+          title: 'Resources', path: paths.dashboard.resource, icon: icon('ic_kanban'),
           info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
 
         },

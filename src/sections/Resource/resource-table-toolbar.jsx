@@ -10,7 +10,8 @@ import { Box, Tab, Tabs, alpha } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { getAllPartner } from 'src/server/api/partner';
+import { getAllExams } from 'src/server/api/exam';
+import { getAllCourses } from 'src/server/api/courses';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Label from 'src/components/label';
@@ -31,23 +32,27 @@ export default function ResourceTableToolbar({
   setSaleStatus,
   selectedLabModel,
   setSelectedLabModel,
-  setSelectedPartner,
+  setSelectedCourse,
+  setSelectedExam,
   category,
-  setCategory
+  setCategory,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
-  const theme = useTheme()
+  const theme = useTheme();
 
   // const { sate, setSate } = dateFilter;
-  const { labModelList, partnersList } = useSelector((state) => ({
-    loading: state.partner.loading,
+  const { labModelList, courseList, examList, resourcesCount } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
-    partnersList: state.partner.partner,
+    courseList: state.Course.course,
+    examList: state.exam.exams,
+    resourcesCount: state.resource.resources?.resourseFilterCounts,
   }));
   // LabModel
 
-  const [partnerSearchText, setPartnerSearchText] = useState('');
+  const [courseSearchText, setCourseSearchText] = useState('');
+  const [examSearchText, setExamSearchText] = useState('');
+  const [searchLabModel, setSearchLabModel] = useState('');
 
   const handleFilterName = useCallback(
     (event) => {
@@ -56,13 +61,14 @@ export default function ResourceTableToolbar({
     [onFilters]
   );
 
-  const [searchLabModel, setSearchLabModel] = useState('');
-
   const handleTextFieldChange = (event) => {
     setSearchLabModel(event.target.value);
   };
   const handleAutocompleteChange = (_, newValue) => {
-    setSelectedLabModel(newValue?.value || '');
+    setSelectedLabModel({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
   };
   const optionLabModel = [
     { label: 'All', value: '' },
@@ -77,78 +83,111 @@ export default function ResourceTableToolbar({
       page: 1,
       search: searchLabModel,
       limit: 10,
-      school: '',
       dispatch,
     };
-    console.log('Credentials:', credentials);
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchLabModel]);
 
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: partnerSearchText,
+      search: courseSearchText,
       dispatch,
       limit: 10,
-      type: '',
-      partner_type: '',
-      country: '',
     };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+    dispatch(getAllCourses(credentials));
+  }, [dispatch, courseSearchText]);
 
-  const optionPartner = [
+  const optionCourse = [
     { label: 'All', value: '' },
-    ...(partnersList?.partners || []).map((results) => ({
-      label: results?.name,
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
       value: results?._id,
     })),
   ];
 
-  const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartner(newValue || '');
+  const handleCourseAutocompleteChange = (e, newValue) => {
+    setSelectedCourse({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
   };
 
-  const handlePartnerTextFieldChange = (event) => {
-    setPartnerSearchText(event.target.value);
+  const handleCourseTextFieldChange = (event) => {
+    setCourseSearchText(event.target.value);
   };
+
+  const handleExamTextFieldChange = (event) => {
+    setExamSearchText(event.target.value);
+  };
+  const handleAutocompleteChangeExam = (_, newValue) => {
+    setSelectedExam({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
+  const optionExam = [
+    { label: 'All', value: '' },
+    ...(examList?.exams || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: examSearchText,
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllExams(credentials));
+  }, [dispatch, examSearchText]);
 
   const TABS = [
     {
       value: 'school',
       label: 'School',
       color: 'info',
-      count: 0,
+      count: resourcesCount?.schoolResourcesCount || 0,
     },
     {
       value: 'course',
       label: 'Course',
       color: 'success',
-      count: 0,
+      count: resourcesCount?.courseResourcesCount || 0,
     },
     {
       value: 'exam',
       label: 'Exam',
       color: 'primary',
-      count: 0,
+      count: resourcesCount?.examResourcesCount || 0,
     },
   ];
   return (
     <>
       <Stack
         spacing={2}
-        alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
-        direction={{
-          xs: 'column',
-          md: 'row',
-        }}
-        sx={{
-          p: 2.5,
-          pr: { xs: 2.5, md: 1 },
-        }}
+        m={2}
+        direction="row"
       >
-        <Stack lg={3}>
+        {isSearchAvailable && (
+            <TextField
+              fullWidth
+              className="small-select"
+              value={filters.name}
+              onChange={handleFilterName}
+              placeholder="Search resource"
+              sx={{width:'30%'}}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+        )}
           <Autocomplete
             id="labModel-select-demo"
             sx={{ width: 300 }}
@@ -165,7 +204,7 @@ export default function ResourceTableToolbar({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Choose a Lab Model"
+                label="Lab Model"
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -174,17 +213,15 @@ export default function ResourceTableToolbar({
               />
             )}
           />
-        </Stack>
-        <Stack lg={3}>
           <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
-            options={optionPartner}
+            options={optionCourse}
             autoHighlight
             size="small"
             className="small-select"
             getOptionLabel={(option) => option.label}
-            onChange={handlePartnerAutocompleteChange}
+            onChange={handleCourseAutocompleteChange}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
@@ -193,8 +230,8 @@ export default function ResourceTableToolbar({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Partner "
-                onChange={handlePartnerTextFieldChange}
+                label="Course "
+                onChange={handleCourseTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
                   autoComplete: 'new-password',
@@ -202,131 +239,54 @@ export default function ResourceTableToolbar({
               />
             )}
           />
-        </Stack>
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 300 }}
+            options={optionExam}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChangeExam}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Exam "
+                onChange={handleExamTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
           />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
-
-        {isSearchAvailable && (
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={3}
-          >
-            <TextField
-              fullWidth
-              className="small-select"
-              value={filters.name}
-              onChange={handleFilterName}
-              placeholder="Search a School"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-            {/* 
-            <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
-          </Stack>
-        )}
       </Stack>
       <Stack mb={2}>
-      <Tabs
-              value={category}
-              onChange={(e, newValue) => {setCategory(newValue)}}
-              sx={{
-                px: 2.5,
-                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-              }}
-            >
-              {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                  iconPosition="end"
-                  icon={<Label color={tab.color}>{tab.count}</Label>}
-                />
-              ))}
-            </Tabs>
+        <Tabs
+          value={category}
+          onChange={(e, newValue) => {
+            setCategory(newValue);
+          }}
+          sx={{
+            px: 2.5,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {TABS?.map((tab) => (
+            <Tab
+              key={tab.value}
+              value={tab.value}
+              label={tab.label}
+              iconPosition="end"
+              icon={<Label color={tab.color}>{tab.count}</Label>}
+            />
+          ))}
+        </Tabs>
       </Stack>
 
       <CustomPopover
@@ -377,7 +337,8 @@ ResourceTableToolbar.propTypes = {
   selectedLabModelId: PropTypes.any,
   setSelectedLabModel: PropTypes.any,
   selectedLabModel: PropTypes.any,
-  setSelectedPartner: PropTypes.any,
+  setSelectedCourse: PropTypes.any,
+  setSelectedExam: PropTypes.any,
   category: PropTypes.any,
   setCategory: PropTypes.any,
 };

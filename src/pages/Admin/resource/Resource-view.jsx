@@ -23,12 +23,11 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllResources } from 'src/server/api/resource';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { deleteResource, getAllResources } from 'src/server/api/resource';
+// import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -43,6 +42,7 @@ import {
 } from 'src/components/table';
 
 import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
+import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import ResourceTableRow from 'src/sections/Resource/resource-table-row';
 import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
 
@@ -51,7 +51,6 @@ import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
 // ----------------------------------------------------------------------
 
 export default function ResourceView() {
-  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   // const theme = useTheme();
   const settings = useSettingsContext();
@@ -59,12 +58,13 @@ export default function ResourceView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   // const { role } = useGetRoles();
-  const [selectedPartner, setSelectedPartner] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedExam, setSelectedExam] = useState('');
 
   const { loading, ExcelData, resources } = useSelector((state) => ({
-    loading: state.earning.loading,
+    loading: state.resource.loading,
     ExcelData: state.excel.ExcelData,
-    resources: state.resource.resources
+    resources: state.resource.resources,
   }));
   const identifier = 'resource';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -84,6 +84,7 @@ export default function ResourceView() {
   //   selectedServices,
   // };
   const [openResourceDialog, setOpenResourceDialog] = useState(false);
+  const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
   const [resourceData, setResourceData] = useState({});
   const [category, setCategory] = useState('school');
 
@@ -108,13 +109,13 @@ export default function ResourceView() {
   ];
 
   if (category === 'school') {
-    TABLE_HEAD.splice(4,0, {id:'labModel', label:'Lab Model'})
+    TABLE_HEAD.splice(4, 0, { id: 'labModel', label: 'Lab Model' });
   }
   if (category === 'course') {
-    TABLE_HEAD.splice(4,0, {id:'course', label:'Course'})
+    TABLE_HEAD.splice(4, 0, { id: 'course', label: 'Course' });
   }
   if (category === 'exam') {
-    TABLE_HEAD.splice(4,0, {id:'exam', label:'Exam'})
+    TABLE_HEAD.splice(4, 0, { id: 'exam', label: 'Exam' });
   }
 
   useEffect(() => {
@@ -123,19 +124,29 @@ export default function ResourceView() {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       dispatch,
+      category,
+      labModel: selectedLabModel?.value,
+      course: selectedCourse?.value,
+      exam: selectedExam?.value,
     };
     dispatch(getAllResources(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, storedRowsPerPage]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+    category,
+    selectedLabModel?.value,
+    selectedCourse?.value,
+    selectedExam?.value,
+  ]);
 
   useEffect(() => {
-    setTableData(resources?.resourcess);
+    setTableData(resources?.resources);
   }, [resources]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
-
-  const dataInPage = [];
 
   const denseHeight = table.dense ? 56 : 56 + 20;
 
@@ -165,20 +176,16 @@ export default function ResourceView() {
   //   // },
   // ];
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData?.filter((row) => row.id !== id);
-
-      enqueueSnackbar('Delete success!');
-
-      setTableData(deleteRow);
-
-      table.onUpdatePageDeleteRow(dataInPage?.length);
-    },
-    [dataInPage?.length, enqueueSnackbar, table, tableData]
-  );
+  const handleDeleteRow = (item) => {
+    setResourceData(item);
+    setOpenDeleteConfirmDialog(true);
+  };
 
   const handleDeleteRows = () => {};
+
+  const handleCloseDeleteDialog =() => {
+    setOpenDeleteConfirmDialog(false)
+  }
 
   // const handleEditRow = useCallback(
   //   (id) => {
@@ -192,28 +199,37 @@ export default function ResourceView() {
     setResourceData(item);
   };
 
+  const handleDeleteConfirmClick = () => {
+    const credentials = {
+      dispatch,
+      resourceId: resourceData?._id,
+      handleCloseDeleteDialog,
+    };
+    dispatch(deleteResource(credentials));
+  };
+
   const handleViewRow = useCallback(
     (id) => {
       router.push(paths.dashboard.invoice.details(id));
     },
     [router]
   );
-  useEffect(() => {
-    const credentials = {
-      module_type: 'school',
-      sort,
-      date: sortDate,
-      search: searchText || '',
-      partner: selectedPartner?.value,
-      partner_type: '',
-      lab_model: selectedLabModel,
-      status: '',
-      type: '',
-      country: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedLabModel, selectedPartner?.value, sort, sortDate]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     module_type: 'school',
+  //     sort,
+  //     date: sortDate,
+  //     search: searchText || '',
+  //     partner: selectedPartner?.value,
+  //     partner_type: '',
+  //     lab_model: selectedLabModel,
+  //     status: '',
+  //     type: '',
+  //     country: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getExcelDetails(credentials));
+  // }, [dispatch, searchText, selectedLabModel, selectedPartner?.value, sort, sortDate]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -238,7 +254,7 @@ export default function ResourceView() {
   }));
   return (
     <>
-      <MetaHelmet title="School" />
+      <MetaHelmet title="Resource" />
 
       {openResourceDialog && (
         <ResourceCrudDialog
@@ -248,6 +264,14 @@ export default function ResourceView() {
           setResourceData={setResourceData}
         />
       )}
+
+      <DeleteConfirmDialog
+        onConfirmClick={handleDeleteConfirmClick}
+        setOpen={setOpenDeleteConfirmDialog}
+        open={openDeleteConfirmDialog}
+        // item={[openCountryId.name]}
+        title="Resource"
+      />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Resources"
@@ -336,7 +360,8 @@ export default function ResourceView() {
             isSearchAvailable
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
-            setSelectedPartner={setSelectedPartner}
+            setSelectedCourse={setSelectedCourse}
+            setSelectedExam={setSelectedExam}
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
@@ -403,7 +428,6 @@ export default function ResourceView() {
                   //   )
                   // }
                 />
-
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <ResourceTableRow
@@ -415,10 +439,11 @@ export default function ResourceView() {
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
+                      onEditRow={() => handleEditRow(row)}
+                      onDeleteRow={() => handleDeleteRow(row)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      categoryValue={category}
                     />
                   ))}
                 </TableBody>

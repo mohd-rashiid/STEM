@@ -7,11 +7,19 @@ export const createResource = createAsyncThunk(
   'resource/create',
   async ({ state, dispatch, handleClose, handleClear }) => {
     try {
-      const URL = `/resource/admin/new`;
+      const URL = `/resources/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
         handleClear();
+        const cred = {
+          page: 1,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_resource`),
+          category: 'school',
+          dispatch,
+        };
+        dispatch(getAllResources(cred));
         dispatch(activeSnack({ type: 'success', message: 'Resource created successfully' }));
         return response;
       }
@@ -25,10 +33,14 @@ export const createResource = createAsyncThunk(
 
 export const getAllResources = createAsyncThunk(
   'resource/list',
-  async ({ page, search, dispatch, limit }) => {
+  async ({ page, search, dispatch, limit, category, labModel, course, exam }) => {
     try {
       const response = await get(
-        `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&category=${category || ''}&lab_model=${labModel || ''}&course=${course || ''}&exam=${
+          exam || ''
+        }`
       );
       console.log(response);
       if (response) {
@@ -63,13 +75,21 @@ export const updateResourceDetails = createAsyncThunk(
   'resource/update',
   async ({ state, resourceId, dispatch, handleClose, handleClear }) => {
     try {
-      const URL = `/resource/admin/${resourceId}`;
+      const URL = `/resources/admin/${resourceId}`;
 
       const response = await put(URL, state);
       if (response) {
-        if (handleClose){
+        if (handleClose) {
           handleClose();
         }
+        const cred = {
+          page: 1,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_resource`),
+          category:response?.category,
+          dispatch,
+        };
+        dispatch(getAllResources(cred));
         dispatch(activeSnack({ type: 'success', message: 'Resource updated Successfully' }));
         return response;
       }
@@ -85,7 +105,7 @@ export const deleteResource = createAsyncThunk(
   'resource/delete',
   async ({ resourceId, dispatch, handleCloseDeleteDialog }) => {
     try {
-      const response = await del(`/resource/admin/${resourceId}/`);
+      const response = await del(`/resources/admin/${resourceId}/`);
       if (response) {
         handleCloseDeleteDialog();
         dispatch(activeSnack({ type: 'success', message: 'Resource deleted Successfully' }));

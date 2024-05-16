@@ -4,9 +4,11 @@ import { useDispatch } from 'react-redux';
 import { useDropzone } from 'react-dropzone';
 
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
+import { Box, Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
 
 import { fData } from 'src/utils/format-number';
+
+import download from 'src/assets/other/download.png';
 
 import { post } from '../../server/api/http';
 import { RHFUploadAvatar } from '../hook-form';
@@ -21,7 +23,7 @@ export const FileUploadCustom = ({
   isMultiple,
   theme,
   onChangeUpdate,
-  isUpdate
+  isUpdate,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -106,7 +108,11 @@ export const FileUploadCustom = ({
       const res = await post(deleteDefaultUrl, {
         public_id: id,
       });
-      if (res?.result === 'ok' || res?.result === 'not found' || res?.message === 'File deleted successfully') {
+      if (
+        res?.result === 'ok' ||
+        res?.result === 'not found' ||
+        res?.message === 'File deleted successfully'
+      ) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
         dispatch(activeSnack({ type: 'success', message: 'Image removed' }));
       } else {
@@ -117,7 +123,7 @@ export const FileUploadCustom = ({
         id,
       });
       if (isUpdate && onChangeUpdate) {
-        onChangeUpdate(id, "remove")
+        onChangeUpdate(id, 'remove');
       }
     } catch (error) {
       setDeleteLoad({
@@ -132,6 +138,8 @@ export const FileUploadCustom = ({
     handleFileSelect(file);
     theme?.handleDrop(file);
   };
+
+  const extension = imagesPreview && imagesPreview[0]?.url.split('.').pop().toLowerCase();
 
   return (
     <div>
@@ -192,21 +200,42 @@ export const FileUploadCustom = ({
               justifyContent="space-between"
               mr={2}
             >
-              <Stack direction="row" alignItems="center">
-                <img
-                  alt={img?.public_id}
-                  src={img?.url}
-                  style={{
-                    width: '80px',
-                    height: '60px',
-                    objectFit: 'contain',
-                    filter:
-                      deleteLoad?.status && deleteLoad?.id === img?.public_id
-                        ? 'grayscale(1)'
-                        : 'none',
-                  }}
-                />
-              </Stack>
+              {extension === 'pdf' ? (
+                <Stack direction="row" alignItems="center">
+                  <img
+                    alt={img?.public_id}
+                    src={download}
+                    style={{
+                      width: '80px',
+                      height: '60px',
+                      objectFit: 'contain',
+                      filter:
+                        deleteLoad?.status && deleteLoad?.id === img?.public_id
+                          ? 'grayscale(1)'
+                          : 'none',
+                    }}
+                  />
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                    <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                  </Box>
+                </Stack>
+              ) : (
+                <Stack direction="row" alignItems="center">
+                  <img
+                    alt={img?.public_id}
+                    src={img?.url}
+                    style={{
+                      width: '80px',
+                      height: '60px',
+                      objectFit: 'contain',
+                      filter:
+                        deleteLoad?.status && deleteLoad?.id === img?.public_id
+                          ? 'grayscale(1)'
+                          : 'none',
+                    }}
+                  />
+                </Stack>
+              )}
               {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
                 <CircularProgress size={14} sx={{ mx: 1 }} />
               ) : (
@@ -238,8 +267,8 @@ FileUploadCustom.propTypes = {
   setImagesPreview: PropTypes.func,
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
-  onChangeUpdate:PropTypes.any,
-  isUpdate:PropTypes.any
+  onChangeUpdate: PropTypes.any,
+  isUpdate: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {

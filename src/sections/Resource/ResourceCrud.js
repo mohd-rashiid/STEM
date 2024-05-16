@@ -1,9 +1,9 @@
-import * as Yup from 'yup';
+// import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
+// import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import { useForm, useFieldArray } from 'react-hook-form';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
@@ -16,8 +16,10 @@ import {
   Alert,
   Dialog,
   Switch,
+  Divider,
   TextField,
   Typography,
+  IconButton,
   DialogTitle,
   Autocomplete,
   DialogContent,
@@ -29,6 +31,7 @@ import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCoursesList } from 'src/server/api/courses';
 import { createResource, updateResourceDetails } from 'src/server/api/resource';
 
+import Iconify from 'src/components/iconify';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFSelect, RHFTextField } from 'src/components/hook-form';
@@ -59,14 +62,21 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
     courseList: state.Course.course,
   }));
 
-  const TransactionSchema = Yup.object().shape({
-    title: Yup.string(),
-    category: Yup.string(),
-    lab_model:Yup.string(),
-    course:Yup.string(),
-    exam:Yup.string(),
-    description: Yup.string(),
-  });
+  // const ResourceSchema = Yup.object().shape({
+  //   title: Yup.string(),
+  //   category: Yup.string(),
+  //   lab_model: Yup.string(),
+  //   course: Yup.string(),
+  //   exam: Yup.string(),
+  //   description: Yup.string(),
+  //   external_url: Yup.lazy(() =>
+  //     Yup.array().of(
+  //       Yup.object({
+  //         url: Yup.string(),
+  //       })
+  //     )
+  //   ),
+  // });
 
   const defaultLabModel = useMemo(
     () => ({
@@ -99,7 +109,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
   const [selectedCourse, setSelectedCourse] = useState(defaultCourse || {});
   const [searchCourse, setSearchCourse] = useState('');
   const [isExternalUrl, setIsExternalUrl] = useState(false);
-  const [externalUrlPreview, setExternalUrlPreview] = useState([]);
   const [filePreview, setFilePreview] = useState([]);
 
   const defaultValues = useMemo(
@@ -108,14 +117,28 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
       category: isUpdate?.category || '',
       lab_model: defaultLabModel || {},
       course: defaultCourse || {},
-      exam: defaultExam|| {},
+      exam: defaultExam || {},
+      description: isUpdate?.description || '',
+      external_url: isUpdate?.external_url || []
     }),
-    [defaultCourse, defaultExam, defaultLabModel, isUpdate?.category, isUpdate?.title]
+    [defaultCourse, defaultExam, defaultLabModel, isUpdate?.category, isUpdate?.title, isUpdate?.description, isUpdate?.external_url]
   );
 
   useEffect(()=> {
     if (isUpdate) {
-      setExternalUrlPreview(isUpdate?.external_url)
+      setIsExternalUrl(isUpdate?.is_external_url)
+      setSelectedLabModel({
+        value: isUpdate?.lab_model?._id || '',
+        label: isUpdate?.lab_model?.title || '',
+      });
+      setSelectedCourse({
+        value: isUpdate?.course?._id || '',
+        label: isUpdate?.course?.title || '',
+      });
+      setSearchExam({
+        value: isUpdate?.exam?._id || '',
+        label: isUpdate?.exam?.title || '',
+      });
       setFilePreview(isUpdate?.file)
     }
   },[isUpdate])
@@ -204,38 +227,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, searchCourse]);
 
-  // const [selectedRental, setSelectedRental] = useState(defaultRental || {});
-  // const [searchRental, setSearchRental] = useState('');
-
-  // useEffect(() => {
-  //   if (isUpdate?._id) {
-  //     setSelectedRental({
-  //       label: `${isUpdate?.rental?.rental_code} (${isUpdate?.customer?.name})`,
-  //       value: isUpdate?.rental?._id,
-  //     });
-  //   }
-  // }, [isUpdate]);
-
-  // const rentalOptions = [
-  //   ...(rentals?.rentals || []).map((result) => ({
-  //     label: `${result?.rental_code} (${result?.customer?.name})`,
-  //     value: result?._id,
-  //   })),
-  // ];
-
-  // const handleAutocompleteChangeRental = (_, newValue) => {
-  //   setSelectedRental({
-  //     value: newValue?.value || '',
-  //     label: newValue?.label || '',
-  //   });
-  // };
-
-  // const handleSearchRental = (event) => {
-  //   setSearchRental(event.target.value);
-  // };
-
   const methods = useForm({
-    resolver: yupResolver(TransactionSchema),
+    // resolver: yupResolver(ResourceSchema),
     defaultValues,
   });
   const {
@@ -243,23 +236,37 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
     formState: { isSubmitting },
     reset,
     watch,
+    control,
   } = methods;
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: 'external_url',
+  });
+
+  const handleAdd = () => {
+    append({
+      url: '',
+    });
+  };
+
+  const handleRemove = (index) => {
+    remove(index);
+  };
+
+  useEffect(()=> {
+    if (fields?.length <= 0) {
+      append({
+        url: '',
+      });
+    }
+  },[append, fields?.length])
 
   const handleClear = () => {
     reset(defaultValues);
   };
 
   const category = watch('category');
-
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     search: searchRental,
-  //     limit: 10,
-  //     dispatch,
-  //   };
-  //   // dispatch(getAllRentals(credentials));
-  // },[dispatch, searchRental]);
 
   const types = [
     {
@@ -289,40 +296,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
       <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
-      {/* {!rentalId && (
-      <Stack spacing={2} direction="row" mb="24px">
-        <Autocomplete
-          id="partner-select-demo"
-          sx={{ width: '100%' }}
-          options={rentalOptions}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option?.label}
-            </Box>
-          )}
-          value={selectedRental}
-          // defaultValue={defaultBrand}
-          // defaultValue={selectedRental}
-          onChange={handleAutocompleteChangeRental}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Rental"
-              required
-              // name="head_partner_type"
-              onChange={handleSearchRental}
-              inputProps={{
-                ...params.inputProps,
-              }}
-              size="medium"
-            />
-          )}
-        />
-      </Stack>
-      )} */}
       <Stack spacing={2} direction="row" mb="24px">
         <RHFTextField name="title" type="text" label="Title" />
       </Stack>
@@ -450,29 +423,55 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
           // isUpdate={isUpdateData}
         />
       </Stack>
-      <Stack direction="row" alignItems="center" ml={0.7}>
+      <Stack direction="row" alignItems="center" ml={0.7} mb={1.5}>
         <Typography variant="subtitle2">Is External Url ?</Typography>
         <Switch
           name="is_external_url"
           color="primary"
           size="medium"
+          checked={isExternalUrl}
           onChange={() => setIsExternalUrl(!isExternalUrl)}
         />
       </Stack>
       {isExternalUrl && (
-        <Stack mt={1}>
-          <FileUploadCustom
-            uploadUrl="stemxpert"
-            setImagesPreview={setExternalUrlPreview}
-            imagesPreview={externalUrlPreview}
-            title="Upload Url"
-            isMultiple
-            // isLogo={true}
-            imageSize={4}
-            // onChangeUpdate={updateProductWhenImageChange}
-            // isUpdate={isUpdateData}
-          />
-        </Stack>
+        <>
+      <Stack divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />} spacing={2.5}>
+        {fields?.length >= 1 &&
+          fields?.map((item, index) => (
+            <Stack key={item.id} alignItems="flex-end" p={0}>
+              <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ width: 1 }}>
+                <RHFTextField
+                  size="medium"
+                  name={`external_url[${index}].url`}
+                  label="Url"
+                  InputLabelProps={{ shrink: true }}
+                  // sx={{ width: '35%' }}
+                />
+                <IconButton size="small" color="error" onClick={() => handleRemove(index)}>
+                  <Iconify icon="solar:trash-bin-trash-bold" />
+                </IconButton>
+              </Stack>
+            </Stack>
+          ))}
+      </Stack>
+      <Divider sx={{ my: 3, borderStyle: 'dashed' }} />
+
+      <Stack
+        spacing={3}
+        direction={{ xs: 'column', md: 'row' }}
+        alignItems={{ xs: 'flex-end', md: 'center' }}
+      >
+        <Button
+          size="small"
+          color="primary"
+          startIcon={<Iconify icon="mingcute:add-line" />}
+          onClick={handleAdd}
+          sx={{ flexShrink: 0 }}
+        >
+          Add Url
+        </Button>
+      </Stack>
+      </>
       )}
     </>
   );
@@ -481,9 +480,11 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
     const credentialsCreate = {
       state: {
         ...data,
-        lab_model: selectedLabModel?.value,
-        course: selectedCourse?.value,
-        exam: selectedExam?.value
+        file: filePreview,
+        is_external_url: isExternalUrl,
+        lab_model: selectedLabModel?.value || null,
+        course: selectedCourse?.value || null,
+        exam: selectedExam?.value || null,
       },
       dispatch,
       handleClose,
@@ -494,6 +495,11 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
       const credentialsUpdate = {
         state: {
           ...data,
+          file: filePreview,
+          is_external_url: isExternalUrl,
+          lab_model: selectedLabModel?.value || null,
+          course: selectedCourse?.value || null,
+          exam: selectedExam?.value || null,
         },
         resourceId: isUpdate?._id,
         dispatch,
@@ -531,14 +537,13 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
                 <Stack direction="row" spacing={1}>
                   <LoadingButton
                     sx={{
-                      backgroundColor: '#FA4226',
                       color: 'white',
                       padding: '5px 20px',
                     }}
                     size="medium"
                     type="submit"
                     variant="contained"
-                    color="info"
+                    color="primary"
                     loading={isSubmitting || loading}
                     autoFocus
                   >

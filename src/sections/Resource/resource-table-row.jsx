@@ -31,8 +31,9 @@ export default function ResourceTableRow({
   index,
   page,
   rowsPerPage,
+  categoryValue
 }) {
-  const { createdAt, title, category, description } = row;
+  const { createdAt, title, category, description, lab_model, course, exam } = row;
   const confirm = useBoolean();
   const popover = usePopover();
 
@@ -41,7 +42,7 @@ export default function ResourceTableRow({
       {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size="16px" />
+            <CircularProgress size={30}/>
           </TableCell>
         </TableRow>
       ) : (
@@ -69,7 +70,9 @@ export default function ResourceTableRow({
           </TableCell>
           <TableCell align="start">{title}</TableCell>
           <TableCell align="start">{category}</TableCell>
-          <TableCell align="start">{description}</TableCell>
+          {categoryValue === 'school' && <TableCell align="start">{lab_model?.title}</TableCell>}
+          {categoryValue === 'course' && <TableCell align="start">{course?.title}</TableCell>}
+          {categoryValue === 'exam' && <TableCell align="start">{exam?.title}</TableCell>}
           <TableCell align="start">{description}</TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
@@ -126,7 +129,7 @@ export default function ResourceTableRow({
         title="Delete"
         content={`Are you sure want to delete '${title}' ?`}
         action={
-          <Button variant="contained" color="error">
+          <Button variant="contained" color="error" onClick={onDeleteRow}>
             Delete
           </Button>
         }
@@ -147,4 +150,5 @@ ResourceTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  categoryValue: PropTypes.any
 };
