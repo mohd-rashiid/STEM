@@ -56,13 +56,21 @@ export const createPartner = createAsyncThunk(
 
 export const getAllPartner = createAsyncThunk(
   'partner/list',
-  async ({ page, search, dispatch, limit, type, partner_type, country }) => {
+  async ({ page, search, dispatch, limit, type, partner_type, country, partnerType }) => {
     try {
-      const URL = `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`;
+      const URL = page
+        ? `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${
+            limit || 5
+          }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`
+        : `/partner/admin/all?search=${search && search}&limit=${limit || 5}`;
 
-      const URL_DROPDOWN = `/partner/admin/all?search=${search && search}&limit=${limit || 5}`;
+      const SUB_PARTNER_URL = `/partner/admin/sub-partner/list?page=${page && page}&search=${
+        search && search
+      }&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${
+        country || ''
+      }`;
 
-      const response = await get(page ? URL : URL_DROPDOWN);
+      const response = await get(partnerType === 'sub_head' ? SUB_PARTNER_URL : URL);
       // console.log(response);
       // if (response) {
       //   return {

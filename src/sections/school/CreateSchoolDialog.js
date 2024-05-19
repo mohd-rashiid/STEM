@@ -17,7 +17,6 @@ import {
   Alert,
   Dialog,
   TextField,
-  Typography,
   DialogTitle,
   Autocomplete,
   DialogContent,
@@ -32,7 +31,7 @@ import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 CreateSchoolDialog.propTypes = {
   open: PropTypes.bool,
@@ -62,7 +61,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   // const [partnerSearchText, setPartnerSearchText] = useState('');
   // LabModel
 
-  const [profileImage, setProfileImage] = useState([]);
+  // const [profileImage, setProfileImage] = useState([]);
 
   const [selectedLabModel, setSelectedLabModel] = useState();
   const [searchLabModelText, setSearchLabModelText] = useState('');
@@ -576,7 +575,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   )}
                 />
               </Stack>
-              <Stack spacing={2} direction="column" width="100%" pl={1}>
+              {/* <Stack spacing={2} direction="column" width="100%" pl={1}>
                 <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>
                   Images
                 </Typography>
@@ -590,7 +589,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   imageSize={4}
                   // isUpdate={isUpdateData}
                 />
-              </Stack>
+              </Stack> */}
               <DialogActions>
                 <Button autoFocus onClick={handleClose}>
                   Cancel

@@ -70,6 +70,7 @@ export const paths = {
 
     school: `${ROOTS.DASHBOARD}/school`,
     resource: `${ROOTS.DASHBOARD}/resource`,
+    subscription: `${ROOTS.DASHBOARD}/subscription`,
     // class: `${ROOTS.DASHBOARD}/class`,
     schoolOld: `${ROOTS.DASHBOARD}/oldSchool`,
 

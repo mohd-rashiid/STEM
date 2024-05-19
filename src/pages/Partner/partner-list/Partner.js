@@ -115,7 +115,8 @@ export default function PartnerPage() {
       limit: storedRowsPerPage || limit,
       type: sort,
       partner_type: selectedPartnerType?.value,
-      country: partnerProfile?.country?._id && partnerProfile?.country?._id
+      country: partnerProfile?.country?._id && partnerProfile?.country?._id,
+      partnerType:partnerProfile?.type
     };
     dispatch(getAllPartner(credentials));
   }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage, partnerProfile]);

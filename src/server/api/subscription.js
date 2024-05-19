@@ -1,17 +1,94 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get } from './http';
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getAllSubscriptionList = createAsyncThunk(
   'subscription/list',
-  async ({ page, search, dispatch, limit }) => {
+  async ({ page, search, dispatch, limit, school, labModel, payment, sortDate }) => {
     try {
       const response = await get(
-        `/subscription/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `/subscription/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&school=${school || ''}&lab_model=${labModel || ''}&payment_status=${payment || ''}&dateFrom=${sortDate?.from}&dateTo=${sortDate?.to}`
       );
       if (response) {
         return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createSubscriptionList = createAsyncThunk(
+  'subscription/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/subscription/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        // const cred = {
+        //   page: 1,
+        //   search: '',
+        //   limit: sessionStorage.getItem(`rowsPerPage_resource`),
+        //   dispatch,
+        // };
+        // dispatch(getAllSubscriptionList(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Subscription created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateSubscriptionListDetails = createAsyncThunk(
+  'subscription/update',
+  async ({ state, subscriptionId, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/subscription/admin/${subscriptionId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        // const cred = {
+        //   page: 1,
+        //   search: '',
+        //   limit: sessionStorage.getItem(`rowsPerPage_resource`),
+        //   category:response?.category,
+        //   dispatch,
+        // };
+        // dispatch(getAllSubscriptionList(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Subscription updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteSubscriptionList = createAsyncThunk(
+  'subscription/delete',
+  async ({ subscriptionId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/subscription/admin/${subscriptionId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'Subscription deleted Successfully' }));
+        return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {

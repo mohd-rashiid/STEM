@@ -42,9 +42,10 @@ ResourceCrud.propTypes = {
   setOpen: PropTypes.func,
   setResourceData: PropTypes.func,
   isUpdate: PropTypes.object,
+  setCategory: PropTypes.any
 };
 
-export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData }) {
+export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData, setCategory }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -110,6 +111,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
   const [searchCourse, setSearchCourse] = useState('');
   const [isExternalUrl, setIsExternalUrl] = useState(false);
   const [filePreview, setFilePreview] = useState([]);
+
+  console.log('filePreview',filePreview);
 
   const defaultValues = useMemo(
     () => ({
@@ -282,8 +285,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
       value: 'course',
     },
     {
-      label: 'Exam',
-      value: 'exam',
+      label: 'Learning Center',
+      value: 'learning_center',
     },
     // {
     //   label: 'Product',
@@ -489,6 +492,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
       dispatch,
       handleClose,
       handleClear,
+      setCategory
     };
 
     if (isUpdate?._id) {
@@ -505,6 +509,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData 
         dispatch,
         handleClose,
         handleClear,
+        setCategory
       };
       dispatch(updateResourceDetails(credentialsUpdate));
     } else {

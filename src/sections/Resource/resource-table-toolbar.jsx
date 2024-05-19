@@ -10,7 +10,6 @@ import { Box, Tab, Tabs, alpha } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { getAllExams } from 'src/server/api/exam';
 import { getAllCourses } from 'src/server/api/courses';
 import { getAllLabModel } from 'src/server/api/labModel';
 
@@ -42,16 +41,15 @@ export default function ResourceTableToolbar({
   const theme = useTheme();
 
   // const { sate, setSate } = dateFilter;
-  const { labModelList, courseList, examList, resourcesCount } = useSelector((state) => ({
+  const { labModelList, courseList, resourcesCount } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     courseList: state.Course.course,
-    examList: state.exam.exams,
     resourcesCount: state.resource.resources?.resourseFilterCounts,
   }));
   // LabModel
 
   const [courseSearchText, setCourseSearchText] = useState('');
-  const [examSearchText, setExamSearchText] = useState('');
+  // const [examSearchText, setExamSearchText] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
 
   const handleFilterName = useCallback(
@@ -117,32 +115,32 @@ export default function ResourceTableToolbar({
     setCourseSearchText(event.target.value);
   };
 
-  const handleExamTextFieldChange = (event) => {
-    setExamSearchText(event.target.value);
-  };
-  const handleAutocompleteChangeExam = (_, newValue) => {
-    setSelectedExam({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
-  const optionExam = [
-    { label: 'All', value: '' },
-    ...(examList?.exams || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  // const handleExamTextFieldChange = (event) => {
+  //   setExamSearchText(event.target.value);
+  // };
+  // const handleAutocompleteChangeExam = (_, newValue) => {
+  //   setSelectedExam({
+  //     value: newValue?.value || '',
+  //     label: newValue?.label || '',
+  //   });
+  // };
+  // const optionExam = [
+  //   { label: 'All', value: '' },
+  //   ...(examList?.exams || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: examSearchText,
-      limit: 10,
-      dispatch,
-    };
-    dispatch(getAllExams(credentials));
-  }, [dispatch, examSearchText]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: examSearchText,
+  //     limit: 10,
+  //     dispatch,
+  //   };
+  //   dispatch(getAllExams(credentials));
+  // }, [dispatch, examSearchText]);
 
   const TABS = [
     {
@@ -158,36 +156,39 @@ export default function ResourceTableToolbar({
       count: resourcesCount?.courseResourcesCount || 0,
     },
     {
-      value: 'exam',
-      label: 'Exam',
+      value: 'learning_center',
+      label: 'Learning Center',
       color: 'primary',
-      count: resourcesCount?.examResourcesCount || 0,
+      count: resourcesCount?.learningCenterResourcesCount || 0,
     },
+    // {
+    //   value: 'product',
+    //   label: 'Product',
+    //   color: 'primary',
+    //   count: resourcesCount?.productResourcesCount || 0,
+    // },
   ];
   return (
     <>
-      <Stack
-        spacing={2}
-        m={2}
-        direction="row"
-      >
+      <Stack spacing={2} m={2} direction="row">
         {isSearchAvailable && (
-            <TextField
-              fullWidth
-              className="small-select"
-              value={filters.name}
-              onChange={handleFilterName}
-              placeholder="Search resource"
-              sx={{width:'30%'}}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
+          <TextField
+            fullWidth
+            className="small-select"
+            value={filters.name}
+            onChange={handleFilterName}
+            placeholder="Search resource"
+            sx={{ width: '30%' }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+          />
         )}
+        {category === 'school' && (
           <Autocomplete
             id="labModel-select-demo"
             sx={{ width: 300 }}
@@ -213,6 +214,8 @@ export default function ResourceTableToolbar({
               />
             )}
           />
+        )}
+        {category === 'course' && (
           <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
@@ -239,7 +242,8 @@ export default function ResourceTableToolbar({
               />
             )}
           />
-          <Autocomplete
+        )}
+        {/* <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
             options={optionExam}
@@ -264,7 +268,7 @@ export default function ResourceTableToolbar({
                 }}
               />
             )}
-          />
+          /> */}
       </Stack>
       <Stack mb={2}>
         <Tabs

@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const createResource = createAsyncThunk(
   'resource/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, setCategory }) => {
     try {
       const URL = `/resources/admin/new`;
       const response = await post(URL, state);
@@ -16,10 +16,12 @@ export const createResource = createAsyncThunk(
           page: 1,
           search: '',
           limit: sessionStorage.getItem(`rowsPerPage_resource`),
-          category: 'school',
           dispatch,
         };
         dispatch(getAllResources(cred));
+        if (setCategory) {
+          setCategory(response?.category)
+        }
         dispatch(activeSnack({ type: 'success', message: 'Resource created successfully' }));
         return response;
       }
@@ -73,7 +75,7 @@ export const getResourceDetails = createAsyncThunk(
 
 export const updateResourceDetails = createAsyncThunk(
   'resource/update',
-  async ({ state, resourceId, dispatch, handleClose, handleClear }) => {
+  async ({ state, resourceId, dispatch, handleClose, handleClear, setCategory }) => {
     try {
       const URL = `/resources/admin/${resourceId}`;
 
@@ -90,6 +92,9 @@ export const updateResourceDetails = createAsyncThunk(
           dispatch,
         };
         dispatch(getAllResources(cred));
+        if (setCategory) {
+          setCategory(response?.category)
+        }
         dispatch(activeSnack({ type: 'success', message: 'Resource updated Successfully' }));
         return response;
       }

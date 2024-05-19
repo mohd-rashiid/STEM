@@ -62,15 +62,15 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const [labImagePreview, setLabImagePreview] = useState([]);
-  const [labEquipmentImagePreview, setLabEquipmentImagePreview] = useState([]);
+  // const [labEquipmentImagePreview, setLabEquipmentImagePreview] = useState([]);
 
-  const setLabEquipmentImagePreviews = (index, imageUrl) => {
-    setLabEquipmentImagePreview(prevState => {
-      const updatedPreviews = [...prevState];
-      updatedPreviews[index] = imageUrl;
-      return updatedPreviews;
-    });
-  };
+  // const setLabEquipmentImagePreviews = (index, imageUrl) => {
+  //   setLabEquipmentImagePreview(prevState => {
+  //     const updatedPreviews = [...prevState];
+  //     updatedPreviews[index] = imageUrl;
+  //     return updatedPreviews;
+  //   });
+  // };
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
@@ -439,7 +439,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               InputLabelProps={{ shrink: true }}
                               sx={{ width: '35%' }}
                             />
-                            <FileUploadCustom
+                            {/* <FileUploadCustom
                               key={`fileUpload-${index}`} // Key added to ensure proper rendering
                               uploadUrl="stemxpert"
                               setImagesPreview={(imageUrl) => setLabEquipmentImagePreviews(index, imageUrl)}
@@ -449,7 +449,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               // isLogo={true}
                               imageSize={4}
                               // isUpdate={isUpdateData}
-                            />
+                            /> */}
 
                             <IconButton
                               size="small"

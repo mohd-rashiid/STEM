@@ -59,7 +59,7 @@ export default function ResourceView() {
   const confirm = useBoolean();
   // const { role } = useGetRoles();
   const [selectedCourse, setSelectedCourse] = useState('');
-  const [selectedExam, setSelectedExam] = useState('');
+  // const [selectedExam, setSelectedExam] = useState('');
 
   const { loading, ExcelData, resources } = useSelector((state) => ({
     loading: state.resource.loading,
@@ -127,7 +127,6 @@ export default function ResourceView() {
       category,
       labModel: selectedLabModel?.value,
       course: selectedCourse?.value,
-      exam: selectedExam?.value,
     };
     dispatch(getAllResources(credentials));
   }, [
@@ -139,7 +138,6 @@ export default function ResourceView() {
     category,
     selectedLabModel?.value,
     selectedCourse?.value,
-    selectedExam?.value,
   ]);
 
   useEffect(() => {
@@ -262,6 +260,7 @@ export default function ResourceView() {
           open={openResourceDialog}
           isUpdate={resourceData}
           setResourceData={setResourceData}
+          setCategory={setCategory}
         />
       )}
 
@@ -361,7 +360,7 @@ export default function ResourceView() {
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedCourse={setSelectedCourse}
-            setSelectedExam={setSelectedExam}
+            // setSelectedExam={setSelectedExam}
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
