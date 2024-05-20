@@ -270,7 +270,7 @@ export default function ResourceTableToolbar({
             )}
           /> */}
       </Stack>
-      <Stack mb={2}>
+      <Stack>
         <Tabs
           value={category}
           onChange={(e, newValue) => {

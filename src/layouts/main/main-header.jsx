@@ -61,9 +61,13 @@ export default function MainHeader() {
   const handleExamViewClick = () => {
     const logged = checkUserLogged();
     if (logged) {
-      router.push(paths.auth.exams)
+      router.push(paths.public.resource)
     }
   };
+
+  const handleResourceViewClick = () => {
+    router.push(paths.public.resource)
+  }
 
   //   const handleNavigateBack = () => {
   //   // Display a confirmation message when the user tries to navigate back
@@ -107,7 +111,7 @@ export default function MainHeader() {
           }),
         }}
       >
-        <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "lg" : "xl"}
+        <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "xl" : "xl"}
           sx={{ height: 1, display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
 
           <LogoAcademy />
@@ -149,6 +153,12 @@ export default function MainHeader() {
                   onClick={handleExamViewClick}
                   variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
                   My Exams
+                </Button>}
+                {mdUp &&
+                <Button
+                  onClick={handleResourceViewClick}
+                  variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
+                  Resources
                 </Button>}
 
               {!mdUp && <NavMobile data={navConfig} />}

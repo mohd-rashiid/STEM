@@ -19,6 +19,7 @@ export const paths = {
     school_regstration:'/school-registration',
     academy_regstration:'/academy-registration',
     home: '/home',
+    resource: `${ROOTS.LMS}/resource`,
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
   },
@@ -84,6 +85,7 @@ export const paths = {
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_profile: `${ROOTS.DASHBOARD}/school-profile`,
+    school_resource: `${ROOTS.DASHBOARD}/resource`,
     course: `${ROOTS.DASHBOARD}/course`,
 
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,

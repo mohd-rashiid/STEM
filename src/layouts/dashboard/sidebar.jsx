@@ -238,6 +238,10 @@ export function useNavData() {
         { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
         { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
         { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
+        {
+          title: 'Resources', path: paths.dashboard.school_resource,
+          icon: icon('ic_kanban'),
+        },
       ],
     },
 

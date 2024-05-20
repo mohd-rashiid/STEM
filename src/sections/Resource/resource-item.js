@@ -1,0 +1,264 @@
+import PropTypes from 'prop-types';
+
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import { Tooltip } from '@mui/material';
+import Button from '@mui/material/Button';
+import Avatar from '@mui/material/Avatar';
+import Divider from '@mui/material/Divider';
+import MenuItem from '@mui/material/MenuItem';
+// import Checkbox from '@mui/material/Checkbox';
+import IconButton from '@mui/material/IconButton';
+import ListItemText from '@mui/material/ListItemText';
+import DownloadIcon from '@mui/icons-material/Download';
+import AttachmentIcon from '@mui/icons-material/Attachment';
+import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
+
+import { useBoolean } from 'src/hooks/use-boolean';
+
+import Iconify from 'src/components/iconify';
+import { ConfirmDialog } from 'src/components/custom-dialog';
+import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// ----------------------------------------------------------------------
+
+export default function ResourceItem({
+  folder,
+  selected,
+  onSelect,
+  onDeleteRow,
+  onEditRow,
+  sx,
+  ...other
+}) {
+  const checkbox = useBoolean();
+
+  const share = useBoolean();
+
+  const popover = usePopover();
+
+  const confirm = useBoolean();
+
+  const details = useBoolean();
+
+  const renderAction = (
+    <Stack
+      direction="row"
+      alignItems="center"
+      sx={{
+        top: 8,
+        right: 8,
+        position: 'absolute',
+      }}
+    >
+      {/* <Checkbox
+        color="warning"
+        icon={<Iconify icon="eva:star-outline" />}
+        checkedIcon={<Iconify icon="eva:star-fill" />}
+        checked={favorite.value}
+        onChange={favorite.onToggle}
+      /> */}
+
+      <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+        <Iconify icon="eva:more-vertical-fill" />
+      </IconButton>
+    </Stack>
+  );
+
+  const renderIcon = (
+    // (checkbox.value || selected) && onSelect ? (
+    //   <Checkbox
+    //     size="medium"
+    //     checked={selected}
+    //     onClick={onSelect}
+    //     icon={<Iconify icon="eva:radio-button-off-fill" />}
+    //     checkedIcon={<Iconify icon="eva:checkmark-circle-2-fill" />}
+    //     sx={{ p: 0.75 }}
+    //   />
+    // ) : (
+    // );
+    <>
+      {folder?.file_type === 'video' && (
+        <Box
+          component="img"
+          src="/assets/icons/files/ic_video.svg"
+          sx={{ width: 36, height: 36 }}
+        />
+      )}
+      {folder?.file_type === 'pdf' && (
+        <Box component="img" src="/assets/icons/files/ic_pdf.svg" sx={{ width: 36, height: 36 }} />
+      )}
+      {folder?.file_type === 'image' && (
+        <Box component="img" src="/assets/icons/files/ic_img.svg" sx={{ width: 36, height: 36 }} />
+      )}
+      {folder?.file_type === 'audio' && (
+        <Box
+          component="img"
+          src="/assets/icons/files/ic_audio.svg"
+          sx={{ width: 36, height: 36 }}
+        />
+      )}
+      {!folder?.file_type && (
+        <Tooltip title="view">
+          <a href={folder?.external_url || '#'} target="_blank" rel="noreferrer">
+            <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+          </a>
+        </Tooltip>
+      )}
+    </>
+  );
+
+  const renderText = (
+    <ListItemText
+      onClick={details.onTrue}
+      primary={folder.title}
+      //   secondary={
+      //     <>
+      //       <Box
+      //         component="span"
+      //         sx={{
+      //           mx: 0.75,
+      //           width: 2,
+      //           height: 2,
+      //           borderRadius: '50%',
+      //           bgcolor: 'currentColor',
+      //         }}
+      //       />
+      //       {folder.description}
+      //     </>
+      //   }
+      primaryTypographyProps={{
+        noWrap: true,
+        typography: 'subtitle1',
+      }}
+      secondaryTypographyProps={{
+        mt: 0.5,
+        component: 'span',
+        alignItems: 'center',
+        typography: 'caption',
+        color: 'text.disabled',
+        display: 'inline-flex',
+      }}
+    />
+    // <>
+    // <Typography variant='subtitle1'>{folder.title}</Typography>
+    // <Typography variant='caption'>{folder.description}</Typography>
+    // </>
+  );
+
+  const renderAvatar = (
+    <AvatarGroup
+      max={3}
+      sx={{
+        [`& .${avatarGroupClasses.avatar}`]: {
+          width: 24,
+          height: 24,
+          '&:first-of-type': {
+            fontSize: 12,
+          },
+        },
+      }}
+    >
+      {folder.shared?.map((person) => (
+        <Avatar key={person.id} alt={person.name} src={person.avatarUrl} />
+      ))}
+    </AvatarGroup>
+  );
+
+  return (
+    <>
+      <Stack
+        component={Paper}
+        variant="outlined"
+        spacing={1}
+        alignItems="flex-start"
+        sx={{
+          p: 2.5,
+          maxWidth: 222,
+          borderRadius: 2,
+          bgcolor: 'unset',
+          cursor: 'pointer',
+          position: 'relative',
+          ...((checkbox.value || selected) && {
+            bgcolor: 'background.paper',
+            boxShadow: (theme) => theme.customShadows.z20,
+          }),
+          ...sx,
+        }}
+        {...other}
+      >
+        <Box onMouseEnter={checkbox.onTrue} onMouseLeave={checkbox.onFalse}>
+          {renderIcon}
+        </Box>
+
+        {renderAction}
+
+        {renderText}
+
+        {!!folder?.shared?.length && renderAvatar}
+      </Stack>
+
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        arrow="right-top"
+        sx={{ width: 160 }}
+      >
+        <MenuItem
+          onClick={() => {
+            popover.onClose();
+            share.onTrue();
+          }}
+        >
+          {/* <Iconify icon="material-symbols-light--download-sharp" /> */}
+          <DownloadIcon />
+          Download
+        </MenuItem>
+
+        <MenuItem
+          onClick={() => {
+            popover.onClose();
+            onEditRow();
+          }}
+        >
+          <Iconify icon="solar:pen-bold" />
+          Edit
+        </MenuItem>
+
+        <Divider sx={{ borderStyle: 'dashed' }} />
+
+        <MenuItem
+          onClick={() => {
+            onDeleteRow();
+            popover.onClose();
+          }}
+          sx={{ color: 'error.main' }}
+        >
+          <Iconify icon="solar:trash-bin-trash-bold" />
+          Delete
+        </MenuItem>
+      </CustomPopover>
+
+      <ConfirmDialog
+        open={confirm.value}
+        onClose={confirm.onFalse}
+        title="Delete"
+        content="Are you sure want to delete?"
+        action={
+          <Button variant="contained" color="error">
+            Delete
+          </Button>
+        }
+      />
+    </>
+  );
+}
+
+ResourceItem.propTypes = {
+  folder: PropTypes.object,
+  onDeleteRow: PropTypes.func,
+  onEditRow: PropTypes.func,
+  onSelect: PropTypes.func,
+  selected: PropTypes.bool,
+  sx: PropTypes.object,
+};

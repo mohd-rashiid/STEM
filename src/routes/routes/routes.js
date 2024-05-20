@@ -59,11 +59,13 @@ const RegisterLayout = lazy(() => import('src/layouts/auth/registorLayout'));
 const StudentProfile = lazy(() => import('src/pages/LMS/studentProfile'));
 const ResourceView = lazy(() => import('src/pages/Admin/resource/Resource-view'));
 const SubscriptionView = lazy(() => import('src/pages/Admin/subscription/Subscription-view'));
+const ResourceLmsView = lazy(() => import('src/pages/LMS/Resource-lms-view'));
 
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
 const AuthModernCompactLayout = lazy(() => import('src/layouts/auth/modern-compact'));
 const PartnerSaleListView = lazy(() => import('src/pages/Partner/sale/SaleListView'));
+const ResourceSchoolView = lazy(() => import('src/pages/School/resource/Resource-school-view'));
 const PartnerTypePartnerView = lazy(() => import('src/pages/Partner/partnerType/PartnerTypePage'));
 const PartneredSchools = lazy(
   () => import('src/pages/Partner/partneredSchools/partner-school-list-view')
@@ -125,6 +127,14 @@ const lmsRoutes = [
         element: (
           <PublicGuard>
             <AcademyLandingPage />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'resource',
+        element: (
+          <PublicGuard>
+            <ResourceLmsView />
           </PublicGuard>
         ),
       },
@@ -686,6 +696,10 @@ const schoolUserRoutes = [
   {
     path: 'lab/:id',
     element: <LabView />,
+  },
+  {
+    path: 'resource',
+    element: <ResourceSchoolView />,
   },
 ];
 
