@@ -23,7 +23,7 @@ export default function AccountGeneral() {
   const dispatch = useDispatch();
   const { account, partnerProfile } = useSelector((state) => ({
     account: state.auth.user,
-    partnerProfile: state.partner.profile,
+    partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
   }));
   const [flagImagePreview, setFlagImagePreview] = useState([]);

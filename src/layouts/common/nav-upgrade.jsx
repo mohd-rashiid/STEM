@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 
 export default function NavUpgrade() {
   const { partnerProfile, user } = useSelector((state) => ({
-    partnerProfile: state.partner.profile,
+    partnerProfile: state.partner.profile?.findPartner,
     user: state.auth.user,
   }));
   // console.log(partnerProfile?.partner_code);

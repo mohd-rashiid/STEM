@@ -26,6 +26,7 @@ import {
   DialogActions,
 } from '@mui/material';
 
+import download from 'src/assets/other/download.png';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCoursesList } from 'src/server/api/courses';
 import { createResource, updateResourceDetails } from 'src/server/api/resource';
@@ -85,14 +86,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     [isUpdate]
   );
 
-  const defaultExam = useMemo(
-    () => ({
-      label: isUpdate?.exam?.title || '',
-      value: isUpdate?.exam?._id || '',
-    }),
-    [isUpdate]
-  );
-
   const defaultCourse = useMemo(
     () => ({
       label: isUpdate?.course?.title || '',
@@ -114,17 +107,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       category: isUpdate?.category || '',
       lab_model: defaultLabModel || {},
       course: defaultCourse || {},
-      exam: defaultExam || {},
       external_url: isUpdate?.external_url || '',
     }),
-    [
-      defaultCourse,
-      defaultExam,
-      defaultLabModel,
-      isUpdate?.category,
-      isUpdate?.title,
-      isUpdate?.external_url,
-    ]
+    [defaultCourse, defaultLabModel, isUpdate?.category, isUpdate?.title, isUpdate?.external_url]
   );
 
   useEffect(() => {
@@ -250,6 +235,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     setFilePreview([]);
   };
 
+  const extension = filePreview && filePreview[0]?.url.split('.').pop().toLowerCase();
+
   const renderForm = (
     <>
       <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
@@ -359,21 +346,42 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             justifyContent="space-between"
             mr={2}
           >
-            <Stack direction="row" alignItems="center">
-              <img
-                alt={img?.public_id}
-                src={img?.url}
-                style={{
-                  width: '80px',
-                  height: '60px',
-                  objectFit: 'contain',
-                  // filter:
-                  //   deleteLoad?.status && deleteLoad?.id === img?.public_id
-                  //     ? 'grayscale(1)'
-                  //     : 'none',
-                }}
-              />
-            </Stack>
+            {extension === 'pdf' ? (
+              <Stack direction="row" alignItems="center">
+                <img
+                  alt={img?.public_id}
+                  src={download}
+                  style={{
+                    width: '80px',
+                    height: '60px',
+                    objectFit: 'contain',
+                    // filter:
+                    //   deleteLoad?.status && deleteLoad?.id === img?.public_id
+                    //     ? 'grayscale(1)'
+                    //     : 'none',
+                  }}
+                />
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                  <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                </Box>
+              </Stack>
+            ) : (
+              <Stack direction="row" alignItems="center">
+                <img
+                  alt={img?.public_id}
+                  src={img?.url}
+                  style={{
+                    width: '80px',
+                    height: '60px',
+                    objectFit: 'contain',
+                    // filter:
+                    //   deleteLoad?.status && deleteLoad?.id === img?.public_id
+                    //     ? 'grayscale(1)'
+                    //     : 'none',
+                  }}
+                />
+              </Stack>
+            )}
             <IconButton
               onClick={handleRemoveFile}
               color="error"

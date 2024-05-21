@@ -10,7 +10,7 @@ export const getAllSubscriptionList = createAsyncThunk(
       const response = await get(
         `/subscription/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&school=${school || ''}&lab_model=${labModel || ''}&payment_status=${payment || ''}&dateFrom=${sortDate?.from}&dateTo=${sortDate?.to}`
+        }&school=${school || ''}&lab_model=${labModel || ''}&sort=${payment || ''}&dateFrom=${sortDate?.from}&dateTo=${sortDate?.to}`
       );
       if (response) {
         return response;

@@ -68,7 +68,7 @@ export default function PartnerPage() {
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
-    partnerProfile: state.partner.profile,
+    partnerProfile: state.partner.profile?.findPartner,
   }));
 
   const [sort, setSort] = useState('');

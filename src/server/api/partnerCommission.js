@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { del, get, put, post } from './http';
+import { del, get, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const createPartnerCommission = createAsyncThunk(
@@ -76,9 +76,10 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
   'partner-commission/update',
   async ({ state, partnerCommissionId, dispatch, handleClose, handleClear }) => {
     try {
-      const URL = `/partner-commission/admin/${partnerCommissionId}`;
+      // const URL = `/partner-commission/admin/${partnerCommissionId}`;
+      const BULK_URL = `/partner-commission/admin/update/bulk`
 
-      const response = await put(URL, state);
+      const response = await post(BULK_URL, state);
       if (response) {
         handleClose();
         // if (navigate) {
@@ -89,7 +90,7 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
             page: 1,
             search: '',
             type: 'school',
-            limit: 10,
+            limit: sessionStorage.getItem(`rowsPerPage_admin-partnerCommission`),
             partnerType: '',
             country: '',
             dispatch,

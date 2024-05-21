@@ -188,12 +188,12 @@ export function useNavData() {
         },
         {
           title: 'Resources', path: paths.dashboard.resource,
-          info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+          info: <Label color="warning">{counts?.totalResourcesCount || 0}</Label>,
           icon: icon('ic_kanban'),
         },
         {
           title: 'Subscriptions', path: paths.dashboard.subscription,
-          info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+          info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
           icon: icon('ic_lock'),
         },
       ],
@@ -238,10 +238,7 @@ export function useNavData() {
         { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
         { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
         { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
-        {
-          title: 'Resources', path: paths.dashboard.school_resource,
-          icon: icon('ic_kanban'),
-        },
+        {title: 'Resources', path: paths.dashboard.school_resource, icon: icon('ic_kanban'),},
       ],
     },
 

@@ -26,6 +26,7 @@ import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import EmptyContent from 'src/components/empty-content/empty-content';
 
 import ResourceItem from 'src/sections/Resource/resource-item';
 import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
@@ -274,6 +275,7 @@ export default function ResourceView() {
             ))}
           </Box>
         )}
+        {resources?.total <= 0 &&  <EmptyContent filled title="No Resources" sx={{ py: 6 }} />}
         {resources?.total > 10 && (
           <Pagination
             onChange={(e, value) => setPageResource(value)}

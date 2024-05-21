@@ -36,7 +36,7 @@ export default function AccountPopover({ changeTheme }) {
   const { data: userType } = useGetEncryptLocalData('partnerType');
   const { account, partnerProfile, schoolUserProfile } = useSelector((state) => ({
     account: state.auth.user,
-    partnerProfile: state.partner.profile,
+    partnerProfile: state.partner.profile?.findPartner,
     user: state.auth.user,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));

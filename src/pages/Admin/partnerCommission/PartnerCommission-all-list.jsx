@@ -173,9 +173,9 @@ export default function PartneredCommission() {
 
     {
       value: 'product',
-      label: 'Other',
+      label: 'Product',
       color: 'error',
-      count: partnerCommissionList?.response?.count?.totalOtherCount,
+      count: partnerCommissionList?.response?.count?.totalProductCount,
     },
   ];
 

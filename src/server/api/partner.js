@@ -164,8 +164,8 @@ export const getPartnerProfile = createAsyncThunk(
   async ({ enqueueSnackbar }) => {
     try {
       const response = await get(`/partner`);
-      if (response?._id) {
-        useSetEncryptLocalData('partnerType', response?.type);
+      if (response?.findPartner?._id) {
+        useSetEncryptLocalData('partnerType', response?.findPartner?.type);
         return response;
       }
       return enqueueSnackbar('something went wrong', { variant: 'error' });

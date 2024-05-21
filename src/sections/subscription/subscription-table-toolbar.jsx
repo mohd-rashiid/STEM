@@ -41,10 +41,10 @@ export default function SubscriptionTableToolbar({
   const theme = useTheme();
 
   // const { sate, setSate } = dateFilter;
-  const { labModelList, schoolList, resourcesCount } = useSelector((state) => ({
+  const { labModelList, schoolList, subscriptionCount } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     schoolList: state.school.school,
-    resourcesCount: state.resource.resources?.resourseFilterCounts,
+    subscriptionCount: state.subscription.subscriptions?.subscriptionsCount,
   }));
 
   const [schoolSearchText, setSchoolSearchText] = useState('');
@@ -149,19 +149,19 @@ export default function SubscriptionTableToolbar({
       value: '',
       label: 'All',
       color: 'default',
-      count: resourcesCount?.schoolResourcesCount || 0,
+      count: subscriptionCount?.allSubscriptionsCount || 0,
     },
     {
       value: 'paid',
       label: 'Piad',
       color: 'success',
-      count: resourcesCount?.courseResourcesCount || 0,
+      count: subscriptionCount?.paidSubscriptionsCount || 0,
     },
     {
       value: 'unpaid',
       label: 'Unpaid',
       color: 'error',
-      count: resourcesCount?.learningCenterResourcesCount || 0,
+      count: subscriptionCount?.unpaidSubscriptionsCount || 0,
     },
     // {
     //   value: 'product',

@@ -20,7 +20,17 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useTheme } from '@emotion/react';
 
-import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
+import {
+  Tab,
+  Box,
+  Tabs,
+  Paper,
+  alpha,
+  TableRow,
+  MenuItem,
+  TableCell,
+  CircularProgress,
+} from '@mui/material';
 
 import { getAllExams } from 'src/server/api/exam';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -29,9 +39,11 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
+import { usePopover } from 'src/components/custom-popover';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import CustomPopover from 'src/components/custom-popover/custom-popover';
 import {
   useTable,
   // emptyRows,
@@ -54,6 +66,7 @@ import ExamFiltersResult from 'src/sections/exam/exam-filters-result';
 export default function Exams() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
+  const popover = usePopover();
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
@@ -62,7 +75,7 @@ export default function Exams() {
   const [type, setType] = useState('');
 
   const [typeLabel, setTypeLabel] = useState();
-  const [sort, setSort] = useState('');
+  const [sort, setSort] = useState('all');
 
   const [selectedSchool, setSelectedSchool] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('');
@@ -144,9 +157,9 @@ export default function Exams() {
     setTableData(examList?.exams);
   }, [examList]);
 
-  useEffect(()=>{
-    sessionStorage.setItem('page-exam',table.page + 1)
-  },[table.page])
+  useEffect(() => {
+    sessionStorage.setItem('page-exam', table.page + 1);
+  }, [table.page]);
 
   const dataInPage = [];
 
@@ -155,12 +168,12 @@ export default function Exams() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    // {
-    //   value: '',
-    //   label: 'All',
-    //   color: 'default',
-    //   count: examList?.count?.allCount ?? 0,
-    // },
+    {
+      value: '',
+      label: 'All',
+      color: 'default',
+      count: examList?.count?.allCount ?? 0,
+    },
     {
       value: 'school',
       label: 'School',
@@ -210,7 +223,7 @@ export default function Exams() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -303,7 +316,10 @@ export default function Exams() {
             <Tabs
               md={6}
               value={sort}
-              onChange={(e, newValue) => {setSort(newValue);setType('')}}
+              onChange={(e, newValue) => {
+                setSort(newValue);
+                setType('');
+              }}
               sx={{
                 px: 2.5,
                 mb: 1,
@@ -320,7 +336,50 @@ export default function Exams() {
                 />
               ))}
             </Tabs>
-            <Tabs
+            <Stack alignItems="center" direction="row">
+              <Button
+                disableRipple
+                color="inherit"
+                variant='outlined'
+                onClick={popover.onOpen}
+                endIcon={
+                  <Iconify
+                    icon={
+                      popover.open ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'
+                    }
+                  />
+                }
+                sx={{ fontWeight: 'fontWeightSemiBold' }}
+              >
+                Sort By Exam Type :
+                <Box
+                  component="span"
+                  sx={{
+                    ml: 1.5,
+                    fontWeight: 'fontWeightBold',
+                    textTransform: 'capitalize',
+                  }}
+                >
+                  {type || 'All'}
+                </Box>
+              </Button>
+
+              <CustomPopover open={popover.open} onClose={popover.onClose} sx={{ width: 140 }}>
+                {TABS.map((option) => (
+                  <MenuItem
+                    key={option.value}
+                    selected={option.value === type}
+                    onClick={() => {
+                      popover.onClose();
+                      setType(option.value);
+                    }}
+                  >
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </CustomPopover>
+            </Stack>
+            {/* <Tabs
               md={6}
               value={type}
               onChange={(e, newValue) => {setType(newValue);setSort(""); table.setPage(0)}}
@@ -339,7 +398,7 @@ export default function Exams() {
                   icon={<Label color={tab.color}>{tab.count}</Label>}
                 />
               ))}
-            </Tabs>
+            </Tabs> */}
           </Stack>
           <ExamTableToolbar
             type={type}
@@ -428,12 +487,12 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
                 {loading && (
                   <TableBody>
