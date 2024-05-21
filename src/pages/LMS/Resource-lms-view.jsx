@@ -3,28 +3,33 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 // import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { isAfter } from 'src/utils/format-time';
-
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllResources } from 'src/server/api/resource';
 // import { getExcelDetails } from 'src/server/api/excelDownload';
 
-import { Box, Pagination, CircularProgress, paginationClasses } from '@mui/material';
+import {
+  Box,
+  Stack,
+  TextField,
+  Pagination,
+  InputAdornment,
+  CircularProgress,
+  paginationClasses,
+} from '@mui/material';
 
+import Iconify from 'src/components/iconify';
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import EmptyContent from 'src/components/empty-content/empty-content';
 
 import ResourceItem from 'src/sections/Resource/resource-item';
-import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +38,6 @@ export default function ResourceLmsView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const [selectedCourse, setSelectedCourse] = useState('');
 
   const { loading, resources } = useSelector((state) => ({
     loading: state.resource.loading,
@@ -42,39 +46,20 @@ export default function ResourceLmsView() {
   const identifier = 'resource';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
-  const [category, setCategory] = useState('school');
-
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const sort = 'all';
-  // lab model
-  const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
   const [pageResource, setPageResource] = useState(1);
   const totalResource = resources?.total;
   const totalResourceCount = Math.ceil(totalResource / 10);
-  const TABLE_HEAD = [
-    { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Date' },
-    { id: 'title', label: 'Title' },
-    { id: 'category', label: 'Category' },
-    { id: 'description', label: 'Description' },
-    { id: '', label: '' },
-  ];
-
-  if (category === 'school') {
-    TABLE_HEAD.splice(4, 0, { id: 'labModel', label: 'Lab Model' });
-  }
-  if (category === 'course') {
-    TABLE_HEAD.splice(4, 0, { id: 'course', label: 'Course' });
-  }
-  if (category === 'exam') {
-    TABLE_HEAD.splice(4, 0, { id: 'exam', label: 'Exam' });
-  }
+  // const TABLE_HEAD = [
+  //   { id: '', label: 'No.' },
+  //   { id: 'createDate', label: 'Date' },
+  //   { id: 'title', label: 'Title' },
+  //   { id: 'category', label: 'Category' },
+  //   { id: 'description', label: 'Description' },
+  //   { id: '', label: '' },
+  // ];
 
   useEffect(() => {
     const credentials = {
@@ -82,27 +67,13 @@ export default function ResourceLmsView() {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       dispatch,
-      category,
-      labModel: selectedLabModel?.value,
-      course: selectedCourse?.value,
     };
     dispatch(getAllResources(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    table.rowsPerPage,
-    storedRowsPerPage,
-    category,
-    selectedLabModel?.value,
-    selectedCourse?.value,
-  ]);
+  }, [dispatch, searchText, table.page, table.rowsPerPage, storedRowsPerPage]);
 
   useEffect(() => {
     setTableData(resources?.resources);
   }, [resources]);
-
-  const dateError = isAfter(sortDate.from, sortDate.to);
 
   const handleDeleteRows = () => {};
 
@@ -132,7 +103,7 @@ export default function ResourceLmsView() {
       <MetaHelmet title="Resource" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
-        <Card>
+        {/* <Card>
           <ResourceTableToolbar
             filters={sort}
             isSearchAvailable
@@ -145,7 +116,23 @@ export default function ResourceLmsView() {
             category={category}
             setCategory={setCategory}
           />
-        </Card>
+        </Card> */}
+        <Stack mt={3}>
+        <TextField
+          fullWidth
+          className="small-select"
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="Search resource"
+          sx={{ width: '30%' }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+              </InputAdornment>
+            ),
+          }}
+        />
+        </Stack>
         {loading ? (
           <CircularProgress size={35} color="inherit" sx={{ display: 'flex', m: 'auto', mt: 1 }} />
         ) : (

@@ -172,7 +172,7 @@ export default function PartneredCommission() {
     // },
 
     {
-      value: 'other',
+      value: 'product',
       label: 'Other',
       color: 'error',
       count: partnerCommissionList?.response?.count?.totalOtherCount,

@@ -1,27 +1,31 @@
-import { map } from 'lodash';
-import { CSVLink } from 'react-csv';
+// import { map } from 'lodash';
+// import { CSVLink } from 'react-csv';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import Card from '@mui/material/Card';
-import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
-import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+// import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { isAfter } from 'src/utils/format-time';
-
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { deleteResource, getAllResources } from 'src/server/api/resource';
 // import { getExcelDetails } from 'src/server/api/excelDownload';
 
-import { Box, Pagination, CircularProgress, paginationClasses } from '@mui/material';
+import {
+  Box,
+  TextField,
+  Pagination,
+  InputAdornment,
+  CircularProgress,
+  paginationClasses,
+} from '@mui/material';
 
 import Iconify from 'src/components/iconify';
+// import Iconify from 'src/components/iconify';
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
@@ -31,7 +35,6 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 import ResourceItem from 'src/sections/Resource/resource-item';
 import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -40,11 +43,10 @@ export default function ResourceSchoolView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const [selectedCourse, setSelectedCourse] = useState('');
 
-  const { loading, ExcelData, resources } = useSelector((state) => ({
+  const { loading, resources } = useSelector((state) => ({
     loading: state.resource.loading,
-    ExcelData: state.excel.ExcelData,
+    // ExcelData: state.excel.ExcelData,
     resources: state.resource.resources,
   }));
   const identifier = 'resource';
@@ -56,14 +58,7 @@ export default function ResourceSchoolView() {
   const [category, setCategory] = useState('school');
 
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const sort = 'all';
   // lab model
-  const [selectedLabModel, setSelectedLabModel] = useState('');
-
   const [tableData, setTableData] = useState([]);
   const [pageResource, setPageResource] = useState(1);
   const totalResource = resources?.total;
@@ -93,27 +88,15 @@ export default function ResourceSchoolView() {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       dispatch,
-      category,
-      labModel: selectedLabModel?.value,
-      course: selectedCourse?.value,
     };
     dispatch(getAllResources(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    table.rowsPerPage,
-    storedRowsPerPage,
-    category,
-    selectedLabModel?.value,
-    selectedCourse?.value,
-  ]);
+  }, [dispatch, searchText, table.page, table.rowsPerPage, storedRowsPerPage]);
 
   useEffect(() => {
     setTableData(resources?.resources);
   }, [resources]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
+  // const dateError = isAfter(sortDate.from, sortDate.to);
 
   const handleDeleteRow = (item) => {
     setResourceData(item);
@@ -140,27 +123,27 @@ export default function ResourceSchoolView() {
     dispatch(deleteResource(credentials));
   };
 
-  const headers = [
-    { label: 'sl', key: 'sl' },
+  // const headers = [
+  //   { label: 'sl', key: 'sl' },
 
-    { label: 'Name', key: 'name' },
-    { label: 'Partner Code', key: 'partner_code' },
-    { label: 'Phone', key: 'phone' },
-    { label: 'Email', key: 'email' },
-    { label: 'Lab Model', key: 'lab_model' },
-    { label: 'Partner', key: 'partner' },
-  ];
+  //   { label: 'Name', key: 'name' },
+  //   { label: 'Partner Code', key: 'partner_code' },
+  //   { label: 'Phone', key: 'phone' },
+  //   { label: 'Email', key: 'email' },
+  //   { label: 'Lab Model', key: 'lab_model' },
+  //   { label: 'Partner', key: 'partner' },
+  // ];
 
-  const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
-    ...item,
-    sl: key,
-    name: item.name,
-    partner_code: item?.partner_code,
-    phone: item.phone,
-    email: item.email,
-    lab_model: item?.lab_model?.title,
-    partner: item?.partner?.name,
-  }));
+  // const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
+  //   ...item,
+  //   sl: key,
+  //   name: item.name,
+  //   partner_code: item?.partner_code,
+  //   phone: item.phone,
+  //   email: item.email,
+  //   lab_model: item?.lab_model?.title,
+  //   partner: item?.partner?.name,
+  // }));
   return (
     <>
       <MetaHelmet title="Resource" />
@@ -194,50 +177,50 @@ export default function ResourceSchoolView() {
               name: 'Resource',
             },
           ]}
-          action={
-            <Stack flexDirection="row" spacing={2} alignItems="center">
-              {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
-                <Button
-                  sx={{
-                    borderRadius: '8px',
-                    padding: '6px 16px',
-                    fontSize: '14px',
+          // action={
+          //   <Stack flexDirection="row" spacing={2} alignItems="center">
+          //     {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
+          //       <Button
+          //         sx={{
+          //           borderRadius: '8px',
+          //           padding: '6px 16px',
+          //           fontSize: '14px',
 
-                    backgroundColor: '#fda92d',
-                    ':hover': { backgroundColor: '#B66816' },
-                  }}
-                >
-                  <CSVLink
-                    data={excelDownloadData}
-                    headers={headers}
-                    filename="School-List.csv"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.schools.length})
-                  </CSVLink>
-                </Button>
-              )}
-              <Button
-                onClick={() => setOpenResourceDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Add Resource
-              </Button>
-            </Stack>
-          }
+          //           backgroundColor: '#fda92d',
+          //           ':hover': { backgroundColor: '#B66816' },
+          //         }}
+          //       >
+          //         <CSVLink
+          //           data={excelDownloadData}
+          //           headers={headers}
+          //           filename="School-List.csv"
+          //           style={{
+          //             textDecoration: 'none',
+          //             color: 'white',
+          //             display: 'flex',
+          //             alignItems: 'center',
+          //           }}
+          //         >
+          //           <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+          //           {ExcelData?.schools.length})
+          //         </CSVLink>
+          //       </Button>
+          //     )}
+          //     <Button
+          //       onClick={() => setOpenResourceDialog(true)}
+          //       variant="contained"
+          //       startIcon={<Iconify icon="mingcute:add-line" />}
+          //     >
+          //       Add Resource
+          //     </Button>
+          //   </Stack>
+          // }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
 
-        <Card>
+        {/* <Card>
           <ResourceTableToolbar
             filters={sort}
             isSearchAvailable
@@ -250,7 +233,21 @@ export default function ResourceSchoolView() {
             category={category}
             setCategory={setCategory}
           />
-        </Card>
+        </Card> */}
+        <TextField
+          fullWidth
+          className="small-select"
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="Search resource"
+          sx={{ width: '30%' }}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+              </InputAdornment>
+            ),
+          }}
+        />
         {loading ? (
           <CircularProgress size={35} color="inherit" sx={{ display: 'flex', m: 'auto', mt: 1 }} />
         ) : (
