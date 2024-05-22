@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
-import DeleteIcon from '@mui/icons-material/Delete';
+// import DeleteIcon from '@mui/icons-material/Delete';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
@@ -19,14 +19,13 @@ import {
   Switch,
   TextField,
   Typography,
-  IconButton,
   DialogTitle,
   Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
 
-import download from 'src/assets/other/download.png';
+// import download from 'src/assets/other/download.png';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCoursesList } from 'src/server/api/courses';
 import { createResource, updateResourceDetails } from 'src/server/api/resource';
@@ -113,7 +112,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   );
 
   useEffect(() => {
-    if (isUpdate) {
+    if (isUpdate?._id) {
       setIsExternalUrl(isUpdate?.is_external_url);
       setSelectedLabModel({
         value: isUpdate?.lab_model?._id || '',
@@ -123,17 +122,26 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         value: isUpdate?.course?._id || '',
         label: isUpdate?.course?.title || '',
       });
-      if (isUpdate?.file_url) {
-        setFilePreview([
+      setFilePreview(
+        [
           {
-            url: isUpdate?.file_url,
+            public_id: isUpdate?.file_url?.public_id,
+            url: isUpdate?.file_url?.url,
           },
-        ]);
-      } else {
-        setFilePreview([]);
-      }
+        ] || []
+      );
     }
   }, [isUpdate]);
+
+  useEffect(() => {
+    if (
+      ((filePreview[0] && filePreview[0]?.public_id === undefined) ||
+        filePreview[0]?.public_id === '') &&
+      (filePreview[0]?.url === undefined || filePreview[0]?.url === '')
+    ) {
+      setFilePreview([]);
+    }
+  }, [filePreview]);
 
   const optionLabModel = [
     ...(labModelList?.labModels || []).map((results) => ({
@@ -231,11 +239,11 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     // },
   ];
 
-  const handleRemoveFile = () => {
-    setFilePreview([]);
-  };
+  // const handleRemoveFile = () => {
+  //   setFilePreview([]);
+  // };
 
-  const extension = filePreview && filePreview[0]?.url.split('.').pop().toLowerCase();
+  // const extension = filePreview && filePreview[0]?.url.split('.').pop().toLowerCase();
 
   const renderForm = (
     <>
@@ -329,14 +337,14 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             title="Upload File"
             isMultiple
             imageSize={4}
-            isNoPreview
+            // isNoPreview
             // isLogo={true}
             // onChangeUpdate={updateProductWhenImageChange}
             // isUpdate={isUpdateData}
           />
         </Stack>
       )}
-      <Stack flexDirection="row">
+      {/* <Stack flexDirection="row">
         {filePreview?.map((img, key) => (
           <Stack
             key={key}
@@ -391,7 +399,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             </IconButton>
           </Stack>
         ))}
-      </Stack>
+      </Stack> */}
       {filePreview && filePreview?.length <= 0 && (
         <Stack direction="row" alignItems="center" ml={0.7} mb={1.5}>
           <Typography variant="subtitle2">Is External Url ?</Typography>
@@ -416,7 +424,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     const credentialsCreate = {
       state: {
         ...data,
-        file_url: (filePreview[0] && filePreview[0]?.url) || '',
+        file_url: (filePreview[0] && filePreview[0]) || {},
         is_external_url: isExternalUrl,
         lab_model: selectedLabModel?.value || null,
         course: selectedCourse?.value || null,
@@ -431,7 +439,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       const credentialsUpdate = {
         state: {
           ...data,
-          file_url: (filePreview[0] && filePreview[0]?.url) || '',
+          file_url: (filePreview[0] && filePreview[0]) || {},
           is_external_url: isExternalUrl,
           lab_model: selectedLabModel?.value || null,
           course: selectedCourse?.value || null,

@@ -10,7 +10,7 @@ export const getAllSubscriptionList = createAsyncThunk(
       const response = await get(
         `/subscription/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&school=${school || ''}&lab_model=${labModel || ''}&sort=${payment || ''}&dateFrom=${sortDate?.from}&dateTo=${sortDate?.to}`
+        }&school=${school || ''}&lab_model=${labModel || ''}&sort=${payment || ''}&dateFrom=${sortDate?.from || ''}&dateTo=${sortDate?.to || ''}`
       );
       if (response) {
         return response;
@@ -32,13 +32,13 @@ export const createSubscriptionList = createAsyncThunk(
       if (response) {
         handleClose();
         handleClear();
-        // const cred = {
-        //   page: 1,
-        //   search: '',
-        //   limit: sessionStorage.getItem(`rowsPerPage_resource`),
-        //   dispatch,
-        // };
-        // dispatch(getAllSubscriptionList(cred));
+        const cred = {
+          page: 1,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_subscription`),
+          dispatch,
+        };
+        dispatch(getAllSubscriptionList(cred));
         dispatch(activeSnack({ type: 'success', message: 'Subscription created successfully' }));
         return response;
       }
@@ -61,14 +61,13 @@ export const updateSubscriptionListDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
-        // const cred = {
-        //   page: 1,
-        //   search: '',
-        //   limit: sessionStorage.getItem(`rowsPerPage_resource`),
-        //   category:response?.category,
-        //   dispatch,
-        // };
-        // dispatch(getAllSubscriptionList(cred));
+        const cred = {
+          page: 1,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_subscription`),
+          dispatch,
+        };
+        dispatch(getAllSubscriptionList(cred));
         dispatch(activeSnack({ type: 'success', message: 'Subscription updated Successfully' }));
         return response;
       }

@@ -17,6 +17,7 @@ import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 
 import SaleItemListView from './saleItemListView';
+import BankingWidgetSummary from './banking-widget-summary';
 
 export default function ShareLinkAllCourse() {
   const { partnerDetails } = useSelector((state) => ({
@@ -31,8 +32,40 @@ export default function ShareLinkAllCourse() {
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
+
+  const title = ['Direct Income', 'Hierarchy Income'];
   return (
     <>
+      <Box
+        gap={3}
+        display="grid"
+        gridTemplateColumns={{
+          xs: 'repeat(1, 1fr)',
+          sm: 'repeat(2, 1fr)',
+          md: 'repeat(3, 1fr)',
+        }}
+        mb={3}
+      >
+        {partnerDetails?.partnerCommission?.map((item) => (
+          <BankingWidgetSummary
+            title={title}
+            // eslint-disable-next-line no-nested-ternary
+            icon={
+              // eslint-disable-next-line no-nested-ternary
+              item?.type === 'school'
+                ? 'mdi:account-school'
+                : item?.type === 'course'
+                  ? 'map:school'
+                  : 'material-symbols:production-quantity-limits'
+            }
+            directIncome={item?.direct_commission}
+            hierarchyIncome={item?.hierarchy_commission}
+            // eslint-disable-next-line no-nested-ternary
+            color={item?.type === 'school' ? 'success' : item?.type === 'course' ? 'info' : 'error'}
+            type={item?.type}
+          />
+        ))}
+      </Box>
       <Stack
         sx={{
           flexDirection: 'row',

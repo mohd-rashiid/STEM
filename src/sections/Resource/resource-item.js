@@ -12,11 +12,13 @@ import MenuItem from '@mui/material/MenuItem';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import DownloadIcon from '@mui/icons-material/Download';
-import AttachmentIcon from '@mui/icons-material/Attachment';
+// import AttachmentIcon from '@mui/icons-material/Attachment';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -41,6 +43,8 @@ export default function ResourceItem({
 
   const details = useBoolean();
 
+  const { role } = useGetRoles();
+
   const renderAction = (
     <Stack
       direction="row"
@@ -58,10 +62,17 @@ export default function ResourceItem({
         checked={favorite.value}
         onChange={favorite.onToggle}
       /> */}
-
-      <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-        <Iconify icon="eva:more-vertical-fill" />
-      </IconButton>
+      {role === 'super_admin' ? (
+        <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+          <Iconify icon="eva:more-vertical-fill" />
+        </IconButton>
+      ) : (
+        <Tooltip title="Download">
+          <IconButton color="inherit">
+            <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
+          </IconButton>
+        </Tooltip>
+      )}
     </Stack>
   );
 
@@ -86,7 +97,13 @@ export default function ResourceItem({
         />
       )}
       {folder?.file_type === 'pdf' && (
-        <Box component="img" src="/assets/icons/files/ic_pdf.svg" sx={{ width: 36, height: 36 }} />
+        <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
+          <Box
+            component="img"
+            src="/assets/icons/files/ic_pdf.svg"
+            sx={{ width: 36, height: 36 }}
+          />
+        </a>
       )}
       {folder?.file_type === 'image' && (
         <Box component="img" src="/assets/icons/files/ic_img.svg" sx={{ width: 36, height: 36 }} />
@@ -102,10 +119,20 @@ export default function ResourceItem({
         <Tooltip title="view">
           {folder?.external_url ? (
             <a href={folder?.external_url} target="_blank" rel="noreferrer">
-              <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+              {/* <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} /> */}
+              <Box
+                component="img"
+                src="/assets/icons/files/ic_folder.svg"
+                sx={{ width: 36, height: 36 }}
+              />
             </a>
           ) : (
-            <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+            // <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+            <Box
+              component="img"
+              src="/assets/icons/files/ic_folder.svg"
+              sx={{ width: 36, height: 36 }}
+            />
           )}
         </Tooltip>
       )}
@@ -113,37 +140,46 @@ export default function ResourceItem({
   );
 
   const renderText = (
-    <ListItemText
-      onClick={details.onTrue}
-      primary={folder.title}
-      //   secondary={
-      //     <>
-      //       <Box
-      //         component="span"
-      //         sx={{
-      //           mx: 0.75,
-      //           width: 2,
-      //           height: 2,
-      //           borderRadius: '50%',
-      //           bgcolor: 'currentColor',
-      //         }}
-      //       />
-      //       {folder.description}
-      //     </>
-      //   }
-      primaryTypographyProps={{
-        noWrap: true,
-        typography: 'subtitle1',
-      }}
-      secondaryTypographyProps={{
-        mt: 0.5,
-        component: 'span',
-        alignItems: 'center',
-        typography: 'caption',
-        color: 'text.disabled',
-        display: 'inline-flex',
-      }}
-    />
+    <>
+      <ListItemText
+        onClick={details.onTrue}
+        primary={folder.title}
+        //   secondary={
+        //     <>
+        //       <Box
+        //         component="span"
+        //         sx={{
+        //           mx: 0.75,
+        //           width: 2,
+        //           height: 2,
+        //           borderRadius: '50%',
+        //           bgcolor: 'currentColor',
+        //         }}
+        //       />
+        //       {folder.description}
+        //     </>
+        //   }
+        primaryTypographyProps={{
+          noWrap: true,
+          typography: 'subtitle1',
+        }}
+        secondaryTypographyProps={{
+          mt: 0.5,
+          component: 'span',
+          alignItems: 'center',
+          typography: 'caption',
+          color: 'text.disabled',
+          display: 'inline-flex',
+        }}
+      />
+      {folder?.is_external_url && (
+        <Stack direction="row" justifyContent="end" width="100%">
+          <Label variant="filled" color="warning">
+            External
+          </Label>
+        </Stack>
+      )}
+    </>
     // <>
     // <Typography variant='subtitle1'>{folder.title}</Typography>
     // <Typography variant='caption'>{folder.description}</Typography>

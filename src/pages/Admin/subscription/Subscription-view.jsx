@@ -23,10 +23,9 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { deleteResource } from 'src/server/api/resource';
 // import { getExcelDetails } from 'src/server/api/excelDownload';
 
-import { getAllSubscriptionList } from 'src/server/api/subscription';
+import { deleteSubscriptionList, getAllSubscriptionList } from 'src/server/api/subscription';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -191,10 +190,10 @@ export default function SubscriptionView() {
   const handleDeleteConfirmClick = () => {
     const credentials = {
       dispatch,
-      resourceId: subscriptionData?._id,
+      subscriptionId: subscriptionData?._id,
       handleCloseDeleteDialog,
     };
-    dispatch(deleteResource(credentials));
+    dispatch(deleteSubscriptionList(credentials));
   };
 
   const handleViewRow = useCallback(

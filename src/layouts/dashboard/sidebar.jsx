@@ -182,19 +182,19 @@ export function useNavData() {
           info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
         },
         {
-          title: 'Settings',
-          path: paths.dashboard.settings,
-          icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
-        },
-        {
           title: 'Resources', path: paths.dashboard.resource,
-          info: <Label color="warning">{counts?.totalResourcesCount || 0}</Label>,
+          info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
           icon: icon('ic_kanban'),
         },
         {
           title: 'Subscriptions', path: paths.dashboard.subscription,
           info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
           icon: icon('ic_lock'),
+        },
+        {
+          title: 'Settings',
+          path: paths.dashboard.settings,
+          icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
         },
       ],
     },

@@ -125,7 +125,8 @@ export default function SubscriptionTableRow({
 
         <MenuItem
           onClick={() => {
-            confirm.onTrue();
+            // confirm.onTrue();
+            onDeleteRow()
             popover.onClose();
           }}
           sx={{ color: 'error.main' }}
@@ -141,7 +142,7 @@ export default function SubscriptionTableRow({
         title="Delete"
         content="Are you sure want to delete subscription ?"
         action={
-          <Button variant="contained" color="error" onClick={onDeleteRow}>
+          <Button variant="contained" color="error">
             Delete
           </Button>
         }

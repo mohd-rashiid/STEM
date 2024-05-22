@@ -113,6 +113,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       course_amount: isUpdate?.course_amount || 0,
       discount: isUpdate?.discount || 0,
       total_amount: isUpdate?.total_amount || 0,
+      payment_status: isUpdate?.payment_status || 'unpaid'
     }),
     [
       defaultSchool,
@@ -123,6 +124,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       isUpdate?.course_amount,
       isUpdate?.discount,
       isUpdate?.total_amount,
+      isUpdate?.payment_status
     ]
   );
 
