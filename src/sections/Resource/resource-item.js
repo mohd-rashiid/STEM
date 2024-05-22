@@ -17,6 +17,8 @@ import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { UseDownloadPdf } from 'src/hooks/use-download-pdf';
+import { UseDownloadImage } from 'src/hooks/use-download-image';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -35,8 +37,6 @@ export default function ResourceItem({
 }) {
   const checkbox = useBoolean();
 
-  const share = useBoolean();
-
   const popover = usePopover();
 
   const confirm = useBoolean();
@@ -44,6 +44,16 @@ export default function ResourceItem({
   const details = useBoolean();
 
   const { role } = useGetRoles();
+
+  const handleDownload = (fileUrl, fileType) => {
+    popover.onClose();
+    if (fileType === 'pdf') {
+      UseDownloadPdf(fileUrl);
+    }
+    if (fileType === 'image') {
+      UseDownloadImage(fileUrl);
+    }
+  };
 
   const renderAction = (
     <Stack
@@ -68,7 +78,10 @@ export default function ResourceItem({
         </IconButton>
       ) : (
         <Tooltip title="Download">
-          <IconButton color="inherit">
+          <IconButton
+            color="inherit"
+            onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type)}
+          >
             <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
           </IconButton>
         </Tooltip>
@@ -244,12 +257,7 @@ export default function ResourceItem({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-            share.onTrue();
-          }}
-        >
+        <MenuItem onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type)}>
           {/* <Iconify icon="material-symbols-light--download-sharp" /> */}
           <DownloadIcon />
           Download

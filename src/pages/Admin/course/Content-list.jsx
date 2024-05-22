@@ -99,7 +99,7 @@ export default function Content() {
 
     { id: 'description', label: 'Description' },
     { id: 'is_free', label: 'Status' },
-    { id: 'is_locked', label: 'Locked' },
+    // { id: 'is_locked', label: 'Locked' },
     { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];
