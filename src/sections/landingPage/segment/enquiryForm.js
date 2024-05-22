@@ -1,28 +1,88 @@
-import React from 'react';
+import * as Yup from 'yup';
+import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 
-import {
-  Box,
-  Card,
-  Grid,
-  Stack,
-  Button,
-  TextField,
-  InputLabel,
-  Typography,
-  CardContent,
-} from '@mui/material';
+import { LoadingButton } from '@mui/lab';
+import { Box, Card, Grid, Stack, InputLabel, Typography, CardContent } from '@mui/material';
 
+import { createCrm } from 'src/server/api/crm';
+
+import { RHFTextField } from 'src/components/hook-form';
+import FormProvider from 'src/components/hook-form/form-provider';
+
+import SubmitSuccessDialog from './submitModal';
 import { useDevice } from '../hooks/useResponsive';
 
 function EnquiryForm() {
   const { isMobile } = useDevice();
   const location = useLocation();
+  const dispatch = useDispatch();
 
-  console.log(location);
+  const crmSchema = Yup.object().shape({
+    name: Yup.string(),
+    phone: Yup.string(),
+    email: Yup.string().email(),
+    subject: Yup.string(),
+  });
+
+  const [openSuccessModal, setOpenSuccessModal] = useState(false);
+  const [sourceValue, setSourceValue] = useState('');
+
+  useEffect(()=> {
+    if (location?.pathname === '/college-robotics-ai') {
+      setSourceValue('college')
+    }
+    if (location?.pathname === '/contactUs') {
+      setSourceValue('contact')
+    }
+    if (location?.pathname === '/robotics-trainer') {
+      setSourceValue('facilitator')
+    }
+  },[location?.pathname])
+
+  const defaultValues = {
+    name: '',
+    phone: '',
+    email: '',
+    subject: '',
+    source: '',
+  };
+
+  const methods = useForm({
+    resolver: yupResolver(crmSchema),
+    defaultValues,
+  });
+
+  const {
+    handleSubmit,
+    reset,
+    formState: { isSubmitting },
+  } = methods;
+
+  const handleClear = () => {
+    reset();
+  };
+
+  const onSubmit = handleSubmit(async (data) => {
+    const CreateCredentials = {
+      state: { ...data, source: sourceValue },
+      dispatch,
+      handleClear,
+      setOpenSuccessModal,
+    };
+    dispatch(createCrm(CreateCredentials));
+  });
+
+  const onCloseModal = () => {
+    setOpenSuccessModal(false);
+  };
 
   return (
     <div>
+      <SubmitSuccessDialog open={openSuccessModal} onClose={onCloseModal} />
       {isMobile === true ? (
         <Box>
           <Card
@@ -86,50 +146,65 @@ function EnquiryForm() {
               <Grid item xs={12} md={6}>
                 <CardContent className="text-inputs-home">
                   {/* Add your inputs here */}
-                  <Stack spacing={2}>
-                    <Grid padding={1}>
-                      <InputLabel>Name</InputLabel>
-                      <input className=" enquiry-form-input  enquiry-form-input-border" />
-                    </Grid>
-                    <Grid padding={1}>
-                      <InputLabel>Phone</InputLabel>
-                      <input className=" enquiry-form-input enquiry-form-input-border" />
-                    </Grid>
-                    <Grid padding={1}>
-                      <InputLabel>Email</InputLabel>
-                      <input
-                        type="email"
-                        className="p-2 enquiry-form-input  enquiry-form-input-border"
-                      />
-                    </Grid>
-                    <Grid padding={1}>
-                      <InputLabel>Comment or Message</InputLabel>
-                      <TextField
-                        id="filled-multiline-static"
-                        multiline
-                        rows={5}
-                        // variant="filled"
-                        className="enquiry-form-input-comment"
-                      />
-                    </Grid>
+                  <FormProvider methods={methods} onSubmit={onSubmit}>
+                    <Stack spacing={2}>
+                      <Grid padding={1}>
+                        <InputLabel>Name</InputLabel>
+                        <RHFTextField
+                          name="name"
+                          type="text"
+                          className="enquiry-form-input  enquiry-form-input-border"
+                        />
+                      </Grid>
+                      <Grid padding={1}>
+                        <InputLabel>Phone</InputLabel>
+                        <RHFTextField
+                          name="phone"
+                          type="text"
+                          className="enquiry-form-input enquiry-form-input-border"
+                        />
+                      </Grid>
+                      <Grid padding={1}>
+                        <InputLabel>Email</InputLabel>
+                        <RHFTextField
+                          name="email"
+                          type="email"
+                          className="p-2 enquiry-form-input  enquiry-form-input-border"
+                        />
+                      </Grid>
+                      <Grid padding={1}>
+                        <InputLabel>Comment or Message</InputLabel>
+                        <RHFTextField
+                          id="filled-multiline-static"
+                          name="subject"
+                          type="text"
+                          multiline
+                          rows={5}
+                          // variant="filled"
+                          className="enquiry-form-input-comment"
+                        />
+                      </Grid>
 
-                    {/* Submit Button */}
-                    <Stack
-                      display="flex"
-                      alignItems="center"
-                      justifyContent="center"
-                      sx={{ padding: 2 }}
-                    >
-                      <Button
-                        variant="contained"
-                        size="large"
-                        className="px-5"
-                        sx={{ width: '100%', backgroundColor: '#133C8B', boxShadow: 'none' }}
+                      {/* Submit Button */}
+                      <Stack
+                        display="flex"
+                        alignItems="center"
+                        justifyContent="center"
+                        sx={{ padding: 2 }}
                       >
-                        Submit
-                      </Button>
+                        <LoadingButton
+                          variant="contained"
+                          type="submit"
+                          size="large"
+                          className="px-5"
+                          loading={isSubmitting}
+                          sx={{ width: '100%', backgroundColor: '#133C8B', boxShadow: 'none' }}
+                        >
+                          Submit
+                        </LoadingButton>
+                      </Stack>
                     </Stack>
-                  </Stack>
+                  </FormProvider>
                 </CardContent>
               </Grid>
             </Grid>
@@ -194,52 +269,66 @@ function EnquiryForm() {
               <Grid item xs={12} md={6}>
                 <CardContent className="text-inputs-home">
                   {/* Add your inputs here */}
-                  <Grid padding={1}>
-                    <InputLabel>Name</InputLabel>
+                  <FormProvider methods={methods} onSubmit={onSubmit}>
+                    <Grid padding={1}>
+                      <InputLabel>Name</InputLabel>
 
-                    <TextField className="enquiry-form-input-border enquiry-form-input" />
-                  </Grid>
-                  <Grid padding={1}>
-                    <InputLabel>Phone</InputLabel>
+                      <RHFTextField
+                        name="name"
+                        type="text"
+                        className="enquiry-form-input-border enquiry-form-input"
+                      />
+                    </Grid>
+                    <Grid padding={1}>
+                      <InputLabel>Phone</InputLabel>
 
-                    <TextField className="enquiry-form-input-border enquiry-form-input" />
-                  </Grid>
-                  <Grid padding={1}>
-                    <InputLabel>Email</InputLabel>
+                      <RHFTextField
+                        name="phone"
+                        type="text"
+                        className="enquiry-form-input-border enquiry-form-input"
+                      />
+                    </Grid>
+                    <Grid padding={1}>
+                      <InputLabel>Email</InputLabel>
 
-                    <TextField
-                      type="email"
-                      className="p-2 enquiry-form-input-border enquiry-form-input"
-                    />
-                  </Grid>
-                  <Grid padding={1}>
-                    <InputLabel>Comment or Message</InputLabel>
+                      <RHFTextField
+                        name="email"
+                        type="email"
+                        className="p-2 enquiry-form-input-border enquiry-form-input"
+                      />
+                    </Grid>
+                    <Grid padding={1}>
+                      <InputLabel>Comment or Message</InputLabel>
 
-                    <TextField
-                      id=""
-                      multiline
-                      rows={5}
-                      // variant="filled"
-                      className="enquiry-form-input-comment"
-                    />
-                  </Grid>
+                      <RHFTextField
+                        name="subject"
+                        type="text"
+                        id=""
+                        multiline
+                        rows={5}
+                        // variant="filled"
+                        className="enquiry-form-input-comment"
+                      />
+                    </Grid>
 
-                  {/* Submit Button */}
-                  <Stack
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    sx={{ padding: 2 }}
-                  >
-                    <Button
-                      variant="contained"
-                      size="large"
-                      className="px-5"
-                      sx={{ width: 242, backgroundColor: '#133C8B', boxShadow: 'none' }}
+                    {/* Submit Button */}
+                    <Stack
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      sx={{ padding: 2 }}
                     >
-                      Submit
-                    </Button>
-                  </Stack>
+                      <LoadingButton
+                        variant="contained"
+                        type="submit"
+                        size="large"
+                        className="px-5"
+                        sx={{ width: 242, backgroundColor: '#133C8B', boxShadow: 'none' }}
+                      >
+                        Submit
+                      </LoadingButton>
+                    </Stack>
+                  </FormProvider>
                 </CardContent>
               </Grid>
             </Grid>

@@ -72,12 +72,13 @@ export default function AcademyRegisterView() {
   });
 
   const renderHead = (
-    <Stack spacing={2} sx={{ mb: 5, position: 'relative' }}>
-      <Typography variant="h4">Create your account in STEM-Xpert academy</Typography>
+    <Stack spacing={2} sx={{ mb: 3, position: 'relative' }}>
+      <Typography fontSize={22} fontWeight={700}>
+        Create your account in STEM-Xpert academy
+      </Typography>
 
       <Stack direction="row" spacing={0.5}>
         <Typography variant="body2"> Already have an account? </Typography>
-
         <Link
           href={
             isAcadamyExam === 'isExam'
@@ -126,7 +127,7 @@ export default function AcademyRegisterView() {
 
       <Typography variant="caption" color={colors.secondary_1} display="flex" alignItems="center">
         <InfoRoundedIcon fontSize="small" sx={{ mx: 1 }} />
-        We will send a verification mail that includes the password of your account
+        We will send a verification mail to setup the password of your account
       </Typography>
 
       <LoadingButton

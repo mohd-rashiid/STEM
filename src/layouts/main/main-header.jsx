@@ -65,9 +65,9 @@ export default function MainHeader() {
     }
   };
 
-  const handleResourceViewClick = () => {
-    router.push(paths.public.resource)
-  }
+  // const handleResourceViewClick = () => {
+  //   router.push(paths.public.resource)
+  // }
 
   //   const handleNavigateBack = () => {
   //   // Display a confirmation message when the user tries to navigate back
@@ -154,12 +154,12 @@ export default function MainHeader() {
                   variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
                   My Exams
                 </Button>}
-                {mdUp &&
+                {/* {mdUp &&
                 <Button
                   onClick={handleResourceViewClick}
                   variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
                   Resources
-                </Button>}
+                </Button>} */}
 
               {!mdUp && <NavMobile data={navConfig} />}
             </Stack>

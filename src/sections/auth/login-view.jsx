@@ -109,8 +109,8 @@ export default function LoginView({ role }) {
         <Link
           href={
             isAcadamyExam === 'isExam'
-              ? `${paths.auth.academy_registration}?${isAcadamyExam}`
-              : paths.auth.academy_registration
+              ? `${paths.public.academy_regstration}?${isAcadamyExam}`
+              : paths.public.academy_regstration
           }
           variant="body2"
           sx={{
