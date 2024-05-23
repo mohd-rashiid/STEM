@@ -10,9 +10,10 @@ import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
 // import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
+import LaunchIcon from '@mui/icons-material/Launch';
 import ListItemText from '@mui/material/ListItemText';
 import DownloadIcon from '@mui/icons-material/Download';
-// import AttachmentIcon from '@mui/icons-material/Attachment';
+import AttachmentIcon from '@mui/icons-material/Attachment';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -20,7 +21,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { UseDownloadPdf } from 'src/hooks/use-download-pdf';
 import { UseDownloadImage } from 'src/hooks/use-download-image';
 
-import Label from 'src/components/label';
+// import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -45,10 +46,10 @@ export default function ResourceItem({
 
   const { role } = useGetRoles();
 
-  const handleDownload = (fileUrl, fileType) => {
+  const handleDownload = (fileUrl, fileType, fileName) => {
     popover.onClose();
     if (fileType === 'pdf') {
-      UseDownloadPdf(fileUrl);
+      UseDownloadPdf(fileUrl, fileName);
     }
     if (fileType === 'image') {
       UseDownloadImage(fileUrl);
@@ -72,18 +73,40 @@ export default function ResourceItem({
         checked={favorite.value}
         onChange={favorite.onToggle}
       /> */}
+      {/* {folder?.is_external_url && (
+          <a href={folder?.external_url} target="_blank" rel="noreferrer">
+            <LaunchIcon fontSize="small" sx={{color:'black'}} />{' '}
+          </a>
+      )} */}
       {role === 'super_admin' ? (
-        <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-          <Iconify icon="eva:more-vertical-fill" />
-        </IconButton>
-      ) : (
-        <Tooltip title="Download">
-          <IconButton
-            color="inherit"
-            onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type)}
-          >
-            <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
+        <>
+          {folder?.is_external_url && (
+            <Tooltip title="View">
+              <a href={folder?.external_url} target="_blank" rel="noreferrer">
+                <LaunchIcon fontSize="medium" sx={{ color: 'black', mt:0.5}} />{' '}
+              </a>
+            </Tooltip>
+          )}
+          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
+        </>
+      ) : (
+        <Tooltip title={folder?.is_external_url ? 'View' : 'Download'}>
+          {folder?.is_external_url ? (
+            <a href={folder?.external_url} target="_blank" rel="noreferrer">
+              <LaunchIcon fontSize="medium" sx={{ color: 'black', mr: 1, mt: 1 }} />{' '}
+            </a>
+          ) : (
+            <IconButton
+              color="inherit"
+              onClick={() =>
+                handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)
+              }
+            >
+              <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
+            </IconButton>
+          )}
         </Tooltip>
       )}
     </Stack>
@@ -132,20 +155,20 @@ export default function ResourceItem({
         <Tooltip title="view">
           {folder?.external_url ? (
             <a href={folder?.external_url} target="_blank" rel="noreferrer">
-              {/* <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} /> */}
-              <Box
+              <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+              {/* <Box
                 component="img"
                 src="/assets/icons/files/ic_folder.svg"
                 sx={{ width: 36, height: 36 }}
-              />
+              /> */}
             </a>
           ) : (
-            // <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
-            <Box
-              component="img"
-              src="/assets/icons/files/ic_folder.svg"
-              sx={{ width: 36, height: 36 }}
-            />
+            <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
+            // <Box
+            //   component="img"
+            //   src="/assets/icons/files/ic_folder.svg"
+            //   sx={{ width: 36, height: 36 }}
+            // />
           )}
         </Tooltip>
       )}
@@ -185,13 +208,13 @@ export default function ResourceItem({
           display: 'inline-flex',
         }}
       />
-      {folder?.is_external_url && (
+      {/* {folder?.is_external_url && (
         <Stack direction="row" justifyContent="end" width="100%">
           <Label variant="filled" color="warning">
             External
           </Label>
         </Stack>
-      )}
+      )} */}
     </>
     // <>
     // <Typography variant='subtitle1'>{folder.title}</Typography>
@@ -257,11 +280,15 @@ export default function ResourceItem({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type)}>
-          {/* <Iconify icon="material-symbols-light--download-sharp" /> */}
-          <DownloadIcon />
-          Download
-        </MenuItem>
+        {!folder?.is_external_url && (
+          <MenuItem
+            onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)}
+          >
+            {/* <Iconify icon="material-symbols-light--download-sharp" /> */}
+            <DownloadIcon />
+            Download
+          </MenuItem>
+        )}
 
         <MenuItem
           onClick={() => {

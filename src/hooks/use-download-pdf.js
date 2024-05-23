@@ -1,7 +1,7 @@
 import axios from 'axios';
 import PropTypes from 'prop-types';
 
-export const UseDownloadPdf = async (pdfUrl) => {
+export const UseDownloadPdf = async (pdfUrl, fileName) => {
   const url = pdfUrl
 
   try {
@@ -14,7 +14,7 @@ export const UseDownloadPdf = async (pdfUrl) => {
     const link = document.createElement('a');
     // Set the download attribute with a file name
     link.href = window.URL.createObjectURL(pdfBlob);
-    link.download = 'file-1716354935095.pdf';
+    link.download = `${fileName}.pdf`;
     // Append the link to the body
     document.body.appendChild(link);
     // Programmatically click the link to trigger the download
@@ -28,4 +28,5 @@ export const UseDownloadPdf = async (pdfUrl) => {
 
 UseDownloadPdf.propTypes = {
   pdfUrl: PropTypes.string,
+  fileName: PropTypes.string,
 };

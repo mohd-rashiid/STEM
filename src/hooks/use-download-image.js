@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-export const UseDownloadImage = async (imgUrl) => {
+export const UseDownloadImage = async (imgUrl, fileName) => {
   const imageUrl = imgUrl;
 
   try {
@@ -10,7 +10,7 @@ export const UseDownloadImage = async (imgUrl) => {
     const a = document.createElement('a');
     a.style.display = 'none';
     a.href = url;
-    a.download = 'downloaded_image.png'; // You can set the file name here
+    a.download = `${fileName}.png`; // You can set the file name here
     document.body.appendChild(a);
     a.click();
     window.URL.revokeObjectURL(url);
@@ -21,4 +21,5 @@ export const UseDownloadImage = async (imgUrl) => {
 
 UseDownloadImage.propTypes = {
   pdfUrl: PropTypes.string,
+  fileName: PropTypes.string,
 };

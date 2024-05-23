@@ -2,8 +2,8 @@ import PropType from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
-import { useParams, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
+import { useParams, useLocation, useNavigate } from 'react-router';
 
 import { Check } from '@mui/icons-material';
 import LockIcon from '@mui/icons-material/Lock';
@@ -44,6 +44,7 @@ import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
   const theme = useTheme();
@@ -63,6 +64,12 @@ export default function SessionView({ minimal }) {
   const totalClassCount = Math.ceil(totalContent / 10);
 
   const [activeTab, setActiveTab] = useState('');
+
+  useEffect(() => {
+    if (contentDetails && !contentDetails?.is_free) {
+      navigate(-1);
+    }
+  }, [contentDetails, navigate]);
 
   useEffect(() => {
     const credentials = {
