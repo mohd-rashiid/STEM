@@ -24,6 +24,7 @@ import {
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { activeSnack } from 'src/server/store/common';
 // components
 import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -153,15 +154,17 @@ export default function CreatePartnerCommissionDialog({
   }, [isUpdate]);
 
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      limit: 10,
-      partnerType: isUpdate?.partner_type?._id,
-      type: '',
-      dispatch,
-    };
-    dispatch(getAllPartnerCommission(credentials));
-  }, [dispatch, isUpdate?.partner_type?._id]);
+    if (isUpdate?._id) {
+      const credentials = {
+        page: 1,
+        limit: 10,
+        partnerType: isUpdate?.partner_type?._id,
+        type: '',
+        dispatch,
+      };
+      dispatch(getAllPartnerCommission(credentials));
+    }
+  }, [dispatch, isUpdate?._id, isUpdate?.partner_type?._id]);
 
   const methods = useForm({
     resolver: yupResolver(PartnerIncomeSchema),
@@ -238,8 +241,16 @@ export default function CreatePartnerCommissionDialog({
     if (isUpdate?._id) {
       // console.log('UpdateCredentials', UpdateCredentials);
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
-    } else {
+    } else if (dataArray?.length > 0) {
       dispatch(createPartnerCommission(CreateCredentials));
+    }
+    if (dataArray?.length <= 0) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: 'Partner icome is empty! please enter atleast one item',
+        })
+      );
     }
   });
 
@@ -374,13 +385,11 @@ export default function CreatePartnerCommissionDialog({
           name="direct_commission_school"
           label="Direct Income"
           type="number"
-          required
           placeholder="Direct Income"
         />
         <RHFTextField
           name="hierarchy_commission_school"
           type="number"
-          required
           placeholder="Hierarchy Income"
           label="Hierarchy Income"
         />
@@ -393,13 +402,11 @@ export default function CreatePartnerCommissionDialog({
           name="direct_commission_course"
           label="Direct Income"
           type="number"
-          required
           placeholder="Direct Income"
         />
         <RHFTextField
           name="hierarchy_commission_course"
           type="number"
-          required
           placeholder="Hierarchy Income"
           label="Hierarchy Income"
         />
@@ -412,13 +419,11 @@ export default function CreatePartnerCommissionDialog({
           name="direct_commission_product"
           label="Direct Income"
           type="number"
-          required
           placeholder="Direct Income"
         />
         <RHFTextField
           name="hierarchy_commission_product"
           type="number"
-          required
           placeholder="Hierarchy Income"
           label="Hierarchy Income"
         />

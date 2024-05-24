@@ -52,7 +52,7 @@ export default function AuthClassicLayoutModified({ children, image, title, user
         >
           Hey, Welcome <br /> back!
         </Typography>
-        <Typography variant="body1" sx={{ maxWidth: 380, textAlign: 'left', color: 'white' }}>
+        <Typography variant="body1" sx={{ maxWidth: 400, textAlign: 'justify', color: 'white' }}>
           {userRole === 'school'
             ? `Experience Our Lab For Free! Skill-Based Education : Future of
            EducationDive into a creative space, the launch pad for mastering future

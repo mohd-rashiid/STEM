@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
+import { useTheme } from '@emotion/react';
 
 import Box from '@mui/material/Box';
+import { alpha } from '@mui/material';
 import Stack from '@mui/material/Stack';
 import ListItemText from '@mui/material/ListItemText';
 
@@ -9,6 +11,7 @@ import { bgGradient } from 'src/theme/css';
 // ----------------------------------------------------------------------
 
 export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
+  const theme = useTheme()
   return (
     <Box
       sx={{
@@ -53,7 +56,7 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
             // ml: { md: 3 },
             textAlign: { xs: 'center', md: 'unset' },
           }}
-          primary={name}
+          primary={name?.toUpperCase()}
           // secondary={
           //   <Box display="flex" alignItems="center">
           //     <VerifiedIcon fontSize="large" sx={{ pr: '8px' }} />
@@ -61,7 +64,13 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
           //   </Box>
           // }
           primaryTypographyProps={{
+            textTransform:'capitalize',
             typography: 'h4',
+            backgroundColor: alpha(theme.palette.info.darker, 0.8),
+            color:'white',
+            px:2,
+            py:0.2,
+            borderRadius:'10px'
           }}
           // secondaryTypographyProps={{
           //   mt: 0.5,

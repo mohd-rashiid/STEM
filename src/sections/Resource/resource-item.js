@@ -52,7 +52,7 @@ export default function ResourceItem({
       UseDownloadPdf(fileUrl, fileName);
     }
     if (fileType === 'image') {
-      UseDownloadImage(fileUrl);
+      UseDownloadImage(fileUrl, fileName);
     }
   };
 

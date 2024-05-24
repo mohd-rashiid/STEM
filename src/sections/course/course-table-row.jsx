@@ -19,6 +19,8 @@ import { paths } from 'src/routes/routes/paths';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
+import { Link } from 'react-router-dom';
+
 import defaultImage from 'src/assets/other/noImage.png';
 import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
@@ -120,7 +122,7 @@ export default function CourseTableRow({
             />
           )}
         </TableCell>
-        <TableCell>{title}</TableCell>
+        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>{title}</TableCell>
         {/* <TableCell>
             <Label
               variant="soft"

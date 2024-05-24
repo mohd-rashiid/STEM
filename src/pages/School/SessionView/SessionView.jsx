@@ -1,4 +1,6 @@
 import PropType from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
@@ -237,7 +239,7 @@ export default function SessionView({ minimal }) {
               )}
             </Box>
             <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-              {contentDetails?.description}
+              {parse(contentDetails?.description)}
             </Typography>
             <Stack mt="20px" mr={2}>
               <Tabs

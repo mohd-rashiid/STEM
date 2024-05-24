@@ -100,10 +100,13 @@ export default function PartnerPage() {
     { _id: 'partner_type', label: 'Partner Type', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
     { _id: 'createdAt', label: 'Joined on', alignRight: false },
-    { _id: '', label: 'Action', alignRight: true },
+    // { _id: '', label: 'Action', alignRight: true },
   ];
   if (role === 'super_admin') {
     TABLE_HEAD.push({ _id: '' });
+  }
+  if (partnerProfile?.type !== 'sub_head') {
+    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true },);
   }
   console.log(searchText);
 
@@ -465,6 +468,7 @@ export default function PartnerPage() {
                         <TableCell align="left">{head_partner?.name}</TableCell>
                         <TableCell align="left">{fDate(createdAt)}</TableCell>
 
+                        {partnerProfile?.type !== 'sub_head' && (
                         <TableCell align="right">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />
@@ -486,6 +490,7 @@ export default function PartnerPage() {
                             </IconButton>
                           </Stack>
                         </TableCell>
+                        )}
                       </TableRow>
                     );
                   })}

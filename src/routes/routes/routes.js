@@ -334,7 +334,7 @@ const publicRoutes = [
       <RegisterLayout
         name="School"
         image={SchoolBg}
-        text="Become a STEAM based Futuristic School. Empower your students with
+        text="Become a STEM based Futuristic School. Empower your students with
         Coding,
         Robotics, Artificial Intelligence and beyond, prepare them for the Robotics &
         Artificial Intelligence era! Register Now"

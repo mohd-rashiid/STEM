@@ -1,4 +1,6 @@
 import PropType from 'prop-types';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
 import { useParams } from 'react-router';
 import { useTheme } from '@emotion/react';
@@ -205,7 +207,7 @@ export default function AcademyContentView({ minimal }) {
                 )} */}
               </Box>
               <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-                {contentDetails?.description}
+                {parse(contentDetails?.description)}
               </Typography>
               <Stack mt="20px" mr={2}>
                 <Tabs
@@ -253,7 +255,7 @@ export default function AcademyContentView({ minimal }) {
                           {item?.title}
                           {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                           <Stack direction="row" spacing={0} my="12px">
-                            {(item?.pdf_url && item?.pdf_url?.length > 0) && (
+                            {item?.pdf_url && item?.pdf_url?.length > 0 && (
                               <TextSnippetIcon sx={{ color: '#795192' }} />
                             )}
                             {(item?.video_url || item?.video_url?.length > 0) && (
