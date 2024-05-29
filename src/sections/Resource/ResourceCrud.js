@@ -335,7 +335,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
             title="Upload File"
-            isMultiple
+            // isMultiple
             imageSize={4}
             // isNoPreview
             // isLogo={true}

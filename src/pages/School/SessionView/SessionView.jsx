@@ -4,8 +4,8 @@ import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
+import { useParams, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams, useLocation, useNavigate } from 'react-router';
 
 import { Check } from '@mui/icons-material';
 import LockIcon from '@mui/icons-material/Lock';
@@ -46,7 +46,7 @@ import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const location = useLocation();
   const params = useParams();
   const theme = useTheme();
@@ -67,11 +67,11 @@ export default function SessionView({ minimal }) {
 
   const [activeTab, setActiveTab] = useState('');
 
-  useEffect(() => {
-    if (contentDetails && !contentDetails?.is_free) {
-      navigate(-1);
-    }
-  }, [contentDetails, navigate]);
+  // useEffect(() => {
+  //   if (contentDetails && !contentDetails?.is_free) {
+  //     navigate(-1);
+  //   }
+  // }, [contentDetails, navigate]);
 
   useEffect(() => {
     const credentials = {
@@ -238,9 +238,11 @@ export default function SessionView({ minimal }) {
                 </Button>
               )}
             </Box>
-            <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-              {parse(contentDetails?.description)}
-            </Typography>
+            {contentDetails?.description && (
+              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
+                {parse(contentDetails?.description)}
+              </Typography>
+            )}
             <Stack mt="20px" mr={2}>
               <Tabs
                 value={activeTab}

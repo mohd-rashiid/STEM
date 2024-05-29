@@ -86,7 +86,7 @@ export default function ResourceSchoolView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: 10,
       dispatch,
     };
     dispatch(getAllResources(credentials));

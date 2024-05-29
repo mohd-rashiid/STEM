@@ -200,10 +200,10 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       <Stack direction="row" spacing={0.5} alignItems="center">
                         {((item?.pdf_url && item?.pdf_url?.length > 0) ||
                           (item?.training_pdf_url && item?.training_pdf_url > 0)) && (
-                          <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
+                          <TextSnippetIcon fontSize="small" sx={{ color: 'grey' }} />
                         )}
                         {(item?.video_url || item?.video_url?.length > 0) && (
-                          <PlayCircleIcon fontSize="small" sx={{ color: '#795192' }} />
+                          <PlayCircleIcon fontSize="small" sx={{ color: 'grey' }} />
                         )}
                         Go to lesson
                       </Stack>

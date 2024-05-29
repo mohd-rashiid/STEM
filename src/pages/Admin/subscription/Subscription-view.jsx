@@ -103,7 +103,7 @@ export default function SubscriptionView() {
   const totalSubscription = Math.ceil(totalPage / table.rowsPerPage)
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'CreatedAt' },
+    { id: 'createDate', label: 'Date' },
     { id: 'school', label: 'School' },
     { id: 'lab_model', label: 'Lab Model' },
     { id: 'start_date', label: 'Start Date' },

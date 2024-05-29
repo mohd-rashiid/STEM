@@ -91,7 +91,7 @@ export default function ResourceView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: 10,
       dispatch,
       category,
       labModel: selectedLabModel?.value,

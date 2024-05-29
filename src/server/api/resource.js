@@ -15,12 +15,13 @@ export const createResource = createAsyncThunk(
         const cred = {
           page: 1,
           search: '',
-          limit: sessionStorage.getItem(`rowsPerPage_resource`),
+          limit: 10,
+          category: response?.category,
           dispatch,
         };
         dispatch(getAllResources(cred));
         if (setCategory) {
-          setCategory(response?.category)
+          setCategory(response?.category);
         }
         dispatch(activeSnack({ type: 'success', message: 'Resource created successfully' }));
         return response;
@@ -87,13 +88,13 @@ export const updateResourceDetails = createAsyncThunk(
         const cred = {
           page: 1,
           search: '',
-          limit: sessionStorage.getItem(`rowsPerPage_resource`),
-          category:response?.category,
+          limit: 10,
+          category: response?.category,
           dispatch,
         };
         dispatch(getAllResources(cred));
         if (setCategory) {
-          setCategory(response?.category)
+          setCategory(response?.category);
         }
         dispatch(activeSnack({ type: 'success', message: 'Resource updated Successfully' }));
         return response;
@@ -113,6 +114,14 @@ export const deleteResource = createAsyncThunk(
       const response = await del(`/resources/admin/${resourceId}/`);
       if (response) {
         handleCloseDeleteDialog();
+        const cred = {
+          page: 1,
+          search: '',
+          limit: 10,
+          category: response?.category,
+          dispatch,
+        };
+        dispatch(getAllResources(cred));
         dispatch(activeSnack({ type: 'success', message: 'Resource deleted Successfully' }));
         return response?._id;
       }

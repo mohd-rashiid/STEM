@@ -91,11 +91,11 @@ export default function CourseSingleView({ minimal }) {
               <Typography fontSize={24} fontWeight={700}>
                 {courseData?.title || schoolCourseDetails?.title}
               </Typography>
-              <Label variant="soft" color="success">
-                {completionPercentage === 0
-                  ? completionPercentage
-                  : completionPercentage?.toFixed(2)}
-                % Completed
+              <Label variant="soft" color={completionPercentage === 0 ? 'warning' : 'success'}>
+                {/* {`${completionPercentage === 0}
+                  ? 'Not Started'
+                  : ${completionPercentage?.toFixed(2)} % Completed`} */}
+                  {completionPercentage === 0 ? 'Not Started !' : `${completionPercentage?.toFixed(2)} % Completed`}
               </Label>
               <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                 {contents?.total} Sessions{' '}
@@ -133,7 +133,14 @@ export default function CourseSingleView({ minimal }) {
               <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                 {contents?.total} Sessions{' '}
               </Typography>
-              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%" textAlign="justify">
+              <Typography
+                fontSize={15}
+                fontWeight={400}
+                color="#637381"
+                pt="8px"
+                width="95%"
+                textAlign="justify"
+              >
                 {schoolCourseDetails?.description}
               </Typography>
             </Box>
