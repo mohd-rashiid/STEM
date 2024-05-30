@@ -6,6 +6,7 @@ import {
   deleteCourse,
   getAllCourses,
   getCourseDetails,
+  hardDeleteCourse,
   getAllCoursesList,
   updateCourseDetails,
   getAllPublicCourses,
@@ -159,6 +160,25 @@ export const coursesSlice = createSlice({
       state.error = {};
     },
     [deleteCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [hardDeleteCourse.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [hardDeleteCourse.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.course;
+      const modifiedCourseList = {
+        ...jsonState,
+        courses: jsonState.courses?.filter((course) => course._id !== action.payload),
+      };
+      state.loading = false;
+      state.course = modifiedCourseList;
+      state.error = {};
+    },
+    [hardDeleteCourse.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -22,7 +22,7 @@ import { paths } from 'src/routes/routes/paths';
 import { Link } from 'react-router-dom';
 
 import defaultImage from 'src/assets/other/noImage.png';
-import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
+import { deleteCourse, hardDeleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
@@ -44,6 +44,7 @@ export default function CourseTableRow({
   index,
   page,
   rowsPerPage,
+  sort,
 }) {
   const { title, description, lab_model, images, _id, is_active } = row;
 
@@ -63,6 +64,17 @@ export default function CourseTableRow({
     dispatch(deleteCourse(credentials));
     confirm.onFalse();
   };
+
+  const handleHardDelete = (id) => {
+    const credentials = {
+      CourseId: id,
+      dispatch,
+    };
+
+    dispatch(hardDeleteCourse(credentials));
+    confirm.onFalse();
+  };
+
   const handleViewClick = (id) => {
     navigate(paths.dashboard.course_view(id), {
       state: id,
@@ -122,7 +134,9 @@ export default function CourseTableRow({
             />
           )}
         </TableCell>
-        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>{title}</TableCell>
+        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
+          {title}
+        </TableCell>
         {/* <TableCell>
             <Label
               variant="soft"
@@ -181,16 +195,41 @@ export default function CourseTableRow({
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        {sort === 'deleted' ? (
+          <MenuItem
+            onClick={() => {
+              popover.onClose();
+              handleDeleteConfirmClick(_id);
+            }}
+            sx={{ color: 'warning.main' }}
+          >
+            <Iconify icon="pajamas:repeat" />
+            Restore
+          </MenuItem>
+        ) : (
+          <MenuItem
+            onClick={() => {
+              confirm.onTrue();
+              popover.onClose();
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            <Iconify icon="solar:trash-bin-trash-bold" />
+            Delete
+          </MenuItem>
+        )}
+        {sort === 'deleted' && (
+          <MenuItem
+            onClick={() => {
+              handleHardDelete(_id);
+              popover.onClose();
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            <Iconify icon="ph:warning-octagon-fill" />
+            Hard Delete
+          </MenuItem>
+        )}
       </CustomPopover>
 
       <ConfirmDialog
@@ -221,4 +260,5 @@ CourseTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  sort: PropTypes.any,
 };

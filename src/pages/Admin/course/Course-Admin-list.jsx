@@ -116,9 +116,6 @@ export default function Course() {
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
 
   useEffect(() => {
     const credentials = {
@@ -496,6 +493,7 @@ export default function Course() {
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      sort={sort}
                     />
                   ))}
                 </TableBody>
