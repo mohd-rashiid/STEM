@@ -32,11 +32,12 @@ import Scrollbar from 'src/components/scrollbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import EmptyContent from 'src/components/empty-content/empty-content';
 import {
   useTable,
-  emptyRows,
-  TableNoData,
-  TableEmptyRows,
+  // emptyRows,
+  // TableNoData,
+  // TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
@@ -63,7 +64,7 @@ export default function SubscriptionView() {
   // const [selectedExam, setSelectedExam] = useState('');
 
   const { loading, ExcelData, subscriptions } = useSelector((state) => ({
-    loading: state.resource.loading,
+    loading: state.subscription.loading,
     ExcelData: state.excel.ExcelData,
     subscriptions: state.subscription.subscriptions,
   }));
@@ -100,7 +101,6 @@ export default function SubscriptionView() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = subscriptions?.total;
-  const totalSubscription = Math.ceil(totalPage / table.rowsPerPage)
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -128,7 +128,17 @@ export default function SubscriptionView() {
       dispatch,
     };
     dispatch(getAllSubscriptionList(credentials));
-  }, [dispatch, searchText, table.page, table.rowsPerPage, storedRowsPerPage, selectedSchool?.value, selectedLabModel?.value, paymentStatus, sortDate]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    table.rowsPerPage,
+    storedRowsPerPage,
+    selectedSchool?.value,
+    selectedLabModel?.value,
+    paymentStatus,
+    sortDate,
+  ]);
 
   useEffect(() => {
     setTableData(subscriptions?.subscriptions);
@@ -136,11 +146,11 @@ export default function SubscriptionView() {
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  const denseHeight = table.dense ? 56 : 56 + 20;
+  // const denseHeight = table.dense ? 56 : 56 + 20;
 
-  const canReset = false;
+  // const canReset = false;
 
-  const notFound = (!tableData?.length && canReset) || !tableData?.length;
+  // const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   // const TABS = [
   //   { value: 'all', label: 'All', color: 'default', count: 0 },
@@ -171,9 +181,9 @@ export default function SubscriptionView() {
 
   const handleDeleteRows = () => {};
 
-  const handleCloseDeleteDialog =() => {
-    setOpenDeleteConfirmDialog(false)
-  }
+  const handleCloseDeleteDialog = () => {
+    setOpenDeleteConfirmDialog(false);
+  };
 
   // const handleEditRow = useCallback(
   //   (id) => {
@@ -434,20 +444,29 @@ export default function SubscriptionView() {
                     />
                   ))}
                 </TableBody>
-                <TableEmptyRows
+                {totalPage <= 0 && (
+                  <EmptyContent
+                    filled
+                    title="No Data"
+                    sx={{
+                      py: 10,
+                    }}
+                  />
+                )}
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 />
 
-                <TableNoData notFound={notFound} />
+                <TableNoData notFound={notFound} /> */}
               </Table>
             </Scrollbar>
           </TableContainer>
 
           <TablePaginationCustom
-            count={totalSubscription || 0}
+            count={totalPage || 0}
             page={table.page}
-            rowsPerPage={table.rowsPerPage || storedRowsPerPage || 5} 
+            rowsPerPage={table.rowsPerPage || storedRowsPerPage || 5}
             onPageChange={table.onChangePage}
             onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}

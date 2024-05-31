@@ -27,7 +27,7 @@ export default function TabContent({ activeTab }) {
         {activeTab === 'video' && <Youtube link={contentDetails?.video_url} />}
         {activeTab === 'document' && pdfUrl && (
           <div className="my-pdf-reader">
-            <Box display="flex" justifyContent="center">
+            <Box display="flex" justifyContent="center" className='my-pdf-reader'>
               <iframe
                 src={`https://docs.google.com/viewer?url=${pdfUrl}&embedded=true`}
                 width="1200"
