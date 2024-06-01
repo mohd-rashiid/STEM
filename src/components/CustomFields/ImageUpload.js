@@ -115,7 +115,7 @@ export const FileUploadCustom = ({
         res?.message === 'File deleted successfully'
       ) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
-        dispatch(activeSnack({ type: 'success', message: 'Image removed' }));
+        dispatch(activeSnack({ type: 'success', message: 'File removed successfully' }));
       } else {
         dispatch(activeSnack({ type: 'error', message: 'Image delete fail, try again' }));
       }

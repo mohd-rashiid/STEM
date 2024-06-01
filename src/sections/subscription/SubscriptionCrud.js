@@ -373,6 +373,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
     const credentialsCreate = {
       state: {
         ...data,
+        total_amount: totalAmount,
         school: selectedSchool?.value || null,
         lab_model: selectedLabModel?.value || null,
       },
@@ -385,6 +386,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       const credentialsUpdate = {
         state: {
           ...data,
+          total_amount: totalAmount,
           school: selectedSchool?.value || null,
           lab_model: selectedLabModel?.value || null,
         },

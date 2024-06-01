@@ -31,6 +31,7 @@ import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
+import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -338,6 +339,7 @@ export default function CourseListView({ minimal, partnerId }) {
                 </Stack>
               }
             />
+            <Scrollbar>
             <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
               <TableHeadCustom
                 order={table.order}
@@ -359,6 +361,8 @@ export default function CourseListView({ minimal, partnerId }) {
                   <CourseTableRow
                     key={row.id}
                     row={row}
+                    page={table.page + 1}
+                    rowsPerPage={table.rowsPerPage || 5}
                     selected={table?.selected?.includes(row.id)}
                     onSelectRow={() => table.onSelectRow(row.id)}
                     onViewRow={() => handleViewRow(row.id)}
@@ -377,6 +381,7 @@ export default function CourseListView({ minimal, partnerId }) {
 
               <TableNoData notFound={notFound} />
             </Table>
+            </Scrollbar>
           </TableContainer>
 
           <TablePaginationCustom
