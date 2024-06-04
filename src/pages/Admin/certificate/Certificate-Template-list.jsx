@@ -22,7 +22,7 @@ import { paths } from 'src/routes/routes/paths';
 // import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { Box, Grid, Typography } from '@mui/material';
+import { Box, Grid, Button, Typography } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCertificateTemplate } from 'src/server/api/certificateTemplate';
@@ -30,6 +30,7 @@ import { getAllCertificateTemplate } from 'src/server/api/certificateTemplate';
 // import Iconify from 'src/components/iconify';
 // import Scrollbar from 'src/components/scrollbar';
 // import { useSnackbar } from 'src/components/snackbar';
+import Iconify from 'src/components/iconify';
 // import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -284,10 +285,14 @@ export default function CertificateTemplateList({ studentId }) {
             <Grid item md="6" lg="4" sm="6" key={key}>
               <Card sx={{ p: 2, cursor: 'pointer' }} onClick={() => handleEditClick(item)}>
                 <img src={item?.background_image?.url} alt="" height={250} width="100%" />
-                <Box display="flex" alignItems="center" justifyContent="space-between">
-                  <Typography variant="h4" p={2}>
+                <Box display="flex" alignItems="center" justifyContent="space-between" mt={2}>
+                  {/* <Typography variant="h4" p={2}>
                     {item?.name}
-                  </Typography>
+                  </Typography> */}
+                  <Button variant="outlined" onClick={() => handleEditClick(item)}>
+                    <Iconify icon="solar:pen-bold" width={17} sx={{ mr: 1 }} />
+                    Edit
+                  </Button>
                   <Box
                     pl={3}
                     className="type-div"
@@ -312,14 +317,14 @@ export default function CertificateTemplateList({ studentId }) {
                     </Typography>
                   </Box>
                 </Box>
-                <Typography px={2} sx={{ color: 'gray' }}>
+                {/* <Typography px={2} sx={{ color: 'gray' }}>
                   {' '}
                   Description
                 </Typography>
                 <Typography px={2} pt={1}>
                   {' '}
                   {item?.remarks}
-                </Typography>
+                </Typography> */}
               </Card>
             </Grid>
           ))}

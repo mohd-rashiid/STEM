@@ -12,13 +12,14 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import {
   Box,
   Stack,
+  // Select,
   Dialog,
-  Select,
-  MenuItem,
-  InputLabel,
+  // MenuItem,
+  Button,
+  // InputLabel,
   Typography,
   DialogTitle,
-  FormControl,
+  // FormControl,
   DialogContent,
 } from '@mui/material';
 
@@ -31,7 +32,8 @@ import {
   updateCertificateTemplateDetails,
 } from 'src/server/api/certificateTemplate';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import Label from 'src/components/label';
+import FormProvider from 'src/components/hook-form';
 
 CertificateTemplateDialog.propTypes = {
   open: PropTypes.bool,
@@ -135,20 +137,20 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
     }
   });
 
-  const typeOptions = [
-    { label: 'Exam', value: 'exam' },
-    { label: 'Course', value: 'course' },
-    { label: 'Other', value: 'other' },
-  ];
-  const handleTypeChange = (event) => {
-    setTemplateType(event.target.value);
-  };
+  // const typeOptions = [
+  //   { label: 'Exam', value: 'exam' },
+  //   { label: 'Course', value: 'course' },
+  //   { label: 'Other', value: 'other' },
+  // ];
+  // const handleTypeChange = (event) => {
+  //   setTemplateType(event.target.value);
+  // };
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      <Stack spacing={1.5}>
+      {/* <Stack spacing={1.5}>
         <RHFTextField name="name" label="Name" type="text" required placeholder="Name" />
-      </Stack>
-      <Stack spacing={1.5}>
+      </Stack> */}
+      {/* <Stack spacing={1.5}>
         <FormControl size="small" className="small-select">
           <InputLabel sx={{ backgroundColor: 'white' }} required>
             Type
@@ -161,8 +163,8 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
             ))}
           </Select>
         </FormControl>
-      </Stack>
-      <Stack spacing={1.5}>
+      </Stack> */}
+      {/* <Stack spacing={1.5}>
         <RHFTextField
           name="remarks"
           type="text"
@@ -171,7 +173,7 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
           multiline
           rows={4}
         />
-      </Stack>
+      </Stack> */}
       <Stack spacing={1.5}>
         <FileUploadCustom
           uploadUrl="stemxpert"
@@ -213,34 +215,51 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
-        className="testnew template"
-        sx={{ maxWidth: '100%' }}
+        // className="testnew template"
+        // sx={{ maxWidth: '100%' }}
       >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Template' : 'Create Template'}
+          <Label
+            variant="soft"
+            color={
+              // eslint-disable-next-line no-nested-ternary
+              isUpdate?.type === 'exam' ? 'success' : isUpdate?.type === 'course' ? 'info' : 'error'
+            }
+            sx={{ ml: 1 }}
+          >
+            {isUpdate?.type}
+          </Label>
         </DialogTitle>
         {templatePreview && templatePreview[0] ? (
-          <DialogContent className="" sx={{ minWidth: '1000px' }}>
+          <DialogContent className="">
             <FormProvider methods={methods} onSubmit={onSubmit}>
-              <Stack direction="row" spacing={2}>
-                <Stack width="50%">{renderCourseForm}</Stack>
-                <Stack width="50%">
-                  <Typography textAlign="center">Preview</Typography>
-                  <img src={templatePreview && templatePreview[0]?.url} alt="" />
-                </Stack>
+              <Stack spacing={1}>
+                {/* <Stack width="50%"> */}
+                {renderCourseForm}
+                {/* </Stack> */}
+                {/* <Stack width="50%"> */}
+                <Typography textAlign="center">Preview</Typography>
+                <img src={templatePreview && templatePreview[0]?.url} alt="" />
+                {/* </Stack> */}
               </Stack>
-              <Box m={2} display="flex" justifyContent="end">
-                <LoadingButton
-                  type="submit"
-                  variant="contained"
-                  size="medium"
-                  loading={isSubmitting || loading}
-                  sx={{ color: 'white', marginLeft: 'auto' }}
-                  color="warning"
-                >
-                  Submit Form
-                </LoadingButton>
-              </Box>
+              <Stack direction="row" justifyContent="end" m={2}>
+                <Box>
+                  <Button variant="outlined" onClick={handleClose} sx={{ mr: 2 }}>
+                    Cancel
+                  </Button>
+                  <LoadingButton
+                    type="submit"
+                    variant="contained"
+                    size="medium"
+                    loading={isSubmitting || loading}
+                    sx={{ color: 'white', marginLeft: 'auto' }}
+                    color="warning"
+                  >
+                    Submit Form
+                  </LoadingButton>
+                </Box>
+              </Stack>
             </FormProvider>
           </DialogContent>
         ) : (

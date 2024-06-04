@@ -115,7 +115,7 @@ export default function PartnerPage() {
 
   const handleSaleItemTypeChange = (event) => {
     setSaleItemType(event.target.value);
-    setPage(1);
+    setPage(0);
   };
   useEffect(() => {
     const credentials = {
@@ -141,7 +141,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
-    setPage(1);
+    setPage(0);
   };
 
   const optionCountry = [
@@ -176,7 +176,7 @@ export default function PartnerPage() {
 
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
-    setPage(1);
+    setPage(0);
   };
 
   const handleTextFieldChange = (event) => {
@@ -265,6 +265,7 @@ export default function PartnerPage() {
     { label: 'All', value: '' },
     { label: 'Affiliate', value: 'affiliate' },
     { label: 'Learning Center', value: 'franchise' },
+    { label: 'Sub Partner', value: 'sub_head' },
     { label: 'Partner', value: 'country_head' },
   ];
 

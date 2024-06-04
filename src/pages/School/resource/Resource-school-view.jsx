@@ -86,6 +86,7 @@ export default function ResourceSchoolView() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
+      lab_model: '',
       limit: 10,
       dispatch,
     };
