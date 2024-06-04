@@ -51,6 +51,7 @@ const TABLE_HEAD = [
   { _id: 'created_on', label: 'Date', alignRight: false },
   // { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
+  { _id: 'priority', label: 'Priority', alignRight: false },
   { _id: 'description', label: 'Description ', alignRight: false },
   { _id: 'lab_cost', label: 'Cost', alignRight: false },
   { _id: 'equipment_list', label: 'Equipment', alignRight: false },
@@ -392,7 +393,7 @@ export default function LabModel() {
                 />
                 <TableBody>
                   {labModelList?.labModels?.map((item, key) => {
-                    const { _id, lab_cost, description, title, createdAt } = item;
+                    const { _id, lab_cost, description, title, createdAt, priority } = item;
                     const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -413,6 +414,7 @@ export default function LabModel() {
                             )}
                           </TableCell> */}
                         <TableCell align="left">{title}</TableCell>
+                        <TableCell align="left">{priority || '-----'}</TableCell>
                         <TableCell
                           align="left"
                           style={{
