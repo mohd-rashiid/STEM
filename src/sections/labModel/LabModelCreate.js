@@ -74,6 +74,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
 
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
+    priority: Yup.number(),
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
@@ -148,6 +149,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         curriculum_data: isUpdate?.curriculum_data,
         lab_cost: isUpdate?.lab_cost,
         title: isUpdate?.title,
+        priority: isUpdate?.priority,
         equipment_list: isUpdate?.equipment_list,
       });
     } else {
@@ -328,6 +330,13 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                       size="small"
                       name="title"
                       label="Title"
+                      InputLabelProps={{ shrink: true }}
+                    />
+                    <RHFTextField
+                      size="small"
+                      name="priority"
+                      label="Priority"
+                      type="number"
                       InputLabelProps={{ shrink: true }}
                     />
                     <RHFTextField
