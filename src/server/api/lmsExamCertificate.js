@@ -5,15 +5,18 @@ import { activeSnack } from '../store/common';
 
 export const createLmsExamCertificate = createAsyncThunk(
   'certificate/create',
-  async ({ dispatch }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/student-certificate/admin/new`;
-      const response = await post(URL);
+      const response = await post(URL, state);
       if (response) {
+        if (handleClose) {
+          handleClose();
+        }
         dispatch(activeSnack({ type: 'success', message: 'Certificate Created successfully!!' }));
         return response;
       }
-      return '';
+      return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
@@ -23,7 +26,7 @@ export const createLmsExamCertificate = createAsyncThunk(
 
 export const getAllLmsExamCertificate = createAsyncThunk(
   'certificate/list',
-  async ({ page, search, limit, student,student_exam, dispatch }) => {
+  async ({ page, search, limit, student, student_exam, dispatch }) => {
     try {
       const response = await get(
         `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
@@ -60,16 +63,21 @@ export const getLmsExamCertificateDetails = createAsyncThunk(
 
 export const updateLmsExamCertificateDetails = createAsyncThunk(
   'certificate/update',
-  async ({ state, LmsExamCertificateId, dispatch, navigate, handleClose }) => {
+  async ({ state, certificateId, dispatch, handleClose }) => {
     try {
-      const URL = `/student-certificate/admin/${LmsExamCertificateId}`;
+      const URL = `/student-certificate/admin/${certificateId}`;
 
       const response = await put(URL, state);
       if (response) {
-        handleClose();
-        if (navigate) {
-          navigate();
+        if (handleClose) {
+          handleClose();
         }
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-studentCertificate`),
+          dispatch,
+        };
+        dispatch(getAllLmsExamCertificate(cred));
         dispatch(activeSnack({ type: 'success', message: 'Certificate updated Successfully' }));
         return response;
       }
@@ -87,11 +95,67 @@ export const deleteLmsExamCertificate = createAsyncThunk(
     try {
       const response = await del(`/student-certificate/admin/${LmsExamCertificateId}/`);
       if (response) {
-        handleCloseDeleteDialog();
+        if (handleCloseDeleteDialog) {
+          handleCloseDeleteDialog();
+        }
         dispatch(activeSnack({ type: 'success', message: 'Certificate deleted Successfully' }));
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createCertificate = createAsyncThunk(
+  'certificate/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/student-certificate/admin/manual`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-studentCertificate`),
+          dispatch,
+        };
+        dispatch(getAllLmsExamCertificate(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Certificate Created successfully!!' }));
+        return response;
+      }
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const bulkUploadCertificate = createAsyncThunk(
+  'certificate/bulk',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/student-certificate/admin/bulk`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-studentCertificate`),
+          dispatch,
+        };
+        dispatch(getAllLmsExamCertificate(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Certificate Created successfully!!' }));
+        return response;
+      }
+      return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
