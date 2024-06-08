@@ -78,11 +78,21 @@ function LabModelView() {
               color="#637381"
               pt="8px"
               pr={3}
-              className='bg-color-remove'
+              className="bg-color-remove"
             >
               {LabModelDetails?.description ? parse(LabModelDetails?.description) : null}
             </Typography>
           </Typography>
+          {LabModelDetails?.curriculum_data && (
+            <>
+              <Typography pt={3} variant="h6" color={colors.secondary_1}>
+                Curriculum
+              </Typography>
+              <Typography variant="caption">
+                {LabModelDetails?.curriculum_data ? parse(LabModelDetails.curriculum_data) : null}
+              </Typography>
+            </>
+          )}
         </Grid>
         <Grid item md="6">
           {LabModelDetails?.images?.length > 0 ? (
@@ -96,26 +106,7 @@ function LabModelView() {
               />
             </Box>
           )}
-        </Grid>
-      </Grid>
-      <Grid item container spacing={3}>
-        <Grid item md="6">
-          {LabModelDetails?.curriculum_data && (
-            <>
-              <Typography pt={3} variant="h6" color={colors.secondary_1}>
-                Curriculum
-              </Typography>
-              <Typography variant="caption">
-                {LabModelDetails?.curriculum_data ? parse(LabModelDetails.curriculum_data) : null}
-              </Typography>
-            </>
-          )}
-        </Grid>
-        <Grid item md="6">
           <SupportMaterials materialData={supportMaterial} />
-          {/* <Stack mt={8}>
-          <LabModelEquipments labModelData={LabModelDetails?.equipment_list} />
-          </Stack> */}
         </Grid>
       </Grid>
       <Stack mt={8}>

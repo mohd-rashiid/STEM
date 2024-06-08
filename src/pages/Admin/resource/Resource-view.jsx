@@ -67,7 +67,7 @@ export default function ResourceView() {
   const [tableData, setTableData] = useState([]);
   const [pageResource, setPageResource] = useState(1);
   const totalResource = resources?.total;
-  const totalResourceCount = Math.ceil(totalResource / 10);
+  const totalResourceCount = Math.ceil(totalResource / 18);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -89,9 +89,9 @@ export default function ResourceView() {
 
   useEffect(() => {
     const credentials = {
-      page: table.page + 1,
+      page: pageResource,
       search: searchText || '',
-      limit: 10,
+      limit: 18,
       dispatch,
       category,
       labModel: selectedLabModel?.value,
@@ -101,7 +101,7 @@ export default function ResourceView() {
   }, [
     dispatch,
     searchText,
-    table.page,
+    pageResource,
     table.rowsPerPage,
     storedRowsPerPage,
     category,
@@ -276,7 +276,7 @@ export default function ResourceView() {
           </Box>
         )}
         {resources?.total <= 0 &&  <EmptyContent filled title="No Resources" sx={{ py: 6 }} />}
-        {resources?.total > 10 && (
+        {resources?.total > 18 && (
           <Pagination
             onChange={(e, value) => setPageResource(value)}
             count={totalResourceCount}

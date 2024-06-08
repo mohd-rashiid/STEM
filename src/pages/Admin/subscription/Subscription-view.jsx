@@ -355,7 +355,7 @@ export default function SubscriptionView() {
 
           <SubscriptionTableToolbar
             filters={sort}
-            // isSearchAvailable
+            isSearchAvailable
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedSchool={setSelectedSchool}

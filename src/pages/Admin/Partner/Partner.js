@@ -483,6 +483,11 @@ export default function PartnerPage() {
                     >
                       <CircularProgress color="warning" />
                     </Paper>
+                    {searchText?.length > 0 && (
+                      <Typography variant="body2">
+                        Try checking for typos or using complete words.
+                      </Typography>
+                    )}
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -498,12 +503,7 @@ export default function PartnerPage() {
                       }}
                     >
                       <Typography variant="h6" paragraph>
-                        No Partner yet!
-                      </Typography>
-
-                      <Typography variant="body2">
-                        No results found &nbsp;
-                        <br /> Try checking for typos or using complete words.
+                        No Partners yet!
                       </Typography>
                     </Paper>
                   </TableCell>

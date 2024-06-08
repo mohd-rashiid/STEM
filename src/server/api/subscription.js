@@ -86,6 +86,13 @@ export const deleteSubscriptionList = createAsyncThunk(
       const response = await del(`/subscription/admin/${subscriptionId}/`);
       if (response) {
         handleCloseDeleteDialog();
+        const cred = {
+          page: 1,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_subscription`),
+          dispatch,
+        };
+        dispatch(getAllSubscriptionList(cred));
         dispatch(activeSnack({ type: 'success', message: 'Subscription deleted Successfully' }));
         return response?._id;
       }

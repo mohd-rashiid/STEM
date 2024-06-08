@@ -26,7 +26,6 @@ import {
 } from '@mui/material';
 
 import { getAllSchool } from 'src/server/api/school';
-import { getAllLabModel } from 'src/server/api/labModel';
 import { createSubscriptionList, updateSubscriptionListDetails } from 'src/server/api/subscription';
 
 // components
@@ -50,7 +49,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
     setSubscriptionData({});
   };
 
-  const { loading, error, labModelList, schoolList } = useSelector((state) => ({
+  const { loading, error, schoolList } = useSelector((state) => ({
     loading: state.subscription.loading,
     error: state.subscription.error,
     labModelList: state.labModel.labModel,
@@ -91,10 +90,12 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
     [isUpdate]
   );
 
-  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
-  const [searchLabModel, setSearchLabModel] = useState('');
   const [selectedSchool, setSelectedSchool] = useState(defaultSchool || {});
   const [searchSchool, setSearchSchool] = useState('');
+
+  const selectedSchoolData = schoolList?.schools?.find(
+    (item) => item?._id === selectedSchool?.value
+  );
 
   const formattedStartDate = isUpdate?.start_date
     ? moment(isUpdate?.start_date).format('YYYY-MM-DD')
@@ -113,7 +114,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       course_amount: isUpdate?.course_amount || 0,
       discount: isUpdate?.discount || 0,
       total_amount: isUpdate?.total_amount || 0,
-      payment_status: isUpdate?.payment_status || 'unpaid'
+      payment_status: isUpdate?.payment_status || 'unpaid',
     }),
     [
       defaultSchool,
@@ -124,51 +125,18 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       isUpdate?.course_amount,
       isUpdate?.discount,
       isUpdate?.total_amount,
-      isUpdate?.payment_status
+      isUpdate?.payment_status,
     ]
   );
 
   useEffect(() => {
     if (isUpdate) {
-      setSelectedLabModel({
-        value: isUpdate?.lab_model?._id || '',
-        label: isUpdate?.lab_model?.title || '',
-      });
       setSelectedSchool({
         value: isUpdate?.school?._id || '',
         label: isUpdate?.school?.name || '',
       });
     }
   }, [isUpdate]);
-
-  const optionLabModel = [
-    ...(labModelList?.labModels || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-
-  const handleAutocompleteChangeLabModel = (_, newValue) => {
-    setSelectedLabModel({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
-
-  const handleTextFieldChangeLabModel = (event) => {
-    setSearchLabModel(event.target.value);
-  };
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchLabModel,
-      limit: 10,
-      school: selectedSchool?.value,
-      dispatch,
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [dispatch, searchLabModel, selectedSchool?.value]);
 
   const optionSchool = [
     ...(schoolList?.schools || []).map((results) => ({
@@ -236,62 +204,50 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
-        <Autocomplete
-          id="partner-select-demo"
-          sx={{ width: '100%' }}
-          options={optionSchool}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option?.label}
-            </Box>
-          )}
-          value={selectedSchool}
-          onChange={handleAutocompleteChangeSchool}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="School"
-              onChange={handleTextFieldChangeSchool}
-              inputProps={{
-                ...params.inputProps,
-              }}
-              size="medium"
-            />
-          )}
-        />
-      </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
-        <Autocomplete
-          id="partner-select-demo"
-          sx={{ width: '100%' }}
-          options={optionLabModel}
-          autoHighlight
-          getOptionLabel={(option) => option.label}
-          isOptionEqualToValue={(option, value) => option.value === value.value}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option?.label}
-            </Box>
-          )}
-          value={selectedLabModel}
-          onChange={handleAutocompleteChangeLabModel}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Lab Model"
-              onChange={handleTextFieldChangeLabModel}
-              inputProps={{
-                ...params.inputProps,
-              }}
-              size="medium"
-            />
-          )}
-        />
-      </Stack>
+      {isUpdate?._id ? (
+        <Stack mb="24px">
+          <TextField name="school" value={isUpdate?.school?.name || ''} label="School" disabled />
+        </Stack>
+      ) : (
+        <Stack spacing={2} direction="row" mb="24px">
+          <Autocomplete
+            id="partner-select-demo"
+            sx={{ width: '100%' }}
+            options={optionSchool}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            isOptionEqualToValue={(option, value) => option.value === value.value}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option?.label}
+              </Box>
+            )}
+            value={selectedSchool}
+            onChange={handleAutocompleteChangeSchool}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="School"
+                onChange={handleTextFieldChangeSchool}
+                inputProps={{
+                  ...params.inputProps,
+                }}
+                size="medium"
+              />
+            )}
+          />
+        </Stack>
+      )}
+      {selectedSchoolData?.lab_model?._id && (
+        <Stack mb="24px">
+          <TextField
+            name="lab_model"
+            value={selectedSchoolData?.lab_model?.title || ''}
+            label="Lab Model"
+            disabled
+          />
+        </Stack>
+      )}
       <Stack spacing={2} direction="row" mb="24px">
         <TextField
           name="start_date"
@@ -375,7 +331,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
         ...data,
         total_amount: totalAmount,
         school: selectedSchool?.value || null,
-        lab_model: selectedLabModel?.value || null,
+        lab_model: selectedSchoolData?.lab_model?._id || null,
       },
       dispatch,
       handleClose,
@@ -388,7 +344,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
           ...data,
           total_amount: totalAmount,
           school: selectedSchool?.value || null,
-          lab_model: selectedLabModel?.value || null,
+          lab_model: selectedSchoolData?.lab_model?._id || null,
         },
         subscriptionId: isUpdate?._id,
         dispatch,

@@ -55,7 +55,7 @@ export default function ShareLinkAllCourse() {
               item?.type === 'school'
                 ? 'mdi:account-school'
                 : item?.type === 'course'
-                  ? 'map:school'
+                  ? 'fluent-mdl2:publish-course'
                   : 'material-symbols:production-quantity-limits'
             }
             directIncome={item?.direct_commission}
@@ -85,7 +85,7 @@ export default function ShareLinkAllCourse() {
                 <Grid sx={{ padding: '0' }}>
                   <Button
                     component={Link}
-                    to={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.partner_code}`}
+                    to={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.findPartner?.partner_code}`}
                     variant="contained"
                     color="primary"
                     sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}
@@ -95,7 +95,7 @@ export default function ShareLinkAllCourse() {
                 </Grid>
                 <Grid sx={{ padding: '0', marginLeft: '6px' }}>
                   <CopyToClipboard
-                    text={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.partner_code}`}
+                    text={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.findPartner?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button
@@ -117,7 +117,7 @@ export default function ShareLinkAllCourse() {
           />
         </Box>
         <Box sx={{ width: mdUp ? '37%' : '100%' }}>
-          <EarnCourse partnerCode={partnerDetails?.partner_code} />
+          <EarnCourse partnerCode={partnerDetails?.findPartner?.partner_code} />
         </Box>
       </Stack>
 
@@ -125,7 +125,7 @@ export default function ShareLinkAllCourse() {
         {location?.pathname === `${paths.dashboard.root}/app` ? (
           <AllCourseShare />
         ) : (
-          <SaleItemListView partnerCode={partnerDetails?.partner_code} />
+          <SaleItemListView partnerCode={partnerDetails?.findPartner?.partner_code} />
         )}
       </Stack>
     </>

@@ -3,13 +3,16 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import { Tooltip } from '@mui/material';
+import { Typography } from '@mui/material';
+// import { Tooltip } from '@mui/material';
 import SchoolIcon from '@mui/icons-material/School';
 import VerifiedIcon from '@mui/icons-material/Verified';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+// import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
 
 import { useResponsive } from 'src/hooks/use-responsive';
+
+import { fDate } from 'src/utils/format-time';
 
 import labModelImage from 'src/assets/labModel/labmodel.png';
 
@@ -64,7 +67,7 @@ export default function SchoolDashboardCard({ post }) {
             sx={{ display: 'flex', alignItems: 'center' }}
           >
             {post?.school?.name?.toUpperCase()}
-            {post?.school?.is_subscribed && (
+            {/* {post?.school?.is_subscribed && (
                <Tooltip title="subscribed">
               <VerifiedIcon fontSize="small" sx={{ color: '#1877F2', ml: 1 }} />
               </Tooltip>
@@ -73,21 +76,45 @@ export default function SchoolDashboardCard({ post }) {
                 <Tooltip title="Not Subscribed">
               <InfoOutlinedIcon fontSize="small" sx={{ color: '#B76E00', ml: 1 }} />
               </Tooltip>
-            )}
+            )} */}
           </TextMaxLine>
           {/* </Link> */}
-          <TextMaxLine
-            line={1}
-            variant="caption"
-            pt={2}
-            sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center' }}
-          >
-            <ScienceOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
-            Lab Model
-          </TextMaxLine>
-          <TextMaxLine line={1} variant="subtitle2">
-            {post?.school?.lab_model?.title}
-          </TextMaxLine>
+          <Stack direction="row" spacing={4}>
+            <Box>
+              <Typography
+                pt={3}
+                variant="caption"
+                sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center' }}
+              >
+                <ScienceOutlinedIcon fontSize="small" sx={{ mr: 1 }} />
+                Lab Model
+              </Typography>
+              <Typography variant="subtitle2" pt={1}>
+                {post?.school?.lab_model?.title}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography
+                pt={3}
+                variant="caption"
+                sx={{ color: 'text.secondary', display: 'flex', alignItems: 'center' }}
+              >
+                <VerifiedIcon fontSize="small" sx={{ mr: 1, color: 'blue' }} />
+                Subscription
+              </Typography>
+              {post?.school?.current_subscription?.payment_status === 'paid' ? (
+                <Typography variant="subtitle2" pt={1}>
+                  {`${fDate(post?.school?.current_subscription?.start_date)} - ${fDate(
+                    post?.school?.current_subscription?.end_date
+                  )}`}
+                </Typography>
+              ) : (
+                <Typography variant="subtitle2" pt={1}>
+                  Not Subscribed
+                </Typography>
+              )}
+            </Box>
+          </Stack>
         </Stack>
       </Stack>
     </Stack>

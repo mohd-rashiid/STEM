@@ -454,8 +454,10 @@ export default function SchoolRegistrationForm({ openDialog }) {
             />
             <Typography
               variant="caption"
+              display="flex"
+              alignItems="center"
               sx={{ ml: -2 }}
-            >{`'*' represent required field`}</Typography>
+            ><Typography color="red" pr={0.5}>*</Typography>represent required field</Typography>
           </Stack>
           <Grid>
             <LoadingButton

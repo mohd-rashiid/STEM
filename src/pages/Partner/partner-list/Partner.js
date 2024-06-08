@@ -106,7 +106,7 @@ export default function PartnerPage() {
     TABLE_HEAD.push({ _id: '' });
   }
   if (partnerProfile?.type !== 'sub_head') {
-    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true },);
+    TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
   }
   console.log(searchText);
 
@@ -119,10 +119,19 @@ export default function PartnerPage() {
       type: sort,
       partner_type: selectedPartnerType?.value,
       country: partnerProfile?.country?._id && partnerProfile?.country?._id,
-      partnerType:partnerProfile?.type
+      partnerType: partnerProfile?.type,
     };
     dispatch(getAllPartner(credentials));
-  }, [dispatch, page, sort, limit, searchText, selectedPartnerType, storedRowsPerPage, partnerProfile]);
+  }, [
+    dispatch,
+    page,
+    sort,
+    limit,
+    searchText,
+    selectedPartnerType,
+    storedRowsPerPage,
+    partnerProfile,
+  ]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -368,6 +377,11 @@ export default function PartnerPage() {
                     >
                       <CircularProgress color="warning" />
                     </Paper>
+                    {searchText?.length > 0 && (
+                      <Typography variant="body2">
+                        Try checking for typos or using complete words.
+                      </Typography>
+                    )}
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -383,12 +397,7 @@ export default function PartnerPage() {
                       }}
                     >
                       <Typography variant="h6" paragraph>
-                        No Partner yet!
-                      </Typography>
-
-                      <Typography variant="body2">
-                        No results found &nbsp;
-                        <br /> Try checking for typos or using complete words.
+                        No Partners yet!
                       </Typography>
                     </Paper>
                   </TableCell>
@@ -452,7 +461,12 @@ export default function PartnerPage() {
                             size="small"
                             label={
                               // eslint-disable-next-line no-nested-ternary
-                              type === 'country_head' ? 'Partner' : type === 'sub_head' ? 'Sub Partner' : type?.replace('_', ' ')}
+                              type === 'country_head'
+                                ? 'Partner'
+                                : type === 'sub_head'
+                                  ? 'Sub Partner'
+                                  : type?.replace('_', ' ')
+                            }
                             sx={{
                               textTransform: 'capitalize',
                             }}
@@ -469,27 +483,27 @@ export default function PartnerPage() {
                         <TableCell align="left">{fDate(createdAt)}</TableCell>
 
                         {partnerProfile?.type !== 'sub_head' && (
-                        <TableCell align="right">
-                          {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
+                          <TableCell align="right">
+                            {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />
                             </IconButton> */}
-                          <Stack direction="row" alignItems="center" justifyContent="end">
-                            <IconButton
-                              size="large"
-                              color="inherit"
-                              onClick={() => handleEditClick(_id)}
-                            >
-                              <VisibilityIcon titleAccess="View Deatils" />
-                            </IconButton>
-                            <IconButton
-                              size="large"
-                              color="error"
-                              onClick={() => handleDeleteClick(item?._id, item?.name)}
-                            >
-                              <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
-                          </Stack>
-                        </TableCell>
+                            <Stack direction="row" alignItems="center" justifyContent="end">
+                              <IconButton
+                                size="large"
+                                color="inherit"
+                                onClick={() => handleEditClick(_id)}
+                              >
+                                <VisibilityIcon titleAccess="View Deatils" />
+                              </IconButton>
+                              <IconButton
+                                size="large"
+                                color="error"
+                                onClick={() => handleDeleteClick(item?._id, item?.name)}
+                              >
+                                <Iconify icon="eva:trash-2-outline" />
+                              </IconButton>
+                            </Stack>
+                          </TableCell>
                         )}
                       </TableRow>
                     );

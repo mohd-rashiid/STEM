@@ -1,3 +1,4 @@
+import moment from 'moment';
 import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import parse from 'html-react-parser';
@@ -55,11 +56,14 @@ export default function SessionView({ minimal }) {
 
   const school_course_id = location?.state?.schoolCourseId;
 
-  const { contentDetails, contents, schoolCourseDetails } = useSelector((state) => ({
-    contentDetails: state.content.contentDetails,
-    contents: state.content.contents,
-    schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
-  }));
+  const { contentDetails, contents, schoolCourseDetails, schoolUserProfile } = useSelector(
+    (state) => ({
+      contentDetails: state.content.contentDetails,
+      contents: state.content.contents,
+      schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
+      schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
+    })
+  );
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -150,6 +154,22 @@ export default function SessionView({ minimal }) {
       (item) => item?.content === contentDetails?._id
     );
     return isCompleted;
+  };
+
+  const isSubscribed = schoolUserProfile?.current_subscription?.payment_status === 'paid';
+  const today = new Date();
+  const todayDate = moment(today).format('DD-MM-yyyy');
+  const endDate = moment(schoolUserProfile?.current_subscription?.end_date).format('DD-MM-yyyy');
+
+  const parseDate = (dateString) => {
+    const [day, month, year] = dateString.split('-');
+    return new Date(year, month - 1, day); // month is zero-based
+  };
+
+  const handleCheckSubscription = () => {
+    const date = parseDate(todayDate);
+    const end = parseDate(endDate);
+    return date < end;
   };
 
   return (
@@ -264,7 +284,9 @@ export default function SessionView({ minimal }) {
             <Scrollbar sx={{ maxHeight: '700px' }}>
               {contents?.contents?.map((item, key) => (
                 <>
-                  {item?.is_free ? (
+                  {((isSubscribed && handleCheckSubscription()) ||
+                    (!isSubscribed && item?.is_free) ||
+                    (isSubscribed && !handleCheckSubscription() && item?.is_free)) && (
                     <Link
                       key={key}
                       to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
@@ -301,7 +323,9 @@ export default function SessionView({ minimal }) {
                         </Box>
                       </Card>
                     </Link>
-                  ) : (
+                  )}
+                  {((!isSubscribed && !item?.is_free) ||
+                    (isSubscribed && !handleCheckSubscription() && !item?.is_free)) && (
                     <Card
                       sx={{
                         mb: 2,

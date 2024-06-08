@@ -62,7 +62,8 @@ export default function StudentCertificateList({ studentId }) {
   const confirm = useBoolean();
 
   const [selectedStudent, setSelectedStudent] = useState('');
-  const [selectedStudentExam, setSelectedStudentExam] = useState('');
+  const [selectedExam, setSelectedExam] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
   const { loading, studentCertificates, ExcelData } = useSelector((state) => ({
     loading: state.lmsExamCertificate.loading,
     studentCertificates: state.lmsExamCertificate.certificates,
@@ -89,8 +90,11 @@ export default function StudentCertificateList({ studentId }) {
     { id: 'exam', label: 'Exam' },
     { id: 'course', label: 'Course' },
     { id: 'download', label: 'Download' },
-    { id: '', label: '' },
   ];
+
+  if (!studentId) {
+    TABLE_HEAD.push({ id: '', label: '' })
+  }
 
   const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -100,7 +104,8 @@ export default function StudentCertificateList({ studentId }) {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage || 5,
       student: studentId || selectedStudent?.value,
-      student_exam: selectedStudentExam?.value || '',
+      exam: selectedExam?.value || '',
+      course: selectedCourse?.value || '',
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
@@ -109,10 +114,11 @@ export default function StudentCertificateList({ studentId }) {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedStudentExam?.value,
+    selectedExam?.value,
     selectedStudent,
     storedRowsPerPage,
     studentId,
+    selectedCourse?.value,
   ]);
 
   useEffect(() => {
@@ -160,7 +166,7 @@ export default function StudentCertificateList({ studentId }) {
         setSelectedStudent();
         break;
       case 'Student Exam':
-        setSelectedStudentExam();
+        setSelectedExam();
         break;
 
       case 'Search':
@@ -168,7 +174,7 @@ export default function StudentCertificateList({ studentId }) {
         break;
       case 'Reset':
         setSelectedStudent();
-        setSelectedStudentExam();
+        setSelectedExam();
         setSearchText();
         break;
 
@@ -182,11 +188,11 @@ export default function StudentCertificateList({ studentId }) {
       module_type: 'student_certificate',
       search: searchText,
       student: studentId || selectedStudent?.value,
-      student_exam: selectedStudentExam?.value || '',
+      student_exam: selectedExam?.value || '',
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedStudent?.value, selectedStudentExam?.value, studentId]);
+  }, [dispatch, searchText, selectedStudent?.value, selectedExam?.value, studentId]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -294,52 +300,56 @@ export default function StudentCertificateList({ studentId }) {
             },
           ]}
           action={
-            <Stack spacing={2} flexDirection="row" alignItems="center">
-              <div {...getRootProps()}>
-                <input {...getInputProps()} />
-                <Button variant="contained" color="success">
-                  <CloudUploadIcon sx={{ marginRight: '5px' }} />
-                  Upload File
-                  {/* <CircularProgress size={14} sx={{ mx: 1 }} /> */}
-                </Button>
-              </div>
-              {ExcelData &&
-                ExcelData?.studentCertificates &&
-                ExcelData?.studentCertificates?.length > 0 && (
-                  <Button
-                    sx={{
-                      borderRadius: '8px',
-                      padding: '6px 16px',
-                      fontSize: '14px',
+            <>
+              {!studentId && (
+                <Stack spacing={2} flexDirection="row" alignItems="center">
+                  <div {...getRootProps()}>
+                    <input {...getInputProps()} />
+                    <Button variant="contained" color="success">
+                      <CloudUploadIcon sx={{ marginRight: '5px' }} />
+                      Upload File
+                      {/* <CircularProgress size={14} sx={{ mx: 1 }} /> */}
+                    </Button>
+                  </div>
+                  {ExcelData &&
+                    ExcelData?.studentCertificates &&
+                    ExcelData?.studentCertificates?.length > 0 && (
+                      <Button
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
 
-                      backgroundColor: '#fda92d',
-                      ':hover': { backgroundColor: '#B66816' },
-                    }}
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                        }}
+                      >
+                        <CSVLink
+                          data={excelDownloadData}
+                          headers={headers}
+                          filename="Student-certificate-List.csv"
+                          style={{
+                            textDecoration: 'none',
+                            color: 'white',
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                          {ExcelData?.studentCertificates.length})
+                        </CSVLink>
+                      </Button>
+                    )}
+                  <Button
+                    onClick={() => setOpenCreateCertificateDialog(true)}
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:add-line" />}
                   >
-                    <CSVLink
-                      data={excelDownloadData}
-                      headers={headers}
-                      filename="Student-certificate-List.csv"
-                      style={{
-                        textDecoration: 'none',
-                        color: 'white',
-                        display: 'flex',
-                        alignItems: 'center',
-                      }}
-                    >
-                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                      {ExcelData?.studentCertificates.length})
-                    </CSVLink>
+                    Create Certificate
                   </Button>
-                )}
-              <Button
-                onClick={() => setOpenCreateCertificateDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Create Certificate
-              </Button>
-            </Stack>
+                </Stack>
+              )}
+            </>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -351,34 +361,34 @@ export default function StudentCertificateList({ studentId }) {
           <StudentCertificateTableToolbar
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
-            setSelectedStudentExam={setSelectedStudentExam}
+            setSelectedExam={setSelectedExam}
+            setSelectedCourse={setSelectedCourse}
             studentId={studentId}
             isSearchAvailable
           />
-          {!table?.dense &&
-            (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
-              <StudentCertificateFiltersResult
-                filters={[
-                  {
-                    title: 'Student',
-                    value: selectedStudent?.label,
-                  },
+          {!table?.dense && (selectedStudent?.label || selectedExam?.label || searchText) && (
+            <StudentCertificateFiltersResult
+              filters={[
+                {
+                  title: 'Student',
+                  value: selectedStudent?.label,
+                },
 
-                  {
-                    title: 'Student Exam',
-                    value: selectedStudentExam?.label,
-                  },
-                  {
-                    title: 'Search',
-                    value: searchText,
-                  },
-                ]}
-                onFilters={handleFilters}
-                onResetFilters={handleFilters}
-                results={tableData?.length}
-                sx={{ p: 2.5, pt: 0 }}
-              />
-            )}
+                {
+                  title: 'Student Exam',
+                  value: selectedExam?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}

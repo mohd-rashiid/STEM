@@ -26,12 +26,12 @@ export const createLmsExamCertificate = createAsyncThunk(
 
 export const getAllLmsExamCertificate = createAsyncThunk(
   'certificate/list',
-  async ({ page, search, limit, student, student_exam, dispatch }) => {
+  async ({ page, search, limit, student, exam, course, dispatch }) => {
     try {
       const response = await get(
         `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
           limit || 10
-        }&student=${student || ''}&student_exam=${student_exam || ''}`
+        }&student=${student || ''}&exam=${exam || ''}&course=${course || ''}`
       );
       // console.log(response);
       if (response) {
@@ -152,7 +152,15 @@ export const bulkUploadCertificate = createAsyncThunk(
           dispatch,
         };
         dispatch(getAllLmsExamCertificate(cred));
-        dispatch(activeSnack({ type: 'success', message: 'Certificate Created successfully!!' }));
+        dispatch(
+          activeSnack({
+            type: 'warning',
+            duration: 10000,
+            message:
+              `${response?.message} Refresh list after some times` ||
+              'Certificate Created successfully!!',
+          })
+        );
         return response;
       }
       return response;

@@ -13,6 +13,7 @@ export const commonSlice = createSlice({
         horizontal: 'center',
       },
       message: '',
+      duration: 3000
     },
     sideBar: true,
   },
@@ -21,6 +22,7 @@ export const commonSlice = createSlice({
       state.snack.status = true;
       state.snack.type = action.payload.type;
       state.snack.message = action.payload.message;
+      state.snack.duration = action.payload.duration;
     },
     hideSnack: (state) => {
       state.snack.status = false;

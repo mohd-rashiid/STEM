@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
-import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -11,15 +11,7 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import {
-  Box,
-  Select,
-  MenuItem,
-  TextField,
-  InputLabel,
-  FormControl,
-  Autocomplete,
-} from '@mui/material';
+import { Box, MenuItem, TextField, Autocomplete } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -31,7 +23,7 @@ import { updatePartnerDetails } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -80,10 +72,11 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       page: 1,
       limit: 10,
       search: searchPartnerTypeText,
+      country: partnerDetails?.country?._id,
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, searchPartnerTypeText]);
+  }, [dispatch, partnerDetails?.country?._id, searchPartnerTypeText]);
 
   const optionPartnerType = [
     ...(partnerTypesList?.partnerTypes || []).map((results) => ({
@@ -184,6 +177,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       },
       partner_type: partnerDetails?.partner_type !== null ? selectedPartnerType : {},
       // type: partnerDetails?.type === 'country_head' ? 'Partner' : partnerDetails?.type || '',
+      type: partnerDetails?.type,
       country: defaultCountry || {},
     }),
     [partnerDetails, selectedPartnerType, defaultDistrict, defaultCountry, defaultState]
@@ -195,10 +189,12 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   });
 
   const {
+    watch,
     handleSubmit,
-    control,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
+
+  const typeValue = watch('type');
 
   // useEffect(() => {
   //   if (partnerDetails) {
@@ -217,7 +213,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       },
       phone: data?.phone?.toString(),
       country: data?.country?.value,
-      partner_type: selectedPartnerType?.value,
+      partner_type: (typeValue !== 'affiliate' && selectedPartnerType?.value) || null,
       type:
         role === 'partner' && partnerDetails?.type === 'country_head'
           ? partnerDetails?.type
@@ -258,8 +254,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     })),
   ];
 
-  console.log(selectedPartnerType);
-
   const basicDetails = (
     <>
       {mdUp && (
@@ -278,78 +272,86 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
           {!mdUp && <CardHeader title="Details" />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack>
-              <Autocomplete
-                id="partner-select-demo"
-                sx={{ width: '100%' }}
-                options={optionPartnerType}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                onChange={(e, values) => setSelectedPartnerType(values)}
-                defaultValue={
-                  selectedPartnerType?.value
-                    ? selectedPartnerType
-                    : {
-                        label: 'select partner type...',
-                        value: '',
-                      }
-                }
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Partner Type"
-                    name="partner_type"
-                    onChange={(e) => setSearchPartnerTypeText(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
-                  />
-                )}
-              />
-            </Stack>
-            {role === 'partner' && partnerDetails?.type === 'country_head' ? (
-              <TextField disabled name="type" label="Type" defaultValue="Partner" />
-            ) : (
-              <FormControl fullWidth className="custom-select-ui">
-                <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
-                <Controller
-                  name="type"
-                  control={control}
-                  defaultValue={partnerDetails?.type}
-                  rules={{ required: 'Type is required' }}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      label="Type"
-                      size="medium"
-                      error={!!errors.type}
-                      helperText={errors?.type?.message}
-                      sx={{ width: '100%', mb: 2 }}
-                      defaultValue={partnerDetails?.type}
-                      className="custom-select-ui-child"
-                    >
-                      <MenuItem value="affiliate">Affiliate</MenuItem>
-                      <MenuItem value="franchise">Learning Center</MenuItem>
-                      {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
-                      <MenuItem value="sub_head">Sub Partner</MenuItem>
-                    </Select>
-                  )}
-                />
-              </FormControl>
-            )}
             <Stack spacing={1.5}>
               <RHFTextField name="name" required label="Name" />
             </Stack>
-            <Stack spacing={1.5}>
-              <RHFTextField name="phone" required label="Phone" />
+            <Stack direction="row" spacing={2}>
+              {role === 'partner' && partnerDetails?.type === 'country_head' ? (
+                <TextField disabled name="type" label="Type" defaultValue="Partner" />
+              ) : (
+                // <FormControl fullWidth className="custom-select-ui">
+                //   <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
+                //   <Controller
+                //     name="type"
+                //     control={control}
+                //     defaultValue={partnerDetails?.type}
+                //     rules={{ required: 'Type is required' }}
+                //     render={({ field }) => (
+                //       <Select
+                //         {...field}
+                //         label="Type"
+                //         size="medium"
+                //         error={!!errors.type}
+                //         helperText={errors?.type?.message}
+                //         sx={{ width: '100%', mb: 2 }}
+                //         defaultValue={partnerDetails?.type}
+                //         className="custom-select-ui-child"
+                //       >
+                //         <MenuItem value="affiliate">Affiliate</MenuItem>
+                //         <MenuItem value="franchise">Learning Center</MenuItem>
+                //         {role === 'super_admin' && (
+                //           <MenuItem value="country_head">Partner</MenuItem>
+                //         )}
+                //         <MenuItem value="sub_head">Sub Partner</MenuItem>
+                //       </Select>
+                //     )}
+                //   />
+                // </FormControl>
+                <RHFSelect name="type" label="Type">
+                  <MenuItem value="affiliate">Affiliate</MenuItem>
+                  <MenuItem value="franchise">Learning Center</MenuItem>
+                  {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
+                  <MenuItem value="sub_head">Sub Partner</MenuItem>
+                </RHFSelect>
+              )}
+              {typeValue && typeValue !== 'affiliate' && (
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionPartnerType}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  onChange={(e, values) => setSelectedPartnerType(values)}
+                  defaultValue={
+                    selectedPartnerType?.value
+                      ? selectedPartnerType
+                      : {
+                          label: 'select partner type...',
+                          value: '',
+                        }
+                  }
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      name="partner_type"
+                      onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              )}
             </Stack>
-            <Stack spacing={1.5}>
+            <Stack direction="row" spacing={2}>
+              <RHFTextField name="phone" required label="Phone" />
               <RHFTextField name="qualification" label="Qualification" />
             </Stack>
           </Stack>
@@ -394,46 +396,24 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               />
             </Stack>
 
-            <Stack spacing={1.5}>
+            <Stack direction="row" spacing={2}>
               <RHFTextField
                 required
                 name="address.pincode"
                 label="Pincode"
                 type="number"
                 placeholder="Pincode"
+                sx={{ width: '50%' }}
+              />
+              <TextField
+                name="country"
+                label="Country"
+                value={partnerDetails?.country?.name || ''}
+                sx={{ width: '50%' }}
+                disabled
               />
             </Stack>
-
-            {/* <Stack>
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionCountry}
-                autoHighlight
-                onChange={(e, v) => setSelectedCountryId(v?.value)}
-                getOptionLabel={(option) => option.label}
-                defaultValue={defaultCountry}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Country"
-                    name="country"
-                    onChange={(e) => setSearchCountryText(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
-                  />
-                )}
-              />
-            </Stack> */}
-
-            <Stack>
+            <Stack direction="row" spacing={2}>
               <Autocomplete
                 id="state-select-demo"
                 sx={{ width: '100%' }}
@@ -461,9 +441,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   />
                 )}
               />
-            </Stack>
-
-            <Stack>
               <Autocomplete
                 id="district-select-demo"
                 sx={{ width: '100%' }}

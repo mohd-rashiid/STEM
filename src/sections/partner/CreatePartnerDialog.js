@@ -75,8 +75,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
     partnerType: state.partnerType.partnerType,
   }));
 
-  console.log(partnerDetails);
-
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -182,8 +180,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
       handleClear,
       identifier
     };
-
-    console.log(credentials.state);
     dispatch(createPartner(credentials));
   };
 
@@ -237,12 +233,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
       value: results?._id,
     })),
   ];
-  const DefaultValueCountry = selectedCountry
-    ? { label: selectedCountry.label, value: selectedCountry.value }
-    : {
-        label: 'select Country',
-        value: '',
-      };
 
   // partner type
   const optionPartnerType = [
@@ -262,14 +252,14 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
 
   useEffect(() => {
     const credentials = {
-      page: '',
+      page: 1,
       search: partnerTypeSearchText,
       dispatch,
-      limit: '',
-      sort: '',
+      limit: 10,
+      country: selectedCountry?.value
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
+  }, [dispatch, partnerTypeSearchText, selectedCountry?.value]);
 
   // partner
   const handlePartnerAutocompleteChange = (e, newValue) => {
@@ -289,17 +279,17 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
   useEffect(() => {
     if (userType === 'country_head' || role === 'super_admin') {
       const credentials = {
-        page: '',
+        page: 1,
         search: partnerSearchText,
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
         type: '',
-        partner_type: '',
-        country: '',
+        partner_type: selectedPartnerType?.value,
+        country: selectedCountry?.value,
       };
       dispatch(getAllPartner(credentials));
     }
-  }, [dispatch, partnerSearchText, role, userType]);
+  }, [dispatch, partnerSearchText, role, selectedCountry?.value, selectedPartnerType?.value, userType]);
 
   return (
     <div>
@@ -360,101 +350,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
 
               <div className="step-wrapper">
                 <Stack className={`step ${activeStep === 0 ? 'active' : 'inactive'}`}>
-                  <Stack direction="row" sx={{ marginBottom: 1 }}>
-                    <FormControl fullWidth className="custom-select-ui">
-                      <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
-                      <Controller
-                        name="type"
-                        control={control}
-                        defaultValue=""
-                        rules={{ required: 'Type is required' }}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            label="Type"
-                            error={!!errors.type}
-                            helperText={errors?.type?.message}
-                            sx={{ width: '100%', mb: 2 }}
-                            defaultValue="affiliate"
-                            className="custom-select-ui-child"
-                          >
-                            <MenuItem value="affiliate">Affiliate</MenuItem>
-                            <MenuItem value="franchise">Learning Center</MenuItem>
-                            {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
-                            <MenuItem value="sub_head">Sub Partner</MenuItem>
-                          </Select>
-                        )}
-                      />
-                    </FormControl>
-                  </Stack>
-                  {type === 'sub_head' && (
-                    <>
-                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
-                        <Autocomplete
-                          id="partnerType-select-demo"
-                          options={optionPartnerType}
-                          autoHighlight
-                          size="small"
-                          className="small-select"
-                          getOptionLabel={(option) => option.label}
-                          onChange={handleAutocompleteChange}
-                          renderOption={(props, option) => (
-                            <Box
-                              component="li"
-                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                              {...props}
-                            >
-                              {option.label}
-                            </Box>
-                          )}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label="Partner Type"
-                              onChange={handleTextFieldChange}
-                              inputProps={{
-                                ...params.inputProps,
-                                autoComplete: 'new-password',
-                              }}
-                            />
-                          )}
-                        />
-                      </Stack>
-                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
-                        <Autocomplete
-                          id="partner-select-demo"
-                          options={optionPartner}
-                          autoHighlight
-                          size="small"
-                          className="small-select"
-                          getOptionLabel={(option) => option.label}
-                          onChange={handlePartnerAutocompleteChange}
-                          renderOption={(props, option) => (
-                            <Box
-                              component="li"
-                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                              {...props}
-                            >
-                              {option?.label}
-                            </Box>
-                          )}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label="Head Partner"
-                              onChange={handleEntersPartner}
-                              inputProps={{
-                                ...params.inputProps,
-                                autoComplete: 'new-password',
-                              }}
-                            />
-                          )}
-                        />
-                      </Stack>
-                    </>
-                  )}
-
-                  {role === 'super_admin' && (
+                {role === 'super_admin' && (
                     <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
                       <Autocomplete
                         id="partner-select-demo"
@@ -472,8 +368,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
                             {option?.label}
                           </Box>
                         )}
-                        value={DefaultValueCountry}
-                        defaultValue={DefaultValueCountry}
                         onChange={(e, values) => setSelectedCountry(values)}
                         renderInput={(params) => (
                           <TextField
@@ -484,11 +378,105 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
                             inputProps={{
                               ...params.inputProps,
                             }}
-                            size="small"
+                            size="medium"
                           />
                         )}
                       />
                     </Stack>
+                  )}
+                  <Stack direction="row" sx={{ marginBottom: 1 }}>
+                    <FormControl fullWidth className="custom-select-ui">
+                      <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
+                      <Controller
+                        name="type"
+                        control={control}
+                        defaultValue=""
+                        rules={{ required: 'Type is required' }}
+                        render={({ field }) => (
+                          <Select
+                            {...field}
+                            label="Type"
+                            error={!!errors.type}
+                            helperText={errors?.type?.message}
+                            sx={{ width: '100%', mb: 2 }}
+                            defaultValue="affiliate"
+                            className="custom-select-ui-child"
+                            size='medium'
+                          >
+                            <MenuItem value="affiliate">Affiliate</MenuItem>
+                            <MenuItem value="franchise">Learning Center</MenuItem>
+                            {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
+                            <MenuItem value="sub_head">Sub Partner</MenuItem>
+                          </Select>
+                        )}
+                      />
+                    </FormControl>
+                  </Stack>
+                  {type === 'sub_head' && (
+                    <>
+                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
+                        <Autocomplete
+                          id="partnerType-select-demo"
+                          options={optionPartnerType}
+                          autoHighlight
+                          // className="small-select"
+                          getOptionLabel={(option) => option.label}
+                          onChange={handleAutocompleteChange}
+                          renderOption={(props, option) => (
+                            <Box
+                              component="li"
+                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                              {...props}
+                            >
+                              {option.label}
+                            </Box>
+                          )}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Partner Type"
+                              onChange={handleTextFieldChange}
+                              size="medium"
+                              inputProps={{
+                                ...params.inputProps,
+                                autoComplete: 'new-password',
+                              }}
+                            />
+                          )}
+                        />
+                      </Stack>
+                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
+                        <Autocomplete
+                          id="partner-select-demo"
+                          options={optionPartner}
+                          autoHighlight
+                          // className="small-select"
+                          getOptionLabel={(option) => option.label}
+                          onChange={handlePartnerAutocompleteChange}
+                          renderOption={(props, option) => (
+                            <Box
+                              component="li"
+                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                              {...props}
+                            >
+                              {option?.label}
+                            </Box>
+                          )}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Head Partner"
+                              onChange={handleEntersPartner}
+                              size="medium"
+                              inputProps={{
+                                ...params.inputProps,
+                                autoComplete: 'new-password',
+                              }}
+                            />
+                          )}
+                        />
+                      </Stack>
+                    </>
                   )}
                   {/* <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
                     <TextField
