@@ -25,7 +25,7 @@ export const getAllSubscriptionList = createAsyncThunk(
 
 export const createSubscriptionList = createAsyncThunk(
   'subscription/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, subscriptionPage }) => {
     try {
       const URL = `/subscription/admin/new`;
       const response = await post(URL, state);
@@ -33,7 +33,7 @@ export const createSubscriptionList = createAsyncThunk(
         handleClose();
         handleClear();
         const cred = {
-          page: 1,
+          page: subscriptionPage,
           search: '',
           limit: sessionStorage.getItem(`rowsPerPage_subscription`),
           dispatch,
@@ -52,7 +52,7 @@ export const createSubscriptionList = createAsyncThunk(
 
 export const updateSubscriptionListDetails = createAsyncThunk(
   'subscription/update',
-  async ({ state, subscriptionId, dispatch, handleClose, handleClear }) => {
+  async ({ state, subscriptionId, dispatch, handleClose, handleClear, subscriptionPage }) => {
     try {
       const URL = `/subscription/admin/${subscriptionId}`;
 
@@ -62,7 +62,7 @@ export const updateSubscriptionListDetails = createAsyncThunk(
           handleClose();
         }
         const cred = {
-          page: 1,
+          page: subscriptionPage,
           search: '',
           limit: sessionStorage.getItem(`rowsPerPage_subscription`),
           dispatch,
@@ -81,13 +81,13 @@ export const updateSubscriptionListDetails = createAsyncThunk(
 
 export const deleteSubscriptionList = createAsyncThunk(
   'subscription/delete',
-  async ({ subscriptionId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ subscriptionId, dispatch, handleCloseDeleteDialog, subscriptionPage }) => {
     try {
       const response = await del(`/subscription/admin/${subscriptionId}/`);
       if (response) {
         handleCloseDeleteDialog();
         const cred = {
-          page: 1,
+          page: subscriptionPage,
           search: '',
           limit: sessionStorage.getItem(`rowsPerPage_subscription`),
           dispatch,

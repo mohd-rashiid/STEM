@@ -14,6 +14,7 @@ import {
   Box,
   Stack,
   Dialog,
+  Button,
   // Checkbox,
   TextField,
   Typography,
@@ -39,25 +40,17 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 CreatePartnerCommissionDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenCountryId: PropTypes.func,
+  handleClose: PropTypes.any,
   isUpdate: PropTypes.object,
 };
 
-export default function CreatePartnerCommissionDialog({
-  open,
-  setOpen,
-  isUpdate,
-  setOpenCountryId,
-}) {
+export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate, handleClose }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  // console.log(isUpdate);
-  const handleClose = () => {
-    setOpen(false);
-    setOpenCountryId({});
-  };
   const dispatch = useDispatch();
+
+  console.log('handleClose', handleClose);
   // const { enqueueSnackbar } = useSnackbar();
   const { loading, countryList, partnerTypesList, partnerCommissionList } = useSelector(
     (state) => ({
@@ -132,7 +125,7 @@ export default function CreatePartnerCommissionDialog({
       direct_commission_product: 0,
       hierarchy_commission_product: 0,
       type: '',
-      priority: ''
+      priority: '',
     };
   }, [
     defaultCountry,
@@ -144,7 +137,7 @@ export default function CreatePartnerCommissionDialog({
     schoolDirectCommision?.direct_commission,
     schoolDirectCommision?.hierarchy_commission,
     isUpdate?._id,
-    isUpdate?.priority
+    isUpdate?.priority,
   ]);
 
   useEffect(() => {
@@ -386,12 +379,7 @@ export default function CreatePartnerCommissionDialog({
       </Stack>
 
       <Stack direction="row" spacing={1.5}>
-        <RHFTextField
-          name="priority"
-          label="Priority"
-          type="number"
-          placeholder="Priority"
-        />
+        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
       </Stack>
 
       <Typography display="flex" alignItems="center">
@@ -447,16 +435,21 @@ export default function CreatePartnerCommissionDialog({
       </Stack>
       <Stack
         sx={{ marginBottom: '1rem' }}
+        direction="row"
         alignItems="center"
         justifyContent="flex-end"
-        width="100%"
+        spacing={1}
+        // width="100%"
       >
+        <Button variant="outlined" size="medium" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white', width: 'fit-content', marginLeft: 'auto' }}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form

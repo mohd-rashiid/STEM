@@ -50,6 +50,8 @@ export default function PartnerRegistrationForm({ openDialog }) {
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
+  const UAE_COUNTRY_ID = selectedCountry === "660f7c95ca0f7e05752a3820"
+
   const RegisterPartnerSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     phone: Yup.string().required('Phone required')
@@ -107,11 +109,11 @@ export default function PartnerRegistrationForm({ openDialog }) {
     const credentials = {
       state: {
         ...data,
-        country: selectedCountry,
+        country: selectedCountry || null,
         address: {
           ...data?.address,
-          state: selectedState,
-          district: selectedDistrict,
+          state: selectedState || null,
+          district: selectedDistrict || null,
         },
       },
       reset,
@@ -340,7 +342,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
             {selectedCountry && (
               <Autocomplete
                 id="state-select-demo"
-                sx={{ width: '50%' }}
+                sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
                 options={optionState}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
@@ -365,7 +367,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 )}
               />
             )}
-            {selectedState && (
+            {!UAE_COUNTRY_ID && selectedState && (
               <Autocomplete
                 id="district-select-demo"
                 sx={{ width: '50%' }}
@@ -382,7 +384,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
                   <TextField
                     {...params}
                     label="District"
-                    required
+                    required={!UAE_COUNTRY_ID}
                     name="address.district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
@@ -417,10 +419,12 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 label="Agree to terms and conditions"
                 sx={{ flexGrow: 1, pl: 3 }}
               />
-              <Typography
-                variant="caption"
-                sx={{ ml: -2 }}
-              >{`'*' represent required field`}</Typography>
+                         <Typography
+              variant="caption"
+              display="flex"
+              alignItems="center"
+              sx={{ ml: -2 }}
+            ><Typography color="red" pr={0.5}>*</Typography>represent required field</Typography>
             </Stack>
             <Grid>
               <LoadingButton

@@ -43,7 +43,7 @@ import { createPartner, getAllPartner } from 'src/server/api/partner';
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  identifier:PropTypes.any
+  identifier: PropTypes.any,
 };
 const steps = ['Partner ', 'Profile ', 'Address '];
 
@@ -78,6 +78,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
+
+  const UAE_COUNTRY_ID = selectedCountry?.value === '660f7c95ca0f7e05752a3820';
   // state
   const [selectedState, setSelectedState] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
@@ -172,13 +174,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
           pincode: parseInt(formData?.address?.pincode, 10),
 
           state: selectedState,
-          district: selectedDistrict,
+          district: selectedDistrict || null,
         },
       },
       dispatch,
       handleClose,
       handleClear,
-      identifier
+      identifier,
     };
     dispatch(createPartner(credentials));
   };
@@ -256,7 +258,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
       search: partnerTypeSearchText,
       dispatch,
       limit: 10,
-      country: selectedCountry?.value
+      country: selectedCountry?.value,
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText, selectedCountry?.value]);
@@ -289,7 +291,14 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
       };
       dispatch(getAllPartner(credentials));
     }
-  }, [dispatch, partnerSearchText, role, selectedCountry?.value, selectedPartnerType?.value, userType]);
+  }, [
+    dispatch,
+    partnerSearchText,
+    role,
+    selectedCountry?.value,
+    selectedPartnerType?.value,
+    userType,
+  ]);
 
   return (
     <div>
@@ -350,7 +359,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
 
               <div className="step-wrapper">
                 <Stack className={`step ${activeStep === 0 ? 'active' : 'inactive'}`}>
-                {role === 'super_admin' && (
+                  {role === 'super_admin' && (
                     <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
                       <Autocomplete
                         id="partner-select-demo"
@@ -401,11 +410,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
                             sx={{ width: '100%', mb: 2 }}
                             defaultValue="affiliate"
                             className="custom-select-ui-child"
-                            size='medium'
+                            size="medium"
                           >
                             <MenuItem value="affiliate">Affiliate</MenuItem>
                             <MenuItem value="franchise">Learning Center</MenuItem>
-                            {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
+                            {role === 'super_admin' && (
+                              <MenuItem value="country_head">Partner</MenuItem>
+                            )}
                             <MenuItem value="sub_head">Sub Partner</MenuItem>
                           </Select>
                         )}
@@ -695,32 +706,38 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
                       )}
                     />
 
-                    <Autocomplete
-                      id="district-select-demo"
-                      sx={{ width: '100%' }}
-                      options={optionDistrict}
-                      autoHighlight
-                      getOptionLabel={(option) => option.label}
-                      onChange={handleAutocompleteChangeDistrict}
-                      renderOption={(props, option) => (
-                        <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                          {option.label}
-                        </Box>
-                      )}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          required
-                          label="District"
-                          onChange={handleTextFieldChangeDistrict}
-                          inputProps={{
-                            ...params.inputProps,
-                            autoComplete: 'new-password', // disable autocomplete and autofill
-                          }}
-                          size="small"
-                        />
-                      )}
-                    />
+                    {!UAE_COUNTRY_ID && (
+                      <Autocomplete
+                        id="district-select-demo"
+                        sx={{ width: '100%' }}
+                        options={optionDistrict}
+                        autoHighlight
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChangeDistrict}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            required={!UAE_COUNTRY_ID}
+                            label="District"
+                            onChange={handleTextFieldChangeDistrict}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password', // disable autocomplete and autofill
+                            }}
+                            size="small"
+                          />
+                        )}
+                      />
+                    )}
                   </Stack>
                 </Stack>
                 <Box

@@ -1,3 +1,4 @@
+import moment from 'moment';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
@@ -23,6 +24,18 @@ import TextMaxLine from 'src/components/text-max-line';
 
 export default function SchoolDashboardCard({ post }) {
   const smUp = useResponsive('up', 'sm');
+
+  const today = new Date();
+  const todayDate = moment(today).format('DD-MM-yyyy');
+  const endDate = moment(post?.school?.current_subscription?.end_date).format('DD-MM-yyyy');
+
+  const parseDate = (dateString) => {
+    const [day, month, year] = dateString.split('-');
+    return new Date(year, month - 1, day); // month is zero-based
+  };
+
+  const date = parseDate(todayDate);
+  const end = parseDate(endDate);
 
   return (
     <Stack component={Card} direction="row" width="100%">
@@ -102,17 +115,24 @@ export default function SchoolDashboardCard({ post }) {
                 <VerifiedIcon fontSize="small" sx={{ mr: 1, color: 'blue' }} />
                 Subscription
               </Typography>
-              {post?.school?.current_subscription?.payment_status === 'paid' ? (
-                <Typography variant="subtitle2" pt={1}>
-                  {`${fDate(post?.school?.current_subscription?.start_date)} - ${fDate(
-                    post?.school?.current_subscription?.end_date
-                  )}`}
-                </Typography>
-              ) : (
-                <Typography variant="subtitle2" pt={1}>
-                  Not Subscribed
-                </Typography>
-              )}
+              {
+                // eslint-disable-next-line no-nested-ternary
+                post?.school?.current_subscription?.payment_status === 'paid' && end > date ? (
+                  <Typography variant="subtitle2" pt={1}>
+                    {`${fDate(post?.school?.current_subscription?.start_date)} - ${fDate(
+                      post?.school?.current_subscription?.end_date
+                    )}`}
+                  </Typography>
+                ) : post?.school?.current_subscription?.payment_status === 'unPaid' ? (
+                  <Typography variant="subtitle2" pt={1}>
+                    Not Subscribed
+                  </Typography>
+                ) : (
+                  <Typography variant="subtitle2" color="red" pt={1}>
+                    Expired !
+                  </Typography>
+                )
+              }
             </Box>
           </Stack>
         </Stack>

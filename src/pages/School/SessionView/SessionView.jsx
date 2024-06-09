@@ -21,10 +21,12 @@ import {
   Tabs,
   Stack,
   alpha,
+  Paper,
   Button,
   Container,
   Typography,
   Pagination,
+  CircularProgress,
   paginationClasses,
 } from '@mui/material';
 
@@ -56,14 +58,14 @@ export default function SessionView({ minimal }) {
 
   const school_course_id = location?.state?.schoolCourseId;
 
-  const { contentDetails, contents, schoolCourseDetails, schoolUserProfile } = useSelector(
-    (state) => ({
+  const { contentDetails, contents, schoolCourseDetails, schoolUserProfile, contentLoading } =
+    useSelector((state) => ({
       contentDetails: state.content.contentDetails,
       contents: state.content.contents,
+      contentLoading: state.content.loading,
       schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
       schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
-    })
-  );
+    }));
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -171,6 +173,9 @@ export default function SessionView({ minimal }) {
     const end = parseDate(endDate);
     return date < end;
   };
+
+  const currentSession = contents?.contents?.find((item) => item?._id === contentDetails?._id);
+  const otherSessions = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
 
   return (
     <>
@@ -280,24 +285,34 @@ export default function SessionView({ minimal }) {
           </Grid>
 
           <Grid md="3" px={1}>
-            {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
             <Scrollbar sx={{ maxHeight: '700px' }}>
-              {contents?.contents?.map((item, key) => (
+              {contentLoading ? (
+                <Paper
+                  sx={{
+                    textAlign: 'center',
+                  }}
+                >
+                  <CircularProgress color="warning" />
+                </Paper>
+              ) : (
                 <>
                   {((isSubscribed && handleCheckSubscription()) ||
-                    (!isSubscribed && item?.is_free) ||
-                    (isSubscribed && !handleCheckSubscription() && item?.is_free)) && (
+                    (!isSubscribed && currentSession?.is_free) ||
+                    (isSubscribed && !handleCheckSubscription() && currentSession?.is_free)) && (
                     <Link
-                      key={key}
-                      to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
+                      to={
+                        !currentSession?.is_free
+                          ? '#'
+                          : paths?.dashboard?.session_view(currentSession?._id)
+                      }
                       style={{ textDecoration: 'none' }}
                     >
                       <Card
                         sx={{
                           mb: 2,
-                          backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                          backgroundColor: currentSession?._id === contentDetails?._id && '#fff4dd',
                           color:
-                            item?._id === contentDetails?._id &&
+                            currentSession?._id === contentDetails?._id &&
                             settings?.themeMode === 'dark' &&
                             'black',
                         }}
@@ -309,29 +324,34 @@ export default function SessionView({ minimal }) {
                             display="flex"
                             flexDirection="column"
                           >
-                            {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
+                            {`${(pageContent - 1) * 10 + 1}. ${currentSession?.title}`}
                             <Stack direction="row" spacing={0} my="12px">
-                              {((item?.pdf_url && item?.pdf_url?.length > 0) ||
-                                (item?.training_pdf_url && item?.training_pdf_url?.length > 0)) && (
+                              {((currentSession?.pdf_url && currentSession?.pdf_url?.length > 0) ||
+                                (currentSession?.training_pdf_url &&
+                                  currentSession?.training_pdf_url?.length > 0)) && (
                                 <TextSnippetIcon sx={{ color: '#795192' }} />
                               )}
-                              {(item?.video_url || item?.video_url?.length > 0) && (
+                              {(currentSession?.video_url ||
+                                currentSession?.video_url?.length > 0) && (
                                 <PlayCircleIcon sx={{ color: '#795192' }} />
                               )}
                             </Stack>
                           </Typography>
+                          <LockIcon
+                            sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                          />
                         </Box>
                       </Card>
                     </Link>
                   )}
-                  {((!isSubscribed && !item?.is_free) ||
-                    (isSubscribed && !handleCheckSubscription() && !item?.is_free)) && (
+                  {((!isSubscribed && !currentSession?.is_free) ||
+                    (isSubscribed && !handleCheckSubscription() && !currentSession?.is_free)) && (
                     <Card
                       sx={{
                         mb: 2,
-                        backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                        backgroundColor: currentSession?._id === contentDetails?._id && '#fff4dd',
                         color:
-                          item?._id === contentDetails?._id &&
+                          currentSession?._id === contentDetails?._id &&
                           settings?.themeMode === 'dark' &&
                           'black',
                       }}
@@ -343,14 +363,16 @@ export default function SessionView({ minimal }) {
                           display="flex"
                           flexDirection="column"
                         >
-                          {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
+                          {`${(pageContent - 1) * 10 + 1}. ${currentSession?.title}`}
                           <Stack direction="row" spacing={0} my="12px">
-                            {((item?.pdf_url && item?.pdf_url?.length > 0) ||
-                              (item?.training_pdf_url && item?.training_pdf_url?.length > 0)) && (
-                              <TextSnippetIcon sx={{ color: '#795192' }} />
+                            {((currentSession?.pdf_url && currentSession?.pdf_url?.length > 0) ||
+                              (currentSession?.training_pdf_url &&
+                                currentSession?.training_pdf_url?.length > 0)) && (
+                              <TextSnippetIcon sx={{ color: 'grey' }} />
                             )}
-                            {(item?.video_url || item?.video_url?.length > 0) && (
-                              <PlayCircleIcon sx={{ color: '#795192' }} />
+                            {(currentSession?.video_url ||
+                              currentSession?.video_url?.length > 0) && (
+                              <PlayCircleIcon sx={{ color: 'grey' }} />
                             )}
                           </Stack>
                         </Typography>
@@ -360,8 +382,93 @@ export default function SessionView({ minimal }) {
                       </Box>
                     </Card>
                   )}
+                  {otherSessions?.map((item, key) => (
+                    <>
+                      {((isSubscribed && handleCheckSubscription()) ||
+                        (!isSubscribed && item?.is_free) ||
+                        (isSubscribed && !handleCheckSubscription() && item?.is_free)) && (
+                        <Link
+                          key={key}
+                          to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <Card
+                            sx={{
+                              mb: 2,
+                              backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                              color:
+                                item?._id === contentDetails?._id &&
+                                settings?.themeMode === 'dark' &&
+                                'black',
+                            }}
+                          >
+                            <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                              <Typography
+                                fontWeight={600}
+                                fontSize={14}
+                                display="flex"
+                                flexDirection="column"
+                              >
+                                {`${(pageContent - 1) * 10 + key + 2}. ${item?.title}`}
+                                <Stack direction="row" spacing={0} my="12px">
+                                  {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                                    (item?.training_pdf_url &&
+                                      item?.training_pdf_url?.length > 0)) && (
+                                    <TextSnippetIcon sx={{ color: '#795192' }} />
+                                  )}
+                                  {(item?.video_url || item?.video_url?.length > 0) && (
+                                    <PlayCircleIcon sx={{ color: '#795192' }} />
+                                  )}
+                                </Stack>
+                              </Typography>
+                              <LockIcon
+                                sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                              />
+                            </Box>
+                          </Card>
+                        </Link>
+                      )}
+                      {((!isSubscribed && !item?.is_free) ||
+                        (isSubscribed && !handleCheckSubscription() && !item?.is_free)) && (
+                        <Card
+                          sx={{
+                            mb: 2,
+                            backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
+                            color:
+                              item?._id === contentDetails?._id &&
+                              settings?.themeMode === 'dark' &&
+                              'black',
+                          }}
+                        >
+                          <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                            <Typography
+                              fontWeight={600}
+                              fontSize={14}
+                              display="flex"
+                              flexDirection="column"
+                            >
+                              {`${(pageContent - 1) * 10 + key + 2}. ${item?.title}`}
+                              <Stack direction="row" spacing={0} my="12px">
+                                {((item?.pdf_url && item?.pdf_url?.length > 0) ||
+                                  (item?.training_pdf_url &&
+                                    item?.training_pdf_url?.length > 0)) && (
+                                  <TextSnippetIcon sx={{ color: 'grey' }} />
+                                )}
+                                {(item?.video_url || item?.video_url?.length > 0) && (
+                                  <PlayCircleIcon sx={{ color: 'grey' }} />
+                                )}
+                              </Stack>
+                            </Typography>
+                            <LockIcon
+                              sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
+                            />
+                          </Box>
+                        </Card>
+                      )}
+                    </>
+                  ))}
                 </>
-              ))}
+              )}
             </Scrollbar>
             {contents?.total > 10 && (
               <Stack>

@@ -51,6 +51,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const [selectedStateId, setSelectedStateId] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
+  const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
+
   // partner type
   const defaultPartnerType = useMemo(
     () => ({
@@ -208,7 +210,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       ...data,
       address: {
         ...data.address,
-        district: data?.address?.district?.value,
+        district: data?.address?.district?.value || null,
         state: data?.address?.state?.value,
       },
       phone: data?.phone?.toString(),
@@ -441,32 +443,34 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   />
                 )}
               />
-              <Autocomplete
-                id="district-select-demo"
-                sx={{ width: '100%' }}
-                options={optionDistrict}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                defaultValue={defaultDistrict}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="District"
-                    required
-                    name="district"
-                    onChange={(e) => setSearchValueDistrict(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
-                  />
-                )}
-              />
+              {!UAE_COUNTRY_ID && (
+                <Autocomplete
+                  id="district-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionDistrict}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  defaultValue={defaultDistrict}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="District"
+                      required
+                      name="district"
+                      onChange={(e) => setSearchValueDistrict(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              )}
             </Stack>
           </Stack>
         </Card>

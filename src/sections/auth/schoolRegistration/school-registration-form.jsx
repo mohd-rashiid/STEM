@@ -59,6 +59,9 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
   const [terms, setTerms] = useState(false);
+
+  const UAE_COUNTRY_ID = selectedCountry === "660f7c95ca0f7e05752a3820"
+
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string()
@@ -114,7 +117,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
           ...data?.address,
           country: selectedCountry,
           state: selectedState,
-          district: selectedDistrict,
+          district: selectedDistrict || null,
         },
       },
       reset,
@@ -355,7 +358,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
               )}
             />
           )}
-          {selectedState && (
+          {!UAE_COUNTRY_ID && selectedState && (
             <Autocomplete
               id="country-select-demo"
               sx={{ width: '100%' }}
@@ -373,7 +376,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
                 <TextField
                   {...params}
                   label="District"
-                  required
+                  required={!UAE_COUNTRY_ID}
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
                     ...params.inputProps,
