@@ -27,7 +27,6 @@ import {
   Typography,
   Pagination,
   CircularProgress,
-  paginationClasses,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
@@ -57,6 +56,7 @@ export default function SessionView({ minimal }) {
   const isMobile = useResponsive('down', 'md');
 
   const school_course_id = location?.state?.schoolCourseId;
+  const contentPage = location?.state?.page;
 
   const { contentDetails, contents, schoolCourseDetails, schoolUserProfile, contentLoading } =
     useSelector((state) => ({
@@ -80,12 +80,16 @@ export default function SessionView({ minimal }) {
   // }, [contentDetails, navigate]);
 
   useEffect(() => {
+    setPageContent(contentPage);
+  }, [contentPage]);
+
+  useEffect(() => {
     const credentials = {
-      contentId: params?.id,
+      contentId: params && params?.id,
       dispatch,
     };
     dispatch(getContentDetails(credentials));
-  }, [dispatch, params?.id]);
+  }, [dispatch, params?.id, params]);
 
   useEffect(() => {
     if (contentDetails && contentDetails?.course?._id) {
@@ -174,8 +178,13 @@ export default function SessionView({ minimal }) {
     return date < end;
   };
 
-  const currentSession = contents?.contents?.find((item) => item?._id === contentDetails?._id);
-  const otherSessions = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+  const handleChange = (event, value) => {
+    setPageContent(value);
+  };
+
+  // const currentSession = contents?.contents?.find((item) => item?._id === contentDetails?._id);
+  // const otherSessions = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+  // console.log('otherSessions', otherSessions);
 
   return (
     <>
@@ -296,15 +305,16 @@ export default function SessionView({ minimal }) {
                 </Paper>
               ) : (
                 <>
-                  {((isSubscribed && handleCheckSubscription()) ||
+                  {/* {((isSubscribed && handleCheckSubscription()) ||
                     (!isSubscribed && currentSession?.is_free) ||
                     (isSubscribed && !handleCheckSubscription() && currentSession?.is_free)) && (
                     <Link
-                      to={
-                        !currentSession?.is_free
-                          ? '#'
-                          : paths?.dashboard?.session_view(currentSession?._id)
-                      }
+                      // to={
+                      //   !currentSession?.is_free
+                      //     ? '#'
+                      //     : paths?.dashboard?.session_view(currentSession?._id)
+                      // }
+                      to={paths?.dashboard?.session_view(currentSession?._id)}
                       style={{ textDecoration: 'none' }}
                     >
                       <Card
@@ -337,9 +347,6 @@ export default function SessionView({ minimal }) {
                               )}
                             </Stack>
                           </Typography>
-                          <LockIcon
-                            sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
-                          />
                         </Box>
                       </Card>
                     </Link>
@@ -381,15 +388,17 @@ export default function SessionView({ minimal }) {
                         />
                       </Box>
                     </Card>
-                  )}
-                  {otherSessions?.map((item, key) => (
+                  )} */}
+                  {contents?.contents?.map((item, key) => (
                     <>
                       {((isSubscribed && handleCheckSubscription()) ||
                         (!isSubscribed && item?.is_free) ||
                         (isSubscribed && !handleCheckSubscription() && item?.is_free)) && (
                         <Link
                           key={key}
-                          to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
+                          // to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
+                          to={paths?.dashboard?.session_view(item?._id)}
+                          state={{ schoolCourseId: item?.course?._id, page: pageContent }}
                           style={{ textDecoration: 'none' }}
                         >
                           <Card
@@ -409,7 +418,7 @@ export default function SessionView({ minimal }) {
                                 display="flex"
                                 flexDirection="column"
                               >
-                                {`${(pageContent - 1) * 10 + key + 2}. ${item?.title}`}
+                                {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                                 <Stack direction="row" spacing={0} my="12px">
                                   {((item?.pdf_url && item?.pdf_url?.length > 0) ||
                                     (item?.training_pdf_url &&
@@ -421,9 +430,9 @@ export default function SessionView({ minimal }) {
                                   )}
                                 </Stack>
                               </Typography>
-                              <LockIcon
+                              {/* <LockIcon
                                 sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
-                              />
+                              /> */}
                             </Box>
                           </Card>
                         </Link>
@@ -447,7 +456,7 @@ export default function SessionView({ minimal }) {
                               display="flex"
                               flexDirection="column"
                             >
-                              {`${(pageContent - 1) * 10 + key + 2}. ${item?.title}`}
+                              {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
                               <Stack direction="row" spacing={0} my="12px">
                                 {((item?.pdf_url && item?.pdf_url?.length > 0) ||
                                   (item?.training_pdf_url &&
@@ -471,8 +480,14 @@ export default function SessionView({ minimal }) {
               )}
             </Scrollbar>
             {contents?.total > 10 && (
-              <Stack>
+              <Stack direction="row" justifyContent="center">
                 <Pagination
+                  count={totalClassCount}
+                  page={pageContent}
+                  onChange={handleChange}
+                  color="standard"
+                />
+                {/* <Pagination
                   onChange={(e, value) => setPageContent(value)}
                   count={totalClassCount}
                   defaultValue={pageContent}
@@ -482,7 +497,7 @@ export default function SessionView({ minimal }) {
                       justifyContent: 'center',
                     },
                   }}
-                />
+                /> */}
               </Stack>
             )}
           </Grid>

@@ -113,7 +113,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       //   schoolCourseData?._id
                       // }`}
                       to={paths?.dashboard?.session_view(item?._id)}
-                      state={{ schoolCourseId: schoolCourseData?._id }}
+                      state={{ schoolCourseId: schoolCourseData?._id, page }}
                       variant="outlined"
                       size="medium"
                       sx={{

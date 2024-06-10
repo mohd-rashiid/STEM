@@ -15,7 +15,7 @@ export const createResource = createAsyncThunk(
         const cred = {
           page: 1,
           search: '',
-          limit: 10,
+          limit: 18,
           category: response?.category,
           dispatch,
         };
@@ -88,7 +88,7 @@ export const updateResourceDetails = createAsyncThunk(
         const cred = {
           page: 1,
           search: '',
-          limit: 10,
+          limit: 18,
           category: response?.category,
           dispatch,
         };
@@ -117,7 +117,7 @@ export const deleteResource = createAsyncThunk(
         const cred = {
           page: 1,
           search: '',
-          limit: 10,
+          limit: 18,
           category: response?.category,
           dispatch,
         };

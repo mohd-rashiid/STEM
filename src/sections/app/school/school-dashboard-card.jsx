@@ -123,13 +123,9 @@ export default function SchoolDashboardCard({ post }) {
                       post?.school?.current_subscription?.end_date
                     )}`}
                   </Typography>
-                ) : post?.school?.current_subscription?.payment_status === 'unPaid' ? (
-                  <Typography variant="subtitle2" pt={1}>
-                    Not Subscribed
-                  </Typography>
                 ) : (
                   <Typography variant="subtitle2" color="red" pt={1}>
-                    Expired !
+                     Not Subscribed
                   </Typography>
                 )
               }
