@@ -11,7 +11,7 @@ import MenuItem from '@mui/material/MenuItem';
 // import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
 import LaunchIcon from '@mui/icons-material/Launch';
-import ListItemText from '@mui/material/ListItemText';
+// import ListItemText from '@mui/material/ListItemText';
 import DownloadIcon from '@mui/icons-material/Download';
 import AttachmentIcon from '@mui/icons-material/Attachment';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
@@ -23,6 +23,7 @@ import { UseDownloadImage } from 'src/hooks/use-download-image';
 
 // import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
@@ -42,7 +43,7 @@ export default function ResourceItem({
 
   const confirm = useBoolean();
 
-  const details = useBoolean();
+  // const details = useBoolean();
 
   const { role } = useGetRoles();
 
@@ -177,24 +178,25 @@ export default function ResourceItem({
 
   const renderText = (
     <>
-      <ListItemText
+    <TextMaxLine variant='subtitle1' line={2}>{folder.title}</TextMaxLine>
+      {/* <ListItemText
         onClick={details.onTrue}
         primary={folder.title}
-        //   secondary={
-        //     <>
-        //       <Box
-        //         component="span"
-        //         sx={{
-        //           mx: 0.75,
-        //           width: 2,
-        //           height: 2,
-        //           borderRadius: '50%',
-        //           bgcolor: 'currentColor',
-        //         }}
-        //       />
-        //       {folder.description}
-        //     </>
-        //   }
+          secondary={
+            <>
+              <Box
+                component="span"
+                sx={{
+                  mx: 0.75,
+                  width: 2,
+                  height: 2,
+                  borderRadius: '50%',
+                  bgcolor: 'currentColor',
+                }}
+              />
+              {folder.description}
+            </>
+          }
         primaryTypographyProps={{
           noWrap: true,
           typography: 'subtitle1',
@@ -207,7 +209,7 @@ export default function ResourceItem({
           color: 'text.disabled',
           display: 'inline-flex',
         }}
-      />
+      /> */}
       {/* {folder?.is_external_url && (
         <Stack direction="row" justifyContent="end" width="100%">
           <Label variant="filled" color="warning">

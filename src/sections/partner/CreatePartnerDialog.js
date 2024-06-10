@@ -212,15 +212,17 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
   ];
   // district
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValueDistrict,
-      limit: 10,
-      dispatch,
-      stateId: selectedState,
-    };
-    dispatch(getAllDistrict(credentials));
-  }, [dispatch, searchValueDistrict, selectedState]);
+    if (!UAE_COUNTRY_ID) {
+      const credentials = {
+        page: 1,
+        search: searchValueDistrict,
+        limit: 10,
+        dispatch,
+        stateId: selectedState,
+      };
+      dispatch(getAllDistrict(credentials));
+    }
+  }, [UAE_COUNTRY_ID, dispatch, searchValueDistrict, selectedState]);
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrict(newValue?.value || '');
@@ -285,7 +287,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
         search: partnerSearchText,
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
-        type: '',
+        type,
         partner_type: selectedPartnerType?.value,
         country: selectedCountry?.value,
       };
@@ -298,6 +300,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
     selectedCountry?.value,
     selectedPartnerType?.value,
     userType,
+    type,
   ]);
 
   return (

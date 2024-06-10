@@ -460,7 +460,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
               display="flex"
               alignItems="center"
               sx={{ ml: -2 }}
-            ><Typography color="red" pr={0.5}>*</Typography>represent required field</Typography>
+            ><Typography color="red" pr={0.5}>*</Typography>Required field</Typography>
           </Stack>
           <Grid>
             <LoadingButton
