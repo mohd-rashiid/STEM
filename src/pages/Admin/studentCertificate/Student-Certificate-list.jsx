@@ -1,5 +1,8 @@
-// import { useTheme } from '@emotion/react';
+import moment from 'moment';
+import { map } from 'lodash';
 import PropTypes from 'prop-types';
+import { CSVLink } from 'react-csv';
+import { useDropzone } from 'react-dropzone';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -7,20 +10,23 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+// import { Typography } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
+import { getExcelDetails } from 'src/server/api/excelDownload';
+import { bulkUploadCertificate, getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -30,19 +36,19 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
-  // emptyRows,
   TableNoData,
-  // TableEmptyRows,
   TableHeadCustom,
   TableSelectedAction,
   TablePaginationCustom,
 } from 'src/components/table';
 
+import CertificateCrud from 'src/sections/studentCertificate/certificateCrud';
+import StudentCertificateDialog from 'src/sections/studentCertificate/StudentCertificateDialog';
 import StudentCertificateTableRow from 'src/sections/studentCertificate/student-certificate-table-row';
-// import CreateExamDialog from 'src/sections/exam/examCreate';
 import StudentCertificateTableToolbar from 'src/sections/studentCertificate/student-certificate-table-toolbar';
 import StudentCertificateFiltersResult from 'src/sections/studentCertificate/student-certificate-filters-result';
-
+// eslint-disable-next-line import/no-extraneous-dependencies
+const xlsx = require('xlsx');
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -50,63 +56,45 @@ import StudentCertificateFiltersResult from 'src/sections/studentCertificate/stu
 export default function StudentCertificateList({ studentId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
   const [selectedStudent, setSelectedStudent] = useState('');
-  const [selectedStudentExam, setSelectedStudentExam] = useState('');
-  // const { role } = useGetRoles();
-  const { loading, studentCertificates } = useSelector((state) => ({
+  const [selectedExam, setSelectedExam] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
+  const { loading, studentCertificates, ExcelData } = useSelector((state) => ({
     loading: state.lmsExamCertificate.loading,
     studentCertificates: state.lmsExamCertificate.certificates,
+    ExcelData: state.excel.ExcelData,
   }));
-  console.log(studentCertificates);
-  // const [saleStatus, setSaleStatus] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([]);
-
-  // console.log(saleStatus);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   saleStatus,
-  //   selectedServices,
-  // };
-
+  const [openCreateCertificateDialog, setOpenCreateCertificateDialog] = useState(false);
+  const [certificateData, setCertificateData] = useState({});
+  const [openCertificateDialog, setOpenCertificateDialog] = useState(false);
+  const [certificateUrl, setCertificateUrl] = useState('');
+  const [uploadedExcelDataAsJson, setUploadedExcelDataAsJson] = useState();
   const [searchText, setSearchText] = useState();
-  // const [sortDate, setSortDate] = useState({
-  //   from: '',
-  //   to: '',
-  // });
-  // const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = studentCertificates?.total;
-  console.log(tableData);
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Issued Date' },
     { id: 'certificate_number', label: 'Certificate Number' },
-    { id: 'download', label: 'Download' },
-    { id: 'student', label: 'Student' },
+    { id: 'title', label: 'Title' },
+    { id: 'name', label: 'Name' },
+    { id: 'phone', label: 'Phone' },
     { id: 'email', label: 'email' },
     { id: 'exam', label: 'Exam' },
+    { id: 'course', label: 'Course' },
+    { id: 'download', label: 'Download' },
   ];
-  // if (studentId) {
-  //   TABLE_HEAD.push({ id: 'download', label: 'download' });
-  // }
-  // if (!studentId) {
-  //   TABLE_HEAD.push(
-  //     { id: 'student', label: 'Student' },
-  //     { id: 'email', label: 'email' },
-  //     { id: 'exam', label: 'Exam' }
-  //   );
-  // }
+
+  if (!studentId) {
+    TABLE_HEAD.push({ id: '', label: '' })
+  }
 
   const identifier = 'admin-studentCertificate';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -116,7 +104,8 @@ export default function StudentCertificateList({ studentId }) {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage || 5,
       student: studentId || selectedStudent?.value,
-      student_exam: selectedStudentExam?.value || '',
+      exam: selectedExam?.value || '',
+      course: selectedCourse?.value || '',
       dispatch,
     };
     dispatch(getAllLmsExamCertificate(credentials));
@@ -125,10 +114,11 @@ export default function StudentCertificateList({ studentId }) {
     searchText,
     table.page,
     table.rowsPerPage,
-    selectedStudentExam?.value,
+    selectedExam?.value,
     selectedStudent,
     storedRowsPerPage,
     studentId,
+    selectedCourse?.value,
   ]);
 
   useEffect(() => {
@@ -143,34 +133,6 @@ export default function StudentCertificateList({ studentId }) {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  // const TABS = [
-  //   {
-  //     value: 'school',
-  //     label: 'School',
-  //     color: 'info',
-  //     count: studentCertificates?.response?.count?.totalSchoolCount,
-  //   },
-  //   {
-  //     value: 'course',
-  //     label: 'Course',
-  //     color: 'success',
-  //     count: courseList?.response?.count?.totalCourseCount,
-  //   },
-  //   // {
-  //   //   value: 'product',
-  //   //   label: 'Product',
-  //   //   color: 'info',
-  //   //   count: courseList?.response?.count?.totalProductCount,
-  //   // },
-
-  //   {
-  //     value: 'other',
-  //     label: 'Other',
-  //     color: 'error',
-  //     count: courseList?.response?.count?.totalOtherCount,
-  //   },
-  // ];
-
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);
@@ -183,12 +145,10 @@ export default function StudentCertificateList({ studentId }) {
 
   const handleDeleteRows = () => {};
 
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
+  const handleEditRow = (item) => {
+    setOpenCreateCertificateDialog(true);
+    setCertificateData(item);
+  };
 
   const handleViewRow = useCallback(
     (id) => {
@@ -196,12 +156,7 @@ export default function StudentCertificateList({ studentId }) {
     },
     [router]
   );
-  // const handleEditClick = (row) => {
-  //   if (row) {
-  //     setOpenExamId(row);
-  //   }
-  //   setOpenCreateExamDialog(true);
-  // };
+
   const handleFilters = (Type) => {
     switch (Type) {
       case 'Status':
@@ -211,7 +166,7 @@ export default function StudentCertificateList({ studentId }) {
         setSelectedStudent();
         break;
       case 'Student Exam':
-        setSelectedStudentExam();
+        setSelectedExam();
         break;
 
       case 'Search':
@@ -219,7 +174,7 @@ export default function StudentCertificateList({ studentId }) {
         break;
       case 'Reset':
         setSelectedStudent();
-        setSelectedStudentExam();
+        setSelectedExam();
         setSearchText();
         break;
 
@@ -228,16 +183,108 @@ export default function StudentCertificateList({ studentId }) {
     }
   };
 
+  useEffect(() => {
+    const credentials = {
+      module_type: 'student_certificate',
+      search: searchText,
+      student: studentId || selectedStudent?.value,
+      student_exam: selectedExam?.value || '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedStudent?.value, selectedExam?.value, studentId]);
+
+  const headers = [
+    { label: 'sl', key: 'sl' },
+    { label: 'Issued Date', key: 'issued_date' },
+    { label: 'Certificate Number', key: 'certificate_number' },
+    { label: 'Title', key: 'title' },
+    { label: 'Name', key: 'name' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Email', key: 'email' },
+    { label: 'Exam', key: 'exam' },
+    { label: 'Course', key: 'course' },
+    { label: 'Student', key: 'student' },
+  ];
+
+  const excelDownloadData = map(ExcelData?.studentCertificates, (item, key) => ({
+    ...item,
+    sl: key,
+    issued_date: moment(item.createdAt).format('DD-MM-YYYY'),
+    certificate_number: item?.certificate_number,
+    title: item?.title,
+    name: item?.name,
+    phone: item?.phone,
+    email: item?.email,
+    exam: item?.exam?.title,
+    course: item?.course?.title,
+    student: item?.student?.name,
+  }));
+
+  const readUploadFile = (files) => {
+    if (files && files.length > 0) {
+      const file = files[0];
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const data = event.target.result;
+        const workbook = xlsx.read(data, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const json = xlsx.utils.sheet_to_json(worksheet);
+        setUploadedExcelDataAsJson(json);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+  };
+
+  useEffect(() => {
+    if (uploadedExcelDataAsJson?.length > 0) {
+      const modifiedData = uploadedExcelDataAsJson?.map((item) => ({
+        title: item?.Title,
+        name: item?.Name,
+        phone: item?.Phone,
+        email: item?.Email,
+      }));
+      const credentials = {
+        state: {
+          studentCertificateData: modifiedData,
+        },
+        dispatch,
+      };
+      dispatch(bulkUploadCertificate(credentials));
+    }
+  }, [dispatch, uploadedExcelDataAsJson]);
+
+  const { getRootProps, getInputProps } = useDropzone({
+    // accept: '.pdf', // Change the file extension based on your requirement
+    multiple: false,
+    onDrop: readUploadFile,
+  });
+
+  const handleDownloadPDF = (data) => {
+    if (data) {
+      setOpenCertificateDialog(true);
+      setCertificateUrl(data);
+    }
+  };
+
   return (
     <>
-      {/* {openCreateExamDialog && (
-        <CreateExamDialog
-          isUpdate={openExamId}
-          setOpenExamId={setOpenExamId}
-          setOpen={setOpenCreateExamDialog}
-          open={openCreateExamDialog}
+      {openCreateCertificateDialog && (
+        <CertificateCrud
+          isUpdate={certificateData}
+          setCertificateData={setCertificateData}
+          setOpen={setOpenCreateCertificateDialog}
+          open={openCreateCertificateDialog}
         />
-      )} */}
+      )}
+      {openCertificateDialog && (
+        <StudentCertificateDialog
+          open={openCertificateDialog}
+          setOpen={setOpenCertificateDialog}
+          certificateData={certificateUrl}
+        />
+      )}
       <MetaHelmet title="Student Certificate" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
@@ -252,71 +299,96 @@ export default function StudentCertificateList({ studentId }) {
               name: 'Certificates',
             },
           ]}
-          // action={
-          //   <Button
-          //     onClick={() => setOpenCreateExamDialog(true)}
-          //     variant="contained"
-          //     startIcon={<Iconify icon="mingcute:add-line" />}
-          //   >
-          //     New Exam
-          //   </Button>
-          // }
+          action={
+            <>
+              {!studentId && (
+                <Stack spacing={2} flexDirection="row" alignItems="center">
+                  <div {...getRootProps()}>
+                    <input {...getInputProps()} />
+                    <Button variant="contained" color="success">
+                      <CloudUploadIcon sx={{ marginRight: '5px' }} />
+                      Upload File
+                      {/* <CircularProgress size={14} sx={{ mx: 1 }} /> */}
+                    </Button>
+                  </div>
+                  {ExcelData &&
+                    ExcelData?.studentCertificates &&
+                    ExcelData?.studentCertificates?.length > 0 && (
+                      <Button
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
+
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                        }}
+                      >
+                        <CSVLink
+                          data={excelDownloadData}
+                          headers={headers}
+                          filename="Student-certificate-List.csv"
+                          style={{
+                            textDecoration: 'none',
+                            color: 'white',
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        >
+                          <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                          {ExcelData?.studentCertificates.length})
+                        </CSVLink>
+                      </Button>
+                    )}
+                  <Button
+                    onClick={() => setOpenCreateCertificateDialog(true)}
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:add-line" />}
+                  >
+                    Create Certificate
+                  </Button>
+                </Stack>
+              )}
+            </>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={<Label color={tab.color}>{tab.count}</Label>}
-              />
-            ))}
-          </Tabs> */}
+          {/* <Typography p={3}>Total : {allExcelData?.length}</Typography> */}
           <StudentCertificateTableToolbar
-            // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             setSelectedStudent={setSelectedStudent}
-            setSelectedStudentExam={setSelectedStudentExam}
+            setSelectedExam={setSelectedExam}
+            setSelectedCourse={setSelectedCourse}
             studentId={studentId}
             isSearchAvailable
           />
-          {!table?.dense &&
-            (selectedStudent?.label || selectedStudentExam?.label || searchText) && (
-              <StudentCertificateFiltersResult
-                filters={[
-                  {
-                    title: 'Student',
-                    value: selectedStudent?.label,
-                  },
+          {!table?.dense && (selectedStudent?.label || selectedExam?.label || searchText) && (
+            <StudentCertificateFiltersResult
+              filters={[
+                {
+                  title: 'Student',
+                  value: selectedStudent?.label,
+                },
 
-                  {
-                    title: 'Student Exam',
-                    value: selectedStudentExam?.label,
-                  },
-                  {
-                    title: 'Search',
-                    value: searchText,
-                  },
-                ]}
-                onFilters={handleFilters}
-                onResetFilters={handleFilters}
-                results={tableData?.length}
-                sx={{ p: 2.5, pt: 0 }}
-              />
-            )}
+                {
+                  title: 'Student Exam',
+                  value: selectedExam?.label,
+                },
+                {
+                  title: 'Search',
+                  value: searchText,
+                },
+              ]}
+              onFilters={handleFilters}
+              onResetFilters={handleFilters}
+              results={tableData?.length}
+              sx={{ p: 2.5, pt: 0 }}
+            />
+          )}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -366,19 +438,11 @@ export default function StudentCertificateList({ studentId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
                 />
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <StudentCertificateTableRow
-                      // setOpenCreateExamDialog={setOpenCreateExamDialog}
-                      // setOpenExamId={setOpenExamId}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
@@ -388,18 +452,15 @@ export default function StudentCertificateList({ studentId }) {
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
                       onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
+                      onEditRow={() => handleEditRow(row)}
                       onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
                       studentId={studentId}
+                      handleDownloadPDF={() => handleDownloadPDF(row)}
                     />
                   ))}
                 </TableBody>
-                {/* <TableEmptyRows
-                  height={denseHeight}
-                  emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />  */}
 
                 <TableNoData notFound={notFound} />
               </Table>

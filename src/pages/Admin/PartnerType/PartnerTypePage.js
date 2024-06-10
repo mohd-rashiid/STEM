@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
+  Box,
   Card,
   Table,
   Stack,
@@ -15,14 +16,17 @@ import {
   TableRow,
   TableBody,
   TableCell,
+  TextField,
   Typography,
   IconButton,
+  Autocomplete,
   TableContainer,
   // TablePagination,
   CircularProgress,
 } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getAllCountry } from 'src/server/api/country';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType';
 
@@ -43,7 +47,7 @@ const TABLE_HEAD = [
   { _id: 'created_on', label: 'Date', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
 
-  { _id: 'head_partner_type', label: 'Head Partner', alignRight: false },
+  { _id: 'head_partner_type', label: 'Head Partner Type', alignRight: false },
   { _id: 'country', label: 'Country', alignRight: false },
   // { _id: 'description', label: 'Description', alignRight: false },
   { _id: 'priority', label: 'Priority', alignRight: false },
@@ -55,10 +59,11 @@ const TABLE_HEAD = [
 export default function PartnerType() {
   const dispatch = useDispatch();
 
-  const { loading, partnerTypesList, ExcelData } = useSelector((state) => ({
+  const { loading, partnerTypesList, ExcelData, countryList } = useSelector((state) => ({
     loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
+    countryList: state.country.country,
   }));
 
   const [openPartnerTypeId, setOpenPartnerTypeId] = useState({});
@@ -68,6 +73,9 @@ export default function PartnerType() {
 
   const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
   const [sortBy, setSortBy] = useState('');
+
+  const [selectedCountry, setSelectedCountry] = useState('');
+  const [countrySearchText, setCountrySearchText] = useState('');
 
   const [selectedPartnerTypeIds, setSelectedPartnerTypeIds] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -82,11 +90,11 @@ export default function PartnerType() {
       page: page + 1,
       limit: storedRowsPerPage || limit,
       search: searchText,
-
+      country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedCountry?.value]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -174,6 +182,33 @@ export default function PartnerType() {
     priority: item?.priority,
     description: item.description,
   }));
+
+  const handleAutocompleteChangeCountry = (newValue) => {
+    setSelectedCountry(newValue || '');
+    setPage(0);
+  };
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleEntersCountry = (textEntered) => {
+    setCountrySearchText(textEntered);
+  };
+  useEffect(() => {
+    const credentials = {
+      page: '',
+      limit: '',
+      search: countrySearchText,
+      dispatch,
+    };
+    dispatch(getAllCountry(credentials));
+  }, [countrySearchText, dispatch]);
+
   return (
     <>
       <MetaHelmet title="Partner Type" />
@@ -238,7 +273,7 @@ export default function PartnerType() {
         </Stack>
       </Stack>
       <Card sx={{ padding: 3 }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+        <Stack direction="row" alignItems="center">
           <ListToolbar
             numSelected={selectedPartnerTypeIds.length}
             filterName={searchText}
@@ -249,6 +284,32 @@ export default function PartnerType() {
               subTitle: `Total ${partnerTypesList?.total} Partner Type`,
             }}
             children=""
+          />
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '30%', mb:4.5 }}
+            options={optionCountry}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Country"
+                onChange={handleEntersCountry}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
           />
         </Stack>
         <TableContainer sx={{ minWidth: 800 }}>

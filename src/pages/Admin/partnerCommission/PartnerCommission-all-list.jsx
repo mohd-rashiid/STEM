@@ -189,7 +189,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -267,13 +267,29 @@ export default function PartneredCommission() {
     type: item.type,
     partner_type: item?.partner_type?.title,
   }));
+
+  const handleClose = () => {
+    setOpenCreatePartnerCommissionDialog(false);
+    setOpenCountryId({});
+    const credentials = {
+      page: table.page + 1,
+      search: searchText || '',
+      type: sort,
+      limit: storedRowsPerPage || table.rowsPerPage,
+      partnerType: selectedPartnerType?.value,
+      country: selectedCountry?.value,
+      dispatch,
+    };
+    dispatch(getAllPartnerCommission(credentials));
+  };
+
   return (
     <>
       <MetaHelmet title="Partner Income" />
       {openCreatePartnerCommissionDialog && (
         <CreatePartnerCommissionDialog
           isUpdate={openCountryId}
-          setOpenCountryId={setOpenCountryId}
+          handleClose={() => handleClose()}
           setOpen={setOpenCreatePartnerCommissionDialog}
           open={openCreatePartnerCommissionDialog}
         />
@@ -362,7 +378,10 @@ export default function PartneredCommission() {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => {setSort(newValue); table.setPage(0)}}
+              onChange={(e, newValue) => {
+                setSort(newValue);
+                table.setPage(0);
+              }}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -452,12 +471,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 {loading && (

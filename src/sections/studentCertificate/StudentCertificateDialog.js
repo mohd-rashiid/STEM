@@ -1,7 +1,8 @@
 import jsPDF from 'jspdf';
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import { toPng } from 'html-to-image';
+// eslint-disable-next-line import/no-extraneous-dependencies
+// import { toPng } from 'html-to-image';
 import { useRef, useState } from 'react';
 
 import { LoadingButton } from '@mui/lab';
@@ -23,6 +24,8 @@ import {
   DialogContent,
 } from '@mui/material';
 
+import { UseDownloadImage } from 'src/hooks/use-download-image';
+
 import backgroundImage from 'src/assets/Dashboard/certificate.png';
 import StudentCertificate from 'src/pages/Common/Certificate/student-certificate-download';
 
@@ -37,9 +40,9 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
   const certificateRef = useRef(null);
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
-  const [certificateType, setCertificateType] = useState('');
+  console.log('certificateData', certificateData);
 
-  const { name, date, certificateNUmber, exam } = certificateData;
+  const [certificateType, setCertificateType] = useState('');
 
   const handleClose = () => {
     setOpen(false);
@@ -49,48 +52,81 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
     setCertificateType(type);
   };
 
-  const handleDownloadImage = () => {
-    toPng(certificateRef.current).then((dataUrl) => {
-      const link = document.createElement('a');
-      link.download = 'certificate.png';
-      link.href = dataUrl;
-      link.click();
-    });
-  };
+  // const imgUrl = 'https://upload.wikimedia.org/wikipedia/commons/7/70/Example.png' //for test only
+  
+  const imgUrl = certificateData?.image?.url;
 
-  const handleDownloadPDF = () => {
-    // eslint-disable-next-line new-cap
-    const doc = new jsPDF();
-    const certificateContent = document.getElementById('certificate-content');
+  const handleDownloadPDF = async () => {
+    try {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous'; // To handle CORS issues
 
-    if (certificateContent) {
-      doc.addImage(backgroundImage, 'PNG', 0, 50, 210, 150); // Add background image
-      doc.setFontSize(12);
-      doc.setTextColor('#030303');
-      doc.text(certificateNUmber, 63, 65, { align: 'left' });
-      doc.setFontSize(28);
-      doc.setTextColor('#030303');
-      doc.text(name, 105, 133, { align: 'center' }); // Add name
-      doc.setFontSize(18);
-      doc.text('in recognition of his/her participation in the', 105, 148, { align: 'center' }); // Add participation text
-      doc.text(exam, 105, 158, { align: 'center' }); // Add test name
-      doc.setFontSize(12);
-      doc.setTextColor('#030303');
-      doc.text(date, 48, 191, { align: 'left' });
-      doc.save(`${exam}certificate.pdf`);
+      img.onload = () => {
+        // eslint-disable-next-line new-cap
+        const pdf = new jsPDF('p', 'pt', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = img.width;
+        const imgHeight = img.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const newWidth = imgWidth * ratio;
+        const newHeight = imgHeight * ratio;
+
+        pdf.addImage(img, 'PNG', 0, 0, newWidth, newHeight);
+        pdf.save('download.pdf');
+      };
+
+      img.src = imgUrl;
+    } catch (error) {
+      console.error('Error generating PDF:', error);
     }
   };
 
+  // const handleDownloadImage = () => {
+  //   toPng(certificateRef.current).then((dataUrl) => {
+  //     const link = document.createElement('a');
+  //     link.download = 'certificate.png';
+  //     link.href = dataUrl;
+  //     link.click();
+  //   });
+  // };
+
+  // const handleDownloadPDF = () => {
+  //   // eslint-disable-next-line new-cap
+  //   const doc = new jsPDF();
+  //   const certificateContent = document.getElementById('certificate-content');
+
+  //   if (certificateContent) {
+  //     doc.addImage(backgroundImage, 'PNG', 0, 50, 210, 150); // Add background image
+  //     doc.setFontSize(12);
+  //     doc.setTextColor('#030303');
+  //     doc.text(certificateNUmber, 63, 65, { align: 'left' });
+  //     doc.setFontSize(28);
+  //     doc.setTextColor('#030303');
+  //     doc.text(name, 105, 133, { align: 'center' }); // Add name
+  //     doc.setFontSize(18);
+  //     doc.text('in recognition of his/her participation in the', 105, 148, { align: 'center' }); // Add participation text
+  //     doc.text(exam, 105, 158, { align: 'center' }); // Add test name
+  //     doc.setFontSize(12);
+  //     doc.setTextColor('#030303');
+  //     doc.text(date, 48, 191, { align: 'left' });
+  //     doc.save(`${exam}certificate.pdf`);
+  //   }
+  // };
+
   const handleDownloadCertificate = () => {
     if (certificateType === 'pdf') {
+      // handleDownloadPDF();
       handleDownloadPDF();
       setOpen(false);
     }
     if (certificateType === 'img') {
-      handleDownloadImage();
-      setTimeout(() => {
-        setOpen(false);
-      }, 5000);
+      UseDownloadImage(imgUrl, certificateData?.title);
+      setOpen(false);
+      // handleDownloadImage();
+      // setTimeout(() => {
+      //   setOpen(false);
+      // }, 5000);
     }
   };
 
@@ -104,7 +140,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
         className="partner-type-modal"
       >
         <DialogTitle id="responsive-dialog-title">
-          {'Student Certificate '}{' '}
+          {'Download Certificate '}{' '}
           <IconButton
             edge="end"
             color="inherit"

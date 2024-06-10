@@ -12,16 +12,7 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 // import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 // import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import {
-  Box,
-  Card,
-  Grid,
-  Stack,
-  Button,
-  Typography,
-  Pagination,
-  paginationClasses,
-} from '@mui/material';
+import { Box, Card, Grid, Stack, Button, Typography, Pagination } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -78,6 +69,10 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
     return date < end;
   };
 
+  const handleChange = (event, value) => {
+    setPage(value);
+  };
+
   return (
     <>
       <Typography fontSize={18} fontWeight={700} pt="32px">
@@ -108,7 +103,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       flexDirection="column"
                       pb={mdUp ? 0 : 1}
                     >
-                      {item?.title}
+                      {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                     </Typography>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1}>
@@ -118,7 +113,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       //   schoolCourseData?._id
                       // }`}
                       to={paths?.dashboard?.session_view(item?._id)}
-                      state={{ schoolCourseId: schoolCourseData?._id }}
+                      state={{ schoolCourseId: schoolCourseData?._id, page }}
                       variant="outlined"
                       size="medium"
                       sx={{
@@ -209,7 +204,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       flexDirection="column"
                       pb={mdUp ? 0 : 1}
                     >
-                      {item?.title}
+                      {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                       {/* <Stack direction="row" spacing={0} mt="12px">
                         {(item?.pdf_url || item?.pdf_url?.length > 0) && (
                           <TextSnippetIcon sx={{ color: '#795192' }} />
@@ -272,17 +267,20 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
         ))}
       </Grid>
       {sessionData?.total > 10 && (
-        <Pagination
-          onChange={(e, value) => setPage(value)}
-          count={total}
-          defaultValue={page}
-          sx={{
-            mt: 8,
-            [`& .${paginationClasses.ul}`]: {
-              justifyContent: 'center',
-            },
-          }}
-        />
+        <Stack direction="row" justifyContent="center" mt={8}>
+          <Pagination count={total} page={page} onChange={handleChange} color="standard" />
+        </Stack>
+        // <Pagination
+        //   onChange={(e, value) => setPage(value)}
+        //   count={total}
+        //   defaultValue={page}
+        //   sx={{
+        //     mt: 8,
+        //     [`& .${paginationClasses.ul}`]: {
+        //       justifyContent: 'center',
+        //     },
+        //   }}
+        // />
       )}
     </>
   );

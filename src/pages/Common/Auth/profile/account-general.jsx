@@ -21,9 +21,9 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const { account, partnerProfile } = useSelector((state) => ({
+  const { account, loading } = useSelector((state) => ({
     account: state.auth.user,
-    partnerProfile: state.partner.profile?.findPartner,
+    // partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
   }));
   const [flagImagePreview, setFlagImagePreview] = useState([]);
@@ -31,7 +31,8 @@ export default function AccountGeneral() {
   const UpdateUserSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phone: Yup.string().required('Phone required')
+    phone: Yup.string()
+      .required('Phone required')
       .min(10, 'Phone must be at least 10 characters')
       .max(10, 'Phone must not exceed 10 characters'),
   });
@@ -82,11 +83,11 @@ export default function AccountGeneral() {
 
   useEffect(() => {
     reset({
-      name: partnerProfile?.name,
-      email: partnerProfile?.email,
-      phone: partnerProfile?.phone,
+      name: account?.name,
+      email: account?.email,
+      phone: account?.phone,
     });
-  }, [reset, partnerProfile]);
+  }, [reset, account]);
 
   useEffect(() => {
     if (account?.image?.length >= 0) {
@@ -132,7 +133,7 @@ export default function AccountGeneral() {
             </Box>
 
             <Stack spacing={3} alignItems="flex-end" sx={{ mt: 3 }}>
-              <LoadingButton type="submit" variant="contained" loading={isSubmitting}>
+              <LoadingButton type="submit" variant="contained" loading={isSubmitting || loading}>
                 Save Changes
               </LoadingButton>
             </Stack>

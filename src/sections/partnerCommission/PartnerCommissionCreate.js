@@ -14,6 +14,7 @@ import {
   Box,
   Stack,
   Dialog,
+  Button,
   // Checkbox,
   TextField,
   Typography,
@@ -39,29 +40,21 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 CreatePartnerCommissionDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenCountryId: PropTypes.func,
+  handleClose: PropTypes.any,
   isUpdate: PropTypes.object,
 };
 
-export default function CreatePartnerCommissionDialog({
-  open,
-  setOpen,
-  isUpdate,
-  setOpenCountryId,
-}) {
+export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate, handleClose }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  // console.log(isUpdate);
-  const handleClose = () => {
-    setOpen(false);
-    setOpenCountryId({});
-  };
   const dispatch = useDispatch();
+
+  console.log('handleClose', handleClose);
   // const { enqueueSnackbar } = useSnackbar();
   const { loading, countryList, partnerTypesList, partnerCommissionList } = useSelector(
     (state) => ({
-      loading: state.country.loading,
+      loading: state.partnerCommission.loading,
       countryList: state.country.country,
       error: state.country.error,
       stateList: state.address.state,
@@ -101,6 +94,7 @@ export default function CreatePartnerCommissionDialog({
     direct_commission: Yup.string(),
     hierarchy_commission: Yup.string(),
     type: Yup.string(),
+    priority: Yup.number(),
   });
 
   const schoolDirectCommision = partnerCommisions?.find((item) => item?.type === 'school');
@@ -118,6 +112,7 @@ export default function CreatePartnerCommissionDialog({
         hierarchy_commission_product: productDirectCommision?.hierarchy_commission || 0,
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
+        priority: isUpdate?.priority || '',
       };
     }
     return {
@@ -130,6 +125,7 @@ export default function CreatePartnerCommissionDialog({
       direct_commission_product: 0,
       hierarchy_commission_product: 0,
       type: '',
+      priority: '',
     };
   }, [
     defaultCountry,
@@ -141,6 +137,7 @@ export default function CreatePartnerCommissionDialog({
     schoolDirectCommision?.direct_commission,
     schoolDirectCommision?.hierarchy_commission,
     isUpdate?._id,
+    isUpdate?.priority,
   ]);
 
   useEffect(() => {
@@ -197,6 +194,7 @@ export default function CreatePartnerCommissionDialog({
         direct_commission: parseInt(data?.direct_commission_school),
         hierarchy_commission: parseInt(data?.hierarchy_commission_school),
         type: 'school',
+        priority: data?.priority,
       });
     }
     if (data?.direct_commission_course || data?.hierarchy_commission_course) {
@@ -207,6 +205,7 @@ export default function CreatePartnerCommissionDialog({
         direct_commission: parseInt(data?.direct_commission_course),
         hierarchy_commission: parseInt(data?.hierarchy_commission_course),
         type: 'course',
+        priority: data?.priority,
       });
     }
     if (data?.direct_commission_product || data?.hierarchy_commission_product) {
@@ -217,6 +216,7 @@ export default function CreatePartnerCommissionDialog({
         direct_commission: parseInt(data?.direct_commission_product),
         hierarchy_commission: parseInt(data?.hierarchy_commission_product),
         type: 'product',
+        priority: data?.priority,
       });
     }
 
@@ -284,10 +284,11 @@ export default function CreatePartnerCommissionDialog({
       page: 1,
       search: searchValuePartnerType,
       limit: 10,
+      country: selectedCountry,
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, searchValuePartnerType]);
+  }, [dispatch, searchValuePartnerType, selectedCountry]);
 
   const handleAutocompleteChangePartnerType = (_, newValue) => {
     setSelectedPartnerType(newValue?.value || '');
@@ -377,6 +378,10 @@ export default function CreatePartnerCommissionDialog({
         )}
       </Stack>
 
+      <Stack direction="row" spacing={1.5}>
+        <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
+      </Stack>
+
       <Typography display="flex" alignItems="center">
         School
       </Typography>
@@ -430,16 +435,21 @@ export default function CreatePartnerCommissionDialog({
       </Stack>
       <Stack
         sx={{ marginBottom: '1rem' }}
+        direction="row"
         alignItems="center"
         justifyContent="flex-end"
-        width="100%"
+        spacing={1}
+        // width="100%"
       >
+        <Button variant="outlined" size="medium" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white', width: 'fit-content', marginLeft: 'auto' }}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form

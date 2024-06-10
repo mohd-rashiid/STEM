@@ -215,6 +215,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   };
 
   const category = watch('category');
+  const urlLink = watch('external_url');
 
   const types = [
     {
@@ -284,6 +285,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
               <TextField
                 {...params}
                 label="Lab Model"
+                required
                 // name="head_partner_type"
                 onChange={handleTextFieldChangeLabModel}
                 inputProps={{
@@ -317,6 +319,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
               <TextField
                 {...params}
                 label="Course"
+                required
                 // name="head_partner_type"
                 onChange={handleTextFieldChangeCourse}
                 inputProps={{
@@ -424,8 +427,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     const credentialsCreate = {
       state: {
         ...data,
-        file_url: (filePreview[0] && filePreview[0]) || {},
+        file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
         is_external_url: isExternalUrl,
+        external_url: (isExternalUrl && data?.external_url) || '',
         lab_model: selectedLabModel?.value || null,
         course: selectedCourse?.value || null,
       },
@@ -439,8 +443,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       const credentialsUpdate = {
         state: {
           ...data,
-          file_url: (filePreview[0] && filePreview[0]) || {},
+          file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
           is_external_url: isExternalUrl,
+          external_url: (isExternalUrl && data?.external_url) || '',
           lab_model: selectedLabModel?.value || null,
           course: selectedCourse?.value || null,
         },
@@ -489,6 +494,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
                     variant="contained"
                     color="primary"
                     loading={isSubmitting || loading}
+                    disabled={filePreview?.length <= 0 && !urlLink}
                     autoFocus
                   >
                     {isUpdate?._id ? 'Update' : 'Create'}

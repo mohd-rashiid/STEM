@@ -70,6 +70,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   const [searchPartnerText, setSearchPartnerText] = useState('');
 
   const [selectedCountry, setSelectedCountry] = useState();
+  const UAE_COUNTRY_ID = selectedCountry?.value === '660f7c95ca0f7e05752a3820';
   const [searchCountryText, setSearchCountryText] = useState('');
 
   const [selectedState, setSelectedState] = useState();
@@ -227,7 +228,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
           pincode: parseInt(formData?.address?.pincode, 10),
           country: selectedCountry?.value,
           state: selectedCountry?.value,
-          district: selectedCountry?.value,
+          district: selectedCountry?.value || null,
         },
         partner: selectedPartner?.value,
         lab_model: selectedLabModel?.value,
@@ -545,35 +546,37 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     />
                   )}
                 />
-                <Autocomplete
-                  id="partner-select-demo"
-                  sx={{ width: '100%' }}
-                  options={optionDistrict}
-                  autoHighlight
-                  getOptionLabel={(option) => option.label}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  renderOption={(props, option) => (
-                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                      {option?.label}
-                    </Box>
-                  )}
-                  value={DefaultValueDistrict}
-                  defaultValue={DefaultValueDistrict}
-                  onChange={(e, values) => setSelectedDistrict(values)}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="District"
-                      required
-                      // name="head_partner_type"
-                      onChange={(e) => setSearchDistrictText(e.target.value)}
-                      inputProps={{
-                        ...params.inputProps,
-                      }}
-                      size="small"
-                    />
-                  )}
-                />
+                {!UAE_COUNTRY_ID && (
+                  <Autocomplete
+                    id="partner-select-demo"
+                    sx={{ width: '100%' }}
+                    options={optionDistrict}
+                    autoHighlight
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    value={DefaultValueDistrict}
+                    defaultValue={DefaultValueDistrict}
+                    onChange={(e, values) => setSelectedDistrict(values)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="District"
+                        required={!UAE_COUNTRY_ID}
+                        // name="head_partner_type"
+                        onChange={(e) => setSearchDistrictText(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                        size="small"
+                      />
+                    )}
+                  />
+                )}
               </Stack>
               {/* <Stack spacing={2} direction="column" width="100%" pl={1}>
                 <Typography variant="subtitle2" sx={{ mb: 0, pb: 0 }}>

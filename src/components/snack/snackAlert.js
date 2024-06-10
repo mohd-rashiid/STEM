@@ -22,15 +22,15 @@ export const SnackbarAlert = () => {
     if (snack.status === true) {
       setTimeout(() => {
         dispatch(hideSnack());
-      }, 3000);
+      }, snack?.duration || 3000);
     }
-  }, [snack.status, dispatch]);
+  }, [snack.status, dispatch, snack?.duration]);
 
   return (
     <Snackbar
       anchorOrigin={snack?.position}
       open={snack?.status}
-      autoHideDuration={3000}
+      autoHideDuration={snack?.duration || 3000}
       onClose={handleClose}
     >
       <Alert onClose={handleClose} severity={snack?.type || 'info'} sx={{ width: '100%' }}>

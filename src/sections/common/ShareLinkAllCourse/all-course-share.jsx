@@ -143,7 +143,7 @@ export default function AllCourseShare({
                   </Grid>
                   <Grid>
                     <CopyToClipboard
-                    text={`${frontEndUrl}${paths.public.course_view(course?._id)}?ref_id=${partnerDetails?.partner_code}`}
+                    text={`${frontEndUrl}${paths.public.course_view(course?._id)}?ref_id=${partnerDetails?.findPartner?.partner_code}`}
                     onCopy={handleCopy}
                   >
                     <Button

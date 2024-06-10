@@ -101,25 +101,19 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Courses
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalCourse}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalCourse}</Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   School
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalSchool}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalSchool}</Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Products
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
-                  {totalProduct}
-                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalProduct}</Typography>
               </Grid>
             </Stack>
           </Stack>
@@ -137,9 +131,7 @@ export default function PartnerCheckInWidgets({
           >
             <Stack sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
-                <Typography sx={{ fontSize: '12px', fontWeight: '600', }}>
-                  Progress
-                </Typography>
+                <Typography sx={{ fontSize: '12px', fontWeight: '600' }}>Progress</Typography>
                 <Typography
                   sx={{
                     mb: 0.5,
@@ -193,7 +185,9 @@ export default function PartnerCheckInWidgets({
                   )}
                 </div>
                 <span style={{ fontWeight: '700' }}>
-                  {percentageIncrement > 0 ? `+${percentageIncrement}` : `${percentageIncrement}`}{' '}
+                  {percentageIncrement > 0
+                    ? `+${percentageIncrement}`
+                    : `${(percentageIncrement !== null && percentageIncrement) || 0}`}{' '}
                   %&nbsp;&nbsp;
                 </span>{' '}
                 than last month

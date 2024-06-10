@@ -53,25 +53,27 @@ export default function CourseSingleView() {
       />
       <Stack>
         <Card sx={{ marginBottom: '1rem', padding: '1rem' }}>
-          <Box display='flex' alignItems="start" justifyContent='space-between'>
-
-            <Typography variant='subtitle1' fontWeight={700}>
+          <Box display="flex" alignItems="start" justifyContent="space-between">
+            <Typography variant="subtitle1" fontWeight={700} width="50%">
               {CourseDetails?.title}
-              <Typography variant='body2' fontWeight={400} py={2} pr={4}>
+              <Typography variant="body2" fontWeight={400} py={2} pr={4}>
                 {CourseDetails?.description}
               </Typography>
             </Typography>
 
-            <Stack sx={{ width: 200 }}>
-              <Typography variant='caption' fontWeight={400} mb={1} pr={4}>
-                class :  {CourseDetails?.class?.title}
-              </Typography>
+            {/* <Stack sx={{ width: 200 }}>
               <Typography variant='caption' fontWeight={400} pr={4}>
                 Lab Model :  {CourseDetails?.lab_model?.title}
               </Typography>
-            </Stack>
+            </Stack> */}
 
             <Box sx={{ p: 2 }}>
+              <Typography variant="subtitle1" display="flex" pb={1}>
+                Lab Model :
+                <Typography variant="subtitle1" fontWeight={400} pl={1}>
+                  {CourseDetails?.lab_model?.title}
+                </Typography>
+              </Typography>
               {CourseDetails?.images &&
                 Array.isArray(CourseDetails.images) &&
                 CourseDetails.images.map((image, index) => (
@@ -79,7 +81,12 @@ export default function CourseSingleView() {
                     key={index}
                     src={image.url}
                     alt={`figure ${index + 1}`}
-                    style={{ objectFit: 'cover', height: '200px', margin: '5px', borderRadius: "10px" }}
+                    style={{
+                      objectFit: 'cover',
+                      height: '200px',
+                      margin: '5px',
+                      borderRadius: '10px',
+                    }}
                   />
                 ))}
             </Box>

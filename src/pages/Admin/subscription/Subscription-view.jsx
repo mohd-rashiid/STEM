@@ -202,6 +202,7 @@ export default function SubscriptionView() {
       dispatch,
       subscriptionId: subscriptionData?._id,
       handleCloseDeleteDialog,
+      subscriptionPage: table.page + 1 
     };
     dispatch(deleteSubscriptionList(credentials));
   };
@@ -260,6 +261,7 @@ export default function SubscriptionView() {
           open={openSubscriptionDialog}
           isUpdate={subscriptionData}
           setSubscriptionData={setSubscriptionData}
+          subscriptionPage= {table.page + 1}
         />
       )}
 
@@ -355,7 +357,7 @@ export default function SubscriptionView() {
 
           <SubscriptionTableToolbar
             filters={sort}
-            // isSearchAvailable
+            isSearchAvailable
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedSchool={setSelectedSchool}

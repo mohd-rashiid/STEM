@@ -189,7 +189,12 @@ export default function PartnerCommissionTableRow({
           View
         </MenuItem> */}
 
-        <MenuItem onClick={() => handleEditClick(row)}>
+        <MenuItem
+          onClick={() => {
+            handleEditClick(row);
+            popover.onClose();
+          }}
+        >
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>

@@ -164,6 +164,16 @@ export function useNavData() {
           title: 'Student Exams', path: paths.dashboard.student_exams, icon: <NoteAltIcon />,
           info: <Label color="warning">{counts?.totalExamCount}</Label>,
         },
+        {
+          title: 'Resources', path: paths.dashboard.resource,
+          info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
+          icon: icon('ic_kanban'),
+        },
+        {
+          title: 'Subscriptions', path: paths.dashboard.subscription,
+          info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
+          icon: icon('ic_lock'),
+        },
       ],
     },
 
@@ -180,16 +190,6 @@ export function useNavData() {
           path: paths.dashboard.certificate_template,
           icon: <RedeemIcon />,
           info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
-        },
-        {
-          title: 'Resources', path: paths.dashboard.resource,
-          info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
-          icon: icon('ic_kanban'),
-        },
-        {
-          title: 'Subscriptions', path: paths.dashboard.subscription,
-          info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
-          icon: icon('ic_lock'),
         },
         {
           title: 'Settings',

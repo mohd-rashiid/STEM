@@ -32,14 +32,16 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { partnersList, labModelList,countryList,stateList,districtList, loading } = useSelector((state) => ({
-    partnersList: state.partner.partner,
-    labModelList: state.labModel.labModel,
-    countryList: state.country.country,
-    stateList: state.address.state,
-    districtList: state.address.district,
-    loading: state.school.loading,
-  }));
+  const { partnersList, labModelList, countryList, stateList, districtList, loading } = useSelector(
+    (state) => ({
+      partnersList: state.partner.partner,
+      labModelList: state.labModel.labModel,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      loading: state.school.loading,
+    })
+  );
 
   const [selectedLabModel, setSelectedLabModel] = useState();
   const [searchLabModelText, setSearchLabModelText] = useState('');
@@ -49,6 +51,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
+  const UAE_COUNTRY_ID = selectedCountry?.value === '660f7c95ca0f7e05752a3820';
 
   const [selectedState, setSelectedState] = useState();
   const [searchStateText, setSearchStateText] = useState('');
@@ -128,7 +131,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
       search: searchStateText,
       limit: 10,
       dispatch,
-      countryId:selectedCountry?.value
+      countryId: selectedCountry?.value,
     };
     dispatch(getAllState(credentials));
   }, [dispatch, searchStateText, selectedCountry]);
@@ -139,7 +142,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
       search: searchDistrictText,
       limit: 10,
       dispatch,
-      stateId:selectedState?.value
+      stateId: selectedState?.value,
     };
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchDistrictText, selectedState]);
@@ -208,7 +211,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
     name: Yup.string().required('Name is required'),
     phone: Yup.number().required('Phone required'),
     email: Yup.string().email(),
-    installation_date:Yup.date(),
+    installation_date: Yup.date(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
@@ -221,27 +224,38 @@ export default function UpdateSchoolProfile({ schoolData }) {
   });
 
   const formattedInstallationDate = schoolData?.installation_date
-  ? moment(schoolData?.installation_date).format('YYYY-MM-DD')
-  : '';
+    ? moment(schoolData?.installation_date).format('YYYY-MM-DD')
+    : '';
 
   const defaultValues = useMemo(
     () => ({
       name: schoolData?.name || '',
-      installation_date:formattedInstallationDate || '',
+      installation_date: formattedInstallationDate || '',
       // email:schoolData?.email || '',
       // phone:schoolData?.phone || '',
       address: {
         address_line1: schoolData?.address?.address_line1,
         address_line2: schoolData?.address?.address_line2,
         pincode: schoolData?.address?.pincode,
-        country:defaultCountry || {},
-        state:defaultState || {},
-        district:defaultDistrict || {},
+        country: defaultCountry || {},
+        state: defaultState || {},
+        district: defaultDistrict || {},
       },
-      lab_model:defaultLabModel || {},
-      partner:defaultPartner || {}
+      lab_model: defaultLabModel || {},
+      partner: defaultPartner || {},
     }),
-    [defaultCountry, defaultDistrict, defaultLabModel, defaultPartner, defaultState, formattedInstallationDate, schoolData?.address?.address_line1, schoolData?.address?.address_line2, schoolData?.address?.pincode, schoolData?.name]
+    [
+      defaultCountry,
+      defaultDistrict,
+      defaultLabModel,
+      defaultPartner,
+      defaultState,
+      formattedInstallationDate,
+      schoolData?.address?.address_line1,
+      schoolData?.address?.address_line2,
+      schoolData?.address?.pincode,
+      schoolData?.name,
+    ]
   );
 
   const methods = useForm({
@@ -267,22 +281,22 @@ export default function UpdateSchoolProfile({ schoolData }) {
     const schoolId = schoolData?._id;
     const modifiedData = {
       ...data,
-      address:{
+      address: {
         ...data.address,
-        pincode:parseInt(data?.address?.pincode, 10),
-        country:selectedCountry?.value,
-        state:selectedState?.value,
-        district:selectedDistrict?.value
+        pincode: parseInt(data?.address?.pincode, 10),
+        country: selectedCountry?.value,
+        state: selectedState?.value,
+        district: selectedDistrict?.value || null,
       },
-      partner:selectedPartner?.value,
-      lab_model:selectedLabModel?.value
+      partner: selectedPartner?.value,
+      lab_model: selectedLabModel?.value,
     };
 
     const credentials = {
       state: modifiedData,
       schoolId,
       dispatch,
-      navigate, 
+      navigate,
     };
     dispatch(updateSchoolDetails(credentials));
   });
@@ -731,7 +745,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
               size="small"
               type="number"
             />
-           <Autocomplete
+            <Autocomplete
               id="partner-select-demo"
               sx={{ width: '100%' }}
               options={optionCountry}
@@ -761,7 +775,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
             />
           </Stack>
           <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-          <Autocomplete
+            <Autocomplete
               id="partner-select-demo"
               sx={{ width: '100%' }}
               options={optionState}
@@ -789,34 +803,36 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 />
               )}
             />
-          <Autocomplete
-              id="partner-select-demo"
-              sx={{ width: '100%' }}
-              options={optionDistrict}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              value={defaultDistrict}
-              defaultValue={defaultDistrict}
-              onChange={(e, values) => setSelectedDistrict(values)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="District"
-                  // name="head_partner_type"
-                  onChange={(e) => setSearchDistrictText(e.target.value)}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                  size="small"
-                />
-              )}
-            />
+            {!UAE_COUNTRY_ID && (
+              <Autocomplete
+                id="partner-select-demo"
+                sx={{ width: '100%' }}
+                options={optionDistrict}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                value={defaultDistrict}
+                defaultValue={defaultDistrict}
+                onChange={(e, values) => setSelectedDistrict(values)}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="District"
+                    // name="head_partner_type"
+                    onChange={(e) => setSearchDistrictText(e.target.value)}
+                    inputProps={{
+                      ...params.inputProps,
+                    }}
+                    size="small"
+                  />
+                )}
+              />
+            )}
           </Stack>
         </Stack>
         {renderActions}

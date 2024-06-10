@@ -17,7 +17,6 @@ export default function TablePaginationCustom({
   ...other
 }) {
   const [rowsPerPage, setRowsPerPage] = useState(5);
-  console.log(identifier);
   useEffect(() => {
     // Check if rows per page count is stored in session storage for this identifier
     const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);

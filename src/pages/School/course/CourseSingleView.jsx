@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, CardMedia, Typography } from '@mui/material';
+import { Box, Paper, Container, CardMedia, Typography, CircularProgress } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
@@ -23,11 +23,14 @@ export default function CourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { schoolCourseDetails, contents, schoolUserProfile } = useSelector((state) => ({
-    schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
-    contents: state.content.contents,
-    schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
-  }));
+  const { schoolCourseDetails, contents, schoolUserProfile, sessionLoading } = useSelector(
+    (state) => ({
+      schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
+      contents: state.content.contents,
+      schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
+      sessionLoading: state.content.loading,
+    })
+  );
 
   const courseData = schoolCourseDetails?.school_class?.class?.course;
 
@@ -95,7 +98,9 @@ export default function CourseSingleView({ minimal }) {
                 {/* {`${completionPercentage === 0}
                   ? 'Not Started'
                   : ${completionPercentage?.toFixed(2)} % Completed`} */}
-                  {completionPercentage === 0 ? 'Not Started !' : `${completionPercentage?.toFixed(2)} % Completed`}
+                {completionPercentage === 0
+                  ? 'Not Started !'
+                  : `${completionPercentage?.toFixed(2)} % Completed`}
               </Label>
               <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                 {contents?.total} Sessions{' '}
@@ -146,14 +151,24 @@ export default function CourseSingleView({ minimal }) {
             </Box>
           </Box>
         )}
-        <SessionsList
-          sessionData={contents}
-          schoolCourseData={schoolCourseDetails}
-          page={pageContent}
-          setPage={setPageContent}
-          total={totalClassCount}
-          schoolProfile={schoolUserProfile}
-        />
+        {sessionLoading ? (
+          <Paper
+            sx={{
+              textAlign: 'center',
+            }}
+          >
+            <CircularProgress color="warning" />
+          </Paper>
+        ) : (
+          <SessionsList
+            sessionData={contents}
+            schoolCourseData={schoolCourseDetails}
+            page={pageContent}
+            setPage={setPageContent}
+            total={totalClassCount}
+            schoolProfile={schoolUserProfile}
+          />
+        )}
       </Container>
     </>
   );

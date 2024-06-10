@@ -51,8 +51,8 @@ export default function SubscriptionTableToolbar({
   // const [examSearchText, setExamSearchText] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
 
-  const state = dateFilter?.state
-  const setState = dateFilter?.setState
+  const state = dateFilter?.state;
+  const setState = dateFilter?.setState;
 
   const handleFilterName = useCallback(
     (event) => {
@@ -153,7 +153,7 @@ export default function SubscriptionTableToolbar({
     },
     {
       value: 'paid',
-      label: 'Piad',
+      label: 'Paid',
       color: 'success',
       count: subscriptionCount?.paidSubscriptionsCount || 0,
     },
@@ -172,14 +172,14 @@ export default function SubscriptionTableToolbar({
   ];
   return (
     <>
-      <Stack spacing={2} m={2} direction="row">
-        {isSearchAvailable && (
+     <Stack spacing={2} m={2} direction="row">
+     {isSearchAvailable && (
           <TextField
             fullWidth
             className="small-select"
             value={filters.name}
             onChange={handleFilterName}
-            placeholder="Search resource"
+            placeholder="Search"
             sx={{ width: '30%' }}
             InputProps={{
               startAdornment: (
@@ -190,7 +190,60 @@ export default function SubscriptionTableToolbar({
             }}
           />
         )}
-         <Tabs
+     <Autocomplete
+          id="partnerType-select-demo"
+          sx={{ width: 300 }}
+          options={optionSchool}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleSchoolAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="School "
+              onChange={handleSchoolTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+        <Autocomplete
+          id="labModel-select-demo"
+          sx={{ width: 300 }}
+          options={optionLabModel}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleAutocompleteChange}
+          className="small-select"
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Lab Model"
+              onChange={handleTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+     </Stack>
+      <Stack spacing={2} m={2} direction="row" justifyContent="space-between">
+      <Tabs
           value={paymentStatus}
           onChange={(e, newValue) => {
             setPaymentStatus(newValue);
@@ -210,58 +263,58 @@ export default function SubscriptionTableToolbar({
             />
           ))}
         </Tabs>
-          <Autocomplete
-            id="partnerType-select-demo"
-            sx={{ width: 300 }}
-            options={optionSchool}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleSchoolAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="School "
-                onChange={handleSchoolTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-          <Autocomplete
-            id="labModel-select-demo"
-            sx={{ width: 300 }}
-            options={optionLabModel}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
-            className="small-select"
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Lab Model"
-                onChange={handleTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-                <Stack flexDirection="row" lg={6}>
+        {/* <Autocomplete
+          id="partnerType-select-demo"
+          sx={{ width: 300 }}
+          options={optionSchool}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleSchoolAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="School "
+              onChange={handleSchoolTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+        <Autocomplete
+          id="labModel-select-demo"
+          sx={{ width: 300 }}
+          options={optionLabModel}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleAutocompleteChange}
+          className="small-select"
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Lab Model"
+              onChange={handleTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        /> */}
+        <Stack flexDirection="row" lg={6}>
           <TextField
             name="date"
             label="From Date"

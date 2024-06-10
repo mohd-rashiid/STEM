@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
@@ -36,10 +36,16 @@ CreatePartnerTypeDialog.propTypes = {
   setOpen: PropTypes.func,
   setOpenPartnerTypeId: PropTypes.func,
   isUpdate: PropTypes.object,
-  identifier:PropTypes.any
+  identifier: PropTypes.any,
 };
 
-export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOpenPartnerTypeId, identifier }) {
+export default function CreatePartnerTypeDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setOpenPartnerTypeId,
+  identifier,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   console.log(isUpdate);
@@ -72,22 +78,33 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
 
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
-  // useEffect(() => {
-  //   const credentials = {
-  //     search: countrySearchText,
-  //     dispatch,
-  //   };
-  //   dispatch(getAllSession(credentials));
-  // }, [countrySearchText, dispatch]);
+
+  const defaultCountry = useMemo(
+    () => ({
+      label: isUpdate?.country?.name || '',
+      value: isUpdate?.country?._id || '',
+    }),
+    [isUpdate]
+  );
+
+  const defaultPartnerType = useMemo(
+    () => ({
+      label: isUpdate?.head_partner_type?.title || '',
+      value: isUpdate?.head_partner_type?._id || '',
+    }),
+    [isUpdate]
+  );
+
   useEffect(() => {
     const credentials = {
       page: 1,
       search: searchPartnerTypeText,
       dispatch,
       limit: sessionStorage.getItem(`rowsPerPage_partnerType`),
+      country: selectedCountry?.value
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, searchPartnerTypeText]);
+  }, [dispatch, searchPartnerTypeText, selectedCountry?.value]);
 
   const optionCountry = [
     ...(countryList?.countries || []).map((results) => ({
@@ -113,47 +130,52 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
     })),
   ];
 
-  const initial = {
-    title: '',
-    country: '',
-    description: '',
-    head_partner_type: '',
-  };
+  const defaultValues = useMemo(() => {
+    if (isUpdate?._id) {
+      return {
+        description: isUpdate?.description || '',
+        country: defaultCountry || {},
+        head_partner_type: defaultPartnerType || {},
+        title: isUpdate?.title || '',
+        priority: isUpdate?.priority || 0,
+        type: isUpdate?.type || '',
+      };
+    }
+    return {
+      country: {},
+      head_partner_type: {},
+      description: '',
+      title: '',
+      priority: 0,
+      type: '',
+    };
+  }, [
+    isUpdate?._id,
+    isUpdate?.description,
+    isUpdate?.title,
+    isUpdate?.priority,
+    isUpdate?.type,
+    defaultCountry,
+    defaultPartnerType,
+  ]);
+
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
   } = useForm({
-    defaultValues: initial,
+    defaultValues,
   });
 
   useEffect(() => {
     if (isUpdate?._id) {
-      reset({
-        country: selectedCountry || isUpdate?.country?.name,
-        description: isUpdate?.description,
-        // head_partner_type: partnerType,
-        title: isUpdate?.title,
-        priority: isUpdate?.priority,
-        // type: '',
-      });
-    } else {
-      reset({
-        country: '',
-        description: '',
-        head_partner_type: '',
-        title: '',
-        priority: '',
-        // status: '',
-        // type: '',
-      });
+      reset(defaultValues);
     }
-  }, [reset, isUpdate, selectedCountry]);
+  }, [reset, isUpdate, selectedCountry, defaultValues]);
 
   const handleClear = () => {
-    reset(initial);
-
+    reset(defaultValues);
     setSelectedCountry('');
     setSelectedPartnerType('');
     // setSelectedPartnerTypeId('');
@@ -161,11 +183,11 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   };
   useEffect(() => {
     setSelectedPartnerType({
-      label: isUpdate?.head_partner_type?.title || 'Select Head partner type...',
+      label: isUpdate?.head_partner_type?.title || '',
       value: isUpdate?.head_partner_type?._id || '',
     });
     setSelectedCountry({
-      label: isUpdate?.country?.name || 'Select Country',
+      label: isUpdate?.country?.name || '',
       value: isUpdate?.country?._id || '',
     });
   }, [isUpdate]);
@@ -173,13 +195,13 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
   useEffect(() => {
     reset({
       description: isUpdate?.description,
-
+      country: defaultCountry || {},
+      head_partner_type: defaultPartnerType || {},
       title: isUpdate?.title,
       priority: isUpdate?.priority,
-      // type: isUpdate?.type,
+      type: isUpdate?.type,
     });
-  }, [isUpdate, reset]);
-  console.log(isUpdate);
+  }, [defaultCountry, defaultPartnerType, isUpdate, reset]);
 
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
@@ -193,7 +215,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       dispatch,
       handleClose,
       handleClear,
-      identifier
+      identifier,
     };
 
     if (isUpdate?._id) {
@@ -216,18 +238,18 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
       dispatch(createPartnerType(credentials));
     }
   };
-  const DefaultValuePartnerType = selectedPartnerType
-    ? { label: selectedPartnerType.label, value: selectedPartnerType.value }
-    : {
-        label: 'select Head partner type...',
-        value: '',
-      };
-  const DefaultValueCountry = selectedCountry
-    ? { label: selectedCountry.label, value: selectedCountry.value }
-    : {
-        label: 'select Country',
-        value: '',
-      };
+  // const DefaultValuePartnerType = selectedPartnerType
+  //   ? { label: selectedPartnerType.label, value: selectedPartnerType.value }
+  //   : {
+  //       label: 'select Head partner type...',
+  //       value: '',
+  //     };
+  // const DefaultValueCountry = selectedCountry
+  //   ? { label: selectedCountry.label, value: selectedCountry.value }
+  //   : {
+  //       label: 'select Country',
+  //       value: '',
+  //     };
   return (
     <div>
       <Dialog
@@ -264,8 +286,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                         {option?.label}
                       </Box>
                     )}
-                    value={DefaultValueCountry}
-                    defaultValue={DefaultValueCountry}
+                    // value={selectedCountry}
+                    defaultValue={defaultCountry}
                     onChange={(e, values) => setSelectedCountry(values)}
                     renderInput={(params) => (
                       <TextField
@@ -277,7 +299,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                         inputProps={{
                           ...params.inputProps,
                         }}
-                        size="small"
+                        size="medium"
                       />
                     )}
                   />
@@ -301,8 +323,8 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                       {option?.label}
                     </Box>
                   )}
-                  value={DefaultValuePartnerType}
-                  defaultValue={DefaultValuePartnerType}
+                  // value={selectedPartnerType}
+                  defaultValue={defaultPartnerType}
                   onChange={(e, values) => setSelectedPartnerType(values)}
                   renderInput={(params) => (
                     <TextField
@@ -314,7 +336,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                       inputProps={{
                         ...params.inputProps,
                       }}
-                      size="small"
+                      size="medium"
                     />
                   )}
                 />
@@ -337,7 +359,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   className="placeholder-sm"
                   error={!!errors?.title}
                   helperText={errors?.title?.message}
-                  size="small"
+                  size="medium"
                   type="text"
                 />
               </Stack>
@@ -357,7 +379,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   className="placeholder-sm"
                   error={!!errors?.priority}
                   helperText={errors?.priority?.message}
-                  size="small"
+                  size="medium"
                   type="number"
                 />
               </Stack>
@@ -377,7 +399,7 @@ export default function CreatePartnerTypeDialog({ open, setOpen, isUpdate, setOp
                   error={!!errors.description}
                   helperText={errors?.description?.message}
                   sx={{ width: '100%', mb: 2 }}
-                  size="small"
+                  size="medium"
                   type="text"
                   multiline // Enable multiline
                   rows={4}

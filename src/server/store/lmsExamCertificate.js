@@ -2,6 +2,8 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
 import {
+  createCertificate,
+  bulkUploadCertificate,
   createLmsExamCertificate,
   deleteLmsExamCertificate,
   getAllLmsExamCertificate,
@@ -83,14 +85,11 @@ export const lmsExamSlice = createSlice({
       state.loading = true;
     },
     [deleteLmsExamCertificate.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state);
-      console.log('JSON State :', jsonState);
-
+      const jsonState = covertToJSON(state)?.certificates;
       const modifiedSchoolList = {
         ...jsonState,
-        certificates: jsonState.certificates?.filter(
-          (certificates) => certificates._id !== action.payload
+        studentCertificates: jsonState.studentCertificates?.filter(
+          (certificate) => certificate._id !== action.payload
         ),
       };
 
@@ -99,6 +98,41 @@ export const lmsExamSlice = createSlice({
       state.error = {};
     },
     [deleteLmsExamCertificate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [createCertificate.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCertificate.fulfilled]: (state, action) => {
+      state.loading = false;
+      const jsonState = covertToJSON(state)?.certificates;
+      const newCertificateList = jsonState?.studentCertificates;
+
+      const modifiedCertificateList = {
+        ...jsonState,
+        studentCertificates: Array.isArray(newCertificateList)
+          ? [action.payload, ...newCertificateList]
+          : [action.payload],
+      };
+      state.certificates = modifiedCertificateList;
+      state.error = {};
+    },
+    [createCertificate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [bulkUploadCertificate.pending]: (state) => {
+      state.loading = true;
+    },
+    [bulkUploadCertificate.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.certificates = action.payload;
+      state.error = {};
+    },
+    [bulkUploadCertificate.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
