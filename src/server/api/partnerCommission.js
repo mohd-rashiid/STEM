@@ -115,6 +115,13 @@ export const deletePartnerCommission = createAsyncThunk(
     try {
       const response = await del(`/partner-commission/admin/${partnerCommissionId}/`);
       if (response) {
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
+          type: 'school',
+          dispatch
+        }
+        dispatch(getAllPartnerCommission(cred))
         dispatch(
           activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
         );

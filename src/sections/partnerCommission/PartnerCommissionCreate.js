@@ -112,7 +112,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         hierarchy_commission_product: productDirectCommision?.hierarchy_commission || 0,
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
-        priority: isUpdate?.priority || '',
+        priority: isUpdate?.priority || 0,
       };
     }
     return {
@@ -125,7 +125,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       direct_commission_product: 0,
       hierarchy_commission_product: 0,
       type: '',
-      priority: '',
+      priority: 0,
     };
   }, [
     defaultCountry,
@@ -194,7 +194,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         direct_commission: parseInt(data?.direct_commission_school),
         hierarchy_commission: parseInt(data?.hierarchy_commission_school),
         type: 'school',
-        priority: data?.priority,
+        priority: data?.priority || 0,
       });
     }
     if (data?.direct_commission_course || data?.hierarchy_commission_course) {
@@ -205,7 +205,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         direct_commission: parseInt(data?.direct_commission_course),
         hierarchy_commission: parseInt(data?.hierarchy_commission_course),
         type: 'course',
-        priority: data?.priority,
+        priority: data?.priority || 0,
       });
     }
     if (data?.direct_commission_product || data?.hierarchy_commission_product) {
@@ -216,7 +216,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         direct_commission: parseInt(data?.direct_commission_product),
         hierarchy_commission: parseInt(data?.hierarchy_commission_product),
         type: 'product',
-        priority: data?.priority,
+        priority: data?.priority || 0,
       });
     }
 
