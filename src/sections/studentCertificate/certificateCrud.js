@@ -75,6 +75,7 @@ export default function CertificateCrud({
     value: '',
   });
   const [searchCourse, setSearchCourse] = useState('');
+  const [typeValue, setTypeValue] = useState('');
 
   const StudentCertificateSchema = Yup.object().shape({
     title: Yup.string(),
@@ -138,14 +139,9 @@ export default function CertificateCrud({
       };
     }
     return {
-      title: '',
-      type: '',
-      student: {},
       name: studentData?.name || '',
       phone: studentData?.phone || '',
       email: studentData?.email || '',
-      exam: {},
-      course: {},
     };
   }, [
     isUpdate?._id,
@@ -193,7 +189,6 @@ export default function CertificateCrud({
 
   const {
     reset,
-    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -206,11 +201,11 @@ export default function CertificateCrud({
     reset(defaultValues);
   }, [defaultValues, reset]);
 
-  const certificateType = watch('type');
-
   const onSubmit = handleSubmit(async (data) => {
+    console.log('data', data);
     const modifiedData = {
       ...data,
+      type: typeValue,
       exam: selectedExam?.value || null,
       course: selectedCourse?.value || null,
       student: selectedStudent?.value || null,
@@ -343,6 +338,7 @@ export default function CertificateCrud({
           size="medium"
           label="Type"
           required
+          onChange={(e) => setTypeValue(e.target.value)}
         >
           {types?.map((type, key) => (
             <MenuItem key={key} value={type.value}>
@@ -351,7 +347,7 @@ export default function CertificateCrud({
           ))}
         </RHFSelect>
       </Stack>
-      {certificateType === 'exam' && (
+      {typeValue === 'exam' && (
         <Stack spacing={1.5}>
           <Autocomplete
             id="exam-select-demo"
@@ -384,7 +380,7 @@ export default function CertificateCrud({
           />
         </Stack>
       )}
-      {certificateType === 'course' && (
+      {typeValue === 'course' && (
         <Stack spacing={1.5}>
           <Autocomplete
             id="course-select-demo"
