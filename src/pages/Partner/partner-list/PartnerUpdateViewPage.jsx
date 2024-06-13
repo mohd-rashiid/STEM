@@ -48,8 +48,17 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const [searchCountryText] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
-  const [selectedStateId, setSelectedStateId] = useState('');
+  const [selectedStateId, setSelectedStateId] = useState({
+    label: '',
+    value: ''
+  });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
+  const [selectedDistrictId, setSelectedDistrictId] = useState({
+    label: '',
+    value: ''
+  });
+
+  console.log('selectedStateId', selectedStateId);
 
   const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
 
@@ -115,8 +124,29 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   useEffect(() => {
     setSelectedCountryId(partnerDetails?.country?._id);
-    setSelectedStateId(partnerDetails?.district?._id);
+    setSelectedStateId({
+      label: partnerDetails?.address?.state?.name || '',
+      value: partnerDetails?.address?.state?._id || ''
+    });
+    setSelectedDistrictId({
+      label: partnerDetails?.address?.district?.name || '',
+      value: partnerDetails?.address?.district?._id || ''
+    });
   }, [partnerDetails]);
+
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedStateId({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
+
+  const handleAutocompleteChangeDistrict= (_, newValue) => {
+    setSelectedDistrictId({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
 
   useEffect(() => {
     const credentials = {
@@ -146,10 +176,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       search: searchValueDistrict,
       limit: 10,
       dispatch,
-      stateId: selectedStateId,
+      stateId: selectedStateId?.value,
     };
     dispatch(getAllDistrict(credentials));
-  }, [dispatch, searchValueDistrict, selectedStateId]);
+  }, [dispatch, searchValueDistrict, selectedStateId?.value]);
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
@@ -174,15 +204,15 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
         address_line1: partnerDetails?.address?.address_line1,
         address_line2: partnerDetails?.address?.address_line2,
         pincode: partnerDetails?.address?.pincode,
-        state: defaultState || {},
-        district: defaultDistrict || {},
+        state: defaultState || null,
+        district: defaultDistrict || null,
       },
       partner_type: partnerDetails?.partner_type !== null ? selectedPartnerType : {},
       // type: partnerDetails?.type === 'country_head' ? 'Partner' : partnerDetails?.type || '',
       type: partnerDetails?.type,
       country: defaultCountry || {},
     }),
-    [partnerDetails, selectedPartnerType, defaultDistrict, defaultCountry, defaultState]
+    [partnerDetails?.name, partnerDetails?.phone, partnerDetails?.qualification, partnerDetails?.address?.address_line1, partnerDetails?.address?.address_line2, partnerDetails?.address?.pincode, partnerDetails?.partner_type, partnerDetails?.type, defaultState, defaultDistrict, selectedPartnerType, defaultCountry]
   );
 
   const methods = useForm({
@@ -210,8 +240,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       ...data,
       address: {
         ...data.address,
-        district: data?.address?.district?.value || null,
-        state: data?.address?.state?.value,
+        district: selectedDistrictId?.value|| null,
+        state: selectedStateId?.value || null,
       },
       phone: data?.phone?.toString(),
       country: data?.country?.value,
@@ -421,10 +451,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 sx={{ width: '100%' }}
                 options={optionState}
                 autoHighlight
-                onChange={(e, v) => setSelectedStateId(v?.value)}
+                onChange={handleAutocompleteChangeState}
                 getOptionLabel={(option) => option.label}
-                defaultValue={defaultState}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
+                value={selectedStateId}
                 renderOption={(props, option) => (
                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                     {option?.label}
@@ -449,9 +479,11 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   sx={{ width: '100%' }}
                   options={optionDistrict}
                   autoHighlight
+                  onChange={handleAutocompleteChangeDistrict}
                   getOptionLabel={(option) => option.label}
-                  defaultValue={defaultDistrict}
+                  // defaultValue={defaultDistrict}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
+                  value={selectedDistrictId}
                   renderOption={(props, option) => (
                     <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                       {option?.label}

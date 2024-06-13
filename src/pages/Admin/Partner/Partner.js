@@ -139,6 +139,20 @@ export default function PartnerPage() {
     selectedPartnerType?.value,
   ]);
 
+  const handleClose = () => {
+    setOpenCreatePartnerDialog(false)
+    const credentials = {
+      page: page + 1,
+      search: searchText,
+      dispatch,
+      limit: storedRowsPerPage || limit,
+      type: saleItemType,
+      partner_type: selectedPartnerType?.value,
+      country: selectedCountry?.value,
+    };
+    dispatch(getAllPartner(credentials));
+  }
+
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
     setPage(0);
@@ -286,6 +300,7 @@ export default function PartnerPage() {
     };
     dispatch(getExcelDetails(credentials));
   }, [dispatch, saleItemType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
+
   const headers = [
     { label: 'sl', key: 'sl' },
 
@@ -317,6 +332,7 @@ export default function PartnerPage() {
           setOpen={setOpenCreatePartnerDialog}
           open={openCreatePartnerDialog}
           identifier={identifier}
+          handleClose={()=> handleClose()}
         />
       )}
 

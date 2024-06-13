@@ -58,7 +58,7 @@ export default function StudentCertificateList({ studentId }) {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 5 });
   const confirm = useBoolean();
 
   const [selectedStudent, setSelectedStudent] = useState('');
@@ -195,7 +195,7 @@ export default function StudentCertificateList({ studentId }) {
   }, [dispatch, searchText, selectedStudent?.value, selectedExam?.value, studentId]);
 
   const headers = [
-    { label: 'sl', key: 'sl' },
+    { label: 'sl No.', key: 'sl' },
     { label: 'Issued Date', key: 'issued_date' },
     { label: 'Certificate Number', key: 'certificate_number' },
     { label: 'Title', key: 'title' },
@@ -210,7 +210,7 @@ export default function StudentCertificateList({ studentId }) {
   const excelDownloadData = map(ExcelData?.studentCertificates, (item, key) => ({
     ...item,
     sl: key,
-    issued_date: moment(item.createdAt).format('DD-MM-YYYY'),
+    issued_date: moment(item?.issued_date).format('DD-MM-YYYY'),
     certificate_number: item?.certificate_number,
     title: item?.title,
     name: item?.name,

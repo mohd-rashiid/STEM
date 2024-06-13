@@ -133,6 +133,21 @@ export default function PartnerPage() {
     partnerProfile,
   ]);
 
+  const handleClose = () => {
+    setOpenCreatePartnerDialog(false);
+    const credentials = {
+      page: page + 1,
+      search: searchText,
+      dispatch,
+      limit: storedRowsPerPage || limit,
+      type: sort,
+      partner_type: selectedPartnerType?.value,
+      country: partnerProfile?.country?._id && partnerProfile?.country?._id,
+      partnerType: partnerProfile?.type,
+    };
+    dispatch(getAllPartner(credentials));
+  };
+
   const handleCloseMenu = () => {
     setOpen(null);
   };
@@ -263,7 +278,11 @@ export default function PartnerPage() {
     <>
       <MetaHelmet title="Partners" />
       {openCreatePartnerDialog && (
-        <CreatePartnerDialog setOpen={setOpenCreatePartnerDialog} open={openCreatePartnerDialog} />
+        <CreatePartnerDialog
+          setOpen={setOpenCreatePartnerDialog}
+          open={openCreatePartnerDialog}
+          handleClose={() => handleClose()}
+        />
       )}
 
       <DeleteConfirmDialog
@@ -278,42 +297,50 @@ export default function PartnerPage() {
         <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
           Partners
         </Typography>
-        <Button
-          onClick={() => setOpenCreatePartnerDialog(true)}
-          variant="contained"
-          startIcon={<Iconify icon="eva:plus-fill" />}
-        >
-          New Partner
-        </Button>
+        {partnerProfile?.type !== 'sub_head' && (
+          <Button
+            onClick={() => setOpenCreatePartnerDialog(true)}
+            variant="contained"
+            startIcon={<Iconify icon="eva:plus-fill" />}
+          >
+            New Partner
+          </Button>
+        )}
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
-          <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
-            ))}
-          </Tabs>
+        <Stack
+          flexDirection="row"
+          justifyContent={partnerProfile?.type !== 'sub_head' ? 'space-between' : 'flex-end'}
+          alignItems="center"
+        >
+          {partnerProfile?.type !== 'sub_head' && (
+            <Tabs
+              value={sort}
+              onChange={(e, newValue) => setSort(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab
+                  key={tab.value}
+                  value={tab.value}
+                  label={tab.label}
+                  iconPosition="end"
+                  icon={
+                    <Label
+                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      color={tab.color}
+                    >
+                      {tab.count}
+                    </Label>
+                  }
+                />
+              ))}
+            </Tabs>
+          )}
           {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
             <Button
               sx={{

@@ -256,7 +256,7 @@ function EnquiryForm() {
                         style={{ width: '200px', height: '80%', objectFit: 'contain' }}
                       />
                     </Stack>
-                    <Typography className="enquiry-box-description">
+                    <Typography className="enquiry-box-description" textAlign="justify">
                       Send our team a quick message with your question, project ideas and we’ll get
                       back to you as soon as possible. We’re pretty responsive and will try to
                       respond in a few hours!
