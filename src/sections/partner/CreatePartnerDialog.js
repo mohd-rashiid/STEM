@@ -44,10 +44,11 @@ CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   identifier: PropTypes.any,
+  handleClose: PropTypes.any
 };
 const steps = ['Partner ', 'Profile ', 'Address '];
 
-export default function CreatePartnerDialog({ open, setOpen, identifier }) {
+export default function CreatePartnerDialog({ open, setOpen, identifier, handleClose }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
@@ -152,10 +153,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier }) {
   });
 
   const { type } = watch();
-
-  const handleClose = () => {
-    setOpen(false);
-  };
 
   const handleClear = () => {
     reset();

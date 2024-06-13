@@ -76,6 +76,7 @@ export default function CertificateCrud({
   });
   const [searchCourse, setSearchCourse] = useState('');
   const [typeValue, setTypeValue] = useState('');
+  const [titleValue, setTitleValue] = useState('');
 
   const StudentCertificateSchema = Yup.object().shape({
     title: Yup.string(),
@@ -173,6 +174,8 @@ export default function CertificateCrud({
       label: isUpdate?.exam?.title || '',
       value: isUpdate?.exam?._id || '',
     });
+    setTypeValue(isUpdate?.type);
+    setTitleValue(isUpdate?.title);
   }, [
     isUpdate?.course?._id,
     isUpdate?.course?.title,
@@ -180,6 +183,8 @@ export default function CertificateCrud({
     isUpdate?.exam?.title,
     isUpdate?.student?._id,
     isUpdate?.student?.name,
+    isUpdate?.type,
+    isUpdate?.title,
   ]);
 
   const methods = useForm({
@@ -202,9 +207,9 @@ export default function CertificateCrud({
   }, [defaultValues, reset]);
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('data', data);
     const modifiedData = {
       ...data,
+      title: titleValue,
       type: typeValue,
       exam: selectedExam?.value || null,
       course: selectedCourse?.value || null,
@@ -414,7 +419,14 @@ export default function CertificateCrud({
         </Stack>
       )}
       <Stack spacing={1.5}>
-        <RHFTextField name="title" label="Title" type="text" placeholder="Title" required />
+        <RHFTextField
+          name="title"
+          label="Title"
+          type="text"
+          placeholder="Title"
+          onChange={(e) => setTitleValue(e.target.value)}
+          required
+        />
       </Stack>
       <Stack spacing={1.5}>
         <Autocomplete

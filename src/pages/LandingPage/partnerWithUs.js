@@ -484,13 +484,13 @@ function PartnerWithUs() {
               Director, Global Sales
             </Typography>
           </Stack>
-          <Typography sx={{ color: '#d9cbcb', fontSize: 16 }} py={1}>
+          <Typography sx={{ color: '#d9cbcb', fontSize: 16, textAlign:'justify' }} py={1}>
             {`Shihab, a Dubai-based Entrepreneur and seasoned Trainer, boasts a stellar 13-year career, globally
               acknowledged as an employability expert. He shaped the UAE's market for seven years, holding 70+
               certifications, including NLP Master Practitioner and Emotional Intelligence Coach, blending business
               acumen with IT and psychology expertise.`}
           </Typography>
-          <Typography sx={{ color: '#d9cbcb' }}>
+          <Typography sx={{ color: '#d9cbcb', textAlign:'justify' }}>
             Founder and Managing Director of Skill Nest Training and Coaching Pvt Ltd, Mohammed
             Shihab seamlessly integrates education and business. Known for dynamic programs, he is a
             certified leader and behavioral trainer who leaves a lasting impact. Embrace Shihab, the
