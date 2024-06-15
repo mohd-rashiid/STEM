@@ -44,7 +44,7 @@ CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   identifier: PropTypes.any,
-  handleClose: PropTypes.any
+  handleClose: PropTypes.any,
 };
 const steps = ['Partner ', 'Profile ', 'Address '];
 
@@ -165,11 +165,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         ...formData,
         head_partner: selectedPartner?.value,
         partner_type: selectedPartnerType?.value,
-        country: selectedCountry?.value || partnerDetails?.country?._id,
+        country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         address: {
           ...formData?.address,
           pincode: parseInt(formData?.address?.pincode, 10),
-
           state: selectedState,
           district: selectedDistrict || null,
         },
@@ -189,11 +188,16 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       search: searchValueState,
       limit: 10,
       dispatch,
-      countryId: selectedCountry?.value || partnerDetails?.country?._id,
+      countryId: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
     };
 
     dispatch(getAllState(credentials));
-  }, [dispatch, partnerDetails?.country?._id, searchValueState, selectedCountry]);
+  }, [
+    dispatch,
+    partnerDetails?.findPartner?.country?._id,
+    searchValueState,
+    selectedCountry,
+  ]);
 
   const handleAutocompleteChangeState = (_, newValue) => {
     setSelectedState(newValue?.value || '');
@@ -285,7 +289,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
         type,
-        partner_type: selectedPartnerType?.value,
+        // partner_type: selectedPartnerType?.value,
         country: selectedCountry?.value,
       };
       dispatch(getAllPartner(credentials));
