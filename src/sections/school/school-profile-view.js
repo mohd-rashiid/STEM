@@ -63,6 +63,8 @@ export default function SchoolProfileView() {
     }
   };
 
+  console.log('handleData', handleData());
+
   useEffect(() => {
     if (role === 'super_admin') {
       const credentials = {
@@ -122,7 +124,8 @@ export default function SchoolProfileView() {
           }}
         >
           <Box sx={{ width: '100%', height: '100%', mt: 1 }}>
-            {handleData()?.is_subscribed ? (
+            {handleData()?.current_subscription &&
+            handleData()?.current_subscription?.payment_status === 'paid' ? (
               <Box display="flex" alignItems="center" justifyContent="flex-start" pl="24px">
                 <VerifiedIcon fontSize="large" sx={{ pr: '8px', color: '#1877F2' }} />
                 <Typography fontSize={14} fontWeight={600} color="#1877F2">
