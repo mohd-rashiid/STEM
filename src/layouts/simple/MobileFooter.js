@@ -1,7 +1,8 @@
-import React from 'react';
 import PropTypes from 'prop-types';
-// eslint-disable-next-line import/no-unresolved
 import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+// eslint-disable-next-line import/no-unresolved
+import { useDispatch, useSelector } from 'react-redux';
 
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -9,7 +10,19 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
 
+import { getSettingsDetails } from 'src/server/api/settings';
+
 function MobileFooter({ company, quick }) {
+  const dispatch = useDispatch();
+  const { settingsDetails } = useSelector((state) => ({
+    settingsDetails: state.settings.settingsDetails?.settings,
+  }));
+  const socialLinks = settingsDetails?.social_links;
+
+  useEffect(() => {
+    dispatch(getSettingsDetails({ dispatch }));
+  }, [dispatch]);
+
   return (
     <div>
       <footer
@@ -127,39 +140,47 @@ function MobileFooter({ company, quick }) {
                 Follow Us! &nbsp;
               </Typography>
               <Box sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}>
-                <a
-                  href="https://twitter.com/STEMXpert"
-                  target="_blank"
-                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                  rel="noreferrer"
-                >
-                  {' '}
-                  <TwitterIcon sx={{ marginRight: 1 }} />
-                </a>
-                <a
-                  href="https://www.facebook.com/StemXpert"
-                  target="_blank"
-                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                  rel="noreferrer"
-                >
-                  <FacebookIcon sx={{ marginRight: 1 }} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/techgeniusinnovations/"
-                  target="_blank"
-                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                  rel="noreferrer"
-                >
-                  <LinkedInIcon sx={{ marginRight: 1 }} />
-                </a>
-                <a
-                  href="https://api.whatsapp.com/send?phone=9400451133"
-                  target="_blank"
-                  style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                  rel="noreferrer"
-                >
-                  <WhatsAppIcon sx={{ marginRight: 1 }} />
-                </a>
+                {socialLinks?.x && (
+                  <a
+                    href={socialLinks?.x}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    {' '}
+                    <TwitterIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.facebook && (
+                  <a
+                    href={socialLinks?.facebook}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <FacebookIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.linkedIn && (
+                  <a
+                    href={socialLinks?.linkedIn}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <LinkedInIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.whatsapp && (
+                  <a
+                    href={`https://api.whatsapp.com/send?phone=${socialLinks?.whatsapp}`}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
               </Box>
             </Grid>
           </Grid>

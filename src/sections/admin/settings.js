@@ -41,7 +41,7 @@ export default function SettingsForm() {
       whatsapp_number: Yup.string(),
     }),
     social_links: Yup.object().shape({
-      whatsapp: Yup.number(),
+      whatsapp: Yup.string(),
       instagram: Yup.string(),
       facebook: Yup.string(),
       linkedIn: Yup.string(),

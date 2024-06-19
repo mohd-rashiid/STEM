@@ -19,9 +19,9 @@ import { useResponsive } from 'src/hooks/use-responsive';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllCountries } from 'src/server/api/country';
-import { updatePartnerDetails } from 'src/server/api/partner';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import { getAllPartner, updatePartnerDetails } from 'src/server/api/partner';
 
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
@@ -34,31 +34,34 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const mdUp = useResponsive('up', 'md');
 
-  const { partnerDetails, partnerTypesList, loading, stateList, districtList } = useSelector(
-    (state) => ({
+  const { partnerDetails, partnerTypesList, loading, stateList, districtList, partnersList } =
+    useSelector((state) => ({
       partnerDetails: state.partner.partnerDetails,
       loading: state.partner.loading,
       partnerTypesList: state.partnerType.partnerType,
       countryList: state.country.country,
       stateList: state.address.state,
       districtList: state.address.district,
-    })
-  );
+      partnersList: state.partner.partner,
+    }));
 
   const [searchCountryText] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
   const [selectedStateId, setSelectedStateId] = useState({
     label: '',
-    value: ''
+    value: '',
   });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
   const [selectedDistrictId, setSelectedDistrictId] = useState({
     label: '',
-    value: ''
+    value: '',
   });
-
-  console.log('selectedStateId', selectedStateId);
+  const [selectedPartner, setSelectedPartner] = useState({
+    label: '',
+    value: '',
+  });
+  const [partnerSearchText, setPartnerSearchText] = useState('');
 
   const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
 
@@ -126,11 +129,15 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     setSelectedCountryId(partnerDetails?.country?._id);
     setSelectedStateId({
       label: partnerDetails?.address?.state?.name || '',
-      value: partnerDetails?.address?.state?._id || ''
+      value: partnerDetails?.address?.state?._id || '',
     });
     setSelectedDistrictId({
       label: partnerDetails?.address?.district?.name || '',
-      value: partnerDetails?.address?.district?._id || ''
+      value: partnerDetails?.address?.district?._id || '',
+    });
+    setSelectedPartner({
+      label: partnerDetails?.head_partner?.name || '',
+      value: partnerDetails?.head_partner?._id || '',
     });
   }, [partnerDetails]);
 
@@ -141,7 +148,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     });
   };
 
-  const handleAutocompleteChangeDistrict= (_, newValue) => {
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrictId({
       value: newValue?.value || '',
       label: newValue?.label || '',
@@ -212,7 +219,20 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       type: partnerDetails?.type,
       country: defaultCountry || {},
     }),
-    [partnerDetails?.name, partnerDetails?.phone, partnerDetails?.qualification, partnerDetails?.address?.address_line1, partnerDetails?.address?.address_line2, partnerDetails?.address?.pincode, partnerDetails?.partner_type, partnerDetails?.type, defaultState, defaultDistrict, selectedPartnerType, defaultCountry]
+    [
+      partnerDetails?.name,
+      partnerDetails?.phone,
+      partnerDetails?.qualification,
+      partnerDetails?.address?.address_line1,
+      partnerDetails?.address?.address_line2,
+      partnerDetails?.address?.pincode,
+      partnerDetails?.partner_type,
+      partnerDetails?.type,
+      defaultState,
+      defaultDistrict,
+      selectedPartnerType,
+      defaultCountry,
+    ]
   );
 
   const methods = useForm({
@@ -240,11 +260,12 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       ...data,
       address: {
         ...data.address,
-        district: selectedDistrictId?.value|| null,
+        district: selectedDistrictId?.value || null,
         state: selectedStateId?.value || null,
       },
       phone: data?.phone?.toString(),
       country: data?.country?.value,
+      head_partner: selectedPartner?.value || null,
       partner_type: (typeValue !== 'affiliate' && selectedPartnerType?.value) || null,
       type:
         role === 'partner' && partnerDetails?.type === 'country_head'
@@ -286,6 +307,43 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     })),
   ];
 
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartner({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const optionPartner = [
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  // const handleEntersPartner = (textEntered) => {
+  //   setPartnerSearchText(textEntered);
+  // };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: partnerSearchText,
+      dispatch,
+      limit: 10,
+      type: typeValue,
+      // partner_type: selectedPartnerType?.value,
+      country: partnerDetails?.country?._id,
+    };
+    dispatch(getAllPartner(credentials));
+  }, [
+    dispatch,
+    partnerSearchText,
+    role,
+    selectedPartnerType.value,
+    typeValue,
+    partnerDetails?.country?._id,
+  ]);
+
   const basicDetails = (
     <>
       {mdUp && (
@@ -304,41 +362,11 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
           {!mdUp && <CardHeader title="Details" />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
-            <Stack spacing={1.5}>
-              <RHFTextField name="name" required label="Name" />
-            </Stack>
             <Stack direction="row" spacing={2}>
+              <RHFTextField name="name" required label="Name" />
               {role === 'partner' && partnerDetails?.type === 'country_head' ? (
                 <TextField disabled name="type" label="Type" defaultValue="Partner" />
               ) : (
-                // <FormControl fullWidth className="custom-select-ui">
-                //   <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
-                //   <Controller
-                //     name="type"
-                //     control={control}
-                //     defaultValue={partnerDetails?.type}
-                //     rules={{ required: 'Type is required' }}
-                //     render={({ field }) => (
-                //       <Select
-                //         {...field}
-                //         label="Type"
-                //         size="medium"
-                //         error={!!errors.type}
-                //         helperText={errors?.type?.message}
-                //         sx={{ width: '100%', mb: 2 }}
-                //         defaultValue={partnerDetails?.type}
-                //         className="custom-select-ui-child"
-                //       >
-                //         <MenuItem value="affiliate">Affiliate</MenuItem>
-                //         <MenuItem value="franchise">Learning Center</MenuItem>
-                //         {role === 'super_admin' && (
-                //           <MenuItem value="country_head">Partner</MenuItem>
-                //         )}
-                //         <MenuItem value="sub_head">Sub Partner</MenuItem>
-                //       </Select>
-                //     )}
-                //   />
-                // </FormControl>
                 <RHFSelect name="type" label="Type">
                   <MenuItem value="affiliate">Affiliate</MenuItem>
                   <MenuItem value="franchise">Learning Center</MenuItem>
@@ -346,6 +374,42 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   <MenuItem value="sub_head">Sub Partner</MenuItem>
                 </RHFSelect>
               )}
+            </Stack>
+            <Stack direction="row" spacing={2}>
+              <Autocomplete
+                id="partner-select-demo"
+                sx={{ width: '100%' }}
+                options={optionPartner}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option?.label}
+                  </Box>
+                )}
+                value={selectedPartner}
+                onChange={handlePartnerAutocompleteChange}
+                // defaultValue={
+                //   selectedPartnerType?.value
+                //     ? selectedPartnerType
+                //     : {
+                //         label: 'select partner type...',
+                //         value: '',
+                //       }
+                // }
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Head Partner"
+                    name="head_partner"
+                    onChange={(e) => setPartnerSearchText(e.target.value)}
+                    inputProps={{
+                      ...params.inputProps,
+                    }}
+                  />
+                )}
+              />
               {typeValue && typeValue !== 'affiliate' && (
                 <Autocomplete
                   id="partner-select-demo"

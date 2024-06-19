@@ -40,9 +40,8 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
   const certificateRef = useRef(null);
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
-  console.log('certificateData', certificateData);
-
   const [certificateType, setCertificateType] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleClose = () => {
     setOpen(false);
@@ -63,7 +62,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
 
       img.onload = () => {
         // eslint-disable-next-line new-cap
-        const pdf = new jsPDF('p', 'pt', 'a4');
+        const pdf = new jsPDF('l', 'pt', 'a4');
         const pdfWidth = pdf.internal.pageSize.getWidth();
         const pdfHeight = pdf.internal.pageSize.getHeight();
         const imgWidth = img.width;
@@ -73,7 +72,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
         const newHeight = imgHeight * ratio;
 
         pdf.addImage(img, 'PNG', 0, 0, newWidth, newHeight);
-        pdf.save('download.pdf');
+        pdf.save(`${certificateData?.title}.pdf`);
       };
 
       img.src = imgUrl;
@@ -115,18 +114,21 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
   // };
 
   const handleDownloadCertificate = () => {
+    setLoading(true);
     if (certificateType === 'pdf') {
       // handleDownloadPDF();
       handleDownloadPDF();
-      setOpen(false);
+      setTimeout(() => {
+        setLoading(false);
+        setOpen(false);
+      }, 5000);
     }
     if (certificateType === 'img') {
       UseDownloadImage(imgUrl, certificateData?.title);
-      setOpen(false);
-      // handleDownloadImage();
-      // setTimeout(() => {
-      //   setOpen(false);
-      // }, 5000);
+      setTimeout(() => {
+        setLoading(false);
+        setOpen(false);
+      }, 2500);
     }
   };
 
@@ -207,6 +209,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
           <Stack direction="row" justifyContent="end" mb={3}>
             <LoadingButton
               disabled={!certificateType}
+              loading={loading}
               variant="contained"
               color="success"
               startIcon={<DownloadIcon />}
