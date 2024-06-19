@@ -277,9 +277,9 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     })),
   ];
 
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
+  // const handleEntersPartner = (textEntered) => {
+  //   setPartnerSearchText(textEntered);
+  // };
 
   useEffect(() => {
     if (userType === 'country_head' || role === 'super_admin') {
@@ -481,7 +481,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                             <TextField
                               {...params}
                               label="Head Partner"
-                              onChange={handleEntersPartner}
+                              onChange={(e)=> setPartnerSearchText(e.target.value)}
                               size="medium"
                               inputProps={{
                                 ...params.inputProps,

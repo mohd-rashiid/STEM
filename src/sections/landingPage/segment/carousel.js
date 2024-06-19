@@ -78,11 +78,11 @@ export default function MiniImageCarousel({ instagramData }) {
     { img: `/assets/imagesWeb/Home/youtube.png`, link: 'https://www.youtube.com/crinnolabs' },
     { img: `/assets/imagesWeb/Home/fb.png`, link: 'https://www.facebook.com/StemXpert' },
     { img: `/assets/imagesWeb/Home/instagram.png`, link: 'https://www.instagram.com/stem_xpert' },
-    { img: `/assets/imagesWeb/Home/whatsapp.png`, link: 'https://api.whatsapp.com/send?phone=9400451133' },
+    { img: `/assets/imagesWeb/Home/whatsapp.png`, link: 'https://api.whatsapp.com/send?phone=+91 9400451133' },
   ];
 
-  console.log(instagramData);
-  const onlyPhotos = instagramData.filter((item) => item.media_type === 'IMAGE');
+  // console.log('instagramData', instagramData);
+  const onlyPhotos = instagramData?.filter((item) => item.media_type === 'IMAGE');
 
   return (
     <div>
