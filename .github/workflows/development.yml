@@ -29,10 +29,10 @@ jobs:
       - name: Deploy to Server
         uses: easingthemes/ssh-deploy@main
         env:
-            SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY_DEV }}
+            SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
             ARGS: "-rltgoDzvO --delete"
             SOURCE: "/build"
-            REMOTE_HOST: ${{ secrets.SERVER_IP_DEV }}
+            REMOTE_HOST: ${{ secrets.SERVER_IP }}
             REMOTE_USER: ${{ secrets.SERVER_USER }}
             TARGET: "/var/www/dashboard/"
             EXCLUDE: "/dist/, /node_modules/"
