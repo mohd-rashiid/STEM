@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
+// import { paths } from 'src/routes/paths';
 
 import { _invoices } from 'src/_mock';
 
@@ -25,11 +25,11 @@ export default function InvoiceDetailsView({ id }) {
         links={[
           {
             name: 'Dashboard',
-            href: paths.dashboard.root,
+            // href: paths.dashboard.root,
           },
           {
             name: 'Invoice',
-            href: paths.dashboard.invoice.root,
+            // href: paths.dashboard.invoice.root,
           },
           { name: currentInvoice?.invoiceNumber },
         ]}

@@ -50,7 +50,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   const { role } = useGetRoles();
   const dispatch = useDispatch();
 
-  console.log('handleClose', handleClose);
+  // console.log('handleClose', handleClose);
   // const { enqueueSnackbar } = useSnackbar();
   const { loading, countryList, partnerTypesList, partnerCommissionList } = useSelector(
     (state) => ({

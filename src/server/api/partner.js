@@ -42,6 +42,7 @@ export const createPartner = createAsyncThunk(
             dispatch,
             limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
             sort: '',
+            type:''
           })
         );
         return response;

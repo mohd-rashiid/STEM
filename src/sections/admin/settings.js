@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
-import { useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router';
+import { useMemo, useState, useEffect} from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,6 +12,7 @@ import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
 
+import { useKeyPress } from 'src/hooks/useKeyPress';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getSettingsDetails, updateSettingsDetails } from 'src/server/api/settings';
@@ -321,6 +322,14 @@ export default function SettingsForm() {
       </Grid>
     </>
   );
+
+  const [myCombination, setMyCombination] = useState('')
+
+  const onKeyPress = event => {
+    setMyCombination(myCombination + event.key)
+  }
+
+  useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress)
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>

@@ -90,12 +90,19 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
   // partner type
-  const [selectedPartnerType, setSelectedPartnerType] = useState();
+  const [selectedPartnerType, setSelectedPartnerType] = useState({
+    label: '',
+    value: '',
+  });
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   // partner
   const [selectedPartner, setSelectedPartner] = useState();
   const [partnerSearchText, setPartnerSearchText] = useState('');
+
+  const headPartnerType = partnerType?.partnerTypes?.find(
+    (item) => item?._id === selectedPartnerType?.value
+  );
 
   // stepper
   const [activeStep, setActiveStep] = React.useState(0);
@@ -154,6 +161,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   const { type } = watch();
 
+  const typeValue = type === 'affiliate' ? '' : type;
+
   const handleClear = () => {
     reset();
   };
@@ -163,8 +172,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     const credentials = {
       state: {
         ...formData,
-        head_partner: selectedPartner?.value,
-        partner_type: selectedPartnerType?.value,
+        head_partner: selectedPartner?.value || null,
+        partner_type: selectedPartnerType?.value || null,
         country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         address: {
           ...formData?.address,
@@ -192,12 +201,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     };
 
     dispatch(getAllState(credentials));
-  }, [
-    dispatch,
-    partnerDetails?.findPartner?.country?._id,
-    searchValueState,
-    selectedCountry,
-  ]);
+  }, [dispatch, partnerDetails?.findPartner?.country?._id, searchValueState, selectedCountry]);
 
   const handleAutocompleteChangeState = (_, newValue) => {
     setSelectedState(newValue?.value || '');
@@ -248,7 +252,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   ];
 
   const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
+    setSelectedPartnerType({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
   };
 
   const handleTextFieldChange = (event) => {
@@ -288,8 +295,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         search: partnerSearchText,
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
-        type,
-        // partner_type: selectedPartnerType?.value,
+        type: typeValue,
+        partner_type: headPartnerType?.head_partner_type?._id,
         country: selectedCountry?.value,
       };
       dispatch(getAllPartner(credentials));
@@ -299,9 +306,11 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     partnerSearchText,
     role,
     selectedCountry?.value,
-    selectedPartnerType?.value,
+    selectedPartnerType.value,
     userType,
     type,
+    headPartnerType?.head_partner_type?._id,
+    typeValue,
   ]);
 
   return (
@@ -428,38 +437,40 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                     </FormControl>
                   </Stack>
                   {type === 'sub_head' && (
-                    <>
-                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
-                        <Autocomplete
-                          id="partnerType-select-demo"
-                          options={optionPartnerType}
-                          autoHighlight
-                          // className="small-select"
-                          getOptionLabel={(option) => option.label}
-                          onChange={handleAutocompleteChange}
-                          renderOption={(props, option) => (
-                            <Box
-                              component="li"
-                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                              {...props}
-                            >
-                              {option.label}
-                            </Box>
-                          )}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label="Partner Type"
-                              onChange={handleTextFieldChange}
-                              size="medium"
-                              inputProps={{
-                                ...params.inputProps,
-                                autoComplete: 'new-password',
-                              }}
-                            />
-                          )}
-                        />
-                      </Stack>
+                    <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
+                      <Autocomplete
+                        id="partnerType-select-demo"
+                        options={optionPartnerType}
+                        autoHighlight
+                        // className="small-select"
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChange}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="Partner Type"
+                            onChange={handleTextFieldChange}
+                            size="medium"
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password',
+                            }}
+                          />
+                        )}
+                      />
+                    </Stack>
+                  )}
+                  {(type === 'sub_head' || type === 'affiliate') &&
+                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) && (
                       <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                         <Autocomplete
                           id="partner-select-demo"
@@ -481,7 +492,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                             <TextField
                               {...params}
                               label="Head Partner"
-                              onChange={(e)=> setPartnerSearchText(e.target.value)}
+                              onChange={(e) => setPartnerSearchText(e.target.value)}
                               size="medium"
                               inputProps={{
                                 ...params.inputProps,
@@ -491,8 +502,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                           )}
                         />
                       </Stack>
-                    </>
-                  )}
+                    )}
                   {/* <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
                     <TextField
                       name="partner_code"

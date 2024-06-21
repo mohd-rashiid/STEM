@@ -209,7 +209,7 @@ export default function CreatePartnerTypeDialog({
       state: {
         ...formData,
         head_partner_type: selectedPartnerType?.value || null,
-        country: selectedCountry?.value || partnerDetails?.country?._id,
+        country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         priority: parseInt(formData?.priority, 10),
       },
       dispatch,
@@ -224,7 +224,7 @@ export default function CreatePartnerTypeDialog({
           ...isUpdate,
           ...formData,
           head_partner_type: selectedPartnerType?.value || null,
-          country: selectedCountry?.value || partnerDetails?.country?._id,
+          country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
           priority: parseInt(formData?.priority, 10),
         },
         partnerTypeId: isUpdate?._id,

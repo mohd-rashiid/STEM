@@ -66,20 +66,30 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
 
   // partner type
-  const defaultPartnerType = useMemo(
-    () => ({
-      label: partnerDetails?.partner_type?.title,
-      value: partnerDetails?.partner_type?._id,
-    }),
-    [partnerDetails]
-  );
+  // const defaultPartnerType = useMemo(
+  //   () => ({
+  //     label: partnerDetails?.partner_type?.title || '', 
+  //     value: partnerDetails?.partner_type?._id || '',
+  //   }),
+  //   [partnerDetails]
+  // );
 
   const [searchPartnerTypeText, setSearchPartnerTypeText] = useState('');
-  const [selectedPartnerType, setSelectedPartnerType] = useState(defaultPartnerType);
+  const [selectedPartnerType, setSelectedPartnerType] = useState({
+    label: '',
+    value: ''
+  });
+
+  const headPartnerType = partnerTypesList?.partnerTypes?.find(
+    (item) => item?._id === selectedPartnerType?.value
+  );
 
   useEffect(() => {
-    setSelectedPartnerType(defaultPartnerType);
-  }, [defaultPartnerType, partnerDetails]);
+    setSelectedPartnerType({
+      label: partnerDetails?.partner_type?.title || '', 
+      value: partnerDetails?.partner_type?._id || '',
+    });
+  }, [partnerDetails]);
 
   useEffect(() => {
     const credentials = {
@@ -98,6 +108,13 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       value: results?._id,
     })),
   ];
+
+  const handlePartnerTypeAutocompleteChange = (e, newValue) => {
+    setSelectedPartnerType({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
 
   // partner type end
 
@@ -246,7 +263,9 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     formState: { isSubmitting },
   } = methods;
 
-  const typeValue = watch('type');
+  const type = watch('type');
+
+  const typeValue = type === 'affiliate' ? '' : type;
 
   // useEffect(() => {
   //   if (partnerDetails) {
@@ -266,7 +285,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       phone: data?.phone?.toString(),
       country: data?.country?.value,
       head_partner: selectedPartner?.value || null,
-      partner_type: (typeValue !== 'affiliate' && selectedPartnerType?.value) || null,
+      partner_type: (type !== 'affiliate' && selectedPartnerType?.value) || null,
       type:
         role === 'partner' && partnerDetails?.type === 'country_head'
           ? partnerDetails?.type
@@ -331,18 +350,12 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       dispatch,
       limit: 10,
       type: typeValue,
+      partner_type: headPartnerType?.head_partner_type?._id || null,
       // partner_type: selectedPartnerType?.value,
       country: partnerDetails?.country?._id,
     };
     dispatch(getAllPartner(credentials));
-  }, [
-    dispatch,
-    partnerSearchText,
-    role,
-    selectedPartnerType.value,
-    typeValue,
-    partnerDetails?.country?._id,
-  ]);
+  }, [dispatch, partnerSearchText, role, selectedPartnerType.value, type, partnerDetails?.country?._id, headPartnerType?.head_partner_type?._id, typeValue]);
 
   const basicDetails = (
     <>
@@ -376,41 +389,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               )}
             </Stack>
             <Stack direction="row" spacing={2}>
-              <Autocomplete
-                id="partner-select-demo"
-                sx={{ width: '100%' }}
-                options={optionPartner}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                value={selectedPartner}
-                onChange={handlePartnerAutocompleteChange}
-                // defaultValue={
-                //   selectedPartnerType?.value
-                //     ? selectedPartnerType
-                //     : {
-                //         label: 'select partner type...',
-                //         value: '',
-                //       }
-                // }
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Head Partner"
-                    name="head_partner"
-                    onChange={(e) => setPartnerSearchText(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
-                  />
-                )}
-              />
-              {typeValue && typeValue !== 'affiliate' && (
+            {type && type === 'sub_head' && (
                 <Autocomplete
                   id="partner-select-demo"
                   sx={{ width: '100%' }}
@@ -423,21 +402,58 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                       {option?.label}
                     </Box>
                   )}
-                  onChange={(e, values) => setSelectedPartnerType(values)}
-                  defaultValue={
-                    selectedPartnerType?.value
-                      ? selectedPartnerType
-                      : {
-                          label: 'select partner type...',
-                          value: '',
-                        }
-                  }
+                  onChange={handlePartnerTypeAutocompleteChange}
+                  value={selectedPartnerType}
+                  // defaultValue={
+                  //   selectedPartnerType?.value
+                  //     ? selectedPartnerType
+                  //     : {
+                  //         label: 'select partner type...',
+                  //         value: '',
+                  //       }
+                  // }
                   renderInput={(params) => (
                     <TextField
                       {...params}
                       label="Partner Type"
                       name="partner_type"
                       onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              )}
+              {(type === 'affiliate' || type === 'sub_head') && (
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionPartner}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  value={selectedPartner}
+                  onChange={handlePartnerAutocompleteChange}
+                  // defaultValue={
+                  //   selectedPartnerType?.value
+                  //     ? selectedPartnerType
+                  //     : {
+                  //         label: 'select partner type...',
+                  //         value: '',
+                  //       }
+                  // }
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Head Partner"
+                      name="head_partner"
+                      onChange={(e) => setPartnerSearchText(e.target.value)}
                       inputProps={{
                         ...params.inputProps,
                       }}

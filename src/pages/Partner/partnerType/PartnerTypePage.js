@@ -85,7 +85,6 @@ export default function PartnerTypePartnerView() {
       page: page + 1,
       limit: storedRowsPerPage || limit,
       search: searchText,
-
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));

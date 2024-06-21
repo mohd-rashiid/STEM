@@ -9,7 +9,7 @@ import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 // ----------------------------------------------------------------------
 
 export default function InvoiceNewEditStatusDate() {
-  const { control, watch } = useFormContext();
+  const { watch } = useFormContext();
 
   const values = watch();
 

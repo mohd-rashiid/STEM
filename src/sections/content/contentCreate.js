@@ -181,6 +181,27 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     reset({});
   }, [reset]);
 
+  const isUpdateData = !!isUpdate?._id
+  const updateProductWhenFileChange = (newFileId, type, newImageObj) => {
+    if (type === 'remove') {
+      const newFile = pdfPreview?.filter((i) => i?.public_id !== newFileId);
+      console.log('newFile', newFile);
+      if (newFileId) {
+        const credential = {
+          state: {
+            ...isUpdate,
+            is_free: isFree,
+            training_pdf_url: trainingPdfPreview,
+            course: params?.id,
+            pdf_url: newFile?.length > 0 ? newFile : {},
+          },
+          ContentId: isUpdate?._id,
+          dispatch,
+        };
+        dispatch(updateContentDetails(credential));
+      }
+    }
+  }
   // useEffect(() => {
   //   const credentials = {
   //     page: 1,
@@ -262,6 +283,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           imagesPreview={pdfPreview}
           title="Upload Pdf"
           isMultiple
+          onChangeUpdate={updateProductWhenFileChange}
+          isUpdate={isUpdateData}
           // isLogo={true}
           imageSize={4}
         />

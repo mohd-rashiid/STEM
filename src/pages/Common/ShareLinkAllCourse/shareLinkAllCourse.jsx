@@ -55,6 +55,7 @@ export default function ShareLinkAllCourse() {
                   <Button
                     component={Link}
                     to={`${frontEndUrl}${paths.public.school_regstration}?ref_id=${partnerDetails?.findPartner?.partner_code}`}
+                    target='_blank'
                     variant="contained"
                     color="primary"
                     sx={{ fontSize: '14px', paddingX: '10px', color: 'white' }}

@@ -21,31 +21,31 @@ export default function SchoolTableFiltersResult({
   results,
   ...other
 }) {
-  const handleRemoveKeyword = useCallback(() => {
-    onFilters('name', '');
-  }, [onFilters]);
+  // const handleRemoveKeyword = useCallback(() => {
+  //   onFilters('name', '');
+  // }, [onFilters]);
 
-  const handleRemoveService = useCallback(
-    (inputValue) => {
-      const newValue = filters.service.filter((item) => item !== inputValue);
+  // const handleRemoveService = useCallback(
+  //   (inputValue) => {
+  //     const newValue = filters.service.filter((item) => item !== inputValue);
 
-      onFilters('service', newValue);
-    },
-    [filters.service, onFilters]
-  );
+  //     onFilters('service', newValue);
+  //   },
+  //   [filters.service, onFilters]
+  // );
 
   const handleRemoveStatus = useCallback(() => {
     onFilters('status', 'all');
   }, [onFilters]);
 
-  const handleRemoveDate = useCallback(() => {
-    onFilters('startDate', null);
-    onFilters('endDate', null);
-  }, [onFilters]);
+  // const handleRemoveDate = useCallback(() => {
+  //   onFilters('startDate', null);
+  //   onFilters('endDate', null);
+  // }, [onFilters]);
 
   // console.log(filters);
 
-  const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
+  // const shortLabel = shortDateLabel(filters.startDate, filters.endDate);
 
   return (
     <Stack spacing={1.5} {...other}>
@@ -60,6 +60,7 @@ export default function SchoolTableFiltersResult({
         {filters?.map((chip, key) => (
           <>
             {chip.title === 'Status' && chip.value === 'all' ? (
+              // eslint-disable-next-line react/jsx-no-useless-fragment
               <></>
             ) : (
               <>

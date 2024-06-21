@@ -22,6 +22,8 @@ export const PdfUploadCustom = ({
   imagesPreview,
   isMultiple,
   theme,
+  onChangeUpdate,
+  isUpdate
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -117,6 +119,9 @@ export const PdfUploadCustom = ({
         status: false,
         id,
       });
+      if (isUpdate && onChangeUpdate) {
+        onChangeUpdate(id, 'remove');
+      }
     } catch (error) {
       setDeleteLoad({
         status: false,
@@ -253,6 +258,8 @@ PdfUploadCustom.propTypes = {
   setImagesPreview: PropTypes.func,
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
+  onChangeUpdate: PropTypes.any,
+  isUpdate: PropTypes.any
 };
 
 PdfUploadCustom.defaultProps = {
