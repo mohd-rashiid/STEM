@@ -165,19 +165,19 @@ export default function PartneredCommission() {
       color: 'success',
       count: partnerCommissionList?.response?.count?.totalCourseCount,
     },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: partnerCommissionList?.response?.count?.totalProductCount,
-    // },
-
     {
-      value: 'other',
-      label: 'Other',
+      value: 'product',
+      label: 'Product',
       color: 'error',
-      count: partnerCommissionList?.response?.count?.totalOtherCount,
+      count: partnerCommissionList?.response?.count?.totalProductCount,
     },
+
+    // {
+    //   value: 'other',
+    //   label: 'Other',
+    //   color: 'error',
+    //   count: partnerCommissionList?.response?.count?.totalOtherCount,
+    // },
   ];
 
   const handleDeleteRow = useCallback(
@@ -268,6 +268,21 @@ export default function PartneredCommission() {
     partner_type: item?.partner_type?.title,
   }));
 
+  const handleClose = () => {
+    setOpenCreatePartnerCommissionDialog(false)
+    setOpenCountryId({});
+    const credentials = {
+      page: table.page + 1,
+      // search: searchText || '',
+      type: sort,
+      limit: storedRowsPerPage || table.rowsPerPage,
+      partnerType: selectedPartnerType?.value,
+      country: selectedCountry?.value,
+      dispatch,
+    };
+    dispatch(getAllPartnerCommission(credentials));
+  }
+
   return (
     <>
       <MetaHelmet title="Partner Commission" />
@@ -277,6 +292,7 @@ export default function PartneredCommission() {
           setOpenCountryId={setOpenCountryId}
           setOpen={setOpenCreatePartnerCommissionDialog}
           open={openCreatePartnerCommissionDialog}
+          handleClose={() => handleClose()}
         />
       )}
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>

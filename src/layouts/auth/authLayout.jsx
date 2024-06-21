@@ -43,26 +43,32 @@ export default function AuthClassicLayoutModified({ children, image, title, user
       <Stack sx={{ justifyContent: 'flex-start', paddingLeft: '8rem' }}>
         <Typography
           sx={{
-            maxWidth: 360,
+            maxWidth: 400,
             fontWeight: '700',
             textAlign: 'left',
             color: 'white',
             fontSize: '42px',
           }}
         >
-          Hey, Welcome <br /> back!
+          Hey, Welcome back
         </Typography>
-        <Typography variant="body1" sx={{ maxWidth: 400, textAlign: 'justify', color: 'white' }}>
-          {userRole === 'school'
-            ? `Experience Our Lab For Free! Skill-Based Education : Future of
-           EducationDive into a creative space, the launch pad for mastering future
-           technologies like Artificial Intelligence, Robotics, and Coding. Gain complete
-           access to training materials and on-demand videos with an individual school
-           dashboard.`
-            : `Greetings, esteemed Administrator! Your presence is pivotal in navigating the realm of our
+        {userRole === 'school' ? (
+          <Typography variant="body1" sx={{ maxWidth: 400, textAlign: 'justify', color: 'white' }}>
+            <Typography variant="h6" pb={2} pt={1}>
+              Experience Our Lab For Free!
+            </Typography>
+            Skill-Based Education : Future of EducationDive into a creative space, the launch pad
+            for mastering future technologies like Artificial Intelligence, Robotics, and Coding.
+            Gain complete access to training materials and on-demand videos with an individual
+            school dashboard.
+          </Typography>
+        ) : (
+          <Typography variant="body1" sx={{ maxWidth: 400, textAlign: 'justify', color: 'white' }}>
+            {`Greetings, esteemed Administrator! Your presence is pivotal in navigating the realm of our
           system. Please proceed by entering your designated credentials to unlock access to the
           administrative panel.`}
-        </Typography>
+          </Typography>
+        )}
       </Stack>
     </Stack>
   );

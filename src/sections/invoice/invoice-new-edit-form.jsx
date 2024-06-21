@@ -8,8 +8,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import { paths } from 'src/routes/paths';
-import { useRouter } from 'src/routes/hooks';
+// import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -24,7 +23,7 @@ import InvoiceNewEditStatusDate from './invoice-new-edit-status-date';
 // ----------------------------------------------------------------------
 
 export default function InvoiceNewEditForm({ currentInvoice }) {
-  const router = useRouter();
+  // const router = useRouter();
 
   const loadingSave = useBoolean();
 
@@ -106,7 +105,7 @@ export default function InvoiceNewEditForm({ currentInvoice }) {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       loadingSave.onFalse();
-      router.push(paths.dashboard.invoice.root);
+      // router.push(paths.dashboard.invoice.root);
       console.info('DATA', JSON.stringify(data, null, 2));
     } catch (error) {
       console.error(error);
@@ -121,7 +120,7 @@ export default function InvoiceNewEditForm({ currentInvoice }) {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();
       loadingSend.onFalse();
-      router.push(paths.dashboard.invoice.root);
+      // router.push(paths.dashboard.invoice.root);
       console.info('DATA', JSON.stringify(data, null, 2));
     } catch (error) {
       console.error(error);

@@ -1,6 +1,6 @@
 import Container from '@mui/material/Container';
 
-import { paths } from 'src/routes/paths';
+// import { paths } from 'src/routes/paths';
 
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -19,11 +19,11 @@ export default function InvoiceCreateView() {
         links={[
           {
             name: 'Dashboard',
-            href: paths.dashboard.root,
+            // href: paths.dashboard.root,
           },
           {
             name: 'Invoice',
-            href: paths.dashboard.invoice.root,
+            // href: paths.dashboard.invoice.root,
           },
           {
             name: 'New Invoice',
