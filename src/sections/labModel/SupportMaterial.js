@@ -136,7 +136,7 @@ function SupportMaterial({ lab_model }) {
                     setImagesPreview={handleImageUp}
                     imagesPreview={materialPreview}
                     title="Upload Pdf"
-                    isMultiple
+                    // isMultiple
                     imageSize={4}
                   />
                 </Stack>

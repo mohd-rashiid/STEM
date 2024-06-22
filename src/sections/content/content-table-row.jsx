@@ -9,6 +9,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
 import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
 import { Box, Stack, Tooltip, Typography, CircularProgress } from '@mui/material';
@@ -47,7 +48,7 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, pdf_url, video_url, _id, is_free } = row;
+  const { title, description, pdf_url, video_url, training_pdf_url, _id, is_free } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -145,6 +146,24 @@ export default function ContentTableRow({
                       target="_blank"
                       rel="noreferrer"
                       download={pdf_url?.[0]?.url}
+                    >
+                      <PictureAsPdfIcon
+                        sx={{ mr: 1.5, cursor: 'pointer' }}
+                        fontSize="medium"
+                        color="action"
+                      />
+                    </a>
+                  </Tooltip>
+                )}
+              </Box>
+              <Box>
+                {training_pdf_url?.length > 0 && (
+                  <Tooltip title="Training material available, view pdf">
+                    <a
+                      href={training_pdf_url?.[0]?.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      download={training_pdf_url?.[0]?.url}
                     >
                       <TextSnippetRoundedIcon
                         sx={{ mr: 1.5, cursor: 'pointer' }}

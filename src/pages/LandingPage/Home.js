@@ -1,10 +1,13 @@
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import React, { Fragment, useState, useEffect } from 'react';
 
 // @mui
 import { styled } from '@mui/material/styles';
 import { Box, Grid, Stack, Container, Typography } from '@mui/material';
+
+import { getSettingsDetails } from 'src/server/api/settings';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
@@ -24,14 +27,24 @@ const StyledRoot = styled('div')(({ theme }) => ({
 
 export default function HomePage() {
   const { isMobile } = useDevice();
+  const dispatch = useDispatch();
 
   const [instagramData, setInstagramData] = useState([]);
+
+  const { settingsDetails } = useSelector((state) => ({
+    settingsDetails: state.settings.settingsDetails?.settings,
+  }));
+
+  useEffect(() => {
+    dispatch(getSettingsDetails({ dispatch }));
+  }, [dispatch]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const INSTA_ACCESS_TOKEN =
-          'IGQWRQc3NrT250YnFaa29lOHpMV2U4SmZAkM2hCS0V5QXdfaFY3bnpRc1Jtb0dPRVlrWm5KaVJtYVp0UWZAlakxMRzBhRF9DdmhYRlBrd250N25BdUREckFnc2ZADYTU3dnlYX2dUbFZARemtlencwcjA4WlN5OWdTZAU0ZD';
+        // const INSTA_ACCESS_TOKEN =
+        //   'IGQWRQc3NrT250YnFaa29lOHpMV2U4SmZAkM2hCS0V5QXdfaFY3bnpRc1Jtb0dPRVlrWm5KaVJtYVp0UWZAlakxMRzBhRF9DdmhYRlBrd250N25BdUREckFnc2ZADYTU3dnlYX2dUbFZARemtlencwcjA4WlN5OWdTZAU0ZD';
+        const INSTA_ACCESS_TOKEN = settingsDetails?.instagram_token;
         const response = await axios.get(
           `https://graph.instagram.com/v12.0/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&access_token=${INSTA_ACCESS_TOKEN}`
         );
@@ -43,7 +56,7 @@ export default function HomePage() {
     };
 
     fetchData();
-  }, []);
+  }, [settingsDetails?.instagram_token]);
 
   const miniCardsDatas = [
     {

@@ -1,6 +1,7 @@
 import * as Yup from 'yup';
+import { useEffect } from 'react';
+import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
-import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -10,9 +11,13 @@ import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
 
-import { updateUserProfile } from 'src/server/api/auth';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { useSnackbar } from 'src/components/snackbar';
+import { updatePartnerProfile } from 'src/server/api/partner';
+// import { updateUserProfile } from 'src/server/api/auth';
+import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
+
+// import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 // import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
@@ -21,12 +26,13 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const { account, loading } = useSelector((state) => ({
-    account: state.auth.user,
-    // partnerProfile: state.partner.profile?.findPartner,
+  const { role } = useGetRoles();
+  const { loading, schoolUserProfile, partnerProfile } = useSelector((state) => ({
+    // account: state.auth.user,
+    partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
+    schoolUserProfile: state.schoolUser.schoolUserProfile,
   }));
-  const [flagImagePreview, setFlagImagePreview] = useState([]);
 
   const UpdateUserSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
@@ -38,9 +44,9 @@ export default function AccountGeneral() {
   });
 
   const defaultValues = {
-    name: account?.name || '',
-    email: account?.email || '',
-    phone: account?.phone || '',
+    name: schoolUserProfile?.name || partnerProfile?.name || '',
+    email: schoolUserProfile?.email || partnerProfile?.email || '',
+    phone: schoolUserProfile?.phone || partnerProfile?.phone || '',
   };
 
   const methods = useForm({
@@ -59,11 +65,17 @@ export default function AccountGeneral() {
     const credentials = {
       state: {
         ...data,
-        image: flagImagePreview,
+        // image: flagImagePreview,
       },
+      dispatch,
       enqueueSnackbar,
     };
-    dispatch(updateUserProfile(credentials));
+    // dispatch(updateUserProfile(credentials));
+    if (role === 'partner') {
+      dispatch(updatePartnerProfile(credentials));
+    } else {
+      dispatch(updateSchoolUserProfile(credentials));
+    }
   });
 
   // const handleDrop = useCallback(
@@ -83,17 +95,11 @@ export default function AccountGeneral() {
 
   useEffect(() => {
     reset({
-      name: account?.name,
-      email: account?.email,
-      phone: account?.phone,
+      name: schoolUserProfile?.name || partnerProfile?.name,
+      email: schoolUserProfile?.email || partnerProfile?.email,
+      phone: schoolUserProfile?.phone || partnerProfile?.phone,
     });
-  }, [reset, account]);
-
-  useEffect(() => {
-    if (account?.image?.length >= 0) {
-      setFlagImagePreview(account?.image);
-    }
-  }, [account]);
+  }, [reset, schoolUserProfile, partnerProfile]);
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>

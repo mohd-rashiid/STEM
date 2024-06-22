@@ -349,8 +349,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       search: partnerSearchText,
       dispatch,
       limit: 10,
-      type: typeValue,
-      partner_type: headPartnerType?.head_partner_type?._id || null,
+      type: '',
+      partner_type: headPartnerType?.head_partner_type?._id || '',
       // partner_type: selectedPartnerType?.value,
       country: partnerDetails?.country?._id,
     };
@@ -389,7 +389,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               )}
             </Stack>
             <Stack direction="row" spacing={2}>
-            {type && type === 'sub_head' && (
+            {type && (type === 'sub_head' || type === 'country_head') && (
                 <Autocomplete
                   id="partner-select-demo"
                   sx={{ width: '100%' }}

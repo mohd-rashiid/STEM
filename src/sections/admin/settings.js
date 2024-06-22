@@ -52,6 +52,7 @@ export default function SettingsForm() {
     defaultCurrencySymbol: Yup.string(),
     exam_introduction: Yup.string(),
     question_limit: Yup.number(),
+    instagram_token: Yup.string(),
   });
 
   const defaultValues = useMemo(
@@ -72,6 +73,7 @@ export default function SettingsForm() {
       defaultCurrencySymbol: settingsDetails?.defaultCurrencySymbol,
       exam_introduction: settingsDetails?.exam_introduction,
       question_limit: settingsDetails?.question_limit,
+      instagram_token: settingsDetails?.instagram_token,
     }),
     [settingsDetails]
   );
@@ -121,6 +123,26 @@ export default function SettingsForm() {
     };
     dispatch(updateSettingsDetails(credentials));
   });
+
+  const [myCombination, setMyCombination] = useState('')
+
+  const onKeyPress = event => {
+    setMyCombination(myCombination + event.key)
+  }
+
+  useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress)
+
+  useEffect(() => {
+    if (myCombination === 'ControlShiftosperb') {
+      setMyCombination('')
+    }
+  }, [myCombination])
+
+  useEffect(() => {
+    if (myCombination === 'ControlShift') {
+      setMyCombination('')
+    }
+  }, [myCombination])
 
   const contactDetails = (
     <>
@@ -222,6 +244,15 @@ export default function SettingsForm() {
                 label="Twitter"
               />
             </Stack>
+            {myCombination === 'osperb' && (
+            <Stack spacing={1.5}>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="instagram_token"
+                label="Instagram Token"
+              />
+            </Stack>
+            )}
           </Stack>
         </Card>
       </Grid>
@@ -322,14 +353,6 @@ export default function SettingsForm() {
       </Grid>
     </>
   );
-
-  const [myCombination, setMyCombination] = useState('')
-
-  const onKeyPress = event => {
-    setMyCombination(myCombination + event.key)
-  }
-
-  useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress)
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>

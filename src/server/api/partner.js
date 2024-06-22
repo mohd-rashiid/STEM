@@ -176,6 +176,24 @@ export const getPartnerProfile = createAsyncThunk(
     }
   }
 );
+export const updatePartnerProfile = createAsyncThunk(
+  'partner/profile',
+  async ({ state, dispatch, enqueueSnackbar }) => {
+    try {
+      const response = await put(`/partner`, state);
+      if (response) {
+        const cred = {
+          enqueueSnackbar
+        }
+        dispatch(getPartnerProfile(cred))
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'Profile updated successfully' }));
+    } catch (error) {
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    }
+  }
+);
 // PartnerShool all list
 export const getAllPartnerSchool = createAsyncThunk(
   'partner-school/list',

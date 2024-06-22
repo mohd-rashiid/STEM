@@ -8,6 +8,7 @@ import {
   getSchoolUserDetails,
   getSchoolUserProfile,
   updateSchoolUserDetails,
+  updateSchoolUserProfile,
 } from '../api/schoolUser';
 
 export const schoolUserSlice = createSlice({
@@ -141,6 +142,19 @@ export const schoolUserSlice = createSlice({
       state.error = {};
     },
     [getSchoolUserProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [updateSchoolUserProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateSchoolUserProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolUserProfile = action.payload;
+      state.error = {};
+    },
+    [updateSchoolUserProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -67,10 +67,11 @@ export default function EarningListView({ minimal, partnerId }) {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, earningList, ExcelData } = useSelector((state) => ({
+  const { loading, earningList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.earning.loading,
     earningList: state.earning.earning,
     ExcelData: state.excel.ExcelData,
+    partnerProfile: state.partner.profile?.findPartner,
   }));
   console.log(ExcelData);
 
@@ -228,20 +229,30 @@ export default function EarningListView({ minimal, partnerId }) {
   //   }
   // };
   useEffect(() => {
-    const credentials = {
-      module_type: 'earning',
-      sort,
-      date: sortDate,
-      search: '',
-      partner: selectedPartner?.value || partnerId,
-      partner_type: selectedPartnerType?.value,
-      lab_model: '',
-      status: '',
-      type: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate]);
+    if (partnerProfile?.type !== 'affiliate') {
+      const credentials = {
+        module_type: 'earning',
+        sort,
+        date: sortDate,
+        search: '',
+        partner: selectedPartner?.value || partnerId,
+        partner_type: selectedPartnerType?.value,
+        lab_model: '',
+        status: '',
+        type: '',
+        dispatch,
+      };
+      dispatch(getExcelDetails(credentials));
+    }
+  }, [
+    dispatch,
+    partnerId,
+    partnerProfile?.type,
+    selectedPartner?.value,
+    selectedPartnerType?.value,
+    sort,
+    sortDate,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -314,7 +325,7 @@ export default function EarningListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-            {ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
+            {partnerProfile?.type !== 'affiliate' && ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
               <Button
                 sx={{
                   borderRadius: '8px',
@@ -346,8 +357,9 @@ export default function EarningListView({ minimal, partnerId }) {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0
-                } `}
+              label={`Total Amount of ${sort} earnings : ₹ ${
+                earningList?.totalEarningsAmount || 0
+              } `}
             />
           </Stack>
 
@@ -431,12 +443,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

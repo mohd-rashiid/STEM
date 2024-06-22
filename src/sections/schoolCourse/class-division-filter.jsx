@@ -25,7 +25,7 @@ export default function ClassAndDivisionFilter({ filterData }) {
       <Typography fontSize={18} fontWeight={700} pb="24px">
         Select Class & Divisions
       </Typography>
-      <Stack direction="row" spacing={2}>
+      <Stack direction="row" spacing={2} flexWrap="wrap">
         <Chip
           label="All"
           onClick={handleSelectedClass}
@@ -70,7 +70,7 @@ export default function ClassAndDivisionFilter({ filterData }) {
         ))}
       </Stack>
       {selectedClass && (
-        <Stack mt="24px" ml={2}>
+        <Stack mt="24px" direction="row" flexWrap="wrap" ml={2}>
           <RadioGroup
             defaultValue="div1"
             row

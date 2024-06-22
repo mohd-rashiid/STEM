@@ -121,7 +121,7 @@ export default function CourseListView({ minimal, partnerId }) {
       page: 1,
       search: '',
       dispatch,
-      limit: 10,
+      // limit: 10,
     };
     dispatch(getAllSchoolClass(credentials));
   }, [dispatch]);

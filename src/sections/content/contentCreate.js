@@ -46,7 +46,6 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   // const [searchValueCourse, setSearchValueCourse] = useState('');
 
   const [pdfPreview, setPdfPreview] = useState([]);
-  console.log("pdfPreview", pdfPreview);
   const [trainingPdfPreview, setTrainingPdfPreview] = useState([]);
   const [isFree, setIsFree] = useState(true);
 
@@ -182,18 +181,36 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   }, [reset]);
 
   const isUpdateData = !!isUpdate?._id
-  const updateProductWhenFileChange = (newFileId, type, newImageObj) => {
+  const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
     if (type === 'remove') {
       const newFile = pdfPreview?.filter((i) => i?.public_id !== newFileId);
-      console.log('newFile', newFile);
       if (newFileId) {
         const credential = {
           state: {
             ...isUpdate,
             is_free: isFree,
-            training_pdf_url: trainingPdfPreview,
+            training_pdf_url: trainingPdfPreview || [],
             course: params?.id,
-            pdf_url: newFile?.length > 0 ? newFile : {},
+            pdf_url: newFile?.length > 0 ? newFile : [],
+          },
+          ContentId: isUpdate?._id,
+          dispatch,
+        };
+        dispatch(updateContentDetails(credential));
+      }
+    }
+  }
+  const updateContentWhenMaterialChange = (newFileId, type, newImageObj) => {
+    if (type === 'remove') {
+      const newFile = trainingPdfPreview?.filter((i) => i?.public_id !== newFileId);
+      if (newFileId) {
+        const credential = {
+          state: {
+            ...isUpdate,
+            is_free: isFree,
+            training_pdf_url: newFile?.length > 0 ? newFile : [],
+            course: params?.id,
+            pdf_url: pdfPreview || [],
           },
           ContentId: isUpdate?._id,
           dispatch,
@@ -282,8 +299,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           setImagesPreview={setPdfPreview}
           imagesPreview={pdfPreview}
           title="Upload Pdf"
-          isMultiple
-          onChangeUpdate={updateProductWhenFileChange}
+          // isMultiple
+          onChangeUpdate={updateContentWhenFileChange}
           isUpdate={isUpdateData}
           // isLogo={true}
           imageSize={4}
@@ -293,7 +310,9 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           setImagesPreview={setTrainingPdfPreview}
           imagesPreview={trainingPdfPreview}
           title="Upload Training PDF"
-          isMultiple
+          onChangeUpdate={updateContentWhenMaterialChange}
+          isUpdate={isUpdateData}
+          // isMultiple
           // isLogo={true}
           imageSize={4}
           // isUpdate={isUpdateData}

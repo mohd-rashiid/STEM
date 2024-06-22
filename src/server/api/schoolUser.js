@@ -134,3 +134,24 @@ export const getSchoolUserProfile = createAsyncThunk('school-user', async ({ dis
     throw error?.response?.data?.message;
   }
 });
+
+export const updateSchoolUserProfile = createAsyncThunk(
+  'school-user',
+  async ({ state, dispatch }) => {
+    try {
+      const response = await put('/school-user', state);
+      if (response) {
+        const cred = {
+          dispatch,
+        };
+        dispatch(getSchoolUserProfile(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Profile updated successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

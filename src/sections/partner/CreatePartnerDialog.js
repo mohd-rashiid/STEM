@@ -296,7 +296,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
         type: typeValue,
-        partner_type: headPartnerType?.head_partner_type?._id,
+        partner_type: headPartnerType?.head_partner_type?._id || '',
         country: selectedCountry?.value,
       };
       dispatch(getAllPartner(credentials));
@@ -436,7 +436,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                       />
                     </FormControl>
                   </Stack>
-                  {type === 'sub_head' && (
+                  {(type === 'sub_head' || type === 'country_head') && (
                     <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                       <Autocomplete
                         id="partnerType-select-demo"

@@ -60,11 +60,11 @@ export default function PartneredSchools() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const { loading, partnerSchoolList, ExcelData } = useSelector((state) => ({
+  const { loading, partnerSchoolList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.partner.loading,
-    earningList: state.earning.earning,
     partnerSchoolList: state.partner.partnerSchool.response,
     ExcelData: state.excel.ExcelData,
+    partnerProfile: state.partner.profile?.findPartner,
   }));
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
@@ -152,7 +152,7 @@ export default function PartneredSchools() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -204,20 +204,22 @@ export default function PartneredSchools() {
     return false;
   };
   useEffect(() => {
-    const credentials = {
-      module_type: 'school',
-      sort: '',
-      date: sortDate,
-      search: searchText || '',
-      partner: '',
-      partner_type: '',
-      lab_model: selectedLabModel?.value,
-      status: '',
-      type: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedLabModel?.value, sortDate]);
+    if (partnerProfile?.type !== 'affiliate') {
+      const credentials = {
+        module_type: 'school',
+        sort: '',
+        date: sortDate,
+        search: searchText || '',
+        partner: '',
+        partner_type: '',
+        lab_model: selectedLabModel?.value,
+        status: '',
+        type: '',
+        dispatch,
+      };
+      dispatch(getExcelDetails(credentials));
+    }
+  }, [dispatch, partnerProfile?.type, searchText, selectedLabModel?.value, sortDate]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -280,7 +282,7 @@ export default function PartneredSchools() {
 
         <Card>
           <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
-            {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
+            {partnerProfile?.type !== 'affiliate' && ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
               <Button
                 sx={{
                   borderRadius: '8px',
@@ -389,12 +391,12 @@ export default function PartneredSchools() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

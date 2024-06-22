@@ -28,7 +28,7 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
   const defaultValues = {
     title: materialUpdateData?.title,
     description: materialUpdateData?.description,
-    video_url: materialUpdateData?.video_url
+    video_url: materialUpdateData?.video_url,
   };
 
   useEffect(() => {
@@ -72,6 +72,25 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
 
   const handleImageUp = (image) => {
     setPdfUploadPreview(image);
+  };
+
+  const isUpdateData = !!materialUpdateData?._id;
+  const updateMaterialWhenFileChange = (newFileId, type, newImageObj) => {
+    if (type === 'remove') {
+      const newFile = pdfUploadPreview?.filter((i) => i?.public_id !== newFileId);
+      if (newFileId) {
+        const credential = {
+          state: {
+            ...materialUpdateData,
+            lab_model: materialUpdateData?.lab_model?._id,
+            pdf_url: newFile?.length > 0 ? newFile : [],
+          },
+          supportMaterialId: materialUpdateData?._id,
+          dispatch,
+        };
+        dispatch(updateSupportMaterialDetails(credential));
+      }
+    }
   };
 
   return (
@@ -119,7 +138,9 @@ function SupportMaterialEditForm({ isUpdateMaterial, setIsUpdateMaterial }) {
                     setImagesPreview={handleImageUp}
                     imagesPreview={pdfUploadPreview}
                     title="Upload Pdf"
-                    isMultiple
+                    onChangeUpdate={updateMaterialWhenFileChange}
+                    isUpdate={isUpdateData}
+                    // isMultiple
                     imageSize={4}
                   />
                 </Stack>
