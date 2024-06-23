@@ -10,6 +10,7 @@ import {
   getPartnerProfile,
   getAllPartnerSchool,
   updatePartnerDetails,
+  updatePartnerProfile,
   getPartnerSchoolDetails,
 } from '../api/partner';
 
@@ -42,6 +43,19 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getPartnerProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [updatePartnerProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [updatePartnerProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.profile = action.payload;
+      state.error = {};
+    },
+    [updatePartnerProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

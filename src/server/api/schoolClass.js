@@ -39,10 +39,9 @@ export const getAllSchoolClass = createAsyncThunk(
         limit || 10
       }&school=${school || ''}`;
 
-      const URL_DROPDOWN = `/school-class/admin/all?search=${search && search}`;
+      const URL_NO_LIMIT = `/school-class/admin/all?page=${page || 1}&search=${search || ''}&school=${school || ''}&data=full`;
 
-      const response = await get(page ? URL : URL_DROPDOWN);
-      console.log(response);
+      const response = await get(limit ? URL : URL_NO_LIMIT);
       if (response) {
         return response;
       }

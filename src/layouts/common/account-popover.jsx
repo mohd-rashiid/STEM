@@ -123,10 +123,11 @@ export default function AccountPopover({ changeTheme }) {
         }}
       >
         <Avatar
-          src={
-            account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
-          }
-          alt={account?.name}
+          // src={
+          //   account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
+          // }
+          src='default-image-url'
+          alt={partnerProfile?.name || schoolUserProfile?.name}
           sx={{
             width: 36,
             height: 36,
@@ -164,13 +165,13 @@ export default function AccountPopover({ changeTheme }) {
               >
                 {role.replace('_', ' ')}
               </Typography> */}
-              {schoolUserProfile?.school?.partner?._id && (
+              {schoolUserProfile?.partner?._id && (
                 <Typography
                   color={orange[500]}
                   variant="caption"
                   sx={{ textTransform: 'capitalize' }}
                 >
-                  {schoolUserProfile?.school?.partner?.name}
+                  {schoolUserProfile?.partner?.name}
                 </Typography>
               )}
             </>

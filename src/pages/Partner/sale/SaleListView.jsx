@@ -64,10 +64,11 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const confirm = useBoolean();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, saleList, ExcelData } = useSelector((state) => ({
+  const { loading, saleList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.sale,
     ExcelData: state.excel.ExcelData,
+    partnerProfile: state.partner.profile?.findPartner,
   }));
 
   const [saleType, setSaleType] = useState('');
@@ -242,23 +243,26 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   //   }
   // };
   useEffect(() => {
-    const credentials = {
-      module_type: 'sale',
-      sort: '',
-      date: sortDate,
-      search: '',
-      partner: selectedPartner?.value || partnerId,
-      partner_type: selectedPartnerType?.value,
-      lab_model: '',
-      status: sort,
-      type: saleType,
-      country: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
+    if (partnerProfile?.type !== 'affiliate') {
+      const credentials = {
+        module_type: 'sale',
+        sort: '',
+        date: sortDate,
+        search: '',
+        partner: selectedPartner?.value || partnerId,
+        partner_type: selectedPartnerType?.value,
+        lab_model: '',
+        status: sort,
+        type: saleType,
+        country: '',
+        dispatch,
+      };
+      dispatch(getExcelDetails(credentials));
+    }
   }, [
     dispatch,
     partnerId,
+    partnerProfile?.type,
     saleType,
     selectedPartner?.value,
     selectedPartnerType?.value,
@@ -348,7 +352,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-            {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
+            {partnerProfile?.type !== 'affiliate' && ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
               <Button
                 sx={{
                   borderRadius: '8px',
