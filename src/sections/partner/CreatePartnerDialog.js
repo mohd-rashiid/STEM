@@ -161,7 +161,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   const { type } = watch();
 
-  const typeValue = type === 'affiliate' ? '' : type;
+  // const typeValue = type === 'affiliate' ? '' : type;
 
   const handleClear = () => {
     reset();
@@ -295,7 +295,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         search: partnerSearchText,
         dispatch,
         limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
-        type: typeValue,
+        // type: typeValue,
         partner_type: headPartnerType?.head_partner_type?._id || '',
         country: selectedCountry?.value,
       };
@@ -310,7 +310,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     userType,
     type,
     headPartnerType?.head_partner_type?._id,
-    typeValue,
+    // typeValue,
   ]);
 
   return (
