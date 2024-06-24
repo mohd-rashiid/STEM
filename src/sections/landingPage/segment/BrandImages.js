@@ -3,10 +3,11 @@ import React from 'react';
 
 import { Grid, Stack } from '@mui/material';
 
-import { useDevice } from '../hooks/useResponsive';
+import { useResponsive } from 'src/hooks/use-responsive';
 
 function BrandImages() {
-  const isMobile = useDevice()?.isMobile;
+  // const isMobile = useDevice();
+  const isMobile = useResponsive('down', 'sm');
   const imageUrls = [
     {
       url: '/assets/imagesWeb/Home/CRINNOLABS 1.png',
@@ -37,9 +38,8 @@ function BrandImages() {
           spacing={4}
           p={2}
           alignItems="center"
-          justifyContent="center"
-          display="flex"
-          flexWrap={isMobile ? 'nowrap' : 'wrap'}
+          // justifyContent="center"
+          // flexWrap={isMobile ? 'nowrap' : 'wrap'}
         >
           {imageUrls.map((url, index) => (
             // <a href={url?.link} key={index} style={{ textDecoration: 'none' }} target="_blank" rel="noreferrer">

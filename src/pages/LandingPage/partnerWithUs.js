@@ -464,7 +464,7 @@ function PartnerWithUs() {
         sx={{ display: 'flex', justifyContent: 'center' }}
         py={5}
       >
-        <Box px={isMobile && 1}>
+        <Box px={isMobile && 1} width="235px">
           <img
             src="/assets/imagesWeb/franchisee/man.jpeg"
             alt=""
