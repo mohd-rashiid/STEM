@@ -18,6 +18,7 @@ import {
   Alert,
   Dialog,
   Select,
+  Switch,
   Stepper,
   MenuItem,
   TextField,
@@ -100,6 +101,16 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const [selectedPartner, setSelectedPartner] = useState();
   const [partnerSearchText, setPartnerSearchText] = useState('');
 
+  const [isHeadPartner, setIsHeadPartner] = useState('');
+
+  const handleChangeHeadPartner = (e) => {
+    if (e.target.checked === true) {
+      setIsHeadPartner(e.target.value)
+    } else {
+      setIsHeadPartner('')
+    }
+  }
+
   const headPartnerType = partnerType?.partnerTypes?.find(
     (item) => item?._id === selectedPartnerType?.value
   );
@@ -172,8 +183,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     const credentials = {
       state: {
         ...formData,
-        head_partner: selectedPartner?.value || null,
-        partner_type: selectedPartnerType?.value || null,
+        head_partner: selectedPartner?.value || isHeadPartner || null,
+        partner_type: !isHeadPartner ? selectedPartnerType?.value : null || null,
         country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         address: {
           ...formData?.address,
@@ -406,7 +417,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                       />
                     </Stack>
                   )}
-                  <Stack direction="row" sx={{ marginBottom: 1 }}>
+                  <Stack direction="row" sx={{ marginBottom: role === 'partner' ? 0 : 1 }}>
                     <FormControl fullWidth className="custom-select-ui">
                       <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
                       <Controller
@@ -436,7 +447,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                       />
                     </FormControl>
                   </Stack>
-                  {(type === 'sub_head' || type === 'country_head') && (
+                  {role === 'partner' && (
+                  <Stack mb={1} direction="row" alignItems="center">
+                    <Typography variant='subtitle1'>Directly under me</Typography>
+                    <Switch value={partnerDetails?.findPartner?._id} onChange={(e)=> handleChangeHeadPartner(e)} />
+                  </Stack>
+                  )}
+                  {(type === 'sub_head' || type === 'country_head') && !isHeadPartner && (
                     <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                       <Autocomplete
                         id="partnerType-select-demo"
@@ -470,7 +487,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                     </Stack>
                   )}
                   {(type === 'sub_head' || type === 'affiliate') &&
-                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) && (
+                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) && !isHeadPartner && (
                       <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                         <Autocomplete
                           id="partner-select-demo"
