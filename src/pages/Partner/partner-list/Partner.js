@@ -108,7 +108,6 @@ export default function PartnerPage() {
   if (partnerProfile?.type !== 'sub_head') {
     TABLE_HEAD.push({ _id: '', label: 'Action', alignRight: true });
   }
-  console.log(searchText);
 
   useEffect(() => {
     const credentials = {
