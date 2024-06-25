@@ -79,7 +79,7 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
     autoplay: true,
     autoplayspeed: 3000,
     speed: 300,
-    slidesToShow: 1,
+    slidesToShow: screenWidth === 768 ? 2 : 1,
     slidesToScroll: 1,
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
@@ -111,7 +111,7 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
         <Slider {...carouselSettingsMobile}>
           {/* Carousel Slides */}
           {videoCarouselId?.map((item, key) => (
-            <Stack key={key} style={{ border: 'none' }}>
+            <Stack key={key} style={{ border: 'none' }} px="20px">
               {/* Slide 1 */}
               <YouTube
                 videoId={item?.id}
