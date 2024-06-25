@@ -150,6 +150,7 @@
   font-style: normal;
   font-weight: 700 !important;
   line-height: 20px !important;
+  width: 435px !important;
   @media (max-width: 1024px) {
     color: #e1e1e1;
     font-family: 'Mail Sans Roman';
@@ -1765,6 +1766,24 @@ button {
 .arrow {
   .slick-dots {
     display: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .LeftArrow {
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: #fff;
+  }
+  .RighrArrow {
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    color: #fff;
   }
 }
 
