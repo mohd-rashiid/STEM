@@ -3,7 +3,7 @@ import React from 'react';
 import { styled } from '@mui/material/styles';
 import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -393,7 +393,10 @@ export default function CollagePage() {
                     <li>Python Coding</li>
                     <li>Arduino Circuits Programming</li>
                   </ul>
-                  <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '215px' }}>
+                  <ul
+                    className="list-items"
+                    style={{ paddingLeft: isMobile ? '4px' : '35px', width: '215px' }}
+                  >
                     <li> Artificial Intelligence (AI)</li>
                     <li>Robotics Programming</li>
                     <li>Internet of Things (IoT)</li>
@@ -411,11 +414,7 @@ export default function CollagePage() {
                   // }}
                 >
                   <Stack ml={!isMobile && 15}>
-                    <Link
-                      href={`${paths.public.academy_regstration}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <Link href="/contactUs" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         className="px-1"
@@ -437,7 +436,7 @@ export default function CollagePage() {
                     </Link>
                   </Stack>
                   <Stack sx={{ marginLeft: isMobile === true ? 2 : 2 }}>
-                    <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                    <Link href="/contactUs" target="_blank" rel="noreferrer">
                       <Button
                         // variant="contained"
                         className=""
@@ -661,11 +660,7 @@ export default function CollagePage() {
                     sx={{ display: 'flex', alignItems: 'start' }}
                   >
                     <Stack>
-                      <Link
-                        href={`${paths.public.academy_regstration}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <Link href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           variant="contained"
                           className="px-1"
@@ -686,11 +681,7 @@ export default function CollagePage() {
                       </Link>
                     </Stack>
                     <Stack sx={{ marginLeft: isMobile ? 2 : 2 }}>
-                      <Link
-                        href={`${paths.public.academy_landing}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <Link href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           // variant="contained"
                           className=""
@@ -747,7 +738,10 @@ export default function CollagePage() {
                         <li>Arduino Circuits Programming</li>
                         <li>Robotics Programming</li>
                       </ul>
-                      <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '230px' }}>
+                      <ul
+                        className="list-items"
+                        style={{ paddingLeft: isMobile ? '4px' : '35px', width: '230px' }}
+                      >
                         <li>Artificial Intelligence (AI)</li>
                         <li>PCB Fabrication</li>
                         <li>Internet of Things (IoT)</li>
@@ -765,11 +759,7 @@ export default function CollagePage() {
                     sx={{ display: 'flex', alignItems: 'start' }}
                   >
                     <Stack>
-                      <Link
-                        href={`${paths.public.academy_regstration}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <Link href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           variant="contained"
                           className="px-1"
@@ -790,11 +780,7 @@ export default function CollagePage() {
                       </Link>
                     </Stack>
                     <Stack sx={{ marginLeft: isMobile ? 2 : 2 }}>
-                      <Link
-                        href={`${paths.public.academy_landing}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <Link href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           // variant="contained"
                           className=""

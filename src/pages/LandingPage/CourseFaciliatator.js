@@ -1,6 +1,6 @@
 import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -46,10 +46,7 @@ export default function FacilitatorPage() {
                   Facilitator.
                 </Typography>
                 <Stack py={1}>
-                  <Link
-                    style={{ textDecoration: 'none', color: '#fff' }}
-                    href={paths.public.academy_login}
-                  >
+                  <Link style={{ textDecoration: 'none', color: '#fff' }} href="/contactUs">
                     <Button className="login-button-stem" variant="outlined" size="lg">
                       Login
                     </Button>
@@ -108,7 +105,7 @@ export default function FacilitatorPage() {
               <Stack py={1}>
                 <Link
                   style={{ textDecoration: 'none', color: '#fff' }}
-                  href={paths.public.academy_login}
+                  href="/contactUs"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -340,13 +337,13 @@ export default function FacilitatorPage() {
                   ml={!isMobile && '80px'}
                 >
                   <Stack>
-                    <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
+                    <a href="/contactUs" target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="lg"
                         style={{
                           width: isMobile === true ? '100%' : 'auto',
-                          minWidth:  isMobile ? '100px' : '170px',
+                          minWidth: isMobile ? '100px' : '170px',
                           borderRadius: 8,
                           backgroundColor: '#05286C',
                           boxShadow: 'none',
@@ -365,7 +362,7 @@ export default function FacilitatorPage() {
                     alignItems="start"
                     justifyContent="center"
                   >
-                    <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
+                    <a href="/contactUs" target="_blank" rel="noreferrer">
                       <Button
                         // variant="contained"
                         className=""
@@ -579,7 +576,7 @@ export default function FacilitatorPage() {
                     }}
                   >
                     <Stack>
-                      <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
+                      <a href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           variant="contained"
                           size="lg"
@@ -604,7 +601,7 @@ export default function FacilitatorPage() {
                       alignItems="start"
                       justifyContent="center"
                     >
-                      <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
+                      <a href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           // variant="contained"
                           className=""
@@ -669,7 +666,7 @@ export default function FacilitatorPage() {
                     }}
                   >
                     <Stack>
-                      <a href={paths.public.academy_regstration} target="_blank" rel="noreferrer">
+                      <a href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           variant="contained"
                           size="lg"
@@ -694,7 +691,7 @@ export default function FacilitatorPage() {
                       alignItems="start"
                       justifyContent="center"
                     >
-                      <a href={paths.public.academy_landing} target="_blank" rel="noreferrer">
+                      <a href="/contactUs" target="_blank" rel="noreferrer">
                         <Button
                           // variant="contained"
                           className=""

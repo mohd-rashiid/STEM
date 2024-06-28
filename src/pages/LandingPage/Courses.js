@@ -13,7 +13,7 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -197,27 +197,19 @@ export default function CoursePage() {
                   >
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
-                        <Link href={`${paths.public.academy_landing}`} className="course-offline">
+                        <Link href="/contactUs" className="course-offline">
                           <Button className="course-main-button1-mobile">
                             Locate Our Offline Centers
                           </Button>
                         </Link>
                       </Grid>
                       <Grid item xs={4} md={4}>
-                        <Link
-                          href={`${paths.public.academy_landing}`}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
+                        <Link href="/contactUs" target="_blank" rel="noreferrer">
                           <Button className="course-main-button2-mobile"> Join Free Courses</Button>
                         </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
-                        <Link
-                          href={`${paths.public.academy_regstration}`}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
+                        <Link href="/contactUs" target="_blank" rel="noreferrer">
                           <Button className="course-main-button1-mobile">Register</Button>
                         </Link>
                       </Grid>
@@ -282,7 +274,7 @@ export default function CoursePage() {
                   {/* <Grid container spacing={1}>
                     <Grid item xs={5} md={5}> */}
                   <Link
-                    href={`${paths.public.academy_landing}`}
+                    href="/contactUs"
                     target="_blank"
                     rel="noreferrer"
                     className="course-offline"
@@ -293,18 +285,14 @@ export default function CoursePage() {
                   </Link>
                   {/* </Grid>
                     <Grid item xs={5} md={4}> */}
-                  <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                  <Link href="/contactUs" target="_blank" rel="noreferrer">
                     <Button className="course-main-button2" sx={{ px: 3, width: 220 }} fullWidth>
                       Join Free Courses
                     </Button>
                   </Link>
                   {/* </Grid>
                     <Grid item xs={2} md={3}> */}
-                  <Link
-                    href={`${paths.public.academy_regstration}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <Link href="/contactUs" target="_blank" rel="noreferrer">
                     <Button className="course-main-button1" sx={{ px: 3 }} fullWidth>
                       Register
                     </Button>
@@ -407,7 +395,7 @@ export default function CoursePage() {
               sx={{ fontSize: isMobile ? 12 : 14 }}
             >
               <Link
-                href={`${paths.public.academy_landing}`}
+                href="/contactUs"
                 target="_blank"
                 style={{ textDecoration: 'none', color: 'white' }}
                 rel="noreferrer"
@@ -699,7 +687,7 @@ export default function CoursePage() {
       <Stack textAlign="center" justifyContent="center" alignItems="center">
         <Button
           component={Link}
-          href={`${paths.public.academy_landing}`}
+          href="/contactUs"
           target="_blank"
           rel="noreferrer"
           variant="outlined"
@@ -708,7 +696,7 @@ export default function CoursePage() {
           className="buttons"
         >
           {/* <Link
-            href={`${paths.public.academy_landing}`}
+            href='/contactUs'
             target="_blank"
             rel="noreferrer"
             className="course-link"
