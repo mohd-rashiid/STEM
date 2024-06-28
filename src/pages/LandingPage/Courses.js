@@ -197,7 +197,7 @@ export default function CoursePage() {
                   >
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
-                        <Link href={`${paths.public.academy_landing}`}>
+                        <Link href={`${paths.public.academy_landing}`} className="course-offline">
                           <Button className="course-main-button1-mobile">
                             Locate Our Offline Centers
                           </Button>
@@ -281,40 +281,37 @@ export default function CoursePage() {
                 <Stack direction="row" spacing={3} alignItems="center" py={3}>
                   {/* <Grid container spacing={1}>
                     <Grid item xs={5} md={5}> */}
-                      <Link
-                        href={`${paths.public.academy_landing}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Button className="course-main-button1" sx={{px:3, width:220}} fullWidth>
-                          Locate our offline centres
-                        </Button>
-                      </Link>
-                    {/* </Grid>
+                  <Link
+                    href={`${paths.public.academy_landing}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="course-offline"
+                  >
+                    <Button className="course-main-button1" sx={{ px: 3, width: 220 }} fullWidth>
+                      Locate our offline centres
+                    </Button>
+                  </Link>
+                  {/* </Grid>
                     <Grid item xs={5} md={4}> */}
-                      <Link
-                        href={`${paths.public.academy_landing}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Button className="course-main-button2" sx={{px:3, width:220}} fullWidth>
-                          Join Free Courses
-                        </Button>
-                      </Link>
-                    {/* </Grid>
+                  <Link href={`${paths.public.academy_landing}`} target="_blank" rel="noreferrer">
+                    <Button className="course-main-button2" sx={{ px: 3, width: 220 }} fullWidth>
+                      Join Free Courses
+                    </Button>
+                  </Link>
+                  {/* </Grid>
                     <Grid item xs={2} md={3}> */}
-                      <Link
-                        href={`${paths.public.academy_regstration}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <Button className="course-main-button1"  sx={{px:3}}  fullWidth>
-                          Register
-                        </Button>
-                      </Link>
-                    {/* </Grid> */}
+                  <Link
+                    href={`${paths.public.academy_regstration}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Button className="course-main-button1" sx={{ px: 3 }} fullWidth>
+                      Register
+                    </Button>
+                  </Link>
+                  {/* </Grid> */}
 
-                    {/* <Grid item xs={4} md={4}>
+                  {/* <Grid item xs={4} md={4}>
                       <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                         <Button className="course-main-button2" fullWidth>
                           Try Our Free Class

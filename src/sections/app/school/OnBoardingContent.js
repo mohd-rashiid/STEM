@@ -131,6 +131,7 @@ export default function OnBoardingContent({ onBoardingData }) {
 
     if (!titleExists) {
       setSchoolClassDivisions((divisions) => [...divisions, newDivision]);
+      setDivisionTitle('');
     } else {
       // Handle case where title already exists (e.g., show an error message)
       console.log('Division with the same title already exists.');
@@ -392,7 +393,7 @@ export default function OnBoardingContent({ onBoardingData }) {
       )}
       {activeStep === 2 && (
         <Box ml={5} mt={5} minHeight="60vh" mb={isMobile && 15}>
-          <Box display="flex" mb={3}>
+          <Box display="flex" flexDirection={isMobile ? 'column' : 'row'} mb={3}>
             <Card
               variant="outlined"
               sx={{
@@ -570,7 +571,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                       <CustomTextField
                         variant="outlined"
                         placeholder="Type and add division"
-                        value={divisionTitle}
+                        value={divisionTitle[key]}
                         onChange={handleChange}
                       />
                       <Button onClick={() => handleClickAddDivision(item)}>
