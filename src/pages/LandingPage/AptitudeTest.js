@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 
 import { Box, Grid, Link, Stack, Button, Container, Typography } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
+// import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -60,21 +60,42 @@ export function AptitudeTest() {
               sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 2 }}
             >
               {/* Text Column */}
-              <Grid item xs={12} sm={6} className="content-box" sx={{ display: 'flex', alignItems: 'center' }}>
-                <Box sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{ display: 'flex', alignItems: 'center' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: '',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <Typography sx={{ color: '#E1E1E1', fontSize: 22, fontWeight: 600 }}>
                     STEM Aptitude Test (SAT) &nbsp;
                   </Typography>
                   <Typography className="course-subtitle-mobile">
-                    What is <b style={{ fontWeight: 600, color: '#E1E1E1' }}>STEM Aptitude Test(SAT)?</b> Its your
-                    ticket to a vibrant world of STEM (Science, Technology, Engineering, and Mathematics) opportunities.
+                    What is{' '}
+                    <b style={{ fontWeight: 600, color: '#E1E1E1' }}>STEM Aptitude Test(SAT)?</b>{' '}
+                    Its your ticket to a vibrant world of STEM (Science, Technology, Engineering,
+                    and Mathematics) opportunities.
                   </Typography>
                 </Box>
               </Grid>
 
               <Grid item xs={12} sm={6} className="image-box">
                 <Box
-                  sx={{ width: '70%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  sx={{
+                    width: '70%',
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
                 >
                   <img
                     src="/assets/imagesWeb/test/Group.png"
@@ -101,15 +122,16 @@ export function AptitudeTest() {
               <Box paddingLeft={20}>
                 <Typography className="test-main-header">STEM Aptitude Test (SAT)</Typography>
                 <Typography className="test-sub-header">
-                  What is {' '}
+                  What is{' '}
                   <b className="" style={{ color: 'white', fontWeight: 600 }}>
                     STEM Aptitude Test(SAT) ?
                   </b>{' '}
-                  {`It's your ticket to a vibrant`} <br /> world of STEM (Science, Technology, Engineering, and
+                  {`It's your ticket to a vibrant`} <br /> world of STEM (Science, Technology,
+                  Engineering, and
                   <br /> Mathematics) opportunities.
                 </Typography>
                 <Stack marginTop={3}>
-                  <Link href={`${paths.public.academy_regstration}?isExam`} target="_blank" rel="noreferrer">
+                  <Link href="/contactUs" target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       className="px-1"
@@ -155,7 +177,8 @@ export function AptitudeTest() {
       <Container sx={{ py: isMobile === true ? 2 : 15 }}>
         <Box style={{ textAlign: 'center' }}>
           <Typography sx={{ color: '#d9cbcb' }}>
-          Unlock a world of possibilities with SAT: Discover your STEM strengths, enhance problem-solving skills, and
+            Unlock a world of possibilities with SAT: Discover your STEM strengths, enhance
+            problem-solving skills, and
             {isMobile ? '' : <br />}
             {`receive expert tech course guidance. Your future in STEM starts here! Don't miss this incredible
             opportunity.`}
@@ -212,8 +235,22 @@ export function AptitudeTest() {
                   <Stack display="flex" alignItems="center" justifyItems="center">
                     <Stack paddingTop={3} className="star-img-parent">
                       <img alt={i?.img1} src={i?.img1} className="star-img" />
-                      {i?.img2 && <img alt={i?.img1} src={i?.img2} className="star-img" style={{ marginLeft: 5 }} />}
-                      {i?.img3 && <img alt={i?.star} src={i?.img3} className="star-img" style={{ marginLeft: 5 }} />}
+                      {i?.img2 && (
+                        <img
+                          alt={i?.img1}
+                          src={i?.img2}
+                          className="star-img"
+                          style={{ marginLeft: 5 }}
+                        />
+                      )}
+                      {i?.img3 && (
+                        <img
+                          alt={i?.star}
+                          src={i?.img3}
+                          className="star-img"
+                          style={{ marginLeft: 5 }}
+                        />
+                      )}
                     </Stack>
                     <Stack className="star-box-score">{i?.score}</Stack>
                     <Stack>
@@ -292,7 +329,10 @@ export function AptitudeTest() {
             }}
           >
             <li>25 Questions will be asked for this aptitude test</li>
-            <li>To win the test, students must attempt as many questions as possible within the time limit</li>
+            <li>
+              To win the test, students must attempt as many questions as possible within the time
+              limit
+            </li>
             <li>This test is of 5 minutes in duration</li>
             <li>No extra time will be allotted so be careful while attending the Exam</li>
             <li>One mark will be awarded for each correct Answer</li>
@@ -301,7 +341,7 @@ export function AptitudeTest() {
         </Stack>
       </Grid>
       <Stack marginTop={3} flexDirection="row" justifyContent="center">
-        <a href={`${paths.public.academy_login}?isExam`} target="_blank" rel="noreferrer">
+        <a href="/contactUs" target="_blank" rel="noreferrer">
           <Button
             variant="contained"
             className="px-1"
