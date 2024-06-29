@@ -345,15 +345,22 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     });
   };
   const optionPartner = [
-    {
-      label: 'Direct under me',
-      value: partnerData?._id,
-    },
+    // {
+    //   label: 'Direct under me',
+    //   value: partnerData?._id,
+    // },
     ...(partnersList?.partners || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
   ];
+
+  if (role === 'partner') {
+    optionPartner.unshift({
+      label: 'Direct under me',
+      value: partnerData?._id,
+    });
+  }
 
   // const handleEntersPartner = (textEntered) => {
   //   setPartnerSearchText(textEntered);
