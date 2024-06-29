@@ -184,8 +184,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       state: {
         ...formData,
         head_partner: selectedPartner?.value || isHeadPartner || null,
-        partner_type:
-          !isHeadPartner && selectedPartnerType?.value ? selectedPartnerType?.value : null || null,
+        partner_type: selectedPartnerType?.value || null,
         country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         address: {
           ...formData?.address,
@@ -458,7 +457,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                       />
                     </Stack>
                   )}
-                  {(type === 'sub_head' || type === 'country_head') && !isHeadPartner && (
+                  {(type === 'sub_head' || type === 'country_head') && (
                     <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                       <Autocomplete
                         id="partnerType-select-demo"
