@@ -105,11 +105,11 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   const handleChangeHeadPartner = (e) => {
     if (e.target.checked === true) {
-      setIsHeadPartner(e.target.value)
+      setIsHeadPartner(e.target.value);
     } else {
-      setIsHeadPartner('')
+      setIsHeadPartner('');
     }
-  }
+  };
 
   const headPartnerType = partnerType?.partnerTypes?.find(
     (item) => item?._id === selectedPartnerType?.value
@@ -184,7 +184,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       state: {
         ...formData,
         head_partner: selectedPartner?.value || isHeadPartner || null,
-        partner_type: !isHeadPartner ? selectedPartnerType?.value : null || null,
+        partner_type:
+          !isHeadPartner && selectedPartnerType?.value ? selectedPartnerType?.value : null || null,
         country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         address: {
           ...formData?.address,
@@ -198,6 +199,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       handleClear,
       identifier,
     };
+    // console.log('credentials', credentials);
     dispatch(createPartner(credentials));
   };
 
@@ -448,10 +450,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                     </FormControl>
                   </Stack>
                   {role === 'partner' && (
-                  <Stack mb={1} direction="row" alignItems="center">
-                    <Typography variant='subtitle1'>Directly under me</Typography>
-                    <Switch value={partnerDetails?.findPartner?._id} onChange={(e)=> handleChangeHeadPartner(e)} />
-                  </Stack>
+                    <Stack mb={1} direction="row" alignItems="center">
+                      <Typography variant="subtitle1">Directly under me</Typography>
+                      <Switch
+                        value={partnerDetails?.findPartner?._id}
+                        onChange={(e) => handleChangeHeadPartner(e)}
+                      />
+                    </Stack>
                   )}
                   {(type === 'sub_head' || type === 'country_head') && !isHeadPartner && (
                     <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
@@ -487,7 +492,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                     </Stack>
                   )}
                   {(type === 'sub_head' || type === 'affiliate') &&
-                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) && !isHeadPartner && (
+                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) &&
+                    !isHeadPartner && (
                       <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
                         <Autocomplete
                           id="partner-select-demo"
