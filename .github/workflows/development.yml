@@ -3,7 +3,7 @@ name: React CI/CD Workflow
 # triggers for our workflow w
 on:
   push:
-    branches: [ master ]
+    branches: [ stem-dev ]
 jobs:
   build:
     runs-on: ubuntu-latest
