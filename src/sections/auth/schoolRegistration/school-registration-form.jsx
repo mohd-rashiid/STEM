@@ -64,9 +64,9 @@ export default function SchoolRegistrationForm({ openDialog }) {
 
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
-    phone: Yup.string()
-      .min(10, 'Phone must be at least 10 characters')
-      .max(10, 'Phone must not exceed 10 characters'),
+    phone: Yup.string().required('Phone is required'),
+      // .min(10, 'Phone must be at least 10 characters')
+      // .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
@@ -400,16 +400,16 @@ export default function SchoolRegistrationForm({ openDialog }) {
             type="number"
             placeholder="Phone"
             label="Phone"
-            onInput={(e) => {
-              // Remove non-numeric characters
-              const input = e.target.value.replace(/\D/g, '');
+            // onInput={(e) => {
+            //   // Remove non-numeric characters
+            //   const input = e.target.value.replace(/\D/g, '');
 
-              // Limit to 10 digits
-              const limitedInput = input.slice(0, 10);
+            //   // Limit to 10 digits
+            //   const limitedInput = input.slice(0, 10);
 
-              // Update the input field value
-              e.target.value = limitedInput;
-            }}
+            //   // Update the input field value
+            //   e.target.value = limitedInput;
+            // }}
           />
         </Stack>
         <Stack spacing={1.5}>

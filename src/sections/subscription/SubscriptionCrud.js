@@ -37,10 +37,16 @@ SubscriptionCrud.propTypes = {
   setOpen: PropTypes.func,
   setSubscriptionData: PropTypes.func,
   isUpdate: PropTypes.object,
-  subscriptionPage: PropTypes.any
+  subscriptionPage: PropTypes.any,
 };
 
-export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscriptionData, subscriptionPage }) {
+export default function SubscriptionCrud({
+  open,
+  setOpen,
+  isUpdate,
+  setSubscriptionData,
+  subscriptionPage,
+}) {
   const theme = useTheme();
   const dispatch = useDispatch();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -337,7 +343,7 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
       dispatch,
       handleClose,
       handleClear,
-      subscriptionPage
+      subscriptionPage,
     };
 
     if (isUpdate?._id) {
@@ -345,14 +351,14 @@ export default function SubscriptionCrud({ open, setOpen, isUpdate, setSubscript
         state: {
           ...data,
           total_amount: totalAmount,
-          school: selectedSchool?.value || null,
-          lab_model: selectedSchoolData?.lab_model?._id || null,
+          school: isUpdate?.school?._id || null,
+          lab_model: isUpdate?.lab_model?._id || null,
         },
         subscriptionId: isUpdate?._id,
         dispatch,
         handleClose,
         handleClear,
-        subscriptionPage
+        subscriptionPage,
       };
       dispatch(updateSubscriptionListDetails(credentialsUpdate));
     } else {
