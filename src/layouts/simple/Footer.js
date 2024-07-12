@@ -13,6 +13,7 @@ import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui
 import { getSettingsDetails } from 'src/server/api/settings';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import WhatsappIcon from 'src/sections/landingPage/segment/WhatsappIcon';
 
 import MobileFooter from './MobileFooter';
 
@@ -279,6 +280,7 @@ const Footer = () => {
                   </Box>
                 </Grid>
               </Grid>
+              <WhatsappIcon link={socialLinks?.whatsapp} isWeb />
             </Container>
           </footer>
           <Stack display="flex" alignItems="center" justifyContent="center" padding={2}>

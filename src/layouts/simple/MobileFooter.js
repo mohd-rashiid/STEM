@@ -8,9 +8,12 @@ import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
 
 import { getSettingsDetails } from 'src/server/api/settings';
+
+import WhatsappIcon from 'src/sections/landingPage/segment/WhatsappIcon';
 
 function MobileFooter({ company, quick }) {
   const dispatch = useDispatch();
@@ -181,6 +184,16 @@ function MobileFooter({ company, quick }) {
                     <WhatsAppIcon sx={{ marginRight: 1 }} />
                   </a>
                 )}
+                {socialLinks?.instagram && (
+                  <a
+                    href={socialLinks?.instagram}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <InstagramIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
               </Box>
             </Grid>
           </Grid>
@@ -202,6 +215,7 @@ function MobileFooter({ company, quick }) {
             </span>
           </Typography>
         </Box>
+        <WhatsappIcon link={socialLinks?.whatsapp} />
       </footer>
     </div>
   );
