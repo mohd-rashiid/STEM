@@ -93,7 +93,7 @@ export default function StudentCertificateList({ studentId }) {
   ];
 
   if (!studentId) {
-    TABLE_HEAD.push({ id: '', label: '' })
+    TABLE_HEAD.push({ id: '', label: '' });
   }
 
   const identifier = 'admin-studentCertificate';
@@ -245,6 +245,20 @@ export default function StudentCertificateList({ studentId }) {
         phone: item?.Phone,
         email: item?.Email,
       }));
+
+      // const modifiedData = uploadedExcelDataAsJson?.map((item, index) => {
+      //   const { Title, Name, Phone, Email } = item;
+
+      //   if (!Title || !Name || !Phone || !Email) {
+      //     // notificTION
+      //     return null;
+      //   }
+
+      //   return item;
+      // });
+
+      // console.log(modifiedData);
+
       const credentials = {
         state: {
           studentCertificateData: modifiedData,
