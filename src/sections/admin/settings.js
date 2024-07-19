@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { useMemo, useState, useEffect} from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -124,25 +124,25 @@ export default function SettingsForm() {
     dispatch(updateSettingsDetails(credentials));
   });
 
-  const [myCombination, setMyCombination] = useState('')
+  const [myCombination, setMyCombination] = useState('');
 
-  const onKeyPress = event => {
-    setMyCombination(myCombination + event.key)
-  }
+  const onKeyPress = (event) => {
+    setMyCombination(myCombination + event.key);
+  };
 
-  useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress)
+  useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress);
 
   useEffect(() => {
     if (myCombination === 'ControlShiftosperb') {
-      setMyCombination('')
+      setMyCombination('');
     }
-  }, [myCombination])
+  }, [myCombination]);
 
   useEffect(() => {
     if (myCombination === 'ControlShift') {
-      setMyCombination('')
+      setMyCombination('');
     }
-  }, [myCombination])
+  }, [myCombination]);
 
   const contactDetails = (
     <>
@@ -245,13 +245,13 @@ export default function SettingsForm() {
               />
             </Stack>
             {myCombination === 'osperb' && (
-            <Stack spacing={1.5}>
-              <RHFTextField
-                InputLabelProps={{ shrink: true }}
-                name="instagram_token"
-                label="Instagram Token"
-              />
-            </Stack>
+              <Stack spacing={1.5}>
+                <RHFTextField
+                  InputLabelProps={{ shrink: true }}
+                  name="instagram_token"
+                  label="Instagram Token"
+                />
+              </Stack>
             )}
           </Stack>
         </Card>
