@@ -460,7 +460,14 @@ export default function CertificateCrud({
         />
       </Stack>
       <Stack spacing={1.5}>
-        <RHFTextField name="name" label="Name" type="text" placeholder="Name" required />
+        <RHFTextField
+          name="name"
+          label="Name"
+          type="text"
+          placeholder="Name"
+          required
+          disabled={selectedStudent?.value}
+        />
       </Stack>
       <Stack spacing={1.5}>
         <RHFTextField
@@ -469,6 +476,7 @@ export default function CertificateCrud({
           placeholder="Phone"
           label="Phone"
           required
+          disabled={selectedStudent?.value}
           onInput={(e) => {
             const input = e.target.value.replace(/\D/g, '');
             const limitedInput = input.slice(0, 10);
@@ -477,7 +485,14 @@ export default function CertificateCrud({
         />
       </Stack>
       <Stack spacing={1.5}>
-        <RHFTextField name="email" type="email" placeholder="Email" label="Email" required />
+        <RHFTextField
+          name="email"
+          type="email"
+          placeholder="Email"
+          label="Email"
+          required
+          disabled={selectedStudent?.value}
+        />
       </Stack>
 
       <Stack direction="row" justifyContent="end" alignItems="center" spacing={2} mb={2}>

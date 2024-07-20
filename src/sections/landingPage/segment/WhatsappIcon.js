@@ -11,10 +11,15 @@ function WhatsappIcon({ link, isWeb }) {
     <Box
       sx={{ backgroundColor: '#25d366', borderRadius: 50 }}
       position="fixed"
-      bottom={100}
-      right={isWeb ? 100 : 20}
+      bottom={isWeb ? 100 : 65}
+      right={isWeb ? 50 : 20}
     >
-      <a href={`https://api.whatsapp.com/send?phone=${link}`} style={{ textDecoration: 'none' }}>
+      <a
+        target="_blank"
+        href={`https://api.whatsapp.com/send?phone=${link}`}
+        style={{ textDecoration: 'none' }}
+        rel="noreferrer"
+      >
         <Stack direction="row" spacing={1} alignItems="center" px={1.5} py={0.8}>
           {/* <CardMedia
             component="img"
