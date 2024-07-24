@@ -47,7 +47,7 @@ const Footer = () => {
     },
 
     {
-      itemName: 'Stem & Tinkering LAB',
+      itemName: 'STEM & Tinkering LAB',
       link: '/robotics-atl-tinkering-lab',
     },
     {
