@@ -80,38 +80,40 @@ export default function LabPage() {
           // { img: '/assets/images/Lab/3d.png', title: '3d Printing' },
         ];
   const LabEquipmentImages =
-    alignment === 'robotics' ? [
-      { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
-      { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
-      { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
-      { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
-    ] : [
-      { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
-      { img: '/assets/imagesWeb/Lab/aikits.png', title: 'AI kits' },
-      { img: '/assets/imagesWeb/Lab/3dprinting.png', title: '3D printing' },
-      { img: '/assets/imagesWeb/Lab/mech-ele.png', title: 'Electronics and Mechanical tools' },
-      { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
-      { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
-      { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
-      { img: '/assets/imagesWeb/Lab/ring.png', title: 'Safety equipments' },
-    ]
-    // alignment === 'innovation'
-    //   ? [
-    //       { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
-    //       { img: '/assets/imagesWeb/Lab/aikits.png', title: 'AI kits' },
-    //       { img: '/assets/imagesWeb/Lab/3dprinting.png', title: '3D printing' },
-    //       { img: '/assets/imagesWeb/Lab/mech-ele.png', title: 'Electronics and Mechanical tools' },
-    //       { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
-    //       { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
-    //       { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
-    //       { img: '/assets/imagesWeb/Lab/ring.png', title: 'Safety equipments' },
-    //     ]
-    //   : [
-    //       { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
-    //       { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
-    //       { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
-    //       { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
-    //     ];
+    alignment === 'robotics'
+      ? [
+          { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
+          { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
+          { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
+          { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
+        ]
+      : [
+          { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
+          { img: '/assets/imagesWeb/Lab/aikits.png', title: 'AI kits' },
+          { img: '/assets/imagesWeb/Lab/3dprinting.png', title: '3D printing' },
+          { img: '/assets/imagesWeb/Lab/mech-ele.png', title: 'Electronics and Mechanical tools' },
+          { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
+          { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
+          { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
+          { img: '/assets/imagesWeb/Lab/ring.png', title: 'Safety equipments' },
+        ];
+  // alignment === 'innovation'
+  //   ? [
+  //       { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
+  //       { img: '/assets/imagesWeb/Lab/aikits.png', title: 'AI kits' },
+  //       { img: '/assets/imagesWeb/Lab/3dprinting.png', title: '3D printing' },
+  //       { img: '/assets/imagesWeb/Lab/mech-ele.png', title: 'Electronics and Mechanical tools' },
+  //       { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
+  //       { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
+  //       { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
+  //       { img: '/assets/imagesWeb/Lab/ring.png', title: 'Safety equipments' },
+  //     ]
+  //   : [
+  //       { img: '/assets/imagesWeb/Lab/robokits.png', title: 'Robotics Kits' },
+  //       { img: '/assets/imagesWeb/Lab/stemkits.png', title: 'STEM Kits' },
+  //       { img: '/assets/imagesWeb/Lab/aiotkits.png', title: 'AIoT kits' },
+  //       { img: '/assets/imagesWeb/Lab/solderingkits.png', title: 'Electronics Kits ' },
+  //     ];
 
   const featuresBoxes =
     alignment === 'innovation'
@@ -1027,7 +1029,7 @@ export default function LabPage() {
                       component="img"
                       alt={i?.title}
                       src={i?.img}
-                      sx={{ height: '100px', width: '100px' }}
+                      sx={{ height: '100px', width: '100px', objectFit: 'contain' }}
                       // className="img-container-course"
                     />
                   </Box>

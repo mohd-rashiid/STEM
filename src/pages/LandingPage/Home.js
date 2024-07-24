@@ -70,7 +70,7 @@ export default function HomePage() {
       FeaturesLists: [
         'Hands-On Learning',
         'Interdisciplinary Approach',
-        'Customized Cirriculum',
+        'Customized Curriculum',
         'Expert Instructors',
       ],
       BenefitLists: [
@@ -327,13 +327,13 @@ export default function HomePage() {
           >
             {isMobile ? (
               <span>
-                Are you prepared to delve into the realms of programming, robotics, AI, IoT, and
+                Are you prepared to delve into the realms of Programming, Robotics, AI, IoT, and
                 beyond?
               </span>
             ) : (
               <span>
-                Are you prepared to delve into the realms of programming,
-                <br /> robotics, Artificial Intelligence, IoT, and beyond?
+                Are you prepared to delve into the realms of Programming,
+                <br /> Robotics, Artificial Intelligence, IoT, and beyond?
               </span>
             )}
           </Typography>
