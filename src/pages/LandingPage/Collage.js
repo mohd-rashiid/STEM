@@ -817,7 +817,7 @@ export default function CollagePage() {
         </Typography>
       </Stack>
 
-      <Container sx={{ padding: isMobile ? '' : 3 }}>
+      <Container maxWidth="xl" sx={{ padding: isMobile ? '' : 3 }}>
         <Box
           sx={{
             display: 'flex',
@@ -835,6 +835,7 @@ export default function CollagePage() {
           <Typography
             className={isMobile ? 'benefits-title-mobile' : 'benefits-title'}
             style={{ color: '#FFFFFF' }}
+            pl={1}
           >
             How Our Program Benefits You
           </Typography>

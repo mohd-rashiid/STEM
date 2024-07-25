@@ -16,7 +16,7 @@ function WhatsappIcon({ link, isWeb }) {
     >
       <a
         target="_blank"
-        href={`https://api.whatsapp.com/send?phone=${link}`}
+        href={`https://api.whatsapp.com/send?phone=${link}&text=Hi`}
         style={{ textDecoration: 'none' }}
         rel="noreferrer"
       >

@@ -144,7 +144,7 @@ export default function FacilitatorPage() {
               <Typography className="enroll-card-title">who can enroll ?</Typography>
             </Stack>
             <Stack className="enroll-card-description-parent">
-              <Typography className="enroll-card-description">
+              <Typography className="enroll-card-description" p={isMobile && 2.5}>
                 Engineering & Science Students: Complement your academic studies with practical
                 skills that set you apart in a competitive job market.
                 <br /> Educators: Enhance your teaching methods and classroom engagement with our

@@ -43,21 +43,37 @@ function Header() {
 
   const pages = [
     { item: 'Home', link: '/', icon: <HomeRoundedIcon sx={{ color: '#E59946' }} /> },
-    { item: 'Course', link: '/robotics-ai-course', icon: <AutoStoriesRoundedIcon sx={{ color: '#E59946' }} /> },
+    {
+      item: 'Course',
+      link: '/robotics-ai-course',
+      icon: <AutoStoriesRoundedIcon sx={{ color: '#E59946' }} />,
+    },
     {
       item: 'STEM & Tinkering LAB',
       link: '/robotics-atl-tinkering-lab',
       icon: <BiotechRoundedIcon sx={{ color: '#E59946' }} />,
     },
-    { item: 'For Colleges', link: '/college-robotics-ai', icon: <SchoolRoundedIcon sx={{ color: '#E59946' }} /> },
-    { item: 'STEM Facilitator', link: '/robotics-trainer ', icon: <MenuBookRoundedIcon sx={{ color: '#E59946' }} /> },
+    {
+      item: 'For Colleges',
+      link: '/college-robotics-ai',
+      icon: <SchoolRoundedIcon sx={{ color: '#E59946' }} />,
+    },
+    {
+      item: 'STEM Facilitator',
+      link: '/robotics-trainer ',
+      icon: <MenuBookRoundedIcon sx={{ color: '#E59946' }} />,
+    },
     // { item: 'DIY Kits', link: '/DIY-kits' },
     {
       item: 'STEM Aptitude Test',
       link: '/stem-exam',
       icon: <DriveFileRenameOutlineRoundedIcon sx={{ color: '#E59946' }} />,
     },
-    { item: 'Partner With Us', link: '/partner-program', icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} /> },
+    {
+      item: 'Partner With Us',
+      link: '/partner-program',
+      icon: <HandshakeRoundedIcon sx={{ color: '#E59946' }} />,
+    },
   ];
 
   const toggleDrawer = (anchor, open) => (event) => {
@@ -84,21 +100,25 @@ function Header() {
       <Divider />
       <List>
         {pages?.map((page, key) => (
-          <Link key={key} to={page?.link} style={{ textDecoration: 'none', textAlign: '', padding: 1 }}>
-              <Typography
-                textAlign="end"
-                sx={{
-                  color: '#1B1212',
-                  py: 0,
-                  px: 1,
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
-                {page?.icon}&nbsp;&nbsp;
-                {page?.item}
-              </Typography>
-            </Link>
+          <Link
+            key={key}
+            to={page?.link}
+            style={{ textDecoration: 'none', textAlign: '', padding: 1 }}
+          >
+            <Typography
+              textAlign="end"
+              sx={{
+                color: '#1B1212',
+                py: 0,
+                px: 1,
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              {page?.icon}&nbsp;&nbsp;
+              {page?.item}
+            </Typography>
+          </Link>
         ))}
       </List>
     </Box>
@@ -116,7 +136,7 @@ function Header() {
         pt: { xs: 1 },
       }}
     >
-      <Container maxWidth="xxl">
+      <Container maxWidth="xl">
         <Toolbar disableGutters>
           {/* mobile view */}
           {/* <Grid className="header-links">
@@ -162,31 +182,36 @@ function Header() {
                       ))}
                     </Stack>
                   ) : ( */}
-                    <Stack className="header-links">
-                      {pages?.map((page, key) => (
-                        // <Button
-                        //   className="dm-san-serif"
-                        //   key={key}
-                        //   component={Link}
-                        //   to={page?.link}
-                        //   // onClick={handleCloseNavMenu}
-                        //   sx={{ my: 2, color: '#fff', mx: 1, fontFamily: '' }}
-                        // >
-                        //   {page?.item}
-                        // </Button>
-                        <a
-                          href={page?.link}
-                          key={key}
-                          // target="_blank"
-                          className="dm-san-serif"
-                          style={{ textDecoration: 'none', color: 'white', paddingLeft: 15, paddingRight: 15 }}
-                          rel="noreferrer"
-                          // onClick={handleCloseNavMenu}
-                        >
-                          {page?.item}
-                        </a>
-                      ))}
-                    </Stack>
+                  <Stack className="header-links">
+                    {pages?.map((page, key) => (
+                      // <Button
+                      //   className="dm-san-serif"
+                      //   key={key}
+                      //   component={Link}
+                      //   to={page?.link}
+                      //   // onClick={handleCloseNavMenu}
+                      //   sx={{ my: 2, color: '#fff', mx: 1, fontFamily: '' }}
+                      // >
+                      //   {page?.item}
+                      // </Button>
+                      <a
+                        href={page?.link}
+                        key={key}
+                        // target="_blank"
+                        className="dm-san-serif"
+                        style={{
+                          textDecoration: 'none',
+                          color: 'white',
+                          paddingLeft: 15,
+                          paddingRight: 15,
+                        }}
+                        rel="noreferrer"
+                        // onClick={handleCloseNavMenu}
+                      >
+                        {page?.item}
+                      </a>
+                    ))}
+                  </Stack>
                   {/* )} */}
                 </Stack>
               )}
