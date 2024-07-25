@@ -90,7 +90,7 @@ const Footer = () => {
               border: '1px solid #212121',
             }}
           >
-            <Container maxWidth="xxl">
+            <Container maxWidth="xl">
               <Grid container spacing={3}>
                 {/* Company Info */}
                 <Grid item xs={12} md={6}>
@@ -286,7 +286,7 @@ const Footer = () => {
           <Stack display="flex" alignItems="center" justifyContent="center" padding={2}>
             <Typography className="footer-copyrights">
               <span style={{ color: '#d9cbcb' }}>© 2024</span>
-              <span style={{ color: '#d9cbcb' }}> www.STEMxpert.com</span>{' '}
+              <span style={{ color: '#d9cbcb' }}> www.STEM-xpert.com</span>{' '}
               <span style={{ color: '#d9cbcb' }}>All rights reserved. Powered by</span>{' '}
               <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
                 {' '}

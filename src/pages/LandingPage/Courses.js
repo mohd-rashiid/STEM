@@ -237,99 +237,101 @@ export default function CoursePage() {
             </Grid>
           </Container>
         ) : (
-          <Grid
-            container
-            spacing={2}
-            className="image-container"
-            style={{ marginTop: 20 }}
-            padding={5}
-          >
-            {/* Image Column */}
-
-            {/* Text Column */}
+          <Container maxWidth="xl">
             <Grid
-              item
-              xs={12}
-              sm={6}
-              className="content-box"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+              container
+              spacing={2}
+              className="image-container"
+              style={{ marginTop: 20 }}
+              padding={5}
             >
-              <Box paddingLeft={13}>
-                <Typography className="stem-exp-course-head">
-                  Say Hello to{' '}
-                  <span className="course-edited-main-head">
-                    STEM &<br /> Innovation Courses
-                  </span>
-                </Typography>
-                <Typography className="course-subtitle" lineHeight={1.5}>
-                  {`
+              {/* Image Column */}
+
+              {/* Text Column */}
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Box>
+                  <Typography className="stem-exp-course-head">
+                    Say Hello to{' '}
+                    <span className="course-edited-main-head">
+                      STEM &<br /> Innovation Courses
+                    </span>
+                  </Typography>
+                  <Typography className="course-subtitle" lineHeight={1.5}>
+                    {`
                   STEM & Innovation course trains students in skills such as Coding, Robotics, AI, IoT, and more. The curriculum is designed on STEM topics that nurture creativity and foster innovation.
                   `}
-                </Typography>
-                <Stack direction="row" spacing={3} alignItems="center" py={3}>
-                  {/* <Grid container spacing={1}>
+                  </Typography>
+                  <Stack direction="row" spacing={3} alignItems="center" py={3}>
+                    {/* <Grid container spacing={1}>
                     <Grid item xs={5} md={5}> */}
-                  <Link
-                    href="/contactUs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="course-offline"
-                  >
-                    <Button className="course-main-button1" sx={{ px: 3, width: 220 }} fullWidth>
-                      Locate our offline centres
-                    </Button>
-                  </Link>
-                  {/* </Grid>
+                    <Link
+                      href="/contactUs"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="course-offline"
+                    >
+                      <Button className="course-main-button1" sx={{ px: 3, width: 220 }} fullWidth>
+                        Locate our offline centres
+                      </Button>
+                    </Link>
+                    {/* </Grid>
                     <Grid item xs={5} md={4}> */}
-                  <Link href="/contactUs" target="_blank" rel="noreferrer">
-                    <Button className="course-main-button2" sx={{ px: 3, width: 220 }} fullWidth>
-                      Join Free Courses
-                    </Button>
-                  </Link>
-                  {/* </Grid>
+                    <Link href="/contactUs" target="_blank" rel="noreferrer">
+                      <Button className="course-main-button2" sx={{ px: 3, width: 220 }} fullWidth>
+                        Join Free Courses
+                      </Button>
+                    </Link>
+                    {/* </Grid>
                     <Grid item xs={2} md={3}> */}
-                  <Link href="/contactUs" target="_blank" rel="noreferrer">
-                    <Button className="course-main-button1" sx={{ px: 3 }} fullWidth>
-                      Register
-                    </Button>
-                  </Link>
-                  {/* </Grid> */}
+                    <Link href="/contactUs" target="_blank" rel="noreferrer">
+                      <Button className="course-main-button1" sx={{ px: 3 }} fullWidth>
+                        Register
+                      </Button>
+                    </Link>
+                    {/* </Grid> */}
 
-                  {/* <Grid item xs={4} md={4}>
+                    {/* <Grid item xs={4} md={4}>
                       <a href="https://admin.stem-xpert.com/auth/academy-registration" target="_blank" rel="noreferrer">
                         <Button className="course-main-button2" fullWidth>
                           Try Our Free Class
                         </Button>
                       </a>
                     </Grid> */}
-                  {/* </Grid> */}
-                </Stack>
-              </Box>
+                    {/* </Grid> */}
+                  </Stack>
+                </Box>
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="image-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'end',
+                }}
+              >
+                <Box sx={{ width: '70%', height: '100%', marginBottom: 5 }}>
+                  <img
+                    src="/assets/imagesWeb/Courses/main-image.png"
+                    alt="mainimg"
+                    style={{ width: '90%', height: '100%', objectFit: 'contain' }}
+                  />
+                </Box>
+              </Grid>
             </Grid>
-            <Grid
-              item
-              xs={12}
-              sm={6}
-              className="image-box"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Box sx={{ width: '70%', height: '100%', marginBottom: 5 }}>
-                <img
-                  src="/assets/imagesWeb/Courses/main-image.png"
-                  alt="mainimg"
-                  style={{ width: '90%', height: '100%', objectFit: 'contain' }}
-                />
-              </Box>
-            </Grid>
-          </Grid>
+          </Container>
         )}
       </StyledRoot>
       {/* video section */}
@@ -684,14 +686,14 @@ export default function CoursePage() {
           </Grid>
         </Container>
       )}
-      <Stack textAlign="center" justifyContent="center" alignItems="center">
+      <Stack textAlign="center" justifyContent="center" alignItems="center" mx={isMobile ? 2 : 0}>
         <Button
           component={Link}
           href="/contactUs"
           target="_blank"
           rel="noreferrer"
           variant="outlined"
-          style={{ backgroundColor: '#f49935', color: 'white' }}
+          style={{ backgroundColor: '#f49935', color: 'white', width: isMobile && '100%' }}
           size="small"
           className="buttons"
         >

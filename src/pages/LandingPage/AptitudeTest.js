@@ -78,7 +78,7 @@ export function AptitudeTest() {
                   <Typography sx={{ color: '#E1E1E1', fontSize: 22, fontWeight: 600 }}>
                     STEM Aptitude Test (SAT) &nbsp;
                   </Typography>
-                  <Typography className="course-subtitle-mobile">
+                  <Typography className="course-subtitle-mobile" pt={isMobile && 1}>
                     What is{' '}
                     <b style={{ fontWeight: 600, color: '#E1E1E1' }}>STEM Aptitude Test(SAT)?</b>{' '}
                     Its your ticket to a vibrant world of STEM (Science, Technology, Engineering,
@@ -119,7 +119,7 @@ export function AptitudeTest() {
                 justifyContent: 'center',
               }}
             >
-              <Box paddingLeft={20}>
+              <Box>
                 <Typography className="test-main-header">STEM Aptitude Test (SAT)</Typography>
                 <Typography className="test-sub-header">
                   What is{' '}
@@ -175,7 +175,7 @@ export function AptitudeTest() {
       </StyledRoot>
 
       <Container sx={{ py: isMobile === true ? 2 : 15 }}>
-        <Box style={{ textAlign: 'center' }}>
+        <Box style={{ textAlign: isMobile ? 'justify' : 'center' }}>
           <Typography sx={{ color: '#d9cbcb' }}>
             Unlock a world of possibilities with SAT: Discover your STEM strengths, enhance
             problem-solving skills, and
