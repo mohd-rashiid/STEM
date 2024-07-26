@@ -203,7 +203,7 @@ function MobileFooter({ company, quick }) {
         <Box display="flex" alignItems="center" justifyContent="center" padding={3}>
           <Typography className="footer-copyrights">
             <span style={{ color: '#767676', fontSize: 14 }}>© 2024</span>
-            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEMxpert.com</span>{' '}
+            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEM-xpert.com</span>{' '}
             <span style={{ color: '#767676', fontSize: 12 }}>
               All rights reserved.
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
