@@ -32,16 +32,28 @@ function PartnerWithUs() {
     //   ?
 
     [
-      { img: '/assets/imagesWeb/partner/partner1.png', title: 'STEM & Tinkering Centre', link: `${frontEndUrl}/robotics-atl-tinkering-lab` },
-      { img: '/assets/imagesWeb/partner/partner2.png', title: 'STEM Facilitator Course', link: `${frontEndUrl}/robotics-trainer` },
-      { img: '/assets/imagesWeb/partner/partner4.png', title: 'STEM & Innovation Course', link: `${frontEndUrl}/robotics-ai-course` },
+      {
+        img: '/assets/imagesWeb/partner/partner1.png',
+        title: 'STEM & Tinkering Centre',
+        link: `${frontEndUrl}/robotics-atl-tinkering-lab`,
+      },
+      {
+        img: '/assets/imagesWeb/partner/partner2.png',
+        title: 'STEM Facilitator Course',
+        link: `${frontEndUrl}/robotics-trainer`,
+      },
+      {
+        img: '/assets/imagesWeb/partner/partner4.png',
+        title: 'STEM & Innovation Course',
+        link: `${frontEndUrl}/robotics-ai-course`,
+      },
       { img: '/assets/imagesWeb/partner/partner3.png', title: ' DIY Kits', link: '#' },
       {
         img: '/assets/imagesWeb/partner/partner5.png',
         title: 'Emerging Technologies for College Students',
-        link: `${frontEndUrl}/college-robotics-ai` 
+        link: `${frontEndUrl}/college-robotics-ai`,
       },
-      { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers', link:'#' },
+      { img: '/assets/imagesWeb/Courses/learner.png', title: 'Learning Centers', link: '#' },
     ];
   // : [
   //     // { img: '/assets/images/Lab/python.png', title: 'Python' },
@@ -147,80 +159,83 @@ function PartnerWithUs() {
             },
           ];
 
-          const scrollTargetRef = useRef(null);
+  const scrollTargetRef = useRef(null);
 
-          const handleClick = () => {
-            if (scrollTargetRef.current) {
-              scrollTargetRef.current.scrollIntoView({ behavior: 'smooth' });
-            }
-          };
+  const handleClick = () => {
+    if (scrollTargetRef.current) {
+      scrollTargetRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div>
-      <Stack px={isMobile ? 2 : 10} py={isMobile ? 0 : 4}>
-        <Grid
-          container
-          spacing={2}
-          className="image-container"
-          sx={{ position: '', minHeight: '200px', display: 'flex', padding: 2 }}
-        >
-          {/* Text Column */}
+      <Container maxWidth="xl">
+        <Stack px={isMobile ? 2 : 0} py={isMobile ? 0 : 4}>
           <Grid
-            item
-            xs={12}
-            sm={6}
-            className="content-box"
-            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            container
+            spacing={2}
+            className="image-container"
+            sx={{ position: '', minHeight: '200px', display: 'flex', padding: 2 }}
           >
-            <Box
-              sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}
+            {/* Text Column */}
+            <Grid
+              item
+              xs={12}
+              sm={6}
+              className="content-box"
+              sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              <Typography
-                sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}
+              <Box
+                sx={{ width: '100%', display: '', alignItems: 'center', justifyContent: 'center' }}
               >
-                Join Hands With Us !
-              </Typography>
-              <Typography className="course-subtitle-mobile" py={1}>
-                Are you enthusiastic about advancing STEM education and motivating children to
-                explore careers in STEM? Do you envision establishing your own enterprise to enhance
-                your earnings?
-              </Typography>
-              <Typography className="course-subtitle-mobile" py={1}>
-                Embrace the opportunity to join our partner program and contribute to the Robotics
-                and Artificial Intelligence revolution. Revel in the gratification of owning a
-                business that positively impacts the lives of children while generating substantial
-                income! The STEM-Xpert Partner Program provides a Risk-free and Investment-free
-                avenue for anyone aspiring to venture into the Robotics and AI Education sector.
-              </Typography>
-              <Typography className="course-subtitle-mobile" py={1}>
-                Collaborate with STEM-Xpert to foster the next generation of innovators and
-                brilliant thinkers!
-              </Typography>
-            </Box>
-          </Grid>
+                <Typography
+                  sx={{ color: '#E1E1E1', fontSize: 28, fontWeight: 600, lineHeight: 'normal' }}
+                >
+                  Join Hands With Us !
+                </Typography>
+                <Typography className="course-subtitle-mobile" py={1}>
+                  Are you enthusiastic about advancing STEM education and motivating children to
+                  explore careers in STEM? Do you envision establishing your own enterprise to
+                  enhance your earnings?
+                </Typography>
+                <Typography className="course-subtitle-mobile" py={1}>
+                  Embrace the opportunity to join our partner program and contribute to the Robotics
+                  and Artificial Intelligence revolution. Revel in the gratification of owning a
+                  business that positively impacts the lives of children while generating
+                  substantial income! The STEM-Xpert Partner Program provides a Risk-free and
+                  Investment-free avenue for anyone aspiring to venture into the Robotics and AI
+                  Education sector.
+                </Typography>
+                <Typography className="course-subtitle-mobile" py={1}>
+                  Collaborate with STEM-Xpert to foster the next generation of innovators and
+                  brilliant thinkers!
+                </Typography>
+              </Box>
+            </Grid>
 
-          <Grid
-            item
-            xs={12}
-            sm={6}
-            className="image-box"
-            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          >
-            <Box sx={{ width: isMobile ? '100%' : '70%', height: '70%' }}>
-              <img
-                src="/assets/imagesWeb/partner/share.png"
-                alt="mainimg"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'contain',
-                  transform: 'scaleX(-1)',
-                }}
-              />
-            </Box>
+            <Grid
+              item
+              xs={12}
+              sm={6}
+              className="image-box"
+              sx={{ display: 'flex', alignItems: 'center', justifyContent: 'end' }}
+            >
+              <Box sx={{ width: isMobile ? '100%' : '70%', height: '70%' }}>
+                <img
+                  src="/assets/imagesWeb/partner/share.png"
+                  alt="mainimg"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    transform: 'scaleX(-1)',
+                  }}
+                />
+              </Box>
+            </Grid>
           </Grid>
-        </Grid>
-      </Stack>
+        </Stack>
+      </Container>
       <Container>
         <Grid container spacing={1} paddingY={5}>
           <Grid
@@ -270,33 +285,43 @@ function PartnerWithUs() {
                 {curriculumImages?.slice?.(3, 6)?.map((i, k) => (
                   <Box key={k} paddingTop={3}>
                     {i?.title === 'Learning Centers' ? (
-                       <Stack component="button" onClick={handleClick} className="franchisee-products-boxes" height={200}>
-                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
-                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
-                           <img
-                             alt={i?.title}
-                             src={i?.img}
-                             style={{ height: '100%', width: '100%', objectFit: 'contain' }}
-                             className="img-container-lab-curriculum"
-                           />
-                         </Stack>
-                         <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
-                       </Stack>
-                     </Stack>
-                    ) : (
-                    <Stack component={Link} href={i?.link} className="franchisee-products-boxes" height={200}>
-                      <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
-                        <Stack paddingTop={3} className="lab-curriculum-img-parent">
-                          <img
-                            alt={i?.title}
-                            src={i?.img}
-                            style={{ height: '100%', width: '100%', objectFit: 'contain' }}
-                            className="img-container-lab-curriculum"
-                          />
+                      <Stack
+                        component="button"
+                        onClick={handleClick}
+                        className="franchisee-products-boxes"
+                        height={200}
+                      >
+                        <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
+                          <Stack paddingTop={3} className="lab-curriculum-img-parent">
+                            <img
+                              alt={i?.title}
+                              src={i?.img}
+                              style={{ height: '100%', width: '100%', objectFit: 'contain' }}
+                              className="img-container-lab-curriculum"
+                            />
+                          </Stack>
+                          <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
                         </Stack>
-                        <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
                       </Stack>
-                    </Stack>
+                    ) : (
+                      <Stack
+                        component={Link}
+                        href={i?.link}
+                        className="franchisee-products-boxes"
+                        height={200}
+                      >
+                        <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
+                          <Stack paddingTop={3} className="lab-curriculum-img-parent">
+                            <img
+                              alt={i?.title}
+                              src={i?.img}
+                              style={{ height: '100%', width: '100%', objectFit: 'contain' }}
+                              className="img-container-lab-curriculum"
+                            />
+                          </Stack>
+                          <Stack className="lab-curriculum-box-title">{i?.title}</Stack>
+                        </Stack>
+                      </Stack>
                     )}
                   </Box>
                 ))}
@@ -456,7 +481,9 @@ function PartnerWithUs() {
       </Grid>
 
       {alignment === 'affiliateMarketing' && <AffiliatePage featuresBoxes={featuresBoxes} />}
-      {alignment === 'learningCenter' && <LearningPage refValue={scrollTargetRef} featuresBoxes={featuresBoxes} />}
+      {alignment === 'learningCenter' && (
+        <LearningPage refValue={scrollTargetRef} featuresBoxes={featuresBoxes} />
+      )}
       {alignment === 'countryPartner' && <CountryPage featuresBoxes={featuresBoxes} />}
       <Box
         flexDirection={isMobile ? 'column' : 'row'}
@@ -484,13 +511,13 @@ function PartnerWithUs() {
               Director, Global Sales
             </Typography>
           </Stack>
-          <Typography sx={{ color: '#d9cbcb', fontSize: 16, textAlign:'justify' }} py={1}>
+          <Typography sx={{ color: '#d9cbcb', fontSize: 16, textAlign: 'justify' }} py={1}>
             {`Shihab, a Dubai-based Entrepreneur and seasoned Trainer, boasts a stellar 13-year career, globally
               acknowledged as an employability expert. He shaped the UAE's market for seven years, holding 70+
               certifications, including NLP Master Practitioner and Emotional Intelligence Coach, blending business
               acumen with IT and psychology expertise.`}
           </Typography>
-          <Typography sx={{ color: '#d9cbcb', textAlign:'justify' }}>
+          <Typography sx={{ color: '#d9cbcb', textAlign: 'justify' }}>
             Founder and Managing Director of Skill Nest Training and Coaching Pvt Ltd, Mohammed
             Shihab seamlessly integrates education and business. Known for dynamic programs, he is a
             certified leader and behavioral trainer who leaves a lasting impact. Embrace Shihab, the

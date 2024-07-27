@@ -87,7 +87,7 @@ export default function HomePage() {
       link: '/robotics-atl-tinkering-lab',
 
       description:
-        'STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding,Robotics , AI , IoT. Our structured curriculum is aligned to NEP 2020 , CBSE ,ICSE ,IB Schools.  ',
+        'STEM Labs are innovation spaces to tinker and learn emerging technologies such as Coding,Robotics , AI , IoT. Our structured curriculum is aligned to NEP 2020 , CBSE , ICSE, IB Schools.  ',
       FeaturesLists: [
         'Align with National Education Policy',
         'Integrated curriculum for skill development',
@@ -107,7 +107,7 @@ export default function HomePage() {
       link: '/robotics-trainer',
 
       description:
-        'Our STEM Facilitator course up skills Graduates and Educators through experiential training on Coding, Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator. ',
+        'Our STEM Facilitator course upskills Graduates and Educators through experiential training on Coding, Robotics, AI, IoT and 3D Printing to Become a Certified STEM Facilitator. ',
       FeaturesLists: [
         'Expert Instruction',
         'Collaborative Learning',
@@ -287,7 +287,7 @@ export default function HomePage() {
             alignItems="center"
             justifyContent="center"
           >
-            <Stack display="flex" justifyContent="center" padding={5}>
+            <Stack display="flex" justifyContent="center" py={5}>
               <VideoPlayer videoId="45DYk9-ox38" height={300} width={500} />
             </Stack>
           </Grid>
@@ -302,7 +302,7 @@ export default function HomePage() {
             alignItems: isMobile ? ' flex-start' : 'center',
             justifyContent: 'center',
             pb: 5,
-            px: isMobile ? 1 : 10,
+            px: isMobile ? 3 : 10,
           }}
         >
           <img

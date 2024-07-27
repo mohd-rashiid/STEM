@@ -258,32 +258,33 @@ export default function LabPage() {
             </Grid>
           </Container>
         ) : (
-          <Grid container spacing={2} className="image-container" sx={{ marginTop: 3, pb: 3 }}>
-            {/* Image Column */}
+          <Container maxWidth="xl">
+            <Grid container spacing={2} className="image-container" sx={{ marginTop: 3, pb: 3 }}>
+              {/* Image Column */}
 
-            {/* Text Column */}
-            <Grid
-              item
-              xs={12}
-              sm={6}
-              className="content-box"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Box paddingLeft={13}>
-                <Typography className="stem-exp-course-head">
-                  Say Hello to &nbsp;
-                  <span className="lab-main-container-texts">STEM & Tinkering Lab</span>
-                </Typography>
-                <Typography className="course-subtitle" lineHeight={1.5}>
-                  STEM Labs are innovation spaces to tinker and learn emerging technologies such as
-                  Coding, Robotics, AI, IoT. Our structured curriculum is aligned with NEP 2020,
-                  CBSE, ICSE, IB Schools.
-                </Typography>
-                {/* <Stack alignItems="center" justifyContent="center" py={3}>
+              {/* Text Column */}
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Box>
+                  <Typography className="stem-exp-course-head">
+                    Say Hello to &nbsp;
+                    <span className="lab-main-container-texts">STEM & Tinkering Lab</span>
+                  </Typography>
+                  <Typography className="course-subtitle" lineHeight={1.5}>
+                    STEM Labs are innovation spaces to tinker and learn emerging technologies such
+                    as Coding, Robotics, AI, IoT. Our structured curriculum is aligned with NEP
+                    2020, CBSE, ICSE, IB Schools.
+                  </Typography>
+                  {/* <Stack alignItems="center" justifyContent="center" py={3}>
                   <Grid container spacing={2}>
                     <Grid item xs={6} md={5}>
                       <Button className="lab-main-button1">Go to School Login</Button>
@@ -294,50 +295,51 @@ export default function LabPage() {
                   </Grid>
                 </Stack> */}
 
-                <Grid display="flex" mt={3}>
-                  <a
-                    href={paths.public.school_login}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ textDecoration: 'none', color: 'white' }}
-                  >
-                    <Stack>
-                      <Button className="lab-main-button1">Go To School Login</Button>
-                    </Stack>
-                  </a>
-                  <a
-                    style={{ textDecoration: 'none', color: 'white' }}
-                    href={paths.public.school_regstration}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Stack ml={2}>
-                      <Button className="lab-main-button2">Experience Lab For Free</Button>
-                    </Stack>
-                  </a>
-                </Grid>
-              </Box>
+                  <Grid display="flex" mt={3}>
+                    <a
+                      href={paths.public.school_login}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                    >
+                      <Stack>
+                        <Button className="lab-main-button1">Go To School Login</Button>
+                      </Stack>
+                    </a>
+                    <a
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      href={paths.public.school_regstration}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Stack ml={2}>
+                        <Button className="lab-main-button2">Experience Lab For Free</Button>
+                      </Stack>
+                    </a>
+                  </Grid>
+                </Box>
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="image-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'end',
+                }}
+              >
+                <Box sx={{ width: '50%', height: '100%' }}>
+                  <img
+                    src="/assets/imagesWeb/Lab/main-image.png"
+                    alt="mainimg"
+                    style={{ width: '80%', height: '100%', objectFit: 'contain' }}
+                  />
+                </Box>
+              </Grid>
             </Grid>
-            <Grid
-              item
-              xs={12}
-              sm={6}
-              className="image-box"
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Box sx={{ width: '50%', height: '100%' }}>
-                <img
-                  src="/assets/imagesWeb/Lab/main-image.png"
-                  alt="mainimg"
-                  style={{ width: '80%', height: '100%', objectFit: 'contain' }}
-                />
-              </Box>
-            </Grid>
-          </Grid>
+          </Container>
         )}
       </StyledRoot>
       {/* video player */}
@@ -1021,24 +1023,26 @@ export default function LabPage() {
             //     {/* ) : ( */}
             //   </Container>
             // </Grid>
-            <Stack direction="row" justifyContent="center" alignItems="center" spacing={10}>
-              {LabEquipmentImages?.map((i, k) => (
-                <Box>
-                  <Box display="flex" justifyContent="center">
-                    <CardMedia
-                      component="img"
-                      alt={i?.title}
-                      src={i?.img}
-                      sx={{ height: '100px', width: '100px', objectFit: 'contain' }}
-                      // className="img-container-course"
-                    />
+            <Container maxWidth="xl">
+              <Stack direction="row" justifyContent="center" alignItems="center" spacing={10}>
+                {LabEquipmentImages?.map((i, k) => (
+                  <Box>
+                    <Box display="flex" justifyContent="center">
+                      <CardMedia
+                        component="img"
+                        alt={i?.title}
+                        src={i?.img}
+                        sx={{ height: '100px', width: '100px', objectFit: 'contain' }}
+                        // className="img-container-course"
+                      />
+                    </Box>
+                    <Typography className="course-box-title" fontWeight={700} pt={2}>
+                      {i?.title}
+                    </Typography>
                   </Box>
-                  <Typography className="course-box-title" fontWeight={700} pt={2}>
-                    {i?.title}
-                  </Typography>
-                </Box>
-              ))}
-            </Stack>
+                ))}
+              </Stack>
+            </Container>
           )}
         </Card>
       </Box>

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-import { Box, Card, Grid, Stack, Typography } from '@mui/material';
+import { Box, Card, Grid, Stack, Container, Typography } from '@mui/material';
 
 import { useDevice } from '../hooks/useResponsive';
 
@@ -122,25 +122,34 @@ function BranchSearch({ px }) {
     },
   ];
   return (
-    <Stack mt={px || 15}>
-      <Stack padding={2}>
-        {/* <Container> */}
-        <Box
-          mb={3}
-          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', px: isMobile === true ? 1 : 10 }}
-        >
-          <img
-            src="/assets/imagesWeb/Home/Location.png"
-            alt="mainimg"
-            style={{ width: '80px', height: '70px', objectFit: 'contain' }}
-          />
-          <Typography sx={{ mx: 1, color: '#FFF', fontSize: '20px', fontWeight: 0 }} className="font-normal-common">
-            Discover our Nearby centers !
-          </Typography>
-        </Box>
-        {/* </Container> */}
-      </Stack>
-      {/* <Stack>
+    <Container maxWidth="xl">
+      <Stack mt={px || 15}>
+        <Stack padding={2}>
+          {/* <Container> */}
+          <Box
+            mb={3}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-start',
+              px: isMobile === true ? 1 : 0,
+            }}
+          >
+            <img
+              src="/assets/imagesWeb/Home/Location.png"
+              alt="mainimg"
+              style={{ width: '80px', height: '70px', objectFit: 'contain' }}
+            />
+            <Typography
+              sx={{ mx: 1, color: '#FFF', fontSize: '20px', fontWeight: 0 }}
+              className="font-normal-common"
+            >
+              Discover our Nearby centers !
+            </Typography>
+          </Box>
+          {/* </Container> */}
+        </Stack>
+        {/* <Stack>
         {isMobile === true ? (
           <>
             <Box padding={2}>
@@ -416,62 +425,74 @@ function BranchSearch({ px }) {
         )}
       </Stack> */}
 
-      {/* <Typography sx={{ paddingLeft: isMobile === true ? 2 : 20, color: '#d9cbcb' }}>Nearby centers :</Typography> */}
-      <Grid container justifyContent="center" padding={2}>
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: isMobile === true ? 'column' : 'row',
-            gap: 2,
-          }}
-        >
-          {centerDatas.map((item, index) => (
-            <Card
-              key={index}
-              sx={{
-                width: isMobile === true ? '100%' : '365px',
-                height: isMobile === true ? '180px' : '200px',
-                backgroundColor: '#212121',
-                padding: 1,
-                boxShadow: 'none',
-                borderRadius: 4,
-              }}
-            >
-              <Stack
+        {/* <Typography sx={{ paddingLeft: isMobile === true ? 2 : 20, color: '#d9cbcb' }}>Nearby centers :</Typography> */}
+        <Grid container justifyContent="center" padding={2}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: isMobile === true ? 'column' : 'row',
+              gap: 2,
+            }}
+          >
+            {centerDatas.map((item, index) => (
+              <Card
+                key={index}
                 sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  height: '100%',
-                  color: '#666666',
-                  textAlign: 'center',
-                  padding: '',
+                  width: isMobile === true ? '100%' : '365px',
+                  height: isMobile === true ? '180px' : '200px',
+                  backgroundColor: '#212121',
+                  padding: 1,
+                  boxShadow: 'none',
+                  borderRadius: 4,
                 }}
               >
-                <Typography variant="h6" className="after-button-submit-headline">
-                  {item?.heading}
-                </Typography>
+                <Stack
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100%',
+                    color: '#666666',
+                    textAlign: 'center',
+                    padding: '',
+                  }}
+                >
+                  <Typography variant="h6" className="after-button-submit-headline">
+                    {item?.heading}
+                  </Typography>
 
-                {/* <Typography variant="body1" sx={{ mb: 3, fontSize: 12 }}>
+                  {/* <Typography variant="body1" sx={{ mb: 3, fontSize: 12 }}>
                   {item?.place}
                 </Typography> */}
-                <Typography variant="body1" sx={{ mb: 1, fontSize: 13, textTransform: 'capitalize' }}>
-                  {item?.center}
-                </Typography>
+                  <Typography
+                    variant="body1"
+                    sx={{ mb: 1, fontSize: 13, textTransform: 'capitalize' }}
+                  >
+                    {item?.center}
+                  </Typography>
 
-                <Typography variant="body1" className="after-button-submit" sx={{ fontSize: 13, px: 6 }}>
-                  {item?.address}
-                </Typography>
-                <Typography variant="body1" className="after-button-submit" sx={{ fontSize: 13, px: 6 }}>
-                  {item?.mobile}
-                </Typography>
-              </Stack>
-            </Card>
-          ))}
-        </Box>
-      </Grid>
-    </Stack>
+                  <Typography
+                    variant="body1"
+                    className="after-button-submit"
+                    sx={{ fontSize: 13, px: 6 }}
+                  >
+                    {item?.address}
+                  </Typography>
+                  <Typography
+                    variant="body1"
+                    className="after-button-submit"
+                    sx={{ fontSize: 13, px: 6 }}
+                  >
+                    {item?.mobile}
+                  </Typography>
+                </Stack>
+              </Card>
+            ))}
+          </Box>
+        </Grid>
+      </Stack>
+    </Container>
   );
 }
 
