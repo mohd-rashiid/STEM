@@ -61,7 +61,7 @@ export default function MainHeader() {
   const handleExamViewClick = () => {
     const logged = checkUserLogged();
     if (logged) {
-      router.push(paths.public.resource)
+      router.push(paths.auth.exams)
     }
   };
 
