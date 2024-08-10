@@ -104,6 +104,11 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
           },
         ] || []
       );
+    }
+  }, [isUpdate]);
+
+  useEffect(() => {
+    if (isUpdate?._id) {
       setTemplateType(isUpdate?.type);
     }
   }, [isUpdate]);
