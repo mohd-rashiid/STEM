@@ -95,7 +95,7 @@ export default function CertificateTemplateDialog({ open, setOpen, isUpdate, set
     reset(defaultValues);
   };
   useEffect(() => {
-    if (isUpdate?._id) {
+    if (isUpdate?._id && isUpdate?.background_image?.url) {
       setTemplatePreview(
         [
           {

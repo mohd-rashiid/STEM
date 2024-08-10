@@ -22,7 +22,7 @@ import { paths } from 'src/routes/routes/paths';
 // import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { Box, Grid, Button, Typography } from '@mui/material';
+import { Box, Grid, Stack, Button, Typography } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCertificateTemplate } from 'src/server/api/certificateTemplate';
@@ -284,7 +284,13 @@ export default function CertificateTemplateList({ studentId }) {
           {(tableData || [])?.map((item, key) => (
             <Grid item md="6" lg="4" sm="6" key={key}>
               <Card sx={{ p: 2, cursor: 'pointer' }} onClick={() => handleEditClick(item)}>
-                <img src={item?.background_image?.url} alt="" height={250} width="100%" />
+                {item?.background_image?.url ? (
+                  <img src={item?.background_image?.url} alt="" height={250} width="100%" />
+                ) : (
+                  <Stack height={250} width="100%" sx={{backgroundColor: "#f0f0f0"}}>
+                    <Typography margin="auto" display="block" color="gray">No template available</Typography>
+                  </Stack>
+                )}
                 <Box display="flex" alignItems="center" justifyContent="space-between" mt={2}>
                   {/* <Typography variant="h4" p={2}>
                     {item?.name}
