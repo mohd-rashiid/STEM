@@ -40,7 +40,7 @@ export default function StudentCertificateTableRow({
   handleDownloadPDF,
 }) {
   // const certificateRef = useRef(null);
-  const { certificate_number, createdAt, title, name, phone, email, exam, course, _id, image } = row;
+  const { certificate_number, createdAt, title, name, phone, email, student_exam, _id, image } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -127,7 +127,7 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{certificate_number}</TableCell>
 
-          <TableCell>{title}</TableCell>
+          <TableCell>{title || student_exam?.exam?.title}</TableCell>
 
           <TableCell>{name}</TableCell>
 
@@ -135,9 +135,9 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{email}</TableCell>
 
-          <TableCell>{exam?.title || '------'}</TableCell>
+          <TableCell>{student_exam?.exam?.title || '------'}</TableCell>
 
-          <TableCell>{course?.title || '------'}</TableCell>
+          <TableCell>{student_exam?.course?.title || '------'}</TableCell>
 
           <TableCell>
             <Button variant="outlined" onClick={handleDownloadPDF} disabled={!image?.url}>
