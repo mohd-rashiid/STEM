@@ -52,7 +52,7 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
   };
 
   // const imgUrl = 'https://upload.wikimedia.org/wikipedia/commons/7/70/Example.png' //for test only
-  
+
   const imgUrl = certificateData?.image?.url;
 
   const handleDownloadPDF = async () => {
@@ -72,7 +72,13 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
         const newHeight = imgHeight * ratio;
 
         pdf.addImage(img, 'PNG', 0, 0, newWidth, newHeight);
-        pdf.save(`${certificateData?.title}.pdf`);
+        pdf.save(
+          `${
+            certificateData?.title ||
+            certificateData?.student_exam?.exam?.title ||
+            certificateData?.student_exam?.course?.title
+          }.pdf`
+        );
       };
 
       img.src = imgUrl;
@@ -124,7 +130,12 @@ export default function StudentCertificateDialog({ open, setOpen, certificateDat
       }, 5000);
     }
     if (certificateType === 'img') {
-      UseDownloadImage(imgUrl, certificateData?.title);
+      UseDownloadImage(
+        imgUrl,
+        certificateData?.title ||
+          certificateData?.student_exam?.exam?.title ||
+          certificateData?.student_exam?.course?.title
+      );
       setTimeout(() => {
         setLoading(false);
         setOpen(false);
