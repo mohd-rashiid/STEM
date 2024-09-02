@@ -106,28 +106,28 @@ const Footer = () => {
                       sx={{
                         zIndex: 9,
                         // No need for absolute positioning here
-                        m: { xs: 2, md: 5, },
+                        m: { xs: 2, md: 5 },
                       }}
                     />
                   </Box>
-                      <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
-                        Be sure to take a look at our Terms of Use and Privacy Policy
-                      </Typography>
-                      <br />
-                      <Typography
-                        sx={{ color: '#A9A9A9' }}
-                        // textAlign={mdUp ? 'flex-start' : 'center'}
-                        textAlign='flex-start'
-                      >
-                        +91 9400 451 133
-                      </Typography>
-                      <Typography
-                        sx={{ color: '#A9A9A9', fontSize: '12px' }}
-                          // textAlign={mdUp ? 'flex-start' : 'center'}
-                          textAlign='flex-start'
-                      >
-                        contact@stem-xpert.com
-                      </Typography>
+                  <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
+                    Be sure to take a look at our Terms of Use and Privacy Policy
+                  </Typography>
+                  <br />
+                  <Typography
+                    sx={{ color: '#A9A9A9' }}
+                    // textAlign={mdUp ? 'flex-start' : 'center'}
+                    textAlign="flex-start"
+                  >
+                    +91 9400 451 133
+                  </Typography>
+                  <Typography
+                    sx={{ color: '#A9A9A9', fontSize: '12px' }}
+                    // textAlign={mdUp ? 'flex-start' : 'center'}
+                    textAlign="flex-start"
+                  >
+                    contact@stem-xpert.com
+                  </Typography>
                 </Grid>
               </Grid>
 
@@ -143,7 +143,7 @@ const Footer = () => {
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
                       // justifyContent={mdUp ? 'flex-start' : 'center'}
-                      justifyContent='flex-start'
+                      justifyContent="flex-start"
                       sx={{
                         color: '#FFF',
                         display: 'flex',
@@ -159,12 +159,12 @@ const Footer = () => {
                       <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
                         <ListItem
                           // TextAlign={mdUp ? 'flex-start' : 'center'}
-                          TextAlign='flex-start'
+                          TextAlign="flex-start"
                           sx={{
                             display: 'flex',
                             // alignItems: 'flex-start',
                             // textAlign: mdUp ? 'flex-start' : 'center',
-                            textAlign:'flex-start'
+                            textAlign: 'flex-start',
                           }}
                         >
                           <ListItemText
@@ -182,8 +182,8 @@ const Footer = () => {
                 <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
-                       // justifyContent={mdUp ? 'flex-start' : 'center'}
-                       justifyContent='flex-start'
+                      // justifyContent={mdUp ? 'flex-start' : 'center'}
+                      justifyContent="flex-start"
                       sx={{
                         color: '#FFF',
                         display: 'flex',
@@ -202,7 +202,7 @@ const Footer = () => {
                             display: 'flex',
                             alignItems: 'center',
                             // textAlign: mdUp ? 'flex-start' : 'center',
-                            textAlign:'flex-start'
+                            textAlign: 'flex-start',
                           }}
                         >
                           <ListItemText sx={{ color: '#A9A9A9' }} primary={item?.itemName} />

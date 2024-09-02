@@ -71,7 +71,11 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <Link href="/contactUs" target="_blank" rel="noreferrer">
+                  <Link
+                    href={`${paths.public.school_regstration}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Button
                       variant="contained"
                       size="large"
@@ -158,7 +162,11 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <Link href={`${paths.public.school_login}`} target="_blank" rel="noreferrer">
+                  <Link
+                    href={`${paths.public.school_regstration}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Button
                       variant="contained"
                       size="medium"

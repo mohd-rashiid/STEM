@@ -106,40 +106,42 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
   ];
 
   return (
-    <Stack style={{ padding: 5 }}>
-      {isMobile ? (
-        <Slider {...carouselSettingsMobile}>
-          {/* Carousel Slides */}
-          {videoCarouselId?.map((item, key) => (
-            <Stack key={key} style={{ border: 'none' }} px="20px">
-              {/* Slide 1 */}
-              <YouTube
-                videoId={item?.id}
-                className="video-carousal"
-                containerClassName=""
-                opts={optsVideo1}
-                onReady={onReadyVideo1}
-              />
-            </Stack>
-          ))}
-        </Slider>
-      ) : (
-        <Slider {...carouselSettings}>
-          {/* Carousel Slides */}
-          {videoCarouselId?.map((video, k) => (
-            <Container key={k}>
-              {/* Slide 1 */}
-              <YouTube
-                videoId={video?.id}
-                className="video-carousal"
-                containerClassName=""
-                opts={optsVideo1}
-                onReady={onReadyVideo1}
-              />
-            </Container>
-          ))}
-        </Slider>
-      )}
-    </Stack>
+    <Container maxWidth="xl">
+      <Stack style={{ padding: 5 }}>
+        {isMobile ? (
+          <Slider {...carouselSettingsMobile}>
+            {/* Carousel Slides */}
+            {videoCarouselId?.map((item, key) => (
+              <Stack key={key} style={{ border: 'none' }} px="20px">
+                {/* Slide 1 */}
+                <YouTube
+                  videoId={item?.id}
+                  className="video-carousal"
+                  containerClassName=""
+                  opts={optsVideo1}
+                  onReady={onReadyVideo1}
+                />
+              </Stack>
+            ))}
+          </Slider>
+        ) : (
+          <Slider {...carouselSettings}>
+            {/* Carousel Slides */}
+            {videoCarouselId?.map((video, k) => (
+              <Container key={k}>
+                {/* Slide 1 */}
+                <YouTube
+                  videoId={video?.id}
+                  className="video-carousal"
+                  containerClassName=""
+                  opts={optsVideo1}
+                  onReady={onReadyVideo1}
+                />
+              </Container>
+            ))}
+          </Slider>
+        )}
+      </Stack>
+    </Container>
   );
 }

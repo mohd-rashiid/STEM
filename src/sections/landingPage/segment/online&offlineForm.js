@@ -1,6 +1,16 @@
 import React from 'react';
 
-import { Box, Card, Grid, Link, Stack, Button, Typography, CardContent } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Link,
+  Stack,
+  Button,
+  Container,
+  Typography,
+  CardContent,
+} from '@mui/material';
 
 // import { paths } from 'src/routes/routes/paths';
 
@@ -78,7 +88,7 @@ function Form() {
           </Card>
         </Box>
       ) : (
-        <Box>
+        <Container maxWidth="xl">
           <Card
             className="img-headline"
             style={{
@@ -154,7 +164,7 @@ function Form() {
               </Grid>
             </Grid>
           </Card>
-        </Box>
+        </Container>
       )}
     </div>
   );

@@ -293,11 +293,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       phone: data?.phone?.toString(),
       country: data?.country?.value,
       head_partner: selectedPartner?.value || null,
-      partner_type:
-        (type !== 'affiliate' &&
-          selectedPartner?.value !== partnerData?._id &&
-          selectedPartnerType?.value) ||
-        null,
+      partner_type: (type !== 'affiliate' && selectedPartnerType?.value) || null,
       type:
         role === 'partner' && partnerDetails?.type === 'country_head'
           ? partnerDetails?.type
@@ -421,44 +417,42 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               )}
             </Stack>
             <Stack direction="row" spacing={2}>
-              {type &&
-                (type === 'sub_head' || type === 'country_head') &&
-                selectedPartner?.value !== partnerData?._id && (
-                  <Autocomplete
-                    id="partner-select-demo"
-                    sx={{ width: '100%' }}
-                    options={optionPartnerType}
-                    autoHighlight
-                    getOptionLabel={(option) => option.label}
-                    isOptionEqualToValue={(option, value) => option.value === value.value}
-                    renderOption={(props, option) => (
-                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                        {option?.label}
-                      </Box>
-                    )}
-                    onChange={handlePartnerTypeAutocompleteChange}
-                    value={selectedPartnerType}
-                    // defaultValue={
-                    //   selectedPartnerType?.value
-                    //     ? selectedPartnerType
-                    //     : {
-                    //         label: 'select partner type...',
-                    //         value: '',
-                    //       }
-                    // }
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Partner Type"
-                        name="partner_type"
-                        onChange={(e) => setSearchPartnerTypeText(e.target.value)}
-                        inputProps={{
-                          ...params.inputProps,
-                        }}
-                      />
-                    )}
-                  />
-                )}
+              {type && (type === 'sub_head' || type === 'country_head') && (
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  options={optionPartnerType}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  onChange={handlePartnerTypeAutocompleteChange}
+                  value={selectedPartnerType}
+                  // defaultValue={
+                  //   selectedPartnerType?.value
+                  //     ? selectedPartnerType
+                  //     : {
+                  //         label: 'select partner type...',
+                  //         value: '',
+                  //       }
+                  // }
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      name="partner_type"
+                      onChange={(e) => setSearchPartnerTypeText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+              )}
               {(type === 'affiliate' || type === 'sub_head') && (
                 <Autocomplete
                   id="partner-select-demo"

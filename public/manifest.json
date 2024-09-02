@@ -1,6 +1,6 @@
 {
-  "name": "Minimal UI",
-  "short_name": "Minimal UI",
+  "name": "Stem-Xpert",
+  "short_name": "stem-xpert",
   "display": "standalone",
   "start_url": "/",
   "theme_color": "#000000",

@@ -202,7 +202,7 @@ export default function SubscriptionView() {
       dispatch,
       subscriptionId: subscriptionData?._id,
       handleCloseDeleteDialog,
-      subscriptionPage: table.page + 1 
+      subscriptionPage: table.page + 1,
     };
     dispatch(deleteSubscriptionList(credentials));
   };
@@ -261,7 +261,7 @@ export default function SubscriptionView() {
           open={openSubscriptionDialog}
           isUpdate={subscriptionData}
           setSubscriptionData={setSubscriptionData}
-          subscriptionPage= {table.page + 1}
+          subscriptionPage={table.page + 1}
         />
       )}
 
@@ -446,23 +446,17 @@ export default function SubscriptionView() {
                     />
                   ))}
                 </TableBody>
-                {totalPage <= 0 && (
-                  <EmptyContent
-                    filled
-                    title="No Data"
-                    sx={{
-                      py: 10,
-                    }}
-                  />
-                )}
-                {/* <TableEmptyRows
-                  height={denseHeight}
-                  emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
-                />
-
-                <TableNoData notFound={notFound} /> */}
               </Table>
             </Scrollbar>
+            {totalPage <= 0 && (
+              <EmptyContent
+                filled
+                title="No Data"
+                sx={{
+                  py: 10,
+                }}
+              />
+            )}
           </TableContainer>
 
           <TablePaginationCustom

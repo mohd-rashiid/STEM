@@ -8,9 +8,12 @@ import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
 
 import { getSettingsDetails } from 'src/server/api/settings';
+
+import WhatsappIcon from 'src/sections/landingPage/segment/WhatsappIcon';
 
 function MobileFooter({ company, quick }) {
   const dispatch = useDispatch();
@@ -181,6 +184,16 @@ function MobileFooter({ company, quick }) {
                     <WhatsAppIcon sx={{ marginRight: 1 }} />
                   </a>
                 )}
+                {socialLinks?.instagram && (
+                  <a
+                    href={socialLinks?.instagram}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <InstagramIcon sx={{ marginRight: 1 }} />
+                  </a>
+                )}
               </Box>
             </Grid>
           </Grid>
@@ -190,7 +203,7 @@ function MobileFooter({ company, quick }) {
         <Box display="flex" alignItems="center" justifyContent="center" padding={3}>
           <Typography className="footer-copyrights">
             <span style={{ color: '#767676', fontSize: 14 }}>© 2024</span>
-            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEMxpert.com</span>{' '}
+            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEM-xpert.com</span>{' '}
             <span style={{ color: '#767676', fontSize: 12 }}>
               All rights reserved.
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -202,6 +215,7 @@ function MobileFooter({ company, quick }) {
             </span>
           </Typography>
         </Box>
+        <WhatsappIcon link={socialLinks?.whatsapp} />
       </footer>
     </div>
   );
