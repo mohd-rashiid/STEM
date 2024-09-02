@@ -41,7 +41,8 @@ export default function ExamTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, createdAt, description, exam_type, _id, is_active, is_time_limited, duration } = row;
+  const { title, createdAt, description, exam_type, _id, is_active, is_time_limited, duration } =
+    row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -91,7 +92,7 @@ export default function ExamTableRow({
     };
 
     dispatch(updateExamDetails(UpdateCredentials));
-  }
+  };
 
   const handleToggleLimit = (e, value) => {
     const UpdateCredentials = {
@@ -105,7 +106,7 @@ export default function ExamTableRow({
     };
 
     dispatch(updateExamDetails(UpdateCredentials));
-  }
+  };
 
   return (
     <>

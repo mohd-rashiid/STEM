@@ -34,7 +34,7 @@ export default function PartnerCommissionTableToolbar({
   const [countrySearchText, setCountrySearchText] = useState('');
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const dispatch = useDispatch();
-  
+
   // const { sate, setSate } = dateFilter;
   const { partnerType, countryList } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,

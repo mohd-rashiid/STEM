@@ -57,9 +57,9 @@ export default function DashboardSchoolApp() {
     }
   }, [isOnBoarded, isSuccess, navigate, schoolUserProfile]);
 
-  useEffect(()=> {
-    dispatch(getSchoolUserProfile ({dispatch}))
-  },[dispatch])
+  useEffect(() => {
+    dispatch(getSchoolUserProfile({ dispatch }));
+  }, [dispatch]);
 
   const settings = useSettingsContext();
 

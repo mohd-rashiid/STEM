@@ -325,33 +325,36 @@ export default function EarningListView({ minimal, partnerId }) {
                 />
               ))}
             </Tabs>
-            {partnerProfile?.type !== 'affiliate' && ExcelData && ExcelData?.earnings && ExcelData?.earnings?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
+            {partnerProfile?.type !== 'affiliate' &&
+              ExcelData &&
+              ExcelData?.earnings &&
+              ExcelData?.earnings?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="Earning-List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
                   }}
                 >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.earnings.length})
-                </CSVLink>
-              </Button>
-            )}
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="Earning-List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.earnings.length})
+                  </CSVLink>
+                </Button>
+              )}
             <Chip
               color="success"
               variant="filled"

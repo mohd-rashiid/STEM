@@ -190,7 +190,7 @@ export default function Course() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -341,7 +341,10 @@ export default function Course() {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => { setSort(newValue); table.setPage(0) }}
+              onChange={(e, newValue) => {
+                setSort(newValue);
+                table.setPage(0);
+              }}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -450,12 +453,12 @@ export default function Course() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 {loading && (
@@ -473,7 +476,6 @@ export default function Course() {
                     </TableRow>
                   </TableBody>
                 )}
-
 
                 <TableBody>
                   {(tableData || []).map((row, index) => (
@@ -503,7 +505,7 @@ export default function Course() {
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 />  */}
 
-                < TableNoData notFound={notFound} />
+                <TableNoData notFound={notFound} />
               </Table>
             </Scrollbar>
           </TableContainer>

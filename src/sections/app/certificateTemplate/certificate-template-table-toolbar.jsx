@@ -27,7 +27,7 @@ export default function CertificateTemplateTableToolbar({
 
   setSelectedStudent,
   setSelectedStudentExam,
-  studentId
+  studentId,
   // dateFilter,
 }) {
   const popover = usePopover();
@@ -37,7 +37,7 @@ export default function CertificateTemplateTableToolbar({
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const {  studentList, studentExamsList } = useSelector((state) => ({
+  const { studentList, studentExamsList } = useSelector((state) => ({
     studentList: state.student.students,
     studentExamsList: state.studentExam.studentExams,
   }));
@@ -70,7 +70,7 @@ export default function CertificateTemplateTableToolbar({
       page: 1,
       search: studentSearchText,
       limit: 10,
-      school:'',
+      school: '',
       student_type: '',
       dispatch,
     };
@@ -121,7 +121,7 @@ export default function CertificateTemplateTableToolbar({
       dispatch(getAllStudentExam(credentials));
     }
   }, [dispatch, studentId, studentExamSearchText]);
-  
+
   return (
     <>
       <Stack
@@ -268,5 +268,5 @@ CertificateTemplateTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   setSelectedStudentExam: PropTypes.any,
   setSelectedStudent: PropTypes.any,
-  studentId:PropTypes.any
+  studentId: PropTypes.any,
 };

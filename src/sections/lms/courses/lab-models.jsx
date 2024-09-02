@@ -29,7 +29,7 @@ function LabModels({
   ...other
 }) {
   const theme = useTheme();
-  const isWeb = useResponsive('up', 'sm')
+  const isWeb = useResponsive('up', 'sm');
   const carousel = useCarousel({
     slidesToShow: 4,
     arrows: true,
@@ -65,11 +65,11 @@ function LabModels({
 
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
-        {!isWeb && (
-      <Stack direction="row" spacing={1} justifyContent="end" mb={2}>
-          <ArrowBackIcon onClick={carousel.onPrev}/>
-          <ArrowForwardIcon onClick={carousel.onNext}/>
-      </Stack>
+      {!isWeb && (
+        <Stack direction="row" spacing={1} justifyContent="end" mb={2}>
+          <ArrowBackIcon onClick={carousel.onPrev} />
+          <ArrowForwardIcon onClick={carousel.onNext} />
+        </Stack>
       )}
       <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
         {modifiedList?.map((item) => (
@@ -87,10 +87,16 @@ function LabModels({
         ))}
       </Carousel>
       {isWeb && (
-      <Stack direction="row" justifyContent="end" mr={1} mt={2}>
-          <ArrowBackIosNewIcon onClick={carousel.onPrev} sx={{cursor:'pointer', position:'absolute', top:30, left:-35, fontSize:35}}/>
-          <ArrowForwardIosIcon onClick={carousel.onNext} sx={{cursor:'pointer', position:'absolute', top:30, right:-13, fontSize:35}} />
-      </Stack>
+        <Stack direction="row" justifyContent="end" mr={1} mt={2}>
+          <ArrowBackIosNewIcon
+            onClick={carousel.onPrev}
+            sx={{ cursor: 'pointer', position: 'absolute', top: 30, left: -35, fontSize: 35 }}
+          />
+          <ArrowForwardIosIcon
+            onClick={carousel.onNext}
+            sx={{ cursor: 'pointer', position: 'absolute', top: 30, right: -13, fontSize: 35 }}
+          />
+        </Stack>
       )}
     </Box>
   );

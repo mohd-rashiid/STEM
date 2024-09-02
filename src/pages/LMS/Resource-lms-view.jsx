@@ -118,20 +118,20 @@ export default function ResourceLmsView() {
           />
         </Card> */}
         <Stack mt={3}>
-        <TextField
-          fullWidth
-          className="small-select"
-          onChange={(e) => setSearchText(e.target.value)}
-          placeholder="Search resource"
-          sx={{ width: '30%' }}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-              </InputAdornment>
-            ),
-          }}
-        />
+          <TextField
+            fullWidth
+            className="small-select"
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Search resource"
+            sx={{ width: '30%' }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+          />
         </Stack>
         {loading ? (
           <CircularProgress size={35} color="inherit" sx={{ display: 'flex', m: 'auto', mt: 1 }} />

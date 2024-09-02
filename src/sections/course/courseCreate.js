@@ -44,7 +44,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     labModelList: state.labModel.labModel,
   }));
 
-  const isUpdateData = !!isUpdate?._id
+  const isUpdateData = !!isUpdate?._id;
 
   console.log(role);
   const handleClose = () => {
@@ -149,7 +149,7 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
         const credential = {
           state: {
             ...isUpdate,
-            images: newImage
+            images: newImage,
           },
           CourseId: isUpdate?._id,
           dispatch,

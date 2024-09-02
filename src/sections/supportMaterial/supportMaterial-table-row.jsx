@@ -116,13 +116,18 @@ export default function SupportMaterialTableRow({
         <TableCell>
           {pdf_url?.[0]?._id && (
             <Tooltip title="PDF available, view pdf">
-              <a href={pdf_url?.[0]?.url} target="_blank" rel="noreferrer" download={pdf_url?.[0]?.url}>
+              <a
+                href={pdf_url?.[0]?.url}
+                target="_blank"
+                rel="noreferrer"
+                download={pdf_url?.[0]?.url}
+              >
                 <TextSnippetRoundedIcon
                   sx={{ mr: 1.5, cursor: 'pointer' }}
                   fontSize="medium"
                   color="warning"
                 />
-              </a >
+              </a>
             </Tooltip>
           )}
           {video_url?.[0]?._id && (

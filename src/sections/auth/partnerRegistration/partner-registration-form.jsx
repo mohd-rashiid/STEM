@@ -50,13 +50,13 @@ export default function PartnerRegistrationForm({ openDialog }) {
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
-  const UAE_COUNTRY_ID = selectedCountry === "660f7c95ca0f7e05752a3820"
+  const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
 
   const RegisterPartnerSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     phone: Yup.string().required('Phone required'),
-      // .min(10, 'Phone must be at least 10 characters')
-      // .max(10, 'Phone must not exceed 10 characters'),
+    // .min(10, 'Phone must be at least 10 characters')
+    // .max(10, 'Phone must not exceed 10 characters'),
     email: Yup.string().email().required('Email is required'),
     qualification: Yup.string(),
     type: Yup.string(),
@@ -174,7 +174,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    ...(searchValueState && stateList?.states || []).map((results) => ({
+    ...((searchValueState && stateList?.states) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -200,7 +200,7 @@ export default function PartnerRegistrationForm({ openDialog }) {
   };
 
   const optionDistrict = [
-    ...(searchValueDistrict && districtList?.districts || []).map((results) => ({
+    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -419,12 +419,12 @@ export default function PartnerRegistrationForm({ openDialog }) {
                 label="Agree to terms and conditions"
                 sx={{ flexGrow: 1, pl: 3 }}
               />
-                         <Typography
-              variant="caption"
-              display="flex"
-              alignItems="center"
-              sx={{ ml: -2 }}
-            ><Typography color="red" pr={0.5}>*</Typography>Required field</Typography>
+              <Typography variant="caption" display="flex" alignItems="center" sx={{ ml: -2 }}>
+                <Typography color="red" pr={0.5}>
+                  *
+                </Typography>
+                Required field
+              </Typography>
             </Stack>
             <Grid>
               <LoadingButton

@@ -125,7 +125,7 @@ export default function StudentCertificateTableToolbar({
   const handleTextFieldChangeCourse = (event) => {
     setCourseSearchText(event.target.value);
   };
-  
+
   useEffect(() => {
     // Check if studentId is not present
     if (!studentId) {
@@ -313,5 +313,5 @@ StudentCertificateTableToolbar.propTypes = {
   setSelectedExam: PropTypes.any,
   setSelectedStudent: PropTypes.any,
   studentId: PropTypes.any,
-  setSelectedCourse: PropTypes.any
+  setSelectedCourse: PropTypes.any,
 };

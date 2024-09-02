@@ -123,7 +123,15 @@ export default function Student() {
       dispatch,
     };
     dispatch(getAllStudents(credentials));
-  }, [dispatch, searchText, table.page, storedRowsPerPage, table.rowsPerPage, selectedSchool?.value, sortDate]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedSchool?.value,
+    sortDate,
+  ]);
 
   useEffect(() => {
     setTableData(studentsList?.students);
@@ -145,7 +153,7 @@ export default function Student() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -323,7 +331,6 @@ export default function Student() {
             isSearchAvailable
             setSelectedSchool={setSelectedSchool}
             dateFilter={{ state: sortDate, setState: setSortDate }}
-
           />
 
           {!table?.dense && selectedSchool?.label && (
@@ -390,12 +397,12 @@ export default function Student() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

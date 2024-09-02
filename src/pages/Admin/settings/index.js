@@ -20,7 +20,7 @@ function SettingsPage() {
           mb: { xs: 3, md: 5 },
         }}
       />
-      <SettingsForm/>
+      <SettingsForm />
     </Container>
   );
 }

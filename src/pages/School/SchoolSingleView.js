@@ -15,35 +15,34 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcru
 import SchoolProfileView from 'src/sections/school/school-profile-view';
 
 export default function SchoolDetailsPage() {
-
   return (
     <>
-    <MetaHelmet title="School" />
-    <Container maxWidth="xl">
-      <CustomBreadcrumbs
-        heading="School View"
-        links={[
-          {
-            name: 'Dashboard',
-            href: paths.dashboard.root,
-          },
+      <MetaHelmet title="School" />
+      <Container maxWidth="xl">
+        <CustomBreadcrumbs
+          heading="School View"
+          links={[
+            {
+              name: 'Dashboard',
+              href: paths.dashboard.root,
+            },
 
-          {
-            name: 'Schools',
-            href: paths.dashboard.school,
-          },
+            {
+              name: 'Schools',
+              href: paths.dashboard.school,
+            },
 
-          {
-            name: 'School View',
-          },
-        ]}
-        action="" // add create button here
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
-      />
-      <SchoolProfileView />
-    </Container>
-  </>
+            {
+              name: 'School View',
+            },
+          ]}
+          action="" // add create button here
+          sx={{
+            mb: { xs: 3, md: 5 },
+          }}
+        />
+        <SchoolProfileView />
+      </Container>
+    </>
   );
 }

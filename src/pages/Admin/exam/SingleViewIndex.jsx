@@ -62,23 +62,23 @@ export default function CourseSingleView() {
           }}
         >
           <Stack>
-            <Typography variant='h5' fontWeight={700}>
+            <Typography variant="h5" fontWeight={700}>
               Title: {ExamDetails?.title}
             </Typography>
-            <Typography variant='subtitle2' fontWeight={400}>
+            <Typography variant="subtitle2" fontWeight={400}>
               {ExamDetails?.description}
             </Typography>
           </Stack>
           <Stack>
-            <Typography variant='subtitle1' fontWeight={600} display='flex'>
+            <Typography variant="subtitle1" fontWeight={600} display="flex">
               Course:
-              <Typography variant='subtitle1' fontWeight={400} pl='5px'>
+              <Typography variant="subtitle1" fontWeight={400} pl="5px">
                 {ExamDetails?.course?.title}
               </Typography>
             </Typography>
-            <Typography variant='subtitle1' fontWeight={600} display='flex'>
+            <Typography variant="subtitle1" fontWeight={600} display="flex">
               Exam Type:
-              <Typography variant='subtitle1' fontWeight={400} pl='5px'>
+              <Typography variant="subtitle1" fontWeight={400} pl="5px">
                 {ExamDetails?.exam_type}
               </Typography>
             </Typography>

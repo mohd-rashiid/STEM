@@ -98,7 +98,6 @@ export default function ProfileHome({ info, posts }) {
     </Card>
   );
 
-
   const address = partnerDetails?.address;
 
   const renderSocials = (

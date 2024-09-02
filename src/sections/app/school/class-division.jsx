@@ -4,8 +4,6 @@ import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import { CardMedia } from '@mui/material';
 
-
-
 // ----------------------------------------------------------------------
 
 export default function ClassAndDivision({ title, total, icon, sx, ...other }) {
@@ -22,10 +20,10 @@ export default function ClassAndDivision({ title, total, icon, sx, ...other }) {
       {...other}
     >
       <Box>
-        <Box sx={{ mb: 1,color: 'text.secondary', typography: 'subtitle2' }}>{title}</Box>
+        <Box sx={{ mb: 1, color: 'text.secondary', typography: 'subtitle2' }}>{title}</Box>
         <Box sx={{ typography: 'h3' }}>{total}</Box>
       </Box>
-{/* 
+      {/* 
       <Box
         sx={{
           lineHeight: 0,
@@ -33,7 +31,7 @@ export default function ClassAndDivision({ title, total, icon, sx, ...other }) {
           alignItems:'center'
         }}
       > */}
-         <CardMedia component='img' alt={icon} src={icon} sx={{ height: "100px", width: "100px"}} />
+      <CardMedia component="img" alt={icon} src={icon} sx={{ height: '100px', width: '100px' }} />
       {/* </Box> */}
     </Card>
   );

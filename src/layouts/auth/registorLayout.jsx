@@ -18,7 +18,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
   const mdUp = useResponsive('up', 'md');
   const screen1024Up = useResponsive('up', 1024);
   const renderLogo = (
-
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
         <Logo
@@ -87,7 +86,6 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       flexDirection="row"
       sx={{
         mt: 5,
-
       }}
     >
       <Stack>

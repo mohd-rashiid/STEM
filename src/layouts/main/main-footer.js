@@ -76,7 +76,7 @@ const MainFooter = () => {
             borderBottom: '1px solid #FFFFFF1A',
           }}
         >
-          <Container maxWidth='xxl'>
+          <Container maxWidth="xxl">
             <Grid container spacing={3}>
               {/* Company Info */}
               <Grid item xs={12} md={6}>
@@ -161,14 +161,14 @@ const MainFooter = () => {
                             display: 'flex',
                             // alignItems: 'flex-start',
                             textAlign: mdUp ? 'flex-start' : 'center',
-                            pb:1
+                            pb: 1,
                           }}
                         >
                           <ListItemText
                             justifyContent={mdUp ? 'flex-start' : 'center'}
                             sx={{ color: '#FFFFFFB2' }}
                             primary={item?.itemName}
-                            className='footer-item'
+                            className="footer-item"
                           />
                         </ListItem>
                       </Link>
@@ -201,10 +201,14 @@ const MainFooter = () => {
                             alignItems: 'center',
                             textAlign: mdUp ? 'flex-start' : 'center',
                             fontWeight: '300',
-                            pb:1
+                            pb: 1,
                           }}
                         >
-                          <ListItemText className='footer-item' sx={{ color: '#FFFFFFB2' }} primary={item?.itemName} />
+                          <ListItemText
+                            className="footer-item"
+                            sx={{ color: '#FFFFFFB2' }}
+                            primary={item?.itemName}
+                          />
                         </ListItem>
                       </Link>
                     ))}
@@ -232,27 +236,39 @@ const MainFooter = () => {
                   sx={{ display: 'flex', alignItems: 'center', color: colors.white }}
                 >
                   {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                  <a href="https://www.facebook.com/StemXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
-                      <FacebookIcon sx={{ marginRight: 1 }} />
-                    </a>
-                    <a href="https://twitter.com/STEMXpert" target='_blank' style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer">
-                      {' '}
-                      <TwitterIcon sx={{ marginRight: 1 }} />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/company/techgeniusinnovations/"
-                      target='_blank'
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
-                    >
-                      <LinkedInIcon sx={{ marginRight: 1 }} />
-                    </a>
-                    <a
-                      href="https://api.whatsapp.com/send?phone=9400451133"
-                      target='_blank'
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }} rel="noreferrer"
-                    >
-                      <WhatsAppIcon sx={{ marginRight: 1 }} />
-                    </a>
+                  <a
+                    href="https://www.facebook.com/StemXpert"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <FacebookIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://twitter.com/STEMXpert"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    {' '}
+                    <TwitterIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/techgeniusinnovations/"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <LinkedInIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://api.whatsapp.com/send?phone=9400451133"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon sx={{ marginRight: 1 }} />
+                  </a>
                   {/* <YouTubeIcon /> */}
                 </Box>
               </Grid>

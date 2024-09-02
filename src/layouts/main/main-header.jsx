@@ -35,8 +35,8 @@ import AccountPopover from '../common/account-popover';
 
 export default function MainHeader() {
   const theme = useTheme();
-  const location = useLocation()
-  const router = useRouter()
+  const location = useLocation();
+  const router = useRouter();
 
   const mdUp = useResponsive('up', 'md');
   const mobile = useResponsive('down', 'md');
@@ -44,8 +44,7 @@ export default function MainHeader() {
 
   const { enqueueSnackbar } = useSnackbar();
   const { role } = useGetRoles();
-  const { token } = useGetToken(TOKEN_PREFIX)
-
+  const { token } = useGetToken(TOKEN_PREFIX);
 
   const checkUserLogged = () => {
     if (!token && role !== 'student') {
@@ -61,7 +60,7 @@ export default function MainHeader() {
   const handleExamViewClick = () => {
     const logged = checkUserLogged();
     if (logged) {
-      router.push(paths.auth.exams)
+      router.push(paths.auth.exams);
     }
   };
 
@@ -85,8 +84,15 @@ export default function MainHeader() {
         padding={1}
         sx={{ backgroundColor: colors.stem_blue }}
       >
-        <Typography variant={mobile ? 'caption' : 'body2'} textAlign="center" className="footer-copyrights" color={colors.white}>
-          EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more events!
+        <Typography
+          variant={mobile ? 'caption' : 'body2'}
+          textAlign="center"
+          className="footer-copyrights"
+          color={colors.white}
+        >
+          EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
+          <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
+          events!
         </Typography>
       </Stack>
 
@@ -111,9 +117,10 @@ export default function MainHeader() {
           }),
         }}
       >
-        <Container maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? "xl" : "xl"}
-          sx={{ height: 1, display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
-
+        <Container
+          maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? 'xl' : 'xl'}
+          sx={{ height: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+        >
           <LogoAcademy />
 
           {/* <Stack
@@ -144,17 +151,29 @@ export default function MainHeader() {
           {mdUp && <CourseSearchBar />}
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
-          <Box sx={{ display: "flex", alignItems: 'center' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
-              {!token && mdUp && <LoginButton variant='contained' sx={{ backgroundColor: colors.stem_blue, color: colors?.white }} title='Sign up' path={paths.public.academy_regstration} />}
-              {!token && mdUp && <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />}
-              {mdUp &&
+              {!token && mdUp && (
+                <LoginButton
+                  variant="contained"
+                  sx={{ backgroundColor: colors.stem_blue, color: colors?.white }}
+                  title="Sign up"
+                  path={paths.public.academy_regstration}
+                />
+              )}
+              {!token && mdUp && (
+                <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />
+              )}
+              {mdUp && (
                 <Button
                   onClick={handleExamViewClick}
-                  variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
+                  variant="outlined"
+                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                >
                   My Exams
-                </Button>}
-                {/* {mdUp &&
+                </Button>
+              )}
+              {/* {mdUp &&
                 <Button
                   onClick={handleResourceViewClick}
                   variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
@@ -165,7 +184,6 @@ export default function MainHeader() {
             </Stack>
             {token && <AccountPopover />}
           </Box>
-
         </Container>
       </Toolbar>
 

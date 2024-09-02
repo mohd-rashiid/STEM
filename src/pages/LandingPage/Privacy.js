@@ -97,7 +97,14 @@ function Privacy() {
           <Typography variant="h5"> 6. Contact Us </Typography>
           If you have any questions about this Policy or wish to exercise your rights, you can
           contact us at Email: &nbsp;
-          <a href="mailto:contact@stem-xpert.com" target='_blank' rel="noreferrer" style={{color:'white'}}>contact@stem-xpert.com</a>
+          <a
+            href="mailto:contact@stem-xpert.com"
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: 'white' }}
+          >
+            contact@stem-xpert.com
+          </a>
         </Typography>
         <br />
 

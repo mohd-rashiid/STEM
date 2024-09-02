@@ -146,7 +146,9 @@ export const examSlice = createSlice({
 
       const modifiedExamContentList = {
         ...jsonState,
-        examContents: Array.isArray(newExamContentList) ? [action.payload, ...newExamContentList] : [action.payload],
+        examContents: Array.isArray(newExamContentList)
+          ? [action.payload, ...newExamContentList]
+          : [action.payload],
       };
       state.loading = false;
       state.examContentDetails = action.payload;
@@ -157,61 +159,64 @@ export const examSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-// single View exam content
-[getExamContentDetails.pending]: (state) => {
-  state.loading = true;
-},
-[getExamContentDetails.fulfilled]: (state, action) => {
-  state.loading = false;
-  state.examContentDetails = action.payload;
-  state.error = {};
-},
-[getExamContentDetails.rejected]: (state, action) => {
-  state.loading = false;
-  state.error = action.error;
-},
-// update exam content
-[updateExamContentDetails.pending]: (state) => {
-  state.loading = true;
-},
+    // single View exam content
+    [getExamContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getExamContentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.examContentDetails = action.payload;
+      state.error = {};
+    },
+    [getExamContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // update exam content
+    [updateExamContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
 
-[updateExamContentDetails.fulfilled]: (state, action) => {
-  const jsonState = covertToJSON(state)?.examContents;
-  const modifiedExamContentList = {
-    ...jsonState,
-    examContents: jsonState.examContents?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
-  };
+    [updateExamContentDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.examContents;
+      const modifiedExamContentList = {
+        ...jsonState,
+        examContents: jsonState.examContents?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
 
-  state.loading = false;
-  // state.examContents = modifiedExamContentList;
-  state.examDetails = action.payload;
-  state.examContents = modifiedExamContentList;
-  state.error = {};
-},
-[updateExamContentDetails.rejected]: (state, action) => {
-  state.loading = false;
-  state.error = action.error;
-},
-// delete exam content
-[deleteExamContent.pending]: (state) => {
-  state.loading = true;
-},
+      state.loading = false;
+      // state.examContents = modifiedExamContentList;
+      state.examDetails = action.payload;
+      state.examContents = modifiedExamContentList;
+      state.error = {};
+    },
+    [updateExamContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // delete exam content
+    [deleteExamContent.pending]: (state) => {
+      state.loading = true;
+    },
 
-[deleteExamContent.fulfilled]: (state, action) => {
-  const jsonState = covertToJSON(state)?.examContents;
-  const modifiedExamContentList = {
-    ...jsonState,
-    examContents: jsonState.examContents?.filter((examContents) => examContents._id !== action.payload),
-  };
-  state.loading = false;
-  state.examContents = modifiedExamContentList;
-  state.error = {};
-},
-[deleteExamContent.rejected]: (state, action) => {
-  state.loading = false;
-  state.error = action.error;
-},
-
+    [deleteExamContent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.examContents;
+      const modifiedExamContentList = {
+        ...jsonState,
+        examContents: jsonState.examContents?.filter(
+          (examContents) => examContents._id !== action.payload
+        ),
+      };
+      state.loading = false;
+      state.examContents = modifiedExamContentList;
+      state.error = {};
+    },
+    [deleteExamContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 

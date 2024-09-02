@@ -1,7 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Box, Card, Grid, Link, Stack, Button, Container, Typography, CardContent } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Link,
+  Stack,
+  Button,
+  Container,
+  Typography,
+  CardContent,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -13,133 +23,158 @@ function AffiliatePage({ featuresBoxes }) {
   console.log(isMobile);
   return (
     <div>
-        <Stack sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <img
-            src="/assets/imagesWeb/partner/affiliate.jpeg"
-            alt=""
-            style={{ objectFit: 'cover', height: isMobile ? 'auto' : '75vh', width: '80%', borderRadius: 10 }}
-          />
-        </Stack>
-        <Stack py={2}>
-          <Box
-            sx={{
+      <Stack sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <img
+          src="/assets/imagesWeb/partner/affiliate.jpeg"
+          alt=""
+          style={{
+            objectFit: 'cover',
+            height: isMobile ? 'auto' : '75vh',
+            width: '80%',
+            borderRadius: 10,
+          }}
+        />
+      </Stack>
+      <Stack py={2}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Card
+            className="img-headline"
+            style={{
+              backgroundColor: '#212121',
+              border: 'none',
+              height: isMobile ? 'auto' : '500px',
+              borderRadius: '15px',
+              padding: '10px',
+              margin: '10px',
+              boxShadow: 'none',
+              width: 1100,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Card
-              className="img-headline"
-              style={{
-                backgroundColor: '#212121',
-                border: 'none',
-                height: isMobile ? 'auto' : '500px',
-                borderRadius: '15px',
-                padding: '10px',
-                margin: '10px',
-                boxShadow: 'none',
-                width: 1100,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Grid container spacing={3}>
-                {/* Image - col-6 */}
-                <Grid item xs={12} md={6}>
-                  <CardContent
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      height: '100%',
-                    }}
-                  >
-                    <Stack textAlign="" spacing={2} padding={0}>
-                      <Stack display="flex" alignItems="">
-                        <img
-                          src="/assets/imagesWeb/partner/affiliate.png"
-                          alt="mainimg"
-                          style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 10 }}
-                        />
-                      </Stack>
+            <Grid container spacing={3}>
+              {/* Image - col-6 */}
+              <Grid item xs={12} md={6}>
+                <CardContent
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: '100%',
+                  }}
+                >
+                  <Stack textAlign="" spacing={2} padding={0}>
+                    <Stack display="flex" alignItems="">
+                      <img
+                        src="/assets/imagesWeb/partner/affiliate.png"
+                        alt="mainimg"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          borderRadius: 10,
+                        }}
+                      />
                     </Stack>
-                  </CardContent>
-                </Grid>
+                  </Stack>
+                </CardContent>
+              </Grid>
 
-                {/* Inputs - col-6 */}
-                <Grid item xs={12} md={6}>
-                  {/* Add your inputs here */}
-                  <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
-                    <Typography className="lab-experience-box-title">Affiliate Marketing</Typography>
-                    <Stack>
-                      <Typography className="affiliate-box-title-description" textAlign="justify" sx={{ py: 2, pr:1 }}>
-                        {`Elevate your income by showcasing STEM-Xpert products within your local community, network, or
+              {/* Inputs - col-6 */}
+              <Grid item xs={12} md={6}>
+                {/* Add your inputs here */}
+                <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
+                  <Typography className="lab-experience-box-title">Affiliate Marketing</Typography>
+                  <Stack>
+                    <Typography
+                      className="affiliate-box-title-description"
+                      textAlign="justify"
+                      sx={{ py: 2, pr: 1 }}
+                    >
+                      {`Elevate your income by showcasing STEM-Xpert products within your local community, network, or
                         on social media platforms. If you're a marketing enthusiast with influential skills, adept at
                         driving traffic, and skilled in building relationships with potential customers, seize the
                         opportunity to collaborate with STEM-Xpert and thrive as a successful Affiliate Marketer.`}
-                      </Typography>
-                      <Typography className="affiliate-box-title-description" textAlign="justify" pr={1}>
-                        Our commitment extends to providing comprehensive operational and marketing support, along with
-                        the necessary resources for your success. Each partner will receive a personalized dashboard for
-                        tracking sales activity and monitoring referral income. Join forces with STEM-Xpert and embark
-                        on a journey towards lucrative affiliate marketing success.
-                      </Typography>
-                    </Stack>
+                    </Typography>
+                    <Typography
+                      className="affiliate-box-title-description"
+                      textAlign="justify"
+                      pr={1}
+                    >
+                      Our commitment extends to providing comprehensive operational and marketing
+                      support, along with the necessary resources for your success. Each partner
+                      will receive a personalized dashboard for tracking sales activity and
+                      monitoring referral income. Join forces with STEM-Xpert and embark on a
+                      journey towards lucrative affiliate marketing success.
+                    </Typography>
                   </Stack>
-                  {/* Submit Button */}
-                  <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                    <Link href={`${paths.public.partner_regstration}`} target="_blank" rel="noreferrer">
-                      <Button
-                        variant="contained"
-                        size="medium"
-                        className="px-5"
-                        sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
-                      >
-                        Become an Affiliate Partner 
-                      </Button>
-                    </Link>
-                  </Stack>
-                </Grid>
-              </Grid>
-            </Card>
-          </Box>
-        </Stack>
-        <Stack py={isMobile ? 0 : 2}>
-          <Stack className="feature" p={isMobile && 3}>
-            <Typography className="feature-title">Features</Typography>
-          </Stack>
-          <Container>
-            <Grid container spacing={isMobile ? '0' : 5} paddingY={3} paddingX={isMobile ? 0 : 5}>
-              {featuresBoxes?.map((i, k) => (
-                <Grid item md={6} key={k} py={isMobile && 1}>
-                  <Box
-                    display="flex"
-                    // alignItems={'center'}
-                    className={isMobile ? 'feature-partner-boxes-mobile' : 'feature-partner-boxes'}
-                    padding={5}
+                </Stack>
+                {/* Submit Button */}
+                <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
+                  <Link
+                    href={`${paths.public.partner_regstration}`}
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    <img
-                      alt={i?.title}
-                      src={i?.img}
-                      style={{
-                        height: isMobile ? ' 100%' : '60px',
-                        width: isMobile ? '' : '60px',
-                        objectFit: 'contain',
-                        padding: isMobile && 3,
-                      }}
-                    />
-                    <Stack className={isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}>
-                      {i?.title}
-                    </Stack>
-                  </Box>
-                </Grid>
-              ))}
+                    <Button
+                      variant="contained"
+                      size="medium"
+                      className="px-5"
+                      sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
+                    >
+                      Become an Affiliate Partner
+                    </Button>
+                  </Link>
+                </Stack>
+              </Grid>
             </Grid>
-          </Container>
+          </Card>
+        </Box>
+      </Stack>
+      <Stack py={isMobile ? 0 : 2}>
+        <Stack className="feature" p={isMobile && 3}>
+          <Typography className="feature-title">Features</Typography>
         </Stack>
-        {/* <Box
+        <Container>
+          <Grid container spacing={isMobile ? '0' : 5} paddingY={3} paddingX={isMobile ? 0 : 5}>
+            {featuresBoxes?.map((i, k) => (
+              <Grid item md={6} key={k} py={isMobile && 1}>
+                <Box
+                  display="flex"
+                  // alignItems={'center'}
+                  className={isMobile ? 'feature-partner-boxes-mobile' : 'feature-partner-boxes'}
+                  padding={5}
+                >
+                  <img
+                    alt={i?.title}
+                    src={i?.img}
+                    style={{
+                      height: isMobile ? ' 100%' : '60px',
+                      width: isMobile ? '' : '60px',
+                      objectFit: 'contain',
+                      padding: isMobile && 3,
+                    }}
+                  />
+                  <Stack
+                    className={isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}
+                  >
+                    {i?.title}
+                  </Stack>
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Stack>
+      {/* <Box
           flexDirection={isMobile ? 'column' : 'row'}
           alignItems="center"
           sx={{ display: 'flex', justifyContent: 'center' }}

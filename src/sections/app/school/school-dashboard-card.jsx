@@ -125,7 +125,7 @@ export default function SchoolDashboardCard({ post }) {
                   </Typography>
                 ) : (
                   <Typography variant="subtitle2" color="red" pt={1}>
-                     Not Subscribed
+                    Not Subscribed
                   </Typography>
                 )
               }

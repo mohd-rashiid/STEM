@@ -75,12 +75,16 @@ export default function ClassToolBar({ filterData }) {
       </Stack>
       <Stack direction="row" spacing={3} m={4}>
         <Box>
-          <Typography variant='caption' fontSize={15} fontWeight="bold" pr={1}>Lab Model :</Typography>
-          <Chip color='primary' size="small" label={selectedLabModel?.label} />
+          <Typography variant="caption" fontSize={15} fontWeight="bold" pr={1}>
+            Lab Model :
+          </Typography>
+          <Chip color="primary" size="small" label={selectedLabModel?.label} />
         </Box>
         <Box>
-          <Typography variant='caption' fontSize={15} fontWeight="bold" pr={1}>Session :</Typography>
-          <Chip color='default' size="small" label={selectedSession?.label} />
+          <Typography variant="caption" fontSize={15} fontWeight="bold" pr={1}>
+            Session :
+          </Typography>
+          <Chip color="default" size="small" label={selectedSession?.label} />
         </Box>
       </Stack>
     </Card>

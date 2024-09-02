@@ -47,8 +47,8 @@ export default function EarningsTableToolbar({
 
     schoolList: state.school.school,
   }));
-console.log(schoolList)
-console.log(setSearchValue)
+  console.log(schoolList);
+  console.log(setSearchValue);
   // const optionSchool = [
   //   { label: 'All', value: '' },
   //   ...(schoolList?.schools || []).map((results) => ({
@@ -62,7 +62,6 @@ console.log(setSearchValue)
   // const handleTextFieldChange = (event) => {
   //   setSearchValue(event.target.value);
 
-   
   // };
   useEffect(() => {
     const credentials = {

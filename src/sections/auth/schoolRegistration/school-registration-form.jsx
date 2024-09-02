@@ -60,13 +60,13 @@ export default function SchoolRegistrationForm({ openDialog }) {
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
   const [terms, setTerms] = useState(false);
 
-  const UAE_COUNTRY_ID = selectedCountry === "660f7c95ca0f7e05752a3820"
+  const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
 
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string().required('Phone is required'),
-      // .min(10, 'Phone must be at least 10 characters')
-      // .max(10, 'Phone must not exceed 10 characters'),
+    // .min(10, 'Phone must be at least 10 characters')
+    // .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
@@ -192,7 +192,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    ...(searchValueState && stateList?.states || []).map((results) => ({
+    ...((searchValueState && stateList?.states) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -216,7 +216,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
     setSearchValueDistrict(event.target.value);
   };
   const optionDistrict = [
-    ...(searchValueDistrict && districtList?.districts || []).map((results) => ({
+    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -242,10 +242,10 @@ export default function SchoolRegistrationForm({ openDialog }) {
             label="Partner Code"
             onChange={handlePartnerCodeChange}
             value={partnerCodeCheck}
-          // onChange={(e) => {
-          //   setPartnerCode(e.target.value);
-          //   dispatch(checkProductName(e.target.value));
-          // }}
+            // onChange={(e) => {
+            //   setPartnerCode(e.target.value);
+            //   dispatch(checkProductName(e.target.value));
+            // }}
           />
           {partnerCodeCheck && (
             <>
@@ -455,12 +455,12 @@ export default function SchoolRegistrationForm({ openDialog }) {
               label="Agree to terms and conditions"
               sx={{ flexGrow: 1, pl: 3 }}
             />
-            <Typography
-              variant="caption"
-              display="flex"
-              alignItems="center"
-              sx={{ ml: -2 }}
-            ><Typography color="red" pr={0.5}>*</Typography>Required field</Typography>
+            <Typography variant="caption" display="flex" alignItems="center" sx={{ ml: -2 }}>
+              <Typography color="red" pr={0.5}>
+                *
+              </Typography>
+              Required field
+            </Typography>
           </Stack>
           <Grid>
             <LoadingButton

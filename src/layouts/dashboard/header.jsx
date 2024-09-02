@@ -30,7 +30,7 @@ import AccountPopover from '../common/account-popover';
 export default function Header({ onOpenNav }) {
   const theme = useTheme();
   const settings = useSettingsContext();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const mdUp = useResponsive('up', 'md');
   const isNavHorizontal = settings.themeLayout === 'horizontal';
@@ -56,8 +56,8 @@ export default function Header({ onOpenNav }) {
           <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
         </IconButton>
       )}
-      <Tooltip title='go back'>
-        <IconButton size='small' onClick={() => navigate(-1)}>
+      <Tooltip title="go back">
+        <IconButton size="small" onClick={() => navigate(-1)}>
           <KeyboardDoubleArrowLeftIcon />
         </IconButton>
       </Tooltip>
@@ -113,8 +113,6 @@ export default function Header({ onOpenNav }) {
         </Stack>
 
         <AccountPopover changeTheme={changeTheme} />
-
-
       </Stack>
     </>
   );

@@ -107,7 +107,14 @@ export default function ProfileDetails({ formData }) {
         <Typography fontSize={15} fontWeight={600} component="div">
           {data?.lab_model?.title}
         </Typography>
-        <TextMaxLine fontSize={13} fontWeight={400} pt={2} color="text.secondary" line={3} className='bg-color-remove'>
+        <TextMaxLine
+          fontSize={13}
+          fontWeight={400}
+          pt={2}
+          color="text.secondary"
+          line={3}
+          className="bg-color-remove"
+        >
           {/* {data?.lab_model?.description?.slice(0, 200)}{' '}
             {data?.lab_model?.description?.length > 200 && '.....'} */}
           {data?.lab_model?.description ? parse(data?.lab_model?.description) : null}

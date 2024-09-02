@@ -80,7 +80,10 @@ export default function EarnCourse({ ...other }) {
               marginTop: '10px',
             }}
           >
-            <CopyToClipboard text={`${frontEndUrl}${paths.public.academy_landing}?ref_id=${other?.partnerCode}`} onCopy={handleCopy}>
+            <CopyToClipboard
+              text={`${frontEndUrl}${paths.public.academy_landing}?ref_id=${other?.partnerCode}`}
+              onCopy={handleCopy}
+            >
               <Button
                 // component={Link}
                 // to={`${paths.public.academy_landing}`}
@@ -104,7 +107,7 @@ export default function EarnCourse({ ...other }) {
             <Button
               component={Link}
               href={`${paths.public.academy_landing}`}
-              target='_blank'
+              target="_blank"
               variant="outlined"
               color="inherit"
               size="small"

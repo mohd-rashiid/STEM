@@ -31,7 +31,7 @@ const SupportMaterials = ({ materialData }) => {
       {isMaterials && (
         <Grid container spacing={1} mt="32px">
           {materialData?.supportMaterials?.map((item, key) => (
-            <Grid key={key} md="6" lg='6' sm='12' xs='12'>
+            <Grid key={key} md="6" lg="6" sm="12" xs="12">
               <Link
                 key={key}
                 to={paths?.dashboard?.lab_single(item?._id)}

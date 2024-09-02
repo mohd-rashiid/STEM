@@ -18,6 +18,7 @@
     "re:build-npm": "npm run rm:all && npm install && npm run build",
     "clear-all": "rm -rf build node_modules",
     "test": "react-scripts test",
+    "pretest": "./node_modules/.bin/eslint --ignore-path .gitignore . --fix",
     "prepare": "husky install"
   },
   "dependencies": {

@@ -83,7 +83,7 @@ export default function AccountPopover({ changeTheme }) {
   const logout = () => {
     popover.onClose();
     if (role === 'super_admin') {
-      navigate(paths.public.admin_login)
+      navigate(paths.public.admin_login);
     } else if (role === 'partner') {
       navigate(paths.public.partner_login);
     } else if (role === 'school_user') {
@@ -126,7 +126,7 @@ export default function AccountPopover({ changeTheme }) {
           // src={
           //   account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
           // }
-          src='default-image-url'
+          src="default-image-url"
           alt={partnerProfile?.name || schoolUserProfile?.name}
           sx={{
             width: 36,
@@ -134,7 +134,8 @@ export default function AccountPopover({ changeTheme }) {
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         >
-          {partnerProfile?.name?.charAt(0).toUpperCase() || schoolUserProfile?.name?.charAt(0).toUpperCase()}
+          {partnerProfile?.name?.charAt(0).toUpperCase() ||
+            schoolUserProfile?.name?.charAt(0).toUpperCase()}
         </Avatar>
         {/* <Avatar
           src={account?.photoURL}
@@ -179,8 +180,12 @@ export default function AccountPopover({ changeTheme }) {
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
               {
-              // eslint-disable-next-line no-nested-ternary
-              userType === 'country_head' ? 'Partner' : userType === 'sub_head' ? 'Sub Partner' : userType?.replace('_', ' ')
+                // eslint-disable-next-line no-nested-ternary
+                userType === 'country_head'
+                  ? 'Partner'
+                  : userType === 'sub_head'
+                    ? 'Sub Partner'
+                    : userType?.replace('_', ' ')
               }
               {userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
@@ -207,7 +212,13 @@ export default function AccountPopover({ changeTheme }) {
               sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
               <TextTruncate text={partnerProfile?.name || schoolUserProfile?.name} width={97} />
-              <Chip sx={{ ml: 1 }} label={role.replace('_', ' ')} variant="outlined" color="warning" size="small" />
+              <Chip
+                sx={{ ml: 1 }}
+                label={role.replace('_', ' ')}
+                variant="outlined"
+                color="warning"
+                size="small"
+              />
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>

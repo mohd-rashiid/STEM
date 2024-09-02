@@ -21,7 +21,7 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyBanner() {
   const mobile = useResponsive('down', 'md');
-  const router = useRouter()
+  const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
@@ -40,7 +40,7 @@ export default function AcademyBanner() {
   const handleExamViewClick = () => {
     const logged = checkUserLogged();
     if (logged) {
-      router.push(paths.auth.exams)
+      router.push(paths.auth.exams);
     }
   };
 
@@ -53,18 +53,17 @@ export default function AcademyBanner() {
         position: 'relative',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundImage:
-          'url(/assets/images/lms/academy_banner.png)',
+        backgroundImage: 'url(/assets/images/lms/academy_banner.png)',
       }}
     >
       <Container component={MotionContainer}>
         <Box
           sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
             height: mobile ? 100 : 200,
-            flexDirection: mobile ? 'column' : "row"
+            flexDirection: mobile ? 'column' : 'row',
           }}
         >
           <m.div variants={varFade().inRight}>
@@ -77,7 +76,7 @@ export default function AcademyBanner() {
               textAlign={mobile && 'center'}
             >
               Attend our online exams and <br />
-              Grab your  certificates!
+              Grab your certificates!
             </Typography>
           </m.div>
           <Button
@@ -90,7 +89,7 @@ export default function AcademyBanner() {
               fontWeight: 400,
             }}
             color="info"
-            className='no-hover-effect'
+            className="no-hover-effect"
             size="large"
             onClick={handleExamViewClick}
           >

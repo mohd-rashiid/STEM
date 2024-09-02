@@ -62,8 +62,7 @@ export default function PartnerSchoolSingleViewDialog({
         <div style={{ marginLeft: '15px' }}>
           <Typography variant="subtitle2">{isUpdate?.address?.address_line1}</Typography>
           <Typography variant="subtitle2">{isUpdate?.address?.address_line2}</Typography>
-          <Typography variant="subtitle2">{isUpdate?.address?.pincode}
-          </Typography>
+          <Typography variant="subtitle2">{isUpdate?.address?.pincode}</Typography>
           <Typography variant="subtitle2">
             {isUpdate?.address?.district?.name}, {isUpdate?.address?.state?.name}
           </Typography>

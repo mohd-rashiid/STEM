@@ -51,7 +51,7 @@ function SupportMaterial({ lab_model }) {
 
   const handleClear = () => {
     reset(defaultValues);
-    setMaterialPreview([])
+    setMaterialPreview([]);
   };
 
   const onSubmit = handleSubmit(async (data) => {

@@ -40,9 +40,20 @@ export default function StudentExamTableRow({
   index,
   page,
   rowsPerPage,
-  studentId
+  studentId,
 }) {
-  const { exam, createdAt, course, completion_percentage, pass_percentage, status, exam_grade, is_certificate_issued, _id, student } = row;
+  const {
+    exam,
+    createdAt,
+    course,
+    completion_percentage,
+    pass_percentage,
+    status,
+    exam_grade,
+    is_certificate_issued,
+    _id,
+    student,
+  } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -94,7 +105,7 @@ export default function StudentExamTableRow({
               }}
             />
           </TableCell>
-          
+
           {!studentId && <TableCell>{student?.name}</TableCell>}
           <TableCell>{exam?.title}</TableCell>
           <TableCell>{exam?.exam_type}</TableCell>
@@ -104,22 +115,20 @@ export default function StudentExamTableRow({
           <TableCell>{pass_percentage}</TableCell>
           <TableCell>
             <ListItemText
-              primary={<Label
-                variant="soft"
-                color={status === 'completed' ? 'success' : 'info'}
-              >
-                {status}
-              </Label>}
-              secondary={<>
-                {is_certificate_issued && (
-                  <Label
-                    variant="soft"
-                    color='warning'
-                  >
-                    Certificate Issued
-                  </Label>
-                )}
-              </>}
+              primary={
+                <Label variant="soft" color={status === 'completed' ? 'success' : 'info'}>
+                  {status}
+                </Label>
+              }
+              secondary={
+                <>
+                  {is_certificate_issued && (
+                    <Label variant="soft" color="warning">
+                      Certificate Issued
+                    </Label>
+                  )}
+                </>
+              }
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
               secondaryTypographyProps={{
                 mt: 0.5,
@@ -127,7 +136,6 @@ export default function StudentExamTableRow({
                 typography: 'caption',
               }}
             />
-
           </TableCell>
           <TableCell>{exam_grade?.grade}</TableCell>
         </TableRow>
@@ -191,5 +199,5 @@ StudentExamTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
-  studentId:PropTypes.any
+  studentId: PropTypes.any,
 };

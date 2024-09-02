@@ -84,7 +84,7 @@ export default function ResourceItem({
           {folder?.is_external_url && (
             <Tooltip title="View">
               <a href={folder?.external_url} target="_blank" rel="noreferrer">
-                <LaunchIcon fontSize="medium" sx={{ color: 'black', mt:0.5}} />{' '}
+                <LaunchIcon fontSize="medium" sx={{ color: 'black', mt: 0.5 }} />{' '}
               </a>
             </Tooltip>
           )}
@@ -178,7 +178,9 @@ export default function ResourceItem({
 
   const renderText = (
     <>
-    <TextMaxLine variant='subtitle1' line={2}>{folder.title}</TextMaxLine>
+      <TextMaxLine variant="subtitle1" line={2}>
+        {folder.title}
+      </TextMaxLine>
       {/* <ListItemText
         onClick={details.onTrue}
         primary={folder.title}

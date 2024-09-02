@@ -340,7 +340,7 @@ export default function Exams() {
               <Button
                 disableRipple
                 color="inherit"
-                variant='outlined'
+                variant="outlined"
                 onClick={popover.onOpen}
                 endIcon={
                   <Iconify

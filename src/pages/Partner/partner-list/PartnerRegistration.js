@@ -16,7 +16,7 @@ function PartnerRegistration() {
         <div className="register-view-container">
           <PartnerRegistrationView />
         </div>
-        <Box sx={{ minHeight: '550px', mt:20 }} />
+        <Box sx={{ minHeight: '550px', mt: 20 }} />
       </Stack>
     </div>
   );

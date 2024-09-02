@@ -83,7 +83,7 @@ export default function StudentTableRow({
             </Typography>
           </TableCell>
 
-           <TableCell>
+          <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}

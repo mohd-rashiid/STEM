@@ -274,11 +274,7 @@ const publicRoutes = [
   {
     path: 'admin-login',
     element: (
-      <AuthLayout
-        image={LoginAdmin}
-        title="Authenticate as an administrator"
-        userRole="admin"
-      >
+      <AuthLayout image={LoginAdmin} title="Authenticate as an administrator" userRole="admin">
         <LoginAdminPage role={AuthRoles.admin} />
       </AuthLayout>
     ),
@@ -286,11 +282,7 @@ const publicRoutes = [
   {
     path: 'partner-login',
     element: (
-      <AuthLayout
-        image={LoginPartner}
-        title="Authenticate as an partner"
-        userRole="partner"
-      >
+      <AuthLayout image={LoginPartner} title="Authenticate as an partner" userRole="partner">
         <LoginAdminPage role={AuthRoles.partner} />
       </AuthLayout>
     ),
@@ -298,11 +290,7 @@ const publicRoutes = [
   {
     path: 'school-login',
     element: (
-      <AuthLayout
-        image={LoginSchool}
-        title="Authenticate as an school admin"
-        userRole="school"
-      >
+      <AuthLayout image={LoginSchool} title="Authenticate as an school admin" userRole="school">
         <LoginAdminPage role={AuthRoles.school} />
       </AuthLayout>
     ),

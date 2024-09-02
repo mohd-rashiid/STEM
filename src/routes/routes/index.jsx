@@ -47,7 +47,6 @@ export default function Router() {
       ),
     },
     {
-
       path: '/dashboard',
       element: (
         <AuthGuard>
@@ -61,10 +60,10 @@ export default function Router() {
       children: [
         { element: <Navigate to="/dashboard/app" />, index: true },
         {
-          path: 'app', element: handleDashboardApp()
+          path: 'app',
+          element: handleDashboardApp(),
           // <OnBoardingGuard>
           // </OnBoardingGuard>
-
         },
         { path: 'profile', element: <AccountView /> },
 
@@ -72,7 +71,6 @@ export default function Router() {
         { path: '404', element: <Page404 /> },
         { path: '*', element: <Navigate to="/dashboard/404" /> },
       ],
-
     },
 
     // handle notfound routes
@@ -92,9 +90,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-              ...route,
-              children: [...route.children, ...adminRoutes],
-            }
+                ...route,
+                children: [...route.children, ...adminRoutes],
+              }
             : route
         );
         return modifiedRoute;
@@ -103,9 +101,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-              ...route,
-              children: [...route.children, ...partnerRoutes],
-            }
+                ...route,
+                children: [...route.children, ...partnerRoutes],
+              }
             : route
         );
         return modifiedRoute;
@@ -114,9 +112,9 @@ export default function Router() {
         const modifiedRoute = mainRouteContainer?.map((route) =>
           route.path === '/dashboard'
             ? {
-              ...route,
-              children: [...route.children, ...schoolUserRoutes],
-            }
+                ...route,
+                children: [...route.children, ...schoolUserRoutes],
+              }
             : route
         );
 
@@ -128,7 +126,7 @@ export default function Router() {
     }
   };
 
-  console.log("partner-registration", publicRoutes);
+  console.log('partner-registration', publicRoutes);
 
   return useRoutes([
     {

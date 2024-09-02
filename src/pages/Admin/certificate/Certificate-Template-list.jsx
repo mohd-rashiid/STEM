@@ -287,8 +287,10 @@ export default function CertificateTemplateList({ studentId }) {
                 {item?.background_image?.url ? (
                   <img src={item?.background_image?.url} alt="" height={250} width="100%" />
                 ) : (
-                  <Stack height={250} width="100%" sx={{backgroundColor: "#f0f0f0"}}>
-                    <Typography margin="auto" display="block" color="gray">No template available</Typography>
+                  <Stack height={250} width="100%" sx={{ backgroundColor: '#f0f0f0' }}>
+                    <Typography margin="auto" display="block" color="gray">
+                      No template available
+                    </Typography>
                   </Stack>
                 )}
                 <Box display="flex" alignItems="center" justifyContent="space-between" mt={2}>

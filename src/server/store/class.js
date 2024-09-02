@@ -10,7 +10,7 @@ export const classesSlice = createSlice({
     loading: false,
     error: {},
     classes: {},
-    deleteMessage:{}
+    deleteMessage: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -96,7 +96,7 @@ export const classesSlice = createSlice({
     [deleteClass.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
-      state.deleteMessage = action.error
+      state.deleteMessage = action.error;
     },
   },
 });

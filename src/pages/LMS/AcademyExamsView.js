@@ -38,7 +38,7 @@ function AcademyExamsView() {
 
   const currentExam = exams?.examContents?.[0]?.exam;
   const examDuration = parseInt(examDetails?.duration, 10);
-  console.log("examDuration d", examDuration);
+  console.log('examDuration d', examDuration);
 
   const timeForOneSetQuestion = examDuration * 60 * 1000;
   const clearLocalData = () => localStorage.removeItem('t');
@@ -184,12 +184,12 @@ function AcademyExamsView() {
   }, [dispatch, params?.exam]);
 
   const handleBeginExam = () => {
-      setStartExam(true);
-      setStartCountDown(true);
-      setCurrentTime(timeForOneSetQuestion);
-      clearLocalData();
-      localStorage?.setItem('b', true);
-      localStorage?.setItem('s', true);
+    setStartExam(true);
+    setStartCountDown(true);
+    setCurrentTime(timeForOneSetQuestion);
+    clearLocalData();
+    localStorage?.setItem('b', true);
+    localStorage?.setItem('s', true);
   };
 
   const renderContentBeforeExam = (
