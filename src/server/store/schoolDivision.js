@@ -40,7 +40,7 @@ export const schoolDivisionSlice = createSlice({
       // };
       const modifiedSchoolUserList = {
         ...jsonState,
-        schoolDivisions: action.payload
+        schoolDivisions: action.payload,
       };
       state.loading = false;
       state.schoolDivisions = modifiedSchoolUserList;
@@ -99,7 +99,9 @@ export const schoolDivisionSlice = createSlice({
       const jsonState = covertToJSON(state)?.schoolDivisions;
       const modifiedSchoolUserList = {
         ...jsonState,
-        schoolDivisions: jsonState.schoolDivisions?.filter((schoolDivisions) => schoolDivisions._id !== action.payload),
+        schoolDivisions: jsonState.schoolDivisions?.filter(
+          (schoolDivisions) => schoolDivisions._id !== action.payload
+        ),
       };
 
       state.loading = false;

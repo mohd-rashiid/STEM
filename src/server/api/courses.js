@@ -132,20 +132,28 @@ export const deleteCourse = createAsyncThunk('course/delete', async ({ CourseId,
   }
 });
 
-export const hardDeleteCourse = createAsyncThunk('course/hard/delete', async ({ CourseId, dispatch }) => {
-  try {
-    // const response = await del(`/course/admin/${CourseId}/`);
-    const response = await del(`/course/admin/${CourseId}/`);
-    if (response) {
-      dispatch(activeSnack({ type: 'success', message: response?.message || 'Course deleted successfully!' }));
-      return CourseId;
+export const hardDeleteCourse = createAsyncThunk(
+  'course/hard/delete',
+  async ({ CourseId, dispatch }) => {
+    try {
+      // const response = await del(`/course/admin/${CourseId}/`);
+      const response = await del(`/course/admin/${CourseId}/`);
+      if (response) {
+        dispatch(
+          activeSnack({
+            type: 'success',
+            message: response?.message || 'Course deleted successfully!',
+          })
+        );
+        return CourseId;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
     }
-    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-  } catch (error) {
-    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-    throw error?.response?.data?.message;
   }
-});
+);
 
 // public
 export const getAllPublicCourses = createAsyncThunk(

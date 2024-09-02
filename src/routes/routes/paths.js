@@ -15,9 +15,9 @@ export const paths = {
     partner_login: '/partner-login',
     school_login: '/school-login',
     academy_login: '/academy-login',
-    partner_regstration:'/partner/registration',
-    school_regstration:'/school-registration',
-    academy_regstration:'/academy-registration',
+    partner_regstration: '/partner/registration',
+    school_regstration: '/school-registration',
+    academy_regstration: '/academy-registration',
     home: '/home',
     resource: `${ROOTS.LMS}/resource`,
     academy_landing: ROOTS.LMS,
@@ -100,7 +100,7 @@ export const paths = {
 
     students: `${ROOTS.DASHBOARD}/students`,
     student_view: (id) => `${ROOTS.DASHBOARD}/student/${id}`,
-    student_exams:`${ROOTS.DASHBOARD}/student-exams`,
+    student_exams: `${ROOTS.DASHBOARD}/student-exams`,
 
     certificates: `${ROOTS.DASHBOARD}/certificates`,
     certificate_template: `${ROOTS.DASHBOARD}/certificate-template`,

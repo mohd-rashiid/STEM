@@ -23,7 +23,7 @@ export const PdfUploadCustom = ({
   isMultiple,
   theme,
   onChangeUpdate,
-  isUpdate
+  isUpdate,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -109,7 +109,11 @@ export const PdfUploadCustom = ({
       const res = await post(deleteDefaultUrl, {
         public_id: id,
       });
-      if (res?.result === 'ok' || res?.result === 'not found' || res?.message === 'File deleted successfully') {
+      if (
+        res?.result === 'ok' ||
+        res?.result === 'not found' ||
+        res?.message === 'File deleted successfully'
+      ) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
         dispatch(activeSnack({ type: 'success', message: 'File removed' }));
       } else {
@@ -171,7 +175,7 @@ export const PdfUploadCustom = ({
             <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Stack flexDirection="row" alignItems="center">
-                <Button variant="outlined" color="inherit" sx={{ color: 'gray', width:'200px' }}>
+                <Button variant="outlined" color="inherit" sx={{ color: 'gray', width: '200px' }}>
                   {title || 'Select File'}{' '}
                   {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
                 </Button>
@@ -259,7 +263,7 @@ PdfUploadCustom.propTypes = {
   imagesPreview: PropTypes.any,
   isMultiple: PropTypes.bool,
   onChangeUpdate: PropTypes.any,
-  isUpdate: PropTypes.any
+  isUpdate: PropTypes.any,
 };
 
 PdfUploadCustom.defaultProps = {

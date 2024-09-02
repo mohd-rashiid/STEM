@@ -16,9 +16,9 @@ export const createPartnerCommission = createAsyncThunk(
           page: 1,
           limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
           type: 'school',
-          dispatch
-        }
-        dispatch(getAllPartnerCommission(cred))
+          dispatch,
+        };
+        dispatch(getAllPartnerCommission(cred));
         dispatch(
           activeSnack({ type: 'success', message: 'partner commission created successfully' })
         );
@@ -77,7 +77,7 @@ export const updatePartnerCommissionDetails = createAsyncThunk(
   async ({ state, partnerCommissionId, dispatch, handleClose, handleClear }) => {
     try {
       // const URL = `/partner-commission/admin/${partnerCommissionId}`;
-      const BULK_URL = `/partner-commission/admin/update/bulk`
+      const BULK_URL = `/partner-commission/admin/update/bulk`;
 
       const response = await post(BULK_URL, state);
       if (response) {
@@ -119,9 +119,9 @@ export const deletePartnerCommission = createAsyncThunk(
           page: 1,
           limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
           type: 'school',
-          dispatch
-        }
-        dispatch(getAllPartnerCommission(cred))
+          dispatch,
+        };
+        dispatch(getAllPartnerCommission(cred));
         dispatch(
           activeSnack({ type: 'success', message: 'Partner Commission deleted Successfully' })
         );

@@ -30,14 +30,11 @@ export default function SupportMaterialTableToolbar({
   // const dispatch = useDispatch();
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
 
-
-
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
   const { labModelList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
-
   }));
   const { role } = useGetRoles();
   const handleFilterName = useCallback(
@@ -62,7 +59,6 @@ export default function SupportMaterialTableToolbar({
   const handleTextFieldChange = (event) => {
     setSearchValueLabModel(event.target.value);
   };
-
 
   useEffect(() => {
     const credentials = {
@@ -90,8 +86,6 @@ export default function SupportMaterialTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-
-
         {isSearchAvailable && (
           <Stack
             direction="row"

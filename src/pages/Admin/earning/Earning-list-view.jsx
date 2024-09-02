@@ -282,7 +282,10 @@ export default function EarningListView({ minimal, partnerId }) {
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
-              onChange={(e, newValue) => {setSort(newValue); table.setPage(0)}}
+              onChange={(e, newValue) => {
+                setSort(newValue);
+                table.setPage(0);
+              }}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -323,7 +326,7 @@ export default function EarningListView({ minimal, partnerId }) {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedPartnerType={setSelectedPartnerType}
             setSelectedPartner={setSelectedPartner}
-          // add other filters dropdown
+            // add other filters dropdown
           />
           {/* {!table?.dense && (
             <EarningTableFiltersResult
@@ -396,12 +399,12 @@ export default function EarningListView({ minimal, partnerId }) {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 {loading && (

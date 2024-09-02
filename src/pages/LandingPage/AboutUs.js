@@ -26,9 +26,9 @@ function AboutUs() {
             <Typography className="aboutpage-title1">About Us</Typography>
             <Box display="flex" alignItems="center" justifyContent="center">
               <Typography variant="subtitle2" className="aboutpage-subtitle">
-                We are committed to being of assistance. Should you have any inquiries regarding our products, services,
-                website, software, kits, or any other matter, please feel free to reach out to us. Our goal is to offer
-                the highest standard of service possible.
+                We are committed to being of assistance. Should you have any inquiries regarding our
+                products, services, website, software, kits, or any other matter, please feel free
+                to reach out to us. Our goal is to offer the highest standard of service possible.
               </Typography>
             </Box>
           </Grid>
@@ -43,7 +43,15 @@ function AboutUs() {
           }}
         >
           <Grid container>
-            <Grid item md={5} lg={5} xs={12} display="flex" alignItems="center" justifyContent="center">
+            <Grid
+              item
+              md={5}
+              lg={5}
+              xs={12}
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+            >
               <Grid display="flex" alignItems="center" justifyContent="center" pb={9} px={2}>
                 <LocationOnIcon sx={{ color: '#d9cbcb' }} />
               </Grid>
@@ -75,7 +83,14 @@ function AboutUs() {
         </Box>
         <Stack p={2}>
           <Grid display="flex" alignItems="center" justifyContent="center">
-            <Typography sx={{ fontSize: 30, fontFamily: 'Mail Sans Roman', fontWeight: 400, color: '#d9cbcb' }}>
+            <Typography
+              sx={{
+                fontSize: 30,
+                fontFamily: 'Mail Sans Roman',
+                fontWeight: 400,
+                color: '#d9cbcb',
+              }}
+            >
               Our Social Media
             </Typography>
           </Grid>
@@ -88,7 +103,10 @@ function AboutUs() {
                 <WhatsAppIcon sx={{ mx: 2 }} />
               </a>
               {/* <InstagramIcon sx={{ mx: 1 }} /> */}
-              <a href="https://www.facebook.com/StemXpert" style={{ textDecoration: 'none', color: '#d9cbcb' }}>
+              <a
+                href="https://www.facebook.com/StemXpert"
+                style={{ textDecoration: 'none', color: '#d9cbcb' }}
+              >
                 <FacebookIcon sx={{ mx: 2 }} />
               </a>
               <a
@@ -105,10 +123,16 @@ function AboutUs() {
                 <YouTubeIcon sx={{ mx: 2 }} />
               </a>
 
-              <a href="mailto:contact@stem-xpert.com" style={{ textDecoration: 'none', color: '#d9cbcb' }}>
+              <a
+                href="mailto:contact@stem-xpert.com"
+                style={{ textDecoration: 'none', color: '#d9cbcb' }}
+              >
                 <EmailIcon sx={{ mx: 2 }} />
               </a>
-              <a href="https://twitter.com/STEMXpert" style={{ textDecoration: 'none', color: '#d9cbcb' }}>
+              <a
+                href="https://twitter.com/STEMXpert"
+                style={{ textDecoration: 'none', color: '#d9cbcb' }}
+              >
                 {' '}
                 <TwitterIcon sx={{ mx: 2 }} />
               </a>

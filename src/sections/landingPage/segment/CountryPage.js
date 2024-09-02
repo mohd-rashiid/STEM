@@ -1,7 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Box, Card, Grid, Link, Stack, Button, Container, Typography, CardContent } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Link,
+  Stack,
+  Button,
+  Container,
+  Typography,
+  CardContent,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -86,20 +96,42 @@ function CountryPage({ featuresBoxes }) {
                 <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
                   <Typography className="lab-experience-box-title"> Partner </Typography>
                   <Stack>
-                    <Typography py={2} className="affiliate-box-title-description" textAlign="justify" pr={1}>
-                    Exciting opportunities await as a Partner with STEM-Xpert, offering the chance to influence the STEM education landscape in various capacities and achieve substantial income. Partnering with STEM-Xpert provides access to cutting-edge products, services, comprehensive training, ongoing support, a proven business model, and a supportive network of franchisees.
+                    <Typography
+                      py={2}
+                      className="affiliate-box-title-description"
+                      textAlign="justify"
+                      pr={1}
+                    >
+                      Exciting opportunities await as a Partner with STEM-Xpert, offering the chance
+                      to influence the STEM education landscape in various capacities and achieve
+                      substantial income. Partnering with STEM-Xpert provides access to cutting-edge
+                      products, services, comprehensive training, ongoing support, a proven business
+                      model, and a supportive network of franchisees.
                     </Typography>
-                    <Typography  pb={2} className="affiliate-box-title-description" textAlign="justify" pr={1}>
+                    <Typography
+                      pb={2}
+                      className="affiliate-box-title-description"
+                      textAlign="justify"
+                      pr={1}
+                    >
                       {`As a Partner, whether you're operating at the country, state, regional, or district level, you will play a pivotal role in developing and executing marketing plans aligned with the Company's vision and goals. Collaborating closely with regional teams, you'll identify and foster strategic alliances with organizations, drive impactful marketing campaigns, and closely monitor key performance metrics. Your efforts will contribute to blueprinting highly successful ventures in STEM education.`}
                     </Typography>
-                    <Typography className="affiliate-box-title-description" textAlign="justify" pr={1}>
+                    <Typography
+                      className="affiliate-box-title-description"
+                      textAlign="justify"
+                      pr={1}
+                    >
                       {`Furthermore, as a Partner, you'll have the gratifying opportunity to mentor affiliate marketers and partners, facilitating their success while also enhancing your own earning potential. Join us as we revolutionize STEM education together.`}
                     </Typography>
                   </Stack>
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                  <Link href={`${paths.public.partner_regstration}`} target="_blank" rel="noreferrer">
+                  <Link
+                    href={`${paths.public.partner_regstration}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Button
                       variant="contained"
                       size="medium"
@@ -139,7 +171,9 @@ function CountryPage({ featuresBoxes }) {
                       padding: isMobile && 5,
                     }}
                   />
-                  <Stack className={isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}>
+                  <Stack
+                    className={isMobile ? 'feature-lab-box-title-mobile' : 'feature-lab-box-title'}
+                  >
                     {i?.title}
                   </Stack>
                 </Box>

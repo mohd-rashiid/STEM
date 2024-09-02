@@ -143,25 +143,27 @@ export default function AllCourseShare({
                   </Grid>
                   <Grid>
                     <CopyToClipboard
-                    text={`${frontEndUrl}${paths.public.course_view(course?._id)}?ref_id=${partnerDetails?.findPartner?.partner_code}`}
-                    onCopy={handleCopy}
-                  >
-                    <Button
-                      variant="outlined"
-                      color="inherit"
-                      size="small"
-                      sx={{
-                        whiteSpace: 'nowrap',
-                        borderRadius: '500px',
-                        '&:hover': {
-                          backgroundColor: 'rgba(5, 153, 64, 0.09)',
-                          border: '1px solid rgba(5, 153, 64, 0.32)',
-                          color: '#059940',
-                        },
-                      }}
+                      text={`${frontEndUrl}${paths.public.course_view(course?._id)}?ref_id=${
+                        partnerDetails?.findPartner?.partner_code
+                      }`}
+                      onCopy={handleCopy}
                     >
-                      Share Course
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        color="inherit"
+                        size="small"
+                        sx={{
+                          whiteSpace: 'nowrap',
+                          borderRadius: '500px',
+                          '&:hover': {
+                            backgroundColor: 'rgba(5, 153, 64, 0.09)',
+                            border: '1px solid rgba(5, 153, 64, 0.32)',
+                            color: '#059940',
+                          },
+                        }}
+                      >
+                        Share Course
+                      </Button>
                     </CopyToClipboard>
                   </Grid>
                 </Stack>

@@ -1,7 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
-import { createSubscriptionList, deleteSubscriptionList, getAllSubscriptionList, updateSubscriptionListDetails } from '../api/subscription';
+import {
+  createSubscriptionList,
+  deleteSubscriptionList,
+  getAllSubscriptionList,
+  updateSubscriptionListDetails,
+} from '../api/subscription';
 
 export const subscriptionSlice = createSlice({
   name: 'subscription',
@@ -87,7 +92,9 @@ export const subscriptionSlice = createSlice({
       const jsonState = covertToJSON(state)?.subscriptions;
       const modifiedSubscriptionList = {
         ...jsonState,
-        subscriptions: jsonState.subscriptions?.filter((subscription) => subscription._id !== action.payload),
+        subscriptions: jsonState.subscriptions?.filter(
+          (subscription) => subscription._id !== action.payload
+        ),
       };
       state.loading = false;
       state.subscriptions = modifiedSubscriptionList;

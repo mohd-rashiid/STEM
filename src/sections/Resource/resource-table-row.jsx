@@ -31,7 +31,7 @@ export default function ResourceTableRow({
   index,
   page,
   rowsPerPage,
-  categoryValue
+  categoryValue,
 }) {
   const { createdAt, title, category, description, lab_model, course, exam } = row;
   const confirm = useBoolean();
@@ -42,7 +42,7 @@ export default function ResourceTableRow({
       {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size={30}/>
+            <CircularProgress size={30} />
           </TableCell>
         </TableRow>
       ) : (
@@ -150,5 +150,5 @@ ResourceTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
-  categoryValue: PropTypes.any
+  categoryValue: PropTypes.any,
 };

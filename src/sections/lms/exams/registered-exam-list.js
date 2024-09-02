@@ -38,7 +38,9 @@ const RegisteredExamList = ({ materialData, attendedExams, page, setPage, total 
   return (
     <>
       <Grid container spacing={mobile ? 0 : 1} mt="5px">
-        {materialData?.exams?.length <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
+        {materialData?.exams?.length <= 0 && (
+          <EmptyContent filled title="No Data" sx={{ py: 10 }} />
+        )}
         {materialData?.exams?.map((item, key) => (
           <Grid key={key} item md="4" sm={12} sx={{ width: mobile && '100%' }}>
             <Link

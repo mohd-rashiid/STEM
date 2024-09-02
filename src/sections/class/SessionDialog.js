@@ -9,12 +9,7 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import {
-  Stack,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-} from '@mui/material';
+import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
 
 // components
 
@@ -38,7 +33,7 @@ export default function SessionDialog({ open, setOpen, isUpdate, setIsUpdate }) 
   };
   const dispatch = useDispatch();
 
-  const { loading} = useSelector((state) => ({
+  const { loading } = useSelector((state) => ({
     loading: state.class.loading,
   }));
 

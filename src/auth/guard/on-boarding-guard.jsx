@@ -23,7 +23,11 @@ export default function OnBoardingGuard({ children }) {
 
   React.useEffect(() => {
     if (state1 !== 'isFromOnBoarding') {
-      if (role === 'school_user' && schoolUserProfile?._id && schoolUserProfile?.is_onboarded === false) {
+      if (
+        role === 'school_user' &&
+        schoolUserProfile?._id &&
+        schoolUserProfile?.is_onboarded === false
+      ) {
         router.push('/on-boarding');
       }
     }
@@ -35,4 +39,3 @@ export default function OnBoardingGuard({ children }) {
 OnBoardingGuard.propTypes = {
   children: PropTypes.node,
 };
-

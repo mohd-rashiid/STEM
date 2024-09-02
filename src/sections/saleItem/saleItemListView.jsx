@@ -52,7 +52,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
 
   const { loading, courses } = useSelector((state) => ({
     loading: state.Course.loading,
-    courses: state.Course.course
+    courses: state.Course.course,
   }));
 
   const [searchText, setSearchText] = useState();
@@ -82,7 +82,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
       limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText || '',
       school: selectedSchool,
-      sort:'',
+      sort: '',
       dispatch,
     };
     dispatch(getAllCourses(credentials));
@@ -256,5 +256,5 @@ export default function SaleItemListView({ minimal, partnerCode }) {
 
 SaleItemListView.propTypes = {
   minimal: PropTypes.any,
-  partnerCode: PropTypes.any
+  partnerCode: PropTypes.any,
 };

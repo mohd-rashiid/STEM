@@ -24,7 +24,7 @@ export const FileUploadCustom = ({
   theme,
   onChangeUpdate,
   isUpdate,
-  isNoPreview
+  isNoPreview,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -270,7 +270,7 @@ FileUploadCustom.propTypes = {
   isMultiple: PropTypes.bool,
   onChangeUpdate: PropTypes.any,
   isUpdate: PropTypes.any,
-  isNoPreview: PropTypes.any
+  isNoPreview: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {

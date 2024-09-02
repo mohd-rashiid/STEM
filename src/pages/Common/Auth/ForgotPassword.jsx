@@ -1,4 +1,3 @@
-
 import { Helmet } from 'react-helmet-async';
 
 import ForgotPassward from 'src/sections/auth/modern-forgot-password-view';

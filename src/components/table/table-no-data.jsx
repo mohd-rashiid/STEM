@@ -5,7 +5,6 @@ import TableCell from '@mui/material/TableCell';
 
 import EmptyContent from '../empty-content/empty-content';
 
-
 // ----------------------------------------------------------------------
 
 export default function TableNoData({ notFound, sx }) {

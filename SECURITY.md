@@ -4,14 +4,14 @@
 
 Use this section to inform users about which versions of your project are currently being supported with security updates.
 
-| Dependency        | Version Range     | Supported          |
-| ------------------ | ----------------- | ------------------ |
-| Node.js            | 16, 18            | :white_check_mark: |
-| React              | ^18.2.0            | :white_check_mark: |
-| Yup                | ^1.3.2             | :white_check_mark: |
-| Sass               | ^1.63.4            | :white_check_mark: |
-| Framer Motion      | ^10.16.16          | :white_check_mark: |
-| MUI Material       | ^5.15.4            | :white_check_mark: |
+| Dependency    | Version Range | Supported          |
+| ------------- | ------------- | ------------------ |
+| Node.js       | 16, 18        | :white_check_mark: |
+| React         | ^18.2.0       | :white_check_mark: |
+| Yup           | ^1.3.2        | :white_check_mark: |
+| Sass          | ^1.63.4       | :white_check_mark: |
+| Framer Motion | ^10.16.16     | :white_check_mark: |
+| MUI Material  | ^5.15.4       | :white_check_mark: |
 
 ## Reporting a Vulnerability
 

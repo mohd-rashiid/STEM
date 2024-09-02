@@ -42,17 +42,17 @@ export default function ResultItem({ title, groupLabel, onClickItem }) {
             {title}
           </Box>
         }
-      //   secondary={
-      //     <Box
-      //       key={index}
-      //       component="span"
-      //       sx={{
-      //         color: part.highlight ? 'primary.main' : 'text.secondary',
-      //       }}
-      //     >
-      //       {part.text}
-      //     </Box>
-      // }
+        //   secondary={
+        //     <Box
+        //       key={index}
+        //       component="span"
+        //       sx={{
+        //         color: part.highlight ? 'primary.main' : 'text.secondary',
+        //       }}
+        //     >
+        //       {part.text}
+        //     </Box>
+        // }
       />
 
       {groupLabel && <Label color="info">{groupLabel}</Label>}

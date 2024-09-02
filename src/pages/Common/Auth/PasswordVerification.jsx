@@ -6,16 +6,15 @@ import PasswordVerificationView from 'src/sections/auth/password-verification-vi
 
 // ----------------------------------------------------------------------
 
-export default function PasswordVerification({type}) {
+export default function PasswordVerification({ type }) {
   return (
     <>
       <MetaHelmet title="Confirm Password" />
 
-      <PasswordVerificationView type={type}/>
+      <PasswordVerificationView type={type} />
     </>
   );
 }
 PasswordVerification.propTypes = {
   type: PropTypes.any,
- 
 };

@@ -42,7 +42,7 @@ export const createPartner = createAsyncThunk(
             dispatch,
             limit: sessionStorage.getItem(`rowsPerPage_admin-partner`),
             sort: '',
-            type:''
+            type: '',
           })
         );
         return response;
@@ -183,9 +183,9 @@ export const updatePartnerProfile = createAsyncThunk(
       const response = await put(`/partner`, state);
       if (response) {
         const cred = {
-          enqueueSnackbar
-        }
-        dispatch(getPartnerProfile(cred))
+          enqueueSnackbar,
+        };
+        dispatch(getPartnerProfile(cred));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'Profile updated successfully' }));

@@ -275,7 +275,7 @@ export default function ResourceView() {
             ))}
           </Box>
         )}
-        {resources?.total <= 0 &&  <EmptyContent filled title="No Resources" sx={{ py: 6 }} />}
+        {resources?.total <= 0 && <EmptyContent filled title="No Resources" sx={{ py: 6 }} />}
         {resources?.total > 18 && (
           <Pagination
             onChange={(e, value) => setPageResource(value)}

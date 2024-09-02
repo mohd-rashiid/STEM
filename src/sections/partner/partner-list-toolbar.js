@@ -23,7 +23,7 @@ export default function PartnerTableToolbar({
   isSearchAvailable,
   setSelectedPartnerType,
   onFilters,
-  setPage
+  setPage,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -44,7 +44,7 @@ export default function PartnerTableToolbar({
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
-    setPage(0)
+    setPage(0);
   };
   const optionPartnerType = [
     { label: 'All', value: '' },
@@ -187,5 +187,5 @@ PartnerTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   setSelectedPartnerType: PropTypes.func,
   onFilters: PropTypes.func,
-  setPage:PropTypes.any
+  setPage: PropTypes.any,
 };

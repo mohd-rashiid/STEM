@@ -186,7 +186,7 @@ export default function EarningListView() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -260,7 +260,6 @@ export default function EarningListView() {
             },
           ]}
           action={
-
             <Stack flexDirection="row" spacing={2} alignItems="center">
               {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
                 <Button
@@ -304,7 +303,6 @@ export default function EarningListView() {
         />
 
         <Card>
-
           {/* <Tabs
             value={sort}
             onChange={(e, newValue) => setSort(newValue)}
@@ -342,7 +340,7 @@ export default function EarningListView() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -394,12 +392,12 @@ export default function EarningListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

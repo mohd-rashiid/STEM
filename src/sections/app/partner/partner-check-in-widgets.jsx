@@ -12,7 +12,7 @@ import { fNumber } from 'src/utils/format-number';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
-  const routes = useRouter()
+  const routes = useRouter();
   // const theme = useTheme();
 
   // const smUp = useResponsive('up', 'sm');
@@ -29,16 +29,16 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
   return (
     <Stack direction={{ xs: 'column', md: 'row' }} sx={{ display: 'flex', gap: '1rem' }}>
       {series.map((item, index) => (
-        <Card {...other} key={item.label} sx={{ width: '100%', }}>
+        <Card {...other} key={item.label} sx={{ width: '100%' }}>
           <Stack
             direction={{ xs: 'column', md: 'column' }}
-          // divider={
-          //   <Divider
-          //     orientation={smUp ? 'vertical' : 'horizontal'}
-          //     flexItem
-          //     sx={{ borderStyle: 'dashed' }}
-          //   />
-          // }
+            // divider={
+            //   <Divider
+            //     orientation={smUp ? 'vertical' : 'horizontal'}
+            //     flexItem
+            //     sx={{ borderStyle: 'dashed' }}
+            //   />
+            // }
           >
             <Stack
               onClick={() => routes?.push(item.link)}
@@ -51,18 +51,18 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
                 width: 1,
                 flexDirection: '',
                 textDecoration: 'none',
-                cursor: 'pointer'
+                cursor: 'pointer',
               }}
             >
               <Grid lg={6}>
-                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600', }}>
+                <Typography sx={{ mb: 0.5, fontSize: '14px', fontWeight: '600' }}>
                   {item.label}
                 </Typography>
-                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700', }}>
+                <Typography sx={{ mb: 0.5, fontSize: '32px', fontWeight: '700' }}>
                   {fNumber(item.total)}
                 </Typography>
 
-                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px', }}>
+                <Typography variant="body2" sx={{ fontWeight: '600', fontSize: '14px' }}>
                   {item.label1} : {fNumber(item.today)}
                 </Typography>
               </Grid>

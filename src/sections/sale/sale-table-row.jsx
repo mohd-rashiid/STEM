@@ -40,7 +40,7 @@ export default function SaleTableRow({
   index,
   page,
   rowsPerPage,
-  minimal
+  minimal,
 }) {
   const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
   // const navigate = useNavigate();
@@ -139,7 +139,8 @@ export default function SaleTableRow({
                 sx={{ fontWeight: 600 }}
                 onClick={() => handleEditClick(row)}
               >
-               {" "}({sale_item?.course?.lab_model?.title})
+                {' '}
+                ({sale_item?.course?.lab_model?.title})
               </Typography>
             </TableCell>
           )}
@@ -157,12 +158,13 @@ export default function SaleTableRow({
                 sx={{ fontWeight: 600 }}
                 onClick={() => handleEditClick(row)}
               >
-               {" "}({sale_item?.school?.lab_model?.title})
+                {' '}
+                ({sale_item?.school?.lab_model?.title})
               </Typography>
             </TableCell>
           )}
 
-          <TableCell align={minimal ? 'left' : "center"} sx={{ textTransform: 'capitalize' }}>
+          <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
             {type}
           </TableCell>
 
@@ -207,11 +209,14 @@ export default function SaleTableRow({
           {role === 'super_admin' && (
             <TableCell align="right" sx={{ px: 1 }}>
               {/* <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}> */}
-                <Iconify icon="solar:eye-bold" sx={{ cursor: 'pointer' }} onClick={() => handleEditClick(row)} />
+              <Iconify
+                icon="solar:eye-bold"
+                sx={{ cursor: 'pointer' }}
+                onClick={() => handleEditClick(row)}
+              />
               {/* </IconButton> */}
             </TableCell>
           )}
-
         </TableRow>
       )}
 
@@ -221,10 +226,7 @@ export default function SaleTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem
-          onClick={() => handleEditClick(row)}
-
-        >
+        <MenuItem onClick={() => handleEditClick(row)}>
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>

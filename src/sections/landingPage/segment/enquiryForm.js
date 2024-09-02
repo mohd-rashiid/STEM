@@ -31,17 +31,17 @@ function EnquiryForm() {
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [sourceValue, setSourceValue] = useState('');
 
-  useEffect(()=> {
+  useEffect(() => {
     if (location?.pathname === '/college-robotics-ai') {
-      setSourceValue('college')
+      setSourceValue('college');
     }
     if (location?.pathname === '/contactUs') {
-      setSourceValue('contact')
+      setSourceValue('contact');
     }
     if (location?.pathname === '/robotics-trainer') {
-      setSourceValue('facilitator')
+      setSourceValue('facilitator');
     }
-  },[location?.pathname])
+  }, [location?.pathname]);
 
   const defaultValues = {
     name: '',

@@ -49,24 +49,23 @@ export default function StudentProfileView() {
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'}>
-    <>
+      <>
+        <Tabs
+          value={currentTab}
+          onChange={handleChangeTab}
+          sx={{
+            mb: { xs: 3, md: 5 },
+          }}
+        >
+          {TABS.map((tab) => (
+            <Tab key={tab.value} label={tab.label} icon={tab.icon} value={tab.value} />
+          ))}
+        </Tabs>
 
-      <Tabs
-        value={currentTab}
-        onChange={handleChangeTab}
-        sx={{
-          mb: { xs: 3, md: 5 },
-        }}
-      >
-        {TABS.map((tab) => (
-          <Tab key={tab.value} label={tab.label} icon={tab.icon} value={tab.value} />
-        ))}
-      </Tabs>
+        {currentTab === 'general' && <AccountGeneral />}
 
-      {currentTab === 'general' && <AccountGeneral />}
-
-      {currentTab === 'security' && <AccountChangePassword />}
+        {currentTab === 'security' && <AccountChangePassword />}
       </>
-  </Container>
+    </Container>
   );
 }

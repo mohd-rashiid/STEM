@@ -94,7 +94,7 @@ export default function PartneredCommission() {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = partnerCommissionList?.response?.total;
-  console.log(tableData)
+  console.log(tableData);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Joined On' },
@@ -190,7 +190,7 @@ export default function PartneredCommission() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -269,7 +269,7 @@ export default function PartneredCommission() {
   }));
 
   const handleClose = () => {
-    setOpenCreatePartnerCommissionDialog(false)
+    setOpenCreatePartnerCommissionDialog(false);
     setOpenCountryId({});
     const credentials = {
       page: table.page + 1,
@@ -281,7 +281,7 @@ export default function PartneredCommission() {
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
-  }
+  };
 
   return (
     <>
@@ -469,12 +469,12 @@ export default function PartneredCommission() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
 
                 <TableBody>

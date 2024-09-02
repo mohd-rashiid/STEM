@@ -19,7 +19,7 @@ import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
-export default function EarningsTableToolbar({ 
+export default function EarningsTableToolbar({
   filters,
   onFilters,
   //
@@ -27,7 +27,7 @@ export default function EarningsTableToolbar({
   setSelectedPartnerType,
   setSelectedPartner,
   // dateFilter,
-  dateFilter
+  dateFilter,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -115,66 +115,67 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {userType === 'country_head' || role === 'super_admin' && (
-          <Stack flexDirection="row">
-            <Stack lg={3} sx={{ mr: 2 }}>
-              <Autocomplete
-                id="partner-select-demo"
-                sx={{ width: 200 }}
-                options={optionPartner}
-                autoHighlight
-                size="small"
-                className="small-select"
-                getOptionLabel={(option) => option.label}
-                onChange={handlePartnerAutocompleteChange}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Partner"
-                    onChange={handleEntersPartner}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password',
-                    }}
-                  />
-                )}
-              />
+        {userType === 'country_head' ||
+          (role === 'super_admin' && (
+            <Stack flexDirection="row">
+              <Stack lg={3} sx={{ mr: 2 }}>
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: 200 }}
+                  options={optionPartner}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handlePartnerAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner"
+                      onChange={handleEntersPartner}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
+                />
+              </Stack>
+              <Stack lg={3}>
+                <Autocomplete
+                  id="partnerType-select-demo"
+                  sx={{ width: 200 }}
+                  options={optionPartnerType}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Partner Type"
+                      onChange={handleTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
+                />
+              </Stack>
             </Stack>
-            <Stack lg={3}>
-              <Autocomplete
-                id="partnerType-select-demo"
-                sx={{ width: 200 }}
-                options={optionPartnerType}
-                autoHighlight
-                size="small"
-                className="small-select"
-                getOptionLabel={(option) => option.label}
-                onChange={handleAutocompleteChange}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Partner Type"
-                    onChange={handleTextFieldChange}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password',
-                    }}
-                  />
-                )}
-              />
-            </Stack>
-          </Stack>
-        )}
+          ))}
 
         <Stack flexDirection="row" lg={4}>
           <TextField

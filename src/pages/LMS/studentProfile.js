@@ -1,11 +1,9 @@
-import React from 'react'
+import React from 'react';
 
-import StudentProfileView from './StudentProfileView'
+import StudentProfileView from './StudentProfileView';
 
 function StudentProfile() {
-  return (
-    <StudentProfileView/>
-  )
+  return <StudentProfileView />;
 }
 
-export default StudentProfile
+export default StudentProfile;

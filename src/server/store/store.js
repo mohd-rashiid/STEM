@@ -66,7 +66,7 @@ export default configureStore({
     lmsExamCertificate: lmsExamCertificateReducer,
     studentExam: studentExamReducer,
     excel: excelReducer,
-    certificateTemplate:certificateTemplateReducer,
+    certificateTemplate: certificateTemplateReducer,
     resource: resourceReducer,
     subscription: subscriptionReducer,
   },

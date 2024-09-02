@@ -10,7 +10,15 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Dialog, Button, Switch, Typography, DialogTitle, DialogContent } from '@mui/material';
+import {
+  Stack,
+  Dialog,
+  Button,
+  Switch,
+  Typography,
+  DialogTitle,
+  DialogContent,
+} from '@mui/material';
 
 // components
 
@@ -52,8 +60,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   console.log(isFree);
 
   const handleStatusChange = () => {
-    setIsFree(!isFree)
-  }
+    setIsFree(!isFree);
+  };
 
   const ContentSchema = Yup.object().shape({
     title: Yup.string().required(),
@@ -93,12 +101,12 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     isUpdate?.type,
     isUpdate?.video_url,
     isUpdate?.is_youtube,
-    isFree
+    isFree,
   ]);
 
   useEffect(() => {
-    setIsFree(isUpdate?.is_free)
-  },[isUpdate?.is_free])
+    setIsFree(isUpdate?.is_free);
+  }, [isUpdate?.is_free]);
   // const defaultCourse = useMemo(
   //   () => ({
   //     label: isUpdate?.partner_type?.title || '',
@@ -132,8 +140,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
   useEffect(() => {
     if (isUpdate?._id) {
-    setPdfPreview(isUpdate?.pdf_url);
-    setTrainingPdfPreview(isUpdate?.training_pdf_url);
+      setPdfPreview(isUpdate?.pdf_url);
+      setTrainingPdfPreview(isUpdate?.training_pdf_url);
     }
   }, [isUpdate]);
 
@@ -180,7 +188,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     reset({});
   }, [reset]);
 
-  const isUpdateData = !!isUpdate?._id
+  const isUpdateData = !!isUpdate?._id;
   const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
     if (type === 'remove') {
       const newFile = pdfPreview?.filter((i) => i?.public_id !== newFileId);
@@ -199,7 +207,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         dispatch(updateContentDetails(credential));
       }
     }
-  }
+  };
   const updateContentWhenMaterialChange = (newFileId, type, newImageObj) => {
     if (type === 'remove') {
       const newFile = trainingPdfPreview?.filter((i) => i?.public_id !== newFileId);
@@ -218,7 +226,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         dispatch(updateContentDetails(credential));
       }
     }
-  }
+  };
   // useEffect(() => {
   //   const credentials = {
   //     page: 1,
@@ -252,7 +260,12 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       <Stack flexDirection="row" spacing={1.5}>
         <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
           <Typography>Free Content</Typography>
-          <Switch name="is_free" label="Free Content" checked={isFree} onChange={handleStatusChange} />
+          <Switch
+            name="is_free"
+            label="Free Content"
+            checked={isFree}
+            onChange={handleStatusChange}
+          />
         </Stack>
 
         {/* <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -318,13 +331,18 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           // isUpdate={isUpdateData}
         />
       </Stack>
-      <Stack direction="row" justifyContent="end" spacing={1}
+      <Stack
+        direction="row"
+        justifyContent="end"
+        spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
-        <Button variant='outlined' onClick={handleClose}>Close</Button>
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"

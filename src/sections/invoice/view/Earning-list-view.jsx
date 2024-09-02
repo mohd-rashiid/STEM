@@ -182,7 +182,7 @@ export default function InvoiceListView() {
 
     enqueueSnackbar('Delete success!');
 
-    setTableData(deleteRows); 
+    setTableData(deleteRows);
 
     table.onUpdatePageDeleteRows({
       totalRowsInPage: dataInPage.length,

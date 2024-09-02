@@ -11,9 +11,9 @@ export const createCrm = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         if (handleClear) {
-          handleClear()
+          handleClear();
         }
-        setOpenSuccessModal(true)
+        setOpenSuccessModal(true);
         dispatch(activeSnack({ type: 'success', message: 'Submitted successfully' }));
         return response;
       }

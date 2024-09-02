@@ -31,7 +31,7 @@ export default function SalesTableToolbar({
   setSelectedPartnerType,
   setSelectedPartner,
   setSelectedCountry,
-  setPage
+  setPage,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -76,7 +76,7 @@ export default function SalesTableToolbar({
 
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
-    setPage(0)
+    setPage(0);
   };
 
   const handleTextFieldChange = (event) => {
@@ -97,7 +97,7 @@ export default function SalesTableToolbar({
   const [partnerSearchText, setPartnerSearchText] = useState('');
   const handlePartnerAutocompleteChange = (e, newValue) => {
     setSelectedPartner(newValue || '');
-    setPage(0)
+    setPage(0);
   };
   const optionPartner = [
     { label: 'All', value: '' },
@@ -123,7 +123,7 @@ export default function SalesTableToolbar({
 
   const handleAutocompleteChangeCountry = (e, newValue) => {
     setSelectedCountry(newValue || '');
-    setPage(0)
+    setPage(0);
   };
 
   useEffect(() => {
@@ -153,9 +153,9 @@ export default function SalesTableToolbar({
       };
       dispatch(getAllPartner(credentials));
     }
-  }, [currentPartnerType,role, dispatch, partnerSearchText]);
+  }, [currentPartnerType, role, dispatch, partnerSearchText]);
 
-    // const handleDate = (value) => {
+  // const handleDate = (value) => {
   //   if (value?.length > 10) {
   //     setState({ ...state, to: '' });
   //   } else {
@@ -290,36 +290,36 @@ export default function SalesTableToolbar({
           </Stack>
         )}
 
-{role === 'super_admin' && (
-        <Stack>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: 200 }}
-            className="small-select"
-            options={optionCountry}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-            onChange={handleAutocompleteChangeCountry}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Country"
-                onChange={handleTextFieldChangeCountry}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
-                }}
-              />
-            )}
-          />
-        </Stack>
-)}
+        {role === 'super_admin' && (
+          <Stack>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: 200 }}
+              className="small-select"
+              options={optionCountry}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+              onChange={handleAutocompleteChangeCountry}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleTextFieldChangeCountry}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
 
         {/* {isSearchAvailable && (
           <Stack
@@ -399,5 +399,5 @@ SalesTableToolbar.propTypes = {
   setSelectedPartnerType: PropTypes.func,
   setSelectedPartner: PropTypes.func,
   setSelectedCountry: PropTypes.any,
-  setPage:PropTypes.any
+  setPage: PropTypes.any,
 };

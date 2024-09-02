@@ -282,33 +282,36 @@ export default function PartneredSchools() {
 
         <Card>
           <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
-            {partnerProfile?.type !== 'affiliate' && ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
-              <Button
-                sx={{
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: '14px',
+            {partnerProfile?.type !== 'affiliate' &&
+              ExcelData &&
+              ExcelData?.schools &&
+              ExcelData?.schools?.length > 0 && (
+                <Button
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '6px 16px',
+                    fontSize: '14px',
 
-                  backgroundColor: '#fda92d',
-                  ':hover': { backgroundColor: '#B66816' },
-                }}
-              >
-                <CSVLink
-                  data={excelDownloadData}
-                  headers={headers}
-                  filename="School List.csv"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'white',
-                    display: 'flex',
-                    alignItems: 'center',
+                    backgroundColor: '#fda92d',
+                    ':hover': { backgroundColor: '#B66816' },
                   }}
                 >
-                  <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                  {ExcelData?.schools.length})
-                </CSVLink>
-              </Button>
-            )}
+                  <CSVLink
+                    data={excelDownloadData}
+                    headers={headers}
+                    filename="School List.csv"
+                    style={{
+                      textDecoration: 'none',
+                      color: 'white',
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                    {ExcelData?.schools.length})
+                  </CSVLink>
+                </Button>
+              )}
           </Stack>
           <PartnerSchoolTableToolbar
             filters=""

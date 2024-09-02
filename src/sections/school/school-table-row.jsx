@@ -57,7 +57,7 @@ export default function SchoolTableRow({
   // const handleEditClick = (_id) => {
   //   router.push({
   //     pathname: paths.dashboard.school_update(_id),
-  //     query: { state: _id }, 
+  //     query: { state: _id },
   //   });
   // };
   const handleDeleteConfirmClick = (id) => {
@@ -144,9 +144,7 @@ export default function SchoolTableRow({
           </TableCell> */}
           <TableCell align="start">{phone}</TableCell>
           <TableCell align="start">{email}</TableCell>
-          <TableCell align="center">
-              {lab_model?.title}
-          </TableCell>
+          <TableCell align="center">{lab_model?.title}</TableCell>
           {role === 'super_admin' && (
             <>
               <TableCell align="left">

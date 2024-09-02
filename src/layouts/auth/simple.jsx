@@ -14,7 +14,7 @@ import Logo from 'src/components/logo';
 
 // ----------------------------------------------------------------------
 
-export default function SimpleLayout({ children, image,name }) {
+export default function SimpleLayout({ children, image, name }) {
   const theme = useTheme();
 
   const mdUp = useResponsive('up', 'md');
@@ -107,5 +107,5 @@ export default function SimpleLayout({ children, image,name }) {
 SimpleLayout.propTypes = {
   children: PropTypes.node,
   image: PropTypes.string,
-  name:PropTypes.string,
+  name: PropTypes.string,
 };

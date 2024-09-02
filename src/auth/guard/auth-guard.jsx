@@ -54,7 +54,7 @@ function Container({ children }) {
         dispatch(getPartnerProfile(credentials));
       }
 
-      // school user 
+      // school user
       if (role === 'school_user' && successRole) {
         dispatch(getSchoolUserProfile(credentials));
       }

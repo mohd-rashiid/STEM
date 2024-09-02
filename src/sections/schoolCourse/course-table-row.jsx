@@ -119,7 +119,7 @@ export default function CourseTableRow({
     //     return 'danger'
     // }
   };
-  
+
   return (
     <>
       {loading ? (
@@ -214,7 +214,7 @@ export default function CourseTableRow({
           <TableCell align="left">
             <Link
               to={paths?.dashboard?.course_view(_id)}
-              style={{ textDecoration: 'none', color:'unset' }}
+              style={{ textDecoration: 'none', color: 'unset' }}
             >
               <Button
                 variant="outlined"

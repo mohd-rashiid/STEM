@@ -20,7 +20,6 @@ import { paths } from 'src/routes/routes/paths';
 import { frontEndUrl } from 'src/server/api/http';
 import noImage from 'src/assets/other/noImage.png';
 
-
 // ----------------------------------------------------------------------
 
 export default function SaleItemTableRow({
@@ -32,16 +31,10 @@ export default function SaleItemTableRow({
   onDeleteRow,
   loading,
   colSpan,
-  partner_code
+  partner_code,
 }) {
   const navigate = useNavigate();
-  const {
-    title,
-    images,
-    price,
-    offer_price,
-    _id,
-  } = row;
+  const { title, images, price, offer_price, _id } = row;
 
   // const { profile } = useSelector((state) => ({
   //   profile: state.partner.profile,
@@ -65,19 +58,19 @@ export default function SaleItemTableRow({
       ) : (
         <TableRow hover selected={selected}>
           <TableCell>
-          {images.length > 0 && images[0]?.url.length > 0 ? (
-            <img
-              src={images[0]?.url}
-              alt="Course"
-              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-            />
-          ) : (
-            <img
-              src={noImage}
-              alt="Default "
-              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-            />
-          )}
+            {images.length > 0 && images[0]?.url.length > 0 ? (
+              <img
+                src={images[0]?.url}
+                alt="Course"
+                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+              />
+            ) : (
+              <img
+                src={noImage}
+                alt="Default "
+                style={{ width: '50px', height: '50px', objectFit: 'cover' }}
+              />
+            )}
           </TableCell>
 
           <TableCell>
@@ -106,18 +99,20 @@ export default function SaleItemTableRow({
             />
           </TableCell>
 
-
           <TableCell>
             <IconButton onClick={() => handleEditClick(_id)}>
               <VisibilityIcon />
             </IconButton>
           </TableCell>
           <TableCell>
-            <CopyToClipboard text={`${frontEndUrl}${paths.public.course_view(_id)}?ref_id=${partner_code}`}  onCopy={handleCopy}>
+            <CopyToClipboard
+              text={`${frontEndUrl}${paths.public.course_view(_id)}?ref_id=${partner_code}`}
+              onCopy={handleCopy}
+            >
               <Button
                 variant="text"
                 color="inherit"
-                sx={{ color: "gray" }}
+                sx={{ color: 'gray' }}
                 size="small"
                 startIcon={<ShareIcon />}
                 style={{ whiteSpace: 'nowrap' }}
@@ -125,12 +120,9 @@ export default function SaleItemTableRow({
                 Share
               </Button>
             </CopyToClipboard>
-
           </TableCell>
-
         </TableRow>
       )}
-
     </>
   );
 }
@@ -144,5 +136,5 @@ SaleItemTableRow.propTypes = {
   selected: PropTypes.bool,
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
-  partner_code: PropTypes.any
+  partner_code: PropTypes.any,
 };

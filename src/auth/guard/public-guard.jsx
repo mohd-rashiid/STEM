@@ -18,7 +18,9 @@ export default function PublicGuard({ children, isProtected }) {
     loading: state.auth.loginLoading,
   }));
 
-  return <>{loading ? <SplashScreen /> : <Container isProtected={isProtected}> {children}</Container>}</>;
+  return (
+    <>{loading ? <SplashScreen /> : <Container isProtected={isProtected}> {children}</Container>}</>
+  );
 }
 
 PublicGuard.propTypes = {
@@ -32,12 +34,10 @@ function Container({ children, isProtected }) {
   const router = useRouter();
   const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
-  const { role, } = useGetRoles();
+  const { role } = useGetRoles();
 
   const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
-
-
 
   const check = useCallback(() => {
     if (isProtected) {
@@ -56,8 +56,7 @@ function Container({ children, isProtected }) {
     if (role === 'student' && token) {
       dispatch(getUserProfile(credentials));
     }
-  }, [dispatch, enqueueSnackbar, role, token])
-
+  }, [dispatch, enqueueSnackbar, role, token]);
 
   useEffect(() => {
     if (isProtected) {

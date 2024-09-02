@@ -140,7 +140,7 @@ export default function PartnerPage() {
   ]);
 
   const handleClose = () => {
-    setOpenCreatePartnerDialog(false)
+    setOpenCreatePartnerDialog(false);
     const credentials = {
       page: page + 1,
       search: searchText,
@@ -151,7 +151,7 @@ export default function PartnerPage() {
       country: selectedCountry?.value,
     };
     dispatch(getAllPartner(credentials));
-  }
+  };
 
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
@@ -332,7 +332,7 @@ export default function PartnerPage() {
           setOpen={setOpenCreatePartnerDialog}
           open={openCreatePartnerDialog}
           identifier={identifier}
-          handleClose={()=> handleClose()}
+          handleClose={() => handleClose()}
         />
       )}
 
