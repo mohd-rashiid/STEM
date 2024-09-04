@@ -52,7 +52,7 @@ export default function MiniImageCarousel({ instagramData }) {
     speed: 500,
     slidesToShow: isMobile ? 2 : 5,
     slidesToScroll: isMobile ? 2 : 5,
-    appendDots: dots => (
+    appendDots: (dots) => (
       <CustomDots>
         {dots.map((dot, index) => (
           <CustomDot key={index} active={dot.props.className.includes('slick-active')}>

@@ -110,7 +110,7 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
-const Otherproduct = lazy(()=> import('src/pages/LandingPage/Otherproduct'))
+const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
 
 // LMS
 const lmsRoutes = [

@@ -463,10 +463,24 @@ input {
     background-color: unset !important;
   }
 }
-.slick-dots li.slick-active button:before {
-  color: orange !important;
-}
+// .slick-dots li.slick-active button:before {
+//   color: orange !important;
+// }
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;
 // }
+.custom-dots {
+  .css-1tgcws3 {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .css-17i8vvn {
+    width: 10px !important;
+    height: 10px !important;
+  }
+}
+.slick-dots li {
+  width: 10px;
+  height: 10px;
+}
