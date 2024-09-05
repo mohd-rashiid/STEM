@@ -1,13 +1,14 @@
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import React, { useEffect } from 'react';
+import { useParams } from 'react-router';
 import 'slick-carousel/slick/slick-theme.css';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { styled } from '@mui/material/styles';
 import { Box, CardMedia, Typography } from '@mui/material';
 
-import { getallotherproduct } from 'src/server/api/otherproduct';
+import { getallotherproductpublic } from 'src/server/api/otherproduct';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -36,52 +37,72 @@ const CustomDot = styled('li')(({ active }) => ({
   },
 }));
 
-const SpecialOfferBox = styled(Box)(({ theme }) => ({
-  background: 'linear-gradient(to right, #FA4415, #F5BE72)',
-  padding: '20px',
-  borderRadius: '15px',
-  textAlign: 'center',
-  width: '100%',
-  maxWidth: '600px',
-  margin: '0 auto 20px auto',
-  position: 'relative', // Make it relative for positioning the cut-out
+// const SpecialOfferBox = styled(Box)(({ theme }) => ({
+//   background: 'linear-gradient(to right, #FA4415, #F5BE72)',
+//   padding: '20px',
+//   borderRadius: '15px',
+//   textAlign: 'center',
+//   width: '100%',
+//   maxWidth: '600px',
+//   margin: '0 auto 20px auto',
+//   position: 'relative',
 
-  [theme.breakpoints.down('sm')]: {
-    margin: '20px ', // Adds margin on small screens
-  },
-}));
+//   [theme.breakpoints.down('sm')]: {
+//     padding: '15px',
+//     maxWidth: '95%', 
+//   },
+// }));
 
-const PriceCutBox = styled(Box)(({ theme }) => ({
-  backgroundColor: 'white',
-  borderRadius: '10px',
-  padding: '10px',
-  display: 'flex',
-}));
+// const PriceCutBox = styled(Box)(({ theme }) => ({
+//   backgroundColor: 'white',
+//   borderRadius: '10px',
+//   padding: '10px',
+//   display: 'flex',
+//   justifyContent: 'center', 
+//   alignItems: 'center',
 
-const Price = styled(Typography)(({ theme }) => ({
-  textDecoration: 'line-through',
-  color: 'gray',
-  marginRight: '10px',
-}));
+//   [theme.breakpoints.down('sm')]: {
+//     flexDirection: 'column',
+//     padding: '8px',
+//   },
+// }));
 
-const OfferPrice = styled(Typography)(({ theme }) => ({
-  color: '#AD2F0F',
-  fontWeight: 'bold',
-  fontSize: '30px',
-}));
+// const Price = styled(Typography)(({ theme }) => ({
+//   textDecoration: 'line-through',
+//   color: 'gray',
+//   marginRight: '10px',
 
-const DiscountPercentage = styled(Typography)(({ theme }) => ({
-  color: 'green',
-  fontWeight: 'bold',
-  fontSize: '18px',
-  marginLeft: '20px',
-  [theme.breakpoints.down('sm')]: {
-    fontSize: '16px',
-  },
-}));
+//   [theme.breakpoints.down('sm')]: {
+//     fontSize: '14px', 
+//   },
+// }));
+
+// const OfferPrice = styled(Typography)(({ theme }) => ({
+//   color: '#AD2F0F',
+//   fontWeight: 'bold',
+//   fontSize: '30px',
+
+//   [theme.breakpoints.down('sm')]: {
+//     fontSize: '24px', 
+//   },
+// }));
+
+// const DiscountPercentage = styled(Typography)(({ theme }) => ({
+//   color: 'green',
+//   fontWeight: 'bold',
+//   fontSize: '18px',
+//   marginLeft: '20px',
+
+//   [theme.breakpoints.down('sm')]: {
+//     fontSize: '16px',
+//     marginLeft: '0', 
+//     marginTop: '5px',
+//   },
+// }));
 
 export default function Otherproduct() {
   const dispatch = useDispatch();
+  const params = useParams()
 
   const { alldatas } = useSelector((state) => ({
     loading: state.otherproducts.loading,
@@ -91,10 +112,16 @@ export default function Otherproduct() {
 
   const { isMobile } = useDevice();
 
+  const formatedtitle = params?.title.replaceAll("-", " ");
+
   useEffect(() => {
-    const credentials = { dispatch };
-    dispatch(getallotherproduct(credentials));
-  }, [dispatch]);
+    if (formatedtitle) {
+      const credentials = {
+        title: formatedtitle,
+         dispatch };
+      dispatch(getallotherproductpublic(credentials));
+    }
+  }, [dispatch, formatedtitle]);
 
   const carouselSettings = {
     dots: true,
@@ -118,20 +145,28 @@ export default function Otherproduct() {
     arrows: false,
   };
 
-  const productData =
-    alldatas.otherProducts && alldatas.otherProducts.length > 0 ? alldatas.otherProducts[0] : null;
+  const productData = alldatas;
+
+  console.log('datas', productData);
+
+  const slides = [
+      '/assets/otherproduct/Background.png' ,
+      'https://via.placeholder.com/1200x600?text=Slide+2' ,
+     'https://via.placeholder.com/1200x600?text=Slide+3' ,
+      'https://via.placeholder.com/1200x600?text=Slide+4' ,
+  ];
 
   const bannerimages = isMobile
-    ? productData?.app_banner_images || []
-    : productData?.web_banner_images || [];
+    ? productData?.app_banner_images || slides
+    : productData?.web_banner_images || slides;
 
   const imageGallery = isMobile
     ? productData?.app_section_images || []
     : productData?.web_section_images || [];
 
-  function calculateDiscountPercentage(originalPrice, offerPrice) {
-    return Math.round(((originalPrice - offerPrice) / originalPrice) * 100);
-  }
+  // function calculateDiscountPercentage(originalPrice, offerPrice) {
+  //   return Math.round(((originalPrice - offerPrice) / originalPrice) * 100);
+  // }
 
   return (
     <>
@@ -142,7 +177,7 @@ export default function Otherproduct() {
             {bannerimages.map((item, key) => (
               <div key={key} className="image-mini-carousal" style={{ width: '100%' }}>
                 <img
-                  src={item} // Updated image source
+                  src={item}
                   alt={`Slide ${key + 1}`}
                   style={{
                     objectFit: 'cover',
@@ -170,7 +205,7 @@ export default function Otherproduct() {
         }}
       >
         <Typography variant="h4" sx={{ marginBottom: '20px' }}>
-          {productData?.title || 'Title Goes Here'} {/* Dynamic Title */}
+          {productData?.title || 'Title Goes Here'}
         </Typography>
         <Typography
           variant="body1"
@@ -183,7 +218,6 @@ export default function Otherproduct() {
         >
           {productData?.description ||
             'Our platform offers a wide range of courses tailored to help you achieve your career and personal development goals. Whether you’re looking to master a new skill, gain a certification, or explore a hobby, we’ve got you covered.'}
-          {/* Dynamic Description */}
         </Typography>
       </Box>
 
@@ -224,8 +258,9 @@ export default function Otherproduct() {
         </Box>
       )}
 
+
       {/* New Special Offer Section */}
-      {productData && productData.is_payment_required && (
+      {/* {productData && productData.is_payment_required && (
         <SpecialOfferBox>
           <Typography variant="h5" sx={{ color: '#fff', marginBottom: '10px' }}>
             SPECIAL OFFER
@@ -238,13 +273,15 @@ export default function Otherproduct() {
             </DiscountPercentage>
           </PriceCutBox>
         </SpecialOfferBox>
-      )}
+      )} */}
 
       {/* Form Component */}
-      {productData && (
+      {productData.form_data_fields && (
         <OtherProductForm
           formFieldss={productData.form_data_fields}
           offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
+          produtid ={productData._id}
+          
         />
       )}
     </>

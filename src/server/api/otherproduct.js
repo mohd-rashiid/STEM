@@ -1,12 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get } from './http';
+import { get ,post } from './http';
 import { activeSnack } from '../store/common';
 
-export const getallotherproduct = createAsyncThunk('otherproduct/list', async ({ dispatch }) => {
+export const getallotherproductpublic = createAsyncThunk('otherproduct/list', async ({ title, dispatch }) => {
   try {
-    const URL = `/other-product/public`;
-    console.log('called');
+    const URL = `/other-product/public/${title}`;
 
     const response = await get(URL);
 
@@ -20,3 +19,33 @@ export const getallotherproduct = createAsyncThunk('otherproduct/list', async ({
     throw error?.response?.data?.message;
   }
 });
+
+
+
+
+export const registerotherproduct = createAsyncThunk(
+  'otherproduct/register',
+  async ({ state, reset,dispatch}) => {
+    try {
+      const URL = `/registration/public/new`;
+
+      console.log('formdatas',state);
+      
+      const response = await post(URL, state);
+
+      console.log('response',response);
+      
+      if (response) {
+
+        reset();
+       
+        return response;
+      }
+      return dispatch('something went wrong', { variant: 'error' });
+    } catch (error) {
+      dispatch(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+

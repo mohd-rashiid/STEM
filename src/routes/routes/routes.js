@@ -213,7 +213,7 @@ const publicRoutes = [
             element: <HomePage />,
           },
           {
-            path: 'Products',
+            path: 'products/:title',
             element: <Otherproduct />,
           },
           {

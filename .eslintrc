@@ -24,7 +24,7 @@
       },
       "alias": {
         "map": [["src", "./src"]],
-        "extensions": [".js", ".jsx", ".json"]
+        "extensions": [".js", ".jsx", ".json",".ts", ".tsx"]
       }
     }
   },

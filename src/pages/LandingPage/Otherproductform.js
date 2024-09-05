@@ -1,32 +1,21 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { LoadingButton } from '@mui/lab';
 import { Grid, Stack, Typography } from '@mui/material';
 
+import { registerotherproduct } from 'src/server/api/otherproduct';
+
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
-export default function OtherProductForm({ formFieldss, offerAmount }) {
+export default function OtherProductForm({ formFieldss, offerAmount,produtid }) {
   console.log('form fields', formFieldss);
 
-  const formFields = [
-    { name: 'name', label: 'Name', type: 'text', required: true },
-    { name: 'email', label: 'Email', type: 'email', required: true },
-    { name: 'grade', label: 'Grade', type: 'text', required: true },
-    { name: 'phone', label: 'Phone', type: 'text', required: true },
-    { name: 'country', label: 'Country', type: 'text', required: true },
-    { name: 'state', label: 'State', type: 'text', required: true },
-    { name: 'district', label: 'District', type: 'text', required: true },
-    { name: 'otherCountry', label: 'Other Country', type: 'text', required: false },
-    { name: 'otherState', label: 'Other State', type: 'text', required: false },
-    { name: 'otherDistrict', label: 'Other District', type: 'text', required: false },
-    { name: 'customfield', label: 'Custom Field', type: 'text', required: false },
-  ];
-
-  // Create the validation schema based on the form fields
-  const validationSchema = formFields.reduce((schema, field) => {
+ const dispatch = useDispatch()
+  const validationSchema = formFieldss.reduce((schema, field) => {
     schema[field.name] = field.required
       ? Yup.string().required(`${field.label} is required`)
       : Yup.string();
@@ -37,10 +26,10 @@ export default function OtherProductForm({ formFieldss, offerAmount }) {
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchema),
-    defaultValues: formFields.reduce((values, field) => {
-      values[field.name] = '';
-      return values;
-    }, {}),
+    // defaultValues: formFieldss.reduce((values, field) => {
+    //   values[field.name] = '';
+    //   return values;
+    // }, {}),
   });
 
   const {
@@ -50,14 +39,16 @@ export default function OtherProductForm({ formFieldss, offerAmount }) {
   } = methods;
 
   const onSubmit = async (data) => {
-    try {
-      console.log('Form Data:', data);
-      // Submit the form data to the backend
-      // await dispatch(yourSubmitAction(data));
-      reset();
-    } catch (error) {
-      console.error(error);
-    }
+
+    const credentials = { 
+      dispatch,
+      reset,
+      state: {
+        ...data,             
+        other_product: produtid 
+      }
+    };
+       dispatch(registerotherproduct(credentials));
   };
 
   return (
@@ -87,7 +78,7 @@ export default function OtherProductForm({ formFieldss, offerAmount }) {
                 name={field.default_field}
                 label={field.default_field}
                 type={field.field_type}
-                required={field.is_required}
+                required={field.is_default_field}
                 fullWidth
               />
             </Grid>
@@ -100,12 +91,12 @@ export default function OtherProductForm({ formFieldss, offerAmount }) {
             size="large"
             loading={isSubmitting}
             sx={{
-              backgroundColor: '#F49935', // Button color set to orange
+              backgroundColor: '#F49935', 
               '&:hover': {
                 backgroundColor: 'darkorange',
               },
             }}
-            fullWidth // Button full width
+            fullWidth 
           >
             {offerAmount ? ` Pay (₹${offerAmount}) Register ` : 'Register'}
           </LoadingButton>
@@ -125,6 +116,7 @@ OtherProductForm.propTypes = {
     })
   ),
   offerAmount: String,
+  produtid:String
 };
 
 OtherProductForm.defaultProps = {

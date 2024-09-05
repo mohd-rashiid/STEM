@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getallotherproduct } from '../api/otherproduct';
+import { getallotherproductpublic } from '../api/otherproduct';
 
 export const otherproductslice = createSlice({
   name: 'otherproductlist',
@@ -16,14 +16,14 @@ export const otherproductslice = createSlice({
   },
   extraReducers: {
     // get all lists into otherproducts
-    [getallotherproduct.pending]: (state) => {
+    [getallotherproductpublic.pending]: (state) => {
       state.loading = true;
     },
-    [getallotherproduct.fulfilled]: (state, action) => {
+    [getallotherproductpublic.fulfilled]: (state, action) => {
       state.loading = false;
       state.alldatas = action.payload;
     },
-    [getallotherproduct.rejected]: (state, action) => {
+    [getallotherproductpublic.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
