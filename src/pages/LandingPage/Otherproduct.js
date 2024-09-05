@@ -49,7 +49,7 @@ const CustomDot = styled('li')(({ active }) => ({
 
 //   [theme.breakpoints.down('sm')]: {
 //     padding: '15px',
-//     maxWidth: '95%', 
+//     maxWidth: '95%',
 //   },
 // }));
 
@@ -58,7 +58,7 @@ const CustomDot = styled('li')(({ active }) => ({
 //   borderRadius: '10px',
 //   padding: '10px',
 //   display: 'flex',
-//   justifyContent: 'center', 
+//   justifyContent: 'center',
 //   alignItems: 'center',
 
 //   [theme.breakpoints.down('sm')]: {
@@ -73,7 +73,7 @@ const CustomDot = styled('li')(({ active }) => ({
 //   marginRight: '10px',
 
 //   [theme.breakpoints.down('sm')]: {
-//     fontSize: '14px', 
+//     fontSize: '14px',
 //   },
 // }));
 
@@ -83,7 +83,7 @@ const CustomDot = styled('li')(({ active }) => ({
 //   fontSize: '30px',
 
 //   [theme.breakpoints.down('sm')]: {
-//     fontSize: '24px', 
+//     fontSize: '24px',
 //   },
 // }));
 
@@ -95,14 +95,14 @@ const CustomDot = styled('li')(({ active }) => ({
 
 //   [theme.breakpoints.down('sm')]: {
 //     fontSize: '16px',
-//     marginLeft: '0', 
+//     marginLeft: '0',
 //     marginTop: '5px',
 //   },
 // }));
 
 export default function Otherproduct() {
   const dispatch = useDispatch();
-  const params = useParams()
+  const params = useParams();
 
   const { alldatas } = useSelector((state) => ({
     loading: state.otherproducts.loading,
@@ -112,13 +112,14 @@ export default function Otherproduct() {
 
   const { isMobile } = useDevice();
 
-  const formatedtitle = params?.title.replaceAll("-", " ");
+  const formatedtitle = params?.title.replaceAll('-', ' ');
 
   useEffect(() => {
     if (formatedtitle) {
       const credentials = {
         title: formatedtitle,
-         dispatch };
+        dispatch,
+      };
       dispatch(getallotherproductpublic(credentials));
     }
   }, [dispatch, formatedtitle]);
@@ -150,10 +151,10 @@ export default function Otherproduct() {
   console.log('datas', productData);
 
   const slides = [
-      '/assets/otherproduct/Background.png' ,
-      'https://via.placeholder.com/1200x600?text=Slide+2' ,
-     'https://via.placeholder.com/1200x600?text=Slide+3' ,
-      'https://via.placeholder.com/1200x600?text=Slide+4' ,
+    '/assets/otherproduct/Background.png',
+    'https://via.placeholder.com/1200x600?text=Slide+2',
+    'https://via.placeholder.com/1200x600?text=Slide+3',
+    'https://via.placeholder.com/1200x600?text=Slide+4',
   ];
 
   const bannerimages = isMobile
@@ -258,7 +259,6 @@ export default function Otherproduct() {
         </Box>
       )}
 
-
       {/* New Special Offer Section */}
       {/* {productData && productData.is_payment_required && (
         <SpecialOfferBox>
@@ -280,8 +280,7 @@ export default function Otherproduct() {
         <OtherProductForm
           formFieldss={productData.form_data_fields}
           offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
-          produtid ={productData._id}
-          
+          produtid={productData._id}
         />
       )}
     </>

@@ -11,10 +11,10 @@ import { registerotherproduct } from 'src/server/api/otherproduct';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
-export default function OtherProductForm({ formFieldss, offerAmount,produtid }) {
+export default function OtherProductForm({ formFieldss, offerAmount, produtid }) {
   console.log('form fields', formFieldss);
 
- const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const validationSchema = formFieldss.reduce((schema, field) => {
     schema[field.name] = field.required
       ? Yup.string().required(`${field.label} is required`)
@@ -39,16 +39,15 @@ export default function OtherProductForm({ formFieldss, offerAmount,produtid }) 
   } = methods;
 
   const onSubmit = async (data) => {
-
-    const credentials = { 
+    const credentials = {
       dispatch,
       reset,
       state: {
-        ...data,             
-        other_product: produtid 
-      }
+        ...data,
+        other_product: produtid,
+      },
     };
-       dispatch(registerotherproduct(credentials));
+    dispatch(registerotherproduct(credentials));
   };
 
   return (
@@ -91,12 +90,12 @@ export default function OtherProductForm({ formFieldss, offerAmount,produtid }) 
             size="large"
             loading={isSubmitting}
             sx={{
-              backgroundColor: '#F49935', 
+              backgroundColor: '#F49935',
               '&:hover': {
                 backgroundColor: 'darkorange',
               },
             }}
-            fullWidth 
+            fullWidth
           >
             {offerAmount ? ` Pay (₹${offerAmount}) Register ` : 'Register'}
           </LoadingButton>
@@ -116,7 +115,7 @@ OtherProductForm.propTypes = {
     })
   ),
   offerAmount: String,
-  produtid:String
+  produtid: String,
 };
 
 OtherProductForm.defaultProps = {
