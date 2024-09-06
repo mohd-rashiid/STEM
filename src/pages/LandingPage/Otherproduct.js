@@ -1,7 +1,7 @@
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
-import React, { useEffect } from 'react';
 import { useParams } from 'react-router';
+import React, { useEffect } from 'react';
 import 'slick-carousel/slick/slick-theme.css';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,6 +12,7 @@ import { getallotherproductpublic } from 'src/server/api/otherproduct';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
+
 
 const CustomDots = styled('ul')(({ theme }) => ({
   position: 'absolute',
@@ -103,6 +104,9 @@ const CustomDot = styled('li')(({ active }) => ({
 export default function Otherproduct() {
   const dispatch = useDispatch();
   const params = useParams();
+console.log('params',params);
+
+  
 
   const { alldatas } = useSelector((state) => ({
     loading: state.otherproducts.loading,
@@ -283,6 +287,8 @@ export default function Otherproduct() {
           produtid={productData._id}
         />
       )}
+
+     
     </>
   );
 }

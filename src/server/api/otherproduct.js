@@ -6,6 +6,8 @@ import { activeSnack } from '../store/common';
 export const getallotherproductpublic = createAsyncThunk(
   'otherproduct/list',
   async ({ title, dispatch }) => {
+   
+    
     try {
       const URL = `/other-product/public/${title}`;
 
@@ -24,8 +26,8 @@ export const getallotherproductpublic = createAsyncThunk(
 );
 
 export const registerotherproduct = createAsyncThunk(
-  'otherproduct/register',
-  async ({ state, reset, dispatch }) => {
+   'otherproduct/register',
+  async ({ state, reset, setmodalopen, dispatch }) => {
     try {
       const URL = `/registration/public/new`;
 
@@ -37,6 +39,7 @@ export const registerotherproduct = createAsyncThunk(
 
       if (response) {
         reset();
+        setmodalopen(true)
 
         return response;
       }
