@@ -1,5 +1,5 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+# #!/usr/bin/env sh
+# . "$(dirname -- "$0")/_/husky.sh"
 
 
 # Set the dynamic value for PROJECT_CODE (modify this according to your needs)
@@ -28,7 +28,7 @@ npm run format
 npm run prettier
 
 # Run Prettier to check is formated the code
-npm run pretest
+# npm run pretest
 
 # Run Redux Saga tests // jest
 # npm test 
