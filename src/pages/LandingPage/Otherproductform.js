@@ -36,20 +36,22 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     const credentials = {
       dispatch,
       page: 1,
-      search: countrySearchText
+      search: countrySearchText,
     };
     dispatch(getAllCountry(credentials));
   }, [dispatch, countrySearchText]);
 
-
-  
   useEffect(() => {
-
-    console.log('county',selectedCountry);
+    console.log('county', selectedCountry);
 
     if (selectedCountry?.value) {
       dispatch(
-        getAllState({ countryId: selectedCountry?.value, page: '', search: searchValueState, limit: '' })
+        getAllState({
+          countryId: selectedCountry?.value,
+          page: '',
+          search: searchValueState,
+          limit: '',
+        })
       );
     }
   }, [dispatch, selectedCountry, searchValueState]);
@@ -74,9 +76,8 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   } = methods;
 
   const onSubmit = async (data) => {
+    console.log('form data', data);
 
-    console.log('form data',data);
-    
     const customFieldsArray = [];
 
     const lowerCaseData = Object.keys(data).reduce((acc, key) => {
@@ -105,7 +106,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
         other_product: produtid,
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
-        state: selectedState?.value || null
+        state: selectedState?.value || null,
       },
     };
     dispatch(registerotherproduct(credentials));
@@ -123,17 +124,12 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     })),
   ];
 
-  
   const handleAutocompleteChangeCountry = (newValue) => {
     setSelectedCountry(newValue || '');
-   
   };
   const handleEntersCountry = (textEntered) => {
     setCountrySearchText(textEntered);
   };
-
-
-
 
   const optionState = [
     { label: 'Other', value: 'other' },
@@ -141,7 +137,6 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
       label: results?.name,
       value: results?._id,
     })),
-    
   ];
 
   const handleAutocompleteChangeState = (_, newValue) => {
@@ -155,63 +150,64 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     setSearchValueSate(event.target.value);
   };
 
-const handleFields = (fieldData) => {
-  switch (fieldData?.default_field) {
-    case "NAME":
-    case "EMAIL":
-    case "PHONE":
-    case "GRADE":
-    return (
-        <RHFTextField
-        name={fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title}
-        label={
-          fieldData.is_default_field
-            ? capitalizeFirstLetter(fieldData.default_field)
-            : capitalizeFirstLetter(fieldData.custom_field.title)
-        }
-        type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
-        required={
-          fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
-        }
-        fullWidth
-      />
-    )
-    case "COUNTRY":     
-      return (
-        <Autocomplete
-        id="country-select-demo"
-        options={optionCountry}
-        autoHighlight
-        size="medium"
-        className="small-select"
-        getOptionLabel={(option) => option.label}
-        onChange={(e, v) => handleAutocompleteChangeCountry(v)}
-        renderOption={(props, option) => (
-          <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-            {option.label}
-          </Box>
-        )}
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            label="Country"
-            onChange={handleEntersCountry}
-            inputProps={{
-              ...params.inputProps,
-              autoComplete: 'new-password',
-            }}
+  const handleFields = (fieldData) => {
+    switch (fieldData?.default_field) {
+      case 'NAME':
+      case 'EMAIL':
+      case 'PHONE':
+      case 'GRADE':
+        return (
+          <RHFTextField
+            name={
+              fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title
+            }
+            label={
+              fieldData.is_default_field
+                ? capitalizeFirstLetter(fieldData.default_field)
+                : capitalizeFirstLetter(fieldData.custom_field.title)
+            }
+            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+            required={
+              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+            }
+            fullWidth
           />
-        )}
-      />
-      )
+        );
+      case 'COUNTRY':
+        return (
+          <Autocomplete
+            id="country-select-demo"
+            options={optionCountry}
+            autoHighlight
+            size="medium"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Country"
+                onChange={handleEntersCountry}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        );
 
-      case "STATE":
-      return (
-        <>
-        {selectedCountry?.value&&(
-        <Autocomplete
+      case 'STATE':
+        return (
+          <>
+            {selectedCountry?.value && (
+              <Autocomplete
                 id="state-select-demo"
-                
                 options={optionState}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
@@ -235,14 +231,14 @@ const handleFields = (fieldData) => {
                   />
                 )}
               />
-  )}
-              </>
-      )
-  
-    default:
-      return "";
-  }
-}
+            )}
+          </>
+        );
+
+      default:
+        return '';
+    }
+  };
 
   return (
     <>
@@ -268,14 +264,17 @@ const handleFields = (fieldData) => {
           <Grid container spacing={2.5}>
             {formFieldss.map((field) => (
               <Grid item xs={12} sm={6} key={field.name}>
-                {field.is_default_field ? handleFields(field) :
+                {field.is_default_field ? (
+                  handleFields(field)
+                ) : (
                   <RHFTextField
-              name={ field.custom_field.title}
-              label={capitalizeFirstLetter(field.custom_field.title)}
-              type={ field.custom_field.type}
-              required={ field.custom_field.required}
-               fullWidth
-          /> }
+                    name={field.custom_field.title}
+                    label={capitalizeFirstLetter(field.custom_field.title)}
+                    type={field.custom_field.type}
+                    required={field.custom_field.required}
+                    fullWidth
+                  />
+                )}
               </Grid>
             ))}
           </Grid>

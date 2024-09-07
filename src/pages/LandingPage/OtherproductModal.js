@@ -21,7 +21,7 @@ OtherproductModal.propTypes = {
 export default function OtherproductModal({ open, setOpen }) {
   console.log('Modal component rendered');
 
-  const theme = useTheme(); 
+  const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const handleClose = () => {
