@@ -2,7 +2,14 @@ import PropTypes from 'prop-types';
 
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { Dialog, Button, CardMedia, DialogTitle, DialogContent, DialogActions } from '@mui/material';
+import {
+  Dialog,
+  Button,
+  CardMedia,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
 
 const image = '/assets/otherproduct/modalimage.png';
 
@@ -14,7 +21,7 @@ OtherproductModal.propTypes = {
 export default function OtherproductModal({ open, setOpen }) {
   console.log('Modal component rendered');
 
-  const theme = useTheme();
+  const theme = useTheme(); 
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const handleClose = () => {
@@ -33,8 +40,8 @@ export default function OtherproductModal({ open, setOpen }) {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            minHeight: '40vh', 
-            maxWidth: '700px', 
+            minHeight: '40vh',
+            maxWidth: '700px',
             width: '100%',
             padding: '20px',
           },
@@ -57,7 +64,7 @@ export default function OtherproductModal({ open, setOpen }) {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minWidth: '100%', 
+            minWidth: '100%',
             padding: '0 20px',
           }}
         >
@@ -78,21 +85,21 @@ export default function OtherproductModal({ open, setOpen }) {
           sx={{
             display: 'flex',
             justifyContent: 'center',
-            width: '100%', 
-           
+            width: '100%',
+
             paddingBottom: '20px',
           }}
         >
           <Button
             onClick={handleClose}
             variant="contained"
-            fullWidth 
+            fullWidth
             sx={{
               backgroundColor: '#F49935',
               color: '#fff',
-              maxWidth: '500px', 
-              margin: '0 20px', 
-              padding:'10px',
+              maxWidth: '500px',
+              margin: '0 20px',
+              padding: '10px',
               '&:hover': {
                 backgroundColor: '#E64A19',
               },

@@ -1,14 +1,15 @@
-// eslint-disable-next-line import/no-unresolved
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import React, { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import { Grid, Stack, Typography } from '@mui/material';
+import { Box, Grid, Stack, TextField, Typography, Autocomplete } from '@mui/material';
 
+import { getAllState } from 'src/server/api/address';
+import { getAllCountry } from 'src/server/api/country';
 import { registerotherproduct } from 'src/server/api/otherproduct';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -16,10 +17,43 @@ import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import OtherproductModal from './OtherproductModal';
 
 export default function OtherProductForm({ formFieldss, offerAmount, produtid }) {
- 
   const [modalopen, setmodalopen] = useState(false);
+  const [countrySearchText, setCountrySearchText] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [selectedState, setSelectedStateId] = useState(null);
+  const [searchValueState, setSearchValueSate] = useState('');
 
   const dispatch = useDispatch();
+
+  const { countryList, stateList } = useSelector((state) => ({
+    loadingCountry: state.partner.loading,
+    loadingState: state.address.loading,
+    countryList: state.country.country,
+    stateList: state.address.state || [],
+  }));
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+      page: 1,
+      search: countrySearchText
+    };
+    dispatch(getAllCountry(credentials));
+  }, [dispatch, countrySearchText]);
+
+
+  
+  useEffect(() => {
+
+    console.log('county',selectedCountry);
+
+    if (selectedCountry?.value) {
+      dispatch(
+        getAllState({ countryId: selectedCountry?.value, page: '', search: searchValueState, limit: '' })
+      );
+    }
+  }, [dispatch, selectedCountry, searchValueState]);
+
   const validationSchema = formFieldss.reduce((schema, field) => {
     schema[field.name] = field.required
       ? Yup.string().required(`${field.label} is required`)
@@ -31,10 +65,6 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchema),
-    // defaultValues: formFieldss.reduce((values, field) => {
-    //   values[field.name] = '';
-    //   return values;
-    // }, {}),
   });
 
   const {
@@ -43,11 +73,10 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     reset,
   } = methods;
 
-  function capitalizeFirstLetter(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
-  }
-
   const onSubmit = async (data) => {
+
+    console.log('form data',data);
+    
     const customFieldsArray = [];
 
     const lowerCaseData = Object.keys(data).reduce((acc, key) => {
@@ -75,11 +104,145 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
         ...lowerCaseData,
         other_product: produtid,
         custom_field_data: customFieldsArray,
+        country: selectedCountry?.value || null,
+        state: selectedState?.value || null
       },
     };
     dispatch(registerotherproduct(credentials));
- 
   };
+
+  function capitalizeFirstLetter(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+  }
+
+  const optionCountry = [
+    { label: 'Other', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  
+  const handleAutocompleteChangeCountry = (newValue) => {
+    setSelectedCountry(newValue || '');
+   
+  };
+  const handleEntersCountry = (textEntered) => {
+    setCountrySearchText(textEntered);
+  };
+
+
+
+
+  const optionState = [
+    { label: 'Other', value: 'other' },
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+    
+  ];
+
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedStateId({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
+
+  const handleTextFieldChangeState = (event) => {
+    setSearchValueSate(event.target.value);
+  };
+
+const handleFields = (fieldData) => {
+  switch (fieldData?.default_field) {
+    case "NAME":
+    case "EMAIL":
+    case "PHONE":
+    case "GRADE":
+    return (
+        <RHFTextField
+        name={fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title}
+        label={
+          fieldData.is_default_field
+            ? capitalizeFirstLetter(fieldData.default_field)
+            : capitalizeFirstLetter(fieldData.custom_field.title)
+        }
+        type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+        required={
+          fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+        }
+        fullWidth
+      />
+    )
+    case "COUNTRY":     
+      return (
+        <Autocomplete
+        id="country-select-demo"
+        options={optionCountry}
+        autoHighlight
+        size="medium"
+        className="small-select"
+        getOptionLabel={(option) => option.label}
+        onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+        renderOption={(props, option) => (
+          <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+            {option.label}
+          </Box>
+        )}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Country"
+            onChange={handleEntersCountry}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
+          />
+        )}
+      />
+      )
+
+      case "STATE":
+      return (
+        <>
+        {selectedCountry?.value&&(
+        <Autocomplete
+                id="state-select-demo"
+                
+                options={optionState}
+                autoHighlight
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeState}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="State"
+                    required
+                    name="address.state"
+                    onChange={handleTextFieldChangeState}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
+  )}
+              </>
+      )
+  
+    default:
+      return "";
+  }
+}
 
   return (
     <>
@@ -105,19 +268,14 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
           <Grid container spacing={2.5}>
             {formFieldss.map((field) => (
               <Grid item xs={12} sm={6} key={field.name}>
-                <RHFTextField
-                  name={field.is_default_field ? field.default_field : field.custom_field.title}
-                  label={
-                    field.is_default_field
-                      ? capitalizeFirstLetter(field.default_field)
-                      : capitalizeFirstLetter(field.custom_field.title)
-                  }
-                  type={field.is_default_field ? field.field_type : field.custom_field.type}
-                  required={
-                    field.is_default_field ? field.is_required : field.custom_field.required
-                  }
-                  fullWidth
-                />
+                {field.is_default_field ? handleFields(field) :
+                  <RHFTextField
+              name={ field.custom_field.title}
+              label={capitalizeFirstLetter(field.custom_field.title)}
+              type={ field.custom_field.type}
+              required={ field.custom_field.required}
+               fullWidth
+          /> }
               </Grid>
             ))}
           </Grid>
@@ -154,8 +312,8 @@ OtherProductForm.propTypes = {
       required: PropTypes.bool.isRequired,
     })
   ),
-  offerAmount: String,
-  produtid: String,
+  offerAmount: PropTypes.string,
+  produtid: PropTypes.string,
 };
 
 OtherProductForm.defaultProps = {
