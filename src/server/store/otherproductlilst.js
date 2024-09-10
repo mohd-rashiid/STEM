@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getallotherproductpublic } from '../api/otherproduct';
+import { getAllCounts ,getAllOtherProducts,getallotherproductpublic } from '../api/otherproduct';
 
 export const otherproductslice = createSlice({
   name: 'otherproductlist',
@@ -8,6 +8,8 @@ export const otherproductslice = createSlice({
     loading: false,
     error: {},
     alldatas: {},
+    allOtherProducts:[],
+    allCounts:{}
   },
   reducers: {
     clearStaffError: (state) => {
@@ -15,6 +17,7 @@ export const otherproductslice = createSlice({
     },
   },
   extraReducers: {
+
     // get all lists into otherproducts
     [getallotherproductpublic.pending]: (state) => {
       state.loading = true;
@@ -24,6 +27,38 @@ export const otherproductslice = createSlice({
       state.alldatas = action.payload;
     },
     [getallotherproductpublic.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
+    
+   // get all lists into Admin
+
+    [getAllOtherProducts.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllOtherProducts.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.allOtherProducts = action.payload;
+    },
+    [getAllOtherProducts.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
+
+   // get All Counts
+
+    [getAllCounts.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCounts.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.allCounts = action.payload;
+    },
+    [getAllCounts.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

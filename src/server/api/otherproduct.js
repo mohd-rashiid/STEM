@@ -4,14 +4,13 @@ import { get, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getallotherproductpublic = createAsyncThunk(
-  'otherproduct/list',
+  'otherproduct/show',
   async ({ title, dispatch }) => {
     try {
       const URL = `/other-product/public/${title}`;
 
       const response = await get(URL);
 
-      console.log('all response', response);
       if (response) {
         return response;
       }
@@ -29,7 +28,7 @@ export const registerotherproduct = createAsyncThunk(
     try {
       const URL = `/registration/public/new`;
 
-      console.log('formdatas', state);
+    
 
       const response = await post(URL, state);
 
@@ -48,3 +47,52 @@ export const registerotherproduct = createAsyncThunk(
     }
   }
 );
+
+
+export const getAllOtherProducts = createAsyncThunk(
+  'otherproduct/list',
+  async ({ page, limit, search, filterValue,category, dispatch }) => {
+    try {
+
+    
+      
+      const response = await get(
+        `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&filterValue=${
+          filterValue || ''
+        }&category=${
+          category || ''
+        }`
+      );
+      console.log('all respons',response);
+      
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+
+export const getAllCounts = createAsyncThunk(
+  'otherproduct/count',
+  async ({ page, limit, search, filterValue,category, dispatch }) => {
+    try {
+      const response = await get(
+        `/other-product/admin/count/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&filterValue=${
+          filterValue || ''
+        }&category=${
+          category || ''
+        }`
+      );
+      console.log('response',response);
+      
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+

@@ -7,8 +7,7 @@ export const getAllState = createAsyncThunk(
   'state/list',
   async ({ page, search, limit, dispatch, countryId }) => {
     try {
-      console.log('state api called');
-
+    
       const response = await get(
         `/state/all?country=${countryId && countryId}&page=${page && page}&search=${
           search && search

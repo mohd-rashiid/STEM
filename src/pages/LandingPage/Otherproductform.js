@@ -8,9 +8,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { LoadingButton } from '@mui/lab';
 import { Box, Grid, Stack, TextField, Typography, Autocomplete } from '@mui/material';
 
-import { getAllState } from 'src/server/api/address';
 import { getAllCountry } from 'src/server/api/country';
 import { registerotherproduct } from 'src/server/api/otherproduct';
+import { getAllState,getAllDistrict } from 'src/server/api/address';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
@@ -22,15 +22,54 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedState, setSelectedStateId] = useState(null);
   const [searchValueState, setSearchValueSate] = useState('');
+  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const [othercontry,setShowOtherCountryField] = useState(false)
+  const [otherState,setshowOtherStateField] = useState(false)
+  const [otherDistrict,setshowOtherDistrict] = useState(false)
+
 
   const dispatch = useDispatch();
 
-  const { countryList, stateList } = useSelector((state) => ({
+  const { countryList,districtList, stateList } = useSelector((state) => ({
     loadingCountry: state.partner.loading,
     loadingState: state.address.loading,
     countryList: state.country.country,
-    stateList: state.address.state || [],
+    stateList: state.address.state ,
+    districtList: state.address.district,
   }));
+// otherCountry
+
+  useEffect(() => {
+    if (selectedCountry?.label === 'Other') {
+      setShowOtherCountryField(true);
+    } else {
+      setShowOtherCountryField(false);
+    }
+  }, [selectedCountry]);
+
+  // otheState
+  useEffect(() => {
+    if (selectedState?.label === 'Other') {
+      setshowOtherStateField(true);
+    } else {
+      setshowOtherStateField(false);
+    }
+  }, [selectedState]);
+  
+  // otherDisrict
+  useEffect(() => {
+
+    console.log('selected distrrict useEfferc',selectedDistrict);
+    
+    if (selectedDistrict?.label === 'Other') {
+      setshowOtherDistrict(true);
+    } else {
+      setshowOtherDistrict(false);
+    }
+  }, [selectedDistrict]);
+  
 
   useEffect(() => {
     const credentials = {
@@ -42,7 +81,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   }, [dispatch, countrySearchText]);
 
   useEffect(() => {
-    console.log('county', selectedCountry);
+   
 
     if (selectedCountry?.value) {
       dispatch(
@@ -55,6 +94,19 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
       );
     }
   }, [dispatch, selectedCountry, searchValueState]);
+
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: '',
+      dispatch,
+      stateId: selectedState?.value,
+    };
+   
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState]);
 
   const validationSchema = formFieldss.reduce((schema, field) => {
     schema[field.name] = field.required
@@ -76,7 +128,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   } = methods;
 
   const onSubmit = async (data) => {
-    console.log('form data', data);
+   
 
     const customFieldsArray = [];
 
@@ -93,6 +145,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
       } else {
         acc[key.toLowerCase()] = data[key];
       }
+      
 
       return acc;
     }, {});
@@ -107,9 +160,12 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
         state: selectedState?.value || null,
+        district:selectedDistrict?.value || null
       },
     };
     dispatch(registerotherproduct(credentials));
+
+    reset()
   };
 
   function capitalizeFirstLetter(string) {
@@ -125,14 +181,18 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   ];
 
   const handleAutocompleteChangeCountry = (newValue) => {
-    setSelectedCountry(newValue || '');
+
+    console.log('selecting country',newValue);
+    
+      setSelectedCountry(newValue || '');
   };
+
   const handleEntersCountry = (textEntered) => {
     setCountrySearchText(textEntered);
   };
 
   const optionState = [
-    { label: 'Other', value: 'other' },
+     { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -140,6 +200,9 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   ];
 
   const handleAutocompleteChangeState = (_, newValue) => {
+
+    console.log('selecting state',selectedState);
+    
     setSelectedStateId({
       value: newValue?.value || '',
       label: newValue?.label || '',
@@ -149,6 +212,25 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
+
+  const optionDistrict = [
+      { label: 'Other', value: '' },
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
+
+    console.log('selecting district',newValue);
+    
+    setSelectedDistrict(newValue);
+  };
+  const handleTextFieldChangeDistrict = (event) => {
+    setSearchValueDistrict(event.target.value);
+  };
+
 
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
@@ -235,6 +317,115 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
           </>
         );
 
+        case 'DISTRICT':
+          return (
+           <>
+           {selectedState?.value && (
+            <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionDistrict}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+            onChange={handleAutocompleteChangeDistrict}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="District"
+                required
+                onChange={handleTextFieldChangeDistrict}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
+              />
+            )}
+          />
+
+           )}
+         </>
+          );
+
+          case 'OTHER_COUNTRY':
+
+        return (
+
+          <>
+           {othercontry&& (
+          <RHFTextField
+            name={
+              fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title
+            }
+            label={
+              fieldData.is_default_field
+                ? capitalizeFirstLetter(fieldData.default_field)
+                : capitalizeFirstLetter(fieldData.custom_field.title)
+            }
+            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+            required={
+              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+            }
+            fullWidth
+          />
+          )}
+          </>
+        );
+        case 'OTHER_STATE':
+
+        return (
+
+          <>
+           {otherState&& (
+          <RHFTextField
+            name={
+              fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title
+            }
+            label={
+              fieldData.is_default_field
+                ? capitalizeFirstLetter(fieldData.default_field)
+                : capitalizeFirstLetter(fieldData.custom_field.title)
+            }
+            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+            required={
+              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+            }
+            fullWidth
+          />
+          )}
+          </>
+        );
+
+        
+        case 'OTHER_DISTRICT':
+
+        return (
+
+          <>
+           {otherDistrict&& (
+          <RHFTextField
+            name={
+              fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title
+            }
+            label={
+              fieldData.is_default_field
+                ? capitalizeFirstLetter(fieldData.default_field)
+                : capitalizeFirstLetter(fieldData.custom_field.title)
+            }
+            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+            required={
+              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+            }
+            fullWidth
+          />
+          )}
+          </>
+        );
       default:
         return '';
     }
