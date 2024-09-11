@@ -17,19 +17,19 @@ export default function OtherProductsTableToolbar({
   return (
     <Stack
       spacing={2}
-      direction="row" 
+      direction="row"
       sx={{
         p: 2.5,
         pr: { xs: 2.5, md: 1 },
-        flexWrap: 'nowrap', 
-        justifyContent: 'flex-start', 
-        width: '100%', 
+        flexWrap: 'nowrap',
+        justifyContent: 'flex-start',
+        width: '100%',
       }}
     >
       {/* Search TextField */}
       <TextField
         sx={{
-          width: { xs: '45%', sm: '45%', md: '300px' }, 
+          width: { xs: '45%', sm: '45%', md: '300px' },
           height: '40px',
         }}
         size="small"
@@ -42,7 +42,7 @@ export default function OtherProductsTableToolbar({
       <Autocomplete
         id="partnerType-select-demo"
         sx={{
-          width: { xs: '45%', sm: '45%', md: '250px' }, 
+          width: { xs: '45%', sm: '45%', md: '250px' },
           height: '40px',
         }}
         options={optionPartnerType}

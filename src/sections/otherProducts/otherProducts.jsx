@@ -57,7 +57,7 @@ export default function OtherProductsTableRow({
 
   const priceDisplay =
     price === 0 ? (
-      <Label variant="soft" backgroundColor="success" color='success'>
+      <Label variant="soft" backgroundColor="success" color="success">
         Free
       </Label>
     ) : (
@@ -103,7 +103,7 @@ export default function OtherProductsTableRow({
         </TableCell>
 
         <TableCell align="left">
-          <Stack direction="row" alignItems="center"  spacing={1}>
+          <Stack direction="row" alignItems="center" spacing={1}>
             <Label
               variant="contained"
               sx={{ backgroundColor: '#cefad0', color: 'blue', textTransform: 'none' }}

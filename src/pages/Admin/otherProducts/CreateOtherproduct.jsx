@@ -44,9 +44,9 @@ const BasicDetailsSchema = Yup.object().shape({
 });
 
 export default function CreateOtherProduct() {
-//   const dispatch = useDispatch();
+  //   const dispatch = useDispatch();
   const theme = useTheme();
-//   const router = useRouter();
+  //   const router = useRouter();
 
   const [activeTab, setActiveTab] = useState('basicDetail');
 
@@ -106,11 +106,7 @@ export default function CreateOtherProduct() {
 
         <FormProvider {...methods}>
           <Card>
-            <Stack
-              flexDirection="row"
-              justifyContent="space-between"
-              alignItems="center"
-            >
+            <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
               {/* Tabs for different sections */}
               <Tabs
                 value={activeTab}
@@ -121,12 +117,7 @@ export default function CreateOtherProduct() {
                 }}
               >
                 {TABS.map((tab) => (
-                  <Tab
-                    key={tab.value}
-                    value={tab.value}
-                    label={tab.label}
-                    iconPosition="end"
-                  />
+                  <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
                 ))}
               </Tabs>
 

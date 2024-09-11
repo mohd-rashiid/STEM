@@ -8,7 +8,7 @@ export const getSidebarItemCountData = createAsyncThunk(
   async ({ enqueueSnackbar, userType }) => {
     try {
       const response = await get(`/static/dashboard/counts?user_type=${userType && userType}`);
-      
+
       return response;
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });

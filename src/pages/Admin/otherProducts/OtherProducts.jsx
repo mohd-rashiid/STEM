@@ -168,9 +168,9 @@ export default function OtherProducts() {
           action={
             <Stack spacing={2} flexDirection="row" alignItems="center">
               <Link to={paths.dashboard.create_otherproduct}>
-              <Button variant="contained" startIcon={<Iconify icon="mingcute:add-line" />}>
-                Create
-              </Button>
+                <Button variant="contained" startIcon={<Iconify icon="mingcute:add-line" />}>
+                  Create
+                </Button>
               </Link>
             </Stack>
           }

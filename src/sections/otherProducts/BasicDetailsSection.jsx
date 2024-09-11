@@ -7,9 +7,9 @@ import { Box, Stack, Button, Switch, TextField, Typography } from '@mui/material
 import { RHFEditor } from 'src/components/hook-form';
 
 BasicDetailsSection.propTypes = {
-    control: PropTypes.func,
-    watch: PropTypes.func,
-}
+  control: PropTypes.func,
+  watch: PropTypes.func,
+};
 
 export default function BasicDetailsSection({ control, watch }) {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -28,9 +28,7 @@ export default function BasicDetailsSection({ control, watch }) {
           <Controller
             name="title"
             control={control}
-            render={({ field }) => (
-              <TextField label="Title" required {...field} />
-            )}
+            render={({ field }) => <TextField label="Title" required {...field} />}
           />
         </Stack>
       </Stack>
@@ -103,16 +101,12 @@ export default function BasicDetailsSection({ control, watch }) {
           <Controller
             name="price"
             control={control}
-            render={({ field }) => (
-              <TextField label="Price" {...field} sx={{ flex: 1 }} />
-            )}
+            render={({ field }) => <TextField label="Price" {...field} sx={{ flex: 1 }} />}
           />
           <Controller
             name="offerPrice"
             control={control}
-            render={({ field }) => (
-              <TextField label="Offer Price" {...field} sx={{ flex: 1 }} />
-            )}
+            render={({ field }) => <TextField label="Offer Price" {...field} sx={{ flex: 1 }} />}
           />
           <Controller
             name="partnerCommission"

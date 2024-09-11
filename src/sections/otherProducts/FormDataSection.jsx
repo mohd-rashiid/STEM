@@ -1,8 +1,18 @@
 import React, { useState } from 'react';
 
 import { Add as AddIcon } from '@mui/icons-material';
-import { Box, Stack, Button, Dialog, TextField, IconButton, Typography, DialogTitle, DialogContent, DialogActions } from '@mui/material';
-
+import {
+  Box,
+  Stack,
+  Button,
+  Dialog,
+  TextField,
+  IconButton,
+  Typography,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
 
 export default function FormDataSection() {
   const [formFields, setFormFields] = useState([
@@ -22,10 +32,7 @@ export default function FormDataSection() {
 
   const handleSaveField = () => {
     if (newFieldName.trim()) {
-      setFormFields([
-        ...formFields,
-        { id: Date.now(), name: newFieldName },
-      ]);
+      setFormFields([...formFields, { id: Date.now(), name: newFieldName }]);
       handleCloseModal();
     }
   };
@@ -55,9 +62,7 @@ export default function FormDataSection() {
               sx={{ border: '1px solid #ddd', padding: 2, borderRadius: 1 }}
             >
               <Typography>{field.name}</Typography>
-              <IconButton onClick={() => handleDeleteField(field.id)}>
-                d
-              </IconButton>
+              <IconButton onClick={() => handleDeleteField(field.id)}>d</IconButton>
             </Stack>
           ))}
         </Stack>
@@ -68,40 +73,40 @@ export default function FormDataSection() {
       <Dialog open={open} onClose={handleCloseModal}>
         <DialogTitle>New Field</DialogTitle>
         <DialogContent>
-        <Stack direction="row" spacing={0}>
-          <Button
-            // onClick={() => setSelectedCategory('partner')}
-            sx={{
-              backgroundColor: 'white' ,
-              color:  'black',
-              borderRadius: '8px 0 0 8px',
-              border: '1px solid gray',
-              width: '120px',
-              '&:hover': {
-                backgroundColor: '#005d50',
-                color: 'white',
-              },
-            }}
-          >
-            Defualt
-          </Button>
-          <Button
-            // onClick={() => setSelectedCategory('other')}
-            sx={{
-              backgroundColor: 'white' ,
-              color:  'black' ,
-              borderRadius: '0 8px 8px 0',
-              border: '1px solid gray',
-              width: '120px',
-              '&:hover': {
-                backgroundColor: '#005d50',
-                color: 'white',
-              },
-            }}
-          >
-            Custom
-          </Button>
-        </Stack>
+          <Stack direction="row" spacing={0}>
+            <Button
+              // onClick={() => setSelectedCategory('partner')}
+              sx={{
+                backgroundColor: 'white',
+                color: 'black',
+                borderRadius: '8px 0 0 8px',
+                border: '1px solid gray',
+                width: '120px',
+                '&:hover': {
+                  backgroundColor: '#005d50',
+                  color: 'white',
+                },
+              }}
+            >
+              Defualt
+            </Button>
+            <Button
+              // onClick={() => setSelectedCategory('other')}
+              sx={{
+                backgroundColor: 'white',
+                color: 'black',
+                borderRadius: '0 8px 8px 0',
+                border: '1px solid gray',
+                width: '120px',
+                '&:hover': {
+                  backgroundColor: '#005d50',
+                  color: 'white',
+                },
+              }}
+            >
+              Custom
+            </Button>
+          </Stack>
           <TextField
             label="Field Name"
             value={newFieldName}
@@ -110,11 +115,10 @@ export default function FormDataSection() {
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleSaveField} color="primary" backgroundColor='success'>
+          <Button onClick={handleSaveField} color="primary" backgroundColor="success">
             Add
           </Button>
           <Button onClick={handleCloseModal}>Cancel</Button>
-
         </DialogActions>
       </Dialog>
     </Box>

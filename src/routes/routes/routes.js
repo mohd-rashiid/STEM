@@ -112,7 +112,7 @@ const StudentCertificatePage = lazy(
 );
 const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
 const OtherpProductsdashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
-const CreateOtherproduct = lazy(()=>import('src/pages/Admin/otherProducts/CreateOtherproduct'))
+const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherproduct'));
 
 // LMS
 const lmsRoutes = [
@@ -539,7 +539,7 @@ const adminRoutes = [
   },
   {
     path: 'create-otherproduct',
-    element: <CreateOtherproduct/>,
+    element: <CreateOtherproduct />,
   },
   {
     path: 'settings',
