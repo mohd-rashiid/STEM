@@ -103,7 +103,6 @@ const CustomDot = styled('li')(({ active }) => ({
 export default function Otherproduct() {
   const dispatch = useDispatch();
   const params = useParams();
-  
 
   const { alldatas } = useSelector((state) => ({
     loading: state.otherproducts.loading,

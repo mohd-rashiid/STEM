@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -45,7 +46,7 @@ export default function OtherProducts() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const {  allCounts, allOtherProducts } = useSelector((state) => ({
+  const { allCounts, allOtherProducts } = useSelector((state) => ({
     loading: state.otherproducts.loading,
     allOtherProducts: state.otherproducts.allOtherProducts,
     allCounts: state.otherproducts.allCounts,
@@ -61,9 +62,7 @@ export default function OtherProducts() {
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [Category, setCategory] = useState('');
-  const [sort, setSort] = useState(''); 
-
-
+  const [sort, setSort] = useState('');
 
   const TABLE_HEAD = [
     { id: 'title', label: 'Title' },
@@ -75,18 +74,16 @@ export default function OtherProducts() {
   ];
 
   useEffect(() => {
-
-
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       category: Category.toLocaleUpperCase(),
-      filterValue: sort.toLocaleUpperCase(), 
+      filterValue: sort.toLocaleUpperCase(),
       dispatch,
     };
     dispatch(getAllOtherProducts(credentials));
-  }, [dispatch, table.page, sort, table.rowsPerPage,Category,storedRowsPerPage, searchText]);
+  }, [dispatch, table.page, sort, table.rowsPerPage, Category, storedRowsPerPage, searchText]);
 
   // Get all counts for each tab
   useEffect(() => {
@@ -113,11 +110,25 @@ export default function OtherProducts() {
   // Define tabs with dynamic counts
   const TABS = [
     { value: '', label: 'All', color: 'info', count: allcounts?.allOtherProducts || 0 },
-    { value: 'published', label: 'Published', color: 'success', count: allcounts?.publishedOtherProducts || 0 },
-    { value: 'drafted', label: 'Draft', color: 'info', count: allcounts?.draftedOtherProducts || 0 },
-    { value: 'deleted', label: 'Deleted', color: 'error', count: allcounts?.deletedOtherProducts || 0 },
+    {
+      value: 'published',
+      label: 'Published',
+      color: 'success',
+      count: allcounts?.publishedOtherProducts || 0,
+    },
+    {
+      value: 'drafted',
+      label: 'Draft',
+      color: 'info',
+      count: allcounts?.draftedOtherProducts || 0,
+    },
+    {
+      value: 'deleted',
+      label: 'Deleted',
+      color: 'error',
+      count: allcounts?.deletedOtherProducts || 0,
+    },
   ];
-
 
   // const handleFilters = (filters) => {
   //   if (filters.name !== undefined) {
@@ -128,10 +139,9 @@ export default function OtherProducts() {
   //   }
   // };
 
-
   const handleTabChange = (e, newValue) => {
-    setSort(newValue); 
-    table.setPage(0);  
+    setSort(newValue);
+    table.setPage(0);
   };
 
   const handleEditRow = useCallback(
@@ -154,15 +164,14 @@ export default function OtherProducts() {
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Other Products"
-          links={[
-            { name: 'Dashboard', href: paths.dashboard.root },
-            { name: 'Other Products' },
-          ]}
+          links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
           action={
             <Stack spacing={2} flexDirection="row" alignItems="center">
+              <Link to={paths.dashboard.create_otherproduct}>
               <Button variant="contained" startIcon={<Iconify icon="mingcute:add-line" />}>
                 Create
               </Button>
+              </Link>
             </Stack>
           }
           sx={{ mb: { xs: 3, md: 5 } }}
@@ -171,8 +180,8 @@ export default function OtherProducts() {
         <Card>
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
-              value={sort} 
-              onChange={handleTabChange} 
+              value={sort}
+              onChange={handleTabChange}
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
@@ -181,7 +190,7 @@ export default function OtherProducts() {
               {TABS?.map((tab) => (
                 <Tab
                   key={tab.value}
-                  value={tab.value} 
+                  value={tab.value}
                   label={tab.label}
                   iconPosition="end"
                   icon={
@@ -197,7 +206,12 @@ export default function OtherProducts() {
             </Tabs>
           </Stack>
 
-          <OtherProductTableToolbar searchValue={searchText} onSearch={setSearchText} filters={Category} onCategory={setCategory} />
+          <OtherProductTableToolbar
+            searchValue={searchText}
+            onSearch={setSearchText}
+            filters={Category}
+            onCategory={setCategory}
+          />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <Scrollbar>

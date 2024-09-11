@@ -28,8 +28,6 @@ export const registerotherproduct = createAsyncThunk(
     try {
       const URL = `/registration/public/new`;
 
-    
-
       const response = await post(URL, state);
 
       console.log('response', response);
@@ -48,23 +46,17 @@ export const registerotherproduct = createAsyncThunk(
   }
 );
 
-
 export const getAllOtherProducts = createAsyncThunk(
   'otherproduct/list',
-  async ({ page, limit, search, filterValue,category, dispatch }) => {
+  async ({ page, limit, search, filterValue, category, dispatch }) => {
     try {
-
-    
-      
       const response = await get(
-        `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&filterValue=${
-          filterValue || ''
-        }&category=${
-          category || ''
-        }`
+        `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
-      console.log('all respons',response);
-      
+      console.log('all respons', response);
+
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
@@ -72,21 +64,18 @@ export const getAllOtherProducts = createAsyncThunk(
     }
   }
 );
-
 
 export const getAllCounts = createAsyncThunk(
   'otherproduct/count',
-  async ({ page, limit, search, filterValue,category, dispatch }) => {
+  async ({ page, limit, search, filterValue, category, dispatch }) => {
     try {
       const response = await get(
-        `/other-product/admin/count/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&filterValue=${
-          filterValue || ''
-        }&category=${
-          category || ''
-        }`
+        `/other-product/admin/count/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
-      console.log('response',response);
-      
+      console.log('response', response);
+
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
@@ -94,5 +83,3 @@ export const getAllCounts = createAsyncThunk(
     }
   }
 );
-
-

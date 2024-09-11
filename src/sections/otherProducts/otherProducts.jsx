@@ -7,7 +7,7 @@ import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Typography} from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -37,7 +37,7 @@ export default function OtherProductsTableRow({
   rowsPerPage,
 }) {
   const { title, category, offer_price, price, partner_commission_amount, _id, createdAt } = row;
-  
+
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -55,52 +55,44 @@ export default function OtherProductsTableRow({
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
 
-
-
-  const priceDisplay = price === 0 ? (
-    <Label variant='soft' backgroundColor='success'>            
-          Free
-
-     </Label> 
-  ) : (
-    <Stack direction="row" alignItems="center" spacing={1}>
-      {offer_price > 0 && (
-        <Typography
-          variant="caption"
-          sx={{ color: 'black', textDecoration: 'line-through' }}
-        >
-          ₹{price}
+  const priceDisplay =
+    price === 0 ? (
+      <Label variant="soft" backgroundColor="success" color='success'>
+        Free
+      </Label>
+    ) : (
+      <Stack direction="row" alignItems="center" spacing={1}>
+        {offer_price > 0 && (
+          <Typography variant="caption" sx={{ color: 'black', textDecoration: 'line-through' }}>
+            ₹{price}
+          </Typography>
+        )}
+        <Typography variant="caption" sx={{ color: 'black', fontWeight: 'bold' }}>
+          ₹{offer_price > 0 ? offer_price : price}
         </Typography>
-      )}
-      <Typography variant="caption" sx={{ color: 'black', fontWeight: 'bold' }}>
-        ₹{offer_price > 0 ? offer_price : price}
-      </Typography>
-    </Stack>
-  );
+      </Stack>
+    );
 
   return (
     <>
       <TableRow hover selected={selected}>
         <TableCell>{title}</TableCell>
 
-        <TableCell  align="center" >
-       
-          <Label variant='soft' backgroundColor={category === "OTHER" ? "secondary" : "info"} color={category === "OTHER" ? "secondary" : "info"} sx={{borderRadius: "50px"}} >
-
-          {category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()}
-          
-         </Label>
-        </TableCell>
-
         <TableCell align="center">
-          {priceDisplay}
+          <Label
+            variant="soft"
+            color={category === 'OTHER' ? 'secondary' : 'success'}
+            sx={{ borderRadius: '50px' }}
+          >
+            {category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()}
+          </Label>
         </TableCell>
+
+        <TableCell align="center">{priceDisplay}</TableCell>
 
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-     
-              <>₹{partner_commission_amount}</>
-          
+            <>₹{partner_commission_amount}</>
           </Typography>
         </TableCell>
 
@@ -111,8 +103,8 @@ export default function OtherProductsTableRow({
         </TableCell>
 
         <TableCell align="left">
-          <Stack direction="row" alignItems="center" justifyContent="end" spacing={1}>
-            <Label 
+          <Stack direction="row" alignItems="center"  spacing={1}>
+            <Label
               variant="contained"
               sx={{ backgroundColor: '#cefad0', color: 'blue', textTransform: 'none' }}
               onClick={() => onViewRow(row)}
@@ -120,7 +112,6 @@ export default function OtherProductsTableRow({
               Preview
             </Label>
             <Label
-            
               variant="contained"
               sx={{ backgroundColor: '#cefad0', color: 'blue', textTransform: 'none' }}
               onClick={() => handleEditClick(row)}

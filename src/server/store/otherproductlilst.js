@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllCounts ,getAllOtherProducts,getallotherproductpublic } from '../api/otherproduct';
+import { getAllCounts, getAllOtherProducts, getallotherproductpublic } from '../api/otherproduct';
 
 export const otherproductslice = createSlice({
   name: 'otherproductlist',
@@ -8,8 +8,8 @@ export const otherproductslice = createSlice({
     loading: false,
     error: {},
     alldatas: {},
-    allOtherProducts:[],
-    allCounts:{}
+    allOtherProducts: [],
+    allCounts: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -17,7 +17,6 @@ export const otherproductslice = createSlice({
     },
   },
   extraReducers: {
-
     // get all lists into otherproducts
     [getallotherproductpublic.pending]: (state) => {
       state.loading = true;
@@ -31,9 +30,7 @@ export const otherproductslice = createSlice({
       state.error = action.error;
     },
 
-
-    
-   // get all lists into Admin
+    // get all lists into Admin
 
     [getAllOtherProducts.pending]: (state) => {
       state.loading = true;
@@ -47,9 +44,7 @@ export const otherproductslice = createSlice({
       state.error = action.error;
     },
 
-
-
-   // get All Counts
+    // get All Counts
 
     [getAllCounts.pending]: (state) => {
       state.loading = true;
