@@ -206,7 +206,7 @@ export function useNavData() {
             title: 'Registratins',
             path: paths.dashboard.registrations,
             info: <Label color="warning">{counts?.totalRegistrationCount || 0}</Label>,
-            icon: icon('ic_job'),
+            icon: icon('ic_folder'),
           },
         ],
       },

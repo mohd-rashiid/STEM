@@ -74,6 +74,7 @@ export default function OtherProducts() {
   ];
 
   useEffect(() => {
+    
     const credentials = {
       page: table.page + 1,
       search: searchText || '',

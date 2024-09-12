@@ -1,14 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllRegistrations, RegistrationSingleview } from '../api/registrations';
+import { getAllRegistrations, getRegistrationSingleview } from '../api/registrations';
 
 export const registrationsSlice = createSlice({
   name: 'registrationsSlice',
   initialState: {
     loading: false,
     error: {},
-    AllRegistrations: [],
-    singleVeiwDatas: {},
+    allRegistrations: [],
+    singleVeiwData: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -24,7 +24,7 @@ export const registrationsSlice = createSlice({
     },
     [getAllRegistrations.fulfilled]: (state, action) => {
       state.loading = false;
-      state.AllRegistrations = action.payload;
+      state.allRegistrations = action.payload;
     },
     [getAllRegistrations.rejected]: (state, action) => {
       state.loading = false;
@@ -33,14 +33,14 @@ export const registrationsSlice = createSlice({
 
   // single view admin
 
-    [RegistrationSingleview.pending]: (state) => {
+    [getRegistrationSingleview.pending]: (state) => {
       state.loading = true;
     },
-    [RegistrationSingleview.fulfilled]: (state, action) => {
+    [getRegistrationSingleview.fulfilled]: (state, action) => {
       state.loading = false;
-      state.singleVeiwDatas = action.payload;
+      state.singleVeiwData = action.payload;
     },
-    [RegistrationSingleview.rejected]: (state, action) => {
+    [getRegistrationSingleview.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -14,7 +14,6 @@ export const getAllRegistrations = createAsyncThunk(
             limit ?? 5
           }&other_product=${otherproductId || ''}&payment_type=${paymentType || ''}&country=${country || ''}&state=${state || ''}&district=${district || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}`
         );
-        console.log('all registration respons', response);
   
         return response;
       } catch (error) {
@@ -26,15 +25,15 @@ export const getAllRegistrations = createAsyncThunk(
 
 
 
-  export const RegistrationSingleview = createAsyncThunk(
+  export const getRegistrationSingleview = createAsyncThunk(
     'registration/singleview',
-    async ({ regstrationId,dispatch }) => {
+    async ({ Id,dispatch }) => {
       try {
 
         const response = await get(
-          `registration/admin${regstrationId}`
+          `registration/admin/${Id}`
         );
-        console.log('all respons', response);
+        console.log('registration datas', response);
   
         return response;
       } catch (error) {

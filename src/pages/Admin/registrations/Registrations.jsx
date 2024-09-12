@@ -1,6 +1,6 @@
 
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -9,7 +9,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
 
-import { useRouter } from 'src/routes/hooks';
+// import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -36,7 +36,7 @@ export default function Registrations() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
-  const router = useRouter();
+  // const router = useRouter();
   const confirm = useBoolean();
 
 
@@ -44,30 +44,39 @@ export default function Registrations() {
   const [searchText, setSearchText] = useState('');
   const [Category, setCategory] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
+  const [exactOtherProduct, setExactOtherProduct] =useState('')
+  const [allOtherproducts,setOtherProducts] = useState([])
 
-  console.log('date',dateRange);
   
 
 
-  const { AllRegistrations } = useSelector((state) => ({
+  const { allRegistrations } = useSelector((state) => ({
     loading: state.registrations.loading,
-    AllRegistrations: state.registrations.AllRegistrations,
+    allRegistrations: state.registrations.allRegistrations,
   }));
 
-  
 
-  const totalPage = AllRegistrations?.total;
+
+  const totalPage = allRegistrations?.total;
   const identifier = 'admin-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
 
+
+  const handleDateChange = (field, value) => {
+    const updatedDates = { ...dateRange, [field]: value };
+    setDateRange(updatedDates);
+  };
+
+
   useEffect(() => {
+
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       category: Category.toLocaleUpperCase(),
-      otherproductId: '',
+      otherproductId: exactOtherProduct._id,
       paymentType: '',
       country:'',
       state:'',
@@ -77,42 +86,28 @@ export default function Registrations() {
       dispatch,
     };
     dispatch(getAllRegistrations(credentials));
-  }, [dispatch, table.page, table.rowsPerPage,dateRange.from,dateRange.to,Category, storedRowsPerPage, searchText]);
+  }, [dispatch, table.page,exactOtherProduct._id, table.rowsPerPage,dateRange.from,dateRange.to,Category, storedRowsPerPage, searchText]);
 
 
 
 
+  const handleProductSelect = (selectedProductName) => {
+    setExactOtherProduct(selectedProductName)
 
-
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
-
-  const handleViewRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.details(id));
-    },
-    [router]
-  );
-
-  const handleDateChange = (field, value) => {
-    const updatedDates = { ...dateRange, [field]: value };
-    setDateRange(updatedDates);
   };
 
 
-  
-  // Update table data
   useEffect(() => {
-    if (AllRegistrations && AllRegistrations.registrations) {
-      setTableData(AllRegistrations.registrations);
-    }
-  }, [AllRegistrations]);
+    if (allRegistrations && allRegistrations.registrations) {
+      setTableData(allRegistrations.registrations);
 
-  console.log('table data',AllRegistrations.registrations);
+      const extractedOtherProducts = allRegistrations.registrations.map((registration) => registration.other_product);
+
+      const flattenedProducts = extractedOtherProducts.flat(); 
+
+      setOtherProducts(flattenedProducts); 
+    }
+  }, [allRegistrations]);
 
 
   const notFound = !tableData?.length;
@@ -154,6 +149,10 @@ export default function Registrations() {
           onCategory={setCategory}
           dateValue={dateRange}
           setDate ={handleDateChange}
+          otherProducts ={allOtherproducts}
+          setOtherProducts= {handleProductSelect}
+          otherProductvalue ={exactOtherProduct}
+
         />
 
         <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -172,9 +171,7 @@ export default function Registrations() {
                     key={row._id}
                     row={row}
                     selected={table.selected.includes(row._id)}
-                    onSelectRow={() => table.onSelectRow(row._id)}
-                    onViewRow={() => handleViewRow(row._id)}
-                    onEditRow={() => handleEditRow(row._id)}
+                    onSelectRow={() => table.onSelectRow(row._id)}                   
                   />
                 ))}
               </TableBody>
