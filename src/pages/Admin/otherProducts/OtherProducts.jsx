@@ -47,9 +47,9 @@ export default function OtherProducts() {
   const confirm = useBoolean();
 
   const { allCounts, allOtherProducts } = useSelector((state) => ({
-    loading: state.otherproducts.loading,
-    allOtherProducts: state.otherproducts.allOtherProducts,
-    allCounts: state.otherproducts.allCounts,
+    loading: state.otherProducts.loading,
+    allOtherProducts: state.otherProducts.allOtherProducts,
+    allCounts: state.otherProducts.allCounts,
   }));
 
   const allcounts = allCounts.counts;
