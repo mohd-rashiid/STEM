@@ -6,7 +6,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { styled } from '@mui/material/styles';
-import { Box, CardMedia, Typography } from '@mui/material';
+import { Box, CardMedia, Stack, Typography } from '@mui/material';
 
 import { getallotherproductpublic } from 'src/server/api/otherproduct';
 
@@ -37,68 +37,6 @@ const CustomDot = styled('li')(({ active }) => ({
   },
 }));
 
-// const SpecialOfferBox = styled(Box)(({ theme }) => ({
-//   background: 'linear-gradient(to right, #FA4415, #F5BE72)',
-//   padding: '20px',
-//   borderRadius: '15px',
-//   textAlign: 'center',
-//   width: '100%',
-//   maxWidth: '600px',
-//   margin: '0 auto 20px auto',
-//   position: 'relative',
-
-//   [theme.breakpoints.down('sm')]: {
-//     padding: '15px',
-//     maxWidth: '95%',
-//   },
-// }));
-
-// const PriceCutBox = styled(Box)(({ theme }) => ({
-//   backgroundColor: 'white',
-//   borderRadius: '10px',
-//   padding: '10px',
-//   display: 'flex',
-//   justifyContent: 'center',
-//   alignItems: 'center',
-
-//   [theme.breakpoints.down('sm')]: {
-//     flexDirection: 'column',
-//     padding: '8px',
-//   },
-// }));
-
-// const Price = styled(Typography)(({ theme }) => ({
-//   textDecoration: 'line-through',
-//   color: 'gray',
-//   marginRight: '10px',
-
-//   [theme.breakpoints.down('sm')]: {
-//     fontSize: '14px',
-//   },
-// }));
-
-// const OfferPrice = styled(Typography)(({ theme }) => ({
-//   color: '#AD2F0F',
-//   fontWeight: 'bold',
-//   fontSize: '30px',
-
-//   [theme.breakpoints.down('sm')]: {
-//     fontSize: '24px',
-//   },
-// }));
-
-// const DiscountPercentage = styled(Typography)(({ theme }) => ({
-//   color: 'green',
-//   fontWeight: 'bold',
-//   fontSize: '18px',
-//   marginLeft: '20px',
-
-//   [theme.breakpoints.down('sm')]: {
-//     fontSize: '16px',
-//     marginLeft: '0',
-//     marginTop: '5px',
-//   },
-// }));
 
 export default function Otherproduct() {
   const dispatch = useDispatch();
@@ -157,10 +95,12 @@ export default function Otherproduct() {
     'https://via.placeholder.com/1200x600?text=Slide+4',
   ];
 
-  const bannerimages = isMobile
+  const banners = isMobile
     ? productData?.app_banner_images || slides
     : productData?.web_banner_images || slides;
 
+  const bannerimages = banners?.banners ?? slides;
+  
   const imageGallery = isMobile
     ? productData?.app_section_images || []
     : productData?.web_section_images || [];
@@ -173,23 +113,24 @@ export default function Otherproduct() {
     <>
       {/* Carousel Section */}
       {bannerimages.length > 0 && (
-        <div style={{ width: '100vw', overflow: 'hidden' }}>
+        <Stack sx={{  overflow: 'hidden' }}>
           <Slider {...carouselSettings}>
             {bannerimages.map((item, key) => (
-              <div key={key} className="image-mini-carousal" style={{ width: '100%' }}>
-                <img
+              <Box key={key} className="image-mini-carousal" sx={{ width: '100%' }}>
+                <CardMedia
+                component='img'
                   src={item}
                   alt={`Slide ${key + 1}`}
-                  style={{
+                  sx={{
                     objectFit: 'cover',
-                    width: '100%',
+                    // width: '100vw',
                     height: isMobile ? '200px' : '400px',
                   }}
                 />
-              </div>
+              </Box>
             ))}
           </Slider>
-        </div>
+        </Stack>
       )}
 
       {/* Section with Heading and Paragraph */}
