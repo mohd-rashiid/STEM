@@ -1,6 +1,5 @@
 import * as Yup from 'yup';
 import React, { useState } from 'react';
-// import { useDispatch } from 'react-redux';
 import { useTheme } from '@emotion/react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm, FormProvider } from 'react-hook-form';
@@ -9,7 +8,6 @@ import { LoadingButton } from '@mui/lab';
 import { alpha } from '@mui/material/styles';
 import { Tab, Tabs, Card, Stack, Container } from '@mui/material';
 
-// import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -44,10 +42,7 @@ const BasicDetailsSchema = Yup.object().shape({
 });
 
 export default function CreateOtherProduct() {
-  //   const dispatch = useDispatch();
   const theme = useTheme();
-  //   const router = useRouter();
-
   const [activeTab, setActiveTab] = useState('basicDetail');
 
   // Tabs data
@@ -121,7 +116,7 @@ export default function CreateOtherProduct() {
                 ))}
               </Tabs>
 
-              {/* Save button */}
+              {/* Top Save button */}
               <Stack
                 spacing={2}
                 display="flex"
@@ -142,7 +137,7 @@ export default function CreateOtherProduct() {
                   variant="contained"
                   color="success"
                   autoFocus
-                  onClick={handleSubmit(onSubmit)} // Ensure this is correctly set up
+                  onClick={handleSubmit(onSubmit)} 
                   disabled={isSubmitting}
                 >
                   Save
@@ -157,6 +152,34 @@ export default function CreateOtherProduct() {
               {activeTab === 'formData' && <FormDataSection />}
               {activeTab === 'banners' && <BannersSection />}
               {activeTab === 'sections' && <SectionsSection />}
+            </Stack>
+
+            {/* Bottom Save button */}
+            <Stack
+              spacing={2}
+              display="flex"
+              alignItems="center"
+              flexDirection="row"
+              position="absolute"
+              bottom={10}      
+              right={30}       
+            >
+              <LoadingButton
+                sx={{
+                  backgroundColor: '',
+                  color: 'white',
+                  padding: '5px 20px',
+                }}
+                size="small"
+                type="submit"
+                variant="contained"
+                color="success"
+                autoFocus
+                onClick={handleSubmit(onSubmit)} 
+                disabled={isSubmitting}
+              >
+                Save
+              </LoadingButton>
             </Stack>
           </Card>
         </FormProvider>

@@ -117,6 +117,8 @@ export default function BasicDetailsSection({ control, watch }) {
           />
         </Stack>
       )}
+
+      
     </Box>
   );
 }
