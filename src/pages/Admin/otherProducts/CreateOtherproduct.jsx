@@ -137,7 +137,7 @@ export default function CreateOtherProduct() {
                   variant="contained"
                   color="success"
                   autoFocus
-                  onClick={handleSubmit(onSubmit)} 
+                  onClick={handleSubmit(onSubmit)}
                   disabled={isSubmitting}
                 >
                   Save
@@ -161,8 +161,8 @@ export default function CreateOtherProduct() {
               alignItems="center"
               flexDirection="row"
               position="absolute"
-              bottom={10}      
-              right={30}       
+              bottom={10}
+              right={30}
             >
               <LoadingButton
                 sx={{
@@ -175,7 +175,7 @@ export default function CreateOtherProduct() {
                 variant="contained"
                 color="success"
                 autoFocus
-                onClick={handleSubmit(onSubmit)} 
+                onClick={handleSubmit(onSubmit)}
                 disabled={isSubmitting}
               >
                 Save
