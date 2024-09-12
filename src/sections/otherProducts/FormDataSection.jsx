@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Add as AddIcon } from '@mui/icons-material';
-import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+
 import FeedIcon from '@mui/icons-material/Feed';
 import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
 import ErrorIcon from '@mui/icons-material/Error';
+import DeleteIcon from '@mui/icons-material/Delete';
+import { Add as AddIcon } from '@mui/icons-material';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import {
   Box,
   Stack,
@@ -14,10 +15,10 @@ import {
   IconButton,
   Typography,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
-  Autocomplete,
-  TextField as MuiTextField
+  TextField as MuiTextField,
 } from '@mui/material';
 
 export default function FormDataSection() {
@@ -27,7 +28,7 @@ export default function FormDataSection() {
   ]);
   const [open, setOpen] = useState(false);
   const [newFieldName, setNewFieldName] = useState('');
-  const [newFieldType, setNewFieldType] = useState('default'); 
+  const [newFieldType, setNewFieldType] = useState('default');
 
   const handleAddField = () => {
     setOpen(true);
@@ -70,9 +71,9 @@ export default function FormDataSection() {
         alignItems="center"
         mb={2}
         sx={{
-          backgroundColor: '#F5F5F5', 
-          borderRadius: 1, 
-          padding: 1, 
+          backgroundColor: '#F5F5F5',
+          borderRadius: 1,
+          padding: 1,
         }}
       >
         <Button
@@ -104,7 +105,7 @@ export default function FormDataSection() {
             >
               {/* Icons on the left side */}
               <Stack direction="row" alignItems="center" spacing={1}>
-                <DragIndicatorIcon color='Grey 300'/>
+                <DragIndicatorIcon color="Grey 300" />
                 <FeedIcon />
               </Stack>
 
@@ -120,7 +121,7 @@ export default function FormDataSection() {
                 }}
               >
                 {field.name} {field.type === 'default' && <Box sx={{ color: 'red' }}>*</Box>}
-                </Typography>
+              </Typography>
 
               <Typography
                 sx={{
@@ -158,9 +159,9 @@ export default function FormDataSection() {
           padding: '8px',
           borderRadius: 1,
           marginTop: 2,
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: 1, 
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1,
         }}
       >
         <ErrorIcon color="success" />
