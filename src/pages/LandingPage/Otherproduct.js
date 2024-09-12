@@ -6,7 +6,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { styled } from '@mui/material/styles';
-import { Box, CardMedia, Stack, Typography } from '@mui/material';
+import { Box, Stack, CardMedia, Typography } from '@mui/material';
 
 import { getallotherproductpublic } from 'src/server/api/otherproduct';
 
@@ -36,7 +36,6 @@ const CustomDot = styled('li')(({ active }) => ({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
 }));
-
 
 export default function Otherproduct() {
   const dispatch = useDispatch();
@@ -100,7 +99,7 @@ export default function Otherproduct() {
     : productData?.web_banner_images || slides;
 
   const bannerimages = banners?.banners ?? slides;
-  
+
   const imageGallery = isMobile
     ? productData?.app_section_images || []
     : productData?.web_section_images || [];
@@ -113,12 +112,12 @@ export default function Otherproduct() {
     <>
       {/* Carousel Section */}
       {bannerimages.length > 0 && (
-        <Stack sx={{  overflow: 'hidden' }}>
+        <Stack sx={{ overflow: 'hidden' }}>
           <Slider {...carouselSettings}>
             {bannerimages.map((item, key) => (
               <Box key={key} className="image-mini-carousal" sx={{ width: '100%' }}>
                 <CardMedia
-                component='img'
+                  component="img"
                   src={item}
                   alt={`Slide ${key + 1}`}
                   sx={{
