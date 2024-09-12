@@ -1,120 +1,93 @@
+import React from 'react';
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
-import { Controller } from 'react-hook-form';
 
-import { Box, Stack, Button, Switch, TextField, Typography } from '@mui/material';
+import { Box, Grid, Stack, Button, Typography } from '@mui/material';
 
-import { RHFEditor } from 'src/components/hook-form';
+import { RHFEditor, RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 BasicDetailsSection.propTypes = {
-  control: PropTypes.func,
-  watch: PropTypes.func,
+  isPaymentRequired: PropTypes.any,
+  selectedCategory: PropTypes.any,
+  setSelectedCategory: PropTypes.any,
 };
 
-export default function BasicDetailsSection({ control, watch }) {
-  const [selectedCategory, setSelectedCategory] = useState(null);
-
+export default function BasicDetailsSection({ isPaymentRequired, selectedCategory, setSelectedCategory }) {
   return (
-    <Box sx={{ overflowY: 'auto', height: '500px', pt: 1 }}>
-      <Stack
-        sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          mb: 2,
-          justifyContent: 'space-between',
-        }}
-      >
-        <Stack spacing={2} direction="column" width="100%">
-          <Controller
-            name="title"
-            control={control}
-            render={({ field }) => <TextField label="Title" required {...field} />}
-          />
-        </Stack>
+    <Box>
+      <Stack mb={3}>
+        <RHFTextField name="title" type="text" label="Title" />
       </Stack>
 
-      <Stack spacing={1.5} mb={1}>
-        <Typography variant="subtitle2">Description</Typography>
-        <Controller
-          name="description"
-          control={control}
-          render={({ field }) => <RHFEditor simple {...field} />}
-        />
+      <Stack mb={3}>
+        <Typography variant="subtitle2" pb={1}>
+          Description
+        </Typography>
+        <RHFEditor name="description" />
       </Stack>
 
-      <Typography sx={{ marginY: '1rem', fontWeight: '600' }}>Category</Typography>
+      <Stack mb={3}>
+        <Typography variant="subtitle2" pb={1}>
+          Category
+        </Typography>
+        <Box display="flex" gap={4}>
+          <Stack direction="row">
+            <Button
+              onClick={() => setSelectedCategory('PARTNER')}
+              sx={{
+                backgroundColor: selectedCategory === 'PARTNER' ? '#007867' : 'white',
+                color: selectedCategory === 'PARTNER' ? 'white' : 'black',
+                borderRadius: '8px 0 0 8px',
+                border: selectedCategory === 'PARTNER' ? 'none' : '1px solid gray',
+                width: '120px',
+                '&:hover': {
+                  backgroundColor: '#005d50',
+                  color: 'white',
+                },
+              }}
+            >
+              Partner
+            </Button>
+            <Button
+              onClick={() => setSelectedCategory('OTHER')}
+              sx={{
+                backgroundColor: selectedCategory === 'OTHER' ? '#007867' : 'white',
+                color: selectedCategory === 'OTHER' ? 'white' : 'black',
+                borderRadius: '0 8px 8px 0',
+                border: selectedCategory === 'OTHER' ? 'none' : '1px solid gray',
+                width: '120px',
+                '&:hover': {
+                  backgroundColor: '#005d50',
+                  color: 'white',
+                },
+              }}
+            >
+              Other
+            </Button>
+          </Stack>
+          <Stack direction="row" alignItems="center">
+            <RHFSwitch name="is_payment_required" color="success" sx={{ mr: 0 }} />
+            <Typography variant="subtitle2">Payment Required</Typography>
+          </Stack>
+        </Box>
+      </Stack>
 
-      <Stack direction="row" spacing={0} sx={{ mb: 2, alignItems: 'center' }}>
-        <Stack direction="row" spacing={0}>
-          <Button
-            onClick={() => setSelectedCategory('partner')}
-            sx={{
-              backgroundColor: selectedCategory === 'partner' ? '#007867' : 'white',
-              color: selectedCategory === 'partner' ? 'white' : 'black',
-              borderRadius: '8px 0 0 8px',
-              border: '1px solid gray',
-              width: '120px',
-              '&:hover': {
-                backgroundColor: '#005d50',
-                color: 'white',
-              },
-            }}
-          >
-            Partner
-          </Button>
-          <Button
-            onClick={() => setSelectedCategory('other')}
-            sx={{
-              backgroundColor: selectedCategory === 'other' ? '#007867' : 'white',
-              color: selectedCategory === 'other' ? 'white' : 'black',
-              borderRadius: '0 8px 8px 0',
-              border: '1px solid gray',
-              width: '120px',
-              '&:hover': {
-                backgroundColor: '#005d50',
-                color: 'white',
-              },
-            }}
-          >
-            Other
-          </Button>
-        </Stack>
-
-        <Stack direction="row" spacing={1} alignItems="center" ml={2}>
-          <Controller
-            name="paymentRequired"
-            control={control}
-            render={({ field }) => (
-              <Switch
-                {...field}
-                checked={field.value}
-                onChange={(e) => field.onChange(e.target.checked)}
+      {isPaymentRequired && (
+        <Stack>
+          <Grid item container spacing={2}>
+            <Grid item md={3}>
+              <RHFTextField name="price" type="number" label="Price" />
+            </Grid>
+            <Grid item md={3}>
+              <RHFTextField name="offer_price" type="number" label="Offer Price" />
+            </Grid>
+            <Grid item md={3}>
+              <RHFTextField
+                name="partner_commission_amount"
+                type="number"
+                label="Partner Commission"
               />
-            )}
-          />
-          <Typography>Payment Required</Typography>
-        </Stack>
-      </Stack>
-
-      {watch('paymentRequired') && (
-        <Stack direction="row" spacing={2} alignItems="center">
-          <Controller
-            name="price"
-            control={control}
-            render={({ field }) => <TextField label="Price" {...field} sx={{ flex: 1 }} />}
-          />
-          <Controller
-            name="offerPrice"
-            control={control}
-            render={({ field }) => <TextField label="Offer Price" {...field} sx={{ flex: 1 }} />}
-          />
-          <Controller
-            name="partnerCommission"
-            control={control}
-            render={({ field }) => (
-              <TextField label="Partner Commission" {...field} sx={{ flex: 1 }} />
-            )}
-          />
+            </Grid>
+          </Grid>
         </Stack>
       )}
     </Box>

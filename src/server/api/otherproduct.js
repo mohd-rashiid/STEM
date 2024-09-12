@@ -1,6 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get, post } from './http';
+import { paths } from 'src/routes/routes/paths';
+
+import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getallotherproductpublic = createAsyncThunk(
@@ -30,8 +32,6 @@ export const registerotherproduct = createAsyncThunk(
 
       const response = await post(URL, state);
 
-      console.log('response', response);
-
       if (response) {
         reset();
         setmodalopen(true);
@@ -55,8 +55,6 @@ export const getAllOtherProducts = createAsyncThunk(
           limit ?? 5
         }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
-      console.log('all respons', response);
-
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
@@ -74,9 +72,62 @@ export const getAllCounts = createAsyncThunk(
           limit ?? 5
         }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
-      console.log('response', response);
-
       return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createOtherProduct = createAsyncThunk(
+  'otherproduct/create',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post(`/other-product/admin/new`, state);
+      if (response) {
+        if (navigate) {
+          navigate(paths.dashboard.other_product);
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getOtherProductDetails = createAsyncThunk(
+  'otherproduct/single',
+  async ({ otherProductId, dispatch }) => {
+    try {
+      const response = await get(`/other-product/admin/${otherProductId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateOtherProductDetails = createAsyncThunk(
+  'otherproduct/update',
+  async ({ state, otherProductId, dispatch }) => {
+    try {
+      const URL = `/other-product/admin/${otherProductId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;

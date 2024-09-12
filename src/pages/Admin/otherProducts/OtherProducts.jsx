@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
@@ -18,6 +17,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { clearOtherProductData } from 'src/server/store/otherproductlilst';
 import { getAllCounts, getAllOtherProducts } from 'src/server/api/otherproduct';
 
 import Label from 'src/components/label';
@@ -158,6 +158,11 @@ export default function OtherProducts() {
     [router]
   );
 
+  const handleCreate = () => {
+    dispatch(clearOtherProductData());
+    router.push(paths.dashboard.create_otherproduct);
+  };
+
   return (
     <>
       <MetaHelmet title="Other Products" />
@@ -167,11 +172,15 @@ export default function OtherProducts() {
           links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
           action={
             <Stack spacing={2} flexDirection="row" alignItems="center">
-              <Link to={paths.dashboard.create_otherproduct}>
-                <Button variant="contained" startIcon={<Iconify icon="mingcute:add-line" />}>
-                  Create
-                </Button>
-              </Link>
+              {/* <Link to={paths.dashboard.create_otherproduct}> */}
+              <Button
+                onClick={handleCreate}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                Create
+              </Button>
+              {/* </Link> */}
             </Stack>
           }
           sx={{ mb: { xs: 3, md: 5 } }}
