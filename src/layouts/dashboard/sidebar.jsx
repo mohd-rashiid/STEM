@@ -196,6 +196,12 @@ export function useNavData() {
             info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
             icon: icon('ic_lock'),
           },
+          {
+            title: 'OtherProducts',
+            path: paths.dashboard.other_product,
+            info: <Label color="warning">{counts?.totalOtherProductCount || 0}</Label>,
+            icon: icon('ic_job'),
+          },
         ],
       },
 

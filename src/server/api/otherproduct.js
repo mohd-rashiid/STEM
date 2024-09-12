@@ -4,16 +4,13 @@ import { get, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getallotherproductpublic = createAsyncThunk(
-  'otherproduct/list',
+  'otherproduct/show',
   async ({ title, dispatch }) => {
-   
-    
     try {
       const URL = `/other-product/public/${title}`;
 
       const response = await get(URL);
 
-      console.log('all response', response);
       if (response) {
         return response;
       }
@@ -26,12 +23,10 @@ export const getallotherproductpublic = createAsyncThunk(
 );
 
 export const registerotherproduct = createAsyncThunk(
-   'otherproduct/register',
+  'otherproduct/register',
   async ({ state, reset, setmodalopen, dispatch }) => {
     try {
       const URL = `/registration/public/new`;
-
-      console.log('formdatas', state);
 
       const response = await post(URL, state);
 
@@ -39,13 +34,51 @@ export const registerotherproduct = createAsyncThunk(
 
       if (response) {
         reset();
-        setmodalopen(true)
+        setmodalopen(true);
 
         return response;
       }
       return dispatch('something went wrong', { variant: 'error' });
     } catch (error) {
       dispatch(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllOtherProducts = createAsyncThunk(
+  'otherproduct/list',
+  async ({ page, limit, search, filterValue, category, dispatch }) => {
+    try {
+      const response = await get(
+        `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&filterValue=${filterValue || ''}&category=${category || ''}`
+      );
+      console.log('all respons', response);
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllCounts = createAsyncThunk(
+  'otherproduct/count',
+  async ({ page, limit, search, filterValue, category, dispatch }) => {
+    try {
+      const response = await get(
+        `/other-product/admin/count/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&filterValue=${filterValue || ''}&category=${category || ''}`
+      );
+      console.log('response', response);
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
   }

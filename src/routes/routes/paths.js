@@ -58,6 +58,9 @@ export const paths = {
     profile: `${ROOTS.DASHBOARD}/profile`,
 
     country: `${ROOTS.DASHBOARD}/country`,
+    other_product: `${ROOTS.DASHBOARD}/other-product`,
+    create_otherproduct: `${ROOTS.DASHBOARD}/create-otherproduct`,
+
     certificate: `${ROOTS.DASHBOARD}/certificate`,
     settings: `${ROOTS.DASHBOARD}/settings`,
 
