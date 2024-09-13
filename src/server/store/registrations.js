@@ -16,8 +16,7 @@ export const registrationsSlice = createSlice({
     },
   },
   extraReducers: {
-
-      // get all lists into Admin
+    // get all lists into Admin
 
     [getAllRegistrations.pending]: (state) => {
       state.loading = true;
@@ -31,7 +30,7 @@ export const registrationsSlice = createSlice({
       state.error = action.error;
     },
 
-  // single view admin
+    // single view admin
 
     [getRegistrationSingleview.pending]: (state) => {
       state.loading = true;
@@ -44,8 +43,6 @@ export const registrationsSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
-    
   },
 });
 

@@ -5,6 +5,36 @@ import { paths } from 'src/routes/routes/paths';
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
+export const getPaymentKey = createAsyncThunk('key/payment', async ({ dispatch }) => {
+  try {
+    const response = await get(`/settings/public`);
+
+    if (response) {
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
+export const createOtherProductPayment = createAsyncThunk(
+  'createOtherProduct/payment',
+  async ({ registerId, dispatch }) => {
+    try {
+      const response = await get(`/payment/razorpay/order/${registerId}`);
+
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getallotherproductpublic = createAsyncThunk(
   'otherproduct/show',
   async ({ title, dispatch }) => {
@@ -24,23 +54,17 @@ export const getallotherproductpublic = createAsyncThunk(
   }
 );
 
-export const registerotherproduct = createAsyncThunk(
-  'otherproduct/register',
-  async ({ state, handleClear, setmodalopen, dispatch }) => {
+export const registerOtherProduct = createAsyncThunk(
+  'otherProduct/register',
+  async ({ state, reset, dispatch }) => {
     try {
       const URL = `/registration/public/new`;
 
       const response = await post(URL, state);
 
       if (response) {
-        if(handleClear){
-          handleClear();
-        }
-          setmodalopen(true);
-  
-          return response;
-      
-       
+        reset();
+        return response;
       }
       return dispatch('something went wrong', { variant: 'error' });
     } catch (error) {

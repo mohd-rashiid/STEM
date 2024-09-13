@@ -16,7 +16,10 @@ export default function RHFSwitch({ name, color, helperText, ...other }) {
       control={control}
       render={({ field, fieldState: { error } }) => (
         <div>
-          <FormControlLabel control={<Switch {...field} color={color} checked={field.value} />} {...other} />
+          <FormControlLabel
+            control={<Switch {...field} color={color} checked={field.value} />}
+            {...other}
+          />
 
           {(!!error || helperText) && (
             <FormHelperText error={!!error}>{error ? error?.message : helperText}</FormHelperText>
@@ -30,5 +33,5 @@ export default function RHFSwitch({ name, color, helperText, ...other }) {
 RHFSwitch.propTypes = {
   helperText: PropTypes.string,
   name: PropTypes.string,
-  color: PropTypes.any
+  color: PropTypes.any,
 };

@@ -18,8 +18,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { clearOtherProductData } from 'src/server/store/otherproductlilst';
-import { getAllCounts, getAllOtherProducts } from 'src/server/api/otherproduct';
+import { clearOtherProductData } from 'src/server/store/otherProduct';
+import { getAllCounts, getAllOtherProducts } from 'src/server/api/otherProduct';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -76,7 +76,6 @@ export default function OtherProducts() {
   ];
 
   useEffect(() => {
-    
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
