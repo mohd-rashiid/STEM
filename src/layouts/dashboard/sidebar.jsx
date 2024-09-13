@@ -47,8 +47,6 @@ export function useNavData() {
 
   const counts = sidebarCounts?.dashboardCounts;
 
-  console.log(counts);
-
   useEffect(() => {
     const credentials = {
       userType: role,
@@ -264,6 +262,12 @@ export function useNavData() {
             path: paths.dashboard.partnership_schools,
             icon: icon('ic_banking'),
             info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
+          },
+          {
+            title: 'Registrations',
+            path: paths.dashboard.registrations_partner,
+            icon: icon('ic_folder'),
+            info: <Label color="warning">{counts?.totalRegistrationCount||0}</Label>,
           },
         ],
       },

@@ -62,7 +62,7 @@ export const paths = {
     country: `${ROOTS.DASHBOARD}/country`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     registrations: `${ROOTS.DASHBOARD}/registrations`,
-    registration_view:(id) => `${ROOTS.DASHBOARD}/registration/${id}`,
+    registration_view: (id) => `${ROOTS.DASHBOARD}/registration/${id}`,
 
     create_otherproduct: `${ROOTS.DASHBOARD}/create-otherproduct`,
     update_otherproduct: (id) => `${ROOTS.DASHBOARD}/update-otherproduct/${id}`,
@@ -76,6 +76,10 @@ export const paths = {
 
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
+
+   
+
+
 
     labModel: `${ROOTS.DASHBOARD}/labModel`,
 
@@ -92,6 +96,8 @@ export const paths = {
     partnership_schools: `${ROOTS.DASHBOARD}/partnership-schools`,
     partnership_schools_view: (id) => `${ROOTS.DASHBOARD}/partnership-schools/${id}`,
     partner_commission: `${ROOTS.DASHBOARD}/partner-income`,
+    registrations_partner :`${ROOTS.DASHBOARD}/registrations-partner`,
+    registration_view_partner:(id) => `${ROOTS.DASHBOARD}/registrations-view/${id}`,
 
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_profile: `${ROOTS.DASHBOARD}/school-profile`,

@@ -38,7 +38,8 @@ export default function RegistrationView() {
     return <Typography>Loading...</Typography>;
   }
 
-  const { name, amount, email, phone, country, district, state, is_paid, other_product } = singleVeiwData;
+  const { name, amount, email, phone, country, district, state, is_paid, other_product } =
+    singleVeiwData;
 
   return (
     <>

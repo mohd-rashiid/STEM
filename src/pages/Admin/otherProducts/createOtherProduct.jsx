@@ -16,7 +16,7 @@ import {
   createOtherProduct,
   getOtherProductDetails,
   updateOtherProductDetails,
-} from 'src/server/api/otherproduct';
+} from 'src/server/api/otherProduct';
 
 import FormProvider from 'src/components/hook-form';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
@@ -35,8 +35,8 @@ export default function CreateOtherProduct() {
   const params = useParams();
 
   const { otherProductDetails, loading } = useSelector((state) => ({
-    otherProductDetails: state.otherproducts.otherProductDetails,
-    loading: state.otherproducts.updateLoading,
+    otherProductDetails: state.otherProducts.otherProductDetails,
+    loading: state.otherProducts.updateLoading,
   }));
 
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -129,6 +129,12 @@ export default function CreateOtherProduct() {
   }, [dispatch, params?.id]);
 
   const onSubmit = handleSubmit(async (data) => {
+    const filteredFormData = formFieldData?.map((item) => ({
+      is_default_field: item?.is_default_field,
+      default_field: item?.default_field,
+      custom_field: item?.custom_field?.value,
+      is_required: item?.is_required,
+    }));
     const credentials = {
       state: {
         ...data,
@@ -137,7 +143,7 @@ export default function CreateOtherProduct() {
         web_banner_images: webBannerPreview,
         app_section_images: appSectionImagePreview,
         web_section_images: webSectionImagePreview,
-        form_data_fields: formFieldData,
+        form_data_fields: filteredFormData,
       },
       dispatch,
     };
@@ -156,7 +162,7 @@ export default function CreateOtherProduct() {
       <MetaHelmet title="Other Products" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading={otherProductDetails?._id ? 'Update Other Products' : 'Create Other Products'}
+          heading="Other Products"
           links={[
             { name: 'Dashboard', href: paths.dashboard.root },
             { name: 'Other Products', href: paths.dashboard.other_product },

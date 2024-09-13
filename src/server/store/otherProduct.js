@@ -4,15 +4,18 @@ import { covertToJSON } from 'src/utils/stateToJson';
 
 import {
   getAllCounts,
+  getPaymentKey,
   createOtherProduct,
   getAllOtherProducts,
+  registerOtherProduct,
   getOtherProductDetails,
   getallotherproductpublic,
   updateOtherProductDetails,
-} from '../api/otherproduct';
+  createOtherProductPayment,
+} from '../api/otherProduct';
 
-export const otherproductslice = createSlice({
-  name: 'otherproductlist',
+export const otherProductSlice = createSlice({
+  name: 'otherProductList',
   initialState: {
     loading: false,
     updateLoading: false,
@@ -21,6 +24,9 @@ export const otherproductslice = createSlice({
     allOtherProducts: [],
     allCounts: {},
     otherProductDetails: {},
+    otherProductRegister: {},
+    otherProductPaymentInfo: {},
+    paymentKey: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -29,9 +35,52 @@ export const otherproductslice = createSlice({
     clearOtherProductData: (state) => {
       state.otherProductDetails = {};
     },
+    clearOtherPaymentInfo: (state) => {
+      state.otherProductPaymentInfo = {};
+      state.otherProductRegister = {};
+    },
   },
   extraReducers: {
-    // get all lists into otherproducts
+    // get payment key
+    [getPaymentKey.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPaymentKey.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.paymentKey = action.payload;
+    },
+    [getPaymentKey.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // other product payment create
+    [createOtherProductPayment.pending]: (state) => {
+      state.loading = true;
+    },
+    [createOtherProductPayment.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.otherProductPaymentInfo = action.payload;
+    },
+    [createOtherProductPayment.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // other product register
+    [registerOtherProduct.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerOtherProduct.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.otherProductRegister = action.payload;
+    },
+    [registerOtherProduct.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all lists into other products
     [getallotherproductpublic.pending]: (state) => {
       state.loading = true;
     },
@@ -133,6 +182,7 @@ export const otherproductslice = createSlice({
   },
 });
 
-export const { clearStaffError, clearOtherProductData } = otherproductslice.actions;
+export const { clearStaffError, clearOtherProductData, clearOtherPaymentInfo } =
+  otherProductSlice.actions;
 
-export default otherproductslice.reducer;
+export default otherProductSlice.reducer;

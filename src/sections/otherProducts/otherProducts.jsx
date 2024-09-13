@@ -1,7 +1,9 @@
 import { format } from 'date-fns';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
 import { useDispatch } from 'react-redux';
+import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -13,7 +15,9 @@ import { Stack, Typography } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { frontEndUrl } from 'src/server/api/http';
 import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
 import Iconify from 'src/components/iconify';
@@ -42,6 +46,12 @@ export default function OtherProductsTableRow({
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
+  const { role } = useGetRoles();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const handleCopy = () => {
+    enqueueSnackbar('Link copied!', { variant: 'success' });
+  };
 
   // Handle Delete Confirmation
   const handleDeleteConfirmClick = (id) => {
@@ -54,6 +64,7 @@ export default function OtherProductsTableRow({
   };
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
+  const formattedTitle = title?.replace(/\s+/g, '-');
 
   const priceDisplay =
     price === 0 ? (
@@ -104,14 +115,7 @@ export default function OtherProductsTableRow({
 
         <TableCell align="left">
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Label
-              variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', p: 2 }}
-              onClick={() => onViewRow(row)}
-            >
-              Preview
-            </Label>
-            <Link to={paths.dashboard.update_otherproduct(_id)}>
+            <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
               <Label
                 variant="soft"
                 sx={{
@@ -122,9 +126,44 @@ export default function OtherProductsTableRow({
                   cursor: 'pointer',
                 }}
               >
-                Edit
+                Preview
               </Label>
             </Link>
+            {role === 'super_admin' ? (
+              <Link to={paths.dashboard.update_otherproduct(_id)}>
+                <Label
+                  variant="soft"
+                  sx={{
+                    backgroundColor: '#EAF4FF',
+                    color: 'blue',
+                    textTransform: 'none',
+                    p: 2,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Edit
+                </Label>
+              </Link>
+            ) : (
+              <CopyToClipboard
+                text={`${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`}
+                onCopy={handleCopy}
+              >
+                <Label
+                  variant="soft"
+                  color="primary"
+                  sx={{
+                    backgroundColor: '#EAF4FF',
+                    color: 'blue',
+                    textTransform: 'none',
+                    p: 2,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Copy link
+                </Label>
+              </CopyToClipboard>
+            )}
           </Stack>
         </TableCell>
 

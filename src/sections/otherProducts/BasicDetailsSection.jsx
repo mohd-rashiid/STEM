@@ -11,7 +11,11 @@ BasicDetailsSection.propTypes = {
   setSelectedCategory: PropTypes.any,
 };
 
-export default function BasicDetailsSection({ isPaymentRequired, selectedCategory, setSelectedCategory }) {
+export default function BasicDetailsSection({
+  isPaymentRequired,
+  selectedCategory,
+  setSelectedCategory,
+}) {
   return (
     <Box>
       <Stack mb={3}>

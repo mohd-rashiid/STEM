@@ -1,4 +1,5 @@
 import Slider from 'react-slick';
+import parse from 'html-react-parser';
 import 'slick-carousel/slick/slick.css';
 import { useParams } from 'react-router';
 import React, { useEffect } from 'react';
@@ -6,9 +7,9 @@ import 'slick-carousel/slick/slick-theme.css';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { styled } from '@mui/material/styles';
-import { Box, Stack, CardMedia, Typography } from '@mui/material';
+import { Box, Stack, CardMedia, Container, Typography } from '@mui/material';
 
-import { getallotherproductpublic } from 'src/server/api/otherproduct';
+import { getallotherproductpublic } from 'src/server/api/otherProduct';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -37,7 +38,7 @@ const CustomDot = styled('li')(({ active }) => ({
   },
 }));
 
-export default function Otherproduct() {
+export default function OtherProduct() {
   const dispatch = useDispatch();
   const params = useParams();
 
@@ -85,45 +86,38 @@ export default function Otherproduct() {
 
   const productData = alldatas;
 
-  console.log('datas', productData);
+  const description = productData?.description;
 
-  const slides = [
-    '/assets/otherproduct/Background.png',
-    'https://via.placeholder.com/1200x600?text=Slide+2',
-    'https://via.placeholder.com/1200x600?text=Slide+3',
-    'https://via.placeholder.com/1200x600?text=Slide+4',
-  ];
+  const handleBanner = () => {
+    if (isMobile) {
+      return productData?.app_banner_images;
+    }
+    return productData?.web_banner_images;
+  };
 
-  const banners = isMobile
-    ? productData?.app_banner_images || slides
-    : productData?.web_banner_images || slides;
-
-  const bannerimages = banners?.banners ?? slides;
-
-  const imageGallery = isMobile
-    ? productData?.app_section_images || []
-    : productData?.web_section_images || [];
-
-  // function calculateDiscountPercentage(originalPrice, offerPrice) {
-  //   return Math.round(((originalPrice - offerPrice) / originalPrice) * 100);
-  // }
+  const handleSection = () => {
+    if (isMobile) {
+      return productData?.app_section_images;
+    }
+    return productData?.web_section_images;
+  };
 
   return (
     <>
       {/* Carousel Section */}
-      {bannerimages.length > 0 && (
+      {handleBanner()?.length > 0 && (
         <Stack sx={{ overflow: 'hidden' }}>
           <Slider {...carouselSettings}>
-            {bannerimages.map((item, key) => (
+            {handleBanner()?.map((item, key) => (
               <Box key={key} className="image-mini-carousal" sx={{ width: '100%' }}>
                 <CardMedia
                   component="img"
-                  src={item}
-                  alt={`Slide ${key + 1}`}
+                  src={item?.url}
+                  alt=""
                   sx={{
                     objectFit: 'cover',
                     // width: '100vw',
-                    height: isMobile ? '200px' : '400px',
+                    aspectRatio: isMobile ? 1 / 1 : 16 / 5,
                   }}
                 />
               </Box>
@@ -132,75 +126,42 @@ export default function Otherproduct() {
         </Stack>
       )}
 
-      {/* Section with Heading and Paragraph */}
-      <Box
-        py="10px"
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          textAlign: 'center',
-          color: '#fff',
-          minHeight: '300px',
-        }}
-      >
-        <Typography variant="h4" sx={{ marginBottom: '20px' }}>
-          {productData?.title || 'Title Goes Here'}
-        </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            maxWidth: '600px',
-            lineHeight: '1.6',
-            fontSize: { xs: '16px', md: '18px', lg: '20px' },
-            padding: '10px',
-          }}
-        >
-          {productData?.description ||
-            'Our platform offers a wide range of courses tailored to help you achieve your career and personal development goals. Whether you’re looking to master a new skill, gain a certification, or explore a hobby, we’ve got you covered.'}
-        </Typography>
-      </Box>
+      <Container maxWidth="xl" sx={{ my: 6 }}>
+        <Stack my={4} px={4}>
+          <Typography textAlign="center" variant="h3" color="white">
+            {productData?.title}
+          </Typography>
+          <Typography
+            textAlign="center"
+            color="white"
+            variant="body1"
+            sx={{
+              fontSize: { xs: '16px', md: '18px', lg: '20px' },
+            }}
+          >
+            {description ? parse(String(description)) : ''}
+          </Typography>
+        </Stack>
 
-      {/* New Section for Dynamic Images */}
-      {imageGallery.length > 0 && (
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            gap: '10px',
-            justifyContent: 'center',
-            marginTop: '20px',
-            width: '100%',
-          }}
-        >
-          {imageGallery.map((img, index) => (
-            <Box
-              key={index}
-              sx={{
-                width: '100vw',
-                maxWidth: '1200px',
-                overflow: 'hidden',
-              }}
-            >
-              <CardMedia
-                component="img"
-                src={img}
-                alt={`Gallery Image ${index + 1}`}
-                style={{
-                  width: '100vw',
-                  height: 'auto',
-                  objectFit: 'cover',
-                }}
-              />
-            </Box>
-          ))}
-        </Box>
-      )}
+        <Stack mb={6}>
+          {handleSection()?.length > 0 && (
+            <>
+              {handleSection()?.map((img, index) => (
+                <CardMedia
+                  component="img"
+                  src={img?.url}
+                  alt=""
+                  style={{
+                    objectFit: 'contain',
+                  }}
+                />
+              ))}
+            </>
+          )}
+        </Stack>
 
-      {/* New Special Offer Section */}
-      {/* {productData && productData.is_payment_required && (
+        {/* New Special Offer Section */}
+        {/* {productData && productData.is_payment_required && (
         <SpecialOfferBox>
           <Typography variant="h5" sx={{ color: '#fff', marginBottom: '10px' }}>
             SPECIAL OFFER
@@ -215,14 +176,16 @@ export default function Otherproduct() {
         </SpecialOfferBox>
       )} */}
 
-      {/* Form Component */}
-      {productData.form_data_fields && (
-        <OtherProductForm
-          formFieldss={productData.form_data_fields}
-          offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
-          produtid={productData._id}
-        />
-      )}
+        {/* Form Component */}
+        {productData?.form_data_fields && (
+          <OtherProductForm
+            formFields={productData?.form_data_fields}
+            offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
+            productId={productData?._id}
+            isPaymentRequired={productData?.is_payment_required}
+          />
+        )}
+      </Container>
     </>
   );
 }

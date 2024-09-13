@@ -26,11 +26,12 @@ import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
 import studentExamReducer from './studentExam';
+import customFieldReducer from './customField';
 import schoolCourseReducer from './schoolCourse';
 import subscriptionReducer from './subscription';
+import otherProductReducer from './otherProduct';
 import registrationsReducer from './registrations';
 import schoolDivisionReducer from './schoolDivision';
-import otherproductReducer from './otherproductlilst';
 import supportMaterialReducer from './supportMaterial';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
@@ -71,7 +72,8 @@ export default configureStore({
     certificateTemplate: certificateTemplateReducer,
     resource: resourceReducer,
     subscription: subscriptionReducer,
-    otherProducts: otherproductReducer,
-    registrations :registrationsReducer
+    otherProducts: otherProductReducer,
+    registrations: registrationsReducer,
+    customField: customFieldReducer,
   },
 });
