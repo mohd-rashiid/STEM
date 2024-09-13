@@ -110,9 +110,9 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
-const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
-const OtherpProductsdashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
-const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherproduct'));
+const OtherProduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
+const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
+const CreateOtherProduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherProduct'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
@@ -219,7 +219,7 @@ const publicRoutes = [
           },
           {
             path: 'products/:title',
-            element: <Otherproduct />,
+            element: <OtherProduct />,
           },
           {
             path: 'robotics-ai-course',
@@ -538,16 +538,16 @@ const adminRoutes = [
   },
   {
     path: 'other-products',
-    element: <OtherpProductsdashboard />,
+    element: <OtherProductsDashboard />,
   },
 
   {
     path: 'create-otherproduct',
-    element: <CreateOtherproduct />,
+    element: <CreateOtherProduct />,
   },
   {
     path: 'update-otherproduct/:id',
-    element: <CreateOtherproduct />,
+    element: <CreateOtherProduct />,
   },
   {
     path: 'registrations',

@@ -1,42 +1,67 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
+import useRazorpay from 'react-razorpay';
 import { useForm } from 'react-hook-form';
-import React, { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import React, { useState, useEffect, useCallback } from 'react';
 
 import { LoadingButton } from '@mui/lab';
 import { Box, Grid, Stack, TextField, Typography, Autocomplete } from '@mui/material';
 
 import { getAllCountry } from 'src/server/api/country';
-import { registerotherproduct } from 'src/server/api/otherproduct';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import {
+  getPaymentKey,
+  registerOtherProduct,
+  createOtherProductPayment,
+} from 'src/server/api/otherProduct';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
 import OtherproductModal from './OtherproductModal';
 
-export default function OtherProductForm({ formFieldss, offerAmount, produtid }) {
-  const [modalopen, setmodalopen] = useState(false);
+export default function OtherProductForm({
+  formFields,
+  offerAmount,
+  productId,
+  isPaymentRequired,
+}) {
+  // const router = useRouter();
+  const Razorpay = useRazorpay();
+
+  const [modalOpen, setModalOpen] = useState(false);
   const [countrySearchText, setCountrySearchText] = useState('');
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedState, setSelectedStateId] = useState(null);
   const [searchValueState, setSearchValueSate] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
+  const { enqueueSnackbar } = useSnackbar();
 
-  const [othercontry, setShowOtherCountryField] = useState(false);
-  const [otherState, setshowOtherStateField] = useState(false);
-  const [otherDistrict, setshowOtherDistrict] = useState(false);
+  const [otherCountry, setShowOtherCountryField] = useState(false);
+  const [otherState, setShowOtherStateField] = useState(false);
+  const [otherDistrict, setShowOtherDistrict] = useState(false);
 
   const dispatch = useDispatch();
 
-  const { countryList, districtList, stateList } = useSelector((state) => ({
+  const {
+    countryList,
+    districtList,
+    stateList,
+    otherProductRegister,
+    otherProductPaymentInfo,
+    paymentKey,
+  } = useSelector((state) => ({
     loadingCountry: state.partner.loading,
     loadingState: state.address.loading,
     countryList: state.country.country,
     stateList: state.address.state,
     districtList: state.address.district,
+    otherProductRegister: state.otherProducts.otherProductRegister,
+    otherProductPaymentInfo: state.otherProducts.otherProductPaymentInfo,
+    paymentKey: state.otherProducts.paymentKey,
   }));
   // otherCountry
 
@@ -48,23 +73,23 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     }
   }, [selectedCountry]);
 
-  // otheState
+  // other State
   useEffect(() => {
     if (selectedState?.label === 'Other') {
-      setshowOtherStateField(true);
+      setShowOtherStateField(true);
     } else {
-      setshowOtherStateField(false);
+      setShowOtherStateField(false);
     }
   }, [selectedState]);
 
-  // otherDisrict
+  // other District
   useEffect(() => {
-    console.log('selected distrrict useEfferc', selectedDistrict);
+    console.log('selected district useEffect', selectedDistrict);
 
     if (selectedDistrict?.label === 'Other') {
-      setshowOtherDistrict(true);
+      setShowOtherDistrict(true);
     } else {
-      setshowOtherDistrict(false);
+      setShowOtherDistrict(false);
     }
   }, [selectedDistrict]);
 
@@ -103,8 +128,8 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchValueDistrict, selectedState]);
 
-  const validationSchema = formFieldss.reduce((schema, field) => {
-    schema[field.name] = field.required
+  const validationSchema = formFields.reduce((schema, field) => {
+    schema[field.name] = field?.required
       ? Yup.string().required(`${field.label} is required`)
       : Yup.string();
     return schema;
@@ -126,8 +151,8 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     const customFieldsArray = [];
 
     const lowerCaseData = Object.keys(data).reduce((acc, key) => {
-      const field = formFieldss.find((f) =>
-        f.is_default_field ? f.default_field === key : f.custom_field.title === key
+      const field = formFields.find((f) =>
+        f.is_default_field ? f.default_field === key : f.custom_field?.title === key
       );
 
       if (field && !field.is_default_field) {
@@ -145,22 +170,167 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     const credentials = {
       dispatch,
       reset,
-      setmodalopen,
       state: {
         ...lowerCaseData,
-        other_product: produtid,
+        other_product: productId,
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
         state: selectedState?.value || null,
         district: selectedDistrict?.value || null,
       },
     };
-    dispatch(registerotherproduct(credentials));
+
+    dispatch(registerOtherProduct(credentials));
 
     reset();
   };
 
+  console.log('title =>');
+  console.log('data :', otherProductRegister);
+
+  const [customLoader, setCustomLoader] = useState(false);
+
+  // step one := handle online payment and get the payment key
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+    };
+
+    dispatch(getPaymentKey(credentials));
+  }, [dispatch]);
+
+  // useEffect(() => {
+  //   if (isPaymentRequired && otherProductRegister?._id && !otherProductRegister?.is_paid) {
+  //     console.log('payment');
+  //     handleRazorPayPayment();
+  //   }
+  // }, [handleRazorPayPayment, isPaymentRequired, otherProductRegister?._id, otherProductRegister?.is_paid]);
+
+  // // step two := handle Razor pay payment
+  // const handleRazorPayPayment = async () => {
+  //   setCustomLoader(true);
+  //   try {
+  //     dispatch(createOtherProductPayment(otherProductRegister?._id));
+  //   } catch (error) {
+  //     enqueueSnackbar({
+  //       message: 'payment verification failed, try again',
+  //       variant: 'error',
+  //     });
+  //   }
+  // };
+
+  console.log(otherProductRegister?._id);
+
+  // Step two := handle Razor pay payment
+  const handleRazorPayPayment = useCallback(async () => {
+    setCustomLoader(true);
+    try {
+      const credentials = {
+        registerId: otherProductRegister?._id,
+      };
+
+      dispatch(createOtherProductPayment(credentials));
+    } catch (error) {
+      enqueueSnackbar({
+        message: 'payment verification failed, try again',
+        variant: 'error',
+      });
+    }
+  }, [dispatch, otherProductRegister?._id, enqueueSnackbar]);
+
+  // Step three := handle initiate Razorpay payment
+  useEffect(() => {
+    if (isPaymentRequired && otherProductRegister?._id && !otherProductRegister?.is_paid) {
+      console.log('payment');
+      handleRazorPayPayment();
+    }
+  }, [
+    handleRazorPayPayment,
+    isPaymentRequired,
+    otherProductRegister?._id,
+    otherProductRegister?.is_paid,
+  ]);
+
+  // step three := handle initiate Razorpay payment
+  const paymentInfo = otherProductPaymentInfo?.razorPayOrder;
+
+  const initiateRazorpayPayment = useCallback(() => {
+    const options = {
+      key: paymentKey?.keyId, // replace with correct value
+      amount: paymentInfo?.amount,
+      currency: 'INR',
+      order_id: paymentInfo?.id,
+
+      prefill: {
+        name: otherProductRegister?.name || 'Stem-Xpert',
+        email: otherProductRegister?.email || 'contact@stem-xpert.com',
+        contact: otherProductRegister?.phone || '+919400451133',
+      },
+
+      readonly: {
+        email: true,
+        contact: true,
+      },
+
+      handler: async (response) => {
+        try {
+          handleResponseStatus(response);
+        } catch (error) {
+          dispatch(
+            enqueueSnackbar({
+              message: 'payment verification failed, try again',
+              variant: 'error',
+            })
+          );
+        }
+      },
+      notes: {
+        address: 'Razorpay Corporate Office',
+      },
+      theme: {
+        color: '#3399cc',
+      },
+    };
+
+    const razorpay = new Razorpay(options);
+    razorpay.open();
+  }, [
+    paymentKey?.keyId,
+    paymentInfo?.amount,
+    paymentInfo?.id,
+    otherProductRegister?.name,
+    otherProductRegister?.email,
+    otherProductRegister?.phone,
+    Razorpay,
+    dispatch,
+    enqueueSnackbar,
+  ]);
+
+  // step four := initiate Razorpay payment
+  useEffect(() => {
+    if (paymentInfo?.id && paymentKey?.keyId) {
+      initiateRazorpayPayment();
+    }
+  }, [initiateRazorpayPayment, paymentInfo?.id, paymentKey?.keyId]);
+
+  // step five := handle razorpay response
+  const handleResponseStatus = (response) => {
+    switch (response?.status) {
+      case 'success':
+        setModalOpen(true);
+        setCustomLoader(false);
+        break;
+      case 'failure':
+      case 'pending':
+        setCustomLoader(false);
+        break;
+      default:
+        break;
+    }
+  };
+
   function capitalizeFirstLetter(string) {
+    if (!string) return '';
     return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
   }
 
@@ -216,6 +386,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
 
     setSelectedDistrict(newValue);
   };
+
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
@@ -229,16 +400,18 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
         return (
           <RHFTextField
             name={
-              fieldData.is_default_field ? fieldData.default_field : fieldData.custom_field.title
+              (fieldData.is_default_field
+                ? fieldData.default_field
+                : fieldData.custom_field?.title) || ''
             }
             label={
               fieldData.is_default_field
                 ? capitalizeFirstLetter(fieldData.default_field)
-                : capitalizeFirstLetter(fieldData.custom_field.title)
+                : capitalizeFirstLetter(fieldData.custom_field?.title)
             }
-            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type}
+            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type}
             required={
-              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field.required
+              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field?.required
             }
             fullWidth
           />
@@ -262,6 +435,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
               <TextField
                 {...params}
                 label="Country"
+                name="country"
                 onChange={handleEntersCountry}
                 inputProps={{
                   ...params.inputProps,
@@ -327,6 +501,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
                     {...params}
                     label="District"
                     required
+                    name="district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
                       ...params.inputProps,
@@ -342,25 +517,25 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
       case 'OTHER_COUNTRY':
         return (
           <>
-            {othercontry && (
+            {otherCountry && (
               <RHFTextField
                 name={
-                  fieldData.is_default_field
+                  (fieldData.is_default_field
                     ? fieldData.default_field
-                    : fieldData.custom_field.title
+                    : fieldData.custom_field?.title) || ''
                 }
                 label={
                   fieldData.is_default_field
                     ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field.title)
+                    : capitalizeFirstLetter(fieldData.custom_field?.title)
                 }
                 type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type
+                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
                 }
                 required={
                   fieldData.is_default_field
                     ? fieldData.is_required
-                    : fieldData.custom_field.required
+                    : fieldData.custom_field?.required
                 }
                 fullWidth
               />
@@ -373,22 +548,22 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
             {otherState && (
               <RHFTextField
                 name={
-                  fieldData.is_default_field
+                  (fieldData.is_default_field
                     ? fieldData.default_field
-                    : fieldData.custom_field.title
+                    : fieldData.custom_field?.title) || ''
                 }
                 label={
                   fieldData.is_default_field
                     ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field.title)
+                    : capitalizeFirstLetter(fieldData.custom_field?.title)
                 }
                 type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type
+                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
                 }
                 required={
                   fieldData.is_default_field
                     ? fieldData.is_required
-                    : fieldData.custom_field.required
+                    : fieldData.custom_field?.required
                 }
                 fullWidth
               />
@@ -402,22 +577,22 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
             {otherDistrict && (
               <RHFTextField
                 name={
-                  fieldData.is_default_field
+                  (fieldData.is_default_field
                     ? fieldData.default_field
-                    : fieldData.custom_field.title
+                    : fieldData.custom_field?.title) || ''
                 }
                 label={
                   fieldData.is_default_field
                     ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field.title)
+                    : capitalizeFirstLetter(fieldData.custom_field?.title)
                 }
                 type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field.type
+                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
                 }
                 required={
                   fieldData.is_default_field
                     ? fieldData.is_required
-                    : fieldData.custom_field.required
+                    : fieldData.custom_field?.required
                 }
                 fullWidth
               />
@@ -451,16 +626,16 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
         </Typography>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
-            {formFieldss.map((field) => (
+            {formFields.map((field) => (
               <Grid item xs={12} sm={6} key={field.name}>
                 {field.is_default_field ? (
                   handleFields(field)
                 ) : (
                   <RHFTextField
-                    name={field.custom_field.title}
-                    label={capitalizeFirstLetter(field.custom_field.title)}
-                    type={field.custom_field.type}
-                    required={field.custom_field.required}
+                    name={field.custom_field?.title || ''}
+                    label={capitalizeFirstLetter(field.custom_field?.title)}
+                    type={field.custom_field?.type}
+                    required={field.custom_field?.required}
                     fullWidth
                   />
                 )}
@@ -472,7 +647,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
               type="submit"
               variant="contained"
               size="large"
-              loading={isSubmitting}
+              loading={customLoader || isSubmitting}
               sx={{
                 backgroundColor: '#F49935',
                 '&:hover': {
@@ -486,13 +661,13 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
           </Stack>
         </FormProvider>
       </Stack>
-      {modalopen && <OtherproductModal open={modalopen} setOpen={setmodalopen} />}
+      {modalOpen && <OtherproductModal open={modalOpen} setOpen={setModalOpen} />}
     </>
   );
 }
 
 OtherProductForm.propTypes = {
-  formFieldss: PropTypes.arrayOf(
+  formFields: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,
       label: PropTypes.string.isRequired,
@@ -501,9 +676,10 @@ OtherProductForm.propTypes = {
     })
   ),
   offerAmount: PropTypes.string,
-  produtid: PropTypes.string,
+  productId: PropTypes.string,
+  isPaymentRequired: PropTypes.bool,
 };
 
 OtherProductForm.defaultProps = {
-  formFieldss: [],
+  formFields: [],
 };

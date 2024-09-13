@@ -16,7 +16,7 @@ import {
   createOtherProduct,
   getOtherProductDetails,
   updateOtherProductDetails,
-} from 'src/server/api/otherproduct';
+} from 'src/server/api/otherProduct';
 
 import FormProvider from 'src/components/hook-form';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
