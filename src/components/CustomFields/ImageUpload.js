@@ -2,6 +2,10 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useDropzone } from 'react-dropzone';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { HTML5Backend } from 'react-dnd-html5-backend';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { useDrag, useDrop, DndProvider } from 'react-dnd';
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
@@ -154,6 +158,13 @@ export const FileUploadCustom = ({
 
   const extension = imagesPreview && imagesPreview[0]?.url.split('.').pop().toLowerCase();
 
+  const moveImage = (fromIndex, toIndex) => {
+    const updatedImages = [...imagesPreview];
+    const [movedImage] = updatedImages.splice(fromIndex, 1);
+    updatedImages.splice(toIndex, 0, movedImage);
+    setImagesPreview(updatedImages);
+  };
+
   return (
     <div>
       {!isMultiple && imagesPreview?.length >= 1 ? (
@@ -267,39 +278,50 @@ export const FileUploadCustom = ({
 
       {theme?.type === 'basic' && type === 'banner' && (
         <>
-          <Grid item container spacing={2}>
-            {imagesPreview?.map((img, key) => (
-              <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
-                <Stack position="relative">
-                  <img
-                    alt={img?.public_id}
-                    src={img?.url}
-                    style={{
-                      aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
-                      objectFit: 'cover',
-                      borderRadius: 10,
-                      filter:
-                        deleteLoad?.status && deleteLoad?.id === img?.public_id
-                          ? 'grayscale(1)'
-                          : 'none',
-                    }}
-                  />
-                  {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
-                    <CircularProgress size={14} sx={{ mx: 1 }} />
-                  ) : (
-                    <Box position="absolute" right={0} top={5}>
-                      <IconButton
-                        onClick={() => handleRemove(img?.public_id)}
-                        sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
-                      >
-                        <DeleteIcon fontSize="small" color="error" />
-                      </IconButton>
-                    </Box>
-                  )}
-                </Stack>
-              </Grid>
-            ))}
-          </Grid>
+          <DndProvider backend={HTML5Backend}>
+            <Grid item container spacing={2}>
+              {imagesPreview?.map((img, index) => (
+                <BannerImageComponent
+                  key={img.public_id}
+                  index={index}
+                  moveImage={moveImage}
+                  img={img}
+                  handleRemove={handleRemove}
+                  deleteLoad={deleteLoad}
+                  bannerTab={bannerTab}
+                />
+                // <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
+                //   <Stack position="relative">
+                //     <img
+                //       alt={img?.public_id}
+                //       src={img?.url}
+                //       style={{
+                //         aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
+                //         objectFit: 'cover',
+                //         borderRadius: 10,
+                //         filter:
+                //           deleteLoad?.status && deleteLoad?.id === img?.public_id
+                //             ? 'grayscale(1)'
+                //             : 'none',
+                //       }}
+                //     />
+                //     {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+                //       <CircularProgress size={14} sx={{ mx: 1 }} />
+                //     ) : (
+                //       <Box position="absolute" right={0} top={5}>
+                //         <IconButton
+                //           onClick={() => handleRemove(img?.public_id)}
+                //           sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
+                //         >
+                //           <DeleteIcon fontSize="small" color="error" />
+                //         </IconButton>
+                //       </Box>
+                //     )}
+                //   </Stack>
+                // </Grid>
+              ))}
+            </Grid>
+          </DndProvider>
           <Stack
             mt={3}
             sx={{
@@ -366,4 +388,74 @@ FileUploadCustom.defaultProps = {
   theme: {
     type: 'basic',
   },
+};
+
+export const BannerImageComponent = ({
+  bannerTab,
+  img,
+  deleteLoad,
+  handleRemove,
+  index,
+  moveImage,
+}) => {
+  const ItemType = 'IMAGE';
+
+  const [{ isDragging }, drag] = useDrag({
+    type: ItemType,
+    item: { index }, // Pass the current index
+    collect: (monitor) => ({
+      isDragging: monitor.isDragging(),
+    }),
+  });
+
+  const [, drop] = useDrop({
+    accept: ItemType,
+    hover: (draggedItem) => {
+      if (draggedItem.index !== index) {
+        moveImage(draggedItem.index, index);
+        draggedItem.index = index;
+      }
+    },
+  });
+  return (
+    <Grid item md={bannerTab === 'mobile' ? 4 : 6}>
+      <Stack position="relative">
+        <img
+          ref={(node) => drag(drop(node))}
+          alt={img?.public_id}
+          src={img?.url}
+          style={{
+            aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
+            objectFit: 'cover',
+            borderRadius: 10,
+            cursor: 'grab',
+            opacity: isDragging ? 0.5 : 1,
+            filter:
+              deleteLoad?.status && deleteLoad?.id === img?.public_id ? 'grayscale(1)' : 'none',
+          }}
+        />
+        {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+          <CircularProgress size={14} sx={{ mx: 1 }} />
+        ) : (
+          <Box position="absolute" right={0} top={5}>
+            <IconButton
+              onClick={() => handleRemove(img?.public_id)}
+              sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
+            >
+              <DeleteIcon fontSize="small" color="error" />
+            </IconButton>
+          </Box>
+        )}
+      </Stack>
+    </Grid>
+  );
+};
+
+BannerImageComponent.propTypes = {
+  bannerTab: PropTypes.any,
+  img: PropTypes.any,
+  deleteLoad: PropTypes.any,
+  handleRemove: PropTypes.any,
+  moveImage: PropTypes.any,
+  index: PropTypes.any,
 };

@@ -129,6 +129,12 @@ export default function CreateOtherProduct() {
   }, [dispatch, params?.id]);
 
   const onSubmit = handleSubmit(async (data) => {
+    const filteredFormData = formFieldData?.map((item) => ({
+      is_default_field: item?.is_default_field,
+      default_field: item?.default_field,
+      custom_field: item?.custom_field?.value,
+      is_required: item?.is_required,
+    }));
     const credentials = {
       state: {
         ...data,
@@ -137,7 +143,7 @@ export default function CreateOtherProduct() {
         web_banner_images: webBannerPreview,
         app_section_images: appSectionImagePreview,
         web_section_images: webSectionImagePreview,
-        form_data_fields: formFieldData,
+        form_data_fields: filteredFormData,
       },
       dispatch,
     };

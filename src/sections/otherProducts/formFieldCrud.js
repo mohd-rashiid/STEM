@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
@@ -7,6 +8,7 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Dialog,
   MenuItem,
@@ -14,10 +16,13 @@ import {
   TextField,
   Typography,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
   FormControlLabel,
 } from '@mui/material';
+
+import { getAllCustomFields } from 'src/server/api/customField';
 
 FormFieldCrud.propTypes = {
   open: PropTypes.bool,
@@ -38,41 +43,58 @@ export default function FormFieldCrud({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const dispatch = useDispatch();
+
+  const { customFields } = useSelector((state) => ({
+    customFields: state.customField.customFields,
+  }));
 
   const handleClose = () => {
     setOpen(false);
     setFormFieldItem({});
   };
 
+  const defaultCustomField = useMemo(
+    () => ({
+      label: formFieldItem?.custom_field?.title || '',
+      value: formFieldItem?.custom_field?._id || '',
+    }),
+    [formFieldItem]
+  );
+
   const [selectedCategory, setSelectedCategory] = useState('Default');
   const [selectedDefaultField, setSelectedDefaultField] = useState('');
   const [isRequired, setIsRequired] = useState(false);
 
-  console.log('formFieldData', formFieldData);
+  const [customField, setCustomField] = useState(defaultCustomField || {});
+  const [searchCustomField, setSearchCustomField] = useState('');
 
   const handleAddData = () => {
-    // if (formFieldItem?.default_field) {
-    //   const updatedData = formFieldData?.map((i) =>
-    //     i.default_field === formFieldItem?.default_field
-    //       ? {
-    //           ...i,
-    //           is_default_field: selectedCategory === 'Default',
-    //           default_field: selectedDefaultField,
-    //           is_required: isRequired,
-    //         }
-    //       : i
-    //   );
-    //   setFormFieldData(updatedData);
-    // } else {
-    setFormFieldData((prevItems, index) => [
-      ...prevItems,
-      {
-        is_default_field: selectedCategory === 'Default',
-        default_field: selectedDefaultField,
-        is_required: isRequired,
-      },
-    ]);
-    // }
+    if (formFieldItem?._id) {
+      const updatedData = formFieldData?.map((item) =>
+        item?._id === formFieldItem._id
+          ? {
+              ...item, // Keep other properties of the item
+              is_default_field: selectedCategory === 'Default',
+              custom_field: selectedCategory === 'Custom' ? customField : null,
+              default_field: selectedDefaultField,
+              is_required: isRequired,
+            }
+          : item
+      );
+      setFormFieldData(updatedData);
+    } else {
+      setFormFieldData((prevItems) => [
+        ...prevItems,
+        {
+          _id: prevItems.length + 1,
+          is_default_field: selectedCategory === 'Default',
+          custom_field: selectedCategory === 'Custom' ? customField : null,
+          default_field: selectedDefaultField,
+          is_required: isRequired,
+        },
+      ]);
+    }
     setSelectedCategory('Default');
     setSelectedDefaultField('');
     setIsRequired(false);
@@ -80,7 +102,7 @@ export default function FormFieldCrud({
   };
 
   useEffect(() => {
-    if (formFieldItem?.default_field) {
+    if (formFieldItem?._id) {
       setSelectedCategory(formFieldItem?.is_default_field ? 'Default' : 'Custom');
       setSelectedDefaultField(formFieldItem?.default_field);
       setIsRequired(formFieldItem?.is_required);
@@ -130,19 +152,47 @@ export default function FormFieldCrud({
     },
   ];
 
-  const uniqueToTypes = types?.filter(
-    (type) => !formFieldData?.some((itm) => type.value === itm?.default_field)
-  );
+  // const uniqueToTypes = types?.filter(
+  //   (type) => !formFieldData?.some((itm) =>  type.value === itm?.default_field)
+  // );
 
-  const uniqueToTypes2 = formFieldData.filter(
-    (itm) => !types?.some((type) => type.value === itm.default_field)
-  );
+  // const uniqueToTypes2 = formFieldData.filter(
+  //   (itm) => !types?.some((type) => type.value === itm.default_field)
+  // );
 
-  const nonCommonTypes = [...uniqueToTypes, ...uniqueToTypes2];
+  // const nonCommonTypes = [...uniqueToTypes, ...uniqueToTypes2];
 
   const handleFieldChange = (event) => {
     setSelectedDefaultField(event.target.value);
   };
+
+  const optionCustomField = [
+    ...(customFields?.customFields || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeCustomField = (_, newValue) => {
+    setCustomField({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
+
+  const handleTextFieldChangeCustomField = (event) => {
+    setSearchCustomField(event.target.value);
+  };
+
+  useEffect(() => {
+    const credential = {
+      page: 1,
+      limit: 10,
+      search: searchCustomField,
+      dispatch,
+    };
+    dispatch(getAllCustomFields(credential));
+  }, [dispatch, searchCustomField]);
 
   const renderForm = (
     <>
@@ -184,22 +234,54 @@ export default function FormFieldCrud({
         </Button>
       </Stack>
       <Stack my={3}>
-        <TextField
-          id="outlined-select-verified"
-          select
-          label="Default Fields"
-          size="medium"
-          name="default_field"
-          value={selectedDefaultField}
-          defaultValue={selectedDefaultField || ''}
-          onChange={handleFieldChange}
-        >
-          {nonCommonTypes?.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
+        {selectedCategory === 'Default' ? (
+          <TextField
+            id="outlined-select-verified"
+            select
+            label="Default Fields"
+            size="medium"
+            name="default_field"
+            value={selectedDefaultField}
+            defaultValue={selectedDefaultField || ''}
+            onChange={handleFieldChange}
+          >
+            {types?.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </TextField>
+        ) : (
+          <Autocomplete
+            id="partner-select-demo"
+            sx={{ width: '100%' }}
+            options={optionCustomField}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            isOptionEqualToValue={(option, value) => option.value === value.value}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option?.label}
+              </Box>
+            )}
+            value={customField}
+            // defaultValue={defaultBrand}
+            // defaultValue={selectedRental}
+            onChange={handleAutocompleteChangeCustomField}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Custom Field"
+                // name="head_partner_type"
+                onChange={handleTextFieldChangeCustomField}
+                inputProps={{
+                  ...params.inputProps,
+                }}
+                size="medium"
+              />
+            )}
+          />
+        )}
       </Stack>
       <Stack>
         <FormControlLabel
