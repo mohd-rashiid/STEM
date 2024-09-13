@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -8,10 +9,10 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import { Stack, Typography } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
+
+import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { deletePartnerCommission } from 'src/server/api/partnerCommission';
 
@@ -41,7 +42,6 @@ export default function OtherProductsTableRow({
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
-  const { role } = useGetRoles();
 
   // Handle Delete Confirmation
   const handleDeleteConfirmClick = (id) => {
@@ -78,17 +78,17 @@ export default function OtherProductsTableRow({
       <TableRow hover selected={selected}>
         <TableCell>{title}</TableCell>
 
-        <TableCell align="center">
+        <TableCell align="start">
           <Label
             variant="soft"
             color={category === 'OTHER' ? 'secondary' : 'success'}
-            sx={{ borderRadius: '50px' }}
+            sx={{ borderRadius: '50px', px: 2 }}
           >
             {category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()}
           </Label>
         </TableCell>
 
-        <TableCell align="center">{priceDisplay}</TableCell>
+        <TableCell align="start">{priceDisplay}</TableCell>
 
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
@@ -105,29 +105,36 @@ export default function OtherProductsTableRow({
         <TableCell align="left">
           <Stack direction="row" alignItems="center" spacing={1}>
             <Label
-              variant="contained"
-              sx={{ backgroundColor: '#cefad0', color: 'blue', textTransform: 'none' }}
+              variant="soft"
+              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', p: 2 }}
               onClick={() => onViewRow(row)}
             >
               Preview
             </Label>
-            <Label
-              variant="contained"
-              sx={{ backgroundColor: '#cefad0', color: 'blue', textTransform: 'none' }}
-              onClick={() => handleEditClick(row)}
-            >
-              Edit
-            </Label>
+            <Link to={paths.dashboard.update_otherproduct(_id)}>
+              <Label
+                variant="soft"
+                sx={{
+                  backgroundColor: '#EAF4FF',
+                  color: 'blue',
+                  textTransform: 'none',
+                  p: 2,
+                  cursor: 'pointer',
+                }}
+              >
+                Edit
+              </Label>
+            </Link>
           </Stack>
         </TableCell>
 
-        {role === 'super_admin' && (
+        {/* {role === 'super_admin' && (
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
             </IconButton>
           </TableCell>
-        )}
+        )} */}
       </TableRow>
 
       <CustomPopover

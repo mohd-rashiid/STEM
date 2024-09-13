@@ -1,51 +1,56 @@
 import * as Yup from 'yup';
-import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useTheme } from '@emotion/react';
+import { useMemo, useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useForm, FormProvider } from 'react-hook-form';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import { alpha } from '@mui/material/styles';
-import { Tab, Tabs, Card, Stack, Container } from '@mui/material';
+import { Tab, Tabs, alpha, Stack, Container } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import {
+  createOtherProduct,
+  getOtherProductDetails,
+  updateOtherProductDetails,
+} from 'src/server/api/otherproduct';
 
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import FormProvider from 'src/components/hook-form';
+import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcrumbs';
 
 import BannersSection from 'src/sections/otherProducts/BannersSection';
-import SectionsSection from 'src/sections/otherProducts/SectionsSection';
+import SectionDetails from 'src/sections/otherProducts/SectionsDetails';
 import FormDataSection from 'src/sections/otherProducts/FormDataSection';
 import BasicDetailsSection from 'src/sections/otherProducts/BasicDetailsSection';
 
-// Validation schema using Yup
-const BasicDetailsSchema = Yup.object().shape({
-  title: Yup.string().required('Title is required'),
-  description: Yup.string().required('Description is required'),
-  price: Yup.number().when('paymentRequired', {
-    is: true,
-    then: Yup.number().required('Price is required'),
-    otherwise: Yup.number(),
-  }),
-  offerPrice: Yup.number().when('paymentRequired', {
-    is: true,
-    then: Yup.number().required('Offer Price is required'),
-    otherwise: Yup.number(),
-  }),
-  partnerCommission: Yup.number().when('paymentRequired', {
-    is: true,
-    then: Yup.number().required('Partner Commission is required'),
-    otherwise: Yup.number(),
-  }),
-  paymentRequired: Yup.boolean(),
-});
+// ----------------------------------------------------------------------
 
 export default function CreateOtherProduct() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const theme = useTheme();
+  const params = useParams();
+
+  const { otherProductDetails, loading } = useSelector((state) => ({
+    otherProductDetails: state.otherproducts.otherProductDetails,
+    loading: state.otherproducts.updateLoading,
+  }));
+
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [formFieldData, setFormFieldData] = useState([]);
+  const [webBannerPreview, setWebBannerPreview] = useState([]);
+  const [appBannerPreview, setAppBannerPreview] = useState([]);
+  const [webSectionImagePreview, setWebSectionImagePreview] = useState([]);
+  const [appSectionImagePreview, setAppSectionImagePreview] = useState([]);
   const [activeTab, setActiveTab] = useState('basicDetail');
 
-  // Tabs data
+  const handleTabChange = (e, newValue) => {
+    setActiveTab(newValue);
+  };
+
   const TABS = [
     { value: 'basicDetail', label: 'Basic Details' },
     { value: 'formData', label: 'Form Data' },
@@ -53,136 +58,180 @@ export default function CreateOtherProduct() {
     { value: 'sections', label: 'Sections' },
   ];
 
-  const methods = useForm({
-    resolver: yupResolver(BasicDetailsSchema),
-    defaultValues: {
+  const otherProductSchema = Yup.object().shape({
+    title: Yup.string().required('Title is required'),
+    description: Yup.string(),
+    category: Yup.string(),
+    price: Yup.number(),
+    offer_price: Yup.number(),
+    partner_commission_amount: Yup.number(),
+    is_payment_required: Yup.boolean(),
+  });
+
+  const defaultValues = useMemo(() => {
+    if (otherProductDetails?._id) {
+      return {
+        title: otherProductDetails?.title,
+        description: otherProductDetails?.description,
+        price: otherProductDetails?.price,
+        offer_price: otherProductDetails?.offer_price,
+        partner_commission_amount: otherProductDetails?.partner_commission_amount,
+        is_payment_required: otherProductDetails?.is_payment_required,
+      };
+    }
+    return {
       title: '',
       description: '',
-      price: '',
-      offerPrice: '',
-      partnerCommission: '',
-      paymentRequired: false,
-    },
+      price: 0,
+      offer_price: 0,
+      partner_commission_amount: 0,
+      is_payment_required: false,
+    };
+  }, [otherProductDetails]);
+
+  useEffect(() => {
+    setSelectedCategory(otherProductDetails?.category);
+    setFormFieldData(otherProductDetails?.form_data_fields);
+    setWebBannerPreview(otherProductDetails?.web_banner_images);
+    setAppBannerPreview(otherProductDetails?.app_banner_images);
+    setWebSectionImagePreview(otherProductDetails?.web_section_images);
+    setAppSectionImagePreview(otherProductDetails?.app_section_images);
+  }, [otherProductDetails]);
+
+  const methods = useForm({
+    resolver: yupResolver(otherProductSchema),
+    defaultValues,
   });
 
   const {
-    handleSubmit,
+    reset,
     watch,
-    control,
-    formState: { isSubmitting },
+    handleSubmit,
+    // formState: {  },
   } = methods;
 
-  const handleTabChange = (e, newValue) => {
-    setActiveTab(newValue);
-  };
+  const isPaymentRequired = watch('is_payment_required');
 
-  const onSubmit = async (data) => {
-    try {
-      console.log('Form data:', data);
-      // Handle form submission here, e.g., dispatch an action or make an API call
-    } catch (error) {
-      console.error('Error submitting form:', error);
+  useEffect(() => {
+    if (otherProductDetails?._id) {
+      reset(defaultValues);
     }
-  };
+  }, [otherProductDetails, defaultValues, reset]);
+
+  useEffect(() => {
+    if (params?.id) {
+      const credentials = {
+        otherProductId: params?.id,
+        dispatch,
+      };
+      dispatch(getOtherProductDetails(credentials));
+    }
+  }, [dispatch, params?.id]);
+
+  const onSubmit = handleSubmit(async (data) => {
+    const credentials = {
+      state: {
+        ...data,
+        category: selectedCategory,
+        app_banner_images: appBannerPreview,
+        web_banner_images: webBannerPreview,
+        app_section_images: appSectionImagePreview,
+        web_section_images: webSectionImagePreview,
+        form_data_fields: formFieldData,
+      },
+      dispatch,
+    };
+    // console.log("credentials", credentials);
+    if (otherProductDetails?._id) {
+      dispatch(
+        updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
+      );
+    } else {
+      dispatch(createOtherProduct({ ...credentials, navigate }));
+    }
+  });
 
   return (
     <>
       <MetaHelmet title="Other Products" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading="Create Other Products"
+          heading={otherProductDetails?._id ? 'Update Other Products' : 'Create Other Products'}
           links={[
             { name: 'Dashboard', href: paths.dashboard.root },
-            { name: 'Other Products' },
-            { name: 'Create Other Product' },
+            { name: 'Other Products', href: paths.dashboard.other_product },
+            { name: otherProductDetails?._id ? 'Update Other Products' : 'Create Other Products' },
           ]}
           sx={{ mb: { xs: 3, md: 5 } }}
         />
-
-        <FormProvider {...methods}>
-          <Card>
-            <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
-              {/* Tabs for different sections */}
-              <Tabs
-                value={activeTab}
-                onChange={handleTabChange}
-                sx={{
-                  px: 2.5,
-                  boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-                }}
+        <Stack position="relative">
+          <Tabs
+            value={activeTab}
+            onChange={handleTabChange}
+            sx={{
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
+          <FormProvider methods={methods} onSubmit={onSubmit}>
+            <Stack direction="row" justifyContent="end" position="absolute" top={0} right={0}>
+              <LoadingButton
+                loading={loading}
+                type="submit"
+                size="small"
+                variant="contained"
+                color="success"
               >
-                {TABS.map((tab) => (
-                  <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
-                ))}
-              </Tabs>
-
-              {/* Top Save button */}
-              <Stack
-                spacing={2}
-                display="flex"
-                alignItems="center"
-                flexDirection="row"
-                position="absolute"
-                top={20}
-                right={30}
-              >
+                {otherProductDetails?._id ? 'Save' : 'Create'}
+              </LoadingButton>
+            </Stack>
+            <Stack my={3}>
+              {activeTab === 'basicDetail' && (
+                <BasicDetailsSection
+                  isPaymentRequired={isPaymentRequired}
+                  selectedCategory={selectedCategory}
+                  setSelectedCategory={setSelectedCategory}
+                />
+              )}
+              {activeTab === 'formData' && (
+                <FormDataSection
+                  formFieldData={formFieldData}
+                  setFormFieldData={setFormFieldData}
+                />
+              )}
+              {activeTab === 'banners' && (
+                <BannersSection
+                  webImagePreview={webBannerPreview}
+                  setWebImagePreview={setWebBannerPreview}
+                  appImagePreview={appBannerPreview}
+                  setAppImagePreview={setAppBannerPreview}
+                />
+              )}
+              {activeTab === 'sections' && (
+                <SectionDetails
+                  webImagePreview={webSectionImagePreview}
+                  setWebImagePreview={setWebSectionImagePreview}
+                  appImagePreview={appSectionImagePreview}
+                  setAppImagePreview={setAppSectionImagePreview}
+                />
+              )}
+              <Stack direction="row" justifyContent="end">
                 <LoadingButton
-                  sx={{
-                    backgroundColor: '',
-                    color: 'white',
-                    padding: '5px 20px',
-                  }}
-                  size="small"
+                  loading={loading}
                   type="submit"
+                  size="small"
                   variant="contained"
                   color="success"
-                  autoFocus
-                  onClick={handleSubmit(onSubmit)}
-                  disabled={isSubmitting}
                 >
-                  Save
+                  {otherProductDetails?._id ? 'Save' : 'Create'}
                 </LoadingButton>
               </Stack>
             </Stack>
-
-            <Stack sx={{ padding: '20px' }}>
-              {activeTab === 'basicDetail' && (
-                <BasicDetailsSection control={control} watch={watch} />
-              )}
-              {activeTab === 'formData' && <FormDataSection />}
-              {activeTab === 'banners' && <BannersSection />}
-              {activeTab === 'sections' && <SectionsSection />}
-            </Stack>
-
-            {/* Bottom Save button */}
-            <Stack
-              spacing={2}
-              display="flex"
-              alignItems="center"
-              flexDirection="row"
-              position="absolute"
-              bottom={10}
-              right={30}
-            >
-              <LoadingButton
-                sx={{
-                  backgroundColor: '',
-                  color: 'white',
-                  padding: '5px 20px',
-                }}
-                size="small"
-                type="submit"
-                variant="contained"
-                color="success"
-                autoFocus
-                onClick={handleSubmit(onSubmit)}
-                disabled={isSubmitting}
-              >
-                Save
-              </LoadingButton>
-            </Stack>
-          </Card>
-        </FormProvider>
+          </FormProvider>
+        </Stack>
       </Container>
     </>
   );

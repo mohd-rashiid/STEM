@@ -1,237 +1,143 @@
+import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 
 import FeedIcon from '@mui/icons-material/Feed';
-import EditIcon from '@mui/icons-material/Edit';
-import ErrorIcon from '@mui/icons-material/Error';
-import DeleteIcon from '@mui/icons-material/Delete';
+import InfoIcon from '@mui/icons-material/Info';
 import { Add as AddIcon } from '@mui/icons-material';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
-import {
-  Box,
-  Stack,
-  Button,
-  Dialog,
-  TextField,
-  IconButton,
-  Typography,
-  DialogTitle,
-  Autocomplete,
-  DialogContent,
-  DialogActions,
-  TextField as MuiTextField,
-} from '@mui/material';
+import { Box, Card, Stack, Button, Tooltip, IconButton, Typography } from '@mui/material';
 
-export default function FormDataSection() {
-  const [formFields, setFormFields] = useState([
-    { id: Date.now(), name: 'Name', type: 'default' },
-    { id: Date.now(), name: 'Email', type: 'custom' },
-  ]);
-  const [open, setOpen] = useState(false);
-  const [newFieldName, setNewFieldName] = useState('');
-  const [newFieldType, setNewFieldType] = useState('default');
+import Label from 'src/components/label';
+import Iconify from 'src/components/iconify';
 
-  const handleAddField = () => {
-    setOpen(true);
+import FormFieldCrud from './formFieldCrud';
+
+FormDataSection.propTypes = {
+  formFieldData: PropTypes.any,
+  setFormFieldData: PropTypes.any,
+};
+
+export default function FormDataSection({ formFieldData, setFormFieldData }) {
+  const [isFormFieldModal, setIsFormFieldModal] = useState(false);
+  const [formFieldItem, setFormFieldItem] = useState({});
+
+  const capitalizeFirstLetter = (str) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+
+  const editFormField = (item) => {
+    setFormFieldItem(item);
+    setIsFormFieldModal(true);
   };
 
-  const handleCloseModal = () => {
-    setOpen(false);
-    setNewFieldName('');
-    setNewFieldType('default');
-  };
-
-  const handleSaveField = () => {
-    if (newFieldName.trim()) {
-      setFormFields([...formFields, { id: Date.now(), name: newFieldName, type: newFieldType }]);
-      handleCloseModal();
-    }
-  };
-
-  const handleDeleteField = (id) => {
-    setFormFields(formFields.filter((item) => item.id !== id));
-  };
-
-  const handleTypeChange = (type) => {
-    setNewFieldType(type);
-    setNewFieldName(''); // Reset field name when changing type
+  const handleDelete = (index) => {
+    const filteredFormFieldData = formFieldData?.filter((_, key) => key !== index);
+    setFormFieldData(filteredFormFieldData);
   };
 
   return (
-    <Box
-      sx={{
-        padding: 3,
-        maxWidth: '600px',
-        marginLeft: { lg: '0', xs: 'auto' },
-        marginRight: { lg: 'auto', xs: 'auto' },
-      }}
-    >
-      <Stack
-        direction="row"
-        justifyContent="flex-end"
-        alignItems="center"
-        mb={2}
+    <>
+      {isFormFieldModal && (
+        <FormFieldCrud
+          open={isFormFieldModal}
+          setOpen={setIsFormFieldModal}
+          formFieldData={formFieldData}
+          setFormFieldData={setFormFieldData}
+          formFieldItem={formFieldItem}
+          setFormFieldItem={setFormFieldItem}
+        />
+      )}
+      <Box
         sx={{
-          backgroundColor: '#F5F5F5',
-          borderRadius: 1,
-          padding: 1,
+          minWidth: 600,
+          marginLeft: { lg: '0', xs: 'auto' },
+          marginRight: { lg: 'auto', xs: 'auto' },
         }}
       >
-        <Button
-          variant="contained"
-          startIcon={<AddIcon />}
-          onClick={handleAddField}
-          sx={{ backgroundColor: 'black', color: 'white' }}
+        <Card
+          sx={{
+            px: 2,
+            py: 1.5,
+            backgroundColor: '#F9FAFB',
+            display: 'flex',
+            justifyContent: 'end',
+            borderRadius: '5px',
+          }}
         >
-          New Field
-        </Button>
-      </Stack>
-
-      {formFields.length > 0 ? (
-        <Stack spacing={1}>
-          {formFields.map((field) => (
-            <Stack
-              key={field.id}
-              direction="row"
-              alignItems="center"
-              spacing={3}
-              mb={2}
-              sx={{
-                border: '1px solid #ddd',
-                padding: 1,
-                borderRadius: 1,
-                maxWidth: '600px',
-                width: '100%',
-              }}
-            >
-              {/* Icons on the left side */}
-              <Stack direction="row" alignItems="center" spacing={1}>
+          <Button
+            onClick={() => setIsFormFieldModal(true)}
+            size="small"
+            variant="contained"
+            startIcon={<AddIcon />}
+            color="inherit"
+          >
+            New Field
+          </Button>
+        </Card>
+        {formFieldData?.map((item, key) => (
+          <Card
+            key={key}
+            sx={{
+              px: 2,
+              py: 1,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              borderRadius: '5px',
+              my: 2,
+            }}
+          >
+            <Stack direction="row" spacing={4} alignItems="center">
+              <Tooltip title="Hold and drag to reorder the form field">
                 <DragIndicatorIcon color="Grey 300" />
-                <FeedIcon />
-              </Stack>
-
-              {/* Field name and type aligned inline */}
-              <Typography
-                sx={{
-                  marginRight: 2,
-                  flexGrow: 1,
-                  display: 'flex',
-                  alignItems: 'center',
-                  minWidth: '150px',
-                  fontWeight: 'bold',
-                }}
-              >
-                {field.name} {field.type === 'default' && <Box sx={{ color: 'red' }}>*</Box>}
+              </Tooltip>
+              <FeedIcon />
+              <Typography variant="subtitle1" display="flex">
+                {capitalizeFirstLetter(item?.default_field)}{' '}
+                {item?.is_required && <Box sx={{ color: 'red' }}>*</Box>}
               </Typography>
-
-              <Typography
+            </Stack>
+            <Stack direction="row" spacing={4} alignItems="center">
+              <Label
+                variant="soft"
                 sx={{
-                  backgroundColor: field.type === 'default' ? '#ffedcc' : '#e0e0e0',
-                  padding: '2px 8px',
+                  backgroundColor: item?.is_default_field ? '#F5F5DC' : '#DCE3F5',
+                  color: 'black',
+                  px: 2,
+                  py: 1.8,
                   borderRadius: '4px',
-                  fontSize: '0.875rem',
-                  fontWeight: 'bold',
-                  color: field.type === 'default' ? '#d35400' : '#555',
                 }}
               >
-                {field.type.charAt(0).toUpperCase() + field.type.slice(1)}
-              </Typography>
-
-              {/* Edit and Delete buttons placed closer */}
+                {item?.is_default_field ? 'Default' : 'Custom'}
+              </Label>
               <Stack direction="row" spacing={1}>
-                <IconButton size="small">
-                  <EditIcon />
+                <IconButton
+                  sx={{ border: '1px solid #DFE3E8', borderRadius: '5px' }}
+                  onClick={() => editFormField(item)}
+                >
+                  <Iconify icon="solar:pen-bold" sx={{ color: 'black' }} />
                 </IconButton>
-                <IconButton size="small" onClick={() => handleDeleteField(field.id)}>
-                  <DeleteIcon />
+                <IconButton
+                  sx={{ border: '1px solid #DFE3E8', borderRadius: '5px' }}
+                  onClick={() => handleDelete(key)}
+                >
+                  <Iconify icon="solar:trash-bin-trash-bold" sx={{ color: '#B71D18 ' }} />
                 </IconButton>
               </Stack>
             </Stack>
-          ))}
-        </Stack>
-      ) : (
-        <Typography>No fields available</Typography>
-      )}
-
-      {/* Bottom note */}
-      <Box
-        sx={{
-          backgroundColor: '#e6f7ff',
-          padding: '8px',
-          borderRadius: 1,
-          marginTop: 2,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1,
-        }}
-      >
-        <ErrorIcon color="success" />
-        <Typography>Form data marked with * are required.</Typography>
-      </Box>
-
-      {/* Dialog for adding new field */}
-      <Dialog
-        open={open}
-        onClose={handleCloseModal}
-        sx={{ '& .MuiDialog-paper': { width: '600px' } }} // Custom width for dialog
-      >
-        <DialogTitle>New Field</DialogTitle>
-        <DialogContent>
-          <Stack direction="row" spacing={0} mb={2}>
-            <Button
-              onClick={() => handleTypeChange('default')}
-              sx={{
-                backgroundColor: newFieldType === 'default' ? '#005d50' : 'white',
-                color: newFieldType === 'default' ? 'white' : 'black',
-                borderRadius: '8px 0 0 8px',
-                border: '1px solid gray',
-                width: '120px',
-                '&:hover': {
-                  backgroundColor: '#005d50',
-                  color: 'white',
-                },
-              }}
-            >
-              Default
-            </Button>
-            <Button
-              onClick={() => handleTypeChange('custom')}
-              sx={{
-                backgroundColor: newFieldType === 'custom' ? '#005d50' : 'white',
-                color: newFieldType === 'custom' ? 'white' : 'black',
-                borderRadius: '0 8px 8px 0',
-                border: '1px solid gray',
-                width: '120px',
-                '&:hover': {
-                  backgroundColor: '#005d50',
-                  color: 'white',
-                },
-              }}
-            >
-              Custom
-            </Button>
+          </Card>
+        ))}
+        {formFieldData?.length > 0 ? (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <InfoIcon fontSize="small" sx={{ color: '#009C85' }} />
+            <Typography variant="body2" display="flex" alignItems="center" gap={0.5}>
+              Form data marked with <Typography color="red">*</Typography> are required
+            </Typography>
           </Stack>
-          {newFieldType === 'custom' ? (
-            <Autocomplete
-              options={['Option 1', 'Option 2', 'Option 3']} // Example options
-              renderInput={(params) => <MuiTextField {...params} label="Custom Field" />}
-              fullWidth
-            />
-          ) : (
-            <TextField
-              label="Field Name"
-              value={newFieldName}
-              onChange={(e) => setNewFieldName(e.target.value)}
-              fullWidth
-            />
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleSaveField} color="primary">
-            Add
-          </Button>
-          <Button onClick={handleCloseModal}>Cancel</Button>
-        </DialogActions>
-      </Dialog>
-    </Box>
+        ) : (
+          <Typography variant="subtitle1" pt={2} textAlign="center">
+            No Fields Yet !
+          </Typography>
+        )}
+      </Box>
+    </>
   );
 }

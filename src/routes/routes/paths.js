@@ -65,6 +65,7 @@ export const paths = {
     registration_view:(id) => `${ROOTS.DASHBOARD}/registration/${id}`,
 
     create_otherproduct: `${ROOTS.DASHBOARD}/create-otherproduct`,
+    update_otherproduct: (id) => `${ROOTS.DASHBOARD}/update-otherproduct/${id}`,
 
     certificate: `${ROOTS.DASHBOARD}/certificate`,
     settings: `${ROOTS.DASHBOARD}/settings`,

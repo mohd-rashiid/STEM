@@ -4,12 +4,22 @@ import { useDispatch } from 'react-redux';
 import { useDropzone } from 'react-dropzone';
 
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Box, Chip, Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
+import {
+  Box,
+  Chip,
+  Grid,
+  Stack,
+  Button,
+  IconButton,
+  Typography,
+  CircularProgress,
+} from '@mui/material';
 
 import { fData } from 'src/utils/format-number';
 
 import download from 'src/assets/other/download.png';
 
+import Iconify from '../iconify';
 import { post } from '../../server/api/http';
 import { RHFUploadAvatar } from '../hook-form';
 import { activeSnack } from '../../server/store/common';
@@ -25,6 +35,8 @@ export const FileUploadCustom = ({
   onChangeUpdate,
   isUpdate,
   isNoPreview,
+  type,
+  bannerTab,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -173,7 +185,7 @@ export const FileUploadCustom = ({
             />
           )}
 
-          {theme?.type === 'basic' && (
+          {theme?.type === 'basic' && type !== 'banner' && (
             <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Stack flexDirection="row" alignItems="center">
@@ -252,6 +264,81 @@ export const FileUploadCustom = ({
           ))}
         </Stack>
       )}
+
+      {theme?.type === 'basic' && type === 'banner' && (
+        <>
+          <Grid item container spacing={2}>
+            {imagesPreview?.map((img, key) => (
+              <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
+                <Stack position="relative">
+                  <img
+                    alt={img?.public_id}
+                    src={img?.url}
+                    style={{
+                      aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
+                      objectFit: 'cover',
+                      borderRadius: 10,
+                      filter:
+                        deleteLoad?.status && deleteLoad?.id === img?.public_id
+                          ? 'grayscale(1)'
+                          : 'none',
+                    }}
+                  />
+                  {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+                    <CircularProgress size={14} sx={{ mx: 1 }} />
+                  ) : (
+                    <Box position="absolute" right={0} top={5}>
+                      <IconButton
+                        onClick={() => handleRemove(img?.public_id)}
+                        sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
+                      >
+                        <DeleteIcon fontSize="small" color="error" />
+                      </IconButton>
+                    </Box>
+                  )}
+                </Stack>
+              </Grid>
+            ))}
+          </Grid>
+          <Stack
+            mt={3}
+            sx={{
+              backgroundColor: '#DFE3E8',
+              borderRadius: 2,
+              width: bannerTab === 'mobile' ? '33%' : '50%',
+              p: 6,
+            }}
+          >
+            <div {...getRootProps()}>
+              <input {...getInputProps()} />
+              <Stack
+                direction="column"
+                alignItems="center"
+                sx={{
+                  cursor: 'pointer',
+                }}
+              >
+                <Iconify icon="ri:upload-cloud-2-line" sx={{ width: 50, height: 50 }} />
+                <Typography textAlign="center" variant="subtitle1" py={1}>
+                  Click or drop Images here to upload
+                </Typography>
+                <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
+                  {bannerTab === 'mobile'
+                    ? 'Upload images with a 1:1 aspect ratio'
+                    : 'Upload images with a 9:16 aspect ratio'}
+                </Typography>
+                <Button variant="contained" color="inherit" size="small">
+                  {title || 'Upload Image'}{' '}
+                  {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
+                </Button>
+                {fileSizeIssue && (
+                  <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
+                )}
+              </Stack>
+            </div>
+          </Stack>
+        </>
+      )}
     </div>
   );
 };
@@ -271,6 +358,8 @@ FileUploadCustom.propTypes = {
   onChangeUpdate: PropTypes.any,
   isUpdate: PropTypes.any,
   isNoPreview: PropTypes.any,
+  type: PropTypes.any,
+  bannerTab: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {

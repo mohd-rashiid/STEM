@@ -546,6 +546,8 @@ const adminRoutes = [
     element: <CreateOtherproduct />,
   },
   {
+    path: 'update-otherproduct/:id',
+    element: <CreateOtherproduct />,
     path: 'registrations',
     element: <Registrations/>,
   },
