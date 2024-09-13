@@ -21,7 +21,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { getAllCourses } from 'src/server/api/courses';
-import OtherProducts from 'src/pages/Admin/otherProducts/OtherProducts';
+import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';

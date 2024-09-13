@@ -85,8 +85,6 @@ export default function OtherProductForm({
 
   // other District
   useEffect(() => {
-    console.log('selected district useEffect', selectedDistrict);
-
     if (selectedDistrict?.label === 'Other') {
       setShowOtherDistrict(true);
     } else {
@@ -388,8 +386,6 @@ export default function OtherProductForm({
   ];
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
-    console.log('selecting district', newValue);
-
     setSelectedDistrict(newValue);
   };
 
@@ -415,7 +411,14 @@ export default function OtherProductForm({
                 ? capitalizeFirstLetter(fieldData.default_field)
                 : capitalizeFirstLetter(fieldData.custom_field?.title)
             }
-            type={fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type}
+            type={
+              // eslint-disable-next-line no-nested-ternary
+              fieldData?.default_field === 'EMAIL'
+                ? 'email'
+                : fieldData.is_default_field
+                  ? fieldData.field_type
+                  : fieldData.custom_field?.type
+            }
             required={
               fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field?.required
             }
@@ -626,7 +629,7 @@ export default function OtherProductForm({
           marginRight: { xs: 2, sm: 'auto' },
         }}
       >
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" fontSize={18} gutterBottom>
           Enter your details to register
         </Typography>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
