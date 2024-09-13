@@ -62,7 +62,7 @@ export const paths = {
     country: `${ROOTS.DASHBOARD}/country`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     registrations: `${ROOTS.DASHBOARD}/registrations`,
-    registration_view:(id) => `${ROOTS.DASHBOARD}/registration/${id}`,
+    registration_view: (id) => `${ROOTS.DASHBOARD}/registration/${id}`,
 
     create_otherproduct: `${ROOTS.DASHBOARD}/create-otherproduct`,
     update_otherproduct: (id) => `${ROOTS.DASHBOARD}/update-otherproduct/${id}`,

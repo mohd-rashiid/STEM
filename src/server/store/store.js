@@ -72,6 +72,6 @@ export default configureStore({
     resource: resourceReducer,
     subscription: subscriptionReducer,
     otherProducts: otherproductReducer,
-    registrations :registrationsReducer
+    registrations: registrationsReducer,
   },
 });
