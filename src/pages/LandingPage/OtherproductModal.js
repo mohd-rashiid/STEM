@@ -16,9 +16,10 @@ const image = '/assets/otherproduct/modalimage.png';
 OtherproductModal.propTypes = {
   open: PropTypes.bool.isRequired,
   setOpen: PropTypes.func.isRequired,
+  clearForm: PropTypes.func.isRequired
 };
 
-export default function OtherproductModal({ open, setOpen }) {
+export default function OtherproductModal({ open, setOpen,clearForm }) {
   console.log('Modal component rendered');
 
   const theme = useTheme();
@@ -26,6 +27,7 @@ export default function OtherproductModal({ open, setOpen }) {
 
   const handleClose = () => {
     setOpen(false);
+    clearForm()
   };
 
   return (

@@ -26,17 +26,21 @@ export const getallotherproductpublic = createAsyncThunk(
 
 export const registerotherproduct = createAsyncThunk(
   'otherproduct/register',
-  async ({ state, reset, setmodalopen, dispatch }) => {
+  async ({ state, handleClear, setmodalopen, dispatch }) => {
     try {
       const URL = `/registration/public/new`;
 
       const response = await post(URL, state);
 
       if (response) {
-        reset();
-        setmodalopen(true);
-
-        return response;
+        if(handleClear){
+          handleClear();
+        }
+          setmodalopen(true);
+  
+          return response;
+      
+       
       }
       return dispatch('something went wrong', { variant: 'error' });
     } catch (error) {
