@@ -6,16 +6,15 @@ import NewPasswordView from 'src/sections/auth/new-password-view';
 
 // ----------------------------------------------------------------------
 
-export default function NewPasswordPage({type}) {
+export default function NewPasswordPage({ type }) {
   return (
     <>
       <MetaHelmet title="Create Password" />
 
-      <NewPasswordView type={type}/>
+      <NewPasswordView type={type} />
     </>
   );
 }
 NewPasswordPage.propTypes = {
   type: PropTypes.any,
- 
 };

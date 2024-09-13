@@ -10,7 +10,6 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 export default function SaleItemsListView() {
   const settings = useSettingsContext();
 
-
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <CustomBreadcrumbs

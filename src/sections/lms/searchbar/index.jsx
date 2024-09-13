@@ -39,7 +39,7 @@ function CourseSearchBar() {
 
   // const lgUp = useResponsive('up', 'lg');
 
-  const { courseList, } = useSelector((state) => ({
+  const { courseList } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
   }));
@@ -80,18 +80,18 @@ function CourseSearchBar() {
       limit: 8,
       search: searchQuery,
       dispatch,
-      labModel: "",
-      currentClass: ""
+      labModel: '',
+      currentClass: '',
     };
     dispatch(getAllPublicCourses(credentials));
   }, [dispatch, searchQuery]);
 
-  const notFound = courseList?.total <= 0
+  const notFound = courseList?.total <= 0;
 
-  const renderItems = () =>
+  const renderItems = () => (
     <List disablePadding>
       {courseList?.courses?.map((item) => {
-        const { title, _id, } = item;
+        const { title, _id } = item;
         return (
           <ResultItem
             title={title}
@@ -102,6 +102,7 @@ function CourseSearchBar() {
         );
       })}
     </List>
+  );
 
   const renderButton = (
     <Stack direction="row" alignItems="center" width="65%">
@@ -111,11 +112,11 @@ function CourseSearchBar() {
         spacing={2}
         flexGrow={1}
         onClick={search.onTrue}
-        sx={{ width: "100%" }}
+        sx={{ width: '100%' }}
       >
         <TextField
-          sx={{ mx: 3, }}
-          className='main-head-search'
+          sx={{ mx: 3 }}
+          className="main-head-search"
           fullWidth
           placeholder="Search a Course"
           InputProps={{
@@ -185,4 +186,4 @@ function CourseSearchBar() {
   );
 }
 
-export default CourseSearchBar
+export default CourseSearchBar;

@@ -133,6 +133,24 @@ export default function LoginView({ role }) {
     </Stack>
   );
 
+  const handleLink = () => {
+    let registrationPath;
+
+    switch (role) {
+      case AuthRoles.partner:
+        registrationPath = paths.public.partner_regstration;
+        break;
+      case AuthRoles.school:
+        registrationPath = paths.public.school_regstration;
+        break;
+      default:
+        registrationPath = paths.public.academy_regstration;
+        break;
+    }
+
+    return registrationPath;
+  };
+
   const renderHead = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
@@ -141,23 +159,18 @@ export default function LoginView({ role }) {
         Please provide your credentials
       </Typography>
       {role !== 'Admin' && (
-      <Stack direction="row" spacing={0.5} my={1}>
-        <Typography variant="body2">New user?</Typography>
+        <Stack direction="row" spacing={0.5} my={1}>
+          <Typography variant="body2">New user?</Typography>
 
-        <Link
-          // eslint-disable-next-line no-nested-ternary
-          href={role === AuthRoles.partner
-            ? paths.public.partner_regstration
-            : role === AuthRoles.school
-              ? paths.public.school_regstration
-              : paths.public.academy_regstration
-        }
-          variant="subtitle2"
-          color="#00A76F"
-        >
-          Register Now
-        </Link>
-      </Stack>
+          <Link
+            // eslint-disable-next-line no-nested-ternary
+            href={handleLink()}
+            variant="subtitle2"
+            color="#00A76F"
+          >
+            Register Now
+          </Link>
+        </Stack>
       )}
       {/* <Stack direction="row" spacing={0.5} justifyContent="end">
         <Link href="/auth/register" variant="subtitle2">

@@ -92,7 +92,14 @@ export default function AcademyCourseSingleView({ minimal }) {
                 <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                   {contents?.total} Sessions{' '}
                 </Typography>
-                <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%" textAlign="justify">
+                <Typography
+                  fontSize={15}
+                  fontWeight={400}
+                  color="#637381"
+                  pt="8px"
+                  width="95%"
+                  textAlign="justify"
+                >
                   {courseDetails?.description}
                 </Typography>
               </Box>
@@ -132,7 +139,14 @@ export default function AcademyCourseSingleView({ minimal }) {
                 <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
                   {contents?.total} Sessions{' '}
                 </Typography>
-                <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="95%" textAlign="justify">
+                <Typography
+                  fontSize={15}
+                  fontWeight={400}
+                  color="#637381"
+                  pt="8px"
+                  width="95%"
+                  textAlign="justify"
+                >
                   {courseDetails?.description}
                 </Typography>
               </Box>

@@ -27,32 +27,42 @@ export default function AcademyHero() {
         position: 'relative',
       }}
     >
-      <Container sx={{ height: "100%" }} component={MotionContainer}>
+      <Container sx={{ height: '100%' }} component={MotionContainer}>
         <Box
           sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            height: "100%",
-            flexDirection: mobile ? 'column' : "row"
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: '100%',
+            flexDirection: mobile ? 'column' : 'row',
           }}
         >
           <Box>
-            <Stack spacing={1.5} display="inline-flex" direction="row" sx={{ color: colors.stem_blue }}>
-              <TextAnimate typography='h3' text="Complete" />
-              <TextAnimate typography='h3' text="solution" />
-              <TextAnimate typography='h3' text="for" />
+            <Stack
+              spacing={1.5}
+              display="inline-flex"
+              direction="row"
+              sx={{ color: colors.stem_blue }}
+            >
+              <TextAnimate typography="h3" text="Complete" />
+              <TextAnimate typography="h3" text="solution" />
+              <TextAnimate typography="h3" text="for" />
             </Stack>
             <br />
-            <Stack spacing={1.5} display="inline-flex" direction="row" sx={{ color: colors.stem_blue }}>
-              <TextAnimate typography='h3' text="STEM" />
-              <TextAnimate typography='h3' text="Education" />
+            <Stack
+              spacing={1.5}
+              display="inline-flex"
+              direction="row"
+              sx={{ color: colors.stem_blue }}
+            >
+              <TextAnimate typography="h3" text="STEM" />
+              <TextAnimate typography="h3" text="Education" />
             </Stack>
             <br />
             <Stack spacing={1.5} display="inline-flex" direction="row">
               <m.div variants={varFade().inRight}>
                 <Typography
-                  variant={mobile ? 'h4' : "h3"}
+                  variant={mobile ? 'h4' : 'h3'}
                   sx={{
                     color: colors.stem_orange,
                     fontWeight: 'fontWeightSemiBold',
@@ -63,8 +73,7 @@ export default function AcademyHero() {
               </m.div>
               <m.div variants={varFade().inRight}>
                 <Typography
-                  variant={mobile ? 'h4' : "h3"}
-
+                  variant={mobile ? 'h4' : 'h3'}
                   sx={{
                     color: colors.stem_orange,
                     fontWeight: 'fontWeightSemiBold',
@@ -75,8 +84,7 @@ export default function AcademyHero() {
               </m.div>
               <m.div variants={varFade().inRight}>
                 <Typography
-                  variant={mobile ? 'h4' : "h3"}
-
+                  variant={mobile ? 'h4' : 'h3'}
                   sx={{
                     color: colors.stem_orange,
                     fontWeight: 'fontWeightSemiBold',
@@ -95,13 +103,15 @@ export default function AcademyHero() {
                   fontWeight: 'fontWeightSemiBold',
                 }}
               >
-                Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive, skill-centric learning. Tailored for K-12 students, graduates, educators, and professionals alike.
+                Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
+                skill-centric learning. Tailored for K-12 students, graduates, educators, and
+                professionals alike.
               </Typography>
             </m.div>
           </Box>
           <Box
             sx={{
-              width: mobile ? '100%' : "50%",
+              width: mobile ? '100%' : '50%',
               position: 'relative',
               flexShrink: 0,
               padding: 1,
@@ -113,7 +123,6 @@ export default function AcademyHero() {
               sx={{ height: 1, borderRadius: 1.5 }}
             />
           </Box>
-
         </Box>
       </Container>
     </Box>

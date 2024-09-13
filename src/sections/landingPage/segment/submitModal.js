@@ -34,7 +34,7 @@ export default function SubmitSuccessDialog({
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{justifyContent:'center'}}>
+      <DialogActions sx={{ justifyContent: 'center' }}>
         <Button variant="contained" color="inherit" onClick={onClose}>
           Ok
         </Button>

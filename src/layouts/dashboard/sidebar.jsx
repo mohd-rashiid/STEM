@@ -34,10 +34,9 @@ const icon = (name) => (
 
 // ----------------------------------------------------------------------
 
-
 export function useNavData() {
   const { role } = useGetRoles();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
@@ -46,8 +45,7 @@ export function useNavData() {
     sidebarCounts: state.dashboard.sidebarCounts,
   }));
 
-  const counts = sidebarCounts?.dashboardCounts
-
+  const counts = sidebarCounts?.dashboardCounts;
 
   console.log(counts);
 
@@ -56,10 +54,8 @@ export function useNavData() {
       userType: role,
       enqueueSnackbar,
     };
-    dispatch(getSidebarItemCountData(credentials))
-
-  }, [dispatch, enqueueSnackbar, role])
-
+    dispatch(getSidebarItemCountData(credentials));
+  }, [dispatch, enqueueSnackbar, role]);
 
   const type = partnerType || profile?.type;
 
@@ -82,173 +78,220 @@ export function useNavData() {
   // totalSchoolCount: 2
 
   // sidebar data block
-  const adminSideBarData = useMemo(() => [
-    {
-      subheader: 'Dashboard',
-      items: [
-        { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
-        {
-          title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
-          info: <Label color="warning">{counts?.totalSalesCount}</Label>,
-        },
-      ],
-    },
-    {
-      subheader: 'PARTNER',
-      items: [
-        {
-          title: 'Partners', path: paths.dashboard.partner, icon: icon('ic_user'),
-          info: <Label color="warning">{counts?.totalPartnerCount}</Label>,
-        },
-        {
-          title: 'Partner Types', path: paths.dashboard.partner_type, icon: <GroupIcon />,
-          info: <Label color="warning">{counts?.totalPartnerTypesCount}</Label>,
+  const adminSideBarData = useMemo(
+    () => [
+      {
+        subheader: 'Dashboard',
+        items: [
+          { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
+          {
+            title: 'Sales',
+            path: paths.dashboard.sale,
+            icon: icon('ic_order'),
+            info: <Label color="warning">{counts?.totalSalesCount}</Label>,
+          },
+        ],
+      },
+      {
+        subheader: 'PARTNER',
+        items: [
+          {
+            title: 'Partners',
+            path: paths.dashboard.partner,
+            icon: icon('ic_user'),
+            info: <Label color="warning">{counts?.totalPartnerCount}</Label>,
+          },
+          {
+            title: 'Partner Types',
+            path: paths.dashboard.partner_type,
+            icon: <GroupIcon />,
+            info: <Label color="warning">{counts?.totalPartnerTypesCount}</Label>,
+          },
+          {
+            title: 'Partner Income',
+            path: paths.dashboard.partner_commission,
+            icon: <ChecklistRtlIcon />,
+            info: <Label color="warning">{counts?.totalPartnerCommissionsCount}</Label>,
+          },
+          {
+            title: 'Earnings',
+            path: paths.dashboard.earnings,
+            icon: icon('ic_invoice'),
+            info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
+          },
+        ],
+      },
+      {
+        subheader: 'LMS',
+        items: [
+          {
+            title: 'Lab Models ',
+            path: paths.dashboard.labModel,
+            icon: <ModelTrainingIcon />,
+            info: <Label color="warning">{counts?.totalLabModelsCount}</Label>,
+          },
+          {
+            title: 'Schools',
+            path: paths.dashboard.school,
+            icon: <SchoolIcon />,
+            info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
+          },
+          {
+            title: 'Classes',
+            path: paths.dashboard.class,
+            icon: <ClassIcon />,
+            info: <Label color="warning">{counts?.totalClassCount || 0}</Label>,
+          },
+          {
+            title: 'School Users',
+            path: paths.dashboard.school_user,
+            icon: <PortraitIcon />,
+            info: <Label color="warning">{counts?.totalSchoolUserCount}</Label>,
+          },
+          // {
+          //   title: 'Support Material',
+          //   path: paths.dashboard.supportMaterial,
+          //   icon: icon('ic_booking'),
+          //   info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
+          // },
+          {
+            title: 'Course',
+            path: paths.dashboard.course,
+            icon: icon('ic_external'),
+            info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+          },
+          {
+            title: 'Exams',
+            path: paths.dashboard.exams,
+            icon: <NoteAltIcon />,
+            info: <Label color="warning">{counts?.totalExamCount}</Label>,
+          },
+          {
+            title: 'Student',
+            path: paths.dashboard.students,
+            icon: <Person3Icon />,
+            info: <Label color="warning">{counts?.totalStudentsCount}</Label>,
+          },
+          {
+            title: 'Student Certificates',
+            path: paths.dashboard.student_certificates,
+            icon: <RedeemIcon />,
+            info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
+          },
+          {
+            title: 'Student Exams',
+            path: paths.dashboard.student_exams,
+            icon: <NoteAltIcon />,
+            info: <Label color="warning">{counts?.totalExamCount}</Label>,
+          },
+          {
+            title: 'Resources',
+            path: paths.dashboard.resource,
+            info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
+            icon: icon('ic_kanban'),
+          },
+          {
+            title: 'Subscriptions',
+            path: paths.dashboard.subscription,
+            info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
+            icon: icon('ic_lock'),
+          },
+          {
+            title: 'OtherProducts',
+            path: paths.dashboard.other_product,
+            info: <Label color="warning">{counts?.totalOtherProductCount || 0}</Label>,
+            icon: icon('ic_job'),
+          },
+          {
+            title: 'Registratins',
+            path: paths.dashboard.registrations,
+            info: <Label color="warning">{counts?.totalRegistrationCount || 0}</Label>,
+            icon: icon('ic_folder'),
+          },
+        ],
+      },
 
-        },
-        {
-          title: 'Partner Income',
-          path: paths.dashboard.partner_commission,
-          icon: <ChecklistRtlIcon />,
-          info: <Label color="warning">{counts?.totalPartnerCommissionsCount}</Label>,
-        },
-        {
-          title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice'),
-          info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
-        },
-      ],
-    },
-    {
-      subheader: 'LMS',
-      items: [
-        {
-          title: 'Lab Models ', path: paths.dashboard.labModel, icon: <ModelTrainingIcon />,
-          info: <Label color="warning">{counts?.totalLabModelsCount}</Label>,
-        },
-        {
-          title: 'Schools', path: paths.dashboard.school, icon: <SchoolIcon />,
-          info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
-        },
-        {
-          title: 'Classes', path: paths.dashboard.class, icon: <ClassIcon />,
-          info: <Label color="warning">{counts?.totalClassCount || 0}</Label>,
-        },
-        {
-          title: 'School Users', path: paths.dashboard.school_user, icon: <PortraitIcon />,
-          info: <Label color="warning">{counts?.totalSchoolUserCount}</Label>,
-        },
-        // {
-        //   title: 'Support Material',
-        //   path: paths.dashboard.supportMaterial,
-        //   icon: icon('ic_booking'),
-        //   info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
-        // },
-        {
-          title: 'Course', path: paths.dashboard.course, icon: icon('ic_external'),
-          info: <Label color="warning">{counts?.totalCourseCount}</Label>,
-        },
-        {
-          title: 'Exams', path: paths.dashboard.exams, icon: <NoteAltIcon />,
-          info: <Label color="warning">{counts?.totalExamCount}</Label>,
-        },
-        {
-          title: 'Student', path: paths.dashboard.students, icon: <Person3Icon />,
-          info: <Label color="warning">{counts?.totalStudentsCount}</Label>,
-        },
-        {
-          title: 'Student Certificates',
-          path: paths.dashboard.student_certificates,
-          icon: <RedeemIcon />,
-          info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
-        },
-        {
-          title: 'Student Exams', path: paths.dashboard.student_exams, icon: <NoteAltIcon />,
-          info: <Label color="warning">{counts?.totalExamCount}</Label>,
-        },
-        {
-          title: 'Resources', path: paths.dashboard.resource,
-          info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
-          icon: icon('ic_kanban'),
-        },
-        {
-          title: 'Subscriptions', path: paths.dashboard.subscription,
-          info: <Label color="warning">{counts?.totalSubscriptionsCount || 0}</Label>,
-          icon: icon('ic_lock'),
-        },
-      ],
-    },
+      {
+        subheader: 'SETTINGS',
+        items: [
+          {
+            title: 'Countries',
+            path: paths.dashboard.country,
+            icon: <FlagIcon />,
+            info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+          },
+          {
+            title: 'Certificate Templates',
+            path: paths.dashboard.certificate_template,
+            icon: <RedeemIcon />,
+            info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
+          },
+          {
+            title: 'Settings',
+            path: paths.dashboard.settings,
+            icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
+          },
+        ],
+      },
+    ],
+    [counts]
+  );
 
-    {
-      subheader: 'SETTINGS',
-      items: [
-        {
-          title: 'Countries', path: paths.dashboard.country, icon: <FlagIcon />,
-          info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+  const partnerSideBarData = useMemo(
+    () => [
+      {
+        items: [
+          {
+            title: 'Dashboard',
+            path: `${paths.dashboard.root}/app`,
+            icon: <DashboardIcon />,
+          },
+          {
+            title: 'Earnings',
+            path: paths.dashboard.earnings,
+            icon: icon('ic_invoice'),
+            info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
+          },
+          {
+            title: 'Sales',
+            path: paths.dashboard.sale,
+            icon: icon('ic_order'),
+            info: <Label color="warning">{counts?.totalSalesCount}</Label>,
+          },
+          { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
+          {
+            title: 'Partnered Schools',
+            path: paths.dashboard.partnership_schools,
+            icon: icon('ic_banking'),
+            info: <Label color="warning">{counts?.totalSchoolCount}</Label>,
+          },
+        ],
+      },
+    ],
+    [counts]
+  );
 
-        },
-        {
-          title: 'Certificate Templates',
-          path: paths.dashboard.certificate_template,
-          icon: <RedeemIcon />,
-          info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
-        },
-        {
-          title: 'Settings',
-          path: paths.dashboard.settings,
-          icon: <Iconify icon="solar:settings-bold-duotone" width={24} />,
-        },
-      ],
-    },
-  ], [counts]);
+  const schoolSideBarData = useMemo(
+    () => [
+      {
+        // subheader: 'Dashboard',
+        items: [
+          { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
+          { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
+          { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
+          { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
+          { title: 'Resources', path: paths.dashboard.school_resource, icon: icon('ic_kanban') },
+        ],
+      },
 
-  const partnerSideBarData = useMemo(() => [
-    {
-      items: [
-        {
-          title: 'Dashboard',
-          path: `${paths.dashboard.root}/app`,
-          icon: <DashboardIcon />,
-        },
-        {
-          title: 'Earnings', path: paths.dashboard.earnings, icon: icon('ic_invoice'),
-          info: <Label color="warning">{counts?.totalEarningsCount}</Label>,
-
-        },
-        {
-          title: 'Sales', path: paths.dashboard.sale, icon: icon('ic_order'),
-          info: <Label color="warning">{counts?.totalSalesCount}</Label>,
-
-        },
-        { title: 'Sales Items', path: paths.dashboard.sale_items, icon: icon('ic_ecommerce') },
-        {
-          title: 'Partnered Schools',
-          path: paths.dashboard.partnership_schools,
-          icon: icon('ic_banking'),
-          info: <Label color="warning">{counts?.totalSchoolCount}</Label>
-
-        },
-      ],
-    },
-  ], [counts]);
-
-  const schoolSideBarData = useMemo(() => [
-    {
-      // subheader: 'Dashboard',
-      items: [
-        { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
-        { title: 'Profile', path: paths.dashboard.school_profile, icon: icon('ic_banking') },
-        { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
-        { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
-        {title: 'Resources', path: paths.dashboard.school_resource, icon: icon('ic_kanban'),},
-      ],
-    },
-
-    // {
-    //   subheader: 'LMS',
-    //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
-    // },
-  ], []);
-  // sidebar data block  
-
+      // {
+      //   subheader: 'LMS',
+      //   items: [{ title: 'Courses', path: paths.dashboard.course, icon: <FlightClassTwoToneIcon /> }],
+      // },
+    ],
+    []
+  );
+  // sidebar data block
 
   const data = useMemo(() => {
     const handleSideBarDataWithRole = () => {
@@ -278,7 +321,7 @@ export function useNavData() {
                   ],
                 },
               ];
-              case 'sub_head':
+            case 'sub_head':
               return [
                 ...partnerSideBarData,
                 {

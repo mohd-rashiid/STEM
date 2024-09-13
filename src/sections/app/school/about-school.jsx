@@ -32,10 +32,7 @@ export default function AboutSchool({ data, title }) {
                     {/* <Typography sx={{ fontWeight: '400', mr: 2 }}>
                     {item?.icon}
                   </Typography> */}
-                    <TextMaxLine
-                      sx={{ fontWeight: '400', fontSize: '14px' }}
-                      line={2}
-                    >
+                    <TextMaxLine sx={{ fontWeight: '400', fontSize: '14px' }} line={2}>
                       {item?.title}
                     </TextMaxLine>
                     {/* <Typography sx={{ color: '#212B36', fontWeight: '400', fontSize: '14px' }} >

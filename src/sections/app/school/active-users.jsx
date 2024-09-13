@@ -11,7 +11,7 @@ import { useSettingsContext } from 'src/components/settings';
 // ----------------------------------------------------------------------
 
 export default function PartnerCheckInWidgets({ chart, ...other }) {
-  const settings = useSettingsContext()
+  const settings = useSettingsContext();
   // const smUp = useResponsive('up', 'sm');
   const {
     // colors = [
@@ -25,16 +25,23 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
   return (
     <Stack sx={{ display: 'flex', flexDirection: 'row', gap: '1rem' }}>
       {series.map((item, index) => (
-        <Card {...other} key={item.label} sx={{ width: '100%', backgroundColor: settings.themeMode === 'light' ? item.background : "" }}>
+        <Card
+          {...other}
+          key={item.label}
+          sx={{
+            width: '100%',
+            backgroundColor: settings.themeMode === 'light' ? item.background : '',
+          }}
+        >
           <Stack
             direction={{ xs: 'column', sm: 'column' }}
-          // divider={
-          //   <Divider
-          //     orientation={smUp ? 'vertical' : 'horizontal'}
-          //     flexItem
-          //     sx={{ borderStyle: 'dashed' }}
-          //   />
-          // }
+            // divider={
+            //   <Divider
+            //     orientation={smUp ? 'vertical' : 'horizontal'}
+            //     flexItem
+            //     sx={{ borderStyle: 'dashed' }}
+            //   />
+            // }
           >
             <Stack
               spacing={3}

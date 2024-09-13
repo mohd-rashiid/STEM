@@ -101,7 +101,7 @@ export default function CreatePartnerTypeDialog({
       search: searchPartnerTypeText,
       dispatch,
       limit: sessionStorage.getItem(`rowsPerPage_partnerType`),
-      country: selectedCountry?.value
+      country: selectedCountry?.value,
     };
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, searchPartnerTypeText, selectedCountry?.value]);

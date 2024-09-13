@@ -287,7 +287,7 @@ export default function PartnerType() {
           />
           <Autocomplete
             id="country-select-demo"
-            sx={{ width: '30%', mb:4.5 }}
+            sx={{ width: '30%', mb: 4.5 }}
             options={optionCountry}
             autoHighlight
             size="small"

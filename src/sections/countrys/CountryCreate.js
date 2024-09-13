@@ -46,7 +46,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
     error: state.country.error,
   }));
-  const isUpdateData = !!isUpdate?._id
+  const isUpdateData = !!isUpdate?._id;
   const [flagImagePreview, setFlagImagePreview] = useState([]);
   console.log(flagImagePreview);
   const initial = {

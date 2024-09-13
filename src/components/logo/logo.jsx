@@ -24,7 +24,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
   const settings = useSettingsContext();
   const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
   const token = useGetToken();
-  const location = useLocation()
+  const location = useLocation();
 
   const logoLight = (
     <>
@@ -107,7 +107,11 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
-          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.home}
+          href={
+            token && location?.pathname !== '/on-boarding'
+              ? paths.dashboard.root
+              : paths.public.home
+          }
           sx={{ display: 'contents' }}
         >
           {logoDark}
@@ -115,7 +119,11 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
       ) : (
         <Link
           component={RouterLink}
-          href={(token && location?.pathname !== '/on-boarding') ? paths.dashboard.root : paths.public.home}
+          href={
+            token && location?.pathname !== '/on-boarding'
+              ? paths.dashboard.root
+              : paths.public.home
+          }
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}

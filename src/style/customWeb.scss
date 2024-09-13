@@ -1,21 +1,25 @@
 @font-face {
   font-family: 'Mail Sans Roman';
-  src: url('./font/MailSansRoman-Regular.woff') format('woff'),
+  src:
+    url('./font/MailSansRoman-Regular.woff') format('woff'),
     url('./font/MailSansRoman-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: 'MailSansRomanMedium';
-  src: url('./font/MailSansRoman-Medium.woff') format('woff'),
+  src:
+    url('./font/MailSansRoman-Medium.woff') format('woff'),
     url('./font/MailSansRoman-Medium.woff2') format('woff2');
 }
 @font-face {
   font-family: 'MailSansRomanBold';
-  src: url('./font/MailSansRoman-Bold.woff') format('woff'),
+  src:
+    url('./font/MailSansRoman-Bold.woff') format('woff'),
     url('./font/MailSansRoman-Bold.woff2') format('woff2');
 }
 @font-face {
   font-family: 'MailSansRomanDemiBold';
-  src: url('./font/MailSansRoman-DemiBold.woff') format('woff'),
+  src:
+    url('./font/MailSansRoman-DemiBold.woff') format('woff'),
     url('./font/MailSansRoman-DemiBold.woff2') format('woff2');
 }
 // @font-face {
@@ -330,7 +334,9 @@ button {
   padding: 0;
   margin: 0;
   top: 112px;
-  transition: transform 0.4s ease, opacity 0.4s ease;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
 }
 
 .carousel-item {
@@ -1018,7 +1024,7 @@ button {
   font-family: 'Mail Sans Roman';
   font-size: 16px !important;
   font-style: normal;
-  font-weight: 700 !important; 
+  font-weight: 700 !important;
   line-height: normal !important;
   text-transform: capitalize;
   padding: 30px 0px 30px 0px;
@@ -1359,7 +1365,7 @@ button {
   .css-1sn1f0l {
     padding: 25px;
   }
-  .css-mhc70k-MuiGrid-root>.MuiGrid-item {
+  .css-mhc70k-MuiGrid-root > .MuiGrid-item {
     padding-top: 0px !important;
   }
 }
@@ -1443,7 +1449,7 @@ button {
 .header-div-content-mobile {
   color: #fff;
   font-family: 'DM Sans';
-  font-size: 12px !important; 
+  font-size: 12px !important;
   font-style: normal;
   font-weight: 400 !important;
   text-transform: capitalize;
@@ -2297,7 +2303,10 @@ button {
 .css-13vkswh-MuiInputBase-root-MuiInput-root-MuiSelect-root::after {
   border: none;
 }
-.css-13vkswh-MuiInputBase-root-MuiInput-root-MuiSelect-root:hover:not(.Mui-disabled, .Mui-error):before {
+.css-13vkswh-MuiInputBase-root-MuiInput-root-MuiSelect-root:hover:not(
+    .Mui-disabled,
+    .Mui-error
+  ):before {
   border: transparent;
 }
 
@@ -2707,7 +2716,7 @@ button {
   width: auto !important;
   @media (max-width: 1024px) {
     height: 35px !important;
-    padding: 5px !important; 
+    padding: 5px !important;
     font-size: 10px !important;
   }
 }
@@ -2727,7 +2736,7 @@ button {
   color: white !important;
   @media (max-width: 1024px) {
     height: 35px !important;
-    padding: 5px !important; 
+    padding: 5px !important;
     font-size: 10px !important;
     margin-left: 0px !important;
   }
@@ -2830,7 +2839,6 @@ button {
     align-items: center !important;
     justify-content: center !important;
     margin-left: 8px !important;
-  
   }
 }
 .course-box-title {
@@ -2912,7 +2920,7 @@ button {
 .stem-facilitator-advancer-duration-mobile {
   color: #e1e1e1;
   font-family: 'Mail Sans Roman';
-  font-size: 14px !important;  
+  font-size: 14px !important;
   font-style: normal;
   font-weight: 400 !important;
   line-height: normal !important;
@@ -3284,7 +3292,7 @@ button {
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
-  line-height: 23px; 
+  line-height: 23px;
   @media (max-width: 1024px) {
     color: #d9cbcb;
     font-family: 'DM Sans';
@@ -3525,10 +3533,10 @@ button {
 .enquiry-form-input-border:focus-visible {
   outline: none;
 }
-.enquiry-form-input-border{
-.css-zyfrhy-MuiInputBase-input-MuiOutlinedInput-input{
-  color: white;
-}
+.enquiry-form-input-border {
+  .css-zyfrhy-MuiInputBase-input-MuiOutlinedInput-input {
+    color: white;
+  }
 }
 .enquiry-form-input {
   height: 54px;
@@ -3555,7 +3563,8 @@ button {
   width: 100%;
   // color: rgb(255, 255, 255) !important;
   // color: rgb(233, 229, 229) !important;
-  .css-913t18-MuiInputBase-root-MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline:focus-visible {
+  .css-913t18-MuiInputBase-root-MuiOutlinedInput-root:hover
+    .MuiOutlinedInput-notchedOutline:focus-visible {
     border: none !important;
     outline: none;
     color: white !important;
@@ -3576,16 +3585,16 @@ button {
     color: white !important;
   }
 }
-.enquiry-form-input-comment{
-.css-1ekksie-MuiInputBase-root-MuiOutlinedInput-root{
-  color: white;
-}
-.css-ihz2vm-MuiInputBase-root-MuiOutlinedInput-root {
-  color: white !important;
-}
-.css-7a6lzp {
-  color: white !important;
-}
+.enquiry-form-input-comment {
+  .css-1ekksie-MuiInputBase-root-MuiOutlinedInput-root {
+    color: white;
+  }
+  .css-ihz2vm-MuiInputBase-root-MuiOutlinedInput-root {
+    color: white !important;
+  }
+  .css-7a6lzp {
+    color: white !important;
+  }
 }
 
 .enquiry-form-input-comment-2 {
@@ -3651,18 +3660,18 @@ button {
   font-weight: 600;
   line-height: 30px;
 }
-.btn-group{
-.css-z6d77x-MuiToggleButtonGroup-root {
-  background-color: unset !important;
-  border: none !important;
-}
-.css-3szpgp{
-  background-color: unset !important;
-  border: none !important;
-}
+.btn-group {
+  .css-z6d77x-MuiToggleButtonGroup-root {
+    background-color: unset !important;
+    border: none !important;
+  }
+  .css-3szpgp {
+    background-color: unset !important;
+    border: none !important;
+  }
 }
 .footer-item {
-  .css-1okii5-MuiTypography-root{
+  .css-1okii5-MuiTypography-root {
     font-weight: 300 !important;
   }
 }

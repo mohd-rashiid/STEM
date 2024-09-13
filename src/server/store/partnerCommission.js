@@ -39,7 +39,7 @@ export const partnerCommissionSlice = createSlice({
         // partnerCommissions: Array.isArray(oldPartnerCommission)
         //   ? [action.payload, ...oldPartnerCommission]
         //   : [action.payload],
-        partnerCommissions: action.payload
+        partnerCommissions: action.payload,
       };
       state.loading = false;
       state.partnerCommissionDetails = action.payload;

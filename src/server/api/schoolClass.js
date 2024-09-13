@@ -10,9 +10,7 @@ export const createSchoolClass = createAsyncThunk(
       const URL = `/school-class/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        dispatch(
-          activeSnack({ type: 'success', message: 'School Class created successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'School Class created successfully' }));
         const credentials = {
           page: 1,
           search: '',
@@ -39,7 +37,9 @@ export const getAllSchoolClass = createAsyncThunk(
         limit || 10
       }&school=${school || ''}`;
 
-      const URL_NO_LIMIT = `/school-class/admin/all?page=${page || 1}&search=${search || ''}&school=${school || ''}&data=full`;
+      const URL_NO_LIMIT = `/school-class/admin/all?page=${page || 1}&search=${
+        search || ''
+      }&school=${school || ''}&data=full`;
 
       const response = await get(limit ? URL : URL_NO_LIMIT);
       if (response) {
@@ -100,9 +100,7 @@ export const deleteSchoolClass = createAsyncThunk(
     try {
       const response = await del(`/school-class/admin/${schoolClassId}/`);
       if (response) {
-        dispatch(
-          activeSnack({ type: 'success', message: 'School-class deleted Successfully' })
-        );
+        dispatch(activeSnack({ type: 'success', message: 'School-class deleted Successfully' }));
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

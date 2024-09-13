@@ -60,9 +60,7 @@ export default function AuthClassicLayout({ children, image, title, role }) {
       }}
     >
       <Typography variant="h3" sx={{ maxWidth: 480, textAlign: 'center' }}>
-        Academy By STEM-Xpert
-        Complete Solution For STEM education, Coding, Robotics, AI, IoT
-        & more
+        Academy By STEM-Xpert Complete Solution For STEM education, Coding, Robotics, AI, IoT & more
       </Typography>
 
       <Box

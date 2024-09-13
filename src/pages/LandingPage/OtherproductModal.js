@@ -1,0 +1,114 @@
+import PropTypes from 'prop-types';
+
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import {
+  Dialog,
+  Button,
+  CardMedia,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
+
+const image = '/assets/otherproduct/modalimage.png';
+
+OtherproductModal.propTypes = {
+  open: PropTypes.bool.isRequired,
+  setOpen: PropTypes.func.isRequired,
+};
+
+export default function OtherproductModal({ open, setOpen }) {
+  console.log('Modal component rendered');
+
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  return (
+    <div>
+      <Dialog
+        fullScreen={fullScreen}
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="responsive-dialog-title"
+        PaperProps={{
+          sx: {
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            minHeight: '40vh',
+            maxWidth: '700px',
+            width: '100%',
+            padding: '20px',
+          },
+        }}
+      >
+        <DialogTitle
+          id="responsive-dialog-title"
+          sx={{
+            textAlign: 'center',
+            fontSize: '1.5rem',
+            fontWeight: 'bold',
+          }}
+        >
+          You’ve successfully registered. Thank you!
+        </DialogTitle>
+
+        <DialogContent
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minWidth: '100%',
+            padding: '0 20px',
+          }}
+        >
+          <CardMedia
+            component="img"
+            src={image}
+            alt="modal image"
+            style={{
+              width: '50vw',
+              maxWidth: '140px',
+              height: 'auto',
+              marginBottom: '20px',
+            }}
+          />
+        </DialogContent>
+
+        <DialogActions
+          sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            width: '100%',
+
+            paddingBottom: '20px',
+          }}
+        >
+          <Button
+            onClick={handleClose}
+            variant="contained"
+            fullWidth
+            sx={{
+              backgroundColor: '#F49935',
+              color: '#fff',
+              maxWidth: '500px',
+              margin: '0 20px',
+              padding: '10px',
+              '&:hover': {
+                backgroundColor: '#E64A19',
+              },
+            }}
+          >
+            Go Back
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </div>
+  );
+}

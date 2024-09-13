@@ -84,8 +84,10 @@ export default function SubscriptionTableRow({
           <TableCell align="center">{discount}</TableCell>
           <TableCell align="center">{total_amount}</TableCell>
           <TableCell align="start">
-            <Label variant='soft' color={payment_status === 'paid' ? 'success' : 'error'}>{payment_status}</Label>
-            </TableCell>
+            <Label variant="soft" color={payment_status === 'paid' ? 'success' : 'error'}>
+              {payment_status}
+            </Label>
+          </TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
@@ -126,7 +128,7 @@ export default function SubscriptionTableRow({
         <MenuItem
           onClick={() => {
             // confirm.onTrue();
-            onDeleteRow()
+            onDeleteRow();
             popover.onClose();
           }}
           sx={{ color: 'error.main' }}

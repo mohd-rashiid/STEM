@@ -55,7 +55,7 @@
 }
 .my-pdf-reader {
   iframe.ndfHFb-c4YZDc-i5oIFb.ndfHFb-c4YZDc-e1YmVc .ndfHFb-c4YZDc-Wrql6b {
-      display: none !important;
+    display: none !important;
   }
   // .my-pdf-reader-iframe {
   //   .ndfHFb-c4YZDc-i5oIFb.ndfHFb-c4YZDc-e1YmVc .ndfHFb-c4YZDc-Wrql6b {
@@ -455,7 +455,7 @@ input {
 .autoFill-field {
   .css-qt7vre-MuiInputBase-input-MuiOutlinedInput-input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 100px white inset !important;
-    -webkit-text-fill-color : #434242 !important
+    -webkit-text-fill-color: #434242 !important;
   }
 }
 .bg-color-remove {
@@ -463,7 +463,24 @@ input {
     background-color: unset !important;
   }
 }
+// .slick-dots li.slick-active button:before {
+//   color: orange !important;
+// }
 // .btn-expand:hover{
 //   background-color: white;
 //   color: currentColor;
 // }
+.custom-dots {
+  .css-1tgcws3 {
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .css-17i8vvn {
+    width: 10px !important;
+    height: 10px !important;
+  }
+}
+.slick-dots li {
+  width: 10px;
+  height: 10px;
+}

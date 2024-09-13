@@ -28,7 +28,6 @@ export default function RHFTextField({ name, helperText, multiline, rows, label,
               field.onChange(event.target.value);
             }
           }}
-
           error={!!error}
           helperText={error ? error?.message : helperText}
           {...other}
@@ -43,6 +42,6 @@ RHFTextField.propTypes = {
   name: PropTypes.string,
   type: PropTypes.string,
   label: PropTypes.string,
-  multiline: PropTypes.bool,  // Add prop types for multiline and rows
+  multiline: PropTypes.bool, // Add prop types for multiline and rows
   rows: PropTypes.number,
 };

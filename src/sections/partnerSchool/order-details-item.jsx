@@ -69,11 +69,11 @@ export default function OrderDetailsItems({
     <Card sx={{ marginTop: '1rem' }}>
       <CardHeader
         title="Partnered School Details"
-      // action={
-      //   <IconButton>
-      //     <Iconify icon="solar:pen-bold" />
-      //   </IconButton>
-      // }
+        // action={
+        //   <IconButton>
+        //     <Iconify icon="solar:pen-bold" />
+        //   </IconButton>
+        // }
       />
 
       <Stack

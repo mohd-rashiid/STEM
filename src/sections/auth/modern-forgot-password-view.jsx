@@ -73,6 +73,27 @@ export default function ModernForgotPasswordView() {
     dispatch(forgotPassword(credentials));
   });
 
+  const handleLink = () => {
+    let hrefPath;
+
+    switch (Role) {
+      case 'Partner':
+        hrefPath = paths.public.partner_login;
+        break;
+      case 'School':
+        hrefPath = paths.public.school_login;
+        break;
+      case 'Student':
+        hrefPath = paths.public.academy_login;
+        break;
+      default:
+        hrefPath = paths.public.admin_login;
+        break;
+    }
+
+    return hrefPath;
+  };
+
   const renderForm = (
     <Stack spacing={3} alignItems="center">
       <RHFTextField name="email" label="Email address" />
@@ -92,7 +113,7 @@ export default function ModernForgotPasswordView() {
       <Link
         component={RouterLink}
         // eslint-disable-next-line no-nested-ternary
-        href={Role === 'Partner' ? paths.public.partner_login : Role === 'School' ? paths.public.school_login : Role === 'Student' ? paths.public.academy_login : paths.public.admin_login}
+        href={handleLink()}
         color="inherit"
         variant="subtitle2"
         sx={{

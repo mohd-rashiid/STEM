@@ -102,7 +102,11 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
         >
           {/* {sideBar ? 'Logo Large' : 'Logo Sm'} */}
 
-          <img src="/assets/logo-black.png" alt="logo" className={`navbarlogo ${isMobile ? 'logo-sm' : 'logo'}`} />
+          <img
+            src="/assets/logo-black.png"
+            alt="logo"
+            className={`navbarlogo ${isMobile ? 'logo-sm' : 'logo'}`}
+          />
         </Box>
       </Link>
       {/* <Box>

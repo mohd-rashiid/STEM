@@ -1,5 +1,7 @@
 // ----------------------------------------------------------------------
 
+// import registrations from "src/server/store/registrations";
+
 const ROOTS = {
   AUTH: '/auth',
   DASHBOARD: '/dashboard',
@@ -15,13 +17,14 @@ export const paths = {
     partner_login: '/partner-login',
     school_login: '/school-login',
     academy_login: '/academy-login',
-    partner_regstration:'/partner/registration',
-    school_regstration:'/school-registration',
-    academy_regstration:'/academy-registration',
+    partner_regstration: '/partner/registration',
+    school_regstration: '/school-registration',
+    academy_regstration: '/academy-registration',
     home: '/home',
     resource: `${ROOTS.LMS}/resource`,
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
+    other_product_view: (title) => `/products/${title}`,
   },
   // AUTH
   auth: {
@@ -57,6 +60,13 @@ export const paths = {
     profile: `${ROOTS.DASHBOARD}/profile`,
 
     country: `${ROOTS.DASHBOARD}/country`,
+    other_product: `${ROOTS.DASHBOARD}/other-products`,
+    registrations: `${ROOTS.DASHBOARD}/registrations`,
+    registration_view:(id) => `${ROOTS.DASHBOARD}/registration/${id}`,
+
+    create_otherproduct: `${ROOTS.DASHBOARD}/create-otherproduct`,
+    update_otherproduct: (id) => `${ROOTS.DASHBOARD}/update-otherproduct/${id}`,
+
     certificate: `${ROOTS.DASHBOARD}/certificate`,
     settings: `${ROOTS.DASHBOARD}/settings`,
 
@@ -100,7 +110,7 @@ export const paths = {
 
     students: `${ROOTS.DASHBOARD}/students`,
     student_view: (id) => `${ROOTS.DASHBOARD}/student/${id}`,
-    student_exams:`${ROOTS.DASHBOARD}/student-exams`,
+    student_exams: `${ROOTS.DASHBOARD}/student-exams`,
 
     certificates: `${ROOTS.DASHBOARD}/certificates`,
     certificate_template: `${ROOTS.DASHBOARD}/certificate-template`,

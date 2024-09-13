@@ -11,7 +11,7 @@ import { bgGradient } from 'src/theme/css';
 // ----------------------------------------------------------------------
 
 export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
-  const theme = useTheme()
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -64,13 +64,13 @@ export default function ProfileCover({ name, avatarUrl, role, coverUrl }) {
           //   </Box>
           // }
           primaryTypographyProps={{
-            textTransform:'capitalize',
+            textTransform: 'capitalize',
             typography: 'h4',
             backgroundColor: alpha(theme.palette.info.darker, 0.8),
-            color:'white',
-            px:2,
-            py:0.2,
-            borderRadius:'10px'
+            color: 'white',
+            px: 2,
+            py: 0.2,
+            borderRadius: '10px',
           }}
           // secondaryTypographyProps={{
           //   mt: 0.5,

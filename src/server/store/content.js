@@ -132,7 +132,7 @@ export const contentSlice = createSlice({
       state.contents = modifiedContentList;
       state.error = {};
     },
-    
+
     [deleteContent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;

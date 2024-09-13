@@ -13,7 +13,7 @@ export const commonSlice = createSlice({
         horizontal: 'center',
       },
       message: '',
-      duration: 3000
+      duration: 3000,
     },
     sideBar: true,
   },

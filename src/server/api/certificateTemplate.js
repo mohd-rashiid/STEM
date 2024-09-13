@@ -10,8 +10,8 @@ export const createCertificateTemplate = createAsyncThunk(
       const URL = `/certificate-template/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        if(handleClose){
-          handleClose()
+        if (handleClose) {
+          handleClose();
         }
         dispatch(activeSnack({ type: 'success', message: 'Template Created successfully!!' }));
         return response;
@@ -90,7 +90,7 @@ export const deleteCertificateTemplate = createAsyncThunk(
     try {
       const response = await del(`/certificate-template/admin/${templateId}/`);
       if (response) {
-        if (handleCloseDeleteDialog){
+        if (handleCloseDeleteDialog) {
           handleCloseDeleteDialog();
         }
         dispatch(activeSnack({ type: 'success', message: 'Template deleted Successfully' }));

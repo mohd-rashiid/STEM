@@ -51,20 +51,17 @@ export default function AuthClassicLayoutFull({ children, image, role }) {
       justifyContent="center"
       sx={{
         ...bgGradient({
-          color: alpha(
-            theme.palette.background.default,
-            0
-          ),
+          color: alpha(theme.palette.background.default, 0),
           imgUrl: '/assets/images/lms/academy_bg.png',
         }),
       }}
     >
-      <Typography variant="h3" sx={{ textAlign: 'start', color: colors.white, }}>
-        Academy By <span style={{ color: colors.stem_orange }}>STEM-Xpert</span>&nbsp;<br />
-        Complete Solution For STEM education,<br /> Coding, Robotics, AI, IoT
-        & more
+      <Typography variant="h3" sx={{ textAlign: 'start', color: colors.white }}>
+        Academy By <span style={{ color: colors.stem_orange }}>STEM-Xpert</span>&nbsp;
+        <br />
+        Complete Solution For STEM education,
+        <br /> Coding, Robotics, AI, IoT & more
       </Typography>
-
     </Stack>
   );
 

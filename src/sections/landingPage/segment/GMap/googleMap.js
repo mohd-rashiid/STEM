@@ -51,7 +51,8 @@ export default function MyGoogleMap({ MAP_PUBLIC_KEY, markers, setMarkers }) {
   };
 
   if (loadError) return 'Error loading map';
-  if (!isLoaded) return <div className="d-flex align-items-center justify-center">map is loading</div>;
+  if (!isLoaded)
+    return <div className="d-flex align-items-center justify-center">map is loading</div>;
 
   const handleMapMarker = (e) => {
     // e.preventDefault();

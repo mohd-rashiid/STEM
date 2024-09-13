@@ -12,7 +12,7 @@ export const getAllState = createAsyncThunk(
           search && search
         }&limit=${limit && limit}`
       );
-      console.log(response);
+      console.log('state response', response);
       if (response) {
         return response;
       }

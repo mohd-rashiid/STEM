@@ -190,7 +190,7 @@ export default function CourseListView({ minimal, partnerId }) {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -219,7 +219,7 @@ export default function CourseListView({ minimal, partnerId }) {
     <>
       {/* <Container maxWidth={settings.themeStretch ? false : 'lg'}> */}
       <Container maxWidth="xl">
-        <MetaHelmet title='School Course' />
+        <MetaHelmet title="School Course" />
         {!minimal && (
           <CustomBreadcrumbs
             heading="My Course"
@@ -280,7 +280,7 @@ export default function CourseListView({ minimal, partnerId }) {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
-          // add other filters dropdown
+            // add other filters dropdown
           />
 
           {/* <CourseTableFiltersResult
@@ -340,47 +340,47 @@ export default function CourseListView({ minimal, partnerId }) {
               }
             />
             <Scrollbar>
-            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
-              <TableHeadCustom
-                order={table.order}
-                orderBy={table.orderBy}
-                headLabel={TABLE_HEAD}
-                rowCount={tableData?.length}
-                numSelected={table.selected?.length}
-                onSort={table.onSort}
-              // onSelectAllRows={(checked) =>
-              //   table.onSelectAllRows(
-              //     checked,
-              //     tableData.map((row) => row.id)
-              //   )
-              // }
-              />
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={tableData?.length}
+                  numSelected={table.selected?.length}
+                  onSort={table.onSort}
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
+                />
 
-              <TableBody>
-                {(tableData || []).map((row) => (
-                  <CourseTableRow
-                    key={row.id}
-                    row={row}
-                    page={table.page + 1}
-                    rowsPerPage={table.rowsPerPage || 5}
-                    selected={table?.selected?.includes(row.id)}
-                    onSelectRow={() => table.onSelectRow(row.id)}
-                    onViewRow={() => handleViewRow(row.id)}
-                    onEditRow={() => handleEditRow(row.id)}
-                    onDeleteRow={() => handleDeleteRow(row.id)}
-                    loading={loading}
-                    colSpan={TABLE_HEAD?.length}
-                    sort={sortValue}
-                  />
-                ))}
-              </TableBody>
-              {/* <TableEmptyRows
+                <TableBody>
+                  {(tableData || []).map((row) => (
+                    <CourseTableRow
+                      key={row.id}
+                      row={row}
+                      page={table.page + 1}
+                      rowsPerPage={table.rowsPerPage || 5}
+                      selected={table?.selected?.includes(row.id)}
+                      onSelectRow={() => table.onSelectRow(row.id)}
+                      onViewRow={() => handleViewRow(row.id)}
+                      onEditRow={() => handleEditRow(row.id)}
+                      onDeleteRow={() => handleDeleteRow(row.id)}
+                      loading={loading}
+                      colSpan={TABLE_HEAD?.length}
+                      sort={sortValue}
+                    />
+                  ))}
+                </TableBody>
+                {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 /> */}
 
-              <TableNoData notFound={notFound} />
-            </Table>
+                <TableNoData notFound={notFound} />
+              </Table>
             </Scrollbar>
           </TableContainer>
 

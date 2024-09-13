@@ -51,15 +51,15 @@ export default function CertificateTemplateTableRow({
   // const navigate = useNavigate();
   console.log(role);
 
-  const handleCloseDeleteDialog = () =>{
+  const handleCloseDeleteDialog = () => {
     confirm.onFalse();
-  }
+  };
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       templateId: id,
       dispatch,
-      handleCloseDeleteDialog
+      handleCloseDeleteDialog,
     };
     dispatch(deleteCertificateTemplate(credentials));
   };
@@ -114,10 +114,10 @@ export default function CertificateTemplateTableRow({
           <TableCell>{remarks}</TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
-          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
-        </TableCell>
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
+          </TableCell>
         </TableRow>
       )}
 

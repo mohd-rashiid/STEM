@@ -39,13 +39,13 @@ export default function PartnerCheckInWidgets({ chart, ...other }) {
         >
           <Stack
             direction={{ xs: 'column', sm: 'column' }}
-          // divider={
-          //   <Divider
-          //     orientation={smUp ? 'vertical' : 'horizontal'}
-          //     flexItem
-          //     sx={{ borderStyle: 'dashed' }}
-          //   />
-          // }
+            // divider={
+            //   <Divider
+            //     orientation={smUp ? 'vertical' : 'horizontal'}
+            //     flexItem
+            //     sx={{ borderStyle: 'dashed' }}
+            //   />
+            // }
           >
             <Stack
               spacing={3}

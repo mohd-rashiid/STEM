@@ -110,6 +110,12 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
+const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
+const OtherpProductsdashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
+const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherproduct'));
+
+const Registrations = lazy(()=> import('src/pages/Admin/registrations/Registrations'))
+const RegistrationView = lazy(()=> import('src/pages/Admin/registrations/Registration-View'))
 
 // LMS
 const lmsRoutes = [
@@ -212,6 +218,10 @@ const publicRoutes = [
             element: <HomePage />,
           },
           {
+            path: 'products/:title',
+            element: <Otherproduct />,
+          },
+          {
             path: 'robotics-ai-course',
             element: <CoursePage />,
           },
@@ -274,11 +284,7 @@ const publicRoutes = [
   {
     path: 'admin-login',
     element: (
-      <AuthLayout
-        image={LoginAdmin}
-        title="Authenticate as an administrator"
-        userRole="admin"
-      >
+      <AuthLayout image={LoginAdmin} title="Authenticate as an administrator" userRole="admin">
         <LoginAdminPage role={AuthRoles.admin} />
       </AuthLayout>
     ),
@@ -286,11 +292,7 @@ const publicRoutes = [
   {
     path: 'partner-login',
     element: (
-      <AuthLayout
-        image={LoginPartner}
-        title="Authenticate as an partner"
-        userRole="partner"
-      >
+      <AuthLayout image={LoginPartner} title="Authenticate as an partner" userRole="partner">
         <LoginAdminPage role={AuthRoles.partner} />
       </AuthLayout>
     ),
@@ -298,11 +300,7 @@ const publicRoutes = [
   {
     path: 'school-login',
     element: (
-      <AuthLayout
-        image={LoginSchool}
-        title="Authenticate as an school admin"
-        userRole="school"
-      >
+      <AuthLayout image={LoginSchool} title="Authenticate as an school admin" userRole="school">
         <LoginAdminPage role={AuthRoles.school} />
       </AuthLayout>
     ),
@@ -537,6 +535,25 @@ const adminRoutes = [
   {
     path: 'country',
     element: <CountryPage />,
+  },
+  {
+    path: 'other-products',
+    element: <OtherpProductsdashboard />,
+  },
+ 
+  {
+    path: 'create-otherproduct',
+    element: <CreateOtherproduct />,
+  },
+  {
+    path: 'update-otherproduct/:id',
+    element: <CreateOtherproduct />,
+    path: 'registrations',
+    element: <Registrations/>,
+  },
+  {
+    path: 'registration/:id',
+    element: <RegistrationView/>,
   },
   {
     path: 'settings',

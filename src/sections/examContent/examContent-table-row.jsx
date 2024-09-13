@@ -106,7 +106,14 @@ export default function ExamContentTableRow({
           <TableCell>{answer}</TableCell>
           <TableCell>
             {multi_options?.map((option, key) => (
-              <Chip key={key} sx={{ mr: 1, mb: 1 }} size='small' label={option} variant="outlined" color="info" />
+              <Chip
+                key={key}
+                sx={{ mr: 1, mb: 1 }}
+                size="small"
+                label={option}
+                variant="outlined"
+                color="info"
+              />
             ))}
           </TableCell>
           <TableCell align="right" sx={{ px: 1 }}>

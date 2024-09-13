@@ -102,12 +102,16 @@ export default function BankingWidgetSummary({
       <Stack sx={{ p: 3 }} direction="row" justifyContent="space-between">
         <Typography variant="subtitle2">
           {title[0]}
-          <Typography variant="h3" textAlign="center">{other?.directIncome}</Typography>
+          <Typography variant="h3" textAlign="center">
+            {other?.directIncome}
+          </Typography>
         </Typography>
 
         <Typography variant="subtitle2">
           {title[1]}
-          <Typography variant="h3" textAlign="center">{other?.hierarchyIncome}</Typography>
+          <Typography variant="h3" textAlign="center">
+            {other?.hierarchyIncome}
+          </Typography>
         </Typography>
 
         {/* <Stack

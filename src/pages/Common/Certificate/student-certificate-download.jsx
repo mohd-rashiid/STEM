@@ -1,12 +1,12 @@
-import React from 'react'
+import React from 'react';
 import PropTypes from 'prop-types';
 import { useTheme } from '@emotion/react';
 
-import { Box, alpha, Typography } from '@mui/material'
+import { Box, alpha, Typography } from '@mui/material';
 
 import { bgGradient } from 'src/theme/css';
 
-function StudentCertificate({certificateRef, id, backgroundImage}) {
+function StudentCertificate({ certificateRef, id, backgroundImage }) {
   const theme = useTheme();
 
   // const handleDownloadImage = () => {
@@ -38,39 +38,49 @@ function StudentCertificate({certificateRef, id, backgroundImage}) {
 
   return (
     <Box
-    id={id}
-    ref={certificateRef}
-    sx={{
-      ...bgGradient({
-        color: alpha(theme.palette.grey[900], 0),
-        imgUrl: backgroundImage,
-      }),
-      // height: '100vh',
-      // py: { xs: 10, md: 0 },
-      // overflow: 'hidden',
-      backgroundSize: 'contain',
-      // position: 'relative',
-      px:30,
-      py:8
-    }}
-  >
-    <Typography pl={32} pt={0.7} fontSize={22}>12345</Typography>
-    <Typography pt={45} fontSize={50} display='flex' justifyContent='center' color='#030303'>MUHAMMED SHIBILI M</Typography>
-    <Typography pt={5} fontSize={30} display='flex' justifyContent='center' color='#030303'>in recognition of his/her participation in the</Typography>
-    <Typography  fontSize={30} display='flex' justifyContent='center' color='#030303'>STEM Aptitude Test SAT0.1</Typography>
-    <Typography pl={20} pt={23.9} fontSize={22}>23/02/2024</Typography>
+      id={id}
+      ref={certificateRef}
+      sx={{
+        ...bgGradient({
+          color: alpha(theme.palette.grey[900], 0),
+          imgUrl: backgroundImage,
+        }),
+        // height: '100vh',
+        // py: { xs: 10, md: 0 },
+        // overflow: 'hidden',
+        backgroundSize: 'contain',
+        // position: 'relative',
+        px: 30,
+        py: 8,
+      }}
+    >
+      <Typography pl={32} pt={0.7} fontSize={22}>
+        12345
+      </Typography>
+      <Typography pt={45} fontSize={50} display="flex" justifyContent="center" color="#030303">
+        MUHAMMED SHIBILI M
+      </Typography>
+      <Typography pt={5} fontSize={30} display="flex" justifyContent="center" color="#030303">
+        in recognition of his/her participation in the
+      </Typography>
+      <Typography fontSize={30} display="flex" justifyContent="center" color="#030303">
+        STEM Aptitude Test SAT0.1
+      </Typography>
+      <Typography pl={20} pt={23.9} fontSize={22}>
+        23/02/2024
+      </Typography>
     </Box>
-  )
+  );
   //   <Stack direction='row' justifyContent='center'>
   //   <CardMedia component='img' src={logoWhitePng} sx={{width:'250px'}}/>
   //   </Stack>
   //
 }
 
-export default StudentCertificate
+export default StudentCertificate;
 
 StudentCertificate.propTypes = {
   certificateRef: PropTypes.any,
   id: PropTypes.any,
-  backgroundImage:PropTypes.any
+  backgroundImage: PropTypes.any,
 };

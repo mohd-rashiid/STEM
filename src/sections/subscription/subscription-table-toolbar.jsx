@@ -172,8 +172,8 @@ export default function SubscriptionTableToolbar({
   ];
   return (
     <>
-     <Stack spacing={2} m={2} direction="row">
-     {isSearchAvailable && (
+      <Stack spacing={2} m={2} direction="row">
+        {isSearchAvailable && (
           <TextField
             fullWidth
             className="small-select"
@@ -190,7 +190,7 @@ export default function SubscriptionTableToolbar({
             }}
           />
         )}
-     <Autocomplete
+        <Autocomplete
           id="partnerType-select-demo"
           sx={{ width: 300 }}
           options={optionSchool}
@@ -241,9 +241,9 @@ export default function SubscriptionTableToolbar({
             />
           )}
         />
-     </Stack>
+      </Stack>
       <Stack spacing={2} m={2} direction="row" justifyContent="space-between">
-      <Tabs
+        <Tabs
           value={paymentStatus}
           onChange={(e, newValue) => {
             setPaymentStatus(newValue);
