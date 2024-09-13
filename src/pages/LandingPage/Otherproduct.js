@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { styled } from '@mui/material/styles';
 import { Box, Stack, CardMedia, Typography } from '@mui/material';
 
-import { getallotherproductpublic } from 'src/server/api/otherproduct';
+import { getallotherproductpublic } from 'src/server/api/otherProduct';
 
 import TextMaxLine from 'src/components/text-max-line';
 
@@ -40,7 +40,7 @@ const CustomDot = styled('li')(({ active }) => ({
   },
 }));
 
-export default function Otherproduct() {
+export default function OtherProduct() {
   const dispatch = useDispatch();
   const params = useParams();
 
@@ -213,11 +213,12 @@ export default function Otherproduct() {
       )} */}
 
       {/* Form Component */}
-      {productData.form_data_fields && (
+      {productData?.form_data_fields && (
         <OtherProductForm
-          formFieldss={productData.form_data_fields}
+          formFields={productData?.form_data_fields}
           offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
-          produtid={productData._id}
+          productId={productData?._id}
+          isPaymentRequired={productData?.is_payment_required}
         />
       )}
     </>

@@ -11,14 +11,13 @@ export default function RegistrationTableToolbar({
   setOtherProducts,
   otherProductvalue,
 }) {
-
   return (
     <Stack
       direction="row"
       sx={{
         p: 2.5,
-        justifyContent: 'space-between',  
-        alignItems: 'center',             
+        justifyContent: 'space-between',
+        alignItems: 'center',
         width: '100%',
         flexWrap: 'nowrap',
       }}
@@ -45,21 +44,25 @@ export default function RegistrationTableToolbar({
           options={otherProducts}
           autoHighlight
           size="small"
-          value={otherProductvalue || null}  
+          value={otherProductvalue || null}
           onChange={(event, newValue) => {
             if (newValue) {
-              setOtherProducts(newValue);  
+              setOtherProducts(newValue);
             } else {
-              setOtherProducts('');  
+              setOtherProducts('');
             }
           }}
-          getOptionLabel={(option) => option.title || ''}  
+          getOptionLabel={(option) => option.title || ''}
           renderInput={(params) => <TextField {...params} label="Other Product" size="small" />}
         />
       </Stack>
 
       {/* Right section: Date Filters */}
-      <Stack direction="row" spacing={2} sx={{ flexBasis: '40%', flexGrow: 1, justifyContent: 'flex-end' }}>
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{ flexBasis: '40%', flexGrow: 1, justifyContent: 'flex-end' }}
+      >
         {/* From Date */}
         <TextField
           name="from-date"
@@ -97,5 +100,5 @@ RegistrationTableToolbar.propTypes = {
   setDate: PropTypes.func,
   setOtherProducts: PropTypes.func,
   otherProductvalue: PropTypes.string,
-  otherProducts: PropTypes.arrayOf(PropTypes.object),  
+  otherProducts: PropTypes.arrayOf(PropTypes.object),
 };

@@ -44,6 +44,7 @@ import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
+import CreateOtherProduct from 'src/pages/Admin/otherProducts/CreateOtherProduct';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -110,9 +111,8 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
-const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
-const OtherpProductsdashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
-const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherproduct'));
+const OtherProduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
+const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
@@ -219,7 +219,7 @@ const publicRoutes = [
           },
           {
             path: 'products/:title',
-            element: <Otherproduct />,
+            element: <OtherProduct />,
           },
           {
             path: 'robotics-ai-course',
@@ -538,16 +538,16 @@ const adminRoutes = [
   },
   {
     path: 'other-products',
-    element: <OtherpProductsdashboard />,
+    element: <OtherProductsDashboard />,
   },
 
   {
     path: 'create-otherproduct',
-    element: <CreateOtherproduct />,
+    element: <CreateOtherProduct />,
   },
   {
     path: 'update-otherproduct/:id',
-    element: <CreateOtherproduct />,
+    element: <CreateOtherProduct />,
   },
   {
     path: 'registrations',
