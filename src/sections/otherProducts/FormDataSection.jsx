@@ -160,11 +160,13 @@ export const FormFieldList = ({
         </Tooltip>
         <FeedIcon />
         <Typography variant="subtitle1" display="flex">
-          {capitalizeFirstLetter(
-            item?.default_field
-              ? item?.default_field
-              : item?.custom_field?.title || item?.custom_field?.label
-          )}{' '}
+          {item?.custom_field?.title || item?.custom_field?.label ||  item?.default_field
+            ? capitalizeFirstLetter(
+                item?.default_field
+                  ? item?.default_field
+                  : item?.custom_field?.title || item?.custom_field?.label
+              )
+            : ''}{' '}
           {item?.is_required && <Box sx={{ color: 'red' }}>*</Box>}
         </Typography>
       </Stack>

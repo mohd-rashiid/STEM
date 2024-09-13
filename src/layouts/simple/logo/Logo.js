@@ -93,7 +93,7 @@ const Logo = forwardRef(({ disabledLink = false, sx, ...other }, ref) => {
           sx={{
             width: isMobile === true ? 150 : 200,
             marginLeft: isMobile ? '' : -10,
-            height: isMobile ? 90 : 140,
+            height: 90,
             display: 'flex',
             alignItems: 'center',
             ...sx,

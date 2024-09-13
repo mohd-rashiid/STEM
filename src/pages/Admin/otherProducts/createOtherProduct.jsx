@@ -35,8 +35,8 @@ export default function CreateOtherProduct() {
   const params = useParams();
 
   const { otherProductDetails, loading } = useSelector((state) => ({
-    otherProductDetails: state.otherproducts.otherProductDetails,
-    loading: state.otherproducts.updateLoading,
+    otherProductDetails: state.otherProducts.otherProductDetails,
+    loading: state.otherProducts.updateLoading,
   }));
 
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -162,7 +162,7 @@ export default function CreateOtherProduct() {
       <MetaHelmet title="Other Products" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading={otherProductDetails?._id ? 'Update Other Products' : 'Create Other Products'}
+          heading="Other Products"
           links={[
             { name: 'Dashboard', href: paths.dashboard.root },
             { name: 'Other Products', href: paths.dashboard.other_product },

@@ -11,23 +11,23 @@ import {
   DialogActions,
 } from '@mui/material';
 
+import { useRouter } from 'src/routes/hooks';
+
 const image = '/assets/otherproduct/modalimage.png';
 
 OtherProductModal.propTypes = {
   open: PropTypes.bool.isRequired,
   setOpen: PropTypes.func.isRequired,
-  clearForm: PropTypes.func.isRequired,
 };
 
-export default function OtherProductModal({ open, setOpen, clearForm }) {
-  console.log('Modal component rendered');
-
+export default function OtherProductModal({ open, setOpen }) {
   const theme = useTheme();
+  const router = useRouter();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const handleClose = () => {
     setOpen(false);
-    clearForm();
+    router?.push('/home');
   };
 
   return (
@@ -35,7 +35,7 @@ export default function OtherProductModal({ open, setOpen, clearForm }) {
       <Dialog
         fullScreen={fullScreen}
         open={open}
-        onClose={handleClose}
+        // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
         PaperProps={{
           sx: {
