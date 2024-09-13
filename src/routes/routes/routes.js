@@ -44,6 +44,7 @@ import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
+import CreateOtherProduct from 'src/pages/Admin/otherProducts/CreateOtherProduct';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -112,7 +113,6 @@ const StudentCertificatePage = lazy(
 );
 const OtherProduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
 const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
-const CreateOtherProduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherProduct'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));

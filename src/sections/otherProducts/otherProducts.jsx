@@ -54,6 +54,7 @@ export default function OtherProductsTableRow({
   };
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
+  const formattedTitle = title?.replace(/\s+/g, '-');
 
   const priceDisplay =
     price === 0 ? (
@@ -104,13 +105,20 @@ export default function OtherProductsTableRow({
 
         <TableCell align="left">
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Label
-              variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', p: 2 }}
-              onClick={() => onViewRow(row)}
-            >
-              Preview
-            </Label>
+            <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
+              <Label
+                variant="soft"
+                sx={{
+                  backgroundColor: '#EAF4FF',
+                  color: 'blue',
+                  textTransform: 'none',
+                  p: 2,
+                  cursor: 'pointer',
+                }}
+              >
+                Preview
+              </Label>
+            </Link>
             <Link to={paths.dashboard.update_otherproduct(_id)}>
               <Label
                 variant="soft"

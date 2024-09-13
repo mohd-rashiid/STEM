@@ -12,6 +12,7 @@ import { Box, Grid, Stack, TextField, Typography, Autocomplete } from '@mui/mate
 
 import { getAllCountry } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import { clearOtherPaymentInfo } from 'src/server/store/otherProduct';
 import {
   getPaymentKey,
   registerOtherProduct,
@@ -20,7 +21,7 @@ import {
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
-import OtherproductModal from './OtherproductModal';
+import OtherProductModal from './OtherproductModal';
 
 export default function OtherProductForm({
   formFields,
@@ -136,7 +137,6 @@ export default function OtherProductForm({
   }, {});
 
   const RegisterSchema = Yup.object().shape(validationSchema);
-
   const methods = useForm({
     resolver: yupResolver(RegisterSchema),
   });
@@ -146,6 +146,12 @@ export default function OtherProductForm({
     formState: { isSubmitting },
     reset,
   } = methods;
+
+  // const handleClear = () => {
+  //   console.log('clear from');
+
+  //   reset();
+  // };
 
   const onSubmit = async (data) => {
     const customFieldsArray = [];
@@ -181,8 +187,6 @@ export default function OtherProductForm({
     };
 
     dispatch(registerOtherProduct(credentials));
-
-    reset();
   };
 
   console.log('title =>');
@@ -274,7 +278,9 @@ export default function OtherProductForm({
 
       handler: async (response) => {
         try {
-          handleResponseStatus(response);
+          setModalOpen(true);
+          dispatch(clearOtherPaymentInfo());
+          // handleResponseStatus(response);
         } catch (error) {
           dispatch(
             enqueueSnackbar({
@@ -314,20 +320,20 @@ export default function OtherProductForm({
   }, [initiateRazorpayPayment, paymentInfo?.id, paymentKey?.keyId]);
 
   // step five := handle razorpay response
-  const handleResponseStatus = (response) => {
-    switch (response?.status) {
-      case 'success':
-        setModalOpen(true);
-        setCustomLoader(false);
-        break;
-      case 'failure':
-      case 'pending':
-        setCustomLoader(false);
-        break;
-      default:
-        break;
-    }
-  };
+  // const handleResponseStatus = (response) => {
+  //   switch (response?.status) {
+  //     case 'success':
+  //       setModalOpen(true);
+  //       setCustomLoader(false);
+  //       break;
+  //     case 'failure':
+  //     case 'pending':
+  //       setCustomLoader(false);
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // };
 
   function capitalizeFirstLetter(string) {
     if (!string) return '';
@@ -465,7 +471,6 @@ export default function OtherProductForm({
                   <TextField
                     {...params}
                     label="State"
-                    required
                     name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
@@ -621,8 +626,8 @@ export default function OtherProductForm({
           marginRight: { xs: 2, sm: 'auto' },
         }}
       >
-        <Typography variant="h4" gutterBottom>
-          Enter Your Details to Register
+        <Typography variant="subtitle1" gutterBottom>
+          Enter your details to register
         </Typography>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
@@ -661,7 +666,7 @@ export default function OtherProductForm({
           </Stack>
         </FormProvider>
       </Stack>
-      {modalOpen && <OtherproductModal open={modalOpen} setOpen={setModalOpen} />}
+      {modalOpen && <OtherProductModal open={modalOpen} setOpen={setModalOpen} />}
     </>
   );
 }

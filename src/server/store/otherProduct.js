@@ -35,6 +35,10 @@ export const otherProductSlice = createSlice({
     clearOtherProductData: (state) => {
       state.otherProductDetails = {};
     },
+    clearOtherPaymentInfo: (state) => {
+      state.otherProductPaymentInfo = {};
+      state.otherProductRegister = {};
+    },
   },
   extraReducers: {
     // get payment key
@@ -178,6 +182,7 @@ export const otherProductSlice = createSlice({
   },
 });
 
-export const { clearStaffError, clearOtherProductData } = otherProductSlice.actions;
+export const { clearStaffError, clearOtherProductData, clearOtherPaymentInfo } =
+  otherProductSlice.actions;
 
 export default otherProductSlice.reducer;

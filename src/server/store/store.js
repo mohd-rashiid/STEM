@@ -26,6 +26,7 @@ import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
 import studentExamReducer from './studentExam';
+import customFieldReducer from './customField';
 import schoolCourseReducer from './schoolCourse';
 import subscriptionReducer from './subscription';
 import otherProductReducer from './otherProduct';
@@ -73,5 +74,6 @@ export default configureStore({
     subscription: subscriptionReducer,
     otherProducts: otherProductReducer,
     registrations: registrationsReducer,
+    customField: customFieldReducer,
   },
 });

@@ -1,4 +1,5 @@
 import Slider from 'react-slick';
+// import parse from 'html-react-parser';
 import 'slick-carousel/slick/slick.css';
 import { useParams } from 'react-router';
 import React, { useEffect } from 'react';
@@ -9,6 +10,8 @@ import { styled } from '@mui/material/styles';
 import { Box, Stack, CardMedia, Typography } from '@mui/material';
 
 import { getallotherproductpublic } from 'src/server/api/otherProduct';
+
+import TextMaxLine from 'src/components/text-max-line';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -85,24 +88,18 @@ export default function OtherProduct() {
 
   const productData = alldatas;
 
-  console.log('datas', productData);
-
-  const slides = [
-    '/assets/otherproduct/Background.png',
-    'https://via.placeholder.com/1200x600?text=Slide+2',
-    'https://via.placeholder.com/1200x600?text=Slide+3',
-    'https://via.placeholder.com/1200x600?text=Slide+4',
-  ];
-
   const banners = isMobile
-    ? productData?.app_banner_images || slides
-    : productData?.web_banner_images || slides;
+    ? productData?.app_banner_images || []
+    : productData?.web_banner_images || [];
 
-  const bannerimages = banners?.banners ?? slides;
+  const bannerimages = banners?.banners ?? [];
+  console.log('banner', bannerimages);
 
   const imageGallery = isMobile
     ? productData?.app_section_images || []
     : productData?.web_section_images || [];
+
+  // const disctription = productData?.description
 
   // function calculateDiscountPercentage(originalPrice, offerPrice) {
   //   return Math.round(((originalPrice - offerPrice) / originalPrice) * 100);
@@ -146,9 +143,10 @@ export default function OtherProduct() {
         }}
       >
         <Typography variant="h4" sx={{ marginBottom: '20px' }}>
-          {productData?.title || 'Title Goes Here'}
+          {productData?.title}
         </Typography>
-        <Typography
+        <TextMaxLine
+          line={3}
           variant="body1"
           sx={{
             maxWidth: '600px',
@@ -157,9 +155,8 @@ export default function OtherProduct() {
             padding: '10px',
           }}
         >
-          {productData?.description ||
-            'Our platform offers a wide range of courses tailored to help you achieve your career and personal development goals. Whether you’re looking to master a new skill, gain a certification, or explore a hobby, we’ve got you covered.'}
-        </Typography>
+          {productData?.description}
+        </TextMaxLine>
       </Box>
 
       {/* New Section for Dynamic Images */}
