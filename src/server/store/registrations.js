@@ -1,0 +1,54 @@
+import { createSlice } from '@reduxjs/toolkit';
+
+import { getAllRegistrations, getRegistrationSingleview } from '../api/registrations';
+
+export const registrationsSlice = createSlice({
+  name: 'registrationsSlice',
+  initialState: {
+    loading: false,
+    error: {},
+    allRegistrations: [],
+    singleVeiwData: {},
+  },
+  reducers: {
+    clearStaffError: (state) => {
+      state.error = true;
+    },
+  },
+  extraReducers: {
+
+      // get all lists into Admin
+
+    [getAllRegistrations.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllRegistrations.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.allRegistrations = action.payload;
+    },
+    [getAllRegistrations.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+  // single view admin
+
+    [getRegistrationSingleview.pending]: (state) => {
+      state.loading = true;
+    },
+    [getRegistrationSingleview.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.singleVeiwData = action.payload;
+    },
+    [getRegistrationSingleview.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    
+  },
+});
+
+export const { clearStaffError } = registrationsSlice.actions;
+
+export default registrationsSlice.reducer;
