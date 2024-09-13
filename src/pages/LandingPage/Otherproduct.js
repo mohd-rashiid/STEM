@@ -42,9 +42,9 @@ export default function Otherproduct() {
   const params = useParams();
 
   const { alldatas } = useSelector((state) => ({
-    loading: state.otherproducts.loading,
-    error: state.otherproducts.error,
-    alldatas: state.otherproducts.alldatas,
+    loading: state.otherProducts.loading,
+    error: state.otherProducts.error,
+    alldatas: state.otherProducts.alldatas,
   }));
 
   const { isMobile } = useDevice();
