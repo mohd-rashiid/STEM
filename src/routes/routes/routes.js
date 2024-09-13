@@ -114,8 +114,8 @@ const Otherproduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
 const OtherpProductsdashboard = lazy(() => import('src/pages/Admin/otherProducts/OtherProducts'));
 const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/CreateOtherproduct'));
 
-const Registrations = lazy(()=> import('src/pages/Admin/registrations/Registrations'))
-const RegistrationView = lazy(()=> import('src/pages/Admin/registrations/Registration-View'))
+const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
+const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
 
 // LMS
 const lmsRoutes = [
@@ -540,7 +540,7 @@ const adminRoutes = [
     path: 'other-products',
     element: <OtherpProductsdashboard />,
   },
- 
+
   {
     path: 'create-otherproduct',
     element: <CreateOtherproduct />,
@@ -548,12 +548,14 @@ const adminRoutes = [
   {
     path: 'update-otherproduct/:id',
     element: <CreateOtherproduct />,
+  },
+  {
     path: 'registrations',
-    element: <Registrations/>,
+    element: <Registrations />,
   },
   {
     path: 'registration/:id',
-    element: <RegistrationView/>,
+    element: <RegistrationView />,
   },
   {
     path: 'settings',
