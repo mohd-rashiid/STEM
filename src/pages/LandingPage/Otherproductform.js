@@ -31,6 +31,9 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
 
   const dispatch = useDispatch();
 
+  console.log('formfields',formFieldss);
+  
+
   const { countryList, districtList, stateList } = useSelector((state) => ({
     loadingCountry: state.partner.loading,
     loadingState: state.address.loading,
@@ -59,7 +62,6 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
 
   // otherDisrict
   useEffect(() => {
-    console.log('selected distrrict useEfferc', selectedDistrict);
 
     if (selectedDistrict?.label === 'Other') {
       setshowOtherDistrict(true);
@@ -104,14 +106,24 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
   }, [dispatch, searchValueDistrict, selectedState]);
 
   const validationSchema = formFieldss.reduce((schema, field) => {
-    schema[field.name] = field.required
-      ? Yup.string().required(`${field.label} is required`)
-      : Yup.string();
+    switch (field.default_field) {
+      case 'email':
+        schema[field.name] = field.required
+          ? Yup.string().email('Invalid email address').required('Email is required')
+          : Yup.string().email('Invalid email address');
+        break;
+      case 'text':
+        schema[field.name] = field.required
+          ? Yup.string().required(`${field.name} is required`)
+          : Yup.string();
+        break;
+      default:
+        break;
+    }
     return schema;
   }, {});
-
+  
   const RegisterSchema = Yup.object().shape(validationSchema);
-
   const methods = useForm({
     resolver: yupResolver(RegisterSchema),
   });
@@ -121,6 +133,16 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     formState: { isSubmitting },
     reset,
   } = methods;
+
+
+
+  const handleClear = () => {
+
+    console.log('clear from');
+
+    reset()
+    
+  };
 
   const onSubmit = async (data) => {
     const customFieldsArray = [];
@@ -144,7 +166,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
 
     const credentials = {
       dispatch,
-      reset,
+      handleClear,
       setmodalopen,
       state: {
         ...lowerCaseData,
@@ -157,7 +179,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
     };
     dispatch(registerotherproduct(credentials));
 
-    reset();
+   
   };
 
   function capitalizeFirstLetter(string) {
@@ -291,7 +313,6 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
                   <TextField
                     {...params}
                     label="State"
-                    required
                     name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
@@ -326,7 +347,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
                   <TextField
                     {...params}
                     label="District"
-                    required
+                   
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
                       ...params.inputProps,
@@ -446,8 +467,8 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
           marginRight: { xs: 2, sm: 'auto' },
         }}
       >
-        <Typography variant="h4" gutterBottom>
-          Enter Your Details to Register
+        <Typography variant="subtitle1" gutterBottom>
+          Enter your details to register
         </Typography>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
@@ -486,7 +507,7 @@ export default function OtherProductForm({ formFieldss, offerAmount, produtid })
           </Stack>
         </FormProvider>
       </Stack>
-      {modalopen && <OtherproductModal open={modalopen} setOpen={setmodalopen} />}
+      {modalopen && <OtherproductModal open={modalopen} setOpen={setmodalopen} clearForm={handleClear} />}
     </>
   );
 }

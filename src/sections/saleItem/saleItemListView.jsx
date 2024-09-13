@@ -132,6 +132,11 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
 
+  // const TABS = [
+  //   { value: 'coureses', label: 'Courses' },
+  //   { value: 'otherproduct', label: 'Other Proudcts' },
+
+  // ];
   return (
     <Card>
       <CourseTableToolbar
