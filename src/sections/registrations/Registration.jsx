@@ -8,30 +8,22 @@ import { Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import Label from 'src/components/label';
-
-
 
 // ----------------------------------------------------------------------
 
-export default function RegistrationsTableRow({
-  row,
-  selected,
-
-}) {
-  const { name, email, phone, is_paid,_id,createdAt } = row;
+export default function RegistrationsTableRow({ row, selected }) {
+  const { name, email, phone, is_paid, _id, createdAt } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
-
-
-
+  const { role } = useGetRoles();
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
 
   const priceDisplay =
     price === 0 ? (
-      <Typography   sx={{color:'green', fontWeight:"bold"}}>
-        Free
-      </Typography>
+      <Typography sx={{ color: 'green', fontWeight: 'bold' }}>Free</Typography>
     ) : (
       <Stack direction="row" alignItems="center" spacing={1}>
         {offer_price > 0 && (
@@ -49,61 +41,64 @@ export default function RegistrationsTableRow({
 
   return (
     <TableRow hover selected={selected}>
-        <TableCell>
+      <TableCell>
         <Stack direction="column" spacing={0.5}>
-  <Typography sx={{ fontWeight: "bold" }} variant="body2">
-    {formattedDate}
-  </Typography>
-  <Typography variant="body2" sx={{ fontWeight:"bold" }}>
-    {createdAt ? format(new Date(createdAt), 'hh:mm a') : ''}
-  </Typography>
-</Stack>
-        </TableCell>
+          <Typography sx={{ fontWeight: 'bold' }} variant="body2">
+            {formattedDate}
+          </Typography>
+          <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+            {createdAt ? format(new Date(createdAt), 'hh:mm a') : ''}
+          </Typography>
+        </Stack>
+      </TableCell>
 
-        {/* Name */}
+      {/* Name */}
 
+      <TableCell sx={{ fontWeight: 'bold' }}>{name}</TableCell>
 
-        <TableCell sx={{fontWeight:"bold"}}>{name}</TableCell>
+      <TableCell>
+        <Stack direction="column" spacing={0.5}>
+          <Typography sx={{ color: 'black' }}>{email}</Typography>
+          <Typography>{phone}</Typography>
+        </Stack>
+      </TableCell>
 
+      <TableCell sx={{ fontWeight: 'bold' }}>{title}</TableCell>
+
+      {is_payment_required ? (
         <TableCell>
-          <Stack direction="column" spacing={0.5}>
-            <Typography  sx={{ color: 'black' }}>
-              {email}
-            </Typography>
-            <Typography >{phone}</Typography>
-
-          </Stack>
+          <Label variant="soft" color={ispaid === 'Paid' ? 'success' : 'error'}>
+            {ispaid}
+          </Label>
         </TableCell>
+      ) : (
+        <TableCell>
+          <Label variant="soft" color="default">
+            N/A
+          </Label>
+        </TableCell>
+      )}
 
-        <TableCell sx={{fontWeight:"bold"}}>{title}</TableCell>
-
-        {is_payment_required ? <TableCell><Label variant="soft"  color={ispaid==='Paid'?'success':'error'}>{ispaid}</Label></TableCell> : <TableCell><Label variant="soft"  color="default">
-         N/A</Label></TableCell>}
-
-        <TableCell>{priceDisplay}</TableCell>
+      <TableCell>{priceDisplay}</TableCell>
 
         <TableCell align="left">
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Link to={paths.dashboard.registration_view(_id)}>
-            <Label
-              variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10   }}
-    
-            >
-              View
-            </Label>
+            <Link to={role === 'super_admin'?paths.dashboard.registration_view(_id): paths.dashboard.registration_view_partner(_id)}>
+              <Label
+                variant="soft"
+                sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
+              >
+                View
+              </Label>
             </Link>
           </Stack>
         </TableCell>
-
-     
-      </TableRow>
+      
+    </TableRow>
   );
 }
 
 RegistrationsTableRow.propTypes = {
- 
   row: PropTypes.object,
   selected: PropTypes.bool,
-
 };

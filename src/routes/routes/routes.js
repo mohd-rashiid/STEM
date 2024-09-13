@@ -117,6 +117,10 @@ const CreateOtherproduct = lazy(() => import('src/pages/Admin/otherProducts/Crea
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
 
+const PartnerRegistrations = lazy(()=> import('src/pages/Partner/registrations/Registrations'))
+const PartnerRegistrationsView = lazy(()=> import('src/pages/Partner/registrations/Registration-View'))
+
+
 // LMS
 const lmsRoutes = [
   {
@@ -687,6 +691,14 @@ const partnerRoutes = [
   {
     path: 'partner-type',
     element: <PartnerTypePartnerView />,
+  },
+  {
+    path: 'registrations-partner',
+    element: <PartnerRegistrations/>,
+  },
+  {
+    path: 'registrations-view/:id',
+    element: <PartnerRegistrationsView/>,
   },
 ];
 
