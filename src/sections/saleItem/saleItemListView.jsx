@@ -1,14 +1,15 @@
 import PropTypes from 'prop-types';
+import { useTheme } from '@emotion/react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { Card } from '@mui/material';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
+import { Tab, Card, Tabs, alpha } from '@mui/material';
 import TableContainer from '@mui/material/TableContainer';
 
 import { useRouter } from 'src/routes/hooks';
@@ -20,6 +21,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { getAllCourses } from 'src/server/api/courses';
+import OtherProducts from 'src/pages/Admin/otherProducts/OtherProducts';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -35,7 +37,7 @@ import {
 
 import SaleItemTableRow from 'src/sections/saleItem/saleItem-table-row';
 import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
-// ----------------------------------------------------------------------
+
 
 // ----------------------------------------------------------------------
 
@@ -45,6 +47,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const theme = useTheme();
   const identifier = 'sale_item';
 
   // lab model
@@ -60,10 +63,15 @@ export default function SaleItemListView({ minimal, partnerCode }) {
     from: '',
     to: '',
   });
+  const [activeTab, setActiveTab] = useState('courses');
 
   const [tableData, setTableData] = useState([]);
 
   // console.log(tableData);
+
+  const handleTabChange = (e, newValue) => {
+    setActiveTab(newValue);
+  };
 
   const totalPage = courses?.total;
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -132,106 +140,122 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
 
-  // const TABS = [
-  //   { value: 'coureses', label: 'Courses' },
-  //   { value: 'otherproduct', label: 'Other Proudcts' },
-
-  // ];
+  const TABS = [
+    { value: 'courses', label: 'Courses' },
+    { value: 'otherproduct', label: 'Other Proudcts' },
+  ];
   return (
     <Card>
-      <CourseTableToolbar
-        filters=""
-        isSearchAvailable
-        selectedSchool={selectedSchool}
-        setSelectedSchool={setSelectedSchool}
-        onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-        dateError={dateError}
-        dateFilter={{ sate: sortDate, setSate: setSortDate }}
-      />
+      <Tabs
+        value={activeTab}
+        onChange={handleTabChange}
+        sx={{
+          marginLeft: '20px',
+          boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+        }}
+      >
+        {TABS.map((tab) => (
+          <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+        ))}
+      </Tabs>
 
-      <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
-        <TableSelectedAction
-          dense={table.dense}
-          numSelected={table.selected?.length}
-          rowCount={tableData?.length}
-          onSelectAllRows={(checked) => {
-            table.onSelectAllRows(
-              checked,
-              tableData.map((row) => row.id)
-            );
-          }}
-          action={
-            <Stack direction="row">
-              <Tooltip title="Sent">
-                <IconButton color="primary">
-                  <Iconify icon="iconamoon:send-fill" />
-                </IconButton>
-              </Tooltip>
+      {activeTab === 'courses' && (
+        <>
+          <CourseTableToolbar
+            filters=""
+            isSearchAvailable
+            selectedSchool={selectedSchool}
+            setSelectedSchool={setSelectedSchool}
+            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+            dateError={dateError}
+            dateFilter={{ sate: sortDate, setSate: setSortDate }}
+          />
 
-              <Tooltip title="Download">
-                <IconButton color="primary">
-                  <Iconify icon="eva:download-outline" />
-                </IconButton>
-              </Tooltip>
-
-              <Tooltip title="Print">
-                <IconButton color="primary">
-                  <Iconify icon="solar:printer-minimalistic-bold" />
-                </IconButton>
-              </Tooltip>
-
-              <Tooltip title="Delete">
-                <IconButton color="primary" onClick={confirm.onTrue}>
-                  <Iconify icon="solar:trash-bin-trash-bold" />
-                </IconButton>
-              </Tooltip>
-            </Stack>
-          }
-        />
-
-        <Scrollbar>
-          <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
-            <TableHeadCustom
-              order={table.order}
-              orderBy={table.orderBy}
-              headLabel={TABLE_HEAD}
-              rowCount={tableData?.length}
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <TableSelectedAction
+              dense={table.dense}
               numSelected={table.selected?.length}
-              onSort={table.onSort}
+              rowCount={tableData?.length}
+              onSelectAllRows={(checked) => {
+                table.onSelectAllRows(
+                  checked,
+                  tableData.map((row) => row.id)
+                );
+              }}
+              action={
+                <Stack direction="row">
+                  <Tooltip title="Sent">
+                    <IconButton color="primary">
+                      <Iconify icon="iconamoon:send-fill" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Download">
+                    <IconButton color="primary">
+                      <Iconify icon="eva:download-outline" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Print">
+                    <IconButton color="primary">
+                      <Iconify icon="solar:printer-minimalistic-bold" />
+                    </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title="Delete">
+                    <IconButton color="primary" onClick={confirm.onTrue}>
+                      <Iconify icon="solar:trash-bin-trash-bold" />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+              }
             />
 
-            <TableBody className="course-table" sx={{ minHeight: '500px' }}>
-              {(tableData || []).map((row) => (
-                <SaleItemTableRow
-                  key={row.id}
-                  row={row}
-                  selected={table?.selected?.includes(row.id)}
-                  onSelectRow={() => table.onSelectRow(row.id)}
-                  onViewRow={() => handleViewRow(row.id)}
-                  onEditRow={() => handleEditRow(row.id)}
-                  onDeleteRow={() => handleDeleteRow(row.id)}
-                  loading={loading}
-                  colSpan={TABLE_HEAD?.length}
-                  partner_code={partnerCode}
+            <Scrollbar>
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={tableData?.length}
+                  numSelected={table.selected?.length}
+                  onSort={table.onSort}
                 />
-              ))}
-            </TableBody>
 
-            <TableNoData title="Course" notFound={notFound} />
-          </Table>
-        </Scrollbar>
-      </TableContainer>
+                <TableBody className="course-table" sx={{ minHeight: '500px' }}>
+                  {(tableData || []).map((row) => (
+                    <SaleItemTableRow
+                      key={row.id}
+                      row={row}
+                      selected={table?.selected?.includes(row.id)}
+                      onSelectRow={() => table.onSelectRow(row.id)}
+                      onViewRow={() => handleViewRow(row.id)}
+                      onEditRow={() => handleEditRow(row.id)}
+                      onDeleteRow={() => handleDeleteRow(row.id)}
+                      loading={loading}
+                      colSpan={TABLE_HEAD?.length}
+                      partner_code={partnerCode}
+                    />
+                  ))}
+                </TableBody>
 
-      <TablePaginationCustom
-        count={totalPage || 0}
-        page={table.page}
-        rowsPerPage={table.rowsPerPage}
-        onPageChange={table.onChangePage}
-        onRowsPerPageChange={table.onChangeRowsPerPage}
-        dense={table.dense}
-        onChangeDense={table.onChangeDense}
-        identifier={identifier}
-      />
+                <TableNoData title="Course" notFound={notFound} />
+              </Table>
+            </Scrollbar>
+          </TableContainer>
+          <TablePaginationCustom
+            count={totalPage || 0}
+            page={table.page}
+            rowsPerPage={table.rowsPerPage}
+            onPageChange={table.onChangePage}
+            onRowsPerPageChange={table.onChangeRowsPerPage}
+            dense={table.dense}
+            onChangeDense={table.onChangeDense}
+            identifier={identifier}
+          />
+        </>
+      )}
+      {activeTab === 'otherproduct' && <OtherProducts />}
 
       <ConfirmDialog
         open={confirm.value}

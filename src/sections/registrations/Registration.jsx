@@ -8,6 +8,8 @@ import { Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
@@ -15,6 +17,7 @@ import Label from 'src/components/label';
 export default function RegistrationsTableRow({ row, selected }) {
   const { name, email, phone, is_paid, _id, createdAt } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
+  const { role } = useGetRoles();
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
 
@@ -78,18 +81,19 @@ export default function RegistrationsTableRow({ row, selected }) {
 
       <TableCell>{priceDisplay}</TableCell>
 
-      <TableCell align="left">
-        <Stack direction="row" alignItems="center" spacing={1}>
-          <Link to={paths.dashboard.registration_view(_id)}>
-            <Label
-              variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
-            >
-              View
-            </Label>
-          </Link>
-        </Stack>
-      </TableCell>
+        <TableCell align="left">
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Link to={role === 'super_admin'?paths.dashboard.registration_view(_id): paths.dashboard.registration_view_partner(_id)}>
+              <Label
+                variant="soft"
+                sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
+              >
+                View
+              </Label>
+            </Link>
+          </Stack>
+        </TableCell>
+      
     </TableRow>
   );
 }

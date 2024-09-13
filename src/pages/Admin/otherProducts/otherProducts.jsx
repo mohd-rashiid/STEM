@@ -15,6 +15,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { clearOtherProductData } from 'src/server/store/otherProduct';
@@ -45,6 +46,7 @@ export default function OtherProducts() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const {role} = useGetRoles()
 
   const { allCounts, allOtherProducts } = useSelector((state) => ({
     loading: state.otherProducts.loading,
@@ -87,16 +89,18 @@ export default function OtherProducts() {
 
   // Get all counts for each tab
   useEffect(() => {
-    const credentials = {
-      page: table.page + 1,
-      search: searchText || '',
-      category: '',
-      filterValue: '',
-      limit: storedRowsPerPage || table.rowsPerPage,
-      dispatch,
-    };
-    dispatch(getAllCounts(credentials));
-  }, [dispatch, table.page, table.rowsPerPage, storedRowsPerPage, searchText]);
+    if (role === "super_admin") {
+      const credentials = {
+        page: table.page + 1,
+        search: searchText || '',
+        category: '',
+        filterValue: '',
+        limit: storedRowsPerPage || table.rowsPerPage,
+        dispatch,
+      };
+      dispatch(getAllCounts(credentials));
+    }
+  }, [dispatch, table.page, table.rowsPerPage, storedRowsPerPage, searchText, role]);
 
   // Update table data
   useEffect(() => {
@@ -167,6 +171,7 @@ export default function OtherProducts() {
     <>
       <MetaHelmet title="Other Products" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
+        {role === "super_admin" && (
         <CustomBreadcrumbs
           heading="Other Products"
           links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
@@ -185,8 +190,10 @@ export default function OtherProducts() {
           }
           sx={{ mb: { xs: 3, md: 5 } }}
         />
+      )}
 
         <Card>
+        {role === "super_admin" && (
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}
@@ -214,6 +221,7 @@ export default function OtherProducts() {
               ))}
             </Tabs>
           </Stack>
+        )}
 
           <OtherProductTableToolbar
             searchValue={searchText}
