@@ -2,12 +2,12 @@ import { format } from 'date-fns';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { useDispatch,useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Switch ,Typography} from '@mui/material';
+import { Stack, Switch, Typography } from '@mui/material';
 import PreviewIcon from '@mui/icons-material/Visibility';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
@@ -16,9 +16,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { frontEndUrl } from 'src/server/api/http';
-import {
-  updateOtherProductDetails,
-} from 'src/server/api/otherProduct';
+import { updateOtherProductDetails } from 'src/server/api/otherProduct';
 
 import Label from 'src/components/label/label';
 
@@ -38,7 +36,16 @@ export default function OtherProductsTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, category, offer_price, price, partner_commission_amount, _id, createdAt,is_active } = row;
+  const {
+    title,
+    category,
+    offer_price,
+    price,
+    partner_commission_amount,
+    _id,
+    createdAt,
+    is_active,
+  } = row;
   const { partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     partnerDetails: state.partner.profile,
@@ -46,8 +53,7 @@ export default function OtherProductsTableRow({
 
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
-  const dispatch = useDispatch()
- 
+  const dispatch = useDispatch();
 
   const handleToggleActive = (e, value) => {
     const UpdateCredentials = {
@@ -123,9 +129,7 @@ export default function OtherProductsTableRow({
       </TableCell>
 
       <TableCell align="left">
-    
-          <Switch checked={is_active} onChange={handleToggleActive} />
-     
+        <Switch checked={is_active} onChange={handleToggleActive} />
       </TableCell>
 
       <TableCell align="left">
@@ -141,10 +145,11 @@ export default function OtherProductsTableRow({
                 cursor: 'pointer',
               }}
             >
-              <PreviewIcon sx={{
-                 fontSize: '17px', 
-                 }}
-                 />
+              <PreviewIcon
+                sx={{
+                  fontSize: '17px',
+                }}
+              />
             </Label>
           </Link>
 
@@ -165,10 +170,11 @@ export default function OtherProductsTableRow({
                 cursor: 'pointer',
               }}
             >
-               <ContentCopyIcon  sx={{
-                 fontSize: '17px', 
-                
-              }}  />
+              <ContentCopyIcon
+                sx={{
+                  fontSize: '17px',
+                }}
+              />
             </Label>
           </CopyToClipboard>
           {role === 'super_admin' && (
@@ -187,7 +193,6 @@ export default function OtherProductsTableRow({
               </Label>
             </Link>
           )}
-       
         </Stack>
       </TableCell>
     </TableRow>

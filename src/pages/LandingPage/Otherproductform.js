@@ -67,8 +67,6 @@ export default function OtherProductForm({
   }));
   // otherCountry
 
-
-
   useEffect(() => {
     if (selectedCountry?.label === 'Other') {
       setShowOtherCountryField(true);
@@ -154,14 +152,13 @@ export default function OtherProductForm({
   //   reset();
   // };
 
-  const handlemModal = ()=>{
-     
-    if(!isPaymentRequired){
-      setModalOpen(true)
-    }else{
-      setModalOpen(false)
+  const handlemModal = () => {
+    if (!isPaymentRequired) {
+      setModalOpen(true);
+    } else {
+      setModalOpen(false);
     }
-  }
+  };
 
   const onSubmit = async (data) => {
     if (data.PHONE) {
@@ -202,7 +199,7 @@ export default function OtherProductForm({
     };
 
     dispatch(registerOtherProduct(credentials));
-    handlemModal()
+    handlemModal();
   };
 
   console.log('title =>');
@@ -353,13 +350,13 @@ export default function OtherProductForm({
 
   function capitalizeFirstLetter(string) {
     if (!string) return '';
-  
+
     const cleanedString = string.replace(/[_-]/g, ' ').trim();
-  
+
     return cleanedString
-      .split(' ') 
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()) 
-      .join(' '); 
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   }
   const optionCountry = [
     { label: 'Other', value: '' },
@@ -415,8 +412,6 @@ export default function OtherProductForm({
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
-
-
 
   // const formDataArray = [
   //   <RHFTextField
@@ -496,7 +491,7 @@ export default function OtherProductForm({
       case 'STATE':
         return (
           <>
-            {(
+            {
               <Autocomplete
                 id="state-select-demo"
                 options={optionState}
@@ -521,14 +516,14 @@ export default function OtherProductForm({
                   />
                 )}
               />
-            )}
+            }
           </>
         );
 
       case 'DISTRICT':
         return (
           <>
-            {(
+            {
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: '100%' }}
@@ -538,7 +533,7 @@ export default function OtherProductForm({
                 // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
                 onChange={handleAutocompleteChangeDistrict}
                 renderOption={(props, option) => (
-                  <Box component="li"  {...props}>
+                  <Box component="li" {...props}>
                     {option.label}
                   </Box>
                 )}
@@ -556,7 +551,7 @@ export default function OtherProductForm({
                   />
                 )}
               />
-            )}
+            }
           </>
         );
 

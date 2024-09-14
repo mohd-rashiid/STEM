@@ -16,7 +16,6 @@ export default function BasicDetailsSection({
   selectedCategory,
   setSelectedCategory,
 }) {
-  
   return (
     <Box>
       <Stack mb={3}>

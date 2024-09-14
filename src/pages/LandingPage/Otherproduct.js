@@ -47,7 +47,6 @@ export default function OtherProduct() {
 
   const refId = query.split('?ref_id=')[1]?.split('&')[0];
 
-
   const { alldatas } = useSelector((state) => ({
     loading: state.otherProducts.loading,
     error: state.otherProducts.error,
@@ -191,7 +190,6 @@ export default function OtherProduct() {
             productId={productData?._id}
             isPaymentRequired={productData?.is_payment_required}
             refId={refId}
-           
           />
         )}
       </Container>
