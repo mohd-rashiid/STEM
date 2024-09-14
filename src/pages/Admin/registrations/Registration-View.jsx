@@ -114,49 +114,59 @@ export default function RegistrationView() {
             </Card>
           </Grid>
 
-          {amount > 0 && (
+          {(amount > 0 || singleVeiwData?.partner) && (
             <Grid item xs={12} md={6}>
               <Card
                 sx={{
                   padding: 2,
                   background: 'linear-gradient(to right, #5485EF, #7FA8F3)',
-                  height: '208px',
                   color: 'white',
                   p: 3,
+                  mb: 2,
                 }}
               >
-                <Typography variant="h6" sx={{ mb: 2 }}>
-                  Payment Details
-                </Typography>
-                <Stack spacing={2}>
-                  {/* Amount */}
-                  <Typography>
-                    Amount:
-                    <Box component="span" sx={{ fontWeight: 'bold', marginLeft: '95px' }}>
-                      ₹{amount}
-                    </Box>
-                  </Typography>
+                <Grid container spacing={2}>
+                  {/* Left Side: Payment Details */}
+                  {amount > 0 && (
+                    <Grid item xs={12} md={singleVeiwData?.partner ? 6 : 12}>
+                      <Typography variant="h6" sx={{ mb: 2 }}>
+                        Payment Details
+                      </Typography>
+                      <Stack spacing={2}>
+                        {/* Amount */}
+                        <Typography>
+                          Amount:
+                          <Box component="span" sx={{ fontWeight: 'bold', marginLeft: '10px' }}>
+                            ₹{amount}
+                          </Box>
+                        </Typography>
 
-                  {/* Payment Status */}
-                  <Typography>
-                    Payment Status:
-                    <Box component="span" sx={{ fontWeight: 'bold', marginLeft: '50px' }}>
-                      <Label variant="soft" color={is_paid ? 'success' : 'error'}>
-                        {is_paid ? 'Paid' : 'Unpaid'}
-                      </Label>
-                    </Box>
-                  </Typography>
-
-                  {/* Payment ID */}
-                  {is_paid && (
-                    <Typography>
-                      Payment ID:
-                      <Box component="span" sx={{ fontWeight: 'bold', marginLeft: '50px' }}>
-                        PaymentID
-                      </Box>
-                    </Typography>
+                        {/* Payment Status */}
+                        <Typography>
+                          Payment Status:
+                          <Box component="span" sx={{ fontWeight: 'bold', marginLeft: '10px' }}>
+                            <Label variant="soft" color={is_paid ? 'success' : 'error'}>
+                              {is_paid ? 'Paid' : 'Unpaid'}
+                            </Label>
+                          </Box>
+                        </Typography>
+                      </Stack>
+                    </Grid>
                   )}
-                </Stack>
+
+                  {/* Right Side: Partner Details */}
+                  {singleVeiwData?.partner && (
+                    <Grid item xs={12} md={amount > 0 ? 6 : 12}>
+                      <Typography variant="h6" sx={{ mb: 2 }}>
+                        Partner Details
+                      </Typography>
+                      <Stack spacing={2}>
+                        <Typography>Name: {singleVeiwData.partner.name}</Typography>
+                        <Typography>Email: {singleVeiwData.partner.email}</Typography>
+                      </Stack>
+                    </Grid>
+                  )}
+                </Grid>
               </Card>
             </Grid>
           )}

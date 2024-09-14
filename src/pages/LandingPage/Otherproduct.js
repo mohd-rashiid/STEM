@@ -47,13 +47,12 @@ export default function OtherProduct() {
 
   const refId = query.split('?ref_id=')[1]?.split('&')[0];
 
-  console.log('Referral ID:', refId);
-
   const { alldatas } = useSelector((state) => ({
     loading: state.otherProducts.loading,
     error: state.otherProducts.error,
     alldatas: state.otherProducts.alldatas,
   }));
+  console.log('all other product:', alldatas);
 
   const { isMobile } = useDevice();
 

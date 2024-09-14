@@ -39,13 +39,17 @@ export default function CreateOtherProduct() {
     loading: state.otherProducts.updateLoading,
   }));
 
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('OTHER');
   const [formFieldData, setFormFieldData] = useState([]);
   const [webBannerPreview, setWebBannerPreview] = useState([]);
   const [appBannerPreview, setAppBannerPreview] = useState([]);
   const [webSectionImagePreview, setWebSectionImagePreview] = useState([]);
   const [appSectionImagePreview, setAppSectionImagePreview] = useState([]);
   const [activeTab, setActiveTab] = useState('basicDetail');
+
+  const handleSetselectedCategory = (category) => {
+    setSelectedCategory(category);
+  };
 
   const handleTabChange = (e, newValue) => {
     setActiveTab(newValue);
@@ -90,12 +94,14 @@ export default function CreateOtherProduct() {
   }, [otherProductDetails]);
 
   useEffect(() => {
-    setSelectedCategory(otherProductDetails?.category);
-    setFormFieldData(otherProductDetails?.form_data_fields);
-    setWebBannerPreview(otherProductDetails?.web_banner_images);
-    setAppBannerPreview(otherProductDetails?.app_banner_images);
-    setWebSectionImagePreview(otherProductDetails?.web_section_images);
-    setAppSectionImagePreview(otherProductDetails?.app_section_images);
+    if (otherProductDetails?._id) {
+      setSelectedCategory(otherProductDetails?.category);
+      setFormFieldData(otherProductDetails?.form_data_fields);
+      setWebBannerPreview(otherProductDetails?.web_banner_images);
+      setAppBannerPreview(otherProductDetails?.app_banner_images);
+      setWebSectionImagePreview(otherProductDetails?.web_section_images);
+      setAppSectionImagePreview(otherProductDetails?.app_section_images);
+    }
   }, [otherProductDetails]);
 
   const methods = useForm({
@@ -199,7 +205,7 @@ export default function CreateOtherProduct() {
                 <BasicDetailsSection
                   isPaymentRequired={isPaymentRequired}
                   selectedCategory={selectedCategory}
-                  setSelectedCategory={setSelectedCategory}
+                  setSelectedCategory={handleSetselectedCategory}
                 />
               )}
               {activeTab === 'formData' && (

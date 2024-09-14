@@ -2,18 +2,21 @@ import { format } from 'date-fns';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Typography } from '@mui/material';
+import { Stack, Switch, Typography } from '@mui/material';
+import PreviewIcon from '@mui/icons-material/Visibility';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { frontEndUrl } from 'src/server/api/http';
+import { updateOtherProductDetails } from 'src/server/api/otherProduct';
 
 import Label from 'src/components/label/label';
 
@@ -33,7 +36,16 @@ export default function OtherProductsTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, category, offer_price, price, partner_commission_amount, _id, createdAt } = row;
+  const {
+    title,
+    category,
+    offer_price,
+    price,
+    partner_commission_amount,
+    _id,
+    createdAt,
+    is_active,
+  } = row;
   const { partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     partnerDetails: state.partner.profile,
@@ -41,6 +53,20 @@ export default function OtherProductsTableRow({
 
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
+
+  const handleToggleActive = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        is_active: value,
+      },
+      otherProductId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateOtherProductDetails(UpdateCredentials));
+  };
 
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
@@ -103,6 +129,10 @@ export default function OtherProductsTableRow({
       </TableCell>
 
       <TableCell align="left">
+        <Switch checked={is_active} onChange={handleToggleActive} />
+      </TableCell>
+
+      <TableCell align="left">
         <Stack direction="row" spacing={1}>
           <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
             <Label
@@ -115,9 +145,38 @@ export default function OtherProductsTableRow({
                 cursor: 'pointer',
               }}
             >
-              Preview
+              <PreviewIcon
+                sx={{
+                  fontSize: '17px',
+                }}
+              />
             </Label>
           </Link>
+
+          <CopyToClipboard
+            text={
+              role === 'super_admin'
+                ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
+                : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
+            }
+            onCopy={handleCopy}
+          >
+            <Label
+              variant="soft"
+              sx={{
+                color: 'blue',
+                textTransform: 'none',
+                p: 1,
+                cursor: 'pointer',
+              }}
+            >
+              <ContentCopyIcon
+                sx={{
+                  fontSize: '17px',
+                }}
+              />
+            </Label>
+          </CopyToClipboard>
           {role === 'super_admin' && (
             <Link to={paths.dashboard.update_otherproduct(_id)}>
               <Label
@@ -134,27 +193,6 @@ export default function OtherProductsTableRow({
               </Label>
             </Link>
           )}
-          <CopyToClipboard
-            text={
-              role === 'super_admin'
-                ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
-                : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
-            }
-            onCopy={handleCopy}
-          >
-            <Label
-              variant="soft"
-              sx={{
-                backgroundColor: '#EAF4FF',
-                color: 'blue',
-                textTransform: 'none',
-                p: 1,
-                cursor: 'pointer',
-              }}
-            >
-              Copy link
-            </Label>
-          </CopyToClipboard>
         </Stack>
       </TableCell>
     </TableRow>

@@ -44,6 +44,7 @@ export default function Registrations() {
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
   const [exactOtherProduct, setExactOtherProduct] = useState('');
   const [allOtherproducts, setOtherProducts] = useState([]);
+  const [selctedParner, setSelectedPartner] = useState('');
 
   const { allRegistrations } = useSelector((state) => ({
     loading: state.registrations.loading,
@@ -59,6 +60,8 @@ export default function Registrations() {
     setDateRange(updatedDates);
   };
 
+  console.log('all partner', allRegistrations);
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -66,12 +69,14 @@ export default function Registrations() {
       limit: storedRowsPerPage || table.rowsPerPage,
       category: Category.toLocaleUpperCase(),
       otherproductId: exactOtherProduct._id,
+      partner: selctedParner.value,
       paymentType: '',
       country: '',
       state: '',
       dateFrom: dateRange.from,
       dateTo: dateRange.to,
       district: '',
+
       dispatch,
     };
     dispatch(getAllRegistrations(credentials));
@@ -85,6 +90,7 @@ export default function Registrations() {
     Category,
     storedRowsPerPage,
     searchText,
+    selctedParner,
   ]);
 
   const handleProductSelect = (selectedProductName) => {
@@ -112,6 +118,7 @@ export default function Registrations() {
     { id: 'name', label: 'Name' },
     { id: 'contact', label: 'Contact' },
     { id: 'otherprouct', label: 'Other Product' },
+    { id: 'partner', label: 'Partner' },
     { id: 'status', label: 'Status' },
     { id: 'price', label: 'Price' },
     { id: 'action', label: 'Action' },
@@ -138,6 +145,7 @@ export default function Registrations() {
             otherProducts={allOtherproducts}
             setOtherProducts={handleProductSelect}
             otherProductvalue={exactOtherProduct}
+            setSelectedPartner={setSelectedPartner}
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
