@@ -15,9 +15,9 @@ import Label from 'src/components/label';
 // ----------------------------------------------------------------------
 
 export default function RegistrationsTableRow({ row, selected }) {
-  const { name, email, phone, is_paid, _id, createdAt,partner } = row;
+  const { name, email, phone, is_paid, _id, createdAt, partner } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
-  
+
   const { role } = useGetRoles();
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
@@ -64,7 +64,6 @@ export default function RegistrationsTableRow({ row, selected }) {
       <TableCell>{title}</TableCell>
 
       <TableCell>{partner?.name}</TableCell>
-
 
       {is_payment_required ? (
         <TableCell>
