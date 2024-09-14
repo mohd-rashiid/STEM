@@ -28,6 +28,7 @@ export default function OtherProductForm({
   offerAmount,
   productId,
   isPaymentRequired,
+  refId,
 }) {
   // const router = useRouter();
   const Razorpay = useRazorpay();
@@ -152,6 +153,10 @@ export default function OtherProductForm({
   // };
 
   const onSubmit = async (data) => {
+    if (data.PHONE) {
+      data.PHONE = data.PHONE.toString();
+    }
+
     const customFieldsArray = [];
 
     const lowerCaseData = Object.keys(data).reduce((acc, key) => {
@@ -174,6 +179,7 @@ export default function OtherProductForm({
     const credentials = {
       dispatch,
       reset,
+      setModalOpen,
       state: {
         ...lowerCaseData,
         other_product: productId,
@@ -181,6 +187,7 @@ export default function OtherProductForm({
         country: selectedCountry?.value || null,
         state: selectedState?.value || null,
         district: selectedDistrict?.value || null,
+        referral_id: refId || null,
       },
     };
 
@@ -352,8 +359,8 @@ export default function OtherProductForm({
     setSelectedCountry(newValue || '');
   };
 
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
+  const handleEntersCountry = (event) => {
+    setCountrySearchText(event.target.value);
   };
 
   const optionState = [
@@ -415,9 +422,12 @@ export default function OtherProductForm({
               // eslint-disable-next-line no-nested-ternary
               fieldData?.default_field === 'EMAIL'
                 ? 'email'
-                : fieldData.is_default_field
-                  ? fieldData.field_type
-                  : fieldData.custom_field?.type
+                : // eslint-disable-next-line no-nested-ternary
+                  fieldData?.default_field === 'PHONE'
+                  ? 'number'
+                  : fieldData.is_default_field
+                    ? fieldData.field_type
+                    : fieldData.custom_field?.type
             }
             required={
               fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field?.required
@@ -473,7 +483,7 @@ export default function OtherProductForm({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="State"
+                    label="State/Emirates/Province"
                     name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
@@ -685,6 +695,7 @@ OtherProductForm.propTypes = {
   ),
   offerAmount: PropTypes.string,
   productId: PropTypes.string,
+  refId: PropTypes.string,
   isPaymentRequired: PropTypes.bool,
 };
 

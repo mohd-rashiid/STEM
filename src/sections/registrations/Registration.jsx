@@ -19,7 +19,7 @@ export default function RegistrationsTableRow({ row, selected }) {
   const { title, offer_price, price, is_payment_required } = row.other_product;
   const { role } = useGetRoles();
 
-  const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
+  const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
   const priceDisplay =
     price === 0 ? (
@@ -43,18 +43,15 @@ export default function RegistrationsTableRow({ row, selected }) {
     <TableRow hover selected={selected}>
       <TableCell>
         <Stack direction="column" spacing={0.5}>
-          <Typography sx={{ fontWeight: 'bold' }} variant="body2">
-            {formattedDate}
-          </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+          <Typography variant="body2">{formattedDate}</Typography>
+          <Typography variant="body2" sx={{ fontSize: '0.75rem', color: 'gray' }}>
             {createdAt ? format(new Date(createdAt), 'hh:mm a') : ''}
           </Typography>
         </Stack>
       </TableCell>
-
       {/* Name */}
 
-      <TableCell sx={{ fontWeight: 'bold' }}>{name}</TableCell>
+      <TableCell>{name}</TableCell>
 
       <TableCell>
         <Stack direction="column" spacing={0.5}>
@@ -63,7 +60,7 @@ export default function RegistrationsTableRow({ row, selected }) {
         </Stack>
       </TableCell>
 
-      <TableCell sx={{ fontWeight: 'bold' }}>{title}</TableCell>
+      <TableCell>{title}</TableCell>
 
       {is_payment_required ? (
         <TableCell>
@@ -81,19 +78,24 @@ export default function RegistrationsTableRow({ row, selected }) {
 
       <TableCell>{priceDisplay}</TableCell>
 
-        <TableCell align="left">
-          <Stack direction="row" alignItems="center" spacing={1}>
-            <Link to={role === 'super_admin'?paths.dashboard.registration_view(_id): paths.dashboard.registration_view_partner(_id)}>
-              <Label
-                variant="soft"
-                sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
-              >
-                View
-              </Label>
-            </Link>
-          </Stack>
-        </TableCell>
-      
+      <TableCell align="left">
+        <Stack direction="row" alignItems="center" spacing={1}>
+          <Link
+            to={
+              role === 'super_admin'
+                ? paths.dashboard.registration_view(_id)
+                : paths.dashboard.registration_view_partner(_id)
+            }
+          >
+            <Label
+              variant="soft"
+              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
+            >
+              View
+            </Label>
+          </Link>
+        </Stack>
+      </TableCell>
     </TableRow>
   );
 }

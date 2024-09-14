@@ -2,7 +2,7 @@ import { format } from 'date-fns';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import Button from '@mui/material/Button';
@@ -43,6 +43,11 @@ export default function OtherProductsTableRow({
 }) {
   const { title, category, offer_price, price, partner_commission_amount, _id, createdAt } = row;
 
+  const { partnerDetails } = useSelector((state) => ({
+    loading: state.Course.loading,
+    courseList: state.Course.courses,
+    partnerDetails: state.partner.profile,
+  }));
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -63,7 +68,7 @@ export default function OtherProductsTableRow({
     confirm.onFalse();
   };
 
-  const formattedDate = createdAt ? format(new Date(createdAt), 'MM/dd/yyyy') : '';
+  const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
   const formattedTitle = title?.replace(/\s+/g, '-');
 
   const priceDisplay =
@@ -129,41 +134,29 @@ export default function OtherProductsTableRow({
                 Preview
               </Label>
             </Link>
-            {role === 'super_admin' ? (
-              <Link to={paths.dashboard.update_otherproduct(_id)}>
-                <Label
-                  variant="soft"
-                  sx={{
-                    backgroundColor: '#EAF4FF',
-                    color: 'blue',
-                    textTransform: 'none',
-                    p: 2,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Edit
-                </Label>
-              </Link>
-            ) : (
-              <CopyToClipboard
-                text={`${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`}
-                onCopy={handleCopy}
+
+            <CopyToClipboard
+              text={
+                role === 'super_admin'
+                  ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
+                  : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
+              }
+              onCopy={handleCopy}
+            >
+              <Label
+                variant="soft"
+                color="primary"
+                sx={{
+                  backgroundColor: '#EAF4FF',
+                  color: 'blue',
+                  textTransform: 'none',
+                  p: 2,
+                  cursor: 'pointer',
+                }}
               >
-                <Label
-                  variant="soft"
-                  color="primary"
-                  sx={{
-                    backgroundColor: '#EAF4FF',
-                    color: 'blue',
-                    textTransform: 'none',
-                    p: 2,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Copy link
-                </Label>
-              </CopyToClipboard>
-            )}
+                Copy link
+              </Label>
+            </CopyToClipboard>
           </Stack>
         </TableCell>
 
