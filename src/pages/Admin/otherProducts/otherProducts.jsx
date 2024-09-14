@@ -72,6 +72,8 @@ export default function OtherProducts() {
     { id: 'price', label: 'Price' },
     { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },
+    { id: 'active', label: 'Active' },
+
     { id: 'action', label: 'Action' },
   ];
 
