@@ -2,13 +2,13 @@ import { format } from 'date-fns';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import { useDispatch, useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
+import { useDispatch, useSelector } from 'react-redux';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Switch, Typography } from '@mui/material';
 import PreviewIcon from '@mui/icons-material/Visibility';
+import { Stack, Switch, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 import { paths } from 'src/routes/routes/paths';
