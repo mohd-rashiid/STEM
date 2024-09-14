@@ -64,11 +64,7 @@ export default function RegistrationTableToolbar({
       }}
     >
       {/* Left section: Search & Autocomplete */}
-      <Stack
-        direction="row"
-        spacing={2}
-        sx={{ flexGrow: 1, alignItems: 'center' }}
-      >
+      <Stack direction="row" spacing={2} sx={{ flexGrow: 1, alignItems: 'center' }}>
         <TextField
           sx={{
             width: { xs: '100%', sm: '45%', lg: '200px' }, // Full width on small screens, smaller on larger
@@ -94,9 +90,7 @@ export default function RegistrationTableToolbar({
             setOtherProducts(newValue || '');
           }}
           getOptionLabel={(option) => option.title || ''}
-          renderInput={(params) => (
-            <TextField {...params} label="Other Product" size="small" />
-          )}
+          renderInput={(params) => <TextField {...params} label="Other Product" size="small" />}
         />
       </Stack>
 
