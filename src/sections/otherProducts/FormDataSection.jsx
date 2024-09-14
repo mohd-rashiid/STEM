@@ -160,7 +160,7 @@ export const FormFieldList = ({
         </Tooltip>
         <FeedIcon />
         <Typography variant="subtitle1" display="flex">
-          {item?.custom_field?.title || item?.custom_field?.label ||  item?.default_field
+          {item?.custom_field?.title || item?.custom_field?.label || item?.default_field
             ? capitalizeFirstLetter(
                 item?.default_field
                   ? item?.default_field

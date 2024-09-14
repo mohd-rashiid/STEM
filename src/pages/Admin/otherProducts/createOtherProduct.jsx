@@ -227,6 +227,7 @@ export default function CreateOtherProduct() {
               <Stack direction="row" justifyContent="end">
                 <LoadingButton
                   loading={loading}
+                  sx={{ marginTop: '13px' }}
                   type="submit"
                   size="small"
                   variant="contained"
