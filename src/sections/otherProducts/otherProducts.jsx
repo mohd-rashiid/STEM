@@ -17,7 +17,6 @@ import { frontEndUrl } from 'src/server/api/http';
 
 import Label from 'src/components/label/label';
 
-
 // ----------------------------------------------------------------------
 
 export default function OtherProductsTableRow({
@@ -40,7 +39,6 @@ export default function OtherProductsTableRow({
     partnerDetails: state.partner.profile,
   }));
 
-
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
 
@@ -48,76 +46,79 @@ export default function OtherProductsTableRow({
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
 
-
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
   const formattedTitle = title?.replace(/\s+/g, '-');
 
-  const priceDisplay = price === 0 ? (
-    <Label variant="soft" color="success" sx={{ fontWeight: 'bold' }}>
-      Free
-    </Label>
-  ) : (
-    <Stack direction="row" alignItems="center" spacing={1}>
-      {offer_price > 0 && (
-        <Typography variant="caption" sx={{ color: 'text.secondary', textDecoration: 'line-through' }}>
-          ₹{price}
+  const priceDisplay =
+    price === 0 ? (
+      <Label variant="soft" color="success" sx={{ fontWeight: 'bold' }}>
+        Free
+      </Label>
+    ) : (
+      <Stack direction="row" alignItems="center" spacing={1}>
+        {offer_price > 0 && (
+          <Typography
+            variant="caption"
+            sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+          >
+            ₹{price}
+          </Typography>
+        )}
+        <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+          ₹{offer_price > 0 ? offer_price : price}
         </Typography>
-      )}
-      <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
-        ₹{offer_price > 0 ? offer_price : price}
-      </Typography>
-    </Stack>
-  );
+      </Stack>
+    );
 
   return (
     <TableRow hover selected={selected}>
-        <TableCell>
-          <Typography variant="body2" sx={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
-            {title}
-          </Typography>
-        </TableCell>
+      <TableCell>
+        <Typography variant="body2" sx={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
+          {title}
+        </Typography>
+      </TableCell>
 
-        <TableCell align="start">
-          <Label
-            variant="soft"
-            color={category === 'OTHER' ? 'secondary' : 'success'}
-            sx={{ borderRadius: 1, px: 2, textTransform: 'capitalize' }}
-          >
-            {category}
-          </Label>
-        </TableCell>
+      <TableCell align="start">
+        <Label
+          variant="soft"
+          color={category === 'OTHER' ? 'secondary' : 'success'}
+          sx={{ borderRadius: 1, px: 2, textTransform: 'capitalize' }}
+        >
+          {category}
+        </Label>
+      </TableCell>
 
-        <TableCell align="start">{priceDisplay}</TableCell>
+      <TableCell align="start">{priceDisplay}</TableCell>
 
-        <TableCell align="left">
-          <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
-            ₹{partner_commission_amount}
-          </Typography>
-        </TableCell>
+      <TableCell align="left">
+        <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+          ₹{partner_commission_amount}
+        </Typography>
+      </TableCell>
 
-        <TableCell align="left">
-          <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            {formattedDate}
-          </Typography>
-        </TableCell>
+      <TableCell align="left">
+        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+          {formattedDate}
+        </Typography>
+      </TableCell>
 
-        <TableCell align="left">
-          <Stack direction="row" spacing={1}>
-            <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
-              <Label
-                variant="soft"
-                sx={{
-                  backgroundColor: '#EAF4FF',
-                  color: 'blue',
-                  textTransform: 'none',
-                  p: 1,
-                  cursor: 'pointer',
-                }}
-              >
-                Preview
-              </Label>
-            </Link>
-         {role === 'super_admin' &&(
+      <TableCell align="left">
+        <Stack direction="row" spacing={1}>
+          <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
+            <Label
+              variant="soft"
+              sx={{
+                backgroundColor: '#EAF4FF',
+                color: 'blue',
+                textTransform: 'none',
+                p: 1,
+                cursor: 'pointer',
+              }}
+            >
+              Preview
+            </Label>
+          </Link>
+          {role === 'super_admin' && (
             <Link to={paths.dashboard.update_otherproduct(_id)}>
               <Label
                 variant="soft"
@@ -132,31 +133,31 @@ export default function OtherProductsTableRow({
                 Edit
               </Label>
             </Link>
-                 )}
-            <CopyToClipboard
-              text={
-                role === 'super_admin'
-                  ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
-                  : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
-              }
-              onCopy={handleCopy}
+          )}
+          <CopyToClipboard
+            text={
+              role === 'super_admin'
+                ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
+                : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
+            }
+            onCopy={handleCopy}
+          >
+            <Label
+              variant="soft"
+              sx={{
+                backgroundColor: '#EAF4FF',
+                color: 'blue',
+                textTransform: 'none',
+                p: 1,
+                cursor: 'pointer',
+              }}
             >
-              <Label
-                variant="soft"
-                sx={{
-                  backgroundColor: '#EAF4FF',
-                  color: 'blue',
-                  textTransform: 'none',
-                  p: 1,
-                  cursor: 'pointer',
-                }}
-              >
-                Copy link
-              </Label>
-            </CopyToClipboard>
-          </Stack>
-        </TableCell>
-      </TableRow>
+              Copy link
+            </Label>
+          </CopyToClipboard>
+        </Stack>
+      </TableCell>
+    </TableRow>
   );
 }
 
