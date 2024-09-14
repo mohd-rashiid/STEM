@@ -12,6 +12,7 @@ export const getAllRegistrations = createAsyncThunk(
     dispatch,
     paymentType,
     otherproductId,
+    partner,
     country,
     state,
     district,
@@ -22,7 +23,7 @@ export const getAllRegistrations = createAsyncThunk(
       const response = await get(
         `registration/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
           limit ?? 5
-        }&other_product=${otherproductId || ''}&payment_type=${paymentType || ''}&country=${
+        }&other_product=${otherproductId || ''}&partner=${partner || ''}&payment_type=${paymentType || ''}&country=${
           country || ''
         }&state=${state || ''}&district=${district || ''}&dateFrom=${dateFrom || ''}&dateTo=${
           dateTo || ''

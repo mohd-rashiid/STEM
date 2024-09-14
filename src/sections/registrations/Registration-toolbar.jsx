@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { Stack, TextField, Autocomplete } from '@mui/material';
+import { Box, Stack, TextField, Autocomplete } from '@mui/material';
+
+import { getAllPartner } from 'src/server/api/partner';
 
 export default function RegistrationTableToolbar({
   searchValue,
@@ -10,10 +14,47 @@ export default function RegistrationTableToolbar({
   otherProducts,
   setOtherProducts,
   otherProductvalue,
+  setSelectedPartner,
 }) {
+  const { partnersList } = useSelector((state) => ({
+    loading: state.partner.loading,
+    partnersList: state.partner.partner,
+  }));
+
+  const [partnerSearchText, setPartnerSearchText] = useState('');
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: partnerSearchText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllPartner(credentials));
+  }, [dispatch, partnerSearchText]);
+
+  const optionPartner = [
+    { label: 'All', value: '' },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handlePartnerAutocompleteChange = (e, newValue) => {
+    setSelectedPartner(newValue || '');
+  };
+
+  const handlePartnerTextFieldChange = (event) => {
+    setPartnerSearchText(event.target.value);
+  };
+
   return (
     <Stack
-      direction="row"
+      direction={{ xs: 'column', lg: 'row' }} // Stack items in a column on smaller screens, row on larger
+      spacing={2}
       sx={{
         p: 2.5,
         justifyContent: 'space-between',
@@ -23,10 +64,14 @@ export default function RegistrationTableToolbar({
       }}
     >
       {/* Left section: Search & Autocomplete */}
-      <Stack direction="row" spacing={2} sx={{ flexBasis: '60%', flexGrow: 1 }}>
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{ flexGrow: 1, alignItems: 'center' }}
+      >
         <TextField
           sx={{
-            width: { xs: '45%', sm: '45%', md: '300px' },
+            width: { xs: '100%', sm: '45%', lg: '200px' }, // Full width on small screens, smaller on larger
             height: '40px',
           }}
           size="small"
@@ -38,7 +83,7 @@ export default function RegistrationTableToolbar({
         <Autocomplete
           id="otherProduct-select-demo"
           sx={{
-            width: { xs: '45%', sm: '45%', md: '250px' },
+            width: { xs: '100%', sm: '45%', lg: '200px' }, // Adapt width for screen sizes
             height: '40px',
           }}
           options={otherProducts}
@@ -46,22 +91,53 @@ export default function RegistrationTableToolbar({
           size="small"
           value={otherProductvalue || null}
           onChange={(event, newValue) => {
-            if (newValue) {
-              setOtherProducts(newValue);
-            } else {
-              setOtherProducts('');
-            }
+            setOtherProducts(newValue || '');
           }}
           getOptionLabel={(option) => option.title || ''}
-          renderInput={(params) => <TextField {...params} label="Other Product" size="small" />}
+          renderInput={(params) => (
+            <TextField {...params} label="Other Product" size="small" />
+          )}
         />
       </Stack>
+
+      {/* Partner Autocomplete */}
+      <Autocomplete
+        id="partnerType-select-demo"
+        sx={{ width: { xs: '100%', lg: '250px' } }} // Full width on small screens, narrower on larger
+        options={optionPartner}
+        autoHighlight
+        size="small"
+        className="small-select"
+        getOptionLabel={(option) => option.label}
+        onChange={handlePartnerAutocompleteChange}
+        renderOption={(props, option) => (
+          <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+            {option.label}
+          </Box>
+        )}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Partner"
+            onChange={handlePartnerTextFieldChange}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
+          />
+        )}
+      />
 
       {/* Right section: Date Filters */}
       <Stack
         direction="row"
         spacing={2}
-        sx={{ flexBasis: '40%', flexGrow: 1, justifyContent: 'flex-end' }}
+        sx={{
+          flexGrow: 1,
+          justifyContent: 'flex-end',
+          alignItems: 'center',
+          width: { xs: '100%', lg: 'auto' }, // Full width on small screens
+        }}
       >
         {/* From Date */}
         <TextField
@@ -71,6 +147,7 @@ export default function RegistrationTableToolbar({
           type="date"
           variant="filled"
           InputLabelProps={{ shrink: true }}
+          sx={{ width: { xs: '100%', lg: '150px' } }}
           value={dateValue.from}
           onChange={(e) => setDate('from', e.target.value)}
         />
@@ -83,6 +160,7 @@ export default function RegistrationTableToolbar({
           type="date"
           variant="filled"
           InputLabelProps={{ shrink: true }}
+          sx={{ width: { xs: '100%', lg: '150px' } }}
           value={dateValue.to}
           onChange={(e) => setDate('to', e.target.value)}
         />
@@ -94,11 +172,10 @@ export default function RegistrationTableToolbar({
 RegistrationTableToolbar.propTypes = {
   searchValue: PropTypes.string,
   onSearch: PropTypes.func,
-  filters: PropTypes.string,
-  onCategory: PropTypes.func,
   dateValue: PropTypes.object,
   setDate: PropTypes.func,
   setOtherProducts: PropTypes.func,
   otherProductvalue: PropTypes.string,
   otherProducts: PropTypes.arrayOf(PropTypes.object),
+  setSelectedPartner: PropTypes.func,
 };
