@@ -42,7 +42,7 @@ export default function SaleTableRow({
   rowsPerPage,
   minimal,
 }) {
-  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item } = row;
+  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item, amount, other_product } = row;
   // const navigate = useNavigate();
 
   const dispatch = useDispatch();
@@ -73,6 +73,31 @@ export default function SaleTableRow({
     // handleCloseDeleteDialog();
   };
   // console.log(currency);
+
+  const getSaleItemDetails = () => {
+    switch (type) {
+      case "other":
+        return {
+          title: other_product?.title,
+          subtitle: 'Registration'
+        }
+      
+      case "course":
+        return {
+          title: course?.title,
+          subtitle: ''
+        }
+    
+      case "school":
+        return {
+          title: school?.name,
+          subtitle: school?.email
+        }
+
+      default:
+        break;
+    }
+  };
 
   return (
     <>
@@ -163,14 +188,29 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
+          {other_product && (
+            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+
+            <ListItemText
+              primary={getSaleItemDetails()?.title}
+              secondary={getSaleItemDetails()?.subtitle ?? ''}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+            </TableCell>
+          )}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
-            {type}
+            {type === "other" ? "Other Product" : type}
           </TableCell>
 
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              ₹ {total_price}
+              ₹ {amount}
             </Typography>
           </TableCell>
 
