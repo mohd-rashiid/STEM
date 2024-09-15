@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import ListItemText from '@mui/material/ListItemText';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import { Box, Grid, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
-import ListItemText from '@mui/material/ListItemText';
 
 import noImage from 'src/assets/other/noImage.png';
 // components
@@ -32,26 +32,26 @@ export default function SaleSingleViewDialog({ open, setOpen, saleData, setSaleI
 
   const getSaleItemDetails = () => {
     switch (saleData?.type) {
-      case "other":
+      case 'other':
         return {
           title: saleData?.other_product?.title,
-          subtitle: 'Other Product'
-        }
-      
-      case "course":
+          subtitle: 'Other Product',
+        };
+
+      case 'course':
         return {
           title: saleData?.course?.title,
-          subtitle: 'Course'
-        }
-    
-      case "school":
+          subtitle: 'Course',
+        };
+
+      case 'school':
         return {
           title: saleData?.school?.name,
-          subtitle: 'School'
-        }
+          subtitle: 'School',
+        };
 
       default:
-        break;
+        return '';
     }
   };
 
@@ -69,8 +69,7 @@ export default function SaleSingleViewDialog({ open, setOpen, saleData, setSaleI
         <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
           <Grid item>
             {/* <img src={product} alt="product" /> */}
-            {saleData?.course?.images &&
-            saleData?.course?.images.length > 0 ? (
+            {saleData?.course?.images && saleData?.course?.images.length > 0 ? (
               <img
                 style={{ width: '48px', height: '48px', borderRadius: '12px' }}
                 src={saleData?.course?.images[0].url}
@@ -96,7 +95,7 @@ export default function SaleSingleViewDialog({ open, setOpen, saleData, setSaleI
                 {saleData?.school?.email}
               </Typography>
             ) : null} */}
-            
+
             <ListItemText
               primary={getSaleItemDetails()?.title}
               secondary={getSaleItemDetails()?.subtitle}

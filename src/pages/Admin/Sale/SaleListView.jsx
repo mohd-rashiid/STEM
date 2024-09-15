@@ -2,7 +2,6 @@ import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
-import { fDate } from 'src/utils/format-time';
 
 import Tab from '@mui/material/Tab';
 import { Chip } from '@mui/material';
@@ -25,7 +24,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { isAfter } from 'src/utils/format-time';
+import { fDate , isAfter } from 'src/utils/format-time';
 
 import { getAllSale } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -292,7 +291,7 @@ export default function SaleListView() {
         }
 
       default:
-        break;
+        return "";
     }
   };
 
