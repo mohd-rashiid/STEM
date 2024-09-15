@@ -6,6 +6,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import { Box, Grid, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
+import ListItemText from '@mui/material/ListItemText';
 
 import noImage from 'src/assets/other/noImage.png';
 // components
@@ -17,16 +18,41 @@ SaleSingleViewDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   setSaleId: PropTypes.func,
-  isUpdate: PropTypes.object,
+  saleData: PropTypes.object,
 };
 
-export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleId }) {
+export default function SaleSingleViewDialog({ open, setOpen, saleData, setSaleId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  console.log(isUpdate);
+  console.log(saleData);
   const handleClose = () => {
     setOpen(false);
     setSaleId({});
+  };
+
+  const getSaleItemDetails = () => {
+    switch (saleData?.type) {
+      case "other":
+        return {
+          title: saleData?.other_product?.title,
+          subtitle: 'Other Product'
+        }
+      
+      case "course":
+        return {
+          title: saleData?.course?.title,
+          subtitle: 'Course'
+        }
+    
+      case "school":
+        return {
+          title: saleData?.school?.name,
+          subtitle: 'School'
+        }
+
+      default:
+        break;
+    }
   };
 
   const renderSaleDetails = (
@@ -43,11 +69,11 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
         <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
           <Grid item>
             {/* <img src={product} alt="product" /> */}
-            {isUpdate?.sale_item?.course?.images &&
-            isUpdate?.sale_item?.course?.images.length > 0 ? (
+            {saleData?.course?.images &&
+            saleData?.course?.images.length > 0 ? (
               <img
                 style={{ width: '48px', height: '48px', borderRadius: '12px' }}
-                src={isUpdate?.sale_item?.course?.images[0].url}
+                src={saleData?.course?.images[0].url}
                 alt="course img"
               />
             ) : (
@@ -59,27 +85,41 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
             )}
           </Grid>
           <Grid item sx={{ display: 'flex', flexDirection: 'column', marginLeft: '1rem' }}>
-            {isUpdate?.sale_item?.course?.title ? (
-              <Typography variant="body2">{isUpdate?.sale_item?.course?.title}</Typography>
+            {/* {saleData?.course?.title ? (
+              <Typography variant="body2">{saleData?.course?.title}</Typography>
             ) : null}
-            {isUpdate?.sale_item?.school?.name ? (
-              <Typography variant="body2">{isUpdate?.sale_item?.school?.name}</Typography>
+            {saleData?.school?.name ? (
+              <Typography variant="body2">{saleData?.school?.name}</Typography>
             ) : null}
-            {isUpdate?.sale_item?.school?.email ? (
+            {saleData?.school?.email ? (
               <Typography variant="body2" sx={{ color: '#919EAB' }}>
-                {isUpdate?.sale_item?.school?.email}
+                {saleData?.school?.email}
               </Typography>
-            ) : null}
+            ) : null} */}
+            
+            <ListItemText
+              primary={getSaleItemDetails()?.title}
+              secondary={getSaleItemDetails()?.subtitle}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
           </Grid>
         </Stack>
-        <Stack sx={{ flexDirection: 'row' }}>
+        {/* <Stack sx={{ flexDirection: 'row' }}>
           <Grid item sx={{ mx: '5rem' }}>
             <Typography variant="body2">x1</Typography>
           </Grid>
           <Grid item sx={{}}>
-            <Typography variant="subtitle2"> ₹150</Typography>
+            <Typography variant="subtitle2"> ₹{saleData?.amount}</Typography>
           </Grid>
-        </Stack>
+        </Stack> */}
+        <Grid>
+          <Typography variant="subtitle2"> ₹ {saleData?.amount}</Typography>
+        </Grid>
       </Stack>
 
       {/* total */}
@@ -106,7 +146,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               </Typography>
             </Grid>
           </Grid> */}
-          {isUpdate?.discount && (
+          {saleData?.discount && (
             <Grid
               sx={{
                 display: 'flex',
@@ -124,12 +164,12 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
                 {' '}
                 <Typography variant="subtitle2" sx={{ color: '#22C55E' }}>
-                  ₹ {isUpdate?.discount}
+                  ₹ {saleData?.discount}
                 </Typography>
               </Grid>
             </Grid>
           )}
-          {isUpdate?.item_price && (
+          {/* {saleData?.amount && (
             <Grid
               sx={{
                 display: 'flex',
@@ -144,11 +184,11 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               </Grid>
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
                 {' '}
-                <Typography variant="subtitle2">₹ {isUpdate?.item_price}</Typography>
+                <Typography variant="subtitle2">₹ {saleData?.amount}</Typography>
               </Grid>
             </Grid>
-          )}
-          {isUpdate?.total_price && (
+          )} */}
+          {saleData?.amount && (
             <Grid
               sx={{
                 display: 'flex',
@@ -161,7 +201,7 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
                 <Typography variant="subtitle2">Total</Typography>
               </Grid>
               <Grid sx={{ minWidth: '150px', display: 'flex', justifyContent: 'flex-end' }}>
-                <Typography variant="subtitle2">₹ {isUpdate?.total_price}</Typography>
+                <Typography variant="subtitle2">₹ {saleData?.amount}</Typography>
               </Grid>
             </Grid>
           )}
@@ -195,18 +235,18 @@ export default function SaleSingleViewDialog({ open, setOpen, isUpdate, setSaleI
               }}
             >
               <Typography variant="subtitle2">Sale Items Details</Typography>
-              {isUpdate?.status && (
+              {saleData?.status && (
                 <Label
                   variant="soft"
                   color={
-                    (isUpdate?.status === 'approved' && 'success') ||
-                    (isUpdate?.status === 'processing' && 'warning') ||
-                    (isUpdate?.status === 'overdue' && 'rejected') ||
+                    (saleData?.status === 'approved' && 'success') ||
+                    (saleData?.status === 'processing' && 'warning') ||
+                    (saleData?.status === 'overdue' && 'rejected') ||
                     'default'
                   }
                   sx={{ marginLeft: 2 }}
                 >
-                  {isUpdate?.status}
+                  {saleData?.status}
                 </Label>
               )}
             </Box>
