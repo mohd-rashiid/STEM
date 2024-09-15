@@ -42,7 +42,7 @@ export default function SaleTableRow({
   rowsPerPage,
   minimal,
 }) {
-  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item, amount, other_product } = row;
+  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item, amount, other_product, course, school } = row;
   // const navigate = useNavigate();
 
   const dispatch = useDispatch();
@@ -95,7 +95,7 @@ export default function SaleTableRow({
         }
 
       default:
-        break;
+        return "";
     }
   };
 
