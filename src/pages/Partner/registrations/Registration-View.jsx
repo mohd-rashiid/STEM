@@ -38,7 +38,8 @@ export default function RegistrationView() {
     return <Typography>Loading...</Typography>;
   }
 
-  const { name, amount, email, phone, country, district, state, is_paid, other_product } = singleVeiwData;
+  const { name, amount, email, phone, country, district, state, is_paid, other_product } =
+    singleVeiwData;
 
   return (
     <>
@@ -95,7 +96,7 @@ export default function RegistrationView() {
                 </Stack>
                 <Stack direction="row">
                   <Typography variant="body1" sx={{ flexBasis: '30%', fontWeight: 'bold' }}>
-                    State:
+                    State/Emirates/Province:
                   </Typography>
                   <Typography variant="body1" sx={{ flexGrow: 1, textAlign: 'right' }}>
                     {state?.name || 'N/A'}
@@ -103,7 +104,7 @@ export default function RegistrationView() {
                 </Stack>
                 <Stack direction="row">
                   <Typography variant="body1" sx={{ flexBasis: '30%', fontWeight: 'bold' }}>
-                    District:
+                    District/City:
                   </Typography>
                   <Typography variant="body1" sx={{ flexGrow: 1, textAlign: 'right' }}>
                     {district?.name || 'N/A'}

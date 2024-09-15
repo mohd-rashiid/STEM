@@ -46,7 +46,7 @@ export default function OtherProducts() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const {role} = useGetRoles()
+  const { role } = useGetRoles();
 
   const { allCounts, allOtherProducts } = useSelector((state) => ({
     loading: state.otherProducts.loading,
@@ -72,6 +72,8 @@ export default function OtherProducts() {
     { id: 'price', label: 'Price' },
     { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },
+    { id: 'active', label: 'Active' },
+
     { id: 'action', label: 'Action' },
   ];
 
@@ -89,7 +91,7 @@ export default function OtherProducts() {
 
   // Get all counts for each tab
   useEffect(() => {
-    if (role === "super_admin") {
+    if (role === 'super_admin') {
       const credentials = {
         page: table.page + 1,
         search: searchText || '',
@@ -125,12 +127,6 @@ export default function OtherProducts() {
       label: 'Draft',
       color: 'info',
       count: allcounts?.draftedOtherProducts || 0,
-    },
-    {
-      value: 'deleted',
-      label: 'Deleted',
-      color: 'error',
-      count: allcounts?.deletedOtherProducts || 0,
     },
   ];
 
@@ -171,57 +167,59 @@ export default function OtherProducts() {
     <>
       <MetaHelmet title="Other Products" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
-        {role === "super_admin" && (
-        <CustomBreadcrumbs
-          heading="Other Products"
-          links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
-          action={
-            <Stack spacing={2} flexDirection="row" alignItems="center">
-              {/* <Link to={paths.dashboard.create_otherproduct}> */}
-              <Button
-                onClick={handleCreate}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Create
-              </Button>
-              {/* </Link> */}
-            </Stack>
-          }
-          sx={{ mb: { xs: 3, md: 5 } }}
-        />
-      )}
+        {role === 'super_admin' && (
+          <CustomBreadcrumbs
+            heading="Other Products"
+            links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
+            action={
+              <Stack spacing={2} flexDirection="row" alignItems="center">
+                {/* <Link to={paths.dashboard.create_otherproduct}> */}
+                <Button
+                  onClick={handleCreate}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Create
+                </Button>
+                {/* </Link> */}
+              </Stack>
+            }
+            sx={{ mb: { xs: 3, md: 5 } }}
+          />
+        )}
 
         <Card>
-        {role === "super_admin" && (
-          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
-            <Tabs
-              value={sort}
-              onChange={handleTabChange}
-              sx={{
-                px: 2.5,
-                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-              }}
-            >
-              {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                  iconPosition="end"
-                  icon={
-                    <Label
-                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                      color={tab.color}
-                    >
-                      {tab.count}
-                    </Label>
-                  }
-                />
-              ))}
-            </Tabs>
-          </Stack>
-        )}
+          {role === 'super_admin' && (
+            <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+              <Tabs
+                value={sort}
+                onChange={handleTabChange}
+                sx={{
+                  px: 2.5,
+                  boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+                }}
+              >
+                {TABS?.map((tab) => (
+                  <Tab
+                    key={tab.value}
+                    value={tab.value}
+                    label={tab.label}
+                    iconPosition="end"
+                    icon={
+                      <Label
+                        variant={
+                          ((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'
+                        }
+                        color={tab.color}
+                      >
+                        {tab.count}
+                      </Label>
+                    }
+                  />
+                ))}
+              </Tabs>
+            </Stack>
+          )}
 
           <OtherProductTableToolbar
             searchValue={searchText}

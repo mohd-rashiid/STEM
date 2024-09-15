@@ -117,9 +117,10 @@ const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
 
-const PartnerRegistrations = lazy(()=> import('src/pages/Partner/registrations/Registrations'))
-const PartnerRegistrationsView = lazy(()=> import('src/pages/Partner/registrations/Registration-View'))
-
+const PartnerRegistrations = lazy(() => import('src/pages/Partner/registrations/Registrations'));
+const PartnerRegistrationsView = lazy(
+  () => import('src/pages/Partner/registrations/Registration-View')
+);
 
 // LMS
 const lmsRoutes = [
@@ -694,11 +695,11 @@ const partnerRoutes = [
   },
   {
     path: 'registrations-partner',
-    element: <PartnerRegistrations/>,
+    element: <PartnerRegistrations />,
   },
   {
     path: 'registrations-view/:id',
-    element: <PartnerRegistrationsView/>,
+    element: <PartnerRegistrationsView />,
   },
 ];
 

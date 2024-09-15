@@ -28,6 +28,7 @@ export default function OtherProductForm({
   offerAmount,
   productId,
   isPaymentRequired,
+  refId,
 }) {
   // const router = useRouter();
   const Razorpay = useRazorpay();
@@ -151,7 +152,19 @@ export default function OtherProductForm({
   //   reset();
   // };
 
+  const handlemModal = () => {
+    if (!isPaymentRequired) {
+      setModalOpen(true);
+    } else {
+      setModalOpen(false);
+    }
+  };
+
   const onSubmit = async (data) => {
+    if (data.PHONE) {
+      data.PHONE = data.PHONE.toString();
+    }
+
     const customFieldsArray = [];
 
     const lowerCaseData = Object.keys(data).reduce((acc, key) => {
@@ -181,10 +194,12 @@ export default function OtherProductForm({
         country: selectedCountry?.value || null,
         state: selectedState?.value || null,
         district: selectedDistrict?.value || null,
+        referral_id: refId || null,
       },
     };
 
     dispatch(registerOtherProduct(credentials));
+    handlemModal();
   };
 
   console.log('title =>');
@@ -335,9 +350,14 @@ export default function OtherProductForm({
 
   function capitalizeFirstLetter(string) {
     if (!string) return '';
-    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
-  }
 
+    const cleanedString = string.replace(/[_-]/g, ' ').trim();
+
+    return cleanedString
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  }
   const optionCountry = [
     { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
@@ -352,8 +372,8 @@ export default function OtherProductForm({
     setSelectedCountry(newValue || '');
   };
 
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
+  const handleEntersCountry = (event) => {
+    setCountrySearchText(event.target.value);
   };
 
   const optionState = [
@@ -393,6 +413,16 @@ export default function OtherProductForm({
     setSearchValueDistrict(event.target.value);
   };
 
+  // const formDataArray = [
+  //   <RHFTextField
+  //     name='Test'
+  //     label={capitalizeFirstLetter('test')}
+  //     type='string'
+  //     required
+  //     fullWidth
+  //   />
+  // ]
+
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
       case 'NAME':
@@ -415,9 +445,12 @@ export default function OtherProductForm({
               // eslint-disable-next-line no-nested-ternary
               fieldData?.default_field === 'EMAIL'
                 ? 'email'
-                : fieldData.is_default_field
-                  ? fieldData.field_type
-                  : fieldData.custom_field?.type
+                : // eslint-disable-next-line no-nested-ternary
+                  fieldData?.default_field === 'PHONE'
+                  ? 'number'
+                  : fieldData.is_default_field
+                    ? fieldData.field_type
+                    : fieldData.custom_field?.type
             }
             required={
               fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field?.required
@@ -458,7 +491,7 @@ export default function OtherProductForm({
       case 'STATE':
         return (
           <>
-            {selectedCountry?.value && (
+            {
               <Autocomplete
                 id="state-select-demo"
                 options={optionState}
@@ -473,7 +506,7 @@ export default function OtherProductForm({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="State"
+                    label="State/Emirates/Province"
                     name="address.state"
                     onChange={handleTextFieldChangeState}
                     inputProps={{
@@ -483,14 +516,14 @@ export default function OtherProductForm({
                   />
                 )}
               />
-            )}
+            }
           </>
         );
 
       case 'DISTRICT':
         return (
           <>
-            {selectedState?.value && (
+            {
               <Autocomplete
                 id="country-select-demo"
                 sx={{ width: '100%' }}
@@ -500,7 +533,7 @@ export default function OtherProductForm({
                 // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
                 onChange={handleAutocompleteChangeDistrict}
                 renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  <Box component="li" {...props}>
                     {option.label}
                   </Box>
                 )}
@@ -518,7 +551,7 @@ export default function OtherProductForm({
                   />
                 )}
               />
-            )}
+            }
           </>
         );
 
@@ -685,6 +718,7 @@ OtherProductForm.propTypes = {
   ),
   offerAmount: PropTypes.string,
   productId: PropTypes.string,
+  refId: PropTypes.string,
   isPaymentRequired: PropTypes.bool,
 };
 
