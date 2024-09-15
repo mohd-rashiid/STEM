@@ -3,6 +3,7 @@ import PropType from 'prop-types';
 import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
+import { fDate } from 'src/utils/format-time';
 
 import Tab from '@mui/material/Tab';
 import { Chip } from '@mui/material';
@@ -64,10 +65,10 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   const confirm = useBoolean();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, saleList, ExcelData, partnerProfile } = useSelector((state) => ({
+  const { loading, saleList, excelData, partnerProfile } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.sale,
-    ExcelData: state.excel.ExcelData,
+    excelData: state.excel.ExcelData,
     partnerProfile: state.partner.profile?.findPartner,
   }));
 
@@ -271,29 +272,76 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   ]);
 
   // const denseHeight = table.dense ? 56 : 56 + 20;
+  // const headers = [
+  //   { label: 'sl', key: 'sl' },
+
+  //   { label: 'Commission Amount', key: 'commission_amount' },
+  //   { label: 'Discount', key: 'discount' },
+  //   { label: 'Item Price', key: 'item_price' },
+  //   { label: 'Status', key: 'status' },
+  //   { label: 'Total Commission', key: 'total_commission' },
+  //   { label: 'Total Price', key: 'total_price' },
+  //   { label: 'Type', key: 'type' },
+  // ];
+
+  // const excelDownloadData = map(excelData?.sales, (item, key) => ({
+  //   ...item,
+  //   sl: key,
+  //   commission_amount: item.commission_amount,
+  //   discount: item?.discount,
+  //   item_price: item.item_price,
+  //   status: item.status,
+  //   total_commission: item?.total_commission,
+  //   total_price: item?.total_price,
+  //   type: item?.type,
+  // }));
+
+  const getSaleItemDetails = (item) => {
+    switch (item?.type) {
+      case "other":
+        return {
+          title: item?.other_product?.title,
+          subtitle: 'Other Product'
+        }
+      
+      case "course":
+        return {
+          title: item?.course?.title,
+          subtitle: 'Course'
+        }
+    
+      case "school":
+        return {
+          title: item?.school?.name,
+          subtitle: 'School'
+        }
+
+      default:
+        break;
+    }
+  };
+
   const headers = [
     { label: 'sl', key: 'sl' },
-
-    { label: 'Commission Amount', key: 'commission_amount' },
-    { label: 'Discount', key: 'discount' },
-    { label: 'Item Price', key: 'item_price' },
-    { label: 'Status', key: 'status' },
-    { label: 'Total Commission', key: 'total_commission' },
-    { label: 'Total Price', key: 'total_price' },
+    { label: 'Date', key: 'date' },
+    { label: 'Item', key: 'item' },
     { label: 'Type', key: 'type' },
+    { label: 'Amount', key: 'amount' },
+    { label: 'Partner', key: 'partner' },
+    { label: 'Status', key: 'status' },
   ];
 
-  const excelDownloadData = map(ExcelData?.sales, (item, key) => ({
-    ...item,
+  const excelDownloadData = map(excelData?.sales, (item, key) => ({
+    // ...item,
     sl: key,
-    commission_amount: item.commission_amount,
-    discount: item?.discount,
-    item_price: item.item_price,
-    status: item.status,
-    total_commission: item?.total_commission,
-    total_price: item?.total_price,
-    type: item?.type,
+    date: fDate(item?.createdAt),
+    item: getSaleItemDetails(item)?.title ?? '',
+    type: item?.type ?? "Other",
+    amount: item?.amount ?? 0,
+    partner: item?.partner?.name ?? '',
+    status: item?.status,
   }));
+
   return (
     <>
       <MetaHelmet title="Sale" />
@@ -353,9 +401,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
               ))}
             </Tabs>
             {partnerProfile?.type !== 'affiliate' &&
-              ExcelData &&
-              ExcelData?.sales &&
-              ExcelData?.sales?.length > 0 && (
+              excelData &&
+              excelData?.sales &&
+              excelData?.sales?.length > 0 && (
                 <Button
                   sx={{
                     borderRadius: '8px',
@@ -378,7 +426,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
                     }}
                   >
                     <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.sales.length})
+                    {excelData?.sales.length})
                   </CSVLink>
                 </Button>
               )}

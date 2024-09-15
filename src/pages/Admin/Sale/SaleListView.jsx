@@ -2,6 +2,7 @@ import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
+import { fDate } from 'src/utils/format-time';
 
 import Tab from '@mui/material/Tab';
 import { Chip } from '@mui/material';
@@ -65,10 +66,10 @@ export default function SaleListView() {
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
-  const { loading, saleList, ExcelData } = useSelector((state) => ({
+  const { loading, saleList, excelData } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.sale,
-    ExcelData: state.excel.ExcelData,
+    excelData: state.excel.ExcelData,
   }));
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
@@ -110,7 +111,7 @@ export default function SaleListView() {
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item ' },
     { id: 'saleType', label: 'Sale Type', align: 'center' },
-    { id: 'total_price', label: 'Total Price ' },
+    { id: 'total_price', label: 'Amount' },
     { id: 'sale_status', label: 'Status' },
   ];
   if (role === 'super_admin') {
@@ -270,35 +271,59 @@ export default function SaleListView() {
     dispatch(getExcelDetails(credentials));
   }, [dispatch, saleType, sort, sortDate]);
 
+  const getSaleItemDetails = (item) => {
+    switch (item?.type) {
+      case "other":
+        return {
+          title: item?.other_product?.title,
+          subtitle: 'Other Product'
+        }
+      
+      case "course":
+        return {
+          title: item?.course?.title,
+          subtitle: 'Course'
+        }
+    
+      case "school":
+        return {
+          title: item?.school?.name,
+          subtitle: 'School'
+        }
+
+      default:
+        break;
+    }
+  };
+
   const headers = [
     { label: 'sl', key: 'sl' },
-
-    { label: 'Commission Amount', key: 'commission_amount' },
-    { label: 'Discount', key: 'discount' },
-    { label: 'Item Price', key: 'item_price' },
-    { label: 'Status', key: 'status' },
-    { label: 'Total Commission', key: 'total_commission' },
-    { label: 'Total Price', key: 'total_price' },
+    { label: 'Date', key: 'date' },
+    { label: 'Item', key: 'item' },
     { label: 'Type', key: 'type' },
+    { label: 'Amount', key: 'amount' },
+    { label: 'Partner', key: 'partner' },
+    { label: 'Status', key: 'status' },
   ];
 
-  const excelDownloadData = map(ExcelData?.sales, (item, key) => ({
-    ...item,
+  const excelDownloadData = map(excelData?.sales, (item, key) => ({
+    // ...item,
     sl: key,
-    commission_amount: item.commission_amount,
-    discount: item?.discount,
-    item_price: item.item_price,
-    status: item.status,
-    total_commission: item?.total_commission,
-    total_price: item?.total_price,
-    type: item?.type,
+    date: fDate(item?.createdAt),
+    item: getSaleItemDetails(item)?.title ?? '',
+    type: item?.type ?? "Other",
+    amount: item?.amount ?? 0,
+    partner: item?.partner?.name ?? '',
+    status: item?.status,
   }));
+
+
   return (
     <>
       <MetaHelmet title="Sale" />
       {saleSingleViewDialog && (
         <SaleSingleViewDialogDialog
-          isUpdate={saleId}
+          saleData={saleId}
           setSaleId={setSaleId}
           setOpen={setSaleSingleViewDialog}
           open={saleSingleViewDialog}
@@ -319,7 +344,7 @@ export default function SaleListView() {
           ]}
           action={
             <Stack spacing={2} flexDirection="row" alignItems="center">
-              {ExcelData && ExcelData?.sales && ExcelData?.sales?.length > 0 && (
+              {excelData && excelData?.sales && excelData?.sales?.length > 0 && (
                 <Button
                   sx={{
                     borderRadius: '8px',
@@ -342,7 +367,7 @@ export default function SaleListView() {
                     }}
                   >
                     <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.sales.length})
+                    {excelData?.sales.length})
                   </CSVLink>
                 </Button>
               )}
@@ -389,7 +414,7 @@ export default function SaleListView() {
               variant="filled"
               size="small"
               sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${saleList?.totalSalesAmount} `}
+              label={`Total ${sort} Sale Value: ₹ ${saleList?.totalSalesAmount}`}
             />
           </Stack>
           <SaleTableToolbar
