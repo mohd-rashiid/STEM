@@ -3,7 +3,6 @@ import PropType from 'prop-types';
 import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
-import { fDate } from 'src/utils/format-time';
 
 import Tab from '@mui/material/Tab';
 import { Chip } from '@mui/material';
@@ -26,7 +25,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { isAfter } from 'src/utils/format-time';
+import { fDate , isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
@@ -317,7 +316,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         }
 
       default:
-        break;
+        return "";
     }
   };
 
