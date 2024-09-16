@@ -63,7 +63,7 @@ export default function OtherProducts() {
 
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
-  const [Category, setCategory] = useState('');
+  const [category, setCategory] = useState('');
   const [sort, setSort] = useState('');
 
   const TABLE_HEAD = [
@@ -82,12 +82,12 @@ export default function OtherProducts() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      category: Category.toLocaleUpperCase(),
+      category: category.toLocaleUpperCase(),
       filterValue: sort.toLocaleUpperCase(),
       dispatch,
     };
     dispatch(getAllOtherProducts(credentials));
-  }, [dispatch, table.page, sort, table.rowsPerPage, Category, storedRowsPerPage, searchText]);
+  }, [dispatch, table.page, sort, table.rowsPerPage, category, storedRowsPerPage, searchText]);
 
   // Get all counts for each tab
   useEffect(() => {
@@ -224,7 +224,7 @@ export default function OtherProducts() {
           <OtherProductTableToolbar
             searchValue={searchText}
             onSearch={setSearchText}
-            filters={Category}
+            filters={category}
             onCategory={setCategory}
           />
 
