@@ -346,7 +346,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
       <MetaHelmet title="Sale" />
       {saleSingleViewDialog && (
         <SaleSingleViewDialogDialog
-          isUpdate={saleId}
+          saleData={saleId}
           setSaleId={setSaleId}
           setOpen={setSaleSingleViewDialog}
           open={saleSingleViewDialog}
