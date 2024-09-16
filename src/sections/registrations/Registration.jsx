@@ -92,7 +92,7 @@ export default function RegistrationsTableRow({ row, selected }) {
           >
             <Label
               variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10 }}
+              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10, cursor: "pointer" }}
             >
               View
             </Label>

@@ -2,38 +2,46 @@ import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Stack, TextField, Autocomplete } from '@mui/material';
+import { Box, Grid, Stack, TextField, Autocomplete } from '@mui/material';
+
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllPartner } from 'src/server/api/partner';
+import { getAllOtherProducts } from 'src/server/api/otherProduct';
 
 export default function RegistrationTableToolbar({
   searchValue,
   onSearch,
   dateValue,
   setDate,
-  otherProducts,
-  setOtherProducts,
-  otherProductvalue,
   setSelectedPartner,
+  setSelectedOtherProduct,
+  type,
 }) {
-  const { partnersList } = useSelector((state) => ({
+  const { partnersList, allOtherProducts } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
+    allOtherProducts: state.otherProducts.allOtherProducts,
   }));
 
+  const { role } = useGetRoles();
+
   const [partnerSearchText, setPartnerSearchText] = useState('');
+  const [otherProductSearchText, setOtherProductSearchText] = useState('');
 
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: partnerSearchText,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+    if (role === 'super_admin' || type === 'country_head') {
+      const credentials = {
+        page: 1,
+        search: partnerSearchText,
+        dispatch,
+        limit: 10,
+      };
+      dispatch(getAllPartner(credentials));
+    }
+  }, [dispatch, partnerSearchText, role, type]);
 
   const optionPartner = [
     { label: 'All', value: '' },
@@ -51,115 +59,135 @@ export default function RegistrationTableToolbar({
     setPartnerSearchText(event.target.value);
   };
 
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: otherProductSearchText,
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllOtherProducts(credentials));
+  }, [dispatch, otherProductSearchText]);
+
+  const optionOtherProducts = [
+    { label: 'All', value: '' },
+    ...(allOtherProducts.otherProducts || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleOtherProductsAutocompleteChange = (e, newValue) => {
+    setSelectedOtherProduct(newValue || '');
+  };
+
+  const handleOtherProductsTextFieldChange = (event) => {
+    setOtherProductSearchText(event.target.value);
+  };
+
   return (
-    <Stack
-      direction={{ xs: 'column', lg: 'row' }} // Stack items in a column on smaller screens, row on larger
-      spacing={2}
-      sx={{
-        p: 2.5,
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        width: '100%',
-        flexWrap: 'nowrap',
-      }}
-    >
-      {/* Left section: Search & Autocomplete */}
-      <Stack direction="row" spacing={2} sx={{ flexGrow: 1, alignItems: 'center' }}>
+    <Grid container item spacing={2} p={2.5}>
+      <Grid item md={3} sm={6}>
         <TextField
           sx={{
-            width: { xs: '100%', sm: '45%', lg: '200px' }, // Full width on small screens, smaller on larger
-            height: '40px',
+            width: '100%',
           }}
-          size="small"
+          className="small-select"
           label="Search"
           value={searchValue}
           onChange={(e) => onSearch(e.target.value)}
         />
-
+      </Grid>
+      <Grid item md={3} sm={6}>
         <Autocomplete
-          id="otherProduct-select-demo"
-          sx={{
-            width: { xs: '100%', sm: '45%', lg: '200px' }, // Adapt width for screen sizes
-            height: '40px',
-          }}
-          options={otherProducts}
+          id="partnerType-select-demo"
+          options={optionOtherProducts}
           autoHighlight
           size="small"
-          value={otherProductvalue || null}
-          onChange={(event, newValue) => {
-            setOtherProducts(newValue || '');
-          }}
-          getOptionLabel={(option) => option.title || ''}
-          renderInput={(params) => <TextField {...params} label="Other Product" size="small" />}
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleOtherProductsAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Other Product"
+              onChange={handleOtherProductsTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
         />
-      </Stack>
-
-      {/* Partner Autocomplete */}
-      <Autocomplete
-        id="partnerType-select-demo"
-        sx={{ width: { xs: '100%', lg: '250px' } }} // Full width on small screens, narrower on larger
-        options={optionPartner}
-        autoHighlight
-        size="small"
-        className="small-select"
-        getOptionLabel={(option) => option.label}
-        onChange={handlePartnerAutocompleteChange}
-        renderOption={(props, option) => (
-          <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-            {option.label}
-          </Box>
-        )}
-        renderInput={(params) => (
-          <TextField
-            {...params}
-            label="Partner"
-            onChange={handlePartnerTextFieldChange}
-            inputProps={{
-              ...params.inputProps,
-              autoComplete: 'new-password',
-            }}
+      </Grid>
+      {(role === 'super_admin' || type === 'country_head') && (
+        <Grid item md={3} sm={6}>
+          <Autocomplete
+            id="partnerType-select-demo"
+            options={optionPartner}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handlePartnerAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner"
+                onChange={handlePartnerTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
           />
-        )}
-      />
+        </Grid>
+      )}
+      <Grid item md={3} sm={6}>
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            flexGrow: 1,
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+          }}
+        >
+          <TextField
+            name="from-date"
+            label="From Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            value={dateValue.from}
+            onChange={(e) => setDate('from', e.target.value)}
+          />
 
-      {/* Right section: Date Filters */}
-      <Stack
-        direction="row"
-        spacing={2}
-        sx={{
-          flexGrow: 1,
-          justifyContent: 'flex-end',
-          alignItems: 'center',
-          width: { xs: '100%', lg: 'auto' }, // Full width on small screens
-        }}
-      >
-        {/* From Date */}
-        <TextField
-          name="from-date"
-          label="From Date"
-          size="small"
-          type="date"
-          variant="filled"
-          InputLabelProps={{ shrink: true }}
-          sx={{ width: { xs: '100%', lg: '150px' } }}
-          value={dateValue.from}
-          onChange={(e) => setDate('from', e.target.value)}
-        />
-
-        {/* To Date */}
-        <TextField
-          name="to-date"
-          label="To Date"
-          size="small"
-          type="date"
-          variant="filled"
-          InputLabelProps={{ shrink: true }}
-          sx={{ width: { xs: '100%', lg: '150px' } }}
-          value={dateValue.to}
-          onChange={(e) => setDate('to', e.target.value)}
-        />
-      </Stack>
-    </Stack>
+          <TextField
+            name="to-date"
+            label="To Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            value={dateValue.to}
+            onChange={(e) => setDate('to', e.target.value)}
+          />
+        </Stack>
+      </Grid>
+    </Grid>
   );
 }
 
@@ -172,4 +200,6 @@ RegistrationTableToolbar.propTypes = {
   otherProductvalue: PropTypes.string,
   otherProducts: PropTypes.arrayOf(PropTypes.object),
   setSelectedPartner: PropTypes.func,
+  setSelectedOtherProduct: PropTypes.any,
+  type: PropTypes.any,
 };
