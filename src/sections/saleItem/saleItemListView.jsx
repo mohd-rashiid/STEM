@@ -20,8 +20,9 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { getAllCourses } from 'src/server/api/courses';
+import { getAllOtherProducts } from 'src/server/api/otherProduct';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
-import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
+// import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -36,7 +37,9 @@ import {
 } from 'src/components/table';
 
 import SaleItemTableRow from 'src/sections/saleItem/saleItem-table-row';
+import OtherProductsTableRow from 'src/sections/otherProducts/otherProducts';
 import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
+import OtherProductTableToolbar from 'src/sections/otherProducts/OtherProduct-toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -45,6 +48,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const dispatch = useDispatch();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
+  const otherProductsTable = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const theme = useTheme();
   const identifier = 'sale_item';
@@ -52,9 +56,10 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
-  const { loading, courses } = useSelector((state) => ({
+  const { loading, courses, otherProducts } = useSelector((state) => ({
     loading: state.Course.loading,
     courses: state.Course.course,
+    otherProducts: state.otherProducts.allOtherProducts
   }));
 
   const [searchText, setSearchText] = useState();
@@ -65,6 +70,12 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const [activeTab, setActiveTab] = useState('courses');
 
   const [tableData, setTableData] = useState([]);
+
+
+  const [otherProductsTableData, setOtherProductsTableData] = useState([]);
+  const [otherProductsSearchText, setOtherProductsSearchText] = useState('');
+  const [otherProductsCategory, setOtherProductsCategory] = useState('');
+  // const [otherProductsSort, setOtherProductsSort] = useState('');
 
   // console.log(tableData);
 
@@ -84,7 +95,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   ];
 
   useEffect(() => {
-    const credentials = {
+    const courseCredentials = {
       page: table.page + 1,
       limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText || '',
@@ -92,12 +103,42 @@ export default function SaleItemListView({ minimal, partnerCode }) {
       sort: '',
       dispatch,
     };
-    dispatch(getAllCourses(credentials));
+    dispatch(getAllCourses(courseCredentials));
   }, [dispatch, searchText, selectedSchool, storedRowsPerPage, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(courses?.courses);
   }, [courses?.courses]);
+
+  const otherProductsTotalPage = otherProducts?.total;
+
+  const OTHER_PRODUCTS_TABLE_HEAD = [
+    { id: 'title', label: 'Title' },
+    { id: 'category', label: 'Category' },
+    { id: 'price', label: 'Price' },
+    { id: 'commission', label: 'Commission' },
+    { id: 'created_on', label: 'Created On' },
+    // { id: 'active', label: 'Active' },
+    { id: 'action', label: 'Action' },
+  ];
+
+  useEffect(() => {
+    const otherProductCredentials = {
+      page: otherProductsTable.page + 1,
+      search: otherProductsSearchText || '',
+      limit: storedRowsPerPage || otherProductsTable.rowsPerPage,
+      category: otherProductsCategory.toLocaleUpperCase(),
+      filterValue: '',
+      dispatch,
+    };
+    dispatch(getAllOtherProducts(otherProductCredentials));
+  }, [dispatch, otherProductsSearchText, selectedSchool, storedRowsPerPage, otherProductsTable.page, otherProductsTable.rowsPerPage, otherProductsCategory]);
+
+  useEffect(() => {
+    if (otherProducts && otherProducts.otherProducts) {
+      setOtherProductsTableData(otherProducts.otherProducts);
+    }
+  }, [otherProducts]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
@@ -141,7 +182,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
 
   const TABS = [
     { value: 'courses', label: 'Courses' },
-    { value: 'otherproduct', label: 'Other Proudcts' },
+    { value: 'otherproduct', label: 'Other Products' },
   ];
   return (
     <Card>
@@ -254,7 +295,54 @@ export default function SaleItemListView({ minimal, partnerCode }) {
           />
         </>
       )}
-      {activeTab === 'otherproduct' && <OtherProducts />}
+      {activeTab === 'otherproduct' && (
+        <>
+          <OtherProductTableToolbar
+            searchValue={otherProductsSearchText}
+            onSearch={setOtherProductsSearchText}
+            filters={otherProductsCategory}
+            onCategory={setOtherProductsCategory}
+          />
+
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <Scrollbar>
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={OTHER_PRODUCTS_TABLE_HEAD}
+                  numSelected={table.selected.length}
+                  onSort={table.onSort}
+                />
+                <TableBody>
+                  {otherProductsTableData.map((row) => (
+                    <OtherProductsTableRow
+                      key={row._id}
+                      row={row}
+                      selected={table.selected.includes(row._id)}
+                      onSelectRow={() => table.onSelectRow(row._id)}
+                      onViewRow={() => handleViewRow(row._id)}
+                      onEditRow={() => handleEditRow(row._id)}
+                    />
+                  ))}
+                </TableBody>
+                <TableNoData notFound={notFound} />
+              </Table>
+            </Scrollbar>
+          </TableContainer>
+
+          <TablePaginationCustom
+            count={otherProductsTotalPage || 0}
+            page={otherProductsTable.page}
+            rowsPerPage={otherProductsTable.rowsPerPage}
+            onPageChange={otherProductsTable.onChangePage}
+            onRowsPerPageChange={otherProductsTable.onChangeRowsPerPage}
+            dense={otherProductsTable.dense}
+            onChangeDense={otherProductsTable.onChangeDense}
+            identifier={identifier}
+          />
+        </>
+      )}
 
       <ConfirmDialog
         open={confirm.value}
