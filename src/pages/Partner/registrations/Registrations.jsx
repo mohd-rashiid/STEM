@@ -7,6 +7,7 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
+import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 // import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -42,17 +43,19 @@ export default function Registrations() {
   const [searchText, setSearchText] = useState('');
   const [Category, setCategory] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
-  const [exactOtherProduct, setExactOtherProduct] = useState('');
-  const [allOtherproducts, setOtherProducts] = useState([]);
 
-  const { allRegistrations } = useSelector((state) => ({
+  const { allRegistrations, partnerProfile, loading } = useSelector((state) => ({
     loading: state.registrations.loading,
     allRegistrations: state.registrations.allRegistrations,
+    partnerProfile: state.partner.profile?.findPartner,
   }));
 
   const totalPage = allRegistrations?.total;
-  const identifier = 'admin-registrations';
+  const identifier = 'partner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
+  const [selctedParner, setSelectedPartner] = useState('');
+  const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
 
   const handleDateChange = (field, value) => {
     const updatedDates = { ...dateRange, [field]: value };
@@ -65,7 +68,8 @@ export default function Registrations() {
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       category: Category.toLocaleUpperCase(),
-      otherproductId: exactOtherProduct._id,
+      otherproductId: selectedOtherProduct.value,
+      partner: selctedParner.value,
       paymentType: '',
       country: '',
       state: '',
@@ -78,31 +82,18 @@ export default function Registrations() {
   }, [
     dispatch,
     table.page,
-    exactOtherProduct._id,
+    selectedOtherProduct.value,
     table.rowsPerPage,
     dateRange.from,
     dateRange.to,
     Category,
     storedRowsPerPage,
     searchText,
+    selctedParner?.value,
   ]);
 
-  const handleProductSelect = (selectedProductName) => {
-    setExactOtherProduct(selectedProductName);
-  };
-
   useEffect(() => {
-    if (allRegistrations && allRegistrations.registrations) {
-      setTableData(allRegistrations.registrations);
-
-      const extractedOtherProducts = allRegistrations.registrations.map(
-        (registration) => registration.other_product
-      );
-
-      const flattenedProducts = extractedOtherProducts.flat();
-
-      setOtherProducts(flattenedProducts);
-    }
+    setTableData(allRegistrations?.registrations);
   }, [allRegistrations]);
 
   const notFound = !tableData?.length;
@@ -116,6 +107,10 @@ export default function Registrations() {
     { id: 'price', label: 'Price' },
     { id: 'action', label: 'Action' },
   ];
+
+  if (partnerProfile?.type === 'country_head') {
+    TABLE_HEAD.splice(4, 0, { id: 'partner', label: 'Partner', alignRight: true });
+  }
 
   return (
     <>
@@ -135,9 +130,9 @@ export default function Registrations() {
             onCategory={setCategory}
             dateValue={dateRange}
             setDate={handleDateChange}
-            otherProducts={allOtherproducts}
-            setOtherProducts={handleProductSelect}
-            otherProductvalue={exactOtherProduct}
+            setSelectedPartner={setSelectedPartner}
+            setSelectedOtherProduct={setSelectedOtherProduct}
+            type={partnerProfile?.type}
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -150,16 +145,32 @@ export default function Registrations() {
                   numSelected={table.selected.length}
                   onSort={table.onSort}
                 />
-                <TableBody>
-                  {tableData.map((row) => (
-                    <RegistrationsTableRow
-                      key={row._id}
-                      row={row}
-                      selected={table.selected.includes(row._id)}
-                      onSelectRow={() => table.onSelectRow(row._id)}
-                    />
-                  ))}
-                </TableBody>
+                {loading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {tableData?.map((row) => (
+                      <RegistrationsTableRow
+                        key={row._id}
+                        row={row}
+                        selected={table.selected.includes(row._id)}
+                        onSelectRow={() => table.onSelectRow(row._id)}
+                      />
+                    ))}
+                  </TableBody>
+                )}
                 <TableNoData notFound={notFound} />
               </Table>
             </Scrollbar>
