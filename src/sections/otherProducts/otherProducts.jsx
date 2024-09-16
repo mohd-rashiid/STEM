@@ -128,13 +128,17 @@ export default function OtherProductsTableRow({
         </Typography>
       </TableCell>
 
-      <TableCell align="left">
-        <Switch checked={is_active} onChange={handleToggleActive} />
-      </TableCell>
+      {role === 'super_admin' && (
+        <TableCell align="left">
+          <Switch checked={is_active} onChange={handleToggleActive} />
+        </TableCell>
+      )}
 
       <TableCell align="left">
         <Stack direction="row" spacing={1}>
-          <Link target="_blank" to={paths.public.other_product_view(formattedTitle)}>
+          <Link target="_blank" to={role === 'super_admin' 
+          ? paths.public.other_product_view(formattedTitle)
+          : paths.public.other_product_view(`${formattedTitle}?ref_id=${partnerDetails?.findPartner?.partner_code}`)}>
             <Label
               variant="soft"
               sx={{
