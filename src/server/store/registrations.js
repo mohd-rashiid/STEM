@@ -1,6 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllRegistrations, getRegistrationSingleview } from '../api/registrations';
+import {
+  getAllRegistrations,
+  downloadRegistrations,
+  getRegistrationSingleview,
+} from '../api/registrations';
 
 export const registrationsSlice = createSlice({
   name: 'registrationsSlice',
@@ -9,6 +13,7 @@ export const registrationsSlice = createSlice({
     error: {},
     allRegistrations: [],
     singleVeiwData: {},
+    downloadRegistrations: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -40,6 +45,18 @@ export const registrationsSlice = createSlice({
       state.singleVeiwData = action.payload;
     },
     [getRegistrationSingleview.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [downloadRegistrations.pending]: (state) => {
+      state.loading = true;
+    },
+    [downloadRegistrations.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.downloadRegistrations = action.payload;
+    },
+    [downloadRegistrations.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
