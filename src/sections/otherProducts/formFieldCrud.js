@@ -77,7 +77,7 @@ export default function FormFieldCrud({
               ...item, // Keep other properties of the item
               is_default_field: selectedCategory === 'Default',
               custom_field: selectedCategory === 'Custom' ? customField : null,
-              default_field: selectedDefaultField,
+              default_field: selectedDefaultField || null,
               is_required: isRequired,
             }
           : item
@@ -90,7 +90,7 @@ export default function FormFieldCrud({
           _id: prevItems.length + 1,
           is_default_field: selectedCategory === 'Default',
           custom_field: selectedCategory === 'Custom' ? customField : null,
-          default_field: selectedDefaultField,
+          default_field: selectedDefaultField || null,
           is_required: isRequired,
         },
       ]);
