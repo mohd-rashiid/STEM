@@ -14,7 +14,7 @@ import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
-export default function RegistrationsTableRow({ row, selected }) {
+export default function RegistrationsTableRow({ row, selected, type }) {
   const { name, email, phone, is_paid, _id, createdAt, partner } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
 
@@ -63,7 +63,9 @@ export default function RegistrationsTableRow({ row, selected }) {
 
       <TableCell>{title}</TableCell>
 
-      <TableCell>{partner?.name}</TableCell>
+      {(role === 'super_admin' || type === 'country_head') && (
+        <TableCell>{partner?.name}</TableCell>
+      )}
 
       {is_payment_required ? (
         <TableCell>
@@ -92,7 +94,13 @@ export default function RegistrationsTableRow({ row, selected }) {
           >
             <Label
               variant="soft"
-              sx={{ backgroundColor: '#EAF4FF', color: 'blue', textTransform: 'none', Px: 10, cursor: "pointer" }}
+              sx={{
+                backgroundColor: '#EAF4FF',
+                color: 'blue',
+                textTransform: 'none',
+                Px: 10,
+                cursor: 'pointer',
+              }}
             >
               View
             </Label>
@@ -106,4 +114,5 @@ export default function RegistrationsTableRow({ row, selected }) {
 RegistrationsTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
+  type: PropTypes.any,
 };

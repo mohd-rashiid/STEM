@@ -92,6 +92,7 @@ export default function RegistrationTableToolbar({
           sx={{
             width: '100%',
           }}
+          size='small'
           className="small-select"
           label="Search"
           value={searchValue}
