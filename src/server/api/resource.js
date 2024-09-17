@@ -7,6 +7,9 @@ export const createResource = createAsyncThunk(
   'resource/create',
   async ({ state, dispatch, handleClose, handleClear, setCategory }) => {
     try {
+
+      console.log('all formdatas',state);
+      
       const URL = `/resources/admin/new`;
       const response = await post(URL, state);
       if (response) {
