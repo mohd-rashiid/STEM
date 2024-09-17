@@ -65,8 +65,14 @@ export default function OtherProductForm({
     otherProductPaymentInfo: state.otherProducts.otherProductPaymentInfo,
     paymentKey: state.otherProducts.paymentKey,
   }));
-  // otherCountry
 
+  const [formData, setFormData] = useState([]);
+
+  useEffect(() => {
+    setFormData(formFields);
+  }, [formFields]);
+
+  // otherCountry
   useEffect(() => {
     if (selectedCountry?.label === 'Other') {
       setShowOtherCountryField(true);
@@ -367,8 +373,6 @@ export default function OtherProductForm({
   ];
 
   const handleAutocompleteChangeCountry = (newValue) => {
-    console.log('selecting country', newValue);
-
     setSelectedCountry(newValue || '');
   };
 
@@ -385,8 +389,6 @@ export default function OtherProductForm({
   ];
 
   const handleAutocompleteChangeState = (_, newValue) => {
-    console.log('selecting state', selectedState);
-
     setSelectedStateId({
       value: newValue?.value || '',
       label: newValue?.label || '',
@@ -453,7 +455,9 @@ export default function OtherProductForm({
                     : fieldData.custom_field?.type
             }
             required={
-              fieldData.is_default_field ? fieldData.is_required : fieldData.custom_field?.required
+              fieldData?.is_default_field
+                ? fieldData?.is_required
+                : fieldData?.custom_field?.required
             }
             fullWidth
           />
@@ -465,7 +469,6 @@ export default function OtherProductForm({
             options={optionCountry}
             autoHighlight
             size="medium"
-            className="small-select"
             getOptionLabel={(option) => option.label}
             onChange={(e, v) => handleAutocompleteChangeCountry(v)}
             renderOption={(props, option) => (
@@ -478,6 +481,11 @@ export default function OtherProductForm({
                 {...params}
                 label="Country"
                 name="country"
+                required={
+                  fieldData?.is_default_field
+                    ? fieldData?.is_required
+                    : fieldData?.custom_field?.required
+                }
                 onChange={handleEntersCountry}
                 inputProps={{
                   ...params.inputProps,
@@ -508,6 +516,11 @@ export default function OtherProductForm({
                     {...params}
                     label="State/Emirates/Province"
                     name="address.state"
+                    required={
+                      fieldData?.is_default_field
+                        ? fieldData?.is_required
+                        : fieldData?.custom_field?.required
+                    }
                     onChange={handleTextFieldChangeState}
                     inputProps={{
                       ...params.inputProps,
@@ -541,7 +554,11 @@ export default function OtherProductForm({
                   <TextField
                     {...params}
                     label="District"
-                    required
+                    required={
+                      fieldData?.is_default_field
+                        ? fieldData?.is_required
+                        : fieldData?.custom_field?.required
+                    }
                     name="district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
@@ -667,7 +684,7 @@ export default function OtherProductForm({
         </Typography>
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
-            {formFields.map((field) => (
+            {formData?.map((field) => (
               <Grid item xs={12} sm={6} key={field.name}>
                 {field.is_default_field ? (
                   handleFields(field)
