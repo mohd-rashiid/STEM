@@ -225,7 +225,14 @@ const Footer = () => {
                   >
                     Follow Us!
                   </Typography>
-                  <Box sx={{ display: 'flex', flexWrap:'wrap', alignItems: 'center', color: '#d9cbcb' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      color: '#d9cbcb',
+                    }}
+                  >
                     {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
                     {socialLinks?.whatsapp_chanel && (
                       <a
@@ -268,7 +275,7 @@ const Footer = () => {
                         <YouTubeIcon sx={{ marginRight: 1 }} />
                       </a>
                     )}
-                   {socialLinks?.telegram && (
+                    {socialLinks?.telegram && (
                       <a
                         href={socialLinks?.telegram}
                         target="_blank"
@@ -277,7 +284,7 @@ const Footer = () => {
                       >
                         <TelegramIcon sx={{ marginRight: 1 }} />
                       </a>
-                   )}
+                    )}
                     {socialLinks?.x && (
                       <a
                         href={socialLinks?.x}
@@ -285,7 +292,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                       
                         <XIcon sx={{ marginRight: 1 }} />
                       </a>
                     )}

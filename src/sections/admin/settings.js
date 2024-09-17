@@ -105,8 +105,8 @@ export default function SettingsForm() {
   const onSubmit = handleSubmit(async (data) => {
     const settingsId = settingsDetails?._id;
 
-    console.log('settings datas',data);
-    
+    console.log('settings datas', data);
+
     // const modifiedData = {
     //   ...data,
     //   address: {

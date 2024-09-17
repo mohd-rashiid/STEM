@@ -59,7 +59,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const { loading, courses, otherProducts } = useSelector((state) => ({
     loading: state.Course.loading,
     courses: state.Course.course,
-    otherProducts: state.otherProducts.allOtherProducts
+    otherProducts: state.otherProducts.allOtherProducts,
   }));
 
   const [searchText, setSearchText] = useState();
@@ -70,7 +70,6 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const [activeTab, setActiveTab] = useState('courses');
 
   const [tableData, setTableData] = useState([]);
-
 
   const [otherProductsTableData, setOtherProductsTableData] = useState([]);
   const [otherProductsSearchText, setOtherProductsSearchText] = useState('');
@@ -132,7 +131,15 @@ export default function SaleItemListView({ minimal, partnerCode }) {
       dispatch,
     };
     dispatch(getAllOtherProducts(otherProductCredentials));
-  }, [dispatch, otherProductsSearchText, selectedSchool, storedRowsPerPage, otherProductsTable.page, otherProductsTable.rowsPerPage, otherProductsCategory]);
+  }, [
+    dispatch,
+    otherProductsSearchText,
+    selectedSchool,
+    storedRowsPerPage,
+    otherProductsTable.page,
+    otherProductsTable.rowsPerPage,
+    otherProductsCategory,
+  ]);
 
   useEffect(() => {
     if (otherProducts && otherProducts.otherProducts) {
