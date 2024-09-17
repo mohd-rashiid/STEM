@@ -52,3 +52,18 @@ export const getRegistrationSingleview = createAsyncThunk(
     }
   }
 );
+
+export const downloadRegistrations = createAsyncThunk(
+  'registrations/download',
+  async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo }) => {
+    try {
+      const response = await get(
+        `registration/admin/download/all?search=${search ?? ''}&other_product=${otherproductId || ''}&partner=${partner || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
