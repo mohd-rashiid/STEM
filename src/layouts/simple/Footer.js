@@ -233,16 +233,14 @@ const Footer = () => {
                       color: '#d9cbcb',
                     }}
                   >
-                    {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
                     {socialLinks?.whatsapp_chanel && (
                       <a
-                        // href={`https://api.whatsapp.com/send?phone=${socialLinks?.whatsapp}`}
                         href={socialLinks?.whatsapp_chanel}
                         target="_blank"
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <WhatsAppIcon sx={{ marginRight: 1 }} />
+                        <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -252,7 +250,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <InstagramIcon sx={{ marginRight: 1 }} />
+                        <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -262,7 +260,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <FacebookIcon sx={{ marginRight: 1 }} />
+                        <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -272,7 +270,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <YouTubeIcon sx={{ marginRight: 1 }} />
+                        <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -282,7 +280,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <TelegramIcon sx={{ marginRight: 1 }} />
+                        <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -292,7 +290,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <XIcon sx={{ marginRight: 1 }} />
+                        <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -302,10 +300,9 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <LinkedInIcon sx={{ marginRight: 1 }} />
+                        <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
-                    {/* <YouTubeIcon /> */}
                   </Box>
                 </Grid>
               </Grid>

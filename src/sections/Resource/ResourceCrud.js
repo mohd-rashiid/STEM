@@ -94,6 +94,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const [searchLabModel, setSearchLabModel] = useState('');
   const [searchCourse, setSearchCourse] = useState('');
+  // const [searchProduct, setSearchproduct] = useState('');
+
   const [isExternalUrl, setIsExternalUrl] = useState(false);
   const [filePreview, setFilePreview] = useState([]);
 
@@ -175,6 +177,26 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, searchCourse]);
 
+
+
+  // const handleTextFieldChangeProduct = (value) => {
+  //   setSearchCourse(value);
+  // };
+
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchProduct,
+  //     limit: 10,
+  //     dispatch,
+  //   };
+  //   dispatch(getAllLabModel(credentials));
+  // }, [dispatch, searchProduct]);
+
+
+
+
   const methods = useForm({
     // resolver: yupResolver(ResourceSchema),
     defaultValues,
@@ -207,6 +229,10 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       label: 'Course',
       value: 'course',
     },
+    // {
+    //   label: 'Product',
+    //   value: 'product',
+    // },
     {
       label: 'Learning Center',
       value: 'learning_center',
@@ -252,10 +278,10 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="title" type="text" label="Title" />
+        <RHFTextField name="title" type="text" label="Title" size='small' />
       </Stack>
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFSelect native name="category" label="Category" InputLabelProps={{ shrink: true }}>
+        <RHFSelect native name="category" label="Category" size="small" InputLabelProps={{ shrink: true }}>
           {types?.map((type) => (
             <option key={type?.value} value={type?.value}>
               {type?.label}
@@ -273,7 +299,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             multiple
             label="Lab Models"
             handleTextFieldChange={handleTextFieldChangeLabModel}
-            size="medium"
+            size="small"
           />
         </Stack>
       )}
@@ -287,7 +313,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             multiple
             label="Courses"
             handleTextFieldChange={handleTextFieldChangeCourse}
-            size="medium"
+            size="small"
           />
           {/* <Autocomplete
             id="partner-select-demo"
@@ -320,11 +346,27 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         </Stack>
       )}
 
-      <Stack spacing={2} direction="row" mb="24px">
+     {/* {category === 'product' && (
+        <Stack spacing={2} direction="row" mb="24px">
+          <OspSelectAutocomplete
+            name="products"
+            control={control}
+            options={optionLabModel}
+            defaultValue={defaultLabModel || []}
+            multiple
+            label="Products"
+            handleTextFieldChange={handleTextFieldChangeProduct}
+            size="medium"
+          />
+        </Stack>
+      )} */}
+
+      <Stack spacing={2} direction="row" mt="30px" mb="24px">
         <RHFSelect
           native
           name="file_category"
           label="File Category"
+          size='small'
           InputLabelProps={{ shrink: true }}
         >
           {fileType?.map((type) => (
@@ -342,6 +384,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
             title="Upload File"
+           
             // isMultiple
             imageSize={4}
             // isNoPreview
@@ -421,7 +464,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       )}
       {isExternalUrl && (
         <Stack spacing={2} direction="row" mb="24px">
-          <RHFTextField name="external_url" type="text" label="External Url" />
+          <RHFTextField name="external_url" type="text" size='small' label="External Url" />
         </Stack>
       )}
     </>

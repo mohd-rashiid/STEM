@@ -4,8 +4,10 @@ import React, { useEffect } from 'react';
 // eslint-disable-next-line import/no-unresolved
 import { useDispatch, useSelector } from 'react-redux';
 
-import TwitterIcon from '@mui/icons-material/Twitter';
+import XIcon from '@mui/icons-material/X';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import InstagramIcon from '@mui/icons-material/Instagram';
@@ -142,58 +144,77 @@ function MobileFooter({ company, quick }) {
               >
                 Follow Us! &nbsp;
               </Typography>
-              <Box sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}>
-                {socialLinks?.x && (
-                  <a
-                    href={socialLinks?.x}
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                    rel="noreferrer"
-                  >
-                    {' '}
-                    <TwitterIcon sx={{ marginRight: 1 }} />
-                  </a>
-                )}
-                {socialLinks?.facebook && (
-                  <a
-                    href={socialLinks?.facebook}
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                    rel="noreferrer"
-                  >
-                    <FacebookIcon sx={{ marginRight: 1 }} />
-                  </a>
-                )}
-                {socialLinks?.linkedIn && (
-                  <a
-                    href={socialLinks?.linkedIn}
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                    rel="noreferrer"
-                  >
-                    <LinkedInIcon sx={{ marginRight: 1 }} />
-                  </a>
-                )}
-                {socialLinks?.whatsapp && (
-                  <a
-                    href={`https://api.whatsapp.com/send?phone=${socialLinks?.whatsapp}`}
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                    rel="noreferrer"
-                  >
-                    <WhatsAppIcon sx={{ marginRight: 1 }} />
-                  </a>
-                )}
-                {socialLinks?.instagram && (
-                  <a
-                    href={socialLinks?.instagram}
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                    rel="noreferrer"
-                  >
-                    <InstagramIcon sx={{ marginRight: 1 }} />
-                  </a>
-                )}
+              <Box sx={{ display: 'flex', marginLeft:'15px',flexWrap:'wrap', alignItems: 'center', color: '#A9A9A9' }}>
+              {socialLinks?.whatsapp_chanel && (
+                      <a
+                        href={socialLinks?.whatsapp_chanel}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.instagram && (
+                      <a
+                        href={socialLinks?.instagram}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.facebook && (
+                      <a
+                        href={socialLinks?.facebook}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.youtube && (
+                      <a
+                        href={socialLinks?.youtube}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.telegram && (
+                      <a
+                        href={socialLinks?.telegram}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.x && (
+                      <a
+                        href={socialLinks?.x}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.linkedIn && (
+                      <a
+                        href={socialLinks?.linkedIn}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
               </Box>
             </Grid>
           </Grid>

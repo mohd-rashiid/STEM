@@ -18,7 +18,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { createCompletedContent, createUnCompletedContent } from 'src/server/api/schoolCourse';
+import { createCompletedContent } from 'src/server/api/schoolCourse';
 
 import EmptyContent from 'src/components/empty-content/empty-content';
 
@@ -37,15 +37,15 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
     dispatch(createCompletedContent(credentials));
   };
 
-  const handleUnCompletedContent = (id) => {
-    const finalId = schoolCourseData?.completed_contents?.find((item) => item?.content === id);
-    const credentials = {
-      contentId: finalId?._id,
-      schoolCourseId: schoolCourseData?._id,
-      dispatch,
-    };
-    dispatch(createUnCompletedContent(credentials));
-  };
+  // const handleUnCompletedContent = (id) => {
+  //   const finalId = schoolCourseData?.completed_contents?.find((item) => item?.content === id);
+  //   const credentials = {
+  //     contentId: finalId?._id,
+  //     schoolCourseId: schoolCourseData?._id,
+  //     dispatch,
+  //   };
+  //   dispatch(createUnCompletedContent(credentials));
+  // };
 
   const handleCompletedStatus = (id) => {
     const isCompleted = schoolCourseData?.completed_contents?.some((item) => item?.content === id);
@@ -139,7 +139,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                     {handleCompletedStatus(item?._id) && (
                       <Button
                         size="medium"
-                        onClick={() => handleUnCompletedContent(item?._id)}
+                        // onClick={() => handleUnCompletedContent(item?._id)}
                         sx={{
                           border: 'none',
                           px: '8px',
