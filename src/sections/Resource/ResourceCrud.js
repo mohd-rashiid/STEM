@@ -177,12 +177,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     dispatch(getAllCoursesList(credentials));
   }, [dispatch, searchCourse]);
 
-
-
   // const handleTextFieldChangeProduct = (value) => {
   //   setSearchCourse(value);
   // };
-
 
   // useEffect(() => {
   //   const credentials = {
@@ -193,9 +190,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   //   };
   //   dispatch(getAllLabModel(credentials));
   // }, [dispatch, searchProduct]);
-
-
-
 
   const methods = useForm({
     // resolver: yupResolver(ResourceSchema),
@@ -278,10 +272,16 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="title" type="text" label="Title" size='small' />
+        <RHFTextField name="title" type="text" label="Title" size="small" />
       </Stack>
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFSelect native name="category" label="Category" size="small" InputLabelProps={{ shrink: true }}>
+        <RHFSelect
+          native
+          name="category"
+          label="Category"
+          size="small"
+          InputLabelProps={{ shrink: true }}
+        >
           {types?.map((type) => (
             <option key={type?.value} value={type?.value}>
               {type?.label}
@@ -346,7 +346,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         </Stack>
       )}
 
-     {/* {category === 'product' && (
+      {/* {category === 'product' && (
         <Stack spacing={2} direction="row" mb="24px">
           <OspSelectAutocomplete
             name="products"
@@ -366,7 +366,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           native
           name="file_category"
           label="File Category"
-          size='small'
+          size="small"
           InputLabelProps={{ shrink: true }}
         >
           {fileType?.map((type) => (
@@ -384,7 +384,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
             title="Upload File"
-           
             // isMultiple
             imageSize={4}
             // isNoPreview
@@ -464,7 +463,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       )}
       {isExternalUrl && (
         <Stack spacing={2} direction="row" mb="24px">
-          <RHFTextField name="external_url" type="text" size='small' label="External Url" />
+          <RHFTextField name="external_url" type="text" size="small" label="External Url" />
         </Stack>
       )}
     </>

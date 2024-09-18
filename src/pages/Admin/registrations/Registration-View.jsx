@@ -129,7 +129,7 @@ export default function RegistrationView() {
                   {other_product?.form_data_fields?.map((item, key) => (
                     <Stack direction="row" alignItems="center" key={key} mb={2}>
                       <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
-                        {item?.default_field && capitalizeFirstLetter(item?.default_field) ||
+                        {(item?.default_field && capitalizeFirstLetter(item?.default_field)) ||
                           handleCustomField(item?.custom_field)?.title}
                       </Typography>
                       <Typography

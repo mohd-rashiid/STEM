@@ -144,77 +144,85 @@ function MobileFooter({ company, quick }) {
               >
                 Follow Us! &nbsp;
               </Typography>
-              <Box sx={{ display: 'flex', marginLeft:'15px',flexWrap:'wrap', alignItems: 'center', color: '#A9A9A9' }}>
-              {socialLinks?.whatsapp_chanel && (
-                      <a
-                        href={socialLinks?.whatsapp_chanel}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.instagram && (
-                      <a
-                        href={socialLinks?.instagram}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.facebook && (
-                      <a
-                        href={socialLinks?.facebook}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.youtube && (
-                      <a
-                        href={socialLinks?.youtube}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.telegram && (
-                      <a
-                        href={socialLinks?.telegram}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.x && (
-                      <a
-                        href={socialLinks?.x}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
-                    {socialLinks?.linkedIn && (
-                      <a
-                        href={socialLinks?.linkedIn}
-                        target="_blank"
-                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        rel="noreferrer"
-                      >
-                        <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
-                      </a>
-                    )}
+              <Box
+                sx={{
+                  display: 'flex',
+                  marginLeft: '15px',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  color: '#A9A9A9',
+                }}
+              >
+                {socialLinks?.whatsapp_chanel && (
+                  <a
+                    href={socialLinks?.whatsapp_chanel}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.instagram && (
+                  <a
+                    href={socialLinks?.instagram}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.facebook && (
+                  <a
+                    href={socialLinks?.facebook}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.youtube && (
+                  <a
+                    href={socialLinks?.youtube}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.telegram && (
+                  <a
+                    href={socialLinks?.telegram}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.x && (
+                  <a
+                    href={socialLinks?.x}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
+                {socialLinks?.linkedIn && (
+                  <a
+                    href={socialLinks?.linkedIn}
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    rel="noreferrer"
+                  >
+                    <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                  </a>
+                )}
               </Box>
             </Grid>
           </Grid>

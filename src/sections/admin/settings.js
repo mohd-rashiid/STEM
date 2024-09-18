@@ -71,7 +71,6 @@ export default function SettingsForm() {
         whatsapp_chanel: settingsDetails?.social_links?.whatsapp_chanel,
         telegram: settingsDetails?.social_links?.telegram,
         youtube: settingsDetails?.social_links?.youtube,
-
       },
       defaultCurrency: settingsDetails?.defaultCurrency,
       defaultCurrencySymbol: settingsDetails?.defaultCurrencySymbol,

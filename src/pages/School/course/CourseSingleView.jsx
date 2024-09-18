@@ -91,7 +91,6 @@ export default function CourseSingleView({ minimal }) {
         {isWeb ? (
           <Box display="flex" justifyContent="space-between" mt="14px">
             <Box>
-          
               <Typography fontSize={24} fontWeight={700}>
                 {courseData?.title || schoolCourseDetails?.title}
               </Typography>
@@ -107,7 +106,7 @@ export default function CourseSingleView({ minimal }) {
                 {contents?.total} Sessions{' '}
               </Typography>
               <Typography fontSize={15} fontWeight={400} pt="8px" width="95%" textAlign="justify">
-               {schoolCourseDetails?.description}
+                {schoolCourseDetails?.description}
               </Typography>
             </Box>
             {courseData && courseData?.images[0] && (
@@ -133,7 +132,7 @@ export default function CourseSingleView({ minimal }) {
               <Typography fontSize={24} fontWeight={700}>
                 {courseData?.title}
               </Typography>
-              
+
               <Label variant="soft" color="success">
                 {schoolCourseDetails?.completion_percentage?.toFixed(2)}% Completed
               </Label>

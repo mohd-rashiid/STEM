@@ -116,13 +116,12 @@ export default function ResourceTableToolbar({
     setCourseSearchText(event.target.value);
   };
 
-  const handilFiletypeAutocompleteChange = (e,newValue)=>{
-      setSlectedFiletype({
-        value: newValue?.value || '',
-        label: newValue?.label || '',
-  
-      })
-  }
+  const handilFiletypeAutocompleteChange = (e, newValue) => {
+    setSlectedFiletype({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
 
   // const handleExamTextFieldChange = (event) => {
   //   setExamSearchText(event.target.value);
@@ -227,7 +226,6 @@ export default function ResourceTableToolbar({
             id="labModel-select-demo"
             sx={{ width: 300 }}
             size="small"
-
             options={optionLabModel}
             autoHighlight
             getOptionLabel={(option) => option.label}
@@ -280,32 +278,31 @@ export default function ResourceTableToolbar({
           />
         )}
 
-       <Autocomplete
-            id="partnerType-select-demo"
-            sx={{ width: 300 }}
-            options={fileType}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handilFiletypeAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="File Type "
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-
+        <Autocomplete
+          id="partnerType-select-demo"
+          sx={{ width: 300 }}
+          options={fileType}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handilFiletypeAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="File Type "
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
 
         {/* <Autocomplete
             id="partnerType-select-demo"
@@ -409,5 +406,5 @@ ResourceTableToolbar.propTypes = {
   setSelectedExam: PropTypes.any,
   category: PropTypes.any,
   setCategory: PropTypes.any,
-  setSlectedFiletype: PropTypes.any
+  setSlectedFiletype: PropTypes.any,
 };
