@@ -153,7 +153,7 @@ export default function ResourceItem({
         />
       )}
       {!folder?.file_type && (
-        <Tooltip title="view">
+        <Tooltip title={folder?.external_url}>
           {folder?.external_url ? (
             <a href={folder?.external_url} target="_blank" rel="noreferrer">
               <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />

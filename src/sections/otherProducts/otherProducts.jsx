@@ -136,9 +136,16 @@ export default function OtherProductsTableRow({
 
       <TableCell align="left">
         <Stack direction="row" spacing={1}>
-          <Link target="_blank" to={role === 'super_admin' 
-          ? paths.public.other_product_view(formattedTitle)
-          : paths.public.other_product_view(`${formattedTitle}?ref_id=${partnerDetails?.findPartner?.partner_code}`)}>
+          <Link
+            target="_blank"
+            to={
+              role === 'super_admin'
+                ? paths.public.other_product_view(formattedTitle)
+                : paths.public.other_product_view(
+                    `${formattedTitle}?ref_id=${partnerDetails?.findPartner?.partner_code}`
+                  )
+            }
+          >
             <Label
               variant="soft"
               sx={{

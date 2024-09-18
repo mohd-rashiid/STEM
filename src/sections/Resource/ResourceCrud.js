@@ -12,15 +12,12 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
-  Box,
   Stack,
   Alert,
   Dialog,
   Switch,
-  TextField,
   Typography,
   DialogTitle,
-  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
@@ -33,8 +30,8 @@ import { createResource, updateResourceDetails } from 'src/server/api/resource';
 // import Iconify from 'src/components/iconify';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
-import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import { RHFSelect, RHFTextField, OspSelectAutocomplete } from 'src/components/hook-form';
 
 ResourceCrud.propTypes = {
   open: PropTypes.bool,
@@ -78,24 +75,24 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   // });
 
   const defaultLabModel = useMemo(
-    () => ({
-      label: isUpdate?.lab_model?.title || '',
-      value: isUpdate?.lab_model?._id || '',
-    }),
+    () =>
+      isUpdate?.labModelList?.labModels?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
     [isUpdate]
   );
 
-  const defaultCourse = useMemo(
-    () => ({
-      label: isUpdate?.course?.title || '',
-      value: isUpdate?.course?._id || '',
-    }),
+  const defaultCourses = useMemo(
+    () =>
+      isUpdate?.courseList?.courses?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
     [isUpdate]
   );
 
-  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
   const [searchLabModel, setSearchLabModel] = useState('');
-  const [selectedCourse, setSelectedCourse] = useState(defaultCourse || {});
   const [searchCourse, setSearchCourse] = useState('');
   const [isExternalUrl, setIsExternalUrl] = useState(false);
   const [filePreview, setFilePreview] = useState([]);
@@ -104,24 +101,17 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     () => ({
       title: isUpdate?.title || '',
       category: isUpdate?.category || '',
-      lab_model: defaultLabModel || {},
-      course: defaultCourse || {},
+      labmodels: defaultLabModel || [],
+      courses: defaultCourses || [],
       external_url: isUpdate?.external_url || '',
     }),
-    [defaultCourse, defaultLabModel, isUpdate?.category, isUpdate?.title, isUpdate?.external_url]
+    [defaultCourses, defaultLabModel, isUpdate?.category, isUpdate?.title, isUpdate?.external_url]
   );
 
   useEffect(() => {
     if (isUpdate?._id) {
       setIsExternalUrl(isUpdate?.is_external_url);
-      setSelectedLabModel({
-        value: isUpdate?.lab_model?._id || '',
-        label: isUpdate?.lab_model?.title || '',
-      });
-      setSelectedCourse({
-        value: isUpdate?.course?._id || '',
-        label: isUpdate?.course?.title || '',
-      });
+
       setFilePreview(
         [
           {
@@ -150,15 +140,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     })),
   ];
 
-  const handleAutocompleteChangeLabModel = (_, newValue) => {
-    setSelectedLabModel({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
-
-  const handleTextFieldChangeLabModel = (event) => {
-    setSearchLabModel(event.target.value);
+  const handleTextFieldChangeLabModel = (value) => {
+    setSearchLabModel(value);
   };
 
   useEffect(() => {
@@ -178,15 +161,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     })),
   ];
 
-  const handleAutocompleteChangeCourse = (_, newValue) => {
-    setSelectedCourse({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
-
-  const handleTextFieldChangeCourse = (event) => {
-    setSearchCourse(event.target.value);
+  const handleTextFieldChangeCourse = (value) => {
+    setSearchCourse(value);
   };
 
   useEffect(() => {
@@ -208,6 +184,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     formState: { isSubmitting },
     reset,
     watch,
+    control,
   } = methods;
 
   const handleClear = () => {
@@ -240,6 +217,29 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     // },
   ];
 
+  const fileType = [
+    {
+      label: 'Select..',
+      value: '',
+    },
+    {
+      label: 'Video',
+      value: 'video',
+    },
+    {
+      label: 'Pdf',
+      value: 'pdf',
+    },
+    {
+      label: 'Software',
+      value: 'software',
+    },
+    {
+      label: 'Other',
+      value: 'other',
+    },
+  ];
+
   // const handleRemoveFile = () => {
   //   setFilePreview([]);
   // };
@@ -265,45 +265,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       </Stack>
       {category === 'school' && (
         <Stack spacing={2} direction="row" mb="24px">
-          <Autocomplete
-            id="partner-select-demo"
-            sx={{ width: '100%' }}
+          <OspSelectAutocomplete
+            name="labmodels"
+            control={control}
             options={optionLabModel}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            isOptionEqualToValue={(option, value) => option.value === value.value}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option?.label}
-              </Box>
-            )}
-            value={selectedLabModel}
-            // defaultValue={defaultBrand}
-            // defaultValue={selectedRental}
-            onChange={handleAutocompleteChangeLabModel}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Lab Model"
-                required
-                // name="head_partner_type"
-                onChange={handleTextFieldChangeLabModel}
-                inputProps={{
-                  ...params.inputProps,
-                }}
-                size="medium"
-              />
-            )}
+            defaultValue={defaultLabModel || []}
+            multiple
+            label="Lab Models"
+            handleTextFieldChange={handleTextFieldChangeLabModel}
+            size="medium"
           />
         </Stack>
       )}
       {category === 'course' && (
         <Stack spacing={2} direction="row" mb="24px">
-          <Autocomplete
+          <OspSelectAutocomplete
+            name="courses"
+            control={control}
+            options={optionCourse}
+            defaultValue={defaultCourses || []}
+            multiple
+            label="Courses"
+            handleTextFieldChange={handleTextFieldChangeCourse}
+            size="medium"
+          />
+          {/* <Autocomplete
             id="partner-select-demo"
             sx={{ width: '100%' }}
             options={optionCourse}
             autoHighlight
+            multiple
             getOptionLabel={(option) => option.label}
             isOptionEqualToValue={(option, value) => option.value === value.value}
             renderOption={(props, option) => (
@@ -311,16 +302,13 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
                 {option?.label}
               </Box>
             )}
-            value={selectedCourse}
-            // defaultValue={defaultBrand}
-            // defaultValue={selectedRental}
-            onChange={handleAutocompleteChangeCourse}
+            value={selectedCourses}
+            onChange={handleAutocompleteChangeCourse} // Handle changes for multiple course selection
             renderInput={(params) => (
               <TextField
                 {...params}
                 label="Course"
                 required
-                // name="head_partner_type"
                 onChange={handleTextFieldChangeCourse}
                 inputProps={{
                   ...params.inputProps,
@@ -328,9 +316,25 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
                 size="medium"
               />
             )}
-          />
+          /> */}
         </Stack>
       )}
+
+      <Stack spacing={2} direction="row" mb="24px">
+        <RHFSelect
+          native
+          name="file_category"
+          label="File Category"
+          InputLabelProps={{ shrink: true }}
+        >
+          {fileType?.map((type) => (
+            <option key={type?.value} value={type?.value}>
+              {type?.label}
+            </option>
+          ))}
+        </RHFSelect>
+      </Stack>
+
       {!isExternalUrl && (
         <Stack my={1}>
           <FileUploadCustom
@@ -424,14 +428,23 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   );
 
   const onSubmit = handleSubmit(async (data) => {
+    // Ensure file category is in uppercase
+    data.file_category = data.file_category?.toUpperCase();
+
+    const labModels = data?.labmodels?.map((item) => item?.value);
+    const coursesData = data?.courses?.map((item) => item?.value);
+
+    console.log('Selected course IDs:', coursesData);
+    console.log('Selected labmodel IDs:', labModels);
+
     const credentialsCreate = {
       state: {
         ...data,
         file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
         is_external_url: isExternalUrl,
         external_url: (isExternalUrl && data?.external_url) || '',
-        lab_model: selectedLabModel?.value || null,
-        course: selectedCourse?.value || null,
+        labmodels: labModels || [],
+        courses: coursesData || [],
       },
       dispatch,
       handleClose,
@@ -446,8 +459,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
           is_external_url: isExternalUrl,
           external_url: (isExternalUrl && data?.external_url) || '',
-          lab_model: selectedLabModel?.value || null,
-          course: selectedCourse?.value || null,
+          labmodels: labModels || [], // Array of lab model IDs
+          courses: coursesData || [], // Array of course IDs
         },
         resourceId: isUpdate?._id,
         dispatch,
