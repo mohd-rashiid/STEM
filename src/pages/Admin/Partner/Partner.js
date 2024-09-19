@@ -56,6 +56,8 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 const TABLE_HEAD = [
   { _id: 'name', label: 'name', alignRight: false },
   { _id: 'phone', label: 'Phone', alignRight: false },
+  { _id: 'email', label: 'Email', alignRight: false },
+
 
   { _id: 'type', label: 'Type', alignRight: false },
   { _id: 'partner_type', label: 'Partner Type', alignRight: false },
@@ -320,6 +322,8 @@ export default function PartnerPage() {
     email: item?.email,
     partner_code: item.partner_code,
     phone: item.phone,
+    // eslint-disable-next-line no-dupe-keys
+    email:item.email,
     qualification: item?.qualification,
     type: item?.type,
     country: item?.country?.name,
@@ -538,7 +542,7 @@ export default function PartnerPage() {
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
-                    const { _id, name, type, head_partner, phone, partner_type, country } = item;
+                    const { _id, name, type, head_partner, phone,email, partner_type, country } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -576,6 +580,8 @@ export default function PartnerPage() {
                           </Stack>
                         </TableCell>
                         <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left">{email}</TableCell>
+
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
                           {type === 'country_head' && (
                             <Chip label="Partner" color="warning" size="small" />
