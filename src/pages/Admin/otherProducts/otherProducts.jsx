@@ -72,7 +72,7 @@ export default function OtherProducts() {
     { id: 'price', label: 'Price' },
     { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },
-    { id: 'active', label: 'Active' },
+    { id: 'status', label: 'Status' },
 
     { id: 'action', label: 'Action' },
   ];
@@ -93,16 +93,14 @@ export default function OtherProducts() {
   useEffect(() => {
     if (role === 'super_admin') {
       const credentials = {
-        page: table.page + 1,
         search: searchText || '',
-        category: '',
-        filterValue: '',
-        limit: storedRowsPerPage || table.rowsPerPage,
+        category: category.toLocaleUpperCase(),
+        filterValue: sort.toLocaleUpperCase(),
         dispatch,
       };
       dispatch(getAllCounts(credentials));
     }
-  }, [dispatch, table.page, table.rowsPerPage, storedRowsPerPage, searchText, role]);
+  }, [dispatch, searchText, role, category, sort, allOtherProducts]);
 
   // Update table data
   useEffect(() => {

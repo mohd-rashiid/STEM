@@ -56,7 +56,10 @@ export default function RegistrationView() {
     };
   };
 
-  const capitalizeFirstLetter = (str) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  const capitalizeFirstLetter = (str) => {
+    const string = str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    return string;
+  };
 
   const handleFieldValue = (filedName) => {
     switch (filedName) {
@@ -116,127 +119,135 @@ export default function RegistrationView() {
             <CircularProgress color="warning" />
           </Box>
         ) : (
-          <Stack>
-            <Typography>Other Product</Typography>
-            <Typography sx={{ fontWeight: 'bold', marginTop: '10px' }}>
-              {other_product?.title}
-            </Typography>
+          <Grid container spacing={3}>
             <Divider sx={{ marginTop: '15px' }} />
 
-            <Grid container spacing={3} sx={{ mt: 1 }}>
-              <Grid item xs={12} md={6} p={3}>
-                <Card sx={{ padding: 4 }}>
-                  {other_product?.form_data_fields?.map((item, key) => (
-                    <Stack direction="row" alignItems="center" key={key} mb={2}>
-                      <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
-                        {item?.default_field && capitalizeFirstLetter(item?.default_field) ||
-                          handleCustomField(item?.custom_field)?.title}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        color="black"
-                        sx={{ flexGrow: 1, textAlign: 'right' }}
-                      >
-                        {handleFieldValue(item?.default_field) ||
-                          handleCustomField(item?.custom_field)?.value ||
-                          '-----'}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Card>
-              </Grid>
-
-              {(other_product?.is_payment_required || singleVeiwData?.partner?._id) && (
-                <Grid item xs={12} md={6}>
-                  <Card
-                    sx={{
-                      padding: 2,
-                      background: 'linear-gradient(to right, #5485EF, #7FA8F3)',
-                      color: 'white',
-                      p: 3,
-                      mb: 2,
-                    }}
-                  >
-                    <Grid container spacing={2}>
-                      {/* Left Side: Payment Details */}
-                      {other_product?.is_payment_required && (
-                        <Grid item xs={12} md={12} xl={singleVeiwData?.partner ? 6 : 12}>
-                          <Typography variant="h6" sx={{ mb: 2 }}>
-                            Payment Details
-                          </Typography>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Amount
-                            </Typography>
-                            <Typography variant="h6">₹{amount}</Typography>
-                          </Stack>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Payment Status
-                            </Typography>
-                            <Box>
-                              <Label
-                                variant="filled"
-                                color={is_paid ? 'success' : 'error'}
-                                sx={{ borderRadius: '50px', px: 2 }}
-                              >
-                                {is_paid ? 'Paid' : 'Unpaid'}
-                              </Label>
-                            </Box>
-                          </Stack>
-                          {payment_transaction_id && (
-                            <Stack direction="row" alignItems="center" mb={1.5}>
-                              <Typography variant="body2" width="40%">
-                                Payment ID
-                              </Typography>
-                              <Typography variant="h6">{payment_transaction_id}</Typography>
-                            </Stack>
-                          )}
-                        </Grid>
-                      )}
-
-                      {/* Right Side: Partner Details */}
-                      {singleVeiwData?.partner && (
-                        <Grid item xs={12} md={12} xl={other_product?.is_payment_required ? 6 : 12}>
-                          <Typography variant="h6" sx={{ mb: 2 }}>
-                            Partner Details
-                          </Typography>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Name
-                            </Typography>
-                            <Typography variant="h6">{singleVeiwData?.partner?.name}</Typography>
-                          </Stack>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Type
-                            </Typography>
-                            <Typography variant="h6">
-                              {handlePartnerType(singleVeiwData?.partner?.type)}
-                            </Typography>
-                          </Stack>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Email
-                            </Typography>
-                            <Typography variant="h6">{singleVeiwData?.partner?.email}</Typography>
-                          </Stack>
-                          <Stack direction="row" alignItems="center" mb={1.5}>
-                            <Typography variant="body2" width="40%">
-                              Partner ID
-                            </Typography>
-                            <Typography variant="h6">
-                              {singleVeiwData?.partner?.partner_code}
-                            </Typography>
-                          </Stack>
-                        </Grid>
-                      )}
-                    </Grid>
-                  </Card>
-                </Grid>
-              )}
+            {/* Left Side: Form Details */}
+            <Grid item xs={12} md={6}>
+              <Card sx={{ padding: 4 }}>
+                {other_product?.form_data_fields?.map((item, key) => (
+                  <Stack direction="row" alignItems="center" key={key} mb={2}>
+                    <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
+                      {(item?.default_field && capitalizeFirstLetter(item?.default_field)) ||
+                        handleCustomField(item?.custom_field)?.title}
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      color="black"
+                      sx={{ flexGrow: 1, textAlign: 'right' }}
+                    >
+                      {handleFieldValue(item?.default_field) ||
+                        handleCustomField(item?.custom_field)?.value ||
+                        '-----'}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Card>
             </Grid>
-          </Stack>
+
+            {/* Right Side: Payment and Partner Details */}
+            <Grid item xs={12} md={5}>
+                <Stack spacing={1}>
+                  {/* Payment Details Card */}
+                  {other_product?.is_payment_required && (
+                    <Card
+                      sx={{
+                        px: 3,
+                        py: 1.5,
+                        background: 'linear-gradient(to right, #5485EF, #7FA8F3)',
+                        color: 'white',
+                      }}
+                    >
+                      <Typography variant="body2" sx={{ mb: 2, fontWeight: 'bold' }}>
+                        Payment Details
+                      </Typography>
+                      <Stack direction="row" alignItems="center" mb={1}>
+                        <Typography variant="body2" width="40%">
+                          Amount
+                        </Typography>
+                        <Typography>₹{amount}</Typography>
+                      </Stack>
+                      <Stack direction="row" alignItems="center" mb={1}>
+                        <Typography variant="body2" width="40%">
+                          Payment Status
+                        </Typography>
+                        <Box>
+                          <Label
+                            variant="filled"
+                            color={is_paid ? 'success' : 'error'}
+                            sx={{ borderRadius: '50px', px: 2 }}
+                          >
+                            {is_paid ? 'Paid' : 'Unpaid'}
+                          </Label>
+                        </Box>
+                      </Stack>
+                      {payment_transaction_id && (
+                        <Stack direction="row" alignItems="center">
+                          <Typography variant="body2" width="40%">
+                            Payment ID
+                          </Typography>
+                          <Typography>{payment_transaction_id}</Typography>
+                        </Stack>
+                      )}
+                    </Card>
+                  )}
+
+                  {singleVeiwData?.partner && (
+                    <Card
+                      sx={{
+                        px: 3,
+                        py: 1.5,
+                        background: 'linear-gradient(to right, #5485EF, #7FA8F3)',
+                        color: 'white',
+                      }}
+                    >
+                      <Typography variant="body2" sx={{ mb: 2, fontWeight: 'bold' }}>
+                        Partner Details
+                      </Typography>
+                      <Stack direction="row" alignItems="center" mb={1}>
+                        <Typography variant="body2" width="40%">
+                          Name
+                        </Typography>
+                        <Typography>{singleVeiwData?.partner?.name}</Typography>
+                      </Stack>
+                      <Stack direction="row" alignItems="center" mb={1}>
+                        <Typography variant="body2" width="40%">
+                          Type
+                        </Typography>
+                        <Typography
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center', 
+                            gap: 1,
+                          }}
+                        >
+                          {handlePartnerType(singleVeiwData?.partner?.type)}
+
+                          {singleVeiwData?.partner?.partner_type?._id && (
+                            <Label variant="filled" color="primary">
+                              {singleVeiwData?.partner?.partner_type?.title}
+                            </Label>
+                          )}
+                        </Typography>
+                      </Stack>
+
+                      <Stack direction="row" alignItems="center" mb={1}>
+                        <Typography variant="body2" width="40%">
+                          Email
+                        </Typography>
+                        <Typography>{singleVeiwData?.partner?.email}</Typography>
+                      </Stack>
+                      <Stack direction="row" alignItems="center">
+                        <Typography variant="body2" width="40%">
+                          Partner ID
+                        </Typography>
+                        <Typography>{singleVeiwData?.partner?.partner_code}</Typography>
+                      </Stack>
+                    </Card>
+                  )}
+                </Stack>
+              </Grid>
+          </Grid>
         )}
       </Container>
     </>

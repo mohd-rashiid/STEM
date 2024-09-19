@@ -714,7 +714,7 @@ export default function OtherProductForm({
               }}
               fullWidth
             >
-              {offerAmount ? ` Pay (₹${offerAmount}) Register ` : 'Register'}
+              {offerAmount ? ` Pay (₹${offerAmount}) & Register ` : 'Register'}
             </LoadingButton>
           </Stack>
         </FormProvider>
