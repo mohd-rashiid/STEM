@@ -68,6 +68,9 @@ export default function SettingsForm() {
         facebook: settingsDetails?.social_links?.facebook,
         linkedIn: settingsDetails?.social_links?.linkedIn,
         x: settingsDetails?.social_links?.x,
+        whatsapp_chanel: settingsDetails?.social_links?.whatsapp_chanel,
+        telegram: settingsDetails?.social_links?.telegram,
+        youtube: settingsDetails?.social_links?.youtube,
       },
       defaultCurrency: settingsDetails?.defaultCurrency,
       defaultCurrencySymbol: settingsDetails?.defaultCurrencySymbol,
@@ -104,6 +107,9 @@ export default function SettingsForm() {
 
   const onSubmit = handleSubmit(async (data) => {
     const settingsId = settingsDetails?._id;
+
+    console.log('settings datas', data);
+
     // const modifiedData = {
     //   ...data,
     //   address: {
@@ -212,8 +218,8 @@ export default function SettingsForm() {
             <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
-                name="social_links.whatsapp"
-                label="Whatsapp"
+                name="social_links.whatsapp_chanel"
+                label="Whatsapp Chanel"
               />
             </Stack>
             <Stack spacing={1.5}>
@@ -242,6 +248,20 @@ export default function SettingsForm() {
                 InputLabelProps={{ shrink: true }}
                 name="social_links.x"
                 label="Twitter"
+              />
+            </Stack>
+            <Stack spacing={1.5}>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.youtube"
+                label="Youtube"
+              />
+            </Stack>
+            <Stack spacing={1.5}>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="social_links.telegram"
+                label="Telegram"
               />
             </Stack>
             {myCombination === 'osperb' && (

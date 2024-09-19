@@ -54,6 +54,7 @@ export default function ResourceView() {
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
   const [resourceData, setResourceData] = useState({});
   const [category, setCategory] = useState('school');
+  const [fileType, setSlectedFiletype] = useState('');
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -88,15 +89,23 @@ export default function ResourceView() {
   }
 
   useEffect(() => {
+    let file_Type;
+
+    if (fileType) {
+      file_Type = fileType.value.toUpperCase();
+    }
+
     const credentials = {
       page: pageResource,
       search: searchText || '',
       limit: 18,
       dispatch,
       category,
+      fileType: file_Type,
       labModel: selectedLabModel?.value,
       course: selectedCourse?.value,
     };
+
     dispatch(getAllResources(credentials));
   }, [
     dispatch,
@@ -105,6 +114,7 @@ export default function ResourceView() {
     table.rowsPerPage,
     storedRowsPerPage,
     category,
+    fileType,
     selectedLabModel?.value,
     selectedCourse?.value,
   ]);
@@ -249,6 +259,7 @@ export default function ResourceView() {
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             category={category}
             setCategory={setCategory}
+            setSlectedFiletype={setSlectedFiletype}
           />
         </Card>
         {loading ? (
