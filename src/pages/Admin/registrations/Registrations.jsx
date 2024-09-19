@@ -117,7 +117,14 @@ export default function Registrations() {
       dispatch,
     };
     dispatch(downloadRegistrations(credentials));
-  }, [dateRange?.from, dateRange?.to, dispatch, searchText, selctedParner.value, selectedOtherProduct.value]);
+  }, [
+    dateRange?.from,
+    dateRange?.to,
+    dispatch,
+    searchText,
+    selctedParner.value,
+    selectedOtherProduct.value,
+  ]);
 
   const headers = [
     { label: 'Date', key: 'date' },
@@ -141,7 +148,7 @@ export default function Registrations() {
     contact: item?.phone,
     otherprouct: item?.other_product?.title,
     partner: item?.partner?.name,
-    status: item?.is_paid ? "Paid" : "Unpaid",
+    status: item?.is_paid ? 'Paid' : 'Unpaid',
     price: item?.other_product?.price,
     offer: item?.other_product?.offer_price,
     transaction_id: item?.payment_transaction_id,
