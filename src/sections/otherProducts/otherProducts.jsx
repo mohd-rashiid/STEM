@@ -127,13 +127,21 @@ export default function OtherProductsTableRow({
           {formattedDate}
         </Typography>
       </TableCell>
-
       {role === 'super_admin' && (
         <TableCell align="left">
           <Switch checked={is_active} onChange={handleToggleActive} />
+          <Typography
+            sx={{
+              ...(!is_active && {
+                ml: 2,
+              }),
+              fontSize: '0.795rem',
+            }}
+          >
+            {is_active ? 'Published' : 'Draft'}
+          </Typography>
         </TableCell>
       )}
-
       <TableCell align="left">
         <Stack direction="row" spacing={1}>
           <Link
