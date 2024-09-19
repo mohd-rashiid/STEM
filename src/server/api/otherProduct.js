@@ -93,7 +93,7 @@ export const getAllOtherProducts = createAsyncThunk(
 
 export const getAllCounts = createAsyncThunk(
   'otherproduct/count',
-  async ({  search, filterValue, category, dispatch }) => {
+  async ({ search, filterValue, category, dispatch }) => {
     try {
       const response = await get(
         `/other-product/admin/count/all?search=${search ?? ''}&filterValue=${filterValue || ''}&category=${category || ''}`

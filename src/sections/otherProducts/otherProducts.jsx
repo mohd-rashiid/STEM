@@ -136,7 +136,6 @@ export default function OtherProductsTableRow({
                 ml: 2,
               }),
               fontSize: '0.795rem',
-
             }}
           >
             {is_active ? 'Published' : 'Draft'}

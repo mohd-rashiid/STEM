@@ -141,7 +141,7 @@ export default function RegistrationView() {
                   ))}
                 </Card>
               </Grid>
-              
+
               <Grid item xs={12} md={5}>
                 <Stack spacing={1}>
                   {/* Payment Details Card */}
@@ -213,7 +213,7 @@ export default function RegistrationView() {
                         <Typography
                           sx={{
                             display: 'flex',
-                            alignItems: 'center', 
+                            alignItems: 'center',
                             gap: 1,
                           }}
                         >
