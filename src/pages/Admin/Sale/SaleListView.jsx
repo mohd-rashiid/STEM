@@ -24,7 +24,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { fDate , isAfter } from 'src/utils/format-time';
+import { fDate, isAfter } from 'src/utils/format-time';
 
 import { getAllSale } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -272,26 +272,26 @@ export default function SaleListView() {
 
   const getSaleItemDetails = (item) => {
     switch (item?.type) {
-      case "other":
+      case 'other':
         return {
           title: item?.other_product?.title,
-          subtitle: 'Other Product'
-        }
-      
-      case "course":
+          subtitle: 'Other Product',
+        };
+
+      case 'course':
         return {
           title: item?.course?.title,
-          subtitle: 'Course'
-        }
-    
-      case "school":
+          subtitle: 'Course',
+        };
+
+      case 'school':
         return {
           title: item?.school?.name,
-          subtitle: 'School'
-        }
+          subtitle: 'School',
+        };
 
       default:
-        return "";
+        return '';
     }
   };
 
@@ -310,12 +310,11 @@ export default function SaleListView() {
     sl: key,
     date: fDate(item?.createdAt),
     item: getSaleItemDetails(item)?.title ?? '',
-    type: item?.type ?? "Other",
+    type: item?.type ?? 'Other',
     amount: item?.amount ?? 0,
     partner: item?.partner?.name ?? '',
     status: item?.status,
   }));
-
 
   return (
     <>

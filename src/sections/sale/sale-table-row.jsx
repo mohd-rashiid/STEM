@@ -42,7 +42,20 @@ export default function SaleTableRow({
   rowsPerPage,
   minimal,
 }) {
-  const { createdAt, total_price, status, type, partner, partner_type, _id, sale_item, amount, other_product, course, school } = row;
+  const {
+    createdAt,
+    total_price,
+    status,
+    type,
+    partner,
+    partner_type,
+    _id,
+    sale_item,
+    amount,
+    other_product,
+    course,
+    school,
+  } = row;
   // const navigate = useNavigate();
 
   const dispatch = useDispatch();
@@ -76,26 +89,26 @@ export default function SaleTableRow({
 
   const getSaleItemDetails = () => {
     switch (type) {
-      case "other":
+      case 'other':
         return {
           title: other_product?.title,
-          subtitle: 'Registration'
-        }
-      
-      case "course":
+          subtitle: 'Registration',
+        };
+
+      case 'course':
         return {
           title: course?.title,
-          subtitle: ''
-        }
-    
-      case "school":
+          subtitle: '',
+        };
+
+      case 'school':
         return {
           title: school?.name,
-          subtitle: school?.email
-        }
+          subtitle: school?.email,
+        };
 
       default:
-        return "";
+        return '';
     }
   };
 
@@ -190,22 +203,21 @@ export default function SaleTableRow({
           )}
           {other_product && (
             <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
-
-            <ListItemText
-              primary={getSaleItemDetails()?.title}
-              secondary={getSaleItemDetails()?.subtitle ?? ''}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
+              <ListItemText
+                primary={getSaleItemDetails()?.title}
+                secondary={getSaleItemDetails()?.subtitle ?? ''}
+                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+                secondaryTypographyProps={{
+                  mt: 0.5,
+                  component: 'span',
+                  typography: 'caption',
+                }}
+              />
             </TableCell>
           )}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
-            {type === "other" ? "Other Product" : type}
+            {type === 'other' ? 'Other Product' : type}
           </TableCell>
 
           <TableCell>
