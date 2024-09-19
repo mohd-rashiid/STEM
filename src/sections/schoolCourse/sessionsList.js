@@ -40,7 +40,8 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
     dispatch(createCompletedContent(credentials));
   };
 
-  const handleCompletedStatus = (id) => schoolCourseData?.completed_contents?.some((item) => item?.content === id);
+  const handleCompletedStatus = (id) =>
+    schoolCourseData?.completed_contents?.some((item) => item?.content === id);
 
   const isSubscribed = schoolProfile?.current_subscription?.payment_status === 'paid';
   const today = new Date();
@@ -65,7 +66,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
   const toggleDescription = (key) => {
     setExpanded((prev) => ({
       ...prev,
-      [key]: !prev[key], 
+      [key]: !prev[key],
     }));
   };
 
@@ -92,14 +93,9 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                   mt="24px"
                 >
                   <Stack direction="row" alignItems="center" spacing={1}>
-                    <Typography
-                      fontWeight={600}
-                      fontSize={16}
-                      pb={mdUp ? 0 : 1}
-                    >
+                    <Typography fontWeight={600} fontSize={16} pb={mdUp ? 0 : 1}>
                       {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                     </Typography>
-                
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <Button
@@ -118,10 +114,10 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       }}
                     >
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        {(item?.pdf_url && item?.pdf_url?.length > 0) && (
+                        {item?.pdf_url && item?.pdf_url?.length > 0 && (
                           <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
                         )}
-                        {(item?.video_url && item?.video_url?.length > 0) && (
+                        {item?.video_url && item?.video_url?.length > 0 && (
                           <PlayCircleIcon fontSize="small" sx={{ color: '#795192' }} />
                         )}
                         Go to lesson
@@ -139,7 +135,9 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                           color: '#22C55E',
                         }}
                       >
-                        <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
+                        <Check
+                          sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }}
+                        />
                         Completed
                       </Button>
                     ) : (
@@ -163,13 +161,12 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                       </Button>
                     )}
                   </Stack>
-                
                 </Box>
-               
-                 <IconButton sx={{marginLeft:'15px'}} onClick={() => toggleDescription(key)}>
-                       {expanded[key] ? <RemoveIcon /> : <AddIcon />}
-                    </IconButton>
-             
+
+                <IconButton sx={{ marginLeft: '15px' }} onClick={() => toggleDescription(key)}>
+                  {expanded[key] ? <RemoveIcon /> : <AddIcon />}
+                </IconButton>
+
                 {expanded[key] && (
                   <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
                     {parse(item?.description)}
@@ -190,11 +187,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                   mt="24px"
                 >
                   <Stack direction="row" alignItems="center" spacing={1}>
-                    <Typography
-                      fontWeight={600}
-                      fontSize={16}
-                      pb={mdUp ? 0 : 1}
-                    >
+                    <Typography fontWeight={600} fontSize={16} pb={mdUp ? 0 : 1}>
                       {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                     </Typography>
                     <IconButton onClick={() => toggleDescription(key)}>
@@ -202,17 +195,22 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                     </IconButton>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1.5}>
-                    <Button disabled variant="outlined" size="medium" sx={{
-                      border: '1px solid #919EAB52',
-                      px: 1,
-                      py: 0.5,
-                      '&:hover': { border: 'none' },
-                    }}>
+                    <Button
+                      disabled
+                      variant="outlined"
+                      size="medium"
+                      sx={{
+                        border: '1px solid #919EAB52',
+                        px: 1,
+                        py: 0.5,
+                        '&:hover': { border: 'none' },
+                      }}
+                    >
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        {(item?.pdf_url && item?.pdf_url?.length > 0) && (
+                        {item?.pdf_url && item?.pdf_url?.length > 0 && (
                           <TextSnippetIcon fontSize="small" sx={{ color: 'grey' }} />
                         )}
-                        {(item?.video_url && item?.video_url?.length > 0) && (
+                        {item?.video_url && item?.video_url?.length > 0 && (
                           <PlayCircleIcon fontSize="small" sx={{ color: 'grey' }} />
                         )}
                         Go to lesson
