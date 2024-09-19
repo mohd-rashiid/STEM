@@ -365,7 +365,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         <RHFSelect
           native
           name="file_category"
-          label="File Category"
+          label="File Type"
           size="small"
           InputLabelProps={{ shrink: true }}
         >
