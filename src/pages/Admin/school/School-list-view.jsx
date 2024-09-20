@@ -95,6 +95,9 @@ export default function EarningListView() {
   const [sort] = useState('all');
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState();
+  const [selectedState, setSelectedState] = useState();
+  const [selectedDistrict, setSelectedDistrict] = useState();
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolList?.total;
@@ -117,6 +120,9 @@ export default function EarningListView() {
       limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value,
       lab_model: selectedLabModel,
+      countryId:selectedCountry?.value||'',
+      stateId:selectedState?.value||'',
+      districtId :selectedDistrict?.value||'',
       // sale_status: sort,
       // date: sortDate,
       // sort,
@@ -126,6 +132,9 @@ export default function EarningListView() {
   }, [
     dispatch,
     selectedLabModel,
+    selectedCountry,
+    selectedDistrict,
+    selectedState,
     searchText,
     sort,
     sortDate,
@@ -335,6 +344,11 @@ export default function EarningListView() {
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedPartner={setSelectedPartner}
+            setSelectedCountry={setSelectedCountry}
+            setSelectedState={setSelectedState}
+            setSelectedDistrict={setSelectedDistrict}
+            selectedCountry={selectedCountry}
+            selectedState={selectedState}
             // saleStatus={saleStatus}
             // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}

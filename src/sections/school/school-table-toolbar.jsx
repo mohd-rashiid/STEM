@@ -2,15 +2,13 @@ import PropTypes from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import { Box } from '@mui/material';
-import Stack from '@mui/material/Stack';
-import MenuItem from '@mui/material/MenuItem';
-import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
-import InputAdornment from '@mui/material/InputAdornment';
+import { Grid, MenuItem, TextField, InputAdornment } from '@mui/material';
 
 import { getAllPartner } from 'src/server/api/partner';
+import { getAllCountry } from 'src/server/api/country';
 import { getAllLabModel } from 'src/server/api/labModel';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -22,7 +20,6 @@ export default function SchoolTableToolbar({
   onFilters,
   setSelectedLabModelId,
   selectedLabModelId,
-  //
   isSearchAvailable,
   dateFilter,
   saleStatus,
@@ -30,19 +27,127 @@ export default function SchoolTableToolbar({
   selectedLabModel,
   setSelectedLabModel,
   setSelectedPartner,
+  setSelectedCountry,
+  setSelectedState ,
+  setSelectedDistrict ,
+  selectedCountry ,
+  selectedState 
 }) {
-  const popover = usePopover();
-  const dispatch = useDispatch();
-
-  // const { sate, setSate } = dateFilter;
-  const { labModelList, partnersList } = useSelector((state) => ({
+  const { labModelList, partnersList,countryList, districtList, stateList } = useSelector((state) => ({
+    loadingCountry: state.partner.loading,
+    loadingState: state.address.loading,
+    countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
     loading: state.partner.loading,
     labModelList: state.labModel.labModel,
     partnersList: state.partner.partner,
   }));
-  // LabModel
+
+
+  const popover = usePopover();
+  const dispatch = useDispatch();
+
 
   const [partnerSearchText, setPartnerSearchText] = useState('');
+  const [searchLabModel, setSearchLabModel] = useState('');
+
+  const [countrySearchText, setCountrySearchText] = useState('');
+  const [searchValueState, setSearchValueSate] = useState('');
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+      page: 1,
+      search: '',
+    };
+    dispatch(getAllCountry(credentials));
+  }, [dispatch, countrySearchText]);
+
+  useEffect(() => {
+    if (selectedCountry?.value) {
+      dispatch(
+        getAllState({
+          countryId: selectedCountry?.value,
+          page: '',
+          search: searchValueState,
+          limit: '',
+        })
+      );
+    }
+  }, [dispatch, selectedCountry, searchValueState]);
+
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: '',
+      dispatch,
+      stateId: selectedState?.value,
+    };
+
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState]);
+
+  const optionCountry = [
+    { label: 'Other', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeCountry = (newValue) => {
+
+    console.log('selected country',newValue);
+    
+    setSelectedCountry(newValue);
+  };
+
+  const handleEntersCountry = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
+  const optionState = [
+    { label: 'Other', value: '' },
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeState = (_,newValue) => {
+
+    console.log('selected state',newValue);
+
+    setSelectedState(newValue)
+  };
+
+  const handleTextFieldChangeState = (event) => {
+
+    setSearchValueSate(event.target.value);
+  };
+
+  const optionDistrict = [
+    { label: 'Other', value: '' },
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeDistrict = (_,newValue) => {
+
+    console.log('selected state',newValue);
+
+    setSelectedDistrict(newValue);
+  };
+
+  const handleTextFieldChangeDistrict = (event) => {
+    setSearchValueDistrict(event.target.value);
+  };
 
   const handleFilterName = useCallback(
     (event) => {
@@ -51,14 +156,13 @@ export default function SchoolTableToolbar({
     [onFilters]
   );
 
-  const [searchLabModel, setSearchLabModel] = useState('');
-
   const handleTextFieldChange = (event) => {
     setSearchLabModel(event.target.value);
   };
   const handleAutocompleteChange = (_, newValue) => {
     setSelectedLabModel(newValue?.value || '');
   };
+
   const optionLabModel = [
     { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
@@ -75,7 +179,6 @@ export default function SchoolTableToolbar({
       school: '',
       dispatch,
     };
-    console.log('Credentials:', credentials);
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchLabModel]);
 
@@ -107,35 +210,27 @@ export default function SchoolTableToolbar({
   const handlePartnerTextFieldChange = (event) => {
     setPartnerSearchText(event.target.value);
   };
+
   return (
     <>
-      <Stack
+      <Grid
+        container
         spacing={2}
-        alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
-        direction={{
-          xs: 'column',
-          md: 'row',
-        }}
+        alignItems="center"
         sx={{
           p: 2.5,
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack lg={3}>
+        {/* First row: Lab Model, Partner, and Search */}
+        <Grid item xs={12} md={4}>
           <Autocomplete
             id="labModel-select-demo"
-            sx={{ width: 300 }}
             options={optionLabModel}
             autoHighlight
             getOptionLabel={(option) => option.label}
             onChange={handleAutocompleteChange}
-            className="small-select"
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
+            size="small"
             renderInput={(params) => (
               <TextField
                 {...params}
@@ -148,26 +243,20 @@ export default function SchoolTableToolbar({
               />
             )}
           />
-        </Stack>
-        <Stack lg={3}>
+        </Grid>
+
+        <Grid item xs={12} md={4}>
           <Autocomplete
             id="partnerType-select-demo"
-            sx={{ width: 300 }}
             options={optionPartner}
             autoHighlight
             size="small"
-            className="small-select"
             getOptionLabel={(option) => option.label}
             onChange={handlePartnerAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Partner "
+                label="Partner"
                 onChange={handlePartnerTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -176,97 +265,16 @@ export default function SchoolTableToolbar({
               />
             )}
           />
-        </Stack>
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
+        </Grid>
 
         {isSearchAvailable && (
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={3}
-          >
+          <Grid item xs={12} md={4}>
             <TextField
               fullWidth
-              className="small-select"
               value={filters.name}
               onChange={handleFilterName}
               placeholder="Search a School"
+              size="small"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -275,13 +283,80 @@ export default function SchoolTableToolbar({
                 ),
               }}
             />
-            {/* 
-            <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
-          </Stack>
+          </Grid>
         )}
-      </Stack>
+
+        {/* Second row: Country, State, District */}
+        <Grid item xs={12} md={4}>
+          <Autocomplete
+            id="country-select-demo"
+            options={optionCountry}
+            autoHighlight
+            size="small"
+            getOptionLabel={(option) => option.label}
+            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Country"
+                onChange={handleEntersCountry}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Grid>
+
+        {selectedCountry && (
+          <Grid item xs={12} md={4}>
+            <Autocomplete
+              id="state-select-demo"
+              options={optionState}
+              autoHighlight
+              size="small"
+              onChange={handleAutocompleteChangeState}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State/Emirates/Province"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Grid>
+        )}
+
+        {selectedState && (
+          <Grid item xs={12} md={4}>
+            <Autocomplete
+              id="district-select-demo"
+              options={optionDistrict}
+              autoHighlight
+              size="small"
+              onChange={handleAutocompleteChangeDistrict}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="District/City"
+                  onChange={handleTextFieldChangeDistrict}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Grid>
+        )}
+      </Grid>
 
       <CustomPopover
         open={popover.open}
@@ -332,4 +407,9 @@ SchoolTableToolbar.propTypes = {
   setSelectedLabModel: PropTypes.any,
   selectedLabModel: PropTypes.any,
   setSelectedPartner: PropTypes.any,
+  setSelectedCountry: PropTypes.any,
+  setSelectedState : PropTypes.func,
+  setSelectedDistrict : PropTypes.func,
+  selectedCountry : PropTypes.any,
+  selectedState : PropTypes.any
 };
