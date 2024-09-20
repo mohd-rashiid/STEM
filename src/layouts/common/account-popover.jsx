@@ -71,12 +71,12 @@ export default function AccountPopover({ changeTheme }) {
     // },
   ];
 
-  if(role !=="super_admin"){
+  if (role !== 'super_admin') {
     OPTIONS.push({
       label: 'Profile',
       linkTo:
-          role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
-          })
+        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+    });
   }
 
   // const signOff = async () => {

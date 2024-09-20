@@ -118,100 +118,99 @@ export default function AccountGeneral() {
         </Grid>
 
         {role === 'partner' && (
-         <Grid xs={12} md={4}>
-         <Card
-           sx={{
-             p: 2,
-             borderRadius: 2,
-             boxShadow: 2,
-             display: 'flex',
-             flexDirection: 'column',
-             height: '100%',
-           }}
-         >
-           <Typography variant="body2" fontWeight="bold" gutterBottom>
-             Head Partner Information
-           </Typography>
-       
-           <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-             <PersonIcon
-               sx={{
-                 fontSize: 40,
-                 color: '#808080',
-                 background: '#A9A9A9',
-                 borderRadius: '50%',
-                 paddingTop: '10px',
-               }}
-             />
-             <Box>
-               <Typography variant="h6" fontWeight="bold">
-                 {name || 'Clint Eastwood'}
-               </Typography>
-             </Box>
-           </Stack>
-       
-           <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-             <IconButton
-               sx={{
-                 border: '1px solid #F1F1F1',
-                 borderRadius: '4px',
-                 padding: '4px',
-               }}
-             >
-               <Badge sx={{ color: '#808080' }} />
-             </IconButton>
-             <Box>
-               <Typography variant="caption" color="text.secondary">
-                 Partner ID
-               </Typography>
-               <Typography variant="body2" fontWeight="medium">
-                 {partner_code || '35524YH5949'}
-               </Typography>
-             </Box>
-           </Stack>
-       
-           <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-             <IconButton
-               sx={{
-                 border: '1px solid #F1F1F1',
-                 borderRadius: '4px',
-                 padding: '4px',
-               }}
-             >
-               <PhoneIcon sx={{ color: '#808080' }} />
-             </IconButton>
-             <Box>
-               <Typography variant="caption" color="text.secondary">
-                 Phone
-               </Typography>
-               <Typography variant="body2" fontWeight="medium">
-                 {phone || '+91 9896577896'}
-               </Typography>
-             </Box>
-           </Stack>
-       
-           <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-             <IconButton
-               sx={{
-                 border: '1px solid #F1F1F1',
-                 borderRadius: '4px',
-                 padding: '4px',
-               }}
-             >
-               <MailOutlineIcon sx={{ color: '#808080' }} />
-             </IconButton>
-             <Box>
-               <Typography variant="caption" color="text.secondary">
-                 Email
-               </Typography>
-               <Typography variant="body2" fontWeight="medium">
-                 {email || 'clinteastwood99@gmail.com'}
-               </Typography>
-             </Box>
-           </Stack>
-         </Card>
-       </Grid>
-       
+          <Grid xs={12} md={4}>
+            <Card
+              sx={{
+                p: 2,
+                borderRadius: 2,
+                boxShadow: 2,
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+              }}
+            >
+              <Typography variant="body2" fontWeight="bold" gutterBottom>
+                Head Partner Information
+              </Typography>
+
+              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                <PersonIcon
+                  sx={{
+                    fontSize: 40,
+                    color: '#808080',
+                    background: '#A9A9A9',
+                    borderRadius: '50%',
+                    paddingTop: '10px',
+                  }}
+                />
+                <Box>
+                  <Typography variant="h6" fontWeight="bold">
+                    {name || 'Clint Eastwood'}
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                <IconButton
+                  sx={{
+                    border: '1px solid #F1F1F1',
+                    borderRadius: '4px',
+                    padding: '4px',
+                  }}
+                >
+                  <Badge sx={{ color: '#808080' }} />
+                </IconButton>
+                <Box>
+                  <Typography variant="caption" color="text.secondary">
+                    Partner ID
+                  </Typography>
+                  <Typography variant="body2" fontWeight="medium">
+                    {partner_code || '35524YH5949'}
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                <IconButton
+                  sx={{
+                    border: '1px solid #F1F1F1',
+                    borderRadius: '4px',
+                    padding: '4px',
+                  }}
+                >
+                  <PhoneIcon sx={{ color: '#808080' }} />
+                </IconButton>
+                <Box>
+                  <Typography variant="caption" color="text.secondary">
+                    Phone
+                  </Typography>
+                  <Typography variant="body2" fontWeight="medium">
+                    {phone || '+91 9896577896'}
+                  </Typography>
+                </Box>
+              </Stack>
+
+              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                <IconButton
+                  sx={{
+                    border: '1px solid #F1F1F1',
+                    borderRadius: '4px',
+                    padding: '4px',
+                  }}
+                >
+                  <MailOutlineIcon sx={{ color: '#808080' }} />
+                </IconButton>
+                <Box>
+                  <Typography variant="caption" color="text.secondary">
+                    Email
+                  </Typography>
+                  <Typography variant="body2" fontWeight="medium">
+                    {email || 'clinteastwood99@gmail.com'}
+                  </Typography>
+                </Box>
+              </Stack>
+            </Card>
+          </Grid>
         )}
       </Grid>
     </FormProvider>

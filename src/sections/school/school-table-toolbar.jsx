@@ -28,26 +28,26 @@ export default function SchoolTableToolbar({
   setSelectedLabModel,
   setSelectedPartner,
   setSelectedCountry,
-  setSelectedState ,
-  setSelectedDistrict ,
-  selectedCountry ,
-  selectedState 
+  setSelectedState,
+  setSelectedDistrict,
+  selectedCountry,
+  selectedState,
 }) {
-  const { labModelList, partnersList,countryList, districtList, stateList } = useSelector((state) => ({
-    loadingCountry: state.partner.loading,
-    loadingState: state.address.loading,
-    countryList: state.country.country,
-    stateList: state.address.state,
-    districtList: state.address.district,
-    loading: state.partner.loading,
-    labModelList: state.labModel.labModel,
-    partnersList: state.partner.partner,
-  }));
-
+  const { labModelList, partnersList, countryList, districtList, stateList } = useSelector(
+    (state) => ({
+      loadingCountry: state.partner.loading,
+      loadingState: state.address.loading,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      loading: state.partner.loading,
+      labModelList: state.labModel.labModel,
+      partnersList: state.partner.partner,
+    })
+  );
 
   const popover = usePopover();
   const dispatch = useDispatch();
-
 
   const [partnerSearchText, setPartnerSearchText] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
@@ -100,9 +100,8 @@ export default function SchoolTableToolbar({
   ];
 
   const handleAutocompleteChangeCountry = (newValue) => {
+    console.log('selected country', newValue);
 
-    console.log('selected country',newValue);
-    
     setSelectedCountry(newValue);
   };
 
@@ -118,15 +117,13 @@ export default function SchoolTableToolbar({
     })),
   ];
 
-  const handleAutocompleteChangeState = (_,newValue) => {
+  const handleAutocompleteChangeState = (_, newValue) => {
+    console.log('selected state', newValue);
 
-    console.log('selected state',newValue);
-
-    setSelectedState(newValue)
+    setSelectedState(newValue);
   };
 
   const handleTextFieldChangeState = (event) => {
-
     setSearchValueSate(event.target.value);
   };
 
@@ -138,9 +135,8 @@ export default function SchoolTableToolbar({
     })),
   ];
 
-  const handleAutocompleteChangeDistrict = (_,newValue) => {
-
-    console.log('selected state',newValue);
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
+    console.log('selected state', newValue);
 
     setSelectedDistrict(newValue);
   };
@@ -408,8 +404,8 @@ SchoolTableToolbar.propTypes = {
   selectedLabModel: PropTypes.any,
   setSelectedPartner: PropTypes.any,
   setSelectedCountry: PropTypes.any,
-  setSelectedState : PropTypes.func,
-  setSelectedDistrict : PropTypes.func,
-  selectedCountry : PropTypes.any,
-  selectedState : PropTypes.any
+  setSelectedState: PropTypes.func,
+  setSelectedDistrict: PropTypes.func,
+  selectedCountry: PropTypes.any,
+  selectedState: PropTypes.any,
 };
