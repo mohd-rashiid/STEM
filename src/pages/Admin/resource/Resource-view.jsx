@@ -137,6 +137,9 @@ export default function ResourceView() {
   };
 
   const handleEditRow = (item) => {
+
+    console.log("item",item);
+    
     setOpenResourceDialog(true);
     setResourceData(item);
   };

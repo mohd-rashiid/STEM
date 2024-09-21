@@ -76,7 +76,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const defaultLabModel = useMemo(
     () =>
-      isUpdate?.labModelList?.labModels?.map((item) => ({
+      isUpdate?.lab_models?.map((item) => ({
         label: item?.title || '',
         value: item?._id || '',
       })) || [],
@@ -85,7 +85,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const defaultCourses = useMemo(
     () =>
-      isUpdate?.courseList?.courses?.map((item) => ({
+      isUpdate?.courses?.map((item) => ({
         label: item?.title || '',
         value: item?._id || '',
       })) || [],
@@ -103,12 +103,22 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     () => ({
       title: isUpdate?.title || '',
       category: isUpdate?.category || '',
+      media_type: isUpdate?.media_type || '',
       labmodels: defaultLabModel || [],
       courses: defaultCourses || [],
       external_url: isUpdate?.external_url || '',
     }),
-    [defaultCourses, defaultLabModel, isUpdate?.category, isUpdate?.title, isUpdate?.external_url]
+    [
+      defaultCourses,
+      defaultLabModel,
+      isUpdate?.media_type,
+      isUpdate?.category,
+      isUpdate?.title,
+      isUpdate?.external_url,
+    ]
   );
+
+  // console.log('defualt values', defaultValues);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -364,7 +374,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       <Stack spacing={2} direction="row" mt="30px" mb="24px">
         <RHFSelect
           native
-          name="file_category"
+          name="media_type"
           label="File Type"
           size="small"
           InputLabelProps={{ shrink: true }}
@@ -471,13 +481,12 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const onSubmit = handleSubmit(async (data) => {
     // Ensure file category is in uppercase
-    data.file_category = data.file_category?.toUpperCase();
+    data.media_type = data.media_type?.toUpperCase();
+
+    console.log();
 
     const labModels = data?.labmodels?.map((item) => item?.value);
     const coursesData = data?.courses?.map((item) => item?.value);
-
-    console.log('Selected course IDs:', coursesData);
-    console.log('Selected labmodel IDs:', labModels);
 
     const credentialsCreate = {
       state: {
@@ -485,7 +494,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
         is_external_url: isExternalUrl,
         external_url: (isExternalUrl && data?.external_url) || '',
-        labmodels: labModels || [],
+        lab_models: labModels || [],
         courses: coursesData || [],
       },
       dispatch,
@@ -501,8 +510,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
           is_external_url: isExternalUrl,
           external_url: (isExternalUrl && data?.external_url) || '',
-          labmodels: labModels || [], // Array of lab model IDs
-          courses: coursesData || [], // Array of course IDs
+          lab_models: labModels || [],
+          courses: coursesData || [],
         },
         resourceId: isUpdate?._id,
         dispatch,

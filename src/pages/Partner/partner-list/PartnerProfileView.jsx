@@ -14,6 +14,8 @@ import { paths } from 'src/routes/routes/paths';
 import { _userAbout, _userFeeds } from 'src/_mock';
 import { getPartnerDetails } from 'src/server/api/partner';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
@@ -27,28 +29,7 @@ import EarningListView from '../earning/Earning-list-view';
 
 // ----------------------------------------------------------------------
 
-const TABS = [
-  {
-    value: 'profile',
-    label: 'Profile',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
-  },
-  {
-    value: 'sales',
-    label: 'Sales',
-    icon: <MonetizationOnIcon />,
-  },
-  {
-    value: 'earning',
-    label: 'Earning',
-    icon: <AccountBalanceWalletIcon />,
-  },
-  {
-    value: 'update',
-    label: 'Update Details',
-    icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
-  },
-];
+
 
 // ----------------------------------------------------------------------
 
@@ -57,6 +38,9 @@ export default function PartnerProfileView() {
   const params = useParams();
   const dispatch = useDispatch();
   const partnerId = params.id;
+  const { role } = useGetRoles();
+
+
 
   const { partnerDetails } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
@@ -76,6 +60,33 @@ export default function PartnerProfileView() {
   }, [dispatch, partnerId]);
 
   const email = <>{partnerDetails?.email}</>;
+
+  const TABS = [
+    {
+      value: 'profile',
+      label: 'Profile',
+      icon: <Iconify icon="solar:user-id-bold" width={24} />,
+    },
+    {
+      value: 'sales',
+      label: 'Sales',
+      icon: <MonetizationOnIcon />,
+    },
+    {
+      value: 'earning',
+      label: 'Earning',
+      icon: <AccountBalanceWalletIcon />,
+    },
+   
+  ];
+
+  if(role === 'super_admin'){
+    TABS.push( {
+      value: 'update',
+      label: 'Update Details',
+      icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
+    },)
+  }
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>

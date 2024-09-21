@@ -19,12 +19,9 @@ import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { updatePartnerProfile } from 'src/server/api/partner';
-// import { updateUserProfile } from 'src/server/api/auth';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 
-// import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 // ----------------------------------------------------------------------
 
@@ -87,7 +84,23 @@ export default function AccountGeneral() {
     });
   }, [reset, schoolUserProfile, partnerProfile]);
 
-  const { phone, email, partner_code, name } = partnerProfile?.head_partner || {};
+  const headPartnerDetails = [
+    {
+      label: 'Partner ID',
+      value: partnerProfile?.head_partner?.partner_code || '',
+      icon: <Badge sx={{ color: '#808080' }} />,
+    },
+    {
+      label: 'Phone',
+      value: partnerProfile?.head_partner?.phone || '',
+      icon: <PhoneIcon sx={{ color: '#808080' }} />,
+    },
+    {
+      label: 'Email',
+      value: partnerProfile?.head_partner?.email || '',
+      icon: <MailOutlineIcon sx={{ color: '#808080' }} />,
+    },
+  ];
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -117,7 +130,7 @@ export default function AccountGeneral() {
           </Card>
         </Grid>
 
-        {role === 'partner' && (
+        {role === 'partner' && partnerProfile?.head_partner && (
           <Grid xs={12} md={4}>
             <Card
               sx={{
@@ -145,70 +158,35 @@ export default function AccountGeneral() {
                 />
                 <Box>
                   <Typography variant="h6" fontWeight="bold">
-                    {name || 'Clint Eastwood'}
+                    {partnerProfile?.head_partner?.name}
+                  </Typography>
+                  <Typography variant="body2" fontWeight="medium">
+                    {partnerProfile?.head_partner?.partner_type?.title || ''}
                   </Typography>
                 </Box>
               </Stack>
 
-              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-                <IconButton
-                  sx={{
-                    border: '1px solid #F1F1F1',
-                    borderRadius: '4px',
-                    padding: '4px',
-                  }}
-                >
-                  <Badge sx={{ color: '#808080' }} />
-                </IconButton>
-                <Box>
-                  <Typography variant="caption" color="text.secondary">
-                    Partner ID
-                  </Typography>
-                  <Typography variant="body2" fontWeight="medium">
-                    {partner_code || '35524YH5949'}
-                  </Typography>
-                </Box>
-              </Stack>
-
-              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-                <IconButton
-                  sx={{
-                    border: '1px solid #F1F1F1',
-                    borderRadius: '4px',
-                    padding: '4px',
-                  }}
-                >
-                  <PhoneIcon sx={{ color: '#808080' }} />
-                </IconButton>
-                <Box>
-                  <Typography variant="caption" color="text.secondary">
-                    Phone
-                  </Typography>
-                  <Typography variant="body2" fontWeight="medium">
-                    {phone || '+91 9896577896'}
-                  </Typography>
-                </Box>
-              </Stack>
-
-              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-                <IconButton
-                  sx={{
-                    border: '1px solid #F1F1F1',
-                    borderRadius: '4px',
-                    padding: '4px',
-                  }}
-                >
-                  <MailOutlineIcon sx={{ color: '#808080' }} />
-                </IconButton>
-                <Box>
-                  <Typography variant="caption" color="text.secondary">
-                    Email
-                  </Typography>
-                  <Typography variant="body2" fontWeight="medium">
-                    {email || 'clinteastwood99@gmail.com'}
-                  </Typography>
-                </Box>
-              </Stack>
+              {headPartnerDetails.map(({ label, value, icon }) => (
+                <Stack key={label} direction="row" alignItems="center" spacing={2} mb={1}>
+                  <IconButton
+                    sx={{
+                      border: '1px solid #F1F1F1',
+                      borderRadius: '4px',
+                      padding: '4px',
+                    }}
+                  >
+                    {icon}
+                  </IconButton>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      {label}
+                    </Typography>
+                    <Typography variant="body2" fontWeight="medium">
+                      {value || '---'}
+                    </Typography>
+                  </Box>
+                </Stack>
+              ))}
             </Card>
           </Grid>
         )}
