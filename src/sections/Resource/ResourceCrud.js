@@ -254,19 +254,19 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     },
     {
       label: 'Video',
-      value: 'video',
+      value: 'VIDEO',
     },
     {
       label: 'Pdf',
-      value: 'pdf',
+      value: 'PDF',
     },
     {
       label: 'Software',
-      value: 'software',
+      value: 'SOFTWARE',
     },
     {
       label: 'Other',
-      value: 'other',
+      value: 'OTHER',
     },
   ];
 
@@ -481,10 +481,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const onSubmit = handleSubmit(async (data) => {
     // Ensure file category is in uppercase
-    data.media_type = data.media_type?.toUpperCase();
-
-    console.log();
-
     const labModels = data?.labmodels?.map((item) => item?.value);
     const coursesData = data?.courses?.map((item) => item?.value);
 

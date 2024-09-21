@@ -21,7 +21,6 @@ import ProfileHome from 'src/sections/partner/profile-home';
 import ProfileCover from 'src/sections/partner/profile-cover';
 // import PartnerUpdatePage from './PartnerUpdateViewPage';
 
-
 // ----------------------------------------------------------------------
 
 const TABS = [
@@ -122,7 +121,6 @@ export default function PartnerSingleView() {
 
       {currentTab === 'profile' && <ProfileHome info={_userAbout} posts={_userFeeds} />}
       {/* {currentTab === 'update' && <PartnerUpdatePage setCurrentTab={setCurrentTab} />} */}
-
     </Container>
   );
 }

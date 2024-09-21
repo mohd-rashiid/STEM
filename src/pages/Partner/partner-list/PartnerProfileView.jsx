@@ -29,8 +29,6 @@ import EarningListView from '../earning/Earning-list-view';
 
 // ----------------------------------------------------------------------
 
-
-
 // ----------------------------------------------------------------------
 
 export default function PartnerProfileView() {
@@ -39,8 +37,6 @@ export default function PartnerProfileView() {
   const dispatch = useDispatch();
   const partnerId = params.id;
   const { role } = useGetRoles();
-
-
 
   const { partnerDetails } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
@@ -77,15 +73,14 @@ export default function PartnerProfileView() {
       label: 'Earning',
       icon: <AccountBalanceWalletIcon />,
     },
-   
   ];
 
-  if(role === 'super_admin'){
-    TABS.push( {
+  if (role === 'super_admin') {
+    TABS.push({
       value: 'update',
       label: 'Update Details',
       icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
-    },)
+    });
   }
 
   return (

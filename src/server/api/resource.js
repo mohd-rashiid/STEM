@@ -6,11 +6,9 @@ import { activeSnack } from '../store/common';
 export const createResource = createAsyncThunk(
   'resource/create',
   async ({ state, dispatch, handleClose, handleClear, setCategory }) => {
+    console.log('all formdatas', state);
 
-    console.log('all formdatas',state);
-    
     try {
-
       const URL = `/resources/admin/new`;
       const response = await post(URL, state);
       if (response) {
@@ -80,7 +78,6 @@ export const getResourceDetails = createAsyncThunk(
 export const updateResourceDetails = createAsyncThunk(
   'resource/update',
   async ({ state, resourceId, dispatch, handleClose, handleClear, setCategory }) => {
-
     console.log('all formdatas', state);
 
     try {
