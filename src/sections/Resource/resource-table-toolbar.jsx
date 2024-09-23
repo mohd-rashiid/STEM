@@ -179,7 +179,7 @@ export default function ResourceTableToolbar({
 
   const fileType = [
     {
-      label: 'Select..',
+      label: 'All',
       value: '',
     },
     {

@@ -77,6 +77,7 @@ export function useNavData() {
 
   // sidebar data block
   const adminSideBarData = useMemo(
+
     () => [
       {
         subheader: 'Dashboard',
@@ -175,12 +176,12 @@ export function useNavData() {
             path: paths.dashboard.student_certificates,
             icon: <RedeemIcon />,
             info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
-          },
+          },          
           {
             title: 'Student Exams',
             path: paths.dashboard.student_exams,
             icon: <NoteAltIcon />,
-            info: <Label color="warning">{counts?.totalExamCount}</Label>,
+            info: <Label color="warning">{counts?.totalStudentExamCount}</Label>,
           },
           {
             title: 'Resources',
