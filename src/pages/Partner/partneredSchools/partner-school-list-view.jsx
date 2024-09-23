@@ -24,7 +24,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { isAfter } from 'src/utils/format-time';
 
 import { getExcelDetails } from 'src/server/api/excelDownload';
-import {getAllPartnerSchool,getAllSubPartnerSchool  } from 'src/server/api/partner';
+import { getAllPartnerSchool, getAllSubPartnerSchool } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -63,13 +63,15 @@ export default function PartneredSchools() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const { loading, partnerSchoolList,subPartnerList, ExcelData, partnerProfile } = useSelector((state) => ({
-    loading: state.partner.loading,
-    partnerSchoolList: state.partner.partnerSchool.response,
-    subPartnerList: state.partner.subPartnerSchool.response,
-    ExcelData: state.excel.ExcelData,
-    partnerProfile: state.partner.profile?.findPartner,
-  }));
+  const { loading, partnerSchoolList, subPartnerList, ExcelData, partnerProfile } = useSelector(
+    (state) => ({
+      loading: state.partner.loading,
+      partnerSchoolList: state.partner.partnerSchool.response,
+      subPartnerList: state.partner.subPartnerSchool.response,
+      ExcelData: state.excel.ExcelData,
+      partnerProfile: state.partner.profile?.findPartner,
+    })
+  );
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
   const identifier = 'partnerSchool';
@@ -83,7 +85,6 @@ export default function PartneredSchools() {
   const [partnerSchoolSingleViewDialog, setPartnerSchoolSingleViewDialog] = useState(false);
   const [partnerSchoolId, setPartnerSchoolId] = useState({});
   const [sortTab, setSortTab] = useState('direct');
-
 
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -119,12 +120,10 @@ export default function PartneredSchools() {
       dispatch,
     };
 
-    if(sortTab === 'direct'){
+    if (sortTab === 'direct') {
       dispatch(getAllPartnerSchool(credentials));
-
-    }else{
+    } else {
       dispatch(getAllSubPartnerSchool(credentials));
-
     }
   }, [
     dispatch,
@@ -134,11 +133,11 @@ export default function PartneredSchools() {
     table.page,
     table.rowsPerPage,
     storedRowsPerPage,
-    sortTab
+    sortTab,
   ]);
 
-  console.log('selected tab',sortTab);
-  
+  console.log('selected tab', sortTab);
+
   useEffect(() => {
     if (sortTab === 'direct') {
       setTableData(partnerSchoolList?.schools || []);
@@ -150,7 +149,6 @@ export default function PartneredSchools() {
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
-
 
   const canReset = false;
 
@@ -258,9 +256,6 @@ export default function PartneredSchools() {
     lab_model: item?.lab_model?.title,
   }));
 
-
-
-
   const TABS = [
     {
       value: 'direct',
@@ -268,7 +263,7 @@ export default function PartneredSchools() {
     },
     {
       value: 'subpartner',
-      label: 'Subpartner',     
+      label: 'Subpartner',
     },
   ];
 
@@ -313,25 +308,18 @@ export default function PartneredSchools() {
         />
 
         <Card>
-        <Tabs
-              value={sortTab}
-              onChange={(e, newValue) => setSortTab(newValue)}
-              sx={{
-                px: 2.5,
-                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-              }}
-            >
-              {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                  iconPosition="end"
-                
-                />
-              ))}
-            </Tabs>
-
+          <Tabs
+            value={sortTab}
+            onChange={(e, newValue) => setSortTab(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
 
           <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
             {partnerProfile?.type !== 'affiliate' &&

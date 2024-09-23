@@ -223,8 +223,6 @@ export const getAllPartnerSchool = createAsyncThunk(
   }
 );
 
-
-
 export const getAllSubPartnerSchool = createAsyncThunk(
   'partner-school/list',
   async ({ page, search, date, limit, partner, lab_model, dispatch }) => {
