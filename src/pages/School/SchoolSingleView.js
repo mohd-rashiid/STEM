@@ -17,7 +17,6 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs/custom-breadcru
 import SchoolProfileView from 'src/sections/school/school-profile-view';
 
 export default function SchoolDetailsPage() {
-  
   return (
     <>
       <MetaHelmet title="School" />
@@ -44,7 +43,7 @@ export default function SchoolDetailsPage() {
             mb: { xs: 3, md: 5 },
           }}
         />
-        <SchoolProfileView  />
+        <SchoolProfileView />
       </Container>
     </>
   );

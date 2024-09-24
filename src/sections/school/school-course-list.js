@@ -2,11 +2,24 @@ import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Tab, Tabs, Card, alpha, Table, Paper, useTheme, TableRow, TableBody, TableCell, CardContent, CircularProgress } from '@mui/material';
+import {
+  Tab,
+  Tabs,
+  Card,
+  alpha,
+  Table,
+  Paper,
+  useTheme,
+  TableRow,
+  TableBody,
+  TableCell,
+  CardContent,
+  CircularProgress,
+} from '@mui/material';
 
 import { getAllSchoolCourse } from 'src/server/api/schoolCourse';
 
-import Label from 'src/components/label'; 
+import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
 import {
   useTable,
@@ -24,17 +37,17 @@ export default function SchoolCourseList({ Id }) {
 
   const { loading, schoolCourse } = useSelector((state) => ({
     loading: state.schoolCourse.loading,
-    schoolCourse: state.schoolCourse.schoolCourse, 
+    schoolCourse: state.schoolCourse.schoolCourse,
   }));
 
   const theme = useTheme();
-  const table = useTable(); 
+  const table = useTable();
 
   console.log('school courses', schoolCourse);
 
   const totalPage = schoolCourse?.total || 0;
-  
-  const tableData = schoolCourse?.schoolCourses || []; 
+
+  const tableData = schoolCourse?.schoolCourses || [];
 
   const TABLE_HEAD = [
     { id: 'coursename', label: 'Course Name' },
@@ -59,29 +72,23 @@ export default function SchoolCourseList({ Id }) {
       Id,
     };
     dispatch(getAllSchoolCourse(credentials));
-  }, [
-    dispatch,
-    table.page,
-    table.rowsPerPage,
-    sort,
-    Id,
-  ]);
+  }, [dispatch, table.page, table.rowsPerPage, sort, Id]);
 
   return (
     <Card
       sx={{
-        boxShadow: theme.shadows[1], 
-        borderRadius: 2, 
+        boxShadow: theme.shadows[1],
+        borderRadius: 2,
       }}
     >
-      <CardContent sx={{ p: 0 }}> 
+      <CardContent sx={{ p: 0 }}>
         <Tabs
           value={sort}
           onChange={(e, newValue) => setSort(newValue)}
           sx={{
             mb: 1,
             boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            px: 2.5, 
+            px: 2.5,
           }}
         >
           {TABS.map((tab) => (
@@ -91,7 +98,7 @@ export default function SchoolCourseList({ Id }) {
               label={tab.label}
               iconPosition="end"
               icon={<Label color={tab.color} />}
-              sx={{marginRight:'10px'}}
+              sx={{ marginRight: '10px' }}
             />
           ))}
         </Tabs>
@@ -122,9 +129,7 @@ export default function SchoolCourseList({ Id }) {
                   </TableCell>
                 </TableRow>
               ) : (
-                tableData.map((row) => (
-                  <SchoolCourseTableRow key={row.id} row={row} />
-                ))
+                tableData.map((row) => <SchoolCourseTableRow key={row.id} row={row} />)
               )}
 
               {!loading && tableData.length === 0 && (
@@ -153,5 +158,5 @@ export default function SchoolCourseList({ Id }) {
 }
 
 SchoolCourseList.propTypes = {
-  Id: PropTypes.string.isRequired, 
+  Id: PropTypes.string.isRequired,
 };

@@ -26,9 +26,9 @@ export default function SchoolCourseTableRow({ row }) {
     completed_contents,
   } = row;
 
-//   const dispatch = useDispatch();
-//   const confirm = useBoolean();
-//   const { role } = useGetRoles();
+  //   const dispatch = useDispatch();
+  //   const confirm = useBoolean();
+  //   const { role } = useGetRoles();
 
   // Function to handle the color based on completion percentage
   const handleColor = (value) => {
@@ -47,9 +47,9 @@ export default function SchoolCourseTableRow({ row }) {
 
   const getStatusColor = () => {
     if (completed_contents.length === 0) {
-      return 'info'; 
+      return 'info';
     }
-    return is_completed ? 'success' : 'warning'; 
+    return is_completed ? 'success' : 'warning';
   };
 
   return (
@@ -82,7 +82,7 @@ export default function SchoolCourseTableRow({ row }) {
               color={handleColor(completion_percentage)}
               sx={{ height: 8, width: '60%' }}
             />
-            <Typography variant="body2" ml='5px' fontWeight="bold" color="black">
+            <Typography variant="body2" ml="5px" fontWeight="bold" color="black">
               {`(${completed_contents.length} / ${total_content_count})`}
             </Typography>
           </Box>
