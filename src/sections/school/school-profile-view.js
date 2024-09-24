@@ -21,6 +21,7 @@ import Iconify from 'src/components/iconify';
 // import ProfileHome from '../profile-home';
 import ProfileCover from './profileCover';
 import ProfileDetails from './ProfileDetails';
+import SchoolCourseList from './school-course-list'
 import UpdateSchoolProfile from './school-profile-update';
 
 // ----------------------------------------------------------------------
@@ -29,7 +30,7 @@ export default function SchoolProfileView() {
   const { user } = useMockedUser();
   const { role } = useGetRoles();
   const dispatch = useDispatch();
-  const params = useParams();
+  const params = useParams();  
 
   const { schoolUserProfile, schoolDetails } = useSelector((state) => ({
     schoolUserProfile: state.schoolUser.schoolUserProfile,
@@ -42,6 +43,7 @@ export default function SchoolProfileView() {
       label: 'Profile',
       icon: <Iconify icon="solar:user-id-bold" width={24} />,
     },
+    
   ];
 
   if (role === 'super_admin') {
@@ -51,6 +53,11 @@ export default function SchoolProfileView() {
       icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
     });
   }
+  TABS.push({
+    value: 'schoolcourses',
+    label: 'School Courses',
+    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+  },);
 
   const handleData = () => {
     switch (role) {
@@ -89,6 +96,9 @@ export default function SchoolProfileView() {
     setCurrentTab(newValue);
   }, []);
 
+
+  console.log('tab',currentTab);
+  
   return (
     <Stack>
       <Card
@@ -150,6 +160,12 @@ export default function SchoolProfileView() {
       {currentTab === 'update' && (
         <UpdateSchoolProfile schoolData={schoolDetails?.findSchool} setCurrentTab={setCurrentTab} />
       )}
+      {currentTab === 'schoolcourses' && (
+        <SchoolCourseList  Id={params.id} />
+      )}
     </Stack>
   );
 }
+
+
+
