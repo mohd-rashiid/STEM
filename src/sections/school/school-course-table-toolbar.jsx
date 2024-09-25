@@ -13,9 +13,8 @@ export default function SchoolCourseTableToolbar({
   schoolClassList,
   schoolDivision,
 }) {
-
   const handleFilterName = (event) => {
-    setSearchText(event.target.value); 
+    setSearchText(event.target.value);
   };
 
   const handleAutocompleteChangeClass = (event, value) => {
@@ -23,7 +22,7 @@ export default function SchoolCourseTableToolbar({
   };
 
   const handleAutocompleteChangeDivision = (event, value) => {
-    setSelectedDivision(value); 
+    setSelectedDivision(value);
   };
 
   // const optionCourse = [

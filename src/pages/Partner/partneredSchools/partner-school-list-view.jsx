@@ -452,7 +452,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <PartnerSchoolTableRow
-                      tabValue = {sortTab}
+                      tabValue={sortTab}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       index={index}

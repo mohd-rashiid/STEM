@@ -39,7 +39,7 @@ export default function PartnerSchoolTableRow({
   page,
   rowsPerPage,
   index,
-  tabValue
+  tabValue,
 }) {
   // console.log('row of partner ', row);
 
@@ -145,7 +145,7 @@ export default function PartnerSchoolTableRow({
           <TableCell>
             <Stack direction="column" spacing={0.5}>
               <Typography sx={{ color: 'black' }}>{email}</Typography>
-              <Typography >{phone}</Typography>
+              <Typography>{phone}</Typography>
             </Stack>
           </TableCell>
 
@@ -154,28 +154,28 @@ export default function PartnerSchoolTableRow({
           </TableCell>
 
           {tabValue === 'subpartner' && (
-              <>
-                <TableCell align="left">
-                  <Stack direction="column" spacing={0.5}>
-                    <Typography
-                      sx={{ color: 'black', textTransform: 'capitalize' }}
-                      variant="caption"
-                    >
-                      {partner?.name}
-                    </Typography>
-                    <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                      {partner?.partner_type?.title}                  
-                    </Typography>{' '}
-                  </Stack>
-                </TableCell>
-                {/* 
+            <>
+              <TableCell align="left">
+                <Stack direction="column" spacing={0.5}>
+                  <Typography
+                    sx={{ color: 'black', textTransform: 'capitalize' }}
+                    variant="caption"
+                  >
+                    {partner?.name}
+                  </Typography>
+                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                    {partner?.partner_type?.title}
+                  </Typography>{' '}
+                </Stack>
+              </TableCell>
+              {/* 
                 <TableCell align="right" sx={{ px: 1 }}>
                   <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
                     <Iconify icon="eva:more-vertical-fill" />
                   </IconButton>
                 </TableCell> */}
-              </>
-            )}
+            </>
+          )}
 
           <TableCell align="left">
             <Label
@@ -269,5 +269,5 @@ PartnerSchoolTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   index: PropTypes.any,
-  tabValue: PropTypes.any
+  tabValue: PropTypes.any,
 };

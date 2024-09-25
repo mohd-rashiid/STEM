@@ -186,7 +186,7 @@ export const updatePartnerProfile = createAsyncThunk(
           enqueueSnackbar,
         };
         dispatch(getPartnerProfile(cred));
-        
+
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'Profile updated successfully' }));
@@ -209,7 +209,7 @@ export const getAllPartnerSchool = createAsyncThunk(
       );
       // console.log(response);
       if (response) {
-        return response
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -222,7 +222,6 @@ export const getAllPartnerSchool = createAsyncThunk(
 export const getAllSubPartnerSchool = createAsyncThunk(
   'sub-partner-school/list',
   async ({ page, search, date, limit, partner, lab_model, dispatch }) => {
-
     // console.log('sub partner school api called ');
 
     try {
@@ -235,10 +234,9 @@ export const getAllSubPartnerSchool = createAsyncThunk(
       );
       // console.log(response);
       if (response) {
-
         // console.log('response of sub partner schools ',response);
-        
-        return response
+
+        return response;
       }
 
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

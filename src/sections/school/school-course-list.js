@@ -39,23 +39,22 @@ export default function SchoolCourseList({ Id }) {
   const [ongoingCount, setOngoingCount] = useState(0);
   const [completedCount, setCompletedCount] = useState(0);
 
-    // const [courseOptions, setCourseOptions] = useState([]);
-    // const [classOptions, setClassOptions] = useState([]);
-    // const [divisionOptions, setDivisionOptions] = useState([]);
-    const [searchText, setSearchText] = useState();
-    const [selectedClass, setSelectedClass] = useState(null);
-    const [selectedDivision, setSelectedDivision] = useState(null);
-    
+  // const [courseOptions, setCourseOptions] = useState([]);
+  // const [classOptions, setClassOptions] = useState([]);
+  // const [divisionOptions, setDivisionOptions] = useState([]);
+  const [searchText, setSearchText] = useState();
+  const [selectedClass, setSelectedClass] = useState(null);
+  const [selectedDivision, setSelectedDivision] = useState(null);
 
   const dispatch = useDispatch();
 
-  const { loading, schoolCourse,schoolClassList,schoolDivision } = useSelector((state) => ({
+  const { loading, schoolCourse, schoolClassList, schoolDivision } = useSelector((state) => ({
     loading: state.schoolCourse.loading,
     schoolCourse: state.schoolCourse.schoolCourse,
     schoolClassList: state.schoolClass.schoolClasses,
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
-  
+
   const theme = useTheme();
   const table = useTable();
 
@@ -66,13 +65,10 @@ export default function SchoolCourseList({ Id }) {
       ).length;
 
       const ongoing = schoolCourse.schoolCourses.filter(
-        (course) =>
-          course.completed_contents.length > 0 && !course.is_completed
+        (course) => course.completed_contents.length > 0 && !course.is_completed
       ).length;
 
-      const completed = schoolCourse.schoolCourses.filter(
-        (course) => course.is_completed
-      ).length;
+      const completed = schoolCourse.schoolCourses.filter((course) => course.is_completed).length;
 
       setNotStartedCount(notStarted);
       setOngoingCount(ongoing);
@@ -80,43 +76,47 @@ export default function SchoolCourseList({ Id }) {
     }
   }, [schoolCourse]);
 
-
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       limit: table.rowsPerPage,
       sort,
-      search:searchText,
+      search: searchText,
       schoolClass: selectedClass?.value,
-      schoolClassDivision:selectedDivision?.value,
+      schoolClassDivision: selectedDivision?.value,
       Id,
     };
     dispatch(getAllSchoolCourse(credentials));
-  }, [dispatch, table.page, table.rowsPerPage, sort, Id,selectedClass?.value,selectedDivision?.value,searchText]);
+  }, [
+    dispatch,
+    table.page,
+    table.rowsPerPage,
+    sort,
+    Id,
+    selectedClass?.value,
+    selectedDivision?.value,
+    searchText,
+  ]);
 
-
-  
   useEffect(() => {
     const credentials = {
       page: 1,
       search: '',
       dispatch,
-      school:Id
+      school: Id,
     };
     dispatch(getAllSchoolClass(credentials));
-  }, [dispatch,Id]);
+  }, [dispatch, Id]);
 
-  
-useEffect(() => {
-  const credentials = {
-    page: 1,
-    search: '',
-    schoolClass: selectedClass?.value,
-    dispatch,
-  };
-  dispatch(getAllSchoolDivision(credentials));
-}, [dispatch, selectedClass]);
-
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: '',
+      schoolClass: selectedClass?.value,
+      dispatch,
+    };
+    dispatch(getAllSchoolDivision(credentials));
+  }, [dispatch, selectedClass]);
 
   const totalPage = schoolCourse?.total || 0;
   const tableData = schoolCourse?.schoolCourses || [];
@@ -187,16 +187,15 @@ useEffect(() => {
         </Tabs>
 
         {/* Toolbar with filters and actions */}
-        <SchoolCourseTableToolbar 
-         allCourses={schoolCourse}
-         setSearchText= {setSearchText}
-         searchvalue ={searchText}
-         setSelectedClass = {setSelectedClass}
-         selectedClass = {selectedClass}
-         setSelectedDivision = {setSelectedDivision}
-         schoolClassList = {schoolClassList}
-         schoolDivision = {schoolDivision}
-
+        <SchoolCourseTableToolbar
+          allCourses={schoolCourse}
+          setSearchText={setSearchText}
+          searchvalue={searchText}
+          setSelectedClass={setSelectedClass}
+          selectedClass={selectedClass}
+          setSelectedDivision={setSelectedDivision}
+          schoolClassList={schoolClassList}
+          schoolDivision={schoolDivision}
         />
 
         <Scrollbar>
