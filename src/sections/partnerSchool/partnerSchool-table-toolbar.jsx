@@ -214,6 +214,7 @@ export default function PartnerSchoolTableToolbar({
   );
 }
 
+
 PartnerSchoolTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   filters: PropTypes.object,

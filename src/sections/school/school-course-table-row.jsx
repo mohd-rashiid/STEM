@@ -9,7 +9,7 @@ import { Box, Typography, ListItemText, LinearProgress } from '@mui/material';
 
 // import { useBoolean } from 'src/hooks/use-boolean';
 
-import { fDate, fTime } from 'src/utils/format-time';
+// import { fDate, fTime } from 'src/utils/format-time';
 
 import Label from 'src/components/label';
 // import Iconify from 'src/components/iconify';
@@ -21,7 +21,7 @@ export default function SchoolCourseTableRow({ row }) {
     school_division,
     is_completed,
     completion_percentage,
-    updatedAt,
+    // updatedAt,
     total_content_count,
     completed_contents,
   } = row;
@@ -98,7 +98,7 @@ export default function SchoolCourseTableRow({ row }) {
           </Label>
         </TableCell>
 
-        {is_completed && (
+        {/* {is_completed && (
           <TableCell>
             <ListItemText
               primary={fDate(updatedAt)}
@@ -107,7 +107,7 @@ export default function SchoolCourseTableRow({ row }) {
               secondaryTypographyProps={{ component: 'span', typography: 'caption' }}
             />
           </TableCell>
-        )}
+        )} */}
       </TableRow>
 
       {/* <CustomPopover

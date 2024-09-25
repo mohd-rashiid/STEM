@@ -63,15 +63,21 @@ export default function PartneredSchools() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const { loading, partnerSchoolList, subPartnerList, ExcelData, partnerProfile } = useSelector(
+  const { loading, partnerSchool, subPartnerList, ExcelData, partnerProfile } = useSelector(
     (state) => ({
       loading: state.partner.loading,
-      partnerSchoolList: state.partner.partnerSchool.response,
-      subPartnerList: state.partner.subPartnerSchool.response,
+      partnerSchool: state.partner.partnerSchool,
+      subPartnerList: state.partner.subPartnerSchool,
       ExcelData: state.excel.ExcelData,
       partnerProfile: state.partner.profile?.findPartner,
     })
   );
+
+  // console.log('partner-schools', partnerSchool);
+  // console.log('subpartner schools', subPartnerList);
+
+  // console.log('subpartner schools',partnerSchool);
+
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
   const identifier = 'partnerSchool';
@@ -90,7 +96,7 @@ export default function PartneredSchools() {
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerSchoolList?.total;
+  const totalPage = partnerSchool?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -102,6 +108,8 @@ export default function PartneredSchools() {
   if (sortTab === 'subpartner') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
   }
+  TABLE_HEAD.push({ id: '', label: '' });
+
   const handleEditClick = (row) => {
     // console.log(row);
     if (row) {
@@ -119,7 +127,6 @@ export default function PartneredSchools() {
       lab_model: selectedLabModel?.value,
       dispatch,
     };
-
     if (sortTab === 'direct') {
       dispatch(getAllPartnerSchool(credentials));
     } else {
@@ -136,15 +143,15 @@ export default function PartneredSchools() {
     sortTab,
   ]);
 
-  console.log('selected tab', sortTab);
-
   useEffect(() => {
     if (sortTab === 'direct') {
-      setTableData(partnerSchoolList?.schools || []);
+      setTableData(partnerSchool?.schools || []);
     } else {
-      setTableData(subPartnerList?.schools || []);
+      setTableData(subPartnerList?.subPartnerschools || []);
     }
-  }, [partnerSchoolList, subPartnerList, sortTab]);
+  }, [partnerSchool, subPartnerList, sortTab]);
+
+  // console.log('table datas',tableData);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
@@ -445,6 +452,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <PartnerSchoolTableRow
+                      tabValue = {sortTab}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       index={index}

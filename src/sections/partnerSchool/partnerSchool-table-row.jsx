@@ -1,25 +1,28 @@
 import PropTypes from 'prop-types';
-import { useDispatch } from 'react-redux';
+// import { useDispatch } from 'react-redux';
 
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
+// import Button from '@mui/material/Button';
+// import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import MenuItem from '@mui/material/MenuItem';
+// import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
+// import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
+import PreviewIcon from '@mui/icons-material/Visibility';
+import { Stack, Typography, CircularProgress } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useBoolean } from 'src/hooks/use-boolean';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteSale } from 'src/server/api/sale';
+// import { deleteSale } from 'src/server/api/sale';
 
-import Iconify from 'src/components/iconify';
-import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// import Iconify from 'src/components/iconify';
+import Label from 'src/components/label';
+
+// import { ConfirmDialog } from 'src/components/custom-dialog';
+// import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -36,12 +39,15 @@ export default function PartnerSchoolTableRow({
   page,
   rowsPerPage,
   index,
+  tabValue
 }) {
-  const { createdAt, name, email, phone, partner, _id, partner_code } = row;
-  const dispatch = useDispatch();
-  const confirm = useBoolean();
-  const popover = usePopover();
-  const { role } = useGetRoles();
+  // console.log('row of partner ', row);
+
+  const { createdAt, name, email, phone, partner, lab_model } = row;
+  // const dispatch = useDispatch();
+  // const confirm = useBoolean();
+  // const popover = usePopover();
+  // const { role } = useGetRoles();
   // const router = useRouter();
   // const handleEditClick = (_id) => {
   //   navigate(paths.dashboard.sale_view(_id), {
@@ -62,18 +68,17 @@ export default function PartnerSchoolTableRow({
   //   };
   //   dispatch(deleteSale(credentials));
   // };
-  const handleDeleteConfirmClick = (id) => {
-    const credentials = {
-      dispatch,
-      saleId: id,
-      // Add other necessary properties if needed
-    };
+  // const handleDeleteConfirmClick = (id) => {
+  //   const credentials = {
+  //     dispatch,
+  //     saleId: id,
+  //   };
 
-    dispatch(deleteSale(credentials));
+  //   dispatch(deleteSale(credentials));
 
-    // Optionally, close the delete dialog if needed
-    // handleCloseDeleteDialog();
-  };
+  //   // Optionally, close the delete dialog if needed
+  //   // handleCloseDeleteDialog();
+  // };
   return (
     <>
       {loading ? (
@@ -131,41 +136,70 @@ export default function PartnerSchoolTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-          <TableCell align="left">
+          {/* <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               {partner_code}
             </Typography>
+          </TableCell> */}
+
+          <TableCell>
+            <Stack direction="column" spacing={0.5}>
+              <Typography sx={{ color: 'black' }}>{email}</Typography>
+              <Typography >{phone}</Typography>
+            </Stack>
           </TableCell>
 
-          <TableCell>{phone}</TableCell>
-          <TableCell>{email}</TableCell>
+          <TableCell>
+            {lab_model ? <Typography>{lab_model}</Typography> : <Typography>---</Typography>}
+          </TableCell>
+
+          {tabValue === 'subpartner' && (
+              <>
+                <TableCell align="left">
+                  <Stack direction="column" spacing={0.5}>
+                    <Typography
+                      sx={{ color: 'black', textTransform: 'capitalize' }}
+                      variant="caption"
+                    >
+                      {partner?.name}
+                    </Typography>
+                    <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                      {partner?.partner_type?.title}                  
+                    </Typography>{' '}
+                  </Stack>
+                </TableCell>
+                {/* 
+                <TableCell align="right" sx={{ px: 1 }}>
+                  <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                    <Iconify icon="eva:more-vertical-fill" />
+                  </IconButton>
+                </TableCell> */}
+              </>
+            )}
 
           <TableCell align="left">
-            <Iconify
-              icon="solar:eye-bold"
-              style={{ cursor: 'pointer' }}
-              onClick={() => handleEditClick(row)}
-            />
+            <Label
+              variant="soft"
+              sx={{
+                backgroundColor: '#EAF4FF',
+                color: 'blue',
+                textTransform: 'none',
+                p: 1,
+                cursor: 'pointer',
+              }}
+            >
+              <PreviewIcon
+                onClick={() => handleEditClick(row)}
+                sx={{
+                  fontSize: '17px',
+                }}
+              />
+            </Label>
           </TableCell>
-          {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
-
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
-          )}
         </TableRow>
       )}
 
-      <CustomPopover
+      {/* <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
         arrow="right-top"
@@ -199,8 +233,8 @@ export default function PartnerSchoolTableRow({
           <Iconify icon="solar:trash-bin-trash-bold" />
           Delete
         </MenuItem>
-      </CustomPopover>
-
+      </CustomPopover> */}
+      {/* 
       <ConfirmDialog
         open={confirm.value}
         // open={handleDeleteConfirmClick}
@@ -217,7 +251,7 @@ export default function PartnerSchoolTableRow({
             Delete
           </Button>
         }
-      />
+      /> */}
     </>
   );
 }
@@ -235,4 +269,5 @@ PartnerSchoolTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   index: PropTypes.any,
+  tabValue: PropTypes.any
 };
