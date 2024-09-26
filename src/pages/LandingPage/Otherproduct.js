@@ -139,11 +139,11 @@ export default function OtherProduct() {
           </Typography>
           <Typography
             // textAlign="center"
-            
+
             color="white"
             variant="body1"
             sx={{
-              fontSize: { xs: '16px', md: '18px', lg: '20px',},
+              fontSize: { xs: '16px', md: '18px', lg: '20px' },
             }}
           >
             {description ? parse(String(description)) : ''}
