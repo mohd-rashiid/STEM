@@ -36,7 +36,6 @@ import SchoolCourseTableToolbar from './school-course-table-toolbar';
 export default function SchoolCourseList({ Id }) {
   const [sort, setSort] = useState('all');
 
-
   // const [courseOptions, setCourseOptions] = useState([]);
   // const [classOptions, setClassOptions] = useState([]);
   // const [divisionOptions, setDivisionOptions] = useState([]);
@@ -55,8 +54,6 @@ export default function SchoolCourseList({ Id }) {
 
   const theme = useTheme();
   const table = useTable();
-
-  
 
   useEffect(() => {
     const credentials = {

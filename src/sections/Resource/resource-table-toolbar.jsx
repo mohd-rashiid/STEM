@@ -36,7 +36,7 @@ export default function ResourceTableToolbar({
   category,
   setCategory,
   setSlectedFiletype,
-  resourcesCount
+  resourcesCount,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -151,10 +151,6 @@ export default function ResourceTableToolbar({
   //   dispatch(getAllExams(credentials));
   // }, [dispatch, examSearchText]);
 
-
-
-  
-  
   const TABS = [
     {
       value: 'all',
@@ -418,5 +414,5 @@ ResourceTableToolbar.propTypes = {
   category: PropTypes.any,
   setCategory: PropTypes.any,
   setSlectedFiletype: PropTypes.any,
-  resourcesCount: PropTypes.any
+  resourcesCount: PropTypes.any,
 };
