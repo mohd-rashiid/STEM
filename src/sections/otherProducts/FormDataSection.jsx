@@ -19,9 +19,10 @@ import FormFieldCrud from './formFieldCrud';
 FormDataSection.propTypes = {
   formFieldData: PropTypes.any,
   setFormFieldData: PropTypes.any,
+  updateOtherProduct: PropTypes.any
 };
 
-export default function FormDataSection({ formFieldData, setFormFieldData }) {
+export default function FormDataSection({ formFieldData, setFormFieldData, updateOtherProduct }) {
   const [isFormFieldModal, setIsFormFieldModal] = useState(false);
   const [formFieldItem, setFormFieldItem] = useState({});
 
@@ -35,6 +36,7 @@ export default function FormDataSection({ formFieldData, setFormFieldData }) {
   const handleDelete = (index) => {
     const filteredFormFieldData = formFieldData?.filter((_, key) => key !== index);
     setFormFieldData(filteredFormFieldData);
+    updateOtherProduct(filteredFormFieldData)
   };
 
   const moveImage = (fromIndex, toIndex) => {
