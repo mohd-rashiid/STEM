@@ -34,12 +34,11 @@ export const createSchoolCourse = createAsyncThunk(
 export const getAllSchoolCourse = createAsyncThunk(
   'school-course/list',
   async ({ page, search, limit, Id, schoolClass, schoolClassDivision, sort, dispatch }) => {
-    console.log('api called', Id);
 
     try {
       const URL = `/school-course/admin/all?page=${page || 1}&search=${search || ''}&limit=${
         limit || 10
-      }&school_class=${schoolClass || ''}&school_division=${schoolClassDivision || ''}&sort=${
+      }&school_class=${schoolClass || ''}&school_division=${schoolClassDivision || ''}&filterValue=${
         sort || 'all'
       }&school=${Id || ''}`;
 

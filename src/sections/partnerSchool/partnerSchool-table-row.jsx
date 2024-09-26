@@ -150,7 +150,7 @@ export default function PartnerSchoolTableRow({
           </TableCell>
 
           <TableCell>
-            {lab_model ? <Typography>{lab_model}</Typography> : <Typography>---</Typography>}
+            {lab_model ? <Typography>{lab_model?.title}</Typography> : <Typography>---</Typography>}
           </TableCell>
 
           {tabValue === 'subpartner' && (

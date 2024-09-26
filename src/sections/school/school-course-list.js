@@ -35,9 +35,7 @@ import SchoolCourseTableToolbar from './school-course-table-toolbar';
 
 export default function SchoolCourseList({ Id }) {
   const [sort, setSort] = useState('all');
-  const [notStartedCount, setNotStartedCount] = useState(0);
-  const [ongoingCount, setOngoingCount] = useState(0);
-  const [completedCount, setCompletedCount] = useState(0);
+
 
   // const [courseOptions, setCourseOptions] = useState([]);
   // const [classOptions, setClassOptions] = useState([]);
@@ -58,23 +56,7 @@ export default function SchoolCourseList({ Id }) {
   const theme = useTheme();
   const table = useTable();
 
-  useEffect(() => {
-    if (schoolCourse?.schoolCourses) {
-      const notStarted = schoolCourse.schoolCourses.filter(
-        (course) => course.completed_contents.length === 0
-      ).length;
-
-      const ongoing = schoolCourse.schoolCourses.filter(
-        (course) => course.completed_contents.length > 0 && !course.is_completed
-      ).length;
-
-      const completed = schoolCourse.schoolCourses.filter((course) => course.is_completed).length;
-
-      setNotStartedCount(notStarted);
-      setOngoingCount(ongoing);
-      setCompletedCount(completed);
-    }
-  }, [schoolCourse]);
+  
 
   useEffect(() => {
     const credentials = {
@@ -135,25 +117,25 @@ export default function SchoolCourseList({ Id }) {
       value: '',
       label: 'All',
       color: 'info',
-      count: schoolCourse?.total ?? 0,
+      count: schoolCourse?.schoolCourseCounts?.allCount ?? 0,
     },
     {
-      value: 'notstarted',
+      value: 'NOT_STARTED',
       label: 'Not Started',
       color: 'error',
-      count: notStartedCount,
+      count: schoolCourse?.schoolCourseCounts?.notStartedCount ?? 0,
     },
     {
-      value: 'ongoing',
+      value: 'ON_GOING',
       label: 'Ongoing',
       color: 'warning',
-      count: ongoingCount,
+      count: schoolCourse?.schoolCourseCounts?.onGoingCount ?? 0,
     },
     {
-      value: 'completed',
+      value: 'COMPLETED',
       label: 'Completed',
       color: 'success',
-      count: completedCount,
+      count: schoolCourse?.schoolCourseCounts?.completedCount ?? 0,
     },
   ];
 

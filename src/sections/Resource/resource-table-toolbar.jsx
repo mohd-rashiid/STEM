@@ -36,16 +36,17 @@ export default function ResourceTableToolbar({
   category,
   setCategory,
   setSlectedFiletype,
+  resourcesCount
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
   const theme = useTheme();
 
   // const { sate, setSate } = dateFilter;
-  const { labModelList, courseList, resourcesCount } = useSelector((state) => ({
+  const { labModelList, courseList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     courseList: state.Course.course,
-    resourcesCount: state.resource.resources?.resourseFilterCounts,
+    // resourcesCount: state.resource.resources?.resourseFilterCounts,
   }));
   // LabModel
 
@@ -150,7 +151,17 @@ export default function ResourceTableToolbar({
   //   dispatch(getAllExams(credentials));
   // }, [dispatch, examSearchText]);
 
+
+
+  
+  
   const TABS = [
+    {
+      value: 'all',
+      label: 'All',
+      color: 'default',
+      count: resourcesCount?.allCount || 0,
+    },
     {
       value: 'school',
       label: 'School',
@@ -166,7 +177,7 @@ export default function ResourceTableToolbar({
     {
       value: 'learning_center',
       label: 'Learning Center',
-      color: 'primary',
+      color: 'error',
       count: resourcesCount?.learningCenterResourcesCount || 0,
     },
     // {
@@ -407,4 +418,5 @@ ResourceTableToolbar.propTypes = {
   category: PropTypes.any,
   setCategory: PropTypes.any,
   setSlectedFiletype: PropTypes.any,
+  resourcesCount: PropTypes.any
 };
