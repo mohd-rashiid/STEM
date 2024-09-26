@@ -138,7 +138,8 @@ export default function OtherProduct() {
             {productData?.title}
           </Typography>
           <Typography
-            textAlign="center"
+            // textAlign="center"
+
             color="white"
             variant="body1"
             sx={{

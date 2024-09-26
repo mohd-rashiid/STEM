@@ -138,7 +138,7 @@ export default function CreateOtherProduct() {
     const filteredFormData = formFieldData?.map((item) => ({
       is_default_field: item?.is_default_field,
       default_field: item?.default_field,
-      custom_field: item?.custom_field?.value,
+      custom_field: item?.custom_field?.value || item?.custom_field?._id,
       is_required: item?.is_required,
     }));
     const credentials = {
