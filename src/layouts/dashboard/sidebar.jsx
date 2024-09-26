@@ -180,7 +180,7 @@ export function useNavData() {
             title: 'Student Exams',
             path: paths.dashboard.student_exams,
             icon: <NoteAltIcon />,
-            info: <Label color="warning">{counts?.totalExamCount}</Label>,
+            info: <Label color="warning">{counts?.totalStudentExamCount}</Label>,
           },
           {
             title: 'Resources',

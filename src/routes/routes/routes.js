@@ -5,7 +5,6 @@ import { paths, AuthRoles } from 'src/routes/routes/paths';
 
 import MainLayout from 'src/layouts/main';
 import SettingsPage from 'src/pages/Admin/settings';
-import SchoolBg from 'src/assets/other/schoolBg.jpeg';
 import PublicGuard from 'src/auth/guard/public-guard';
 import AcademyExams from 'src/pages/LMS/AcademyExams';
 import PartnerBg from 'src/assets/other/partnerBg.jpeg';
@@ -18,6 +17,7 @@ import AcademyLandingPage from 'src/pages/LMS/AcademyLanding';
 import AcademyExamsView from 'src/pages/LMS/AcademyExamsView';
 import AcademyExamsOver from 'src/pages/LMS/AcademyExamsOver';
 import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
+import SchoolBg from 'src/assets/other/School-registration.jpeg';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
 import AcademyContentView from 'src/pages/LMS/AcademyContentView';

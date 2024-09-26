@@ -1,4 +1,6 @@
 // @mui
+// import { useParams } from 'react-router';
+
 import { Container } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';

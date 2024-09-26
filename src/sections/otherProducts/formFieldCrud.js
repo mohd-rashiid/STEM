@@ -135,7 +135,7 @@ export default function FormFieldCrud({
       value: 'STATE',
     },
     {
-      label: 'Disrict',
+      label: 'District',
       value: 'DISTRICT',
     },
     {

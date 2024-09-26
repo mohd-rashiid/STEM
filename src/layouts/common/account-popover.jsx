@@ -48,11 +48,11 @@ export default function AccountPopover({ changeTheme }) {
       label: 'Home',
       linkTo: role === 'student' ? paths.public.academy_landing : paths.dashboard.root,
     },
-    {
-      label: 'Profile',
-      linkTo:
-        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
-    },
+    // {
+    //   label: 'Profile',
+    //   linkTo:
+    //     role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+    // },
     // ...(user && user.user_roles && user.user_roles.length > 1
     //   ? [
     //       {
@@ -70,6 +70,14 @@ export default function AccountPopover({ changeTheme }) {
     //   linkTo: `${paths.dashboard.profile}#security`,
     // },
   ];
+
+  if (role !== 'super_admin') {
+    OPTIONS.push({
+      label: 'Profile',
+      linkTo:
+        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+    });
+  }
 
   // const signOff = async () => {
   //   popover.onClose();

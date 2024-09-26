@@ -8,18 +8,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import Badge from '@mui/icons-material/Badge';
 import Grid from '@mui/material/Unstable_Grid2';
+import PhoneIcon from '@mui/icons-material/Phone';
 import LoadingButton from '@mui/lab/LoadingButton';
+import PersonIcon from '@mui/icons-material/Person';
+import { IconButton, Typography } from '@mui/material';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { updatePartnerProfile } from 'src/server/api/partner';
-// import { updateUserProfile } from 'src/server/api/auth';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 
-// import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 
 // ----------------------------------------------------------------------
 
@@ -28,7 +30,6 @@ export default function AccountGeneral() {
   const dispatch = useDispatch();
   const { role } = useGetRoles();
   const { loading, schoolUserProfile, partnerProfile } = useSelector((state) => ({
-    // account: state.auth.user,
     partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
@@ -55,7 +56,6 @@ export default function AccountGeneral() {
   });
 
   const {
-    // setValue,
     reset,
     handleSubmit,
     formState: { isSubmitting },
@@ -65,33 +65,16 @@ export default function AccountGeneral() {
     const credentials = {
       state: {
         ...data,
-        // image: flagImagePreview,
       },
       dispatch,
       enqueueSnackbar,
     };
-    // dispatch(updateUserProfile(credentials));
     if (role === 'partner') {
       dispatch(updatePartnerProfile(credentials));
     } else {
       dispatch(updateSchoolUserProfile(credentials));
     }
   });
-
-  // const handleDrop = useCallback(
-  //   (acceptedFiles) => {
-  //     const file = acceptedFiles[0];
-
-  //     const newFile = Object.assign(file, {
-  //       preview: URL.createObjectURL(file),
-  //     });
-
-  //     if (file) {
-  //       setValue('image', newFile, { shouldValidate: true });
-  //     }
-  //   },
-  //   [setValue]
-  // );
 
   useEffect(() => {
     reset({
@@ -101,29 +84,30 @@ export default function AccountGeneral() {
     });
   }, [reset, schoolUserProfile, partnerProfile]);
 
+  const headPartnerDetails = [
+    {
+      label: 'Partner ID',
+      value: partnerProfile?.head_partner?.partner_code || '',
+      icon: <Badge sx={{ color: '#808080' }} />,
+    },
+    {
+      label: 'Phone',
+      value: partnerProfile?.head_partner?.phone || '',
+      icon: <PhoneIcon sx={{ color: '#808080' }} />,
+    },
+    {
+      label: 'Email',
+      value: partnerProfile?.head_partner?.email || '',
+      icon: <MailOutlineIcon sx={{ color: '#808080' }} />,
+    },
+  ];
+
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid container spacing={3} mb={5}>
-        {/* <Grid xs={12} md={4}>
-          <Card sx={{ pt: 2, pb: 2, px: 3, textAlign: 'center' }}>
-            <FileUploadCustom
-              uploadUrl="/stemxpert"
-              setImagesPreview={setFlagImagePreview}
-              imagesPreview={flagImagePreview}
-              title="Upload Image"
-              isMultiple
-              imageSize={4}
-              theme={{
-                type: 'standard',
-                name: 'image',
-                handleDrop,
-              }}
-            />
-          </Card>
-        </Grid> */}
-
+      <Grid container spacing={3} mb={5} alignItems="stretch">
+        {/* Left side - Form Section */}
         <Grid xs={12} md={8}>
-          <Card sx={{ p: 3 }}>
+          <Card sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
             <Box
               rowGap={3}
               columnGap={2}
@@ -138,13 +122,74 @@ export default function AccountGeneral() {
               <RHFTextField disabled name="email" label="Email Address" />
             </Box>
 
-            <Stack spacing={3} alignItems="flex-end" sx={{ mt: 3 }}>
+            <Stack spacing={3} alignItems="flex-end" sx={{ mt: 'auto' }}>
               <LoadingButton type="submit" variant="contained" loading={isSubmitting || loading}>
                 Save Changes
               </LoadingButton>
             </Stack>
           </Card>
         </Grid>
+
+        {role === 'partner' && partnerProfile?.head_partner && (
+          <Grid xs={12} md={4}>
+            <Card
+              sx={{
+                p: 2,
+                borderRadius: 2,
+                boxShadow: 2,
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+              }}
+            >
+              <Typography variant="body2" fontWeight="bold" gutterBottom>
+                Head Partner Information
+              </Typography>
+
+              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                <PersonIcon
+                  sx={{
+                    fontSize: 40,
+                    color: '#808080',
+                    background: '#A9A9A9',
+                    borderRadius: '50%',
+                    paddingTop: '10px',
+                  }}
+                />
+                <Box>
+                  <Typography variant="h6" fontWeight="bold">
+                    {partnerProfile?.head_partner?.name}
+                  </Typography>
+                  <Typography variant="body2" fontWeight="medium">
+                    {partnerProfile?.head_partner?.partner_type?.title || ''}
+                  </Typography>
+                </Box>
+              </Stack>
+
+              {headPartnerDetails.map(({ label, value, icon }) => (
+                <Stack key={label} direction="row" alignItems="center" spacing={2} mb={1}>
+                  <IconButton
+                    sx={{
+                      border: '1px solid #F1F1F1',
+                      borderRadius: '4px',
+                      padding: '4px',
+                    }}
+                  >
+                    {icon}
+                  </IconButton>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">
+                      {label}
+                    </Typography>
+                    <Typography variant="body2" fontWeight="medium">
+                      {value || '---'}
+                    </Typography>
+                  </Box>
+                </Stack>
+              ))}
+            </Card>
+          </Grid>
+        )}
       </Grid>
     </FormProvider>
   );

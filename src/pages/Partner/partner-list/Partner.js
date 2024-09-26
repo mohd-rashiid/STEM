@@ -254,7 +254,6 @@ export default function PartnerPage() {
   }, [dispatch, searchText, selectedPartnerType?.value, sort, partnerProfile]);
   const headers = [
     { label: 'sl', key: 'sl' },
-
     { label: 'Name', key: 'name' },
     { label: 'Email', key: 'email' },
     { label: 'Partner_code', key: 'partner_code' },
@@ -521,13 +520,13 @@ export default function PartnerPage() {
                               >
                                 <VisibilityIcon titleAccess="View Deatils" />
                               </IconButton>
-                              <IconButton
+                              {/* <IconButton
                                 size="large"
                                 color="error"
                                 onClick={() => handleDeleteClick(item?._id, item?.name)}
                               >
                                 <Iconify icon="eva:trash-2-outline" />
-                              </IconButton>
+                              </IconButton> */}
                             </Stack>
                           </TableCell>
                         )}

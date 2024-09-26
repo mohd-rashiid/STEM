@@ -7,10 +7,12 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import { Tab, Tabs } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
+import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
@@ -21,8 +23,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getAllPartnerSchool } from 'src/server/api/partner';
 import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getAllPartnerSchool, getAllSubPartnerSchool } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -57,15 +59,25 @@ export default function PartneredSchools() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
+  const theme = useTheme();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const { loading, partnerSchoolList, ExcelData, partnerProfile } = useSelector((state) => ({
-    loading: state.partner.loading,
-    partnerSchoolList: state.partner.partnerSchool.response,
-    ExcelData: state.excel.ExcelData,
-    partnerProfile: state.partner.profile?.findPartner,
-  }));
+  const { loading, partnerSchool, subPartnerList, ExcelData, partnerProfile } = useSelector(
+    (state) => ({
+      loading: state.partner.loading,
+      partnerSchool: state.partner.partnerSchool,
+      subPartnerList: state.partner.subPartnerSchool,
+      ExcelData: state.excel.ExcelData,
+      partnerProfile: state.partner.profile?.findPartner,
+    })
+  );
+
+  // console.log('partner-schools', partnerSchool);
+  // console.log('subpartner schools', subPartnerList);
+
+  // console.log('subpartner schools',partnerSchool);
+
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
   const identifier = 'partnerSchool';
@@ -78,25 +90,26 @@ export default function PartneredSchools() {
 
   const [partnerSchoolSingleViewDialog, setPartnerSchoolSingleViewDialog] = useState(false);
   const [partnerSchoolId, setPartnerSchoolId] = useState({});
+  const [sortTab, setSortTab] = useState('direct');
 
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerSchoolList?.total;
+  const totalPage = partnerSchool?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    { id: 'createDate', label: 'Create' },
-    { id: 'name', label: 'Name ' },
-    { id: 'partner_code', label: 'Partner Code ' },
-    { id: 'phone', label: 'Phone ' },
-    { id: 'email', label: 'Email' },
-    { id: '' },
+    { id: 'date', label: 'Date' },
+    { id: 'name', label: 'Name' },
+    { id: 'contact', label: 'Contact' },
+    { id: 'labmodel', label: 'Lab Model' },
   ];
-  // if (role === 'super_admin') {
-  //   TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
-  // }
+  if (sortTab === 'subpartner') {
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
+  }
+  TABLE_HEAD.push({ id: '', label: '' });
+
   const handleEditClick = (row) => {
     // console.log(row);
     if (row) {
@@ -114,7 +127,11 @@ export default function PartneredSchools() {
       lab_model: selectedLabModel?.value,
       dispatch,
     };
-    dispatch(getAllPartnerSchool(credentials));
+    if (sortTab === 'direct') {
+      dispatch(getAllPartnerSchool(credentials));
+    } else {
+      dispatch(getAllSubPartnerSchool(credentials));
+    }
   }, [
     dispatch,
     searchText,
@@ -123,17 +140,22 @@ export default function PartneredSchools() {
     table.page,
     table.rowsPerPage,
     storedRowsPerPage,
+    sortTab,
   ]);
 
   useEffect(() => {
-    setTableData(partnerSchoolList?.schools);
-  }, [partnerSchoolList]);
+    if (sortTab === 'direct') {
+      setTableData(partnerSchool?.schools || []);
+    } else {
+      setTableData(subPartnerList?.subPartnerschools || []);
+    }
+  }, [partnerSchool, subPartnerList, sortTab]);
+
+  // console.log('table datas',tableData);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
-
-  // const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
@@ -240,6 +262,18 @@ export default function PartneredSchools() {
     email: item.email,
     lab_model: item?.lab_model?.title,
   }));
+
+  const TABS = [
+    {
+      value: 'direct',
+      label: 'Direct',
+    },
+    {
+      value: 'subpartner',
+      label: 'Subpartner',
+    },
+  ];
+
   return (
     <>
       {openCreateSchoolDialog && (
@@ -281,6 +315,19 @@ export default function PartneredSchools() {
         />
 
         <Card>
+          <Tabs
+            value={sortTab}
+            onChange={(e, newValue) => setSortTab(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
+
           <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
             {partnerProfile?.type !== 'affiliate' &&
               ExcelData &&
@@ -314,7 +361,7 @@ export default function PartneredSchools() {
               )}
           </Stack>
           <PartnerSchoolTableToolbar
-            filters=""
+            filters={sortTab}
             isSearchAvailable
             setSelectedLabModel={setSelectedLabModel}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
@@ -405,6 +452,7 @@ export default function PartneredSchools() {
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <PartnerSchoolTableRow
+                      tabValue={sortTab}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       index={index}

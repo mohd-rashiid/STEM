@@ -64,7 +64,7 @@ export default function RegistrationsTableRow({ row, selected, type }) {
       <TableCell>{title}</TableCell>
 
       {(role === 'super_admin' || type === 'country_head') && (
-        <TableCell>{partner?.name}</TableCell>
+        <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
       )}
 
       {is_payment_required ? (

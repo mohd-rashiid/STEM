@@ -1,6 +1,5 @@
 import moment from 'moment';
-import PropType from 'prop-types';
-// eslint-disable-next-line import/no-extraneous-dependencies
+import PropTypes from 'prop-types';
 import parse from 'html-react-parser';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -26,7 +25,6 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'sm');
 
-  // State to track which session's description is expanded
   const [expanded, setExpanded] = useState({});
 
   const handleCompletedContent = (contentId) => {
@@ -50,7 +48,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
 
   const parseDate = (dateString) => {
     const [day, month, year] = dateString.split('-');
-    return new Date(year, month - 1, day); // month is zero-based
+    return new Date(year, month - 1, day);
   };
 
   const handleCheckSubscription = () => {
@@ -78,7 +76,7 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       <Grid container spacing={1} mt="32px">
         {sessionData?.contents?.map((item, key) => (
-          <Grid key={key} md="12">
+          <Grid key={key} item xs={12}>
             {((isSubscribed && handleCheckSubscription()) ||
               (!isSubscribed && item?.is_free) ||
               (isSubscribed && !handleCheckSubscription() && item?.is_free)) && (
@@ -92,10 +90,13 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                   mx="24px"
                   mt="24px"
                 >
-                  <Stack direction="row" alignItems="center" spacing={1}>
+                  <Stack direction="column" spacing={1} alignItems="flex-start">
                     <Typography fontWeight={600} fontSize={16} pb={mdUp ? 0 : 1}>
                       {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                     </Typography>
+                    <IconButton onClick={() => toggleDescription(key)} sx={{ ml: 0 }}>
+                      {expanded[key] ? <RemoveIcon /> : <AddIcon />}
+                    </IconButton>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <Button
@@ -163,10 +164,6 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                   </Stack>
                 </Box>
 
-                <IconButton sx={{ marginLeft: '15px' }} onClick={() => toggleDescription(key)}>
-                  {expanded[key] ? <RemoveIcon /> : <AddIcon />}
-                </IconButton>
-
                 {expanded[key] && (
                   <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
                     {parse(item?.description)}
@@ -186,11 +183,11 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
                   mx="24px"
                   mt="24px"
                 >
-                  <Stack direction="row" alignItems="center" spacing={1}>
+                  <Stack direction="column" spacing={1} alignItems="flex-start">
                     <Typography fontWeight={600} fontSize={16} pb={mdUp ? 0 : 1}>
                       {`${(page - 1) * 10 + key + 1}. ${item?.title}`}
                     </Typography>
-                    <IconButton onClick={() => toggleDescription(key)}>
+                    <IconButton onClick={() => toggleDescription(key)} sx={{ ml: 0 }}>
                       {expanded[key] ? <RemoveIcon /> : <AddIcon />}
                     </IconButton>
                   </Stack>
@@ -243,13 +240,13 @@ const SessionsList = ({ sessionData, schoolCourseData, page, setPage, total, sch
   );
 };
 
-export default SessionsList;
-
 SessionsList.propTypes = {
-  sessionData: PropType.any,
-  schoolCourseData: PropType.any,
-  page: PropType.any,
-  setPage: PropType.any,
-  total: PropType.any,
-  schoolProfile: PropType.any,
+  sessionData: PropTypes.object,
+  schoolCourseData: PropTypes.object,
+  page: PropTypes.number,
+  setPage: PropTypes.func,
+  total: PropTypes.number,
+  schoolProfile: PropTypes.object,
 };
+
+export default SessionsList;

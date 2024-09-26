@@ -11,6 +11,7 @@ import {
   getAllPartnerSchool,
   updatePartnerDetails,
   updatePartnerProfile,
+  getAllSubPartnerSchool,
   getPartnerSchoolDetails,
 } from '../api/partner';
 
@@ -25,6 +26,7 @@ export const partnerSlice = createSlice({
     partnerDetails: {},
     profile: {},
     partnerSchool: {},
+    subPartnerSchool: {},
     partnerSchoolDetails: {},
   },
   reducers: {
@@ -168,6 +170,22 @@ export const partnerSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // subpartner school list
+
+    [getAllSubPartnerSchool.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllSubPartnerSchool.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.subPartnerSchool = action.payload;
+      state.error = {};
+    },
+    [getAllSubPartnerSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // partner school single view
     [getPartnerSchoolDetails.pending]: (state) => {
       state.loading = true;

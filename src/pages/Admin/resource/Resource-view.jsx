@@ -123,6 +123,8 @@ export default function ResourceView() {
     setTableData(resources?.resources);
   }, [resources]);
 
+  console.log('resorstas ta ble data');
+
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const handleDeleteRow = (item) => {
@@ -137,6 +139,8 @@ export default function ResourceView() {
   };
 
   const handleEditRow = (item) => {
+    console.log('item', item);
+
     setOpenResourceDialog(true);
     setResourceData(item);
   };
@@ -249,6 +253,7 @@ export default function ResourceView() {
 
         <Card>
           <ResourceTableToolbar
+            resourcesCount={resources?.resourceSortCounts}
             filters={sort}
             isSearchAvailable
             selectedLabModel={selectedLabModel}

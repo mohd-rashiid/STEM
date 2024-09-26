@@ -186,6 +186,7 @@ export const updatePartnerProfile = createAsyncThunk(
           enqueueSnackbar,
         };
         dispatch(getPartnerProfile(cred));
+
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'Profile updated successfully' }));
@@ -201,6 +202,31 @@ export const getAllPartnerSchool = createAsyncThunk(
     try {
       const response = await get(
         `/school/partner/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${
+          date.to
+        }`
+      );
+      // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllSubPartnerSchool = createAsyncThunk(
+  'sub-partner-school/list',
+  async ({ page, search, date, limit, partner, lab_model, dispatch }) => {
+    // console.log('sub partner school api called ');
+
+    try {
+      const response = await get(
+        `school/v2/sub-partner/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
         }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${
           date.to
@@ -208,13 +234,11 @@ export const getAllPartnerSchool = createAsyncThunk(
       );
       // console.log(response);
       if (response) {
-        return {
-          response,
-          // schools: response?.schools,
-          // total: response?.total,
-          // page: response?.page,
-        };
+        // console.log('response of sub partner schools ',response);
+
+        return response;
       }
+
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
