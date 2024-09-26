@@ -13,6 +13,8 @@ BannersSection.propTypes = {
   setWebImagePreview: PropTypes.any,
   appImagePreview: PropTypes.any,
   setAppImagePreview: PropTypes.any,
+  updateProductWhenImageChange: PropTypes.any,
+  isUpdate: PropTypes.any
 };
 
 export default function BannersSection({
@@ -20,6 +22,8 @@ export default function BannersSection({
   setWebImagePreview,
   appImagePreview,
   setAppImagePreview,
+  updateProductWhenImageChange,
+  isUpdate
 }) {
   const theme = useTheme();
   const [bannerTab, setBannerTab] = useState('web');
@@ -61,6 +65,8 @@ export default function BannersSection({
             isNoPreview
             type="banner"
             imageSize={4}
+            onChangeUpdate={updateProductWhenImageChange}
+            isUpdate={isUpdate}
           />
         ) : (
           <FileUploadCustom
@@ -73,6 +79,8 @@ export default function BannersSection({
             type="banner"
             bannerTab={bannerTab}
             imageSize={4}
+            onChangeUpdate={updateProductWhenImageChange}
+            isUpdate={isUpdate}
           />
         )}
       </Paper>

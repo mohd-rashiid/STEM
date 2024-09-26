@@ -26,6 +26,7 @@ import download from 'src/assets/other/download.png';
 import Iconify from '../iconify';
 import { post } from '../../server/api/http';
 import { RHFUploadAvatar } from '../hook-form';
+import ImageDeleteError from './ImageDeleteError';
 import { activeSnack } from '../../server/store/common';
 
 export const FileUploadCustom = ({
@@ -53,6 +54,22 @@ export const FileUploadCustom = ({
     id: '',
   });
   const [uploadLoad, setUploadLoad] = useState(false);
+
+  const [deleteErrorPopup, setDeleteErrorPopup] = useState({
+    status: false,
+    imageId: '',
+  });
+
+  const handleDeleteFromLocal = () => {
+    setImagesPreview(imagesPreview?.filter((img) => img.public_id !== deleteErrorPopup?.imageId));
+    setDeleteErrorPopup({
+      status: false,
+      imageId: '',
+    });
+    if (isUpdate && onChangeUpdate) {
+      onChangeUpdate(deleteErrorPopup?.imageId, 'remove');
+    }
+  };
 
   // size of the file
   function bytesToSize(bytes) {
@@ -132,15 +149,25 @@ export const FileUploadCustom = ({
       ) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
         dispatch(activeSnack({ type: 'success', message: 'File removed successfully' }));
-      } else {
-        dispatch(activeSnack({ type: 'error', message: 'Image delete fail, try again' }));
       }
       setDeleteLoad({
         status: false,
         id,
       });
-      if (isUpdate && onChangeUpdate) {
+      if (
+        isUpdate &&
+        onChangeUpdate &&
+        res?.message !== `Error deleting file: ENOENT: no such file or directory, unlink '${id}'`
+      ) {
         onChangeUpdate(id, 'remove');
+      }
+      if (
+        res?.message === `Error deleting file: ENOENT: no such file or directory, unlink '${id}'`
+      ) {
+        setDeleteErrorPopup({
+          status: true,
+          imageId: id,
+        });
       }
     } catch (error) {
       setDeleteLoad({
@@ -167,6 +194,13 @@ export const FileUploadCustom = ({
 
   return (
     <div>
+      {deleteErrorPopup?.status && (
+        <ImageDeleteError
+          setOpen={setDeleteErrorPopup}
+          open={deleteErrorPopup}
+          handleDeleteFromLocal={handleDeleteFromLocal}
+        />
+      )}
       {!isMultiple && imagesPreview?.length >= 1 ? (
         ''
       ) : (
