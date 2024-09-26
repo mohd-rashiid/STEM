@@ -138,7 +138,7 @@ export default function CreateOtherProduct() {
     const filteredFormData = formFieldData?.map((item) => ({
       is_default_field: item?.is_default_field,
       default_field: item?.default_field,
-      custom_field: item?.custom_field?.value,
+      custom_field: item?.custom_field?.value || item?.custom_field?._id,
       is_required: item?.is_required,
     }));
     const credentials = {
@@ -153,7 +153,6 @@ export default function CreateOtherProduct() {
       },
       dispatch,
     };
-    // console.log("credentials", credentials);
     if (otherProductDetails?._id) {
       dispatch(
         updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
@@ -162,6 +161,64 @@ export default function CreateOtherProduct() {
       dispatch(createOtherProduct({ ...credentials, navigate }));
     }
   });
+
+  const updateProductWhenImageChange = (newImageId, type) => {
+    if (type === 'remove') {
+      const filteredFormData = formFieldData?.map((item) => ({
+        is_default_field: item?.is_default_field,
+        default_field: item?.default_field,
+        custom_field: item?.custom_field?.value || item?.custom_field?._id,
+        is_required: item?.is_required,
+      }));
+      const updatedAppBannerImage = appBannerPreview?.filter((i) => i?.public_id !== newImageId);
+      const updatedWebBannerImage = webBannerPreview?.filter((i) => i?.public_id !== newImageId);
+      const updatedAppSectionImage = appSectionImagePreview?.filter(
+        (i) => i?.public_id !== newImageId
+      );
+      const updatedWebSectionImage = webSectionImagePreview?.filter(
+        (i) => i?.public_id !== newImageId
+      );
+      const credentials = {
+        state: {
+          ...otherProductDetails,
+          category: selectedCategory,
+          app_banner_images: updatedAppBannerImage || [],
+          web_banner_images: updatedWebBannerImage || [],
+          app_section_images: updatedAppSectionImage || [],
+          web_section_images: updatedWebSectionImage || [],
+          form_data_fields: filteredFormData,
+        },
+        dispatch
+      };
+      dispatch(
+        updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
+      );
+    }
+  };
+
+  const updateOtherProduct = (updatedFormFieldData) => {
+    const filteredFormData = updatedFormFieldData?.map((item) => ({
+      is_default_field: item?.is_default_field,
+      default_field: item?.default_field,
+      custom_field: item?.custom_field?.value || item?.custom_field?._id,
+      is_required: item?.is_required,
+    }));
+    const credentials = {
+      state: {
+        ...otherProductDetails,
+        category: selectedCategory,
+        app_banner_images: appBannerPreview || [],
+        web_banner_images: webBannerPreview || [],
+        app_section_images: appSectionImagePreview || [],
+        web_section_images: webSectionImagePreview || [],
+        form_data_fields: filteredFormData,
+      },
+      dispatch
+    };
+    dispatch(
+      updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
+    );
+  };
 
   return (
     <>
@@ -212,6 +269,7 @@ export default function CreateOtherProduct() {
                 <FormDataSection
                   formFieldData={formFieldData}
                   setFormFieldData={setFormFieldData}
+                  updateOtherProduct={updateOtherProduct}
                 />
               )}
               {activeTab === 'banners' && (
@@ -220,6 +278,8 @@ export default function CreateOtherProduct() {
                   setWebImagePreview={setWebBannerPreview}
                   appImagePreview={appBannerPreview}
                   setAppImagePreview={setAppBannerPreview}
+                  updateProductWhenImageChange={updateProductWhenImageChange}
+                  isUpdate={otherProductDetails?._id}
                 />
               )}
               {activeTab === 'sections' && (
@@ -228,6 +288,8 @@ export default function CreateOtherProduct() {
                   setWebImagePreview={setWebSectionImagePreview}
                   appImagePreview={appSectionImagePreview}
                   setAppImagePreview={setAppSectionImagePreview}
+                  updateProductWhenImageChange={updateProductWhenImageChange}
+                  isUpdate={otherProductDetails?._id}
                 />
               )}
               <Stack direction="row" justifyContent="end">

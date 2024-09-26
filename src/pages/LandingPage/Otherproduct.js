@@ -52,7 +52,6 @@ export default function OtherProduct() {
     error: state.otherProducts.error,
     alldatas: state.otherProducts.alldatas,
   }));
-  console.log('all other product:', alldatas);
 
   const { isMobile } = useDevice();
 
@@ -137,16 +136,7 @@ export default function OtherProduct() {
           <Typography textAlign="center" variant="h3" color="white">
             {productData?.title}
           </Typography>
-          <Typography
-            textAlign="center"
-            color="white"
-            variant="body1"
-            sx={{
-              fontSize: { xs: '16px', md: '18px', lg: '20px' },
-            }}
-          >
-            {description ? parse(String(description)) : ''}
-          </Typography>
+          <Box color="white">{description ? parse(String(description)) : ''}</Box>
         </Stack>
 
         <Stack mb={6}>

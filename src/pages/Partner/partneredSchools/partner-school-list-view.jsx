@@ -77,6 +77,7 @@ export default function PartneredSchools() {
   // console.log('subpartner schools', subPartnerList);
 
   // console.log('subpartner schools',partnerSchool);
+  console.log('partner type', partnerProfile.type);
 
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
@@ -141,6 +142,7 @@ export default function PartneredSchools() {
     table.rowsPerPage,
     storedRowsPerPage,
     sortTab,
+    partnerProfile?.type,
   ]);
 
   useEffect(() => {
@@ -149,7 +151,7 @@ export default function PartneredSchools() {
     } else {
       setTableData(subPartnerList?.subPartnerschools || []);
     }
-  }, [partnerSchool, subPartnerList, sortTab]);
+  }, [partnerSchool, subPartnerList, sortTab, partnerProfile?.type]);
 
   // console.log('table datas',tableData);
 
@@ -263,16 +265,20 @@ export default function PartneredSchools() {
     lab_model: item?.lab_model?.title,
   }));
 
-  const TABS = [
-    {
-      value: 'direct',
-      label: 'Direct',
-    },
-    {
-      value: 'subpartner',
-      label: 'Subpartner',
-    },
-  ];
+  const TABS = [];
+
+  if (partnerProfile?.type !== 'affiliate') {
+    TABS.push(
+      {
+        value: 'direct',
+        label: 'Direct',
+      },
+      {
+        value: 'subpartner',
+        label: 'Subpartner',
+      }
+    );
+  }
 
   return (
     <>
@@ -315,18 +321,20 @@ export default function PartneredSchools() {
         />
 
         <Card>
-          <Tabs
-            value={sortTab}
-            onChange={(e, newValue) => setSortTab(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
-            ))}
-          </Tabs>
+          {partnerProfile?.type !== 'affiliate' && (
+            <Tabs
+              value={sortTab}
+              onChange={(e, newValue) => setSortTab(newValue)}
+              sx={{
+                px: 2.5,
+                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+              }}
+            >
+              {TABS?.map((tab) => (
+                <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+              ))}
+            </Tabs>
+          )}
 
           <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
             {partnerProfile?.type !== 'affiliate' &&
