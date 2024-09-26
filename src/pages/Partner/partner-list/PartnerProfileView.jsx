@@ -11,10 +11,10 @@ import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
 import { _userAbout, _userFeeds } from 'src/_mock';
 import { getPartnerDetails } from 'src/server/api/partner';
-
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
