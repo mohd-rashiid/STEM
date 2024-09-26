@@ -19,6 +19,7 @@ import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import ProfileHome from 'src/sections/partner/profile-home';
 import ProfileCover from 'src/sections/partner/profile-cover';
+// import PartnerUpdatePage from './PartnerUpdateViewPage';
 
 // ----------------------------------------------------------------------
 
@@ -119,6 +120,7 @@ export default function PartnerSingleView() {
       </Card>
 
       {currentTab === 'profile' && <ProfileHome info={_userAbout} posts={_userFeeds} />}
+      {/* {currentTab === 'update' && <PartnerUpdatePage setCurrentTab={setCurrentTab} />} */}
     </Container>
   );
 }

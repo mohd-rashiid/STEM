@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import XIcon from '@mui/icons-material/X';
 import Container from '@mui/material/Container';
-import TwitterIcon from '@mui/icons-material/Twitter';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import InstagramIcon from '@mui/icons-material/Instagram';
@@ -34,7 +36,7 @@ const Footer = () => {
 
   // console.log(isMobiles);
 
-  // console.log('data :', scrollValue);
+  console.log('social links :', socialLinks);
 
   const footerCompanyItems = [
     {
@@ -223,16 +225,22 @@ const Footer = () => {
                   >
                     Follow Us!
                   </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', color: '#d9cbcb' }}>
-                    {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                    {socialLinks?.whatsapp && (
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      color: '#d9cbcb',
+                    }}
+                  >
+                    {socialLinks?.whatsapp_chanel && (
                       <a
-                        href={`https://api.whatsapp.com/send?phone=${socialLinks?.whatsapp}`}
+                        href={socialLinks?.whatsapp_chanel}
                         target="_blank"
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <WhatsAppIcon sx={{ marginRight: 1 }} />
+                        <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -242,7 +250,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <InstagramIcon sx={{ marginRight: 1 }} />
+                        <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -252,7 +260,27 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <FacebookIcon sx={{ marginRight: 1 }} />
+                        <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.youtube && (
+                      <a
+                        href={socialLinks?.youtube}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      </a>
+                    )}
+                    {socialLinks?.telegram && (
+                      <a
+                        href={socialLinks?.telegram}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -262,8 +290,7 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {' '}
-                        <TwitterIcon sx={{ marginRight: 1 }} />
+                        <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -273,10 +300,9 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <LinkedInIcon sx={{ marginRight: 1 }} />
+                        <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                       </a>
                     )}
-                    {/* <YouTubeIcon /> */}
                   </Box>
                 </Grid>
               </Grid>

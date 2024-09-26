@@ -79,6 +79,9 @@ export default function CourseListView({ minimal, partnerId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolCourse?.total;
+
+  console.log('sorttab', sortValue);
+
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
@@ -155,19 +158,25 @@ export default function CourseListView({ minimal, partnerId }) {
       value: 'all',
       label: 'All',
       color: 'default',
-      count: schoolCourse?.count?.allCourseCount || 0,
+      count: schoolCourse?.schoolCourseCounts?.allCount || 0,
     },
     {
-      value: 'onGoing',
-      label: 'Ongoing',
+      value: 'NOT_STARTED',
+      label: 'Not Started',
       color: 'warning',
-      count: schoolCourse?.count?.coursePendingCount || 0,
+      count: schoolCourse?.schoolCourseCounts?.notStartedCount || 0,
     },
     {
-      value: 'completed',
+      value: 'ON_GOING',
+      label: 'Ongoing',
+      color: 'info',
+      count: schoolCourse?.schoolCourseCounts?.onGoingCount || 0,
+    },
+    {
+      value: 'COMPLETED',
       label: 'Completed',
       color: 'success',
-      count: schoolCourse?.count?.courseCompletedCount || 0,
+      count: schoolCourse?.schoolCourseCounts?.completedCount || 0,
     },
     // {
     //   value: 'rejected',

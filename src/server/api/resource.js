@@ -6,6 +6,8 @@ import { activeSnack } from '../store/common';
 export const createResource = createAsyncThunk(
   'resource/create',
   async ({ state, dispatch, handleClose, handleClear, setCategory }) => {
+    console.log('all formdatas', state);
+
     try {
       const URL = `/resources/admin/new`;
       const response = await post(URL, state);
@@ -36,14 +38,14 @@ export const createResource = createAsyncThunk(
 
 export const getAllResources = createAsyncThunk(
   'resource/list',
-  async ({ page, search, dispatch, limit, category, labModel, course, exam }) => {
+  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam }) => {
     try {
       const response = await get(
         `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
         }&category=${category || ''}&lab_model=${labModel || ''}&course=${course || ''}&exam=${
           exam || ''
-        }`
+        }&media_type=${fileType || ''}`
       );
       console.log(response);
       if (response) {
@@ -61,7 +63,6 @@ export const getResourceDetails = createAsyncThunk(
   'resource/single',
   async ({ resourceId, dispatch }) => {
     try {
-      console.log('ID:', resourceId);
       const response = await get(`/resource/admin/${resourceId}`);
       if (response) {
         return response;
@@ -77,6 +78,8 @@ export const getResourceDetails = createAsyncThunk(
 export const updateResourceDetails = createAsyncThunk(
   'resource/update',
   async ({ state, resourceId, dispatch, handleClose, handleClear, setCategory }) => {
+    console.log('all formdatas', state);
+
     try {
       const URL = `/resources/admin/${resourceId}`;
 

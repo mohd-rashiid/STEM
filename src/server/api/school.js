@@ -72,12 +72,14 @@ export const createSchool = createAsyncThunk(
 
 export const getAllSchool = createAsyncThunk(
   'school/list',
-  async ({ page, search, limit, partner, lab_model, dispatch }) => {
+  async ({ page, search, limit, partner, lab_model, dispatch, countryId, stateId, districtId }) => {
+    console.log('inside api', countryId, stateId, districtId);
+
     try {
       const response = await get(
         `/school/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&partner=${
           partner || ''
-        }&lab_model=${lab_model || ''}`
+        }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`
       );
       console.log(response);
       if (response) {

@@ -134,7 +134,7 @@ export default function PartnerSchoolTableToolbar({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Choose a Lab Model"
+                label="Lab Model"
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
