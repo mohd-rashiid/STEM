@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 
 import { useTheme } from '@mui/material/styles';
@@ -29,6 +30,12 @@ export default function OtherProductModal({ open, setOpen }) {
     setOpen(false);
     router?.push('/home');
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      router?.push('/home');
+    }, 5000);
+  }, [router]);
 
   return (
     <div>

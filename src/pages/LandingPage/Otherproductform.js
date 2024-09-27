@@ -152,12 +152,6 @@ export default function OtherProductForm({
     reset,
   } = methods;
 
-  // const handleClear = () => {
-  //   console.log('clear from');
-
-  //   reset();
-  // };
-
   const handlemModal = () => {
     if (!isPaymentRequired) {
       setModalOpen(true);
@@ -264,7 +258,6 @@ export default function OtherProductForm({
   // Step three := handle initiate Razorpay payment
   useEffect(() => {
     if (isPaymentRequired && otherProductRegister?._id && !otherProductRegister?.is_paid) {
-      console.log('payment');
       handleRazorPayPayment();
     }
   }, [
@@ -278,8 +271,18 @@ export default function OtherProductForm({
   const paymentInfo = otherProductPaymentInfo?.razorPayOrder;
 
   const initiateRazorpayPayment = useCallback(() => {
+    if (!paymentKey?.keyId || !paymentInfo?.amount || !paymentInfo?.id) {
+      dispatch(
+        enqueueSnackbar({
+          message: 'Payment information is missing, please try again',
+          variant: 'warning',
+        })
+      );
+      return;
+    }
+
     const options = {
-      key: paymentKey?.keyId, // replace with correct value
+      key: paymentKey?.keyId,
       amount: paymentInfo?.amount,
       currency: 'INR',
       order_id: paymentInfo?.id,
@@ -296,22 +299,27 @@ export default function OtherProductForm({
       },
 
       handler: async (response) => {
+        console.log(response);
+
         try {
           setModalOpen(true);
+          setCustomLoader(false);
           dispatch(clearOtherPaymentInfo());
-          // handleResponseStatus(response);
         } catch (error) {
+          console.error('Payment verification failed:', error);
           dispatch(
             enqueueSnackbar({
-              message: 'payment verification failed, try again',
+              message: 'Payment verification failed, please try again.',
               variant: 'error',
             })
           );
         }
       },
+
       notes: {
         address: 'Razorpay Corporate Office',
       },
+
       theme: {
         color: '#3399cc',
       },
@@ -319,6 +327,19 @@ export default function OtherProductForm({
 
     const razorpay = new Razorpay(options);
     razorpay.open();
+    setCustomLoader(false);
+
+    // Handle payment failure
+    razorpay.on('payment.failed', (response) => {
+      setCustomLoader(false);
+      console.log('Payment failed:', response);
+      dispatch(
+        enqueueSnackbar({
+          message: 'Payment failed, please try again.',
+          variant: 'error',
+        })
+      );
+    });
   }, [
     paymentKey?.keyId,
     paymentInfo?.amount,
@@ -682,6 +703,7 @@ export default function OtherProductForm({
         <Typography variant="subtitle1" fontSize={18} gutterBottom>
           Enter your details to register
         </Typography>
+
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
             {formData?.map((field) => (
