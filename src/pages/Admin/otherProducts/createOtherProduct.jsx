@@ -196,7 +196,9 @@ export default function CreateOtherProduct() {
     }
   };
 
+  
   const updateOtherProduct = (updatedFormFieldData) => {
+
     const filteredFormData = updatedFormFieldData?.map((item) => ({
       is_default_field: item?.is_default_field,
       default_field: item?.default_field,
@@ -270,6 +272,7 @@ export default function CreateOtherProduct() {
                   formFieldData={formFieldData}
                   setFormFieldData={setFormFieldData}
                   updateOtherProduct={updateOtherProduct}
+                  isUpdate ={otherProductDetails._id}
                 />
               )}
               {activeTab === 'banners' && (
