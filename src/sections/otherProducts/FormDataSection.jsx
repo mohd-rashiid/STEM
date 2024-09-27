@@ -43,7 +43,6 @@ export default function FormDataSection({
   };
 
   const handleDelete = (index) => {
-
     const filteredFormFieldData = formFieldData?.filter((_, key) => key !== index);
 
     setFormFieldData(filteredFormFieldData);
@@ -51,7 +50,6 @@ export default function FormDataSection({
     if (isUpdate) {
       updateOtherProduct(filteredFormFieldData);
     }
-    
   };
 
   const moveImage = (fromIndex, toIndex) => {

@@ -42,10 +42,8 @@ export const FileUploadCustom = ({
   isNoPreview,
   type,
   bannerTab,
-  isSection
+  isSection,
 }) => {
-
-  
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
@@ -381,15 +379,13 @@ export const FileUploadCustom = ({
                 <Typography textAlign="center" variant="subtitle1" py={1}>
                   Click or drop Images here to upload
                 </Typography>
-               {!isSection &&(
-                <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
-                      {bannerTab === 'mobile'
-                        ? 'Upload images with a 1:1 aspect ratio'
-                        : 'Upload images with a 16:5 aspect ratio'}
-                    </Typography>
-               )}
-                    
-                 
+                {!isSection && (
+                  <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
+                    {bannerTab === 'mobile'
+                      ? 'Upload images with a 1:1 aspect ratio'
+                      : 'Upload images with a 16:5 aspect ratio'}
+                  </Typography>
+                )}
 
                 <Button variant="contained" color="inherit" size="small">
                   {title || 'Upload Image'}{' '}
@@ -424,7 +420,7 @@ FileUploadCustom.propTypes = {
   isNoPreview: PropTypes.any,
   type: PropTypes.any,
   bannerTab: PropTypes.any,
-  isSection: PropTypes.any
+  isSection: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {

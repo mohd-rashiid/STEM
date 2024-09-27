@@ -129,7 +129,7 @@ export default function FormFieldCrud({
     {
       label: 'Address Fileds',
       value: 'ADDRESS_FIELDS',
-    }
+    },
     // {
     //   label: 'Country',
     //   value: 'COUNTRY',
