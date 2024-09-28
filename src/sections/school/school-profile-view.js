@@ -51,7 +51,6 @@ export default function SchoolProfileView() {
       label: 'Update School',
       icon: <Iconify icon="solar:users-group-rounded-bold" width={24} />,
     });
-
   }
   TABS.push({
     value: 'schoolcourses',

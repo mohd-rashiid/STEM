@@ -182,10 +182,7 @@ export default function OtherProduct() {
             refId={refId}
           />
         )}
-
-        
       </Container>
-      
     </>
   );
 }
