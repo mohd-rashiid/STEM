@@ -127,29 +127,33 @@ export default function FormFieldCrud({
       value: 'GRADE',
     },
     {
-      label: 'Country',
-      value: 'COUNTRY',
+      label: 'Address Fileds',
+      value: 'ADDRESS_FIELDS',
     },
-    {
-      label: 'State',
-      value: 'STATE',
-    },
-    {
-      label: 'District',
-      value: 'DISTRICT',
-    },
-    {
-      label: 'Other Country',
-      value: 'OTHER_COUNTRY',
-    },
-    {
-      label: 'Other State',
-      value: 'OTHER_STATE',
-    },
-    {
-      label: 'Other District',
-      value: 'OTHER_DISTRICT',
-    },
+    // {
+    //   label: 'Country',
+    //   value: 'COUNTRY',
+    // },
+    // {
+    //   label: 'State',
+    //   value: 'STATE',
+    // },
+    // {
+    //   label: 'District',
+    //   value: 'DISTRICT',
+    // },
+    // {
+    //   label: 'Other Country',
+    //   value: 'OTHER_COUNTRY',
+    // },
+    // {
+    //   label: 'Other State',
+    //   value: 'OTHER_STATE',
+    // },
+    // {
+    //   label: 'Other District',
+    //   value: 'OTHER_DISTRICT',
+    // },
   ];
 
   // const uniqueToTypes = types?.filter(

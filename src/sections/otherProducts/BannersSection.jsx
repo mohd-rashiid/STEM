@@ -14,7 +14,7 @@ BannersSection.propTypes = {
   appImagePreview: PropTypes.any,
   setAppImagePreview: PropTypes.any,
   updateProductWhenImageChange: PropTypes.any,
-  isUpdate: PropTypes.any
+  isUpdate: PropTypes.any,
 };
 
 export default function BannersSection({
@@ -23,7 +23,7 @@ export default function BannersSection({
   appImagePreview,
   setAppImagePreview,
   updateProductWhenImageChange,
-  isUpdate
+  isUpdate,
 }) {
   const theme = useTheme();
   const [bannerTab, setBannerTab] = useState('web');
