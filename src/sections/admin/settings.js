@@ -219,7 +219,7 @@ export default function SettingsForm() {
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="social_links.whatsapp_chanel"
-                label="Whatsapp Chanel"
+                label="Whatsapp Channel"
               />
             </Stack>
             <Stack spacing={1.5}>

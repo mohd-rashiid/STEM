@@ -227,7 +227,7 @@ export const getAllSubPartnerSchool = createAsyncThunk(
     try {
       const response = await get(
         `school/v2/sub-partner/all?page=${page && page}&search=${search && search}&limit=${
-          limit && limit
+          limit || 5
         }&partner=${partner || ''}&lab_model=${lab_model || ''}&dateFrom=${date.from}&dateTo=${
           date.to
         }`
