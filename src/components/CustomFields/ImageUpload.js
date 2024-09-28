@@ -43,11 +43,12 @@ export const FileUploadCustom = ({
   type,
   bannerTab,
   isSection,
+  isResource,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
-  const imageSize = 2;
+  const imageSize = isResource ? 500 : 2;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
   const [deleteLoad, setDeleteLoad] = useState({
@@ -421,6 +422,7 @@ FileUploadCustom.propTypes = {
   type: PropTypes.any,
   bannerTab: PropTypes.any,
   isSection: PropTypes.any,
+  isResource: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {
