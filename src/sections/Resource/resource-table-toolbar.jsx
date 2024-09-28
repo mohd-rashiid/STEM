@@ -153,7 +153,7 @@ export default function ResourceTableToolbar({
 
   const TABS = [
     {
-      value: 'all',
+      value: '',
       label: 'All',
       color: 'default',
       count: resourcesCount?.allCount || 0,

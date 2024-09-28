@@ -42,11 +42,13 @@ export const FileUploadCustom = ({
   isNoPreview,
   type,
   bannerTab,
+  isSection,
+  isResource,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
-  const imageSize = 2;
+  const imageSize = isResource ? 500 : 2;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
   const [deleteLoad, setDeleteLoad] = useState({
@@ -378,11 +380,14 @@ export const FileUploadCustom = ({
                 <Typography textAlign="center" variant="subtitle1" py={1}>
                   Click or drop Images here to upload
                 </Typography>
-                <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
-                  {bannerTab === 'mobile'
-                    ? 'Upload images with a 1:1 aspect ratio'
-                    : 'Upload images with a 9:16 aspect ratio'}
-                </Typography>
+                {!isSection && (
+                  <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
+                    {bannerTab === 'mobile'
+                      ? 'Upload images with a 1:1 aspect ratio'
+                      : 'Upload images with a 16:5 aspect ratio'}
+                  </Typography>
+                )}
+
                 <Button variant="contained" color="inherit" size="small">
                   {title || 'Upload Image'}{' '}
                   {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
@@ -416,6 +421,8 @@ FileUploadCustom.propTypes = {
   isNoPreview: PropTypes.any,
   type: PropTypes.any,
   bannerTab: PropTypes.any,
+  isSection: PropTypes.any,
+  isResource: PropTypes.any,
 };
 
 FileUploadCustom.defaultProps = {

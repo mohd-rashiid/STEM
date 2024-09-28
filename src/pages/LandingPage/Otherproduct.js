@@ -136,7 +136,9 @@ export default function OtherProduct() {
           <Typography textAlign="center" variant="h3" color="white">
             {productData?.title}
           </Typography>
-          <Box color="white">{description ? parse(String(description)) : ''}</Box>
+          <Box color="white" width="100%">
+            {description ? parse(String(description)) : ''}
+          </Box>
         </Stack>
 
         <Stack mb={6}>
@@ -173,12 +175,12 @@ export default function OtherProduct() {
       )} */}
 
         {/* Form Component */}
-        {productData?.form_data_fields && (
+        {productData?.form_data_fields?.length > 0 && (
           <OtherProductForm
-            formFields={productData?.form_data_fields}
+            formFields={productData.form_data_fields}
             offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
-            productId={productData?._id}
-            isPaymentRequired={productData?.is_payment_required}
+            productId={productData._id}
+            isPaymentRequired={productData.is_payment_required}
             refId={refId}
           />
         )}
