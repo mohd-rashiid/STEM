@@ -236,8 +236,6 @@ export default function OtherProductForm({
   //   }
   // };
 
-  console.log(otherProductRegister?._id);
-
   // Step two := handle Razor pay payment
   const handleRazorPayPayment = useCallback(async () => {
     setCustomLoader(true);
@@ -436,16 +434,6 @@ export default function OtherProductForm({
     setSearchValueDistrict(event.target.value);
   };
 
-  // const formDataArray = [
-  //   <RHFTextField
-  //     name='Test'
-  //     label={capitalizeFirstLetter('test')}
-  //     type='string'
-  //     required
-  //     fullWidth
-  //   />
-  // ]
-
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
       case 'NAME':
@@ -483,15 +471,52 @@ export default function OtherProductForm({
             fullWidth
           />
         );
-      case 'COUNTRY':
-        return (
+      default:
+        return '';
+    }
+  };
+
+  const isAddressRequired = formData?.find((item) => item?.default_field === 'ADDRESS_FIELDS');
+  console.log('isAddressRequired', isAddressRequired);
+
+  const addressFields = (
+    <>
+      <Grid item xs={12} sm={6} md={6}>
+        <Autocomplete
+          id="country-select-demo"
+          options={optionCountry}
+          autoHighlight
+          size="medium"
+          getOptionLabel={(option) => option.label}
+          onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Country"
+              name="country"
+              required={isAddressRequired?.is_required}
+              onChange={handleEntersCountry}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
+      {selectedCountry?.value && (
+        <Grid item xs={12} sm={6} md={6}>
           <Autocomplete
-            id="country-select-demo"
-            options={optionCountry}
+            id="state-select-demo"
+            options={optionState}
             autoHighlight
-            size="medium"
             getOptionLabel={(option) => option.label}
-            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+            onChange={handleAutocompleteChangeState}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
@@ -500,188 +525,85 @@ export default function OtherProductForm({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Country"
-                name="country"
-                required={
-                  fieldData?.is_default_field
-                    ? fieldData?.is_required
-                    : fieldData?.custom_field?.required
-                }
-                onChange={handleEntersCountry}
+                label="State/Emirates/Province"
+                name="address.state"
+                required={isAddressRequired?.is_required}
+                onChange={handleTextFieldChangeState}
                 inputProps={{
                   ...params.inputProps,
-                  autoComplete: 'new-password',
+                  autoComplete: 'new-password', // disable autocomplete and autofill
                 }}
               />
             )}
           />
-        );
-
-      case 'STATE':
-        return (
-          <>
-            {
-              <Autocomplete
-                id="state-select-demo"
-                options={optionState}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                onChange={handleAutocompleteChangeState}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="State/Emirates/Province"
-                    name="address.state"
-                    required={
-                      fieldData?.is_default_field
-                        ? fieldData?.is_required
-                        : fieldData?.custom_field?.required
-                    }
-                    onChange={handleTextFieldChangeState}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            }
-          </>
-        );
-
-      case 'DISTRICT':
-        return (
-          <>
-            {
-              <Autocomplete
-                id="country-select-demo"
-                sx={{ width: '100%' }}
-                options={optionDistrict}
-                autoHighlight
-                getOptionLabel={(option) => option.label}
-                // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-                onChange={handleAutocompleteChangeDistrict}
-                renderOption={(props, option) => (
-                  <Box component="li" {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="District"
-                    required={
-                      fieldData?.is_default_field
-                        ? fieldData?.is_required
-                        : fieldData?.custom_field?.required
-                    }
-                    name="district"
-                    onChange={handleTextFieldChangeDistrict}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            }
-          </>
-        );
-
-      case 'OTHER_COUNTRY':
-        return (
-          <>
-            {otherCountry && (
-              <RHFTextField
-                name={
-                  (fieldData.is_default_field
-                    ? fieldData.default_field
-                    : fieldData.custom_field?.title) || ''
-                }
-                label={
-                  fieldData.is_default_field
-                    ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field?.title)
-                }
-                type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
-                }
-                required={
-                  fieldData.is_default_field
-                    ? fieldData.is_required
-                    : fieldData.custom_field?.required
-                }
-                fullWidth
+        </Grid>
+      )}
+      {selectedState?.value && (
+        <Grid item xs={12} sm={6} md={6}>
+          <Autocomplete
+            id="country-select-demo"
+            sx={{ width: '100%' }}
+            options={optionDistrict}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
+            onChange={handleAutocompleteChangeDistrict}
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="District"
+                required={isAddressRequired?.is_required}
+                name="district"
+                onChange={handleTextFieldChangeDistrict}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password', // disable autocomplete and autofill
+                }}
               />
             )}
-          </>
-        );
-      case 'OTHER_STATE':
-        return (
-          <>
-            {otherState && (
-              <RHFTextField
-                name={
-                  (fieldData.is_default_field
-                    ? fieldData.default_field
-                    : fieldData.custom_field?.title) || ''
-                }
-                label={
-                  fieldData.is_default_field
-                    ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field?.title)
-                }
-                type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
-                }
-                required={
-                  fieldData.is_default_field
-                    ? fieldData.is_required
-                    : fieldData.custom_field?.required
-                }
-                fullWidth
-              />
-            )}
-          </>
-        );
-
-      case 'OTHER_DISTRICT':
-        return (
-          <>
-            {otherDistrict && (
-              <RHFTextField
-                name={
-                  (fieldData.is_default_field
-                    ? fieldData.default_field
-                    : fieldData.custom_field?.title) || ''
-                }
-                label={
-                  fieldData.is_default_field
-                    ? capitalizeFirstLetter(fieldData.default_field)
-                    : capitalizeFirstLetter(fieldData.custom_field?.title)
-                }
-                type={
-                  fieldData.is_default_field ? fieldData.field_type : fieldData.custom_field?.type
-                }
-                required={
-                  fieldData.is_default_field
-                    ? fieldData.is_required
-                    : fieldData.custom_field?.required
-                }
-                fullWidth
-              />
-            )}
-          </>
-        );
-      default:
-        return '';
-    }
-  };
+          />
+        </Grid>
+      )}
+      {otherCountry && (
+        <Grid item xs={12} sm={6} md={6}>
+          <RHFTextField
+            name="OTHER_COUNTRY"
+            label="Other Country"
+            type="text"
+            required={isAddressRequired?.is_required}
+            fullWidth
+          />
+        </Grid>
+      )}
+      {(otherCountry || otherState) && (
+        <Grid item xs={12} sm={6} md={6}>
+          <RHFTextField
+            name="OTHER_STATE"
+            label="Other State"
+            type="text"
+            required={isAddressRequired?.is_required}
+            fullWidth
+          />
+        </Grid>
+      )}
+      {(otherCountry || otherState || otherDistrict) && (
+        <Grid item xs={12} sm={6} md={6}>
+          <RHFTextField
+            name="OTHER_DISTRICT"
+            label="Other District"
+            type="text"
+            required={isAddressRequired?.is_required}
+            fullWidth
+          />
+        </Grid>
+      )}
+    </>
+  );
 
   return (
     <>
@@ -707,19 +629,26 @@ export default function OtherProductForm({
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
           <Grid container spacing={2.5}>
             {formData?.map((field) => (
-              <Grid item xs={12} sm={6} key={field.name}>
-                {field.is_default_field ? (
-                  handleFields(field)
-                ) : (
-                  <RHFTextField
-                    name={field.custom_field?.title || ''}
-                    label={capitalizeFirstLetter(field.custom_field?.title)}
-                    type={field.custom_field?.type}
-                    required={field.custom_field?.required}
-                    fullWidth
-                  />
+              <>
+                {field?.default_field !== 'ADDRESS_FIELDS' && (
+                  <Grid item xs={12} sm={6} key={field.name}>
+                    {field?.is_default_field ? (
+                      handleFields(field)
+                    ) : (
+                      <RHFTextField
+                        name={field.custom_field?.title || ''}
+                        label={capitalizeFirstLetter(field.custom_field?.title)}
+                        type={field.custom_field?.type}
+                        required={field.custom_field?.required}
+                        fullWidth
+                      />
+                    )}
+                  </Grid>
                 )}
-              </Grid>
+              </>
+            ))}
+            {formData?.map((field) => (
+              <>{field?.default_field === 'ADDRESS_FIELDS' && addressFields}</>
             ))}
           </Grid>
           <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ marginTop: 2 }}>

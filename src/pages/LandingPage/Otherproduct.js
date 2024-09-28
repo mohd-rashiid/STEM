@@ -136,7 +136,9 @@ export default function OtherProduct() {
           <Typography textAlign="center" variant="h3" color="white">
             {productData?.title}
           </Typography>
-          <Box color="white">{description ? parse(String(description)) : ''}</Box>
+          <Box color="white" width="100%">
+            {description ? parse(String(description)) : ''}
+          </Box>
         </Stack>
 
         <Stack mb={6}>

@@ -71,18 +71,6 @@ export default function RegistrationView() {
         return singleVeiwData?.email;
       case 'GRADE':
         return singleVeiwData?.grade;
-      case 'COUNTRY':
-        return singleVeiwData?.country?.name;
-      case 'STATE':
-        return singleVeiwData?.state?.name;
-      case 'DISTRICT':
-        return singleVeiwData?.district?.name;
-      case 'OTHER_COUNTRY':
-        return singleVeiwData?.other_country;
-      case 'OTHER_STATE':
-        return singleVeiwData?.other_state;
-      case 'OTHER_DISTRICT':
-        return singleVeiwData?.other_district;
 
       default:
         return '';
@@ -99,6 +87,33 @@ export default function RegistrationView() {
         return type?.replace('_', ' ');
     }
   };
+
+  const addressData = [
+    {
+      title: 'Country',
+      value: singleVeiwData?.country?.name || '------',
+    },
+    {
+      title: 'State',
+      value: singleVeiwData?.state?.name || '------',
+    },
+    {
+      title: 'District',
+      value: singleVeiwData?.district?.name || '------',
+    },
+  ];
+
+  if (!singleVeiwData?.country?._id) {
+    addressData?.push({ title: 'Other Country', value: singleVeiwData?.other_country });
+  }
+
+  if (!singleVeiwData?.state?._id) {
+    addressData?.push({ title: 'Other State', value: singleVeiwData?.other_state });
+  }
+
+  if (!singleVeiwData?.district?._id) {
+    addressData?.push({ title: 'Other District', value: singleVeiwData?.other_district });
+  }
 
   return (
     <>
@@ -126,21 +141,47 @@ export default function RegistrationView() {
             <Grid item xs={12} md={6}>
               <Card sx={{ padding: 4 }}>
                 {other_product?.form_data_fields?.map((item, key) => (
-                  <Stack direction="row" alignItems="center" key={key} mb={2}>
-                    <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
-                      {(item?.default_field && capitalizeFirstLetter(item?.default_field)) ||
-                        handleCustomField(item?.custom_field)?.title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      color="black"
-                      sx={{ flexGrow: 1, textAlign: 'right' }}
-                    >
-                      {handleFieldValue(item?.default_field) ||
-                        handleCustomField(item?.custom_field)?.value ||
-                        '-----'}
-                    </Typography>
-                  </Stack>
+                  <>
+                    {item?.default_field !== 'ADDRESS_FIELDS' && (
+                      <Stack direction="row" alignItems="center" key={key} mb={2}>
+                        <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
+                          {(item?.default_field && capitalizeFirstLetter(item?.default_field)) ||
+                            handleCustomField(item?.custom_field)?.title}
+                        </Typography>
+                        <Typography
+                          variant="body2"
+                          color="black"
+                          sx={{ flexGrow: 1, textAlign: 'right' }}
+                        >
+                          {handleFieldValue(item?.default_field) ||
+                            handleCustomField(item?.custom_field)?.value ||
+                            '-----'}
+                        </Typography>
+                      </Stack>
+                    )}
+                  </>
+                ))}
+                {other_product?.form_data_fields?.map((item) => (
+                  <>
+                    {item?.default_field === 'ADDRESS_FIELDS' && (
+                      <>
+                        {addressData?.map((data, k) => (
+                          <Stack direction="row" alignItems="center" key={k} mb={2}>
+                            <Typography variant="body2" color="grey" sx={{ flexBasis: '30%' }}>
+                              {data?.title}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              color="black"
+                              sx={{ flexGrow: 1, textAlign: 'right' }}
+                            >
+                              {data?.value}
+                            </Typography>
+                          </Stack>
+                        ))}
+                      </>
+                    )}
+                  </>
                 ))}
               </Card>
             </Grid>
