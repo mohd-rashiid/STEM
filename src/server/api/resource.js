@@ -43,7 +43,7 @@ export const getAllResources = createAsyncThunk(
       const response = await get(
         `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&category=${category || ''}&lab_model=${labModel || ''}&course=${course || ''}&exam=${
+        }&category=${category || ''}&lab_models=${labModel || ''}&course=${course || ''}&exam=${
           exam || ''
         }&media_type=${fileType || ''}`
       );
