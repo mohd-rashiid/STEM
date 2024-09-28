@@ -9,7 +9,7 @@ export const registerPartner = createAsyncThunk(
   'partner/register',
   async ({ state, reset, enqueueSnackbar, openDialog }) => {
     try {
-      const URL = `/partner/register`;
+      const URL = '/partner/register';
       const response = await post(URL, state);
       if (response) {
         enqueueSnackbar('Partner Registration Form Submitted Successfully!');
@@ -20,6 +20,27 @@ export const registerPartner = createAsyncThunk(
       return enqueueSnackbar('something went wrong', { variant: 'error' });
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const emailVerifyPartner = createAsyncThunk(
+  'partner/register',
+  async ({ state, dispatch, handleOtpCode }) => {
+    try {
+      const URL = `/partner/v2/register`;
+      const response = await post(URL, state);
+      if (response?.user) {
+        if (handleOtpCode) {
+          handleOtpCode();
+        }
+        dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
   }

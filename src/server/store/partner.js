@@ -28,6 +28,7 @@ export const partnerSlice = createSlice({
     partnerSchool: {},
     subPartnerSchool: {},
     partnerSchoolDetails: {},
+    userData: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -68,8 +69,8 @@ export const partnerSlice = createSlice({
     },
     [registerPartner.fulfilled]: (state, action) => {
       state.loading = false;
+      state.userData = action.payload;
       state.error = {};
-      state.partnerDetails = action.payload;
     },
     [registerPartner.rejected]: (state, action) => {
       state.loading = false;

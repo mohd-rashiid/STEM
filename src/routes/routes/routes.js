@@ -7,7 +7,7 @@ import MainLayout from 'src/layouts/main';
 import SettingsPage from 'src/pages/Admin/settings';
 import PublicGuard from 'src/auth/guard/public-guard';
 import AcademyExams from 'src/pages/LMS/AcademyExams';
-import PartnerBg from 'src/assets/other/partnerBg.jpeg';
+import PartnerBg from 'src/assets/other/partnerBg.png';
 import LabView from 'src/pages/School/LabModel/labView';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
 import SchoolProfile from 'src/pages/School/SchoolProfile';

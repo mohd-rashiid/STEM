@@ -292,3 +292,18 @@ export const studentRegisterApi = createAsyncThunk(
     }
   }
 );
+
+export const otpVerification = createAsyncThunk('otp/verify', async ({ state, dispatch }) => {
+  try {
+    const response = await post('/verify_otp', state);
+    dispatch(activeSnack({ type: 'success', message: response?.message }));
+    if (response) {
+      useSetToken(response?.token);
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
