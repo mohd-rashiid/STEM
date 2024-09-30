@@ -32,6 +32,7 @@ import { createResource, updateResourceDetails } from 'src/server/api/resource';
 import FormProvider from 'src/components/hook-form/form-provider';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 import { RHFSelect, RHFTextField, OspSelectAutocomplete } from 'src/components/hook-form';
+// import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
 
 ResourceCrud.propTypes = {
   open: PropTypes.bool,
@@ -394,14 +395,17 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
             title="Upload File"
-            // isMultiple
             imageSize={4}
             isResource
-            // isNoPreview
-            // isLogo={true}
-            // onChangeUpdate={updateProductWhenImageChange}
-            // isUpdate={isUpdateData}
           />
+          {/* <ResourceFileUpload
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
+          /> */}
         </Stack>
       )}
       {/* <Stack flexDirection="row">
