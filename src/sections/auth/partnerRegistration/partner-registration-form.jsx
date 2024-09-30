@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+// eslint-disable-next-line import/no-extraneous-dependencies
 import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Box from '@mui/material/Box';

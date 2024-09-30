@@ -77,7 +77,13 @@ const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'))
 const PartnerRegistrationView = lazy(
   () => import('src/sections/auth/partnerRegistration/partner-registration-view')
 );
-const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
+
+const SchoolRegistrationView = lazy(
+  () => import('src/sections/auth/schoolRegistration/school-registration-view')
+);
+
+
+// const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
@@ -344,7 +350,7 @@ const publicRoutes = [
         Artificial Intelligence era! Register Now"
         route={paths.public.school_login}
       >
-        <SchoolRegistration />
+        <SchoolRegistrationView />
       </RegisterLayout>
     ),
   },

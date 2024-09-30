@@ -1,41 +1,54 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useLocation } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import { IconButton } from 'yet-another-react-lightbox';
+// eslint-disable-next-line import/no-extraneous-dependencies
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
-import CardHeader from '@mui/material/CardHeader';
+// import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { Box, Checkbox, TextField, Autocomplete } from '@mui/material';
+// import FormControlLabel from '@mui/material/FormControlLabel';
+// import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { Box, Button, TextField, Autocomplete, InputAdornment } from '@mui/material';
 
-import { useResponsive } from 'src/hooks/use-responsive';
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 import { registerSchool, CheckPartnerCode } from 'src/server/api/school';
 
+import Iconify from 'src/components/iconify';
 import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
-export default function SchoolRegistrationForm({ openDialog }) {
+export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
   const dispatch = useDispatch();
-  const mdUp = useResponsive('up', 'md');
+  // const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
   const location = useLocation();
+  const { isMobile } = useDevice();
+
+  const password = useBoolean();
+
+
   const partnerCode = location?.search?.split('?ref_id=')[1];
   // console.log(location);
   // console.log(partnerCode);
-  const { loading, countryList, districtList, stateList, partnerCodesCheck } = useSelector(
+  const { loading, countryList, districtList, stateList } = useSelector(
     (state) => ({
       loading: state.school.loading,
       countryList: state.country.country,
@@ -47,20 +60,39 @@ export default function SchoolRegistrationForm({ openDialog }) {
   );
   // console.log(partnerCodesCheck);
 
+  const [selectedCode, setSelectedCode] = useState('91');
+
+
   const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
   // country
-  const [selectedCountry, setSelectedCountry] = useState('');
+  // country
+  const [selectedCountry, setSelectedCountry] = useState({
+    label: '',
+    value: '',
+  });
   const [searchValue, setSearchValue] = useState('');
   // state
-  const [selectedState, setSelectedState] = useState('');
+  const [selectedState, setSelectedState] = useState({
+    label: '',
+    value: '',
+  });
   const [searchValueState, setSearchValueSate] = useState('');
 
   // district
-  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [selectedDistrict, setSelectedDistrict] = useState({
+    label: '',
+    value: '',
+  });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
-  const [terms, setTerms] = useState(false);
+
+  const [activeTab, setActiveTab] = useState(1);
+
+  // const [terms, setTerms] = useState(false);
 
   const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
+
+
+
 
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
@@ -85,9 +117,9 @@ export default function SchoolRegistrationForm({ openDialog }) {
       partner_code: '',
       phone: '',
       email: '',
+      password:'',
       address: {
         address_line1: '',
-        address_line2: '',
         pincode: '',
         state: '',
         district: '',
@@ -104,11 +136,39 @@ export default function SchoolRegistrationForm({ openDialog }) {
 
   const {
     reset,
+    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
 
+  const otherCountry = watch('other_country');
+  const otherState = watch('address.other_state');
+  const otherDistrict = watch('address.other_district');
+
+
   const onSubmit = handleSubmit(async (data) => {
+    const registerData = {
+      ...data,
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      country_code: selectedCode,
+      country: selectedCountry?.value || null,
+      address: {
+        ...data?.address,
+        state: selectedState?.value || null,
+        district: selectedDistrict?.value || null,
+      },
+    };
+
+
+    if (isNewUser) {
+      ['confirmNewPassword']?.forEach((key) => {
+        delete registerData[key];
+      });
+    } else {
+      ['password', 'confirmNewPassword']?.forEach((key) => {
+        delete registerData[key];
+      });
+    }
     const credentials = {
       state: {
         ...data,
@@ -149,6 +209,7 @@ export default function SchoolRegistrationForm({ openDialog }) {
   console.log('Selected Lab Model:', selectedCountry);
   console.log('search Lab Model:', searchValue);
   const optionCountry = [
+    { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -162,12 +223,14 @@ export default function SchoolRegistrationForm({ openDialog }) {
       dispatch,
       limit: 10,
     };
-    console.log('Credentials:', credentials);
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
 
   const handleAutocompleteChange = (_, newValue) => {
-    setSelectedCountry(newValue?.value || '');
+    setSelectedCountry({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
   };
   const handleTextFieldChange = (event) => {
     setSearchValue(event.target.value);
@@ -180,18 +243,22 @@ export default function SchoolRegistrationForm({ openDialog }) {
       search: searchValueState,
       limit: 10,
       dispatch,
-      countryId: selectedCountry,
+      countryId: selectedCountry?.value,
     };
-    console.log('Credentials:', credentials);
     dispatch(getAllState(credentials));
-  }, [dispatch, searchValueState, selectedCountry]);
+  }, [dispatch, searchValueState, selectedCountry?.value]);
+
   const handleAutocompleteChangeState = (_, newValue) => {
-    setSelectedState(newValue?.value || '');
+    setSelectedState({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
   };
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
+    { label: 'Other', value: '' },
     ...((searchValueState && stateList?.states) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -204,75 +271,70 @@ export default function SchoolRegistrationForm({ openDialog }) {
       search: searchValueDistrict,
       limit: 10,
       dispatch,
-      stateId: selectedState,
+      stateId: selectedState?.value,
     };
-    console.log('Credentials:', credentials);
     dispatch(getAllDistrict(credentials));
-  }, [dispatch, searchValueDistrict, selectedState]);
+  }, [dispatch, searchValueDistrict, selectedState?.value]);
+
   const handleAutocompleteChangeDistrict = (_, newValue) => {
-    setSelectedDistrict(newValue?.value || '');
+    setSelectedDistrict({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
   };
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
+
   const optionDistrict = [
+    { label: 'Other', value: '' },
     ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
   ];
 
-  const renderSchoolDetails = (
-    <Card sx={{ mb: 5 }}>
-      {!mdUp && <CardHeader title="Details" />}
-
+  const renderProfile = (
+    <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
         <Stack>
-          <Typography variant="subtitle2" fontWeight="600">
-            School Details
+          <Typography variant="subtitle1" fontWeight={900}>
+            Add your details
           </Typography>
         </Stack>
-        <Stack spacing={1.5}>
-          <RHFTextField required name="name" placeholder="School Name" label="School Name" />
-        </Stack>
-        <Stack>
+        <Grid container spacing={2}>
+        <Grid item xs={12} md={8}>
+          <RHFTextField
+            required
+            name="name"
+            placeholder="School Name"
+            label="School Name"
+          />
+        </Grid>
+        <Grid item xs={12} md={4}>
           <RHFTextField
             name="partner_code"
             placeholder="Partner Code"
             label="Partner Code"
             onChange={handlePartnerCodeChange}
             value={partnerCodeCheck}
-            // onChange={(e) => {
-            //   setPartnerCode(e.target.value);
-            //   dispatch(checkProductName(e.target.value));
-            // }}
           />
-          {partnerCodeCheck && (
-            <>
-              {partnerCodesCheck?.is_verify === false && (
-                <Typography sx={{ color: 'error.main', fontSize: '10px', fontWeight: '600' }}>
-                  Not Valid{' '}
-                </Typography>
-              )}
-              {partnerCodesCheck?.is_verify === true && (
-                <Typography
-                  sx={{
-                    color: 'success.main',
-                    fontSize: '10px',
-                    fontWeight: '600',
-                    display: 'flex',
-                    alignItems: 'center',
-                  }}
-                >
-                  Verified <CheckCircleIcon sx={{ fontSize: '14px', marginLeft: '4px' }} />
-                </Typography>
-              )}
-            </>
-          )}
-        </Stack>
+        </Grid>
+      </Grid>
+        {/* <Stack spacing={1}>
+          <Typography variant="subtitle2">Partner Type</Typography>
+          <RHFRadioGroup
+            row
+            spacing={4}
+            id="partner-type-id"
+            name="type"
+            options={PARTNER_TYPE_OPTIONS}
+          />
+        </Stack> */}
+
         <Stack>
           <Typography variant="subtitle2" fontWeight="600">
-            School Address
+            Address
           </Typography>
         </Stack>
         <Stack spacing={1.5}>
@@ -280,34 +342,27 @@ export default function SchoolRegistrationForm({ openDialog }) {
             name="address.address_line1"
             placeholder="Address Line 1"
             type="textarea"
-            label="Address Line 1"
+            label="Address"
+            multiline
+            rows={4}
             required
           />
         </Stack>
-        <Stack spacing={1.5}>
-          <RHFTextField
-            name="address.address_line2"
-            type="textarea"
-            placeholder="Address Line 2"
-            label="Address Line 2"
-          />
-        </Stack>
-
         <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
           <RHFTextField
+            label="Pincode"
             required
             name="address.pincode"
             type="number"
             placeholder="Pincode"
-            label="Pincode"
           />
           <Autocomplete
             id="country-select-demo"
             sx={{ width: '100%' }}
             options={optionCountry}
             autoHighlight
+            value={selectedCountry}
             getOptionLabel={(option) => option.label}
-            // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
             onChange={handleAutocompleteChange}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
@@ -318,7 +373,9 @@ export default function SchoolRegistrationForm({ openDialog }) {
               <TextField
                 {...params}
                 label="Country"
-                required
+                required={!otherCountry}
+                name="country"
+                value={selectedCountry}
                 onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
@@ -328,171 +385,250 @@ export default function SchoolRegistrationForm({ openDialog }) {
             )}
           />
         </Stack>
-
-        <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-          {selectedCountry && (
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '100%' }}
-              options={optionState}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeState}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="State/Emirates/Province"
-                  required
-                  onChange={handleTextFieldChangeState}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-          )}
-          {!UAE_COUNTRY_ID && selectedState && (
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '100%' }}
-              options={optionDistrict}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              // onChange={(_, newValue) => setSelectedCountry(newValue?.value || '')}
-              onChange={handleAutocompleteChangeDistrict}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="District"
-                  required={!UAE_COUNTRY_ID}
-                  onChange={handleTextFieldChangeDistrict}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
-                  }}
-                />
-              )}
-            />
-          )}
-        </Stack>
-        <Stack>
-          <Typography variant="subtitle2" fontWeight="600">
-            School Admin
-          </Typography>
-        </Stack>
-        <Stack spacing={1.5}>
-          {/* <RHFTextField name="phone" type="number" placeholder="Phone" /> */}
-          <RHFTextField
-            required
-            name="phone"
-            type="number"
-            placeholder="Phone"
-            label="Phone"
-            // onInput={(e) => {
-            //   // Remove non-numeric characters
-            //   const input = e.target.value.replace(/\D/g, '');
-
-            //   // Limit to 10 digits
-            //   const limitedInput = input.slice(0, 10);
-
-            //   // Update the input field value
-            //   e.target.value = limitedInput;
-            // }}
-          />
-        </Stack>
-        <Stack spacing={1.5}>
-          <RHFTextField required name="email" type="email" placeholder="Email" label="Email" />
-        </Stack>
-        {/* <Grid
-          xs={12}
-          md={8}
-          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <FormControlLabel
-            control={<Checkbox defaultChecked />}
-            label="Agree to terms and conditions"
-            sx={{ flexGrow: 1, pl: 3 }}
-          />
-
-          <LoadingButton
-            type="submit"
-            variant="contained"
-            size="large"
-            loading={isSubmitting || loading}
-            sx={{ ml: 2, px: 5, backgroundColor: '#F49935' }}
-          // color="success"
-          >
-            Submit Form
-          </LoadingButton>
-        </Grid> */}
-        {mdUp && <Grid md={4} />}
-        <Grid
-          xs={12}
-          md={8}
-          sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          <Stack flexDirection="column" alignItems="center">
-            <FormControlLabel
-              control={
-                <Checkbox
-                  defaultChecked
-                  checked={terms}
-                  onChange={(e) => setTerms(e.target.checked)}
-                />
-              }
-              label="Agree to terms and conditions"
-              sx={{ flexGrow: 1, pl: 3 }}
-            />
-            <Typography variant="caption" display="flex" alignItems="center" sx={{ ml: -2 }}>
-              <Typography color="red" pr={0.5}>
-                *
-              </Typography>
-              Required field
-            </Typography>
+        {selectedCountry?.value && (
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            {selectedCountry?.value && (
+              <Autocomplete
+                id="state-select-demo"
+                sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+                options={optionState}
+                autoHighlight
+                value={selectedState}
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeState}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="State/Emirates/Province"
+                    required={!otherState}
+                    name="address.state"
+                    onChange={handleTextFieldChangeState}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
+            )}
+            {!UAE_COUNTRY_ID && selectedState?.value && (
+              <Autocomplete
+                id="district-select-demo"
+                sx={{ width: '50%' }}
+                options={optionDistrict}
+                autoHighlight
+                value={selectedDistrict}
+                getOptionLabel={(option) => option.label}
+                onChange={handleAutocompleteChangeDistrict}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="District"
+                    required={!UAE_COUNTRY_ID && !otherDistrict}
+                    name="address.district"
+                    onChange={handleTextFieldChangeDistrict}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password', // disable autocomplete and autofill
+                    }}
+                  />
+                )}
+              />
+            )}
+            {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
+              <RHFTextField
+                label="Other State"
+                required={!selectedState?.value}
+                name="address.other_state"
+                type="text"
+                placeholder="Other State"
+                sx={{ width: '50%' }}
+              />
+            )}
           </Stack>
-          <Grid>
-            <LoadingButton
-              type="submit"
-              variant="contained"
-              size="large"
-              loading={isSubmitting || loading}
-              sx={{
-                ml: mdUp ? 2 : 2,
-                px: mdUp ? 5 : 3,
-                mr: mdUp ? 2 : 5,
-                backgroundColor: '#F49935',
-                fontSize: mdUp ? '16px' : '12px',
-                color: 'white',
-              }}
-              disabled={!terms}
-            >
-              Register
-            </LoadingButton>
-          </Grid>
-        </Grid>
+        )}
+        {selectedCountry?.label === 'Other' && (
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            {selectedCountry?.label === 'Other' && (
+              <RHFTextField
+                label="Other Country"
+                required={!selectedCountry?.value}
+                name="other_country"
+                type="text"
+                placeholder="Other Country"
+              />
+            )}
+            {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
+              <RHFTextField
+                label="Other State"
+                required={!selectedState?.value}
+                name="address.other_state"
+                type="text"
+                placeholder="Other State"
+              />
+            )}
+          </Stack>
+        )}
+        {!UAE_COUNTRY_ID &&
+          (selectedCountry?.label === 'Other' ||
+            selectedState?.label === 'Other' ||
+            selectedDistrict?.label === 'Other') && (
+            <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+              <RHFTextField
+                label="Other District"
+                required={!selectedDistrict?.value}
+                name="address.other_district"
+                type="text"
+                placeholder="Other District"
+              />
+            </Stack>
+          )}
+        <Typography variant="caption" display="flex" alignItems="center">
+            <Typography color="red" pr={0.5}>
+              *
+            </Typography>
+            Indicate Required fields
+          </Typography>
+
+        <Button
+          type="button"
+          variant="contained"
+          size="large"
+          fullWidth
+          sx={{
+            backgroundColor: '#ED672B',
+            color: 'white',
+            '&:hover': { backgroundColor: '#ED672B', color: 'white' },
+          }}
+          onClick={() => setActiveTab(2)}
+        >
+          Continue
+        </Button>
       </Stack>
     </Card>
   );
 
+  const renderSecurity = (
+    <Card sx={{ mb: 5, minWidth: 450 }}>
+      <Stack spacing={3} sx={{ p: 3 }}>
+        <Stack>
+          <Typography variant="subtitle1" fontWeight={900}>
+            Finish your registration
+          </Typography>
+        </Stack>
+        <RHFTextField label="Email" name="email" type="text" placeholder="Email" disabled />
+        <RHFPhoneInput
+          name="phone"
+          label="Phone Number"
+          placeholder="Enter Phone Number"
+          required
+          setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+        />
+        {isNewUser && (
+          <>
+            <RHFTextField
+              name="password"
+              label="Password"
+              required={isNewUser}
+              type={password.value ? 'text' : 'password'}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={password.onToggle} edge="end">
+                      <Iconify icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
+              // helperText={
+              //   <Stack component="span" direction="row" alignItems="center">
+              //     <Iconify icon="eva:info-fill" width={16} sx={{ mr: 0.5 }} /> Password must be minimum
+              //     6+
+              //   </Stack>
+              // }
+            />
+            <RHFTextField
+              name="confirmNewPassword"
+              type={password.value ? 'text' : 'password'}
+              label="Confirm Password"
+              required={isNewUser}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton onClick={password.onToggle} edge="end">
+                      <Iconify icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </>
+        )}
+        <Stack>
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            size="large"
+            fullWidth
+            loading={isSubmitting || loading}
+            sx={{
+              backgroundColor: '#ED672B',
+              color: 'white',
+              '&:hover': { backgroundColor: '#ED672B', color: 'white' },
+            }}
+          >
+            Complete Registration
+          </LoadingButton>
+          <Button onClick={() => setActiveTab(1)}>Back</Button>
+          <Typography
+            justifyContent="center"
+            variant="caption"
+            display="flex"
+            gap={0.5}
+            color="text.disabled"
+            pt={1}
+          >
+            By registering, I agree to{' '}
+            <Link to="/terms&condition">
+              <Typography variant="caption" color="black" sx={{ textDecoration: 'underline' }}>
+                Terms of service
+              </Typography>
+            </Link>
+            and{' '}
+            <Link to="/privacy&policy">
+              <Typography variant="caption" color="black" sx={{ textDecoration: 'underline' }}>
+                Privacy policy
+              </Typography>
+            </Link>
+          </Typography>
+        </Stack>
+      </Stack>
+    </Card>
+  );
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
-      {renderSchoolDetails}
-    </FormProvider>
+      {activeTab === 1 ? renderProfile : renderSecurity}
+      </FormProvider>
   );
 }
 
 SchoolRegistrationForm.propTypes = {
   openDialog: PropTypes.func,
+  isNewUser: PropTypes.any
 };

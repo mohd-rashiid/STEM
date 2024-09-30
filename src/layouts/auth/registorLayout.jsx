@@ -95,7 +95,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
         mr={isMobile ? 0 : 4}
         mt={4}
       >
-        {otpData?.token ? children : <EmailOtpForm name={name} />}
+        {!otpData?.token ? children : <EmailOtpForm name={name} />}
       </Stack>
     </>
   );
