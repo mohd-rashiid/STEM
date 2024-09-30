@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
 import PropTypes from 'prop-types';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import { CircularProgress } from '@mui/material';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -17,11 +18,14 @@ import { emailVerifyPartner } from 'src/server/api/partner';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
+import { useDevice } from '../landingPage/hooks/useResponsive';
+
 // ----------------------------------------------------------------------
 
-export default function EmailOtpForm({ email, setEmail }) {
+export default function EmailOtpForm({ name }) {
   const dispatch = useDispatch();
   const mdUp = useResponsive('up', 'md');
+  const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
   const { loading, userData, otpLoading } = useSelector((state) => ({
@@ -29,6 +33,8 @@ export default function EmailOtpForm({ email, setEmail }) {
     userData: state.partner.userData,
     otpLoading: state.auth.loading,
   }));
+
+  const [email, setEmail] = useState('');
 
   const defaultValues = useMemo(
     () => ({
@@ -51,7 +57,7 @@ export default function EmailOtpForm({ email, setEmail }) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    setEmail(data?.email)
+    setEmail(data?.email);
     const credentials = {
       state: data,
       handleOtpCode,
@@ -64,10 +70,11 @@ export default function EmailOtpForm({ email, setEmail }) {
       },
       handleOtpCode,
       dispatch,
+      email,
     };
     if (isOtp?.value && userData?.user) {
       dispatch(otpVerification(otpCredentials));
-    } else {
+    } else if (name === 'Partner') {
       dispatch(emailVerifyPartner(credentials));
     }
   });
@@ -81,7 +88,7 @@ export default function EmailOtpForm({ email, setEmail }) {
   };
 
   const renderProfile = (
-    <Card sx={{ mb: 5, width: 450 }}>
+    <Card sx={{ mb: 5, width: isMobile ? 400 : 450 }}>
       {!mdUp && <CardHeader title="Details" />}
 
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -129,15 +136,19 @@ export default function EmailOtpForm({ email, setEmail }) {
             <RHFCode length={4} name="otp" />
             <Typography variant="caption" color="text.disabled" display="flex" gap={0.5}>
               {`Didn't get your code? Resend`}
-              <Typography
-                variant="caption"
-                color="#CF4C12"
-                fontWeight={800}
-                sx={{ cursor: 'pointer' }}
-                onClick={handleResendOtp}
-              >
-                Resend
-              </Typography>{' '}
+              {isOtp?.value && loading ? (
+                <CircularProgress color="primary" size={15} />
+              ) : (
+                <Typography
+                  variant="caption"
+                  color="#CF4C12"
+                  fontWeight={800}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={handleResendOtp}
+                >
+                  Resend
+                </Typography>
+              )}
             </Typography>
           </Stack>
         )}
@@ -146,11 +157,12 @@ export default function EmailOtpForm({ email, setEmail }) {
           variant="contained"
           size="large"
           fullWidth
-          loading={isSubmitting || loading || otpLoading}
+          loading={isSubmitting || isOtp?.value ? otpLoading : loading}
           sx={{
             backgroundColor: '#ED672B',
             fontSize: mdUp ? '16px' : '12px',
             color: 'white',
+            '&:hover': { backgroundColor: '#ED672B', color: 'white' },
           }}
         >
           {isOtp?.value ? 'Verify email' : 'Send Otp'}
@@ -167,6 +179,5 @@ export default function EmailOtpForm({ email, setEmail }) {
 }
 
 EmailOtpForm.propTypes = {
-  email: PropTypes.any,
-  setEmail: PropTypes.any
+  name: PropTypes.any,
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Box, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 
 import PartnerRegistrationView from '../../../sections/auth/partnerRegistration/partner-registration-view';
 

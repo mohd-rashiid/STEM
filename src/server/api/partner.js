@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { del, get, put, post } from './http';
@@ -20,6 +22,30 @@ export const registerPartner = createAsyncThunk(
       return enqueueSnackbar('something went wrong', { variant: 'error' });
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const registerPartnerV2 = createAsyncThunk(
+  'partner/register/v2',
+  async ({ state, reset, dispatch, router }) => {
+    try {
+      const URL = '/partner/v2/profile/new';
+      const response = await post(URL, state);
+      if (response) {
+        if (reset) {
+          reset();
+        }
+        if (router) {
+          router.push(paths.public.partner_login);
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
   }

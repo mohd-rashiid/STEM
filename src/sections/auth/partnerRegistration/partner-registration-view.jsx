@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -21,6 +22,13 @@ export default function PartnerRegistrationView({ id }) {
 
   const openDialogFun = () => openDialogBool.onTrue();
 
+  const { otpData } = useSelector((state) => ({
+    otpData: state.auth.otpData,
+  }));
+
+  const email = otpData?.email;
+  const isNewUser = otpData?.response?.is_new_user;
+
   const closeDialogFun = () => {
     openDialogBool.onFalse();
     router.push(paths.public.admin_login);
@@ -29,7 +37,12 @@ export default function PartnerRegistrationView({ id }) {
   return (
     <>
       <PartnerRegistrationSuccessDialog open={openDialogBool.value} onClose={closeDialogFun} />
-      <PartnerRegistrationForm currentJob={currentJob} openDialog={openDialogFun} />
+      <PartnerRegistrationForm
+        currentJob={currentJob}
+        openDialog={openDialogFun}
+        email={email}
+        isNewUser={isNewUser}
+      />
     </>
   );
 }

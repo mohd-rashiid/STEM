@@ -74,8 +74,8 @@ const PartneredSchools = lazy(
 
 const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
-const PartnerRegistration = lazy(
-  () => import('src/pages/Partner/partner-list/PartnerRegistration')
+const PartnerRegistrationView = lazy(
+  () => import('src/sections/auth/partnerRegistration/partner-registration-view')
 );
 const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
@@ -327,7 +327,8 @@ const publicRoutes = [
         text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
         route={paths.public.partner_login}
       >
-        <PartnerRegistration />
+        {/* <PartnerRegistration /> */}
+        <PartnerRegistrationView />
       </RegisterLayout>
     ),
   },
