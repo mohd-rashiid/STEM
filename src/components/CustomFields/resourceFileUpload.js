@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
@@ -19,15 +20,17 @@ import {
   CircularProgress,
 } from '@mui/material';
 
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
 import { fData } from 'src/utils/format-number';
 
 import download from 'src/assets/other/download.png';
 
 import Iconify from '../iconify';
-import { post } from '../../server/api/http';
 import { RHFUploadAvatar } from '../hook-form';
 import ImageDeleteError from './ImageDeleteError';
 import { activeSnack } from '../../server/store/common';
+import { post, frontEndUrl, TOKEN_PREFIX } from '../../server/api/http';
 
 export const ResourceFileUpload = ({
   title,
@@ -46,9 +49,10 @@ export const ResourceFileUpload = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/resources/admin/upload`;
+  const uploadBaseUrl = `${frontEndUrl}/resources/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = isResource ? 500 : 2;
+  const { token } = useGetToken(TOKEN_PREFIX);
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
   const [deleteLoad, setDeleteLoad] = useState({
@@ -56,6 +60,7 @@ export const ResourceFileUpload = ({
     id: '',
   });
   const [uploadLoad, setUploadLoad] = useState(false);
+  const [imageUploading, setImageUploading] = useState({ num: 0 });
 
   const [deleteErrorPopup, setDeleteErrorPopup] = useState({
     status: false,
@@ -85,56 +90,102 @@ export const ResourceFileUpload = ({
   }
 
   // Function to handle file selection
-  const handleFileSelect = (acceptedFiles) => {
-    setUploadLoad(true);
+  // const handleFileSelect = (acceptedFiles) => {
+  //   setUploadLoad(true);
 
-    const files = acceptedFiles;
+  //   const files = acceptedFiles;
+
+  //   const { size, sizeInKb } = bytesToSize(files[0]?.size);
+
+  //   if (sizeInKb >= imageSize * 1024) {
+  //     setFileSizeIssue(`${size} file size is too large - Max Limit ${imageSize}MB`);
+  //   } else {
+  //     setFileSizeIssue('');
+  //     uploadingImage(files);
+  //   }
+
+  //   setUploadLoad(false);
+  // };
+
+  const onChangeImageHandler = (files) => {
+    setUploadLoad(true);
+    setImageUploading({ ...imageUploading, num: 10 });
+
+    if (!files || files.length === 0) {
+      setUploadLoad(false);
+      setImageUploading({ ...imageUploading, num: 0 });
+      return;
+    }
 
     const { size, sizeInKb } = bytesToSize(files[0]?.size);
 
     if (sizeInKb >= imageSize * 1024) {
       setFileSizeIssue(`${size} file size is too large - Max Limit ${imageSize}MB`);
+      setUploadLoad(false);
+      setImageUploading({ ...imageUploading, num: 0 });
     } else {
       setFileSizeIssue('');
-      uploadingImage(files);
+      Array.from(files).forEach((file) => {
+        const formData = new FormData();
+
+        formData.append('file', file);
+        // Debugging: Log the file and FormData content
+        // console.log('Appending file to FormData:', file, file1, formData);
+
+        // Assuming post is a function that makes an API request
+        axios
+          .post(uploadBaseUrl, formData, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          })
+          .then((res) => {
+            setImagesPreview((prevImages) => [...prevImages, res?.data]);
+            setUploadLoad(false);
+            setImageUploading({ ...imageUploading, num: 100 });
+            if (onChangeUpdate) {
+              onChangeUpdate(res?.public_id, 'add', res);
+            }
+          })
+          .catch((error) => {
+            setUploadLoad(false);
+            setImageUploading({ ...imageUploading, num: 0 });
+          });
+      });
     }
-
-    setUploadLoad(false);
   };
 
-  const uploadingImage = (files) => {
-    Array.from(files).forEach((file) => {
-      const formData = new FormData();
-      formData.append('file', file);
+  // const uploadingImage = (files) => {
+  //   files.forEach((file) => {
+  //     const reader = new FileReader();
+  //     reader.onload = async () => {
+  //       if (reader.readyState === 2) {
+  //         try {
+  //           setUploadLoad(true);
 
-      const reader = new FileReader();
+  //           const res = await post(uploadBaseUrl, { file: reader.result });
 
-      reader.onload = async () => {
-        try {
-          setUploadLoad(true);
+  //           if (res) {
+  //             setImagesPreview([...imagesPreview, res]);
+  //             dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
+  //             setUploadLoad(false);
+  //           }
+  //         } catch (error) {
+  //           setUploadLoad(false);
+  //           dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
+  //         }
+  //       }
+  //     };
 
-          const res = await post(uploadBaseUrl, formData);
-
-          if (res) {
-            setImagesPreview((prev) => [...prev, res]);
-            dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
-          }
-          setUploadLoad(false);
-        } catch (error) {
-          setUploadLoad(false);
-          dispatch(activeSnack({ type: 'error', message: 'Upload Failed' }));
-        }
-      };
-
-      reader.readAsDataURL(file); // This triggers the onload event
-    });
-  };
+  //     reader.readAsDataURL(file);
+  //   });
+  // };
 
   // Hook for handling file drop and selection
   const { getRootProps, getInputProps } = useDropzone({
     // accept: '.pdf', // Change the file extension based on your requirement
     multiple: false,
-    onDrop: handleFileSelect,
+    onDrop: onChangeImageHandler,
   });
 
   const handleRemove = async (id) => {
@@ -183,7 +234,7 @@ export const ResourceFileUpload = ({
   };
 
   const handleDropNewFile = (file) => {
-    handleFileSelect(file);
+    onChangeImageHandler(file);
     theme?.handleDrop(file);
   };
 
