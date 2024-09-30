@@ -396,6 +396,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             title="Upload File"
             // isMultiple
             imageSize={4}
+            isResource
             // isNoPreview
             // isLogo={true}
             // onChangeUpdate={updateProductWhenImageChange}

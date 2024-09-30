@@ -149,7 +149,7 @@ export default function PartneredSchools() {
     if (sortTab === 'direct') {
       setTableData(partnerSchool?.schools || []);
     } else {
-      setTableData(subPartnerList?.subPartnerschools || []);
+      setTableData(subPartnerList?.schools || []);
     }
   }, [partnerSchool, subPartnerList, sortTab, partnerProfile?.type]);
 

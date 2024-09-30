@@ -53,7 +53,7 @@ export default function ResourceView() {
   const [openResourceDialog, setOpenResourceDialog] = useState(false);
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
   const [resourceData, setResourceData] = useState({});
-  const [category, setCategory] = useState('school');
+  const [category, setCategory] = useState('');
   const [fileType, setSlectedFiletype] = useState('');
 
   const [searchText, setSearchText] = useState();

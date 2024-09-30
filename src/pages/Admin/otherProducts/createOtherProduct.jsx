@@ -188,7 +188,7 @@ export default function CreateOtherProduct() {
           web_section_images: updatedWebSectionImage || [],
           form_data_fields: filteredFormData,
         },
-        dispatch
+        dispatch,
       };
       dispatch(
         updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
@@ -213,7 +213,7 @@ export default function CreateOtherProduct() {
         web_section_images: webSectionImagePreview || [],
         form_data_fields: filteredFormData,
       },
-      dispatch
+      dispatch,
     };
     dispatch(
       updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
@@ -270,6 +270,7 @@ export default function CreateOtherProduct() {
                   formFieldData={formFieldData}
                   setFormFieldData={setFormFieldData}
                   updateOtherProduct={updateOtherProduct}
+                  isUpdate={otherProductDetails._id}
                 />
               )}
               {activeTab === 'banners' && (

@@ -19,15 +19,24 @@ import FormFieldCrud from './formFieldCrud';
 FormDataSection.propTypes = {
   formFieldData: PropTypes.any,
   setFormFieldData: PropTypes.any,
-  updateOtherProduct: PropTypes.any
+  updateOtherProduct: PropTypes.any,
+  isUpdate: PropTypes.any,
 };
 
-export default function FormDataSection({ formFieldData, setFormFieldData, updateOtherProduct }) {
+export default function FormDataSection({
+  formFieldData,
+  setFormFieldData,
+  updateOtherProduct,
+  isUpdate,
+}) {
   const [isFormFieldModal, setIsFormFieldModal] = useState(false);
   const [formFieldItem, setFormFieldItem] = useState({});
 
-  const capitalizeFirstLetter = (str) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  const capitalizeFirstLetter = (str) => {
+    const cleanedStr = str.replace(/[-_]/g, ' ');
 
+    return cleanedStr.charAt(0).toUpperCase() + cleanedStr.slice(1).toLowerCase();
+  };
   const editFormField = (item) => {
     setFormFieldItem(item);
     setIsFormFieldModal(true);
@@ -35,8 +44,12 @@ export default function FormDataSection({ formFieldData, setFormFieldData, updat
 
   const handleDelete = (index) => {
     const filteredFormFieldData = formFieldData?.filter((_, key) => key !== index);
+
     setFormFieldData(filteredFormFieldData);
-    updateOtherProduct(filteredFormFieldData)
+
+    if (isUpdate) {
+      updateOtherProduct(filteredFormFieldData);
+    }
   };
 
   const moveImage = (fromIndex, toIndex) => {
