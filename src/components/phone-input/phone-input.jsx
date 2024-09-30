@@ -12,15 +12,26 @@ import { CountryListPopover } from './list';
 // ----------------------------------------------------------------------
 
 export const PhoneInput = forwardRef(
-  ({ value, onChange, placeholder, country: inputCountryCode, disableSelect, setSelectedCode, ...other }, ref) => {
+  (
+    {
+      value,
+      onChange,
+      placeholder,
+      country: inputCountryCode,
+      disableSelect,
+      setSelectedCode,
+      ...other
+    },
+    ref
+  ) => {
     const defaultCountryCode = getCountryCode(value, inputCountryCode);
 
     const [selectedCountry, setSelectedCountry] = useState(defaultCountryCode);
 
     const handleCode = (code) => {
-      setSelectedCountry(code)
-      setSelectedCode(code)
-    }
+      setSelectedCountry(code);
+      setSelectedCode(code);
+    };
 
     // useEffect(() => {
     //   if (defaultCountryCode) {
@@ -40,15 +51,15 @@ export const PhoneInput = forwardRef(
           disableSelect
             ? undefined
             : {
-              startAdornment: (
-                <InputAdornment position="center" sx={{ ml: 1 }}>
-                  <CountryListPopover
-                    countryCode={selectedCountry}
-                    onClickCountry={(inputValue) => handleCode(inputValue)}
-                  />
-                </InputAdornment>
-              ),
-            }
+                startAdornment: (
+                  <InputAdornment position="center" sx={{ ml: 1 }}>
+                    <CountryListPopover
+                      countryCode={selectedCountry}
+                      onClickCountry={(inputValue) => handleCode(inputValue)}
+                    />
+                  </InputAdornment>
+                ),
+              }
         }
         {...other}
       />
@@ -62,7 +73,7 @@ PhoneInput.propTypes = {
   placeholder: PropTypes.any,
   country: PropTypes.any,
   disableSelect: PropTypes.any,
-  setSelectedCode: PropTypes.any
+  setSelectedCode: PropTypes.any,
 };
 
 // ----------------------------------------------------------------------

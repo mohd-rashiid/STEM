@@ -35,7 +35,7 @@ import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
-export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
+export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
   const dispatch = useDispatch();
   // const mdUp = useResponsive('up', 'md');
   const { enqueueSnackbar } = useSnackbar();
@@ -44,24 +44,20 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
 
   const password = useBoolean();
 
-
   const partnerCode = location?.search?.split('?ref_id=')[1];
   // console.log(location);
   // console.log(partnerCode);
-  const { loading, countryList, districtList, stateList } = useSelector(
-    (state) => ({
-      loading: state.school.loading,
-      countryList: state.country.country,
-      labModelList: state.labModel.labModel,
-      stateList: state.address.state,
-      districtList: state.address.district,
-      partnerCodesCheck: state.school.checkPartnerCodes,
-    })
-  );
+  const { loading, countryList, districtList, stateList } = useSelector((state) => ({
+    loading: state.school.loading,
+    countryList: state.country.country,
+    labModelList: state.labModel.labModel,
+    stateList: state.address.state,
+    districtList: state.address.district,
+    partnerCodesCheck: state.school.checkPartnerCodes,
+  }));
   // console.log(partnerCodesCheck);
 
   const [selectedCode, setSelectedCode] = useState('91');
-
 
   const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
   // country
@@ -91,9 +87,6 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
 
   const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
 
-
-
-
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
     phone: Yup.string().required('Phone is required'),
@@ -117,7 +110,7 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
       partner_code: '',
       phone: '',
       email: '',
-      password:'',
+      password: '',
       address: {
         address_line1: '',
         pincode: '',
@@ -145,7 +138,6 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
   const otherState = watch('address.other_state');
   const otherDistrict = watch('address.other_district');
 
-
   const onSubmit = handleSubmit(async (data) => {
     const registerData = {
       ...data,
@@ -158,7 +150,6 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
         district: selectedDistrict?.value || null,
       },
     };
-
 
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
@@ -303,24 +294,19 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
           </Typography>
         </Stack>
         <Grid container spacing={2}>
-        <Grid item xs={12} md={8}>
-          <RHFTextField
-            required
-            name="name"
-            placeholder="School Name"
-            label="School Name"
-          />
+          <Grid item xs={12} md={8}>
+            <RHFTextField required name="name" placeholder="School Name" label="School Name" />
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <RHFTextField
+              name="partner_code"
+              placeholder="Partner Code"
+              label="Partner Code"
+              onChange={handlePartnerCodeChange}
+              value={partnerCodeCheck}
+            />
+          </Grid>
         </Grid>
-        <Grid item xs={12} md={4}>
-          <RHFTextField
-            name="partner_code"
-            placeholder="Partner Code"
-            label="Partner Code"
-            onChange={handlePartnerCodeChange}
-            value={partnerCodeCheck}
-          />
-        </Grid>
-      </Grid>
         {/* <Stack spacing={1}>
           <Typography variant="subtitle2">Partner Type</Typography>
           <RHFRadioGroup
@@ -494,11 +480,11 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
             </Stack>
           )}
         <Typography variant="caption" display="flex" alignItems="center">
-            <Typography color="red" pr={0.5}>
-              *
-            </Typography>
-            Indicate Required fields
+          <Typography color="red" pr={0.5}>
+            *
           </Typography>
+          Indicate Required fields
+        </Typography>
 
         <Button
           type="button"
@@ -624,11 +610,11 @@ export default function SchoolRegistrationForm({ openDialog,isNewUser }) {
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       {activeTab === 1 ? renderProfile : renderSecurity}
-      </FormProvider>
+    </FormProvider>
   );
 }
 
 SchoolRegistrationForm.propTypes = {
   openDialog: PropTypes.func,
-  isNewUser: PropTypes.any
+  isNewUser: PropTypes.any,
 };
