@@ -5,9 +5,10 @@ import {
   createPartner,
   getAllPartner,
   deletePartner,
-  registerPartner,
   getPartnerDetails,
   getPartnerProfile,
+  registerPartnerV2,
+  emailVerifyPartner,
   getAllPartnerSchool,
   updatePartnerDetails,
   updatePartnerProfile,
@@ -28,6 +29,7 @@ export const partnerSlice = createSlice({
     partnerSchool: {},
     subPartnerSchool: {},
     partnerSchoolDetails: {},
+    userData: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -63,15 +65,28 @@ export const partnerSlice = createSlice({
     },
 
     // register partner details
-    [registerPartner.pending]: (state) => {
+    [emailVerifyPartner.pending]: (state) => {
       state.loading = true;
     },
-    [registerPartner.fulfilled]: (state, action) => {
+    [emailVerifyPartner.fulfilled]: (state, action) => {
       state.loading = false;
+      state.userData = action.payload;
       state.error = {};
-      state.partnerDetails = action.payload;
     },
-    [registerPartner.rejected]: (state, action) => {
+    [emailVerifyPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // register partner details
+    [registerPartnerV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerPartnerV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [registerPartnerV2.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

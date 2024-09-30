@@ -12,6 +12,7 @@ import {
   studentLoginApi,
   confirmPassword,
   loginPartnerApi,
+  otpVerification,
   updateUserProfile,
   studentRegisterApi,
 } from '../api/auth';
@@ -29,6 +30,7 @@ export const authSlice = createSlice({
       username: '',
       isActive: false,
     },
+    otpData: {},
   },
   reducers: {},
   extraReducers: {
@@ -192,6 +194,19 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [updatePassword.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [otpVerification.pending]: (state) => {
+      state.loading = true;
+    },
+    [otpVerification.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.otpData = action.payload;
+      state.error = {};
+    },
+    [otpVerification.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -4,17 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import XIcon from '@mui/icons-material/X';
 import Container from '@mui/material/Container';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import { getSettingsDetails } from 'src/server/api/settings';
 
-import Logo from 'src/components/logo';
 // import { useDevice } from '../../hooks/useResponsive';
 // import MobileFooter from './MobileFooter';
 
@@ -33,35 +32,43 @@ const Footer = () => {
   }, [dispatch]);
 
   // console.log('data :', scrollValue);
-  const mdUp = useResponsive('up', 'md');
   const footerCompanyItems = [
     {
-      itemName: 'Terms and Condition',
-      link: '/',
+      itemName: 'Course',
+      link: '/robotics-ai-course',
     },
     {
-      itemName: 'Privacy Policy',
-      link: '/',
+      itemName: 'STEM Aptitude Test',
+      link: '/stem-exam',
+    },
+
+    {
+      itemName: 'STEM & Tinkering LAB',
+      link: '/robotics-atl-tinkering-lab',
+    },
+    {
+      itemName: 'STEM Facilitator',
+      link: '/robotics-trainer ',
     },
   ];
 
   const footerQuickItems = [
     {
       itemName: 'About Us',
-      link: '/',
+      link: '/aboutUs',
     },
     {
       itemName: 'Contact Us',
-      link: '/',
+      link: '/contactUs',
     },
 
     {
-      itemName: 'Help Desk',
-      link: '/',
+      itemName: 'Terms & Conditions',
+      link: '/terms&condition',
     },
     {
-      itemName: 'FAQ',
-      link: '/',
+      itemName: 'Privacy & Policy',
+      link: '/privacy&policy',
     },
   ];
 
@@ -79,21 +86,15 @@ const Footer = () => {
             border: '1px solid #212121',
           }}
         >
-          <Container>
+          <Container maxWidth="xl">
             <Grid container spacing={3}>
               {/* Company Info */}
               <Grid item xs={12} md={6}>
                 <Grid item className="">
-                  <Box
-                    width={mdUp ? '200px' : '100%'}
-                    alignContent={mdUp ? 'flex-start' : 'center'}
-                    display={mdUp ? 'block' : 'flex'}
-                    flexDirection={mdUp ? '' : 'column'}
-                    alignItems={mdUp ? 'start' : 'center'}
-                  >
-                    {/* <img
+                  <Box width={200}>
+                    <img
                       className="footerlogo"
-                      src={`/assets/logo-black.png`}
+                      src="/assets/logo-black.png"
                       alt="Logo"
                       style={{
                         height: '80px',
@@ -101,75 +102,64 @@ const Footer = () => {
                         objectFit: 'contain',
                         marginLeft: -13,
                       }}
-                    /> */}
-                    <Logo
-                      sx={{
-                        zIndex: 9,
-                        // No need for absolute positioning here
-                        m: { xs: 2, md: 5 },
-                      }}
                     />
+                    <ul style={{ paddingLeft: '0px' }}>
+                      {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
+                          Be sure to take a look at
+                          <br /> our Terms of Use and Privacy Policy
+                        </Typography> */}
+                      <br />
+                      <Typography sx={{ color: '#d9cbcb' }}>
+                        <a
+                          style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                          href="tel:9400 451 133"
+                        >
+                          +91 9400 451 133
+                        </a>
+                        <br />
+                        <a
+                          target="_blank"
+                          href="mailto:contact@stem-xpert.com"
+                          style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                          rel="noreferrer"
+                        >
+                          contact@stem-xpert.com
+                        </a>
+                      </Typography>
+                    </ul>
                   </Box>
-                  <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
-                    Be sure to take a look at our Terms of Use and Privacy Policy
-                  </Typography>
-                  <br />
-                  <Typography
-                    sx={{ color: '#A9A9A9' }}
-                    // textAlign={mdUp ? 'flex-start' : 'center'}
-                    textAlign="flex-start"
-                  >
-                    +91 9400 451 133
-                  </Typography>
-                  <Typography
-                    sx={{ color: '#A9A9A9', fontSize: '12px' }}
-                    // textAlign={mdUp ? 'flex-start' : 'center'}
-                    textAlign="flex-start"
-                  >
-                    contact@stem-xpert.com
-                  </Typography>
                 </Grid>
               </Grid>
 
               {/* Quick Links */}
-              {/* <Stack
-                sx={{
-                  flexDirection: mdUp ? '' : 'row',
-                  justifyContent: mdUp ? '' : 'center',
-                }}
-              > */}
-              <Grid item xs={6} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
-                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
+              <Grid item xs={12} md={2}>
+                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
-                      // justifyContent={mdUp ? 'flex-start' : 'center'}
-                      justifyContent="flex-start"
                       sx={{
                         color: '#FFF',
                         display: 'flex',
-                        // alignItems: 'center',
-                        // justifyContent: 'flex-start',
-                        paddingBottom: mdUp ? '25px' : '10px',
+                        alignItems: 'center',
+                        justifyContent: 'flex-start',
+                        paddingBottom: '25px',
                         marginLeft: 2,
                       }}
                     >
-                      Legal
+                      Company
                     </Typography>
                     {footerCompanyItems?.map((item, key) => (
                       <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
                         <ListItem
-                          // TextAlign={mdUp ? 'flex-start' : 'center'}
-                          TextAlign="flex-start"
                           sx={{
                             display: 'flex',
-                            // alignItems: 'flex-start',
-                            // textAlign: mdUp ? 'flex-start' : 'center',
-                            textAlign: 'flex-start',
+                            alignItems: 'flex-start',
+                            justifyContent: 'flex-start',
+                            paddingBottom: '13px',
                           }}
                         >
                           <ListItemText
-                            justifyContent={mdUp ? 'flex-start' : 'center'}
-                            sx={{ color: '#A9A9A9' }}
+                            className="footer-item"
+                            sx={{ color: '#d9cbcb' }}
                             primary={item?.itemName}
                           />
                         </ListItem>
@@ -178,18 +168,16 @@ const Footer = () => {
                   </List>
                 </ul>
               </Grid>
-              <Grid item xs={6} md={2} sx={{ marginTop: mdUp ? '2rem' : '0.5rem' }}>
-                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px' }}>
+              <Grid item xs={12} md={2}>
+                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
                   <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
                     <Typography
-                      // justifyContent={mdUp ? 'flex-start' : 'center'}
-                      justifyContent="flex-start"
                       sx={{
                         color: '#FFF',
                         display: 'flex',
                         alignItems: 'center',
-
-                        paddingBottom: mdUp ? '25px' : '10px',
+                        justifyContent: 'flex-start',
+                        paddingBottom: '25px',
                         marginLeft: 2,
                       }}
                     >
@@ -201,66 +189,118 @@ const Footer = () => {
                           sx={{
                             display: 'flex',
                             alignItems: 'center',
-                            // textAlign: mdUp ? 'flex-start' : 'center',
-                            textAlign: 'flex-start',
+                            justifyContent: 'center',
+                            paddingBottom: '13px',
                           }}
                         >
-                          <ListItemText sx={{ color: '#A9A9A9' }} primary={item?.itemName} />
+                          <ListItemText
+                            className="footer-item"
+                            sx={{ color: '#d9cbcb' }}
+                            primary={item?.itemName}
+                          />
                         </ListItem>
                       </Link>
                     ))}
                   </List>
                 </ul>
               </Grid>
-              {/* </Stack> */}
+
               {/* Social Links */}
-              <Grid item sx={{ marginTop: mdUp ? '3rem' : '0.5rem' }} xs={12} md={2}>
+              <Grid item xs={12} md={2}>
                 <Typography
-                  justifyContent={mdUp ? 'flex-start' : 'center'}
                   sx={{
                     marginTop: 1,
                     color: '#FFF',
                     display: 'flex',
                     alignItems: 'center',
-
-                    paddingBottom: mdUp ? '30px' : '15px',
+                    justifyContent: 'flex-start',
+                    paddingBottom: '30px',
                   }}
                 >
                   Follow Us!
                 </Typography>
                 <Box
-                  justifyContent={mdUp ? 'flex-start' : 'center'}
-                  sx={{ display: 'flex', alignItems: 'center', color: '#A9A9A9' }}
+                  sx={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    color: '#d9cbcb',
+                  }}
                 >
-                  {socialLinks?.whatsapp && (
-                    <a href={`https://wa.me/${socialLinks?.whatsapp}`}>
-                      <WhatsAppIcon sx={{ marginRight: 1 }} color="action" />
+                  {socialLinks?.whatsapp_chanel && (
+                    <a
+                      href={socialLinks?.whatsapp_chanel}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                     </a>
                   )}
                   {socialLinks?.instagram && (
-                    <a href={socialLinks?.instagram}>
-                      <InstagramIcon sx={{ marginRight: 1 }} color="action" />
+                    <a
+                      href={socialLinks?.instagram}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                     </a>
                   )}
                   {socialLinks?.facebook && (
-                    <a href={socialLinks?.facebook}>
-                      <FacebookIcon sx={{ marginRight: 1 }} color="action" />
+                    <a
+                      href={socialLinks?.facebook}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    </a>
+                  )}
+                  {socialLinks?.youtube && (
+                    <a
+                      href={socialLinks?.youtube}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    </a>
+                  )}
+                  {socialLinks?.telegram && (
+                    <a
+                      href={socialLinks?.telegram}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                     </a>
                   )}
                   {socialLinks?.x && (
-                    <a href={socialLinks?.x}>
-                      <XIcon sx={{ marginRight: 1 }} color="action" />
+                    <a
+                      href={socialLinks?.x}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                     </a>
                   )}
                   {socialLinks?.linkedIn && (
-                    <a href={socialLinks?.linkedIn}>
-                      <LinkedInIcon sx={{ marginRight: 1 }} color="action" />
+                    <a
+                      href={socialLinks?.linkedIn}
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                      rel="noreferrer"
+                    >
+                      <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
                     </a>
                   )}
-                  {/* <YouTubeIcon /> */}
                 </Box>
               </Grid>
             </Grid>
+            {/* <WhatsAppIcon link={socialLinks?.whatsapp} isWeb /> */}
           </Container>
         </footer>
         <Stack

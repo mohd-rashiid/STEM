@@ -2,21 +2,27 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { Grid, Button, Typography } from '@mui/material';
+import { Box, Grid, Button, Typography } from '@mui/material';
 
 // ----------------------------------------------------------------------
 
+import { useSelector } from 'react-redux';
+
 import { RouterLink } from 'src/routes/components';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
 import Logo from 'src/components/logo';
+
+import EmailOtpForm from 'src/sections/auth/email-otp-form';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 import Footer from '../main/footer';
 
 export default function RegisterLayout({ children, image, name, text, route }) {
-  const mdUp = useResponsive('up', 'md');
-  const screen1024Up = useResponsive('up', 1024);
+  const { isMobile } = useDevice();
+  const { otpData } = useSelector((state) => ({
+    otpData: state.auth.otpData?.response,
+  }));
+
   const renderLogo = (
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
@@ -45,77 +51,53 @@ export default function RegisterLayout({ children, image, name, text, route }) {
     </Grid>
   );
 
-  const renderContent = (
-    <Stack
-      sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundSize: 'cover',
-        backgroundColor: 'rgba(255, 255, 255, 0.25)',
-        '&::before': {
-          width: 1,
-          // height: 1,
-          zIndex: -1,
-          content: "''",
-          opacity: 0.24,
-          position: 'absolute',
-          backgroundSize: 'cover',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'center center',
-          backgroundImage: 'url(/assets/background/overlay_4.jpg)',
-        },
-      }}
-    >
-      {children}
-    </Stack>
-  );
-
-  const handleWindowSize = () => {
-    if (screen1024Up) {
-      return '15rem';
-    }
-    return '5rem';
-  };
-
   const renderSection = (
-    <Stack
-      spacing={1}
-      alignItems="center"
-      justifyContent="center"
-      flexDirection="row"
-      sx={{
-        mt: 5,
-      }}
-    >
-      <Stack>
-        <Typography
-          sx={{
-            fontSize: mdUp ? '34px' : '28px',
-            letterSpacing: '-0.4px',
-            color: 'white',
-            textAlign: 'center',
-          }}
-        >
-          Register as a {name}
-        </Typography>
-        {mdUp && (
+    <>
+      <Stack
+        spacing={2}
+        alignItems="center"
+        justifyContent={isMobile ? 'center' : 'flex-end'}
+        flexDirection="row"
+        sx={{
+          mt: 5,
+          pr: isMobile ? 0 : 8,
+        }}
+      >
+        {!isMobile && (
+          <Box sx={{ height: 140, width: 5, backgroundColor: '#FAA74A', borderRadius: '50px' }} />
+        )}
+        <Stack>
           <Typography
+            variant="h4"
             sx={{
-              fontSize: '18px',
-              lineHeight: '32px',
-              mx: handleWindowSize(),
-              my: '1rem',
-              textAlign: 'center',
-              maxWidth: '750px',
+              color: 'white',
+            }}
+          >
+            Register as a {name}
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={{
+              fontSize: '15px',
+              pt: 1,
+              textAlign: 'justify',
+              width: '400px',
             }}
             color="white"
           >
             {text}
           </Typography>
-        )}
+        </Stack>
       </Stack>
-    </Stack>
+      <Stack
+        direction="row"
+        justifyContent={isMobile ? 'center' : 'flex-end'}
+        mr={isMobile ? 0 : 4}
+        mt={4}
+      >
+        {otpData?.token ? children : <EmailOtpForm name={name} />}
+      </Stack>
+    </>
   );
 
   return (
@@ -128,7 +110,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
     >
       <Stack
         sx={{
-          minHeight: '110vh',
+          minHeight: '100vh',
           width: '100%',
           backgroundImage: `url(${image})`,
           backgroundSize: 'cover',
@@ -136,10 +118,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
       >
         {renderLogo}
         {renderSection}
-        {/* {mdUp && renderSection} */}
       </Stack>
-
-      {renderContent}
       <Footer />
     </Stack>
   );

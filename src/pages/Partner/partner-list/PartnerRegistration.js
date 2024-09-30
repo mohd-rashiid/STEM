@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Box, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 
 import PartnerRegistrationView from '../../../sections/auth/partnerRegistration/partner-registration-view';
 
@@ -16,7 +16,6 @@ function PartnerRegistration() {
         <div className="register-view-container">
           <PartnerRegistrationView />
         </div>
-        <Box sx={{ minHeight: '550px', mt: 20 }} />
       </Stack>
     </div>
   );
