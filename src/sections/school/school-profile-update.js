@@ -149,8 +149,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultPartner = useMemo(
     () => ({
-      label: schoolData?.partner?.name,
-      value: schoolData?.partner?._id,
+      label: schoolData?.partner?.name || '',
+      value: schoolData?.partner?._id || '',
     }),
     [schoolData]
   );
@@ -161,8 +161,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultLabModel = useMemo(
     () => ({
-      label: schoolData?.lab_model?.title,
-      value: schoolData?.lab_model?._id,
+      label: schoolData?.lab_model?.title || '',
+      value: schoolData?.lab_model?._id || '',
     }),
     [schoolData]
   );
@@ -173,8 +173,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultCountry = useMemo(
     () => ({
-      label: schoolData?.address?.country?.name,
-      value: schoolData?.address?.country?._id,
+      label: schoolData?.address?.country?.name || '',
+      value: schoolData?.address?.country?._id || '',
     }),
     [schoolData]
   );
@@ -185,8 +185,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultState = useMemo(
     () => ({
-      label: schoolData?.address?.state?.name,
-      value: schoolData?.address?.state?._id,
+      label: schoolData?.address?.state?.name || '',
+      value: schoolData?.address?.state?._id || '',
     }),
     [schoolData]
   );
@@ -197,8 +197,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultDistrict = useMemo(
     () => ({
-      label: schoolData?.address?.district?.name,
-      value: schoolData?.address?.district?._id,
+      label: schoolData?.address?.district?.name || '',
+      value: schoolData?.address?.district?._id || '',
     }),
     [schoolData]
   );
@@ -284,12 +284,12 @@ export default function UpdateSchoolProfile({ schoolData }) {
       address: {
         ...data.address,
         pincode: parseInt(data?.address?.pincode, 10),
-        country: selectedCountry?.value,
-        state: selectedState?.value,
+        country: selectedCountry?.value || null,
+        state: selectedState?.value || null,
         district: selectedDistrict?.value || null,
       },
-      partner: selectedPartner?.value,
-      lab_model: selectedLabModel?.value,
+      partner: selectedPartner?.value || null,
+      lab_model: selectedLabModel?.value || null,
     };
 
     const credentials = {
@@ -579,6 +579,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 <TextField
                   {...params}
                   label="Lab Model"
+                  required
                   // name="head_partner_type"
                   onChange={(e) => setSearchLabModelText(e.target.value)}
                   inputProps={{

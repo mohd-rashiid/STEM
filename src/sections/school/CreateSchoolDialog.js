@@ -97,12 +97,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     dispatch(getAllPartner(credentials));
   }, [searchPartnerText, dispatch]);
 
-  const DefaultValuePartner = selectedPartner
-    ? { label: selectedPartner.label, value: selectedPartner.value }
-    : {
-        label: 'select Partner',
-        value: '',
-      };
   // lab model
   const optionLabModel = [
     ...(labModelList?.labModels || []).map((results) => ({
@@ -174,34 +168,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchDistrictText, selectedState]);
 
-  const DefaultValueLabModel = selectedLabModel
-    ? { label: selectedLabModel.label, value: selectedLabModel.value }
-    : {
-        label: 'select Lab Model',
-        value: '',
-      };
-
-  const DefaultValueCountry = selectedCountry
-    ? { label: selectedCountry.label, value: selectedCountry.value }
-    : {
-        label: 'select Country',
-        value: '',
-      };
-
-  const DefaultValueState = selectedState
-    ? { label: selectedState.label, value: selectedState.value }
-    : {
-        label: 'select State',
-        value: '',
-      };
-
-  const DefaultValueDistrict = selectedDistrict
-    ? { label: selectedDistrict.label, value: selectedDistrict.value }
-    : {
-        label: 'select District',
-        value: '',
-      };
-
   const {
     register,
     handleSubmit,
@@ -226,18 +192,18 @@ export default function CreateSchoolDialog({ open, setOpen }) {
         address: {
           ...formData.address,
           pincode: parseInt(formData?.address?.pincode, 10),
-          country: selectedCountry?.value,
-          state: selectedCountry?.value,
-          district: selectedCountry?.value || null,
+          country: selectedCountry?.value || null,
+          state: selectedCountry?.value || null,
+          district: selectedDistrict?.value || null,
         },
-        partner: selectedPartner?.value,
-        lab_model: selectedLabModel?.value,
+        partner: selectedPartner?.value || null,
+        lab_model: selectedLabModel?.value || null,
       },
       dispatch,
       handleClose,
       handleClear,
     };
-
+    // console.log('credentials', credentials);
     dispatch(createSchool(credentials));
   };
 
@@ -248,6 +214,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
+        // className="width-full-modal-school"
       >
         <DialogTitle id="responsive-dialog-title">Create School</DialogTitle>
         <DialogContent>
@@ -274,8 +241,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       {option?.label}
                     </Box>
                   )}
-                  value={DefaultValuePartner}
-                  defaultValue={DefaultValuePartner}
+                  // value={DefaultValuePartner}
+                  // defaultValue={DefaultValuePartner}
                   onChange={(e, values) => setSelectedPartner(values)}
                   renderInput={(params) => (
                     <TextField
@@ -309,8 +276,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       {option?.label}
                     </Box>
                   )}
-                  value={DefaultValueLabModel}
-                  defaultValue={DefaultValueLabModel}
+                  // value={DefaultValueLabModel}
+                  // defaultValue={DefaultValueLabModel}
                   onChange={(e, values) => setSelectedLabModel(values)}
                   renderInput={(params) => (
                     <TextField
@@ -498,8 +465,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       {option?.label}
                     </Box>
                   )}
-                  value={DefaultValueCountry}
-                  defaultValue={DefaultValueCountry}
+                  // value={DefaultValueCountry}
+                  // defaultValue={DefaultValueCountry}
                   onChange={(e, values) => setSelectedCountry(values)}
                   renderInput={(params) => (
                     <TextField
@@ -529,8 +496,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       {option?.label}
                     </Box>
                   )}
-                  value={DefaultValueState}
-                  defaultValue={DefaultValueState}
+                  // value={DefaultValueState}
+                  // defaultValue={DefaultValueState}
                   onChange={(e, values) => setSelectedState(values)}
                   renderInput={(params) => (
                     <TextField
@@ -559,8 +526,8 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                         {option?.label}
                       </Box>
                     )}
-                    value={DefaultValueDistrict}
-                    defaultValue={DefaultValueDistrict}
+                    // value={DefaultValueDistrict}
+                    // defaultValue={DefaultValueDistrict}
                     onChange={(e, values) => setSelectedDistrict(values)}
                     renderInput={(params) => (
                       <TextField
