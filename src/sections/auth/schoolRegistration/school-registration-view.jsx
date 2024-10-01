@@ -22,7 +22,6 @@ export default function SchoolRegistrationView({ id }) {
     otpData: state.auth.otpData,
   }));
 
-
   const email = otpData?.email;
   const isNewUser = otpData?.response?.is_new_user;
   const openDialogBool = useBoolean();

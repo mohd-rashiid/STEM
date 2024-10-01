@@ -29,13 +29,14 @@ export default function EmailOtpForm({ name }) {
   const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
-  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool, otpLoading } = useSelector((state) => ({
-    loadingPartner: state.partner.loading,
-    loadingSchool: state.school.loading,
-    userDataPartner: state.partner.userData,
-    userDataSchool: state.school.userData,
-    otpLoading: state.auth.loading,
-  }));
+  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool, otpLoading } =
+    useSelector((state) => ({
+      loadingPartner: state.partner.loading,
+      loadingSchool: state.school.loading,
+      userDataPartner: state.partner.userData,
+      userDataSchool: state.school.userData,
+      otpLoading: state.auth.loading,
+    }));
 
   console.log('user data', userDataSchool);
 

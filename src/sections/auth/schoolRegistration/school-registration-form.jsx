@@ -36,14 +36,13 @@ import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
-export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) {
+export default function SchoolRegistrationForm({ openDialog, email, isNewUser }) {
   const dispatch = useDispatch();
   // const mdUp = useResponsive('up', 'md');
   // const { enqueueSnackbar } = useSnackbar();
   const location = useLocation();
   const { isMobile } = useDevice();
   const router = useRouter();
-
 
   const password = useBoolean();
 
@@ -142,8 +141,6 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
   const otherDistrict = watch('address.other_district');
 
   const onSubmit = handleSubmit(async (data) => {
-
-    
     const registerData = {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
@@ -156,8 +153,7 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
       },
     };
 
-    console.log('school registred data',registerData);
-    
+    console.log('school registred data', registerData);
 
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
@@ -168,7 +164,7 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
         delete registerData[key];
       });
     }
-     const credentials = {
+    const credentials = {
       state: registerData,
       reset,
       dispatch,
@@ -176,7 +172,6 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
     };
     dispatch(registerSchoolV2(credentials));
   });
-
 
   const handlePartnerCodeChange = (event) => {
     const { value } = event.target;
@@ -196,7 +191,6 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
       dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeCheck } }));
     }
   }, [dispatch, partnerCodeCheck]);
-
 
   const optionCountry = [
     { label: 'Other', value: '' },
@@ -616,5 +610,5 @@ export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) 
 SchoolRegistrationForm.propTypes = {
   openDialog: PropTypes.func,
   isNewUser: PropTypes.any,
-  email: PropTypes.any
+  email: PropTypes.any,
 };
