@@ -105,7 +105,7 @@ export default function OtherProductModal({ open, setOpen }) {
             variant="caption"
             color="text.disabled"
             fontSize={15}
-          >{`Return back to home in ${seconds} seconds`}</Typography>
+          >{`You will be redirected to Home page in ${seconds} sec`}</Typography>
         </DialogContent>
 
         <DialogActions
