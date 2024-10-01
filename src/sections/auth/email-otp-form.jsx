@@ -13,9 +13,9 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { otpVerification } from 'src/server/api/auth';
 import { emailVerifySchool } from 'src/server/api/school';
 import { emailVerifyPartner } from 'src/server/api/partner';
+import { otpVerification,emailVerifyAcademy } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
@@ -29,16 +29,21 @@ export default function EmailOtpForm({ name }) {
   const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
-  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool, otpLoading } =
+  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool,userDataAcademy, otpLoading } =
     useSelector((state) => ({
       loadingPartner: state.partner.loading,
       loadingSchool: state.school.loading,
+      loadingStudent: state.auth.otpLoading,
       userDataPartner: state.partner.userData,
       userDataSchool: state.school.userData,
+      userDataAcademy: state.auth.userData,
       otpLoading: state.auth.loading,
+
     }));
 
-  console.log('user data', userDataSchool);
+
+
+  console.log('user data', userDataAcademy);
 
   const handleUserData = () => {
     if (name === 'Partner') {
@@ -46,6 +51,9 @@ export default function EmailOtpForm({ name }) {
     }
     if (name === 'School') {
       return userDataSchool;
+    }
+    if(name === 'Academy'){
+      return userDataAcademy;
     }
 
     return '';
@@ -97,6 +105,8 @@ export default function EmailOtpForm({ name }) {
       dispatch(emailVerifyPartner(credentials));
     } else if (name === 'School') {
       dispatch(emailVerifySchool(credentials));
+    } else if (name === 'Academy'){
+       dispatch(emailVerifyAcademy(credentials))
     }
   });
 
@@ -109,6 +119,9 @@ export default function EmailOtpForm({ name }) {
       dispatch(emailVerifyPartner(credentials));
     } else if (name === 'School') {
       dispatch(emailVerifySchool(credentials));
+    } else if (name === 'Academy'){
+      dispatch(emailVerifyAcademy(credentials));
+
     }
   };
 

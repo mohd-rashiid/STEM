@@ -9,6 +9,7 @@ import PublicGuard from 'src/auth/guard/public-guard';
 import AcademyExams from 'src/pages/LMS/AcademyExams';
 import PartnerBg from 'src/assets/other/partnerBg.png';
 import LabView from 'src/pages/School/LabModel/labView';
+import AcademyBg from 'src/assets/other/StudentBg.jpeg';
 import LoginAdmin from 'src/assets/other/LoginAdmin.jpeg';
 import SchoolProfile from 'src/pages/School/SchoolProfile';
 import LoginSchool from 'src/assets/other/LoginSchool.jpeg';
@@ -16,7 +17,7 @@ import LoginPartner from 'src/assets/other/LoginPartner.jpeg';
 import AcademyLandingPage from 'src/pages/LMS/AcademyLanding';
 import AcademyExamsView from 'src/pages/LMS/AcademyExamsView';
 import AcademyExamsOver from 'src/pages/LMS/AcademyExamsOver';
-import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
+// import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import SchoolBg from 'src/assets/other/School-registration.jpeg';
 import LabModelView from 'src/pages/School/LabModel/labModelView';
 import AuthClassicLayoutFull from 'src/layouts/auth/classic-full';
@@ -81,6 +82,10 @@ const PartnerRegistrationView = lazy(
 const SchoolRegistrationView = lazy(
   () => import('src/sections/auth/schoolRegistration/school-registration-view')
 );
+
+const AcademyRegistrationView = lazy(
+  ()=> import('src/sections/auth/academyRegistration/academy-register-view')
+)
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
@@ -356,9 +361,18 @@ const publicRoutes = [
   {
     path: 'academy-registration',
     element: (
-      <AuthClassicLayoutFull route={paths.public.academy_regstration}>
-        <AcademyRegisterPage />
-      </AuthClassicLayoutFull>
+      <RegisterLayout
+        name="Academy"
+        image={AcademyBg}
+        text="Get the Complete Solution for STEM Education, Coding, Robotics, AI, IoT,
+         and more. Our programs help students learn important
+         skills for the future, making technology easy
+          to understand and use."
+        route={paths.public.academy_login}
+      >
+        {' '}
+        <AcademyRegistrationView />
+      </RegisterLayout>
     ),
   },
   {

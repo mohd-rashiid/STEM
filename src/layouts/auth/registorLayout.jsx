@@ -73,7 +73,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
               color: 'white',
             }}
           >
-            Register as a {name}
+            {name=== 'Academy'?`Academy by STEM-Xpert ${name}` :`Register as a ${name}`}
           </Typography>
           <Typography
             variant="caption"

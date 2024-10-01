@@ -14,6 +14,8 @@ import {
   loginPartnerApi,
   otpVerification,
   updateUserProfile,
+  registerAcademyV2,
+  emailVerifyAcademy,
   studentRegisterApi,
 } from '../api/auth';
 
@@ -24,6 +26,7 @@ export const authSlice = createSlice({
     forgottLoading: false,
     loading: false,
     loginLoading: false,
+    otpLoading :false,
     error: {},
     user: {
       email: '',
@@ -31,6 +34,7 @@ export const authSlice = createSlice({
       isActive: false,
     },
     otpData: {},
+    userData: {}
   },
   reducers: {},
   extraReducers: {
@@ -72,6 +76,34 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
+
+      // register academy details
+      [emailVerifyAcademy.pending]: (state) => {
+        state.otpLoading = true;
+      },
+      [emailVerifyAcademy.fulfilled]: (state, action) => {
+        state.otpLoading = false;
+        state.userData = action.payload;
+        state.error = {};
+      },
+      [emailVerifyAcademy.rejected]: (state, action) => {
+        state.otpLoading = false;
+        state.error = action.error;
+      },
+       // register school details
+    [registerAcademyV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerAcademyV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [registerAcademyV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     /// admin login
     [adminLoginApi.pending]: (state) => {
       state.loginLoading = true;

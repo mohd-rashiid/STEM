@@ -293,6 +293,51 @@ export const studentRegisterApi = createAsyncThunk(
   }
 );
 
+export const emailVerifyAcademy = createAsyncThunk(
+  'student/register',
+  async ({ state, dispatch, handleOtpCode }) => {
+    try {
+      const URL = `/student/v2/register`;
+      const response = await post(URL, state);
+      if (response?.user) {
+        if (handleOtpCode) {
+          handleOtpCode();
+        }
+        dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const registerAcademyV2 = createAsyncThunk(
+  'student/register/v2',
+  async ({ state, reset, dispatch, router }) => {
+    try {
+      const URL = '/student/v2/profile/new';
+      const response = await post(URL, state);
+      if (response) {
+        if (reset) {
+          reset();
+        }
+        if (router) {
+          router.push(paths.public.academy_login);
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const otpVerification = createAsyncThunk(
   'otp/verify',
   async ({ state, dispatch, email }) => {
