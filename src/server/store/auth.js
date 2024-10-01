@@ -26,7 +26,7 @@ export const authSlice = createSlice({
     forgottLoading: false,
     loading: false,
     loginLoading: false,
-    otpLoading :false,
+    otpLoading: false,
     error: {},
     user: {
       email: '',
@@ -34,7 +34,7 @@ export const authSlice = createSlice({
       isActive: false,
     },
     otpData: {},
-    userData: {}
+    userData: {},
   },
   reducers: {},
   extraReducers: {
@@ -77,20 +77,20 @@ export const authSlice = createSlice({
       state.error = action.error;
     },
 
-      // register academy details
-      [emailVerifyAcademy.pending]: (state) => {
-        state.otpLoading = true;
-      },
-      [emailVerifyAcademy.fulfilled]: (state, action) => {
-        state.otpLoading = false;
-        state.userData = action.payload;
-        state.error = {};
-      },
-      [emailVerifyAcademy.rejected]: (state, action) => {
-        state.otpLoading = false;
-        state.error = action.error;
-      },
-       // register school details
+    // register academy details
+    [emailVerifyAcademy.pending]: (state) => {
+      state.otpLoading = true;
+    },
+    [emailVerifyAcademy.fulfilled]: (state, action) => {
+      state.otpLoading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [emailVerifyAcademy.rejected]: (state, action) => {
+      state.otpLoading = false;
+      state.error = action.error;
+    },
+    // register school details
     [registerAcademyV2.pending]: (state) => {
       state.loading = true;
     },

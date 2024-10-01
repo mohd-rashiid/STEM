@@ -40,8 +40,6 @@ export const createStudent = createAsyncThunk(
   }
 );
 
-
-
 export const getAllStudents = createAsyncThunk(
   'student/list',
   async ({ page, search, date, limit, school, student_type, dispatch }) => {

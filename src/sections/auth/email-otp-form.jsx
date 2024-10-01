@@ -15,7 +15,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { emailVerifySchool } from 'src/server/api/school';
 import { emailVerifyPartner } from 'src/server/api/partner';
-import { otpVerification,emailVerifyAcademy } from 'src/server/api/auth';
+import { otpVerification, emailVerifyAcademy } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
@@ -29,19 +29,22 @@ export default function EmailOtpForm({ name }) {
   const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
-  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool,userDataAcademy, otpLoading } =
-    useSelector((state) => ({
-      loadingPartner: state.partner.loading,
-      loadingSchool: state.school.loading,
-      loadingStudent: state.auth.otpLoading,
-      userDataPartner: state.partner.userData,
-      userDataSchool: state.school.userData,
-      userDataAcademy: state.auth.userData,
-      otpLoading: state.auth.loading,
-
-    }));
-
-
+  const {
+    loadingPartner,
+    loadingSchool,
+    userDataPartner,
+    userDataSchool,
+    userDataAcademy,
+    otpLoading,
+  } = useSelector((state) => ({
+    loadingPartner: state.partner.loading,
+    loadingSchool: state.school.loading,
+    loadingStudent: state.auth.otpLoading,
+    userDataPartner: state.partner.userData,
+    userDataSchool: state.school.userData,
+    userDataAcademy: state.auth.userData,
+    otpLoading: state.auth.loading,
+  }));
 
   console.log('user data', userDataAcademy);
 
@@ -52,7 +55,7 @@ export default function EmailOtpForm({ name }) {
     if (name === 'School') {
       return userDataSchool;
     }
-    if(name === 'Academy'){
+    if (name === 'Academy') {
       return userDataAcademy;
     }
 
@@ -105,8 +108,8 @@ export default function EmailOtpForm({ name }) {
       dispatch(emailVerifyPartner(credentials));
     } else if (name === 'School') {
       dispatch(emailVerifySchool(credentials));
-    } else if (name === 'Academy'){
-       dispatch(emailVerifyAcademy(credentials))
+    } else if (name === 'Academy') {
+      dispatch(emailVerifyAcademy(credentials));
     }
   });
 
@@ -119,9 +122,8 @@ export default function EmailOtpForm({ name }) {
       dispatch(emailVerifyPartner(credentials));
     } else if (name === 'School') {
       dispatch(emailVerifySchool(credentials));
-    } else if (name === 'Academy'){
+    } else if (name === 'Academy') {
       dispatch(emailVerifyAcademy(credentials));
-
     }
   };
 

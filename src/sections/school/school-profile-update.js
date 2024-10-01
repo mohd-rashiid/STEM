@@ -505,7 +505,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
   //       </Grid>
   //     </>
   //   );
-  
+
   const renderActions = (
     <>
       {mdUp && <Grid md={4} />}
@@ -517,7 +517,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
           size="large"
           loading={loading}
           sx={{ ml: 2, width: '250px' }}
-          disabled={!selectedLabModel || !schoolData?.lab_model?._id}
+          // disabled={!selectedLabModel || !schoolData?.lab_model?._id}
         >
           Save Changes
         </LoadingButton>

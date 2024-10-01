@@ -84,8 +84,8 @@ const SchoolRegistrationView = lazy(
 );
 
 const AcademyRegistrationView = lazy(
-  ()=> import('src/sections/auth/academyRegistration/academy-register-view')
-)
+  () => import('src/sections/auth/academyRegistration/academy-register-view')
+);
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
