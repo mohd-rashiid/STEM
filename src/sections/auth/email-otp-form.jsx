@@ -14,6 +14,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { otpVerification } from 'src/server/api/auth';
+import { emailVerifySchool } from 'src/server/api/school';
 import { emailVerifyPartner } from 'src/server/api/partner';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
@@ -28,11 +29,26 @@ export default function EmailOtpForm({ name }) {
   const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
-  const { loading, userData, otpLoading } = useSelector((state) => ({
-    loading: state.partner.loading,
-    userData: state.partner.userData,
+  const { loadingPartner, loadingSchool, userDataPartner, userDataSchool, otpLoading } = useSelector((state) => ({
+    loadingPartner: state.partner.loading,
+    loadingSchool: state.school.loading,
+    userDataPartner: state.partner.userData,
+    userDataSchool: state.school.userData,
     otpLoading: state.auth.loading,
   }));
+
+  console.log('user data', userDataSchool);
+
+  const handleUserData = () => {
+    if (name === 'Partner') {
+      return userDataPartner;
+    }
+    if (name === 'School') {
+      return userDataSchool;
+    }
+
+    return '';
+  };
 
   const [email, setEmail] = useState('');
 
@@ -57,6 +73,8 @@ export default function EmailOtpForm({ name }) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log('email data school ', data);
+
     setEmail(data?.email);
     const credentials = {
       state: data,
@@ -66,16 +84,18 @@ export default function EmailOtpForm({ name }) {
     const otpCredentials = {
       state: {
         otp: data?.otp,
-        userId: userData?.user,
+        userId: handleUserData()?.user,
       },
       handleOtpCode,
       dispatch,
       email,
     };
-    if (isOtp?.value && userData?.user) {
+    if (isOtp?.value && handleUserData()?.user) {
       dispatch(otpVerification(otpCredentials));
     } else if (name === 'Partner') {
       dispatch(emailVerifyPartner(credentials));
+    } else if (name === 'School') {
+      dispatch(emailVerifySchool(credentials));
     }
   });
 
@@ -84,7 +104,11 @@ export default function EmailOtpForm({ name }) {
       state: { email },
       dispatch,
     };
-    dispatch(emailVerifyPartner(credentials));
+    if (name === 'Partner') {
+      dispatch(emailVerifyPartner(credentials));
+    } else if (name === 'School') {
+      dispatch(emailVerifySchool(credentials));
+    }
   };
 
   const renderProfile = (
@@ -136,7 +160,7 @@ export default function EmailOtpForm({ name }) {
             <RHFCode length={4} name="otp" />
             <Typography variant="caption" color="text.disabled" display="flex" gap={0.5}>
               {`Didn't get your code? Resend`}
-              {isOtp?.value && loading ? (
+              {isOtp?.value && (name === 'Partner' ? loadingPartner : loadingSchool) ? (
                 <CircularProgress color="primary" size={15} />
               ) : (
                 <Typography
@@ -157,7 +181,11 @@ export default function EmailOtpForm({ name }) {
           variant="contained"
           size="large"
           fullWidth
-          loading={isSubmitting || isOtp?.value ? otpLoading : loading}
+          loading={
+            isSubmitting ||
+            // eslint-disable-next-line no-nested-ternary
+            (isOtp?.value ? otpLoading : name === 'Partner' ? loadingPartner : loadingSchool)
+          }
           sx={{
             backgroundColor: '#ED672B',
             fontSize: mdUp ? '16px' : '12px',

@@ -6,7 +6,6 @@ import { useLocation } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import { IconButton } from 'yet-another-react-lightbox';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
@@ -16,18 +15,20 @@ import Grid from '@mui/material/Unstable_Grid2';
 // import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+
+import { useRouter } from 'src/routes/hooks';
 // import FormControlLabel from '@mui/material/FormControlLabel';
 // import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { Box, Button, TextField, Autocomplete, InputAdornment } from '@mui/material';
+import { Box, Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
-import { registerSchool, CheckPartnerCode } from 'src/server/api/school';
+import { registerSchoolV2, CheckPartnerCode } from 'src/server/api/school';
 
 import Iconify from 'src/components/iconify';
-import { useSnackbar } from 'src/components/snackbar';
+// import { useSnackbar } from 'src/components/snackbar';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
@@ -35,12 +36,14 @@ import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
-export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
+export default function SchoolRegistrationForm({ openDialog,email, isNewUser }) {
   const dispatch = useDispatch();
   // const mdUp = useResponsive('up', 'md');
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const location = useLocation();
   const { isMobile } = useDevice();
+  const router = useRouter();
+
 
   const password = useBoolean();
 
@@ -89,7 +92,7 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
 
   const RegisterSchoolSchema = Yup.object().shape({
     name: Yup.string().required('Title is required'),
-    phone: Yup.string().required('Phone is required'),
+    // phone: Yup.required(),
     // .min(10, 'Phone must be at least 10 characters')
     // .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
@@ -109,7 +112,7 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
       name: '',
       partner_code: '',
       phone: '',
-      email: '',
+      email,
       password: '',
       address: {
         address_line1: '',
@@ -119,7 +122,7 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
         country: '',
       },
     }),
-    []
+    [email]
   );
 
   const methods = useForm({
@@ -139,6 +142,8 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
   const otherDistrict = watch('address.other_district');
 
   const onSubmit = handleSubmit(async (data) => {
+
+    
     const registerData = {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
@@ -151,6 +156,9 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
       },
     };
 
+    console.log('school registred data',registerData);
+    
+
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
         delete registerData[key];
@@ -160,27 +168,19 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
         delete registerData[key];
       });
     }
-    const credentials = {
-      state: {
-        ...data,
-        partner_code: partnerCode || partnerCodeCheck,
-        address: {
-          ...data?.address,
-          country: selectedCountry,
-          state: selectedState,
-          district: selectedDistrict || null,
-        },
-      },
+     const credentials = {
+      state: registerData,
       reset,
-      enqueueSnackbar,
-      openDialog,
+      dispatch,
+      router,
     };
-    dispatch(registerSchool(credentials));
+    dispatch(registerSchoolV2(credentials));
   });
+
+
   const handlePartnerCodeChange = (event) => {
     const { value } = event.target;
-    console.log('Partner Code Value:', value);
-    setPartnerCodeCheck(value); // Update the partner code state
+    setPartnerCodeCheck(value);
   };
 
   useEffect(() => {
@@ -197,8 +197,7 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
     }
   }, [dispatch, partnerCodeCheck]);
 
-  console.log('Selected Lab Model:', selectedCountry);
-  console.log('search Lab Model:', searchValue);
+
   const optionCountry = [
     { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
@@ -617,4 +616,5 @@ export default function SchoolRegistrationForm({ openDialog, isNewUser }) {
 SchoolRegistrationForm.propTypes = {
   openDialog: PropTypes.func,
   isNewUser: PropTypes.any,
+  email: PropTypes.any
 };
