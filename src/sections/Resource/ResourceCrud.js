@@ -30,6 +30,7 @@ import { createResource, updateResourceDetails } from 'src/server/api/resource';
 // import Iconify from 'src/components/iconify';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
+// import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 import { RHFSelect, RHFTextField, OspSelectAutocomplete } from 'src/components/hook-form';
 // import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
@@ -212,6 +213,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     reset,
     watch,
     control,
+    setValue,
   } = methods;
 
   const handleClear = () => {
@@ -271,6 +273,12 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     },
   ];
 
+  useEffect(() => {
+    if (!isExternalUrl) {
+      setValue('external_url', '');
+    }
+  }, [isExternalUrl, setValue]);
+
   // const handleRemoveFile = () => {
   //   setFilePreview([]);
   // };
@@ -291,6 +299,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           name="category"
           label="Category"
           size="small"
+          required
           InputLabelProps={{ shrink: true }}
         >
           {types?.map((type) => (
@@ -308,6 +317,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionLabModel}
             defaultValue={defaultLabModel || []}
             multiple
+            required={category === 'school'}
             label="Lab Models"
             handleTextFieldChange={handleTextFieldChangeLabModel}
             size="small"
@@ -322,6 +332,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionCourse}
             defaultValue={defaultCourses || []}
             multiple
+            required={category === 'course'}
             label="Courses"
             handleTextFieldChange={handleTextFieldChangeCourse}
             size="small"
@@ -378,6 +389,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           name="media_type"
           label="File Type"
           size="small"
+          required
           InputLabelProps={{ shrink: true }}
         >
           {fileType?.map((type) => (
