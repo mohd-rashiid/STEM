@@ -32,6 +32,7 @@ export default function EmailOtpForm({ name }) {
   const {
     loadingPartner,
     loadingSchool,
+    loadingStudent,
     userDataPartner,
     userDataSchool,
     userDataAcademy,
@@ -127,6 +128,22 @@ export default function EmailOtpForm({ name }) {
     }
   };
 
+  const setloading = () => {
+    if (isOtp?.value) {
+      return otpLoading;
+    }
+    if (name === 'Partner') {
+      return loadingPartner;
+    }
+    if (name === 'School') {
+      return loadingSchool;
+    }
+    if (name === 'Academy') {
+      return loadingStudent;
+    }
+    return '';
+  };
+
   const renderProfile = (
     <Card sx={{ mb: 5, width: isMobile ? 400 : 450 }}>
       {!mdUp && <CardHeader title="Details" />}
@@ -197,16 +214,14 @@ export default function EmailOtpForm({ name }) {
           variant="contained"
           size="large"
           fullWidth
-          loading={
-            isSubmitting ||
-            // eslint-disable-next-line no-nested-ternary
-            (isOtp?.value ? otpLoading : name === 'Partner' ? loadingPartner : loadingSchool)
-          }
+          loading={isSubmitting || setloading()}
           sx={{
-            backgroundColor: '#ED672B',
+            backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B', 
             fontSize: mdUp ? '16px' : '12px',
             color: 'white',
-            '&:hover': { backgroundColor: '#ED672B', color: 'white' },
+            '&:hover': {
+              backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B', 
+            },
           }}
         >
           {isOtp?.value ? 'Verify email' : 'Send Otp'}

@@ -18,7 +18,7 @@ export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 export const LOC_BASE_URL = 'http://192.168.1.37:5000/';
 
 const axios = axiosApi.create({
-  baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
+  baseURL: env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL,
 });
 
 axios.interceptors.request.use(

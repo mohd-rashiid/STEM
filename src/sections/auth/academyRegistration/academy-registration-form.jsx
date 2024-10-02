@@ -13,7 +13,13 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Grid, Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
+import {
+  Button,
+  TextField,
+  IconButton,
+  Autocomplete,
+  InputAdornment,
+} from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -25,8 +31,8 @@ import { CheckPartnerCode } from 'src/server/api/school';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
@@ -51,7 +57,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   const [selectedCode, setSelectedCode] = useState('91');
 
   const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
-  // country
+
   // country
   const [selectedCountry, setSelectedCountry] = useState({
     label: '',
@@ -102,7 +108,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   const defaultValues = useMemo(
     () => ({
       name: '',
-      grade: 'GRADE_1',
+      grade: '',
       phone: '',
       email,
       password: '',
@@ -273,6 +279,60 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       value: results?._id,
     })),
   ];
+  const Grades = [
+    {
+      label: 'Grade 1',
+      value: 'GRADE_1',
+    },
+    {
+      label: 'Grade 2',
+      value: 'GRADE_2',
+    },
+    {
+      label: 'Grade 3',
+      value: 'GRADE_3',
+    },
+    {
+      label: 'Grade 4',
+      value: 'GRADE_4',
+    },
+    {
+      label: 'Grade 5',
+      value: 'GRADE_5',
+    },
+    {
+      label: 'Grade 6',
+      value: 'GRADE_6',
+    },
+    {
+      label: 'Grade 7',
+      value: 'GRADE_7',
+    },
+    {
+      label: 'Grade 8',
+      value: 'GRADE_8',
+    },
+    {
+      label: 'Grade 9',
+      value: 'GRADE_9',
+    },
+    {
+      label: 'Grade 10',
+      value: 'GRADE_10',
+    },
+    {
+      label: 'Grade 11',
+      value: 'GRADE_11',
+    },
+    {
+      label: 'Grade 12',
+      value: 'GRADE_12',
+    },
+    {
+      label: 'Graduate',
+      value: 'GRADUATE',
+    },
+  ];
 
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
@@ -282,12 +342,20 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             Add your details
           </Typography>
         </Stack>
-        <Grid container>
+        <Stack container>
           <RHFTextField required name="name" placeholder="School Name" label="School Name" />
-        </Grid>
-        <Grid>
-          <RHFTextField name="grade" placeholder="Grade" label="Grade" />
-        </Grid>
+        </Stack>
+        <Stack spacing={2} direction="row" mt="30px" mb="24px">
+          <RHFSelect native name="grade" label="Grade" InputLabelProps={{ shrink: true }}>
+
+            {Grades?.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </RHFSelect>
+        </Stack>
+
 
         <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
           <Autocomplete
@@ -523,7 +591,9 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           >
             Complete Registration
           </LoadingButton>
-          <Button onClick={() => setActiveTab(1)}>Back</Button>
+          <Button sx={{ marginTop: 2 }} onClick={() => setActiveTab(1)}>
+            Back
+          </Button>
           <Typography
             justifyContent="center"
             variant="caption"

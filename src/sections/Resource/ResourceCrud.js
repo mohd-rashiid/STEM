@@ -482,6 +482,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const onSubmit = handleSubmit(async (data) => {
     // Ensure file category is in uppercase
+
+    
     const labModels = data?.labmodels?.map((item) => item?.value);
     const coursesData = data?.courses?.map((item) => item?.value);
 

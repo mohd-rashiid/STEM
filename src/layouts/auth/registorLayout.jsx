@@ -2,13 +2,12 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { Box, Grid, Button, Typography } from '@mui/material';
-
-// ----------------------------------------------------------------------
-
+import { Box, Grid, Button, CardMedia, Typography } from '@mui/material'; // Import CardMedia
 import { useSelector } from 'react-redux';
 
 import { RouterLink } from 'src/routes/components';
+
+import academyLogo from 'src/assets/logo/Academy_logo.png';
 
 import Logo from 'src/components/logo';
 
@@ -73,7 +72,20 @@ export default function RegisterLayout({ children, image, name, text, route }) {
               color: 'white',
             }}
           >
-            {name === 'Academy' ? `Academy by STEM-Xpert ${name}` : `Register as a ${name}`}
+            {name === 'Academy' ? (
+              <CardMedia
+                component="img"
+                image={academyLogo}
+                alt="Academy Logo"
+                sx={{
+                  width: '382px',
+                  height: 'auto',
+                  mb: 1,
+                }}
+              />
+            ) : (
+              `Register as a ${name}`
+            )}
           </Typography>
           <Typography
             variant="caption"
@@ -87,6 +99,8 @@ export default function RegisterLayout({ children, image, name, text, route }) {
           >
             {text}
           </Typography>
+
+          {/* Conditionally render Academy logo */}
         </Stack>
       </Stack>
       <Stack
