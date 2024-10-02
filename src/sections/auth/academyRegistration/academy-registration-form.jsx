@@ -13,13 +13,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import {
-  Button,
-  TextField,
-  IconButton,
-  Autocomplete,
-  InputAdornment,
-} from '@mui/material';
+import { Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -347,7 +341,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
         </Stack>
         <Stack spacing={2} direction="row" mt="30px" mb="24px">
           <RHFSelect native name="grade" label="Grade" InputLabelProps={{ shrink: true }}>
-
             {Grades?.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -355,7 +348,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             ))}
           </RHFSelect>
         </Stack>
-
 
         <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
           <Autocomplete

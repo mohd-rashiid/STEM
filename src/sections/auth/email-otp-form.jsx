@@ -216,11 +216,11 @@ export default function EmailOtpForm({ name }) {
           fullWidth
           loading={isSubmitting || setloading()}
           sx={{
-            backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B', 
+            backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B',
             fontSize: mdUp ? '16px' : '12px',
             color: 'white',
             '&:hover': {
-              backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B', 
+              backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B',
             },
           }}
         >
