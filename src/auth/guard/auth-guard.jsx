@@ -38,7 +38,7 @@ function Container({ children }) {
   const { token } = useGetToken(TOKEN_PREFIX);
   const [checked, setChecked] = useState(false);
 
-  // console.log(token);
+  console.log(role);
 
   const check = useCallback(() => {
     if (!token) {
@@ -58,6 +58,7 @@ function Container({ children }) {
       if (role === 'school_user' && successRole) {
         dispatch(getSchoolUserProfile(credentials));
       }
+
     }
   }, [dispatch, enqueueSnackbar, role, router, successRole, token]);
 

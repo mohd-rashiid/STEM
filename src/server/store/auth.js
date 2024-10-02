@@ -13,10 +13,12 @@ import {
   confirmPassword,
   loginPartnerApi,
   otpVerification,
+  getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
   emailVerifyAcademy,
   studentRegisterApi,
+  updateStudentProfile
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -25,6 +27,7 @@ export const authSlice = createSlice({
     passwordLoading: false,
     forgottLoading: false,
     loading: false,
+    partner: {},
     loginLoading: false,
     otpLoading: false,
     error: {},
@@ -38,6 +41,37 @@ export const authSlice = createSlice({
   },
   reducers: {},
   extraReducers: {
+
+    // get single student profile
+    [getStudentProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.profile = action.payload;
+      state.error = {};
+    },
+    [getStudentProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+        // update student profile
+
+
+    [updateStudentProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateStudentProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [updateStudentProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // login
     [studentLoginApi.pending]: (state) => {
       state.loginLoading = true;

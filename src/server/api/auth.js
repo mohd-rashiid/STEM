@@ -2,10 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
+import { useSetRole, useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
+
+
 
 export const forgotPassword = createAsyncThunk(
   'auth/forgot',
@@ -337,6 +339,40 @@ export const registerAcademyV2 = createAsyncThunk(
     }
   }
 );
+
+
+export const updateStudentProfile = createAsyncThunk(
+  'student/profile/update',
+  async ({ enqueueSnackbar, state }) => {
+    try {
+      const response = await put(`/student/update`, state);
+      if (response?._id) {
+        enqueueSnackbar('Profile Updated Successfully');
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getStudentProfile = createAsyncThunk('student/profile', async ({ dispatch }) => {
+  try {
+    const response = await get('/student/profile');
+    if (response) {
+      useSetEncryptLocalData('isOnBoarded', response?.is_onboarded);
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
+
+
 
 export const otpVerification = createAsyncThunk(
   'otp/verify',

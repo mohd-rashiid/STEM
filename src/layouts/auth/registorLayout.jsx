@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 import { RouterLink } from 'src/routes/components';
 
-import academyLogo from 'src/assets/logo/Academy_logo.png';
+import academyLogo from 'src/assets/logo/Academy_logo.png.png';
 
 import Logo from 'src/components/logo';
 
