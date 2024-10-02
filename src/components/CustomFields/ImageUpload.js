@@ -185,7 +185,7 @@ export const FileUploadCustom = ({
     theme?.handleDrop(file);
   };
 
-  const extension = imagesPreview && imagesPreview[0]?.url.split('.').pop().toLowerCase();
+  const extension = imagesPreview?.length && imagesPreview[0]?.url?.split('.').pop().toLowerCase();
 
   const moveImage = (fromIndex, toIndex) => {
     const updatedImages = [...imagesPreview];

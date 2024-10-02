@@ -7,12 +7,12 @@ import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import { Tab, Tabs } from '@mui/material';
+// import { Tab, Tabs } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+// import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
@@ -59,7 +59,7 @@ export default function PartneredSchools() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
-  const theme = useTheme();
+  // const theme = useTheme();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
@@ -77,7 +77,6 @@ export default function PartneredSchools() {
   // console.log('subpartner schools', subPartnerList);
 
   // console.log('subpartner schools',partnerSchool);
-  console.log('partner type', partnerProfile.type);
 
   console.log(loading);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
@@ -91,7 +90,8 @@ export default function PartneredSchools() {
 
   const [partnerSchoolSingleViewDialog, setPartnerSchoolSingleViewDialog] = useState(false);
   const [partnerSchoolId, setPartnerSchoolId] = useState({});
-  const [sortTab, setSortTab] = useState('direct');
+  // const [sortTab, setSortTab] = useState('direct');
+  const sortTab = 'direct';
 
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -306,22 +306,54 @@ export default function PartneredSchools() {
               name: ' Partnered Schools',
             },
           ]}
-          // action={
-          //   <Button
-          //     onClick={() => setOpenCreateSchoolDialog(true)}
-          //     variant="contained"
-          //     startIcon={<Iconify icon="mingcute:add-line" />}
-          //   >
-          //     New School
-          //   </Button>
-          // }
+          action={
+            <>
+              {partnerProfile?.type !== 'affiliate' &&
+                ExcelData &&
+                ExcelData?.schools &&
+                ExcelData?.schools?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
+
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="School List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {ExcelData?.schools.length})
+                    </CSVLink>
+                  </Button>
+                )}
+            </>
+            // <Button
+            //   onClick={() => setOpenCreateSchoolDialog(true)}
+            //   variant="contained"
+            //   startIcon={<Iconify icon="mingcute:add-line" />}
+            // >
+            //   New School
+            // </Button>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
         />
 
         <Card>
-          {partnerProfile?.type !== 'affiliate' && (
+          {/* {partnerProfile?.type !== 'affiliate' && (
             <Tabs
               value={sortTab}
               onChange={(e, newValue) => setSortTab(newValue)}
@@ -334,40 +366,7 @@ export default function PartneredSchools() {
                 <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
               ))}
             </Tabs>
-          )}
-
-          <Stack padding="5px" flexDirection="row" justifyContent="flex-end" alignItems="center">
-            {partnerProfile?.type !== 'affiliate' &&
-              ExcelData &&
-              ExcelData?.schools &&
-              ExcelData?.schools?.length > 0 && (
-                <Button
-                  sx={{
-                    borderRadius: '8px',
-                    padding: '6px 16px',
-                    fontSize: '14px',
-
-                    backgroundColor: '#fda92d',
-                    ':hover': { backgroundColor: '#B66816' },
-                  }}
-                >
-                  <CSVLink
-                    data={excelDownloadData}
-                    headers={headers}
-                    filename="School List.csv"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.schools.length})
-                  </CSVLink>
-                </Button>
-              )}
-          </Stack>
+          )} */}
           <PartnerSchoolTableToolbar
             filters={sortTab}
             isSearchAvailable
