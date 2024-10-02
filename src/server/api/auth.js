@@ -7,8 +7,6 @@ import { useSetRole, useSetToken, useSetEncryptLocalData } from 'src/hooks/useHa
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
-
-
 export const forgotPassword = createAsyncThunk(
   'auth/forgot',
   async ({ state, enqueueSnackbar, handleRoles }) => {
@@ -340,7 +338,6 @@ export const registerAcademyV2 = createAsyncThunk(
   }
 );
 
-
 export const updateStudentProfile = createAsyncThunk(
   'student/profile/update',
   async ({ enqueueSnackbar, state }) => {
@@ -371,8 +368,6 @@ export const getStudentProfile = createAsyncThunk('student/profile', async ({ di
     throw error?.response?.data?.message;
   }
 });
-
-
 
 export const otpVerification = createAsyncThunk(
   'otp/verify',
