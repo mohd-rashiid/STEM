@@ -98,8 +98,9 @@
   .partner-register {
     .register-view-container {
       position: absolute;
-      top: 20%;
-      left: 50%;
+      top: 22%;
+      right: 0;
+      // left: 80%;
       transform: translateX(-50%);
       @media screen and (max-width: 996px) {
         top: 10%;

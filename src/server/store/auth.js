@@ -12,8 +12,13 @@ import {
   studentLoginApi,
   confirmPassword,
   loginPartnerApi,
+  otpVerification,
+  getStudentProfile,
   updateUserProfile,
+  registerAcademyV2,
+  emailVerifyAcademy,
   studentRegisterApi,
+  updateStudentProfile
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -22,16 +27,51 @@ export const authSlice = createSlice({
     passwordLoading: false,
     forgottLoading: false,
     loading: false,
+    partner: {},
     loginLoading: false,
+    otpLoading: false,
     error: {},
     user: {
       email: '',
       username: '',
       isActive: false,
     },
+    otpData: {},
+    userData: {},
   },
   reducers: {},
   extraReducers: {
+
+    // get single student profile
+    [getStudentProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.profile = action.payload;
+      state.error = {};
+    },
+    [getStudentProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+        // update student profile
+
+
+    [updateStudentProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateStudentProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [updateStudentProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // login
     [studentLoginApi.pending]: (state) => {
       state.loginLoading = true;
@@ -70,6 +110,34 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
+
+    // register academy details
+    [emailVerifyAcademy.pending]: (state) => {
+      state.otpLoading = true;
+    },
+    [emailVerifyAcademy.fulfilled]: (state, action) => {
+      state.otpLoading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [emailVerifyAcademy.rejected]: (state, action) => {
+      state.otpLoading = false;
+      state.error = action.error;
+    },
+    // register school details
+    [registerAcademyV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerAcademyV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [registerAcademyV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     /// admin login
     [adminLoginApi.pending]: (state) => {
       state.loginLoading = true;
@@ -192,6 +260,19 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [updatePassword.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [otpVerification.pending]: (state) => {
+      state.loading = true;
+    },
+    [otpVerification.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.otpData = action.payload;
+      state.error = {};
+    },
+    [otpVerification.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -6,8 +6,10 @@ import {
   getAllSchool,
   deleteSchool,
   registerSchool,
+  registerSchoolV2,
   getSchoolDetails,
   CheckPartnerCode,
+  emailVerifySchool,
   updateSchoolDetails,
 } from '../api/school';
 
@@ -21,6 +23,7 @@ export const schoolSlice = createSlice({
     checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
+    userData: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -53,6 +56,33 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // register school details
+    [emailVerifySchool.pending]: (state) => {
+      state.loading = true;
+    },
+    [emailVerifySchool.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [emailVerifySchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // register school details
+    [registerSchoolV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [registerSchoolV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [registerSchoolV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // create school details
     [createSchool.pending]: (state) => {
       state.loading = true;

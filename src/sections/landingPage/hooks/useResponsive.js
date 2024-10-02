@@ -50,8 +50,6 @@ export function useWidth() {
 export function useDevice() {
   const width = useWidth();
 
-  console.log(width);
-
   const isMobile = width === 'xs' || width === 'sm';
 
   return {

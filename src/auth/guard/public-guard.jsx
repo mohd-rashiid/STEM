@@ -9,7 +9,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
-import { getUserProfile } from 'src/server/api/auth';
+import { getStudentProfile } from 'src/server/api/auth';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -54,7 +54,7 @@ function Container({ children, isProtected }) {
       enqueueSnackbar,
     };
     if (role === 'student' && token) {
-      dispatch(getUserProfile(credentials));
+      dispatch(getStudentProfile(credentials));
     }
   }, [dispatch, enqueueSnackbar, role, token]);
 

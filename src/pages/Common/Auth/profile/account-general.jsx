@@ -18,6 +18,7 @@ import MailOutlineIcon from '@mui/icons-material/MailOutline';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { updateStudentProfile } from 'src/server/api/auth';
 import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 
@@ -29,10 +30,11 @@ export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
-  const { loading, schoolUserProfile, partnerProfile } = useSelector((state) => ({
+  const { loading, schoolUserProfile, partnerProfile, studentProfile } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
     schoolUserProfile: state.schoolUser.schoolUserProfile,
+    studentProfile: state.auth.profile,
   }));
 
   const UpdateUserSchema = Yup.object().shape({
@@ -44,10 +46,14 @@ export default function AccountGeneral() {
       .max(10, 'Phone must not exceed 10 characters'),
   });
 
+  console.log('school profile', schoolUserProfile);
+
+  console.log('student profile', studentProfile);
+
   const defaultValues = {
-    name: schoolUserProfile?.name || partnerProfile?.name || '',
-    email: schoolUserProfile?.email || partnerProfile?.email || '',
-    phone: schoolUserProfile?.phone || partnerProfile?.phone || '',
+    name: schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name || '',
+    email: schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email || '',
+    phone: schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone || '',
   };
 
   const methods = useForm({
@@ -69,8 +75,20 @@ export default function AccountGeneral() {
       dispatch,
       enqueueSnackbar,
     };
+
+    const studentCredentials = {
+      state: {
+        ...data,
+        grade: studentProfile?.grade,
+      },
+      dispatch,
+      enqueueSnackbar,
+    };
+
     if (role === 'partner') {
       dispatch(updatePartnerProfile(credentials));
+    } else if (role === 'student') {
+      dispatch(updateStudentProfile(studentCredentials));
     } else {
       dispatch(updateSchoolUserProfile(credentials));
     }
@@ -78,11 +96,11 @@ export default function AccountGeneral() {
 
   useEffect(() => {
     reset({
-      name: schoolUserProfile?.name || partnerProfile?.name,
-      email: schoolUserProfile?.email || partnerProfile?.email,
-      phone: schoolUserProfile?.phone || partnerProfile?.phone,
+      name: schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name,
+      email: schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email,
+      phone: schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone,
     });
-  }, [reset, schoolUserProfile, partnerProfile]);
+  }, [reset, schoolUserProfile, partnerProfile, studentProfile]);
 
   const headPartnerDetails = [
     {

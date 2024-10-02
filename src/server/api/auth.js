@@ -2,10 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetRole, useSetToken } from 'src/hooks/useHandleSessions';
+import { useSetRole, useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
+
+
 
 export const forgotPassword = createAsyncThunk(
   'auth/forgot',
@@ -288,6 +290,106 @@ export const studentRegisterApi = createAsyncThunk(
     } catch (error) {
       enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
 
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const emailVerifyAcademy = createAsyncThunk(
+  'student/register',
+  async ({ state, dispatch, handleOtpCode }) => {
+    try {
+      const URL = `/student/v2/register`;
+      const response = await post(URL, state);
+      if (response?.user) {
+        if (handleOtpCode) {
+          handleOtpCode();
+        }
+        dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const registerAcademyV2 = createAsyncThunk(
+  'student/register/v2',
+  async ({ state, reset, dispatch, router }) => {
+    try {
+      const URL = '/student/v2/profile/new';
+      const response = await post(URL, state);
+      if (response) {
+        if (reset) {
+          reset();
+        }
+        if (router) {
+          router.push(paths.public.academy_login);
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+
+export const updateStudentProfile = createAsyncThunk(
+  'student/profile/update',
+  async ({ enqueueSnackbar, state }) => {
+    try {
+      const response = await put(`/student/update`, state);
+      if (response?._id) {
+        enqueueSnackbar('Profile Updated Successfully');
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getStudentProfile = createAsyncThunk('student/profile', async ({ dispatch }) => {
+  try {
+    const response = await get('/student/profile');
+    if (response) {
+      useSetEncryptLocalData('isOnBoarded', response?.is_onboarded);
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});
+
+
+
+export const otpVerification = createAsyncThunk(
+  'otp/verify',
+  async ({ state, dispatch, email }) => {
+    try {
+      const response = await post('/verify_otp', state);
+      dispatch(activeSnack({ type: 'success', message: response?.message }));
+      if (response) {
+        useSetToken(response?.token);
+        return {
+          response,
+          email,
+        };
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
   }
