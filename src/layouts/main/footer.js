@@ -219,12 +219,23 @@ const Footer = () => {
                 >
                   Follow Us!
                 </Typography>
-                <Box
+                {/* <Box
                   sx={{
                     display: 'flex',
                     flexWrap: 'wrap',
                     alignItems: 'center',
                     color: '#d9cbcb',
+                  }}
+                > */}
+                <Box
+                  columnGap={0}
+                  rowGap={2}
+                  display="grid"
+                  gridTemplateColumns={{
+                    xs: `repeat(4, 1fr)`,
+                    sm: `repeat(4, 1fr)`,
+                    md: `repeat(4, 1fr)`,
+                    lg: `repeat(5, 1fr)`,
                   }}
                 >
                   {socialLinks?.whatsapp_chanel && (
@@ -234,7 +245,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <WhatsAppIcon
+                        fontSize="large"
+                        sx={{ color: '#25d366', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                   {socialLinks?.instagram && (
@@ -244,7 +258,7 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <InstagramIcon fontSize="large" className="instagram-gradient" />
                     </a>
                   )}
                   {socialLinks?.facebook && (
@@ -254,7 +268,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <FacebookIcon
+                        fontSize="large"
+                        sx={{ color: '#316FF6', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                   {socialLinks?.youtube && (
@@ -264,7 +281,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <YouTubeIcon
+                        fontSize="large"
+                        sx={{ color: '#FF0000', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                   {socialLinks?.telegram && (
@@ -274,7 +294,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <TelegramIcon
+                        fontSize="large"
+                        sx={{ color: '#229ED9', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                   {socialLinks?.x && (
@@ -284,7 +307,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <XIcon
+                        fontSize="large"
+                        sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                   {socialLinks?.linkedIn && (
@@ -294,7 +320,10 @@ const Footer = () => {
                       style={{ textDecoration: 'none', color: '#d9cbcb' }}
                       rel="noreferrer"
                     >
-                      <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                      <LinkedInIcon
+                        fontSize="large"
+                        sx={{ color: '#0077B5', borderRadius: '7px' }}
+                      />
                     </a>
                   )}
                 </Box>
