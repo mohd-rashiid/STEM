@@ -88,9 +88,6 @@ export const CheckPartnerCode = createAsyncThunk('partnerCode/check', async ({ s
 export const createSchool = createAsyncThunk(
   'school/create',
   async ({ state, dispatch, handleClose, handleClear }) => {
-
-    console.log('api called');
-    
     try {
       const URL = `/school/admin/new`;
       const response = await post(URL, state);

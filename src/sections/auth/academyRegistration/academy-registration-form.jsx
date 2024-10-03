@@ -151,7 +151,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       },
     };
 
-
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
         delete registerData[key];
@@ -409,7 +408,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
                 )}
               />
             )}
-
 
             {!UAE_COUNTRY_ID && selectedState?.value && (
               <Autocomplete
