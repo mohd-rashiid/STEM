@@ -31,5 +31,5 @@ export function RHFPhoneInput({ name, helperText, setSelectedCode, ...other }) {
 RHFPhoneInput.propTypes = {
   helperText: PropTypes.string,
   name: PropTypes.string,
-  setSelectedCode: PropTypes.any
+  setSelectedCode: PropTypes.any,
 };

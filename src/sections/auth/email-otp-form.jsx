@@ -13,8 +13,9 @@ import LoadingButton from '@mui/lab/LoadingButton';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useResponsive } from 'src/hooks/use-responsive';
 
-import { otpVerification } from 'src/server/api/auth';
+import { emailVerifySchool } from 'src/server/api/school';
 import { emailVerifyPartner } from 'src/server/api/partner';
+import { otpVerification, emailVerifyAcademy } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
@@ -28,11 +29,39 @@ export default function EmailOtpForm({ name }) {
   const { isMobile } = useDevice();
   const isOtp = useBoolean(false);
 
-  const { loading, userData, otpLoading } = useSelector((state) => ({
-    loading: state.partner.loading,
-    userData: state.partner.userData,
+  const {
+    loadingPartner,
+    loadingSchool,
+    loadingStudent,
+    userDataPartner,
+    userDataSchool,
+    userDataAcademy,
+    otpLoading,
+  } = useSelector((state) => ({
+    loadingPartner: state.partner.loading,
+    loadingSchool: state.school.loading,
+    loadingStudent: state.auth.otpLoading,
+    userDataPartner: state.partner.userData,
+    userDataSchool: state.school.userData,
+    userDataAcademy: state.auth.userData,
     otpLoading: state.auth.loading,
   }));
+
+  console.log('user data', userDataAcademy);
+
+  const handleUserData = () => {
+    if (name === 'Partner') {
+      return userDataPartner;
+    }
+    if (name === 'School') {
+      return userDataSchool;
+    }
+    if (name === 'Academy') {
+      return userDataAcademy;
+    }
+
+    return '';
+  };
 
   const [email, setEmail] = useState('');
 
@@ -57,6 +86,8 @@ export default function EmailOtpForm({ name }) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log('email data school ', data);
+
     setEmail(data?.email);
     const credentials = {
       state: data,
@@ -66,16 +97,20 @@ export default function EmailOtpForm({ name }) {
     const otpCredentials = {
       state: {
         otp: data?.otp,
-        userId: userData?.user,
+        userId: handleUserData()?.user,
       },
       handleOtpCode,
       dispatch,
       email,
     };
-    if (isOtp?.value && userData?.user) {
+    if (isOtp?.value && handleUserData()?.user) {
       dispatch(otpVerification(otpCredentials));
     } else if (name === 'Partner') {
       dispatch(emailVerifyPartner(credentials));
+    } else if (name === 'School') {
+      dispatch(emailVerifySchool(credentials));
+    } else if (name === 'Academy') {
+      dispatch(emailVerifyAcademy(credentials));
     }
   });
 
@@ -84,7 +119,29 @@ export default function EmailOtpForm({ name }) {
       state: { email },
       dispatch,
     };
-    dispatch(emailVerifyPartner(credentials));
+    if (name === 'Partner') {
+      dispatch(emailVerifyPartner(credentials));
+    } else if (name === 'School') {
+      dispatch(emailVerifySchool(credentials));
+    } else if (name === 'Academy') {
+      dispatch(emailVerifyAcademy(credentials));
+    }
+  };
+
+  const setloading = () => {
+    if (isOtp?.value) {
+      return otpLoading;
+    }
+    if (name === 'Partner') {
+      return loadingPartner;
+    }
+    if (name === 'School') {
+      return loadingSchool;
+    }
+    if (name === 'Academy') {
+      return loadingStudent;
+    }
+    return '';
   };
 
   const renderProfile = (
@@ -136,7 +193,7 @@ export default function EmailOtpForm({ name }) {
             <RHFCode length={4} name="otp" />
             <Typography variant="caption" color="text.disabled" display="flex" gap={0.5}>
               {`Didn't get your code? Resend`}
-              {isOtp?.value && loading ? (
+              {isOtp?.value && (name === 'Partner' ? loadingPartner : loadingSchool) ? (
                 <CircularProgress color="primary" size={15} />
               ) : (
                 <Typography
@@ -157,12 +214,14 @@ export default function EmailOtpForm({ name }) {
           variant="contained"
           size="large"
           fullWidth
-          loading={isSubmitting || isOtp?.value ? otpLoading : loading}
+          loading={isSubmitting || setloading()}
           sx={{
-            backgroundColor: '#ED672B',
+            backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B',
             fontSize: mdUp ? '16px' : '12px',
             color: 'white',
-            '&:hover': { backgroundColor: '#ED672B', color: 'white' },
+            '&:hover': {
+              backgroundColor: name === 'Academy' ? '#1A447B' : '#ED672B',
+            },
           }}
         >
           {isOtp?.value ? 'Verify email' : 'Send Otp'}

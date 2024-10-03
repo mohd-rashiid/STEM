@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -17,6 +18,12 @@ export default function SchoolRegistrationView({ id }) {
 
   const currentJob = _jobs.find((job) => job.id === id);
 
+  const { otpData } = useSelector((state) => ({
+    otpData: state.auth.otpData,
+  }));
+
+  const email = otpData?.email;
+  const isNewUser = otpData?.response?.is_new_user;
   const openDialogBool = useBoolean();
 
   const openDialogFun = () => openDialogBool.onTrue();
@@ -29,7 +36,12 @@ export default function SchoolRegistrationView({ id }) {
   return (
     <>
       <SchoolRegistrationSuccessDialog open={openDialogBool.value} onClose={closeDialogFun} />
-      <SchoolRegistrationForm currentJob={currentJob} openDialog={openDialogFun} />
+      <SchoolRegistrationForm
+        currentJob={currentJob}
+        openDialog={openDialogFun}
+        email={email}
+        isNewUser={isNewUser}
+      />
     </>
   );
 }

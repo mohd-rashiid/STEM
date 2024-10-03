@@ -17,7 +17,7 @@ import { countries } from 'src/assets/data/countries';
 import Iconify from '../iconify';
 // import { FlagIcon } from './flag-icon';
 import { usePopover } from '../custom-popover';
-import {  getCountry, applyFilter } from './utils';
+import { getCountry, applyFilter } from './utils';
 import SearchNotFound from '../search-not-found/search-not-found';
 
 // ----------------------------------------------------------------------
@@ -98,7 +98,7 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
         }}
         anchorOrigin={{ vertical: 'center', horizontal: 'right' }}
         transformOrigin={{ vertical: 'center', horizontal: 'right' }}
-        className='country_code_popover'
+        className="country_code_popover"
         slotProps={{
           paper: {
             sx: {
