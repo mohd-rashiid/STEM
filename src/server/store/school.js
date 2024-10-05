@@ -152,15 +152,11 @@ export const schoolSlice = createSlice({
       state.loading = true;
     },
     [deleteSchool.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.schools;
-      console.log('JSON State :', jsonState);
-
+      const jsonState = covertToJSON(state)?.school;
       const modifiedSchoolList = {
         ...jsonState,
         schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
       };
-
       state.loading = false;
       state.school = modifiedSchoolList;
       state.error = {};

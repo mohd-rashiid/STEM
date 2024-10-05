@@ -15,6 +15,7 @@
 .css-1ajpnr9-MuiFormLabel-root-MuiInputLabel-root.MuiInputLabel-shrink {
   background-color: transparent !important;
 }
+
 .MuiTypography-body2,
 .MuiTypography-root,
 .non-select,
@@ -34,52 +35,62 @@
     0% {
       transform: scale(1);
     }
+
     50% {
       transform: scale(1.1);
     }
+
     100% {
       transform: scale(1);
     }
   }
 }
+
 .image-contain {
   .css-3j6ntj,
   MuiBox-root.css-3j6ntj {
     object-fit: contain !important;
   }
 }
+
 .main-head-search {
   .css-1lblljk-MuiInputBase-input-MuiOutlinedInput-input {
     padding-top: 12px;
     padding-bottom: 12px;
   }
 }
+
 .no-hover-effect {
   &:hover {
     color: #1a447b !important;
     background-color: #d9deff !important;
   }
 }
+
 .my-pdf-reader {
   iframe.ndfHFb-c4YZDc-i5oIFb.ndfHFb-c4YZDc-e1YmVc .ndfHFb-c4YZDc-Wrql6b {
     display: none !important;
   }
+
   // .my-pdf-reader-iframe {
   //   .ndfHFb-c4YZDc-i5oIFb.ndfHFb-c4YZDc-e1YmVc .ndfHFb-c4YZDc-Wrql6b {
   //     display: none !important;
   //   }
   // }
 }
+
 .MuiFormLabel-asterisk.MuiInputLabel-asterisk,
 .MuiFormLabel-asterisk.MuiInputLabel-asterisk.css-1ecnysf,
 .MuiFormLabel-asterisk.MuiInputLabel-asterisk.css-4pefzv-MuiFormLabel-asterisk {
   color: red !important;
 }
+
 .hover-show-container {
   .hover-show {
     opacity: 0;
     visibility: hidden;
   }
+
   &:hover {
     .hover-show {
       opacity: 1;
@@ -95,18 +106,21 @@
 .partner-register-container {
   // position: relative;
   padding: 0 25px;
+
   .partner-register {
     .register-view-container {
       position: absolute;
-      top: 22%;
-      right: 0;
-      // left: 80%;
+      top: 20%;
+      // right: 0;
+      left: 50%;
       transform: translateX(-50%);
+
       @media screen and (max-width: 996px) {
         top: 10%;
       }
     }
   }
+
   // .partner-register {
   //   margin-top: -30rem;
   //   width: 600px;
@@ -135,41 +149,52 @@
   .css-w8cakf-MuiFormLabel-root-MuiInputLabel-root {
     top: -5px;
   }
+
   .css-698ggw {
     height: 43px !important;
   }
+
   .css-em49yw .MuiOutlinedInput-root {
     height: 43px !important;
   }
+
   .css-1cw0187 {
     height: 43px !important;
   }
+
   .css-3wnyxb .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
     height: 43px !important;
   }
+
   .css-3wnyxb .MuiOutlinedInput-root {
     height: 43px !important;
   }
+
   .MuiAutocomplete-hasPopupIcon.css-em49yw .MuiOutlinedInput-root,
   .MuiAutocomplete-hasClearIcon.css-em49yw .MuiOutlinedInput-root {
     height: 43px !important;
   }
+
   .css-fq2zi1 {
     top: -5px;
   }
+
   .css-4odwut-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root {
     height: 43px;
   }
+
   .css-1p61z7h-MuiInputBase-root-MuiOutlinedInput-root,
   .css-1qv85oo-MuiInputBase-root-MuiOutlinedInput-root {
     height: 43px;
   }
+
   .MuiFormControl-root {
     .css-ssonly-MuiInputBase-root-MuiOutlinedInput-root {
       height: 43px !important;
     }
   }
 }
+
 .chart-dropdown {
   .css-12geyt-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.MuiSelect-select {
     width: 35px;
@@ -178,12 +203,15 @@
     background-color: #f5f5f5;
   }
 }
+
 .color-danger {
   color: red !important;
 }
+
 .role-select-card {
   // background-color: #fff !important;
   transition: all ease-in-out 0.3s;
+
   &.inactive {
     &:hover {
       border-color: #dbe0e4 !important;
@@ -191,15 +219,18 @@
     }
   }
 }
+
 .step-wrapper {
   position: relative;
   min-height: 500px;
   margin: 0 5px;
+
   .stepper-button {
     position: absolute;
     width: 100%;
     bottom: 0;
   }
+
   .step {
     transition: all ease-in-out 0.6s;
     background: #fff;
@@ -208,24 +239,30 @@
     height: 100%;
     left: -33rem;
     margin-top: 2rem;
+
     &.active {
       left: 0;
     }
+
     &.inactive {
     }
   }
 }
+
 #responsive-dialog-title {
   overflow: hidden;
 }
+
 .partner-create-form {
   width: 500px;
 }
+
 .modal-input {
   .css-n26ql7-MuiInputBase-input-MuiOutlinedInput-input {
     padding: 4.5px 14px !important;
   }
 }
+
 .custom-accordion {
   .css-kdwozy-MuiPaper-root-MuiAccordion-root.Mui-expanded {
     margin: 0 !important;
@@ -242,25 +279,31 @@
     font-size: 12px; // Adjust the font size as needed
   }
 }
+
 textarea,
 input {
   font-size: 14px !important;
 }
+
 .select2-selection__control {
   border-radius: 8px !important;
   border: 1px solid #e8ecee !important;
 }
+
 .custom-select-ui {
   label {
     top: 0px;
   }
+
   .custom-select-ui-child {
     height: 55px;
   }
+
   .css-1x5orh4-MuiInputBase-root-MuiOutlinedInput-root-MuiSelect-root {
     height: 40px;
   }
 }
+
 // input::placeholder {
 //   font-size: 12px !important;
 // }
@@ -268,12 +311,14 @@ input {
 .box-shadow-unset {
   box-shadow: unset !important;
 }
+
 .partner-type-modal {
   .css-154lg22-MuiPaper-root-MuiDialog-paper {
     max-width: unset;
     min-width: 550px !important;
   }
 }
+
 .table-pd {
   .table-pd2 {
     .session-card-pd {
@@ -281,11 +326,13 @@ input {
     }
   }
 }
+
 .session-table {
   td {
     vertical-align: top;
     padding: 8px;
   }
+
   tr {
     max-width: 10px;
   }
@@ -295,60 +342,74 @@ input {
   .css-1j5s3cl {
     margin-bottom: 10px;
   }
+
   .css-48anut-MuiStack-root {
     margin-top: 15px;
   }
 }
+
 .card2 {
   .css-8145p1 {
     margin-bottom: 10px;
   }
+
   .css-48anut-MuiStack-root {
     margin-top: 15px;
   }
 }
+
 .card3 {
   .css-189e0nv {
     margin-bottom: 10px;
   }
+
   .css-1ludl2-MuiStack-root {
     margin-top: 15px;
   }
 }
+
 .single-view-taps {
   .single-view-tab {
     .css-heg063-MuiTabs-flexContainer {
       display: flex;
       flex-direction: column;
     }
+
     .css-6d3pg0-MuiTabs-indicator {
       display: none !important;
     }
   }
+
   #simple-tabpanel-0,
   #simple-tabpanel-1 {
     flex: 1;
   }
+
   .css-wdsdfe-MuiButtonBase-root-MuiTab-root.Mui-selected {
     border: 1px solid #009688;
     border-radius: 10px;
     color: #009688 !important;
   }
+
   .css-19kzrtu {
     padding: 0;
     padding-right: 4px !important;
   }
 }
+
 @media screen and (min-width: 1200px) {
   #sidebar-inActive {
     transition: all ease-in-out 0.3s;
     width: 65px;
+
     .css-mpr9kc-MuiPaper-root-MuiDrawer-paper {
       width: 65px;
     }
+
     .css-121b4uz-MuiListItemIcon-root {
       min-width: 48px;
     }
+
     .css-1y6sui9 {
       width: 65px !important;
     }
@@ -357,17 +418,20 @@ input {
   #sidebar-active {
     transition: all ease-in-out 0.3s;
     width: 280px;
+
     .css-mpr9kc-MuiPaper-root-MuiDrawer-paper {
       width: 280px;
     }
   }
 }
+
 @media screen and (max-width: 1200px) {
   #main-body-sidebar-active {
     padding-left: 30px;
     padding-right: 30px;
   }
 }
+
 #main-body-sidebar-inActive {
   .css-1oqqzyl-MuiContainer-root {
     @media (min-width: 1200px) {
@@ -380,9 +444,11 @@ input {
   border-radius: 6px;
   min-height: 40px !important;
 }
+
 .my-new-select .css-1jqq78o-placeholder {
   color: #212b36;
 }
+
 .session-update-form .css-1ifcsjq-MuiFormLabel-root-MuiInputLabel-root {
   z-index: -1 !important;
 }
@@ -391,12 +457,15 @@ input {
   z-index: 99;
   position: absolute;
 }
+
 .next-button.css-1umjv0b-MuiButtonBase-root-MuiButton-root.Mui-disabled {
   color: #fff !important;
 }
+
 .next-button.css-fkxtkf.Mui-disabled {
   color: #fff !important;
 }
+
 .div-chip {
   .div-delete {
     color: #cc3c1b !important;
@@ -411,66 +480,81 @@ input {
 .react-player-video {
   iframe {
     border-radius: 12px;
+
     @media screen and (max-width: 2560px) {
       width: 1000px;
       height: 550px;
     }
+
     @media screen and (max-width: 1800px) {
       width: 750px;
       height: 450px;
     }
+
     @media screen and (max-width: 1440px) {
       width: 720px;
       height: 450px;
     }
+
     @media screen and (max-width: 1024px) {
       width: 650px;
       height: 400px;
     }
+
     @media screen and (max-width: 768px) {
       width: 500px;
       height: 300px;
     }
   }
 }
+
 .testnew {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     max-width: 70% !important;
   }
+
   .css-1ft8eua {
     max-width: 70% !important;
   }
 }
+
 .testnew.template {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     max-width: 60% !important;
   }
+
   .css-1ft8eua {
     max-width: 60% !important;
   }
 }
+
 .type-div {
   clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%, 10% 50%);
 }
+
 .remove-clear {
   .css-1ynrp2g-MuiButtonBase-root-MuiIconButton-root-MuiAutocomplete-clearIndicator {
     display: none !important;
   }
+
   .css-mc4196 {
     display: none !important;
   }
 }
+
 .autoFill-field {
   .css-qt7vre-MuiInputBase-input-MuiOutlinedInput-input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 100px white inset !important;
     -webkit-text-fill-color: #434242 !important;
   }
 }
+
 .bg-color-remove {
   span {
     background-color: unset !important;
   }
 }
+
 // .slick-dots li.slick-active button:before {
 //   color: orange !important;
 // }
@@ -483,21 +567,38 @@ input {
     width: 10px !important;
     height: 10px !important;
   }
+
   .css-17i8vvn {
     width: 10px !important;
     height: 10px !important;
   }
 }
+
 .slick-dots li {
   width: 10px;
   height: 10px;
 }
+
 .ql-align-center {
   text-align: center !important;
 }
-.ql-align-right {
-  text-align: right !important;
+
+.instagram-gradient {
+  background: linear-gradient(45deg, #fd1d1d, #f77737, #e1306c, #c13584);
+  border-radius: 7px;
 }
-.ql-align-justify {
-  text-align: justify !important;
+
+.width-full-modal-school {
+  .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
+    width: 60%;
+    max-width: none !important;
+  }
+
+  .ql-align-right {
+    text-align: right !important;
+  }
+
+  .ql-align-justify {
+    text-align: justify !important;
+  }
 }

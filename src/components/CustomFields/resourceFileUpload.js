@@ -30,7 +30,7 @@ import Iconify from '../iconify';
 import { RHFUploadAvatar } from '../hook-form';
 import ImageDeleteError from './ImageDeleteError';
 import { activeSnack } from '../../server/store/common';
-import { post, frontEndUrl, TOKEN_PREFIX } from '../../server/api/http';
+import { post, TOKEN_PREFIX, backendEndUrl } from '../../server/api/http';
 
 export const ResourceFileUpload = ({
   title,
@@ -49,7 +49,7 @@ export const ResourceFileUpload = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `${frontEndUrl}/resources/admin/upload`;
+  const uploadBaseUrl = `${backendEndUrl}resources/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = isResource ? 500 : 2;
   const { token } = useGetToken(TOKEN_PREFIX);

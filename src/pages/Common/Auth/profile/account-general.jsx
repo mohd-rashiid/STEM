@@ -46,10 +46,6 @@ export default function AccountGeneral() {
       .max(10, 'Phone must not exceed 10 characters'),
   });
 
-  console.log('school profile', schoolUserProfile);
-
-  console.log('student profile', studentProfile);
-
   const defaultValues = {
     name: schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name || '',
     email: schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email || '',

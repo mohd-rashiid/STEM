@@ -58,7 +58,6 @@ function Container({ children }) {
       if (role === 'school_user' && successRole) {
         dispatch(getSchoolUserProfile(credentials));
       }
-
     }
   }, [dispatch, enqueueSnackbar, role, router, successRole, token]);
 

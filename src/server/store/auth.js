@@ -18,7 +18,7 @@ import {
   registerAcademyV2,
   emailVerifyAcademy,
   studentRegisterApi,
-  updateStudentProfile
+  updateStudentProfile,
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -41,7 +41,6 @@ export const authSlice = createSlice({
   },
   reducers: {},
   extraReducers: {
-
     // get single student profile
     [getStudentProfile.pending]: (state) => {
       state.loading = true;
@@ -56,8 +55,7 @@ export const authSlice = createSlice({
       state.error = action.error;
     },
 
-        // update student profile
-
+    // update student profile
 
     [updateStudentProfile.pending]: (state) => {
       state.loading = true;
