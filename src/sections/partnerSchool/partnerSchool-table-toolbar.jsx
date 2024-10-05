@@ -25,7 +25,7 @@ export default function PartnerSchoolTableToolbar({
   dateFilter,
   setSelectedLabModel,
   setSelectedPartner,
-  isSub
+  isSub,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -89,13 +89,13 @@ export default function PartnerSchoolTableToolbar({
 
   useEffect(() => {
     if (isSub) {
-    const credentials = {
-      page: 1,
-      search: searchValuePartner,
-      dispatch,
-    };
-    dispatch(getAllPartner(credentials));
-  }
+      const credentials = {
+        page: 1,
+        search: searchValuePartner,
+        dispatch,
+      };
+      dispatch(getAllPartner(credentials));
+    }
   }, [dispatch, searchValuePartner, isSub]);
 
   return (
@@ -172,34 +172,34 @@ export default function PartnerSchoolTableToolbar({
           />
         </Stack>
         {isSub && (
-        <Stack lg={3}>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: 300 }}
-            options={optionPartner}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChangePartner}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Partner"
-                onChange={handleTextFieldChangePartner}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Stack>
+          <Stack lg={3}>
+            <Autocomplete
+              id="country-select-demo"
+              sx={{ width: 300 }}
+              options={optionPartner}
+              autoHighlight
+              size="small"
+              className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangePartner}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Partner"
+                  onChange={handleTextFieldChangePartner}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
         )}
         <Stack flexDirection="row" lg={6}>
           <TextField
@@ -279,5 +279,5 @@ PartnerSchoolTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   setSelectedLabModel: PropTypes.any,
   setSelectedPartner: PropTypes.any,
-  isSub: PropTypes.any
+  isSub: PropTypes.any,
 };

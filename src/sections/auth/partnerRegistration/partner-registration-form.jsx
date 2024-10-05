@@ -228,7 +228,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
   };
   const optionState = [
     { label: 'Other', value: '' },
-    ...((stateList?.states) || []).map((results) => ({
+    ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -257,7 +257,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
 
   const optionDistrict = [
     { label: 'Other', value: '' },
-    ...((districtList?.districts) || []).map((results) => ({
+    ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),

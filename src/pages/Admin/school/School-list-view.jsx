@@ -241,7 +241,12 @@ export default function EarningListView() {
                     }}
                   >
                     <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {excelLoading ? <CircularProgress color='inherit' size={10} /> : ExcelData?.schools.length})
+                    {excelLoading ? (
+                      <CircularProgress color="inherit" size={10} />
+                    ) : (
+                      ExcelData?.schools.length
+                    )}
+                    )
                   </CSVLink>
                 </Button>
               )}

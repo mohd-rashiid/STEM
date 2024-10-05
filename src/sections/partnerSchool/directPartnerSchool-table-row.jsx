@@ -77,12 +77,8 @@ export default function DirectPartnerSchoolTableRow({
           {isSubPartner && (
             <TableCell align="left">
               <Stack direction="column" spacing={0.5}>
-                <Typography>
-                  {partner?.name}
-                </Typography>
-                <Typography variant="caption">
-                  {partner?.partner_type?.title}
-                </Typography>{' '}
+                <Typography>{partner?.name}</Typography>
+                <Typography variant="caption">{partner?.partner_type?.title}</Typography>{' '}
               </Stack>
             </TableCell>
           )}

@@ -100,7 +100,7 @@ export default function SubPartneredSchools() {
     table.rowsPerPage,
     storedRowsPerPage,
     partnerProfile?.type,
-    selectedPartner?.value
+    selectedPartner?.value,
   ]);
 
   useEffect(() => {
