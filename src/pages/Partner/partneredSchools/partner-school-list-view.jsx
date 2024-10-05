@@ -143,7 +143,7 @@ export default function PartneredSchools() {
         />
 
         <Card>
-           {partnerProfile?.type !== 'affiliate' && (
+          {partnerProfile?.type !== 'affiliate' && (
             <Tabs
               value={sortTab}
               onChange={(e, newValue) => setSortTab(newValue)}
