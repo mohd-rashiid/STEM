@@ -11,7 +11,6 @@ import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumbe
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
-import Grid from '@mui/material/Unstable_Grid2';
 // import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
@@ -243,7 +242,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
   };
   const optionState = [
     { label: 'Other', value: '' },
-    ...((searchValueState && stateList?.states) || []).map((results) => ({
+    ...((stateList?.states) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -272,7 +271,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
 
   const optionDistrict = [
     { label: 'Other', value: '' },
-    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
+    ...((districtList?.districts) || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -286,20 +285,23 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             Add your details
           </Typography>
         </Stack>
-        <Grid container spacing={2}>
-          <Grid item xs={12} md={8}>
-            <RHFTextField required name="name" placeholder="School Name" label="School Name" />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <RHFTextField
-              name="partner_code"
-              placeholder="Partner Code"
-              label="Partner Code"
-              onChange={handlePartnerCodeChange}
-              value={partnerCodeCheck}
-            />
-          </Grid>
-        </Grid>
+        <Stack direction="row" spacing={1}>
+          <RHFTextField
+            required
+            name="name"
+            placeholder="School Name"
+            label="School Name"
+            sx={{ width: '65%' }}
+          />
+          <RHFTextField
+            name="partner_code"
+            placeholder="Partner Code"
+            label="Partner Code"
+            onChange={handlePartnerCodeChange}
+            value={partnerCodeCheck}
+            sx={{ width: '35%' }}
+          />
+        </Stack>
         {/* <Stack spacing={1}>
           <Typography variant="subtitle2">Partner Type</Typography>
           <RHFRadioGroup

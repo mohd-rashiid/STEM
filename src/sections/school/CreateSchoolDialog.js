@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
@@ -33,6 +34,7 @@ import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 CreateSchoolDialog.propTypes = {
   open: PropTypes.bool,
@@ -46,7 +48,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   const { loading, error, partnersList, labModelList, countryList, stateList, districtList } =
     useSelector((state) => ({
-      loading: state.partnerType.loading,
+      loading: state.school.loading,
       error: state.partnerType.error,
       partnersList: state.partner.partner,
       labModelList: state.labModel.labModel,
@@ -90,18 +92,31 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
-  const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
+  const UAE_COUNTRY_ID = selectedCountry?.value === '660f7c95ca0f7e05752a3820';
+
+  const [selectedCode, setSelectedCode] = useState('91');
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
 
   // Yup schema for validation
   const RegisterAcademySchema = Yup.object().shape({
     name: Yup.string().required('School name is required'),
     phone: Yup.string(),
     email: Yup.string().email(),
+    lab_model: Yup.string(),
+    partner: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
+      address_line2: Yup.string(),
       state: Yup.string(),
       district: Yup.string(),
       country: Yup.string(),
+      other_country: Yup.string(),
+      other_state: Yup.string(),
+      other_district: Yup.string(),
     }),
   });
 
@@ -114,6 +129,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
       email: '',
       address: {
         address_line1: '',
+        address_line2: '',
         state: '',
         district: '',
         country: '',
@@ -188,8 +204,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     });
   };
   const handleTextFieldChangeLabmodel = (event) => {
-    console.log('search alue', event);
-
     setSearchValueLabmodel(event.target.value);
   };
 
@@ -244,7 +258,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   const optionState = [
     { label: 'Other', value: '' },
-    ...((searchValueState && stateList?.states) || []).map((results) => ({
+    ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -262,7 +276,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   const optionDistrict = [
     { label: 'Other', value: '' },
-    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
+    ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -270,9 +284,11 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   useEffect(() => {
     if (selectedState?.value) {
-      dispatch(getAllDistrict({ search: '', stateId: selectedState?.value, dispatch }));
+      dispatch(
+        getAllDistrict({ search: searchValueDistrict, stateId: selectedState?.value, dispatch })
+      );
     }
-  }, [selectedState, dispatch]);
+  }, [selectedState, dispatch, searchValueDistrict]);
 
   const handleClose = () => {
     setOpen(false);
@@ -285,14 +301,16 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   const onSubmit = handleSubmit(async (data) => {
     const createData = {
       ...data,
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      country_code: selectedCode,
       address: {
         ...data.address,
         country: selectedCountry?.value || null,
         state: selectedState?.value || null,
         district: selectedDistrict?.value || null,
       },
-      partner: selectedPartner?.value,
-      lab_model: selectedLabmodel?.value,
+      partner: selectedPartner?.value || null,
+      lab_model: selectedLabmodel?.value || null,
     };
     const credentials = {
       state: createData,
@@ -301,7 +319,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
       handleClose,
       handleClear,
     };
-
+    // console.log('credentials', credentials);
     dispatch(createSchool(credentials));
   });
 
@@ -331,11 +349,10 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                   <Stack spacing={2}>
                     <Typography sx={{ fontWeight: 'bold' }}>Basic Details</Typography>
                     <RHFTextField
-                      required
                       name="name"
                       placeholder="School Name"
                       label="School Name"
-                      size="small"
+                      required
                     />
 
                     {/* Partner Autocomplete */}
@@ -356,8 +373,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                         <TextField
                           {...params}
                           label="Partner"
-                          required
-                          size="small"
                           name="partner"
                           value={selectedPartner}
                           onChange={handleTextFieldChangePartner}
@@ -388,7 +403,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                           label="Lab Model"
                           required
                           name="labmodel"
-                          size="small"
                           value={selectedLabmodel}
                           onChange={handleTextFieldChangeLabmodel}
                           inputProps={{
@@ -400,54 +414,49 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                     />
 
                     {/* Installation Date */}
-                    <TextField
-                      name="installation_date"
-                      label="Lab Model Installation Date"
-                      type="date"
-                      sx={{ width: '100%', mb: 2 }}
-                      error={!!errors?.installation_date}
-                      helperText={errors?.installation_date?.message}
-                      size="small"
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <DateRangeIcon />
-                          </InputAdornment>
-                        ),
-                      }}
-                    />
+                    <Stack direction="row" spacing={1}>
+                      <TextField
+                        name="installation_date"
+                        label="Installation Date"
+                        type="date"
+                        sx={{ width: '50%', mb: 2 }}
+                        error={!!errors?.installation_date}
+                        helperText={errors?.installation_date?.message}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <DateRangeIcon />
+                            </InputAdornment>
+                          ),
+                        }}
+                      />
+                      <RHFTextField
+                        name="partner_code"
+                        label="Partner Code"
+                        sx={{ width: '50%' }}
+                        error={!!errors?.admin_name}
+                        helperText={errors?.admin_name?.message}
+                        type="text"
+                      />
+                    </Stack>
 
                     {/* School Admin */}
                     <Typography sx={{ fontWeight: 'bold' }}>School Admin</Typography>
-                    <RHFTextField
-                      name="admin_name"
-                      label="Admin Name"
-                      sx={{ width: '100%', mb: 2 }}
-                      error={!!errors?.admin_name}
-                      helperText={errors?.admin_name?.message}
-                      size="small"
-                      type="text"
-                      required
-                    />
-                    <RHFTextField
+                    <RHFPhoneInput
                       name="phone"
-                      label="Phone"
+                      label="Phone Number"
+                      placeholder="Enter Phone Number"
                       required
-                      error={!!errors.phone}
-                      helperText={errors?.phone?.message}
-                      sx={{ width: '100%', mb: 2 }}
-                      size="small"
-                      type="number"
+                      setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
                     />
                     <RHFTextField
                       name="email"
                       label="Email"
-                      required
-                      sx={{ width: '100%', mb: 2 }}
+                      sx={{ width: '100%' }}
                       error={!!errors?.email}
                       helperText={errors?.email?.message}
-                      size="small"
                       type="email"
+                      required
                     />
                   </Stack>
                 </Grid>
@@ -476,7 +485,6 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       }}
                       error={!!errors?.address_line1}
                       helperText={errors?.address_line1?.message}
-                      size="small"
                       multiline
                       type="text"
                     />
@@ -499,82 +507,84 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       }}
                       error={!!errors?.address_line2}
                       helperText={errors?.address_line2?.message}
-                      size="small"
                       multiline
                       type="text"
                     />
 
                     {/* Pin Code */}
-                    <RHFTextField
-                      name="address.pincode"
-                      label="Pin-code"
-                      required
-                      sx={{ width: '100%' }}
-                      error={!!errors?.pincode}
-                      helperText={errors?.pincode?.message}
-                      size="small"
-                      type="number"
-                    />
+                    <Stack direction="row" spacing={1}>
+                      <RHFTextField
+                        name="address.pincode"
+                        label="Pincode"
+                        sx={{ width: '50%' }}
+                        error={!!errors?.pincode}
+                        helperText={errors?.pincode?.message}
+                        type="number"
+                      />
 
-                    {/* Country Autocomplete */}
-                    <Autocomplete
-                      id="country-select-demo"
-                      options={optionCountry}
-                      autoHighlight
-                      value={selectedCountry}
-                      getOptionLabel={(option) => option.label}
-                      onChange={handleAutocompleteChange}
-                      renderOption={(props, option) => (
-                        <Box component="li" {...props}>
-                          {option.label}
-                        </Box>
-                      )}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label="Country"
-                          required={!otherCountry}
-                          name="country"
-                          value={selectedCountry}
-                          onChange={handleTextFieldChange}
-                          inputProps={{
-                            ...params.inputProps,
-                            autoComplete: 'new-password',
-                          }}
-                        />
-                      )}
-                    />
+                      {/* Country Autocomplete */}
+                      <Autocomplete
+                        id="country-select-demo"
+                        options={optionCountry}
+                        autoHighlight
+                        value={selectedCountry}
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChange}
+                        renderOption={(props, option) => (
+                          <Box component="li" {...props}>
+                            {option.label}
+                          </Box>
+                        )}
+                        fullWidth
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="Country"
+                            required={!otherCountry}
+                            name="country"
+                            value={selectedCountry}
+                            onChange={handleTextFieldChange}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password',
+                            }}
+                          />
+                        )}
+                      />
+                    </Stack>
 
                     {/* State and District */}
                     {selectedCountry?.value && (
-                      <>
-                        {/* State Autocomplete */}
-                        <Autocomplete
-                          id="state-select-demo"
-                          options={optionState}
-                          autoHighlight
-                          value={selectedState}
-                          getOptionLabel={(option) => option.label}
-                          onChange={handleAutocompleteChangeState}
-                          renderOption={(props, option) => (
-                            <Box component="li" {...props}>
-                              {option.label}
-                            </Box>
-                          )}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label="State/Emirates/Province"
-                              required={!otherState}
-                              name="address.state"
-                              onChange={handleTextFieldChangeState}
-                              inputProps={{
-                                ...params.inputProps,
-                                autoComplete: 'new-password',
-                              }}
-                            />
-                          )}
-                        />
+                      <Stack direction="row" spacing={1}>
+                        {selectedCountry?.value && (
+                          <Autocomplete
+                            id="state-select-demo"
+                            options={optionState}
+                            autoHighlight
+                            value={selectedState}
+                            getOptionLabel={(option) => option.label}
+                            onChange={handleAutocompleteChangeState}
+                            renderOption={(props, option) => (
+                              <Box component="li" {...props}>
+                                {option.label}
+                              </Box>
+                            )}
+                            sx={{ width: '50%' }}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label="State/Emirates/Province"
+                                required={!otherState}
+                                name="address.state"
+                                onChange={handleTextFieldChangeState}
+                                inputProps={{
+                                  ...params.inputProps,
+                                  autoComplete: 'new-password',
+                                }}
+                              />
+                            )}
+                          />
+                        )}
 
                         {/* District Autocomplete (only if not UAE) */}
                         {!UAE_COUNTRY_ID && selectedState?.value && (
@@ -590,6 +600,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                                 {option.label}
                               </Box>
                             )}
+                            sx={{ width: '50%' }}
                             renderInput={(params) => (
                               <TextField
                                 {...params}
@@ -605,28 +616,43 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                             )}
                           />
                         )}
-                      </>
+                        {(selectedCountry?.label === 'Other' ||
+                          selectedState?.label === 'Other') && (
+                          <RHFTextField
+                            label="Other State"
+                            required={!selectedState?.value}
+                            name="address.other_state"
+                            type="text"
+                            placeholder="Other State"
+                            sx={{ width: '50%' }}
+                          />
+                        )}
+                      </Stack>
                     )}
 
                     {/* Other Country/State/District */}
                     {selectedCountry?.label === 'Other' && (
-                      <RHFTextField
-                        label="Other Country"
-                        required={!selectedCountry?.value}
-                        name="address.other_country"
-                        type="text"
-                        placeholder="Other Country"
-                      />
-                    )}
-
-                    {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
-                      <RHFTextField
-                        label="Other State"
-                        required={!selectedState?.value}
-                        name="address.other_state"
-                        type="text"
-                        placeholder="Other State"
-                      />
+                      <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+                        {selectedCountry?.label === 'Other' && (
+                          <RHFTextField
+                            label="Other Country"
+                            required={!selectedCountry?.value}
+                            name="address.other_country"
+                            type="text"
+                            placeholder="Other Country"
+                          />
+                        )}
+                        {(selectedCountry?.label === 'Other' ||
+                          selectedState?.label === 'Other') && (
+                          <RHFTextField
+                            label="Other State"
+                            required={!selectedState?.value}
+                            name="address.other_state"
+                            type="text"
+                            placeholder="Other State"
+                          />
+                        )}
+                      </Stack>
                     )}
 
                     {!UAE_COUNTRY_ID &&

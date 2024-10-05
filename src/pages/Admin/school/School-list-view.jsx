@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
@@ -19,8 +20,6 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-
-import { isAfter } from 'src/utils/format-time';
 
 import { getAllSchool } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -48,8 +47,6 @@ import SchoolTableToolbar from 'src/sections/school/school-table-toolbar';
 
 // ----------------------------------------------------------------------
 
-// ----------------------------------------------------------------------
-
 export default function EarningListView() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
@@ -61,38 +58,17 @@ export default function EarningListView() {
   const { role } = useGetRoles();
   const [selectedPartner, setSelectedPartner] = useState('');
 
-  const { loading, schoolList, ExcelData } = useSelector((state) => ({
-    loading: state.earning.loading,
-    earningList: state.earning.earning,
+  const { loading, schoolList, ExcelData, excelLoading } = useSelector((state) => ({
+    loading: state.school.loading,
+    excelLoading: state.excel.loading,
     ExcelData: state.excel.ExcelData,
-
     schoolList: state.school.school,
   }));
   const identifier = 'school';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
-
-  // console.log(schoolList);
-  // const [saleStatus, setSaleStatus] = useState('');
-  // const [selectedServices, setSelectedServices] = useState([]);
-
-  // console.log(saleStatus);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   saleStatus,
-  //   selectedServices,
-  // };
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
 
   const [searchText, setSearchText] = useState();
-  const [sortDate, setSortDate] = useState({
-    from: '',
-    to: '',
-  });
-  const [sort] = useState('all');
   // lab model
   const [selectedLabModel, setSelectedLabModel] = useState('');
   const [selectedCountry, setSelectedCountry] = useState();
@@ -112,45 +88,35 @@ export default function EarningListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
-  console.log(table);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value,
-      lab_model: selectedLabModel,
+      lab_model: selectedLabModel?.value,
       countryId: selectedCountry?.value || '',
       stateId: selectedState?.value || '',
       districtId: selectedDistrict?.value || '',
-      // sale_status: sort,
-      // date: sortDate,
-      // sort,
       dispatch,
     };
     dispatch(getAllSchool(credentials));
   }, [
     dispatch,
-    selectedLabModel,
-    selectedCountry,
-    selectedDistrict,
-    selectedState,
     searchText,
-    sort,
-    sortDate,
+    selectedCountry?.value,
+    selectedDistrict?.value,
+    selectedLabModel?.value,
+    selectedPartner?.value,
+    selectedState?.value,
+    storedRowsPerPage,
     table.page,
     table.rowsPerPage,
-    storedRowsPerPage,
-    selectedPartner?.value,
   ]);
 
   useEffect(() => {
     setTableData(schoolList?.schools);
   }, [schoolList]);
-
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  console.log(dateError);
 
   const dataInPage = [];
 
@@ -159,28 +125,6 @@ export default function EarningListView() {
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-
-  // const TABS = [
-  //   { value: 'all', label: 'All', color: 'default', count: 0 },
-  //   {
-  //     value: 'pending',
-  //     label: 'Pending',
-  //     color: 'info',
-  //     count: 0,
-  //   },
-  //   {
-  //     value: 'approved',
-  //     label: 'Approved',
-  //     color: 'success',
-  //     count: 0,
-  //   },
-  //   // {
-  //   //   value: 'rejected',
-  //   //   label: 'Rejected',
-  //   //   color: 'error',
-  //   //   count: 0,
-  //   // },
-  // ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -213,23 +157,27 @@ export default function EarningListView() {
   useEffect(() => {
     const credentials = {
       module_type: 'school',
-      sort,
-      date: sortDate,
       search: searchText || '',
       partner: selectedPartner?.value,
-      partner_type: '',
-      lab_model: selectedLabModel,
-      status: '',
-      type: '',
-      country: '',
+      lab_model: selectedLabModel?.value,
+      country: selectedCountry?.value,
+      state: selectedState?.value,
+      district: selectedDistrict?.value,
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedLabModel, selectedPartner?.value, sort, sortDate]);
+  }, [
+    dispatch,
+    searchText,
+    selectedCountry?.value,
+    selectedDistrict?.value,
+    selectedLabModel?.value,
+    selectedPartner?.value,
+    selectedState?.value,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
-
     { label: 'Name', key: 'name' },
     { label: 'Partner Code', key: 'partner_code' },
     { label: 'Phone', key: 'phone' },
@@ -293,7 +241,7 @@ export default function EarningListView() {
                     }}
                   >
                     <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.schools.length})
+                    {excelLoading ? <CircularProgress color='inherit' size={10} /> : ExcelData?.schools.length})
                   </CSVLink>
                 </Button>
               )}
@@ -312,34 +260,7 @@ export default function EarningListView() {
         />
 
         <Card>
-          {/* <Tabs
-            value={sort}
-            onChange={(e, newValue) => setSort(newValue)}
-            sx={{
-              px: 2.5,
-              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-            }}
-          >
-            {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label> 
-                }
-              />
-            ))}
-          </Tabs> */}
-
           <SchoolTableToolbar
-            filters={sort}
             isSearchAvailable
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
@@ -349,12 +270,7 @@ export default function EarningListView() {
             setSelectedDistrict={setSelectedDistrict}
             selectedCountry={selectedCountry}
             selectedState={selectedState}
-            // saleStatus={saleStatus}
-            // setSaleStatus={setSaleStatus}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ sate: sortDate, setSate: setSortDate }}
-            // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
