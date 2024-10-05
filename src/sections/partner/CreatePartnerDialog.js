@@ -143,6 +143,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   };
 
   const optionCountry = [
+    { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -189,8 +190,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         address: {
           ...formData?.address,
           pincode: parseInt(formData?.address?.pincode, 10),
-          state: selectedState,
-          district: selectedDistrict || null,
+          state: selectedState?.value,
+          district: selectedDistrict?.value || null,
         },
       },
       dispatch,
@@ -216,12 +217,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   }, [dispatch, partnerDetails?.findPartner?.country?._id, searchValueState, selectedCountry]);
 
   const handleAutocompleteChangeState = (_, newValue) => {
-    setSelectedState(newValue?.value || '');
+    setSelectedState(newValue || '');
   };
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
+    { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -235,20 +237,21 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         search: searchValueDistrict,
         limit: 10,
         dispatch,
-        stateId: selectedState,
+        stateId: selectedState?.value,
       };
       dispatch(getAllDistrict(credentials));
     }
-  }, [UAE_COUNTRY_ID, dispatch, searchValueDistrict, selectedState]);
+  }, [UAE_COUNTRY_ID, dispatch, searchValueDistrict, selectedState?.value]);
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
-    setSelectedDistrict(newValue?.value || '');
+    setSelectedDistrict(newValue || '');
   };
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
 
   const optionDistrict = [
+    { label: 'Other', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -385,38 +388,61 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
               <div className="step-wrapper">
                 <Stack className={`step ${activeStep === 0 ? 'active' : 'inactive'}`}>
                   {role === 'super_admin' && (
-                    <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
-                      <Autocomplete
-                        id="partner-select-demo"
-                        sx={{ width: '100%' }}
-                        options={optionCountry}
-                        autoHighlight
-                        getOptionLabel={(option) => option.label}
-                        isOptionEqualToValue={(option, value) => option.value === value.value}
-                        renderOption={(props, option) => (
-                          <Box
-                            component="li"
-                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                            {...props}
-                          >
-                            {option?.label}
-                          </Box>
-                        )}
-                        onChange={(e, values) => setSelectedCountry(values)}
-                        renderInput={(params) => (
+                    <>
+                      <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+                        <Autocomplete
+                          id="partner-select-demo"
+                          sx={{ width: '100%' }}
+                          options={optionCountry}
+                          autoHighlight
+                          getOptionLabel={(option) => option.label}
+                          isOptionEqualToValue={(option, value) => option.value === value.value}
+                          renderOption={(props, option) => (
+                            <Box
+                              component="li"
+                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                              {...props}
+                            >
+                              {option?.label}
+                            </Box>
+                          )}
+                          onChange={(e, values) => setSelectedCountry(values)}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              label="Country"
+                              // name="head_partner_type"
+                              onChange={(e) => setSearchCountryText(e.target.value)}
+                              inputProps={{
+                                ...params.inputProps,
+                              }}
+                              size="medium"
+                            />
+                          )}
+                        />
+                      </Stack>
+                      {selectedCountry?.label === 'Other' && (
+                        <Stack
+                          direction="row"
+                          sx={{ marginBottom: '10px', flexDirection: 'column' }}
+                        >
                           <TextField
-                            {...params}
-                            label="Country"
-                            // name="head_partner_type"
-                            onChange={(e) => setSearchCountryText(e.target.value)}
-                            inputProps={{
-                              ...params.inputProps,
-                            }}
-                            size="medium"
+                            name="other_country"
+                            label="Other Country"
+                            {...register('other_country', {
+                              required: {
+                                value: false,
+                                message: 'Other Country is required',
+                              },
+                            })}
+                            error={!!errors.other_country}
+                            helperText={errors?.other_country?.message}
+                            sx={{ width: '100%', mb: 0.5 }}
+                            type="text"
                           />
-                        )}
-                      />
-                    </Stack>
+                        </Stack>
+                      )}
+                    </>
                   )}
                   <Stack direction="row" sx={{ marginBottom: role === 'partner' ? 0 : 1 }}>
                     <FormControl fullWidth className="custom-select-ui">
@@ -714,42 +740,15 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                       />
                     )}
                   </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                    <Autocomplete
-                      id="state-select-demo"
-                      sx={{ width: '100%' }}
-                      options={optionState}
-                      autoHighlight
-                      getOptionLabel={(option) => option.label}
-                      onChange={handleAutocompleteChangeState}
-                      renderOption={(props, option) => (
-                        <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                          {option.label}
-                        </Box>
-                      )}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label="State/Emirates/Province"
-                          required
-                          onChange={handleTextFieldChangeState}
-                          inputProps={{
-                            ...params.inputProps,
-                            autoComplete: 'new-password',
-                          }}
-                          size="small"
-                        />
-                      )}
-                    />
-
-                    {!UAE_COUNTRY_ID && (
+                  {selectedCountry?.value && (
+                    <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
                       <Autocomplete
-                        id="district-select-demo"
+                        id="state-select-demo"
                         sx={{ width: '100%' }}
-                        options={optionDistrict}
+                        options={optionState}
                         autoHighlight
                         getOptionLabel={(option) => option.label}
-                        onChange={handleAutocompleteChangeDistrict}
+                        onChange={handleAutocompleteChangeState}
                         renderOption={(props, option) => (
                           <Box
                             component="li"
@@ -762,19 +761,129 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                         renderInput={(params) => (
                           <TextField
                             {...params}
-                            required={!UAE_COUNTRY_ID}
-                            label="District"
-                            onChange={handleTextFieldChangeDistrict}
+                            label="State/Emirates/Province"
+                            required
+                            onChange={handleTextFieldChangeState}
                             inputProps={{
                               ...params.inputProps,
-                              autoComplete: 'new-password', // disable autocomplete and autofill
+                              autoComplete: 'new-password',
                             }}
                             size="small"
                           />
                         )}
                       />
-                    )}
-                  </Stack>
+
+                      {!UAE_COUNTRY_ID && selectedState?.value && (
+                        <Autocomplete
+                          id="district-select-demo"
+                          sx={{ width: '100%' }}
+                          options={optionDistrict}
+                          autoHighlight
+                          getOptionLabel={(option) => option.label}
+                          onChange={handleAutocompleteChangeDistrict}
+                          renderOption={(props, option) => (
+                            <Box
+                              component="li"
+                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                              {...props}
+                            >
+                              {option.label}
+                            </Box>
+                          )}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              required={!UAE_COUNTRY_ID}
+                              label="District"
+                              onChange={handleTextFieldChangeDistrict}
+                              inputProps={{
+                                ...params.inputProps,
+                                autoComplete: 'new-password', // disable autocomplete and autofill
+                              }}
+                              size="small"
+                            />
+                          )}
+                        />
+                      )}
+                      {selectedState?.label === 'Other' && (
+                        <TextField
+                          name="other_state"
+                          label="Other State"
+                          required
+                          {...register('other_state', {
+                            required: {
+                              value: false,
+                              message: 'Other State is required',
+                            },
+                          })}
+                          error={!!errors.other_state}
+                          helperText={errors?.other_state?.message}
+                          sx={{ width: '100%', mb: 0.5 }}
+                          size="small"
+                          type="text"
+                        />
+                      )}
+                    </Stack>
+                  )}
+                  {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
+                    <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
+                      {selectedState?.label !== 'Other' && (
+                        <TextField
+                          name="other_state"
+                          label="Other State"
+                          required
+                          {...register('other_state', {
+                            required: {
+                              value: false,
+                              message: 'Other State is required',
+                            },
+                          })}
+                          error={!!errors.other_state}
+                          helperText={errors?.other_state?.message}
+                          sx={{ width: '100%', mb: 0.5 }}
+                          size="small"
+                          type="text"
+                        />
+                      )}
+
+                      <TextField
+                        name="other_district"
+                        label="Other District"
+                        required
+                        {...register('other_district', {
+                          required: {
+                            value: false,
+                            message: 'Other District is required',
+                          },
+                        })}
+                        error={!!errors.other_district}
+                        helperText={errors?.other_district?.message}
+                        sx={{ width: '100%', mb: 0.5 }}
+                        size="small"
+                        type="text"
+                      />
+                    </Stack>
+                  )}
+                  {selectedDistrict?.label === 'Other' && (
+                    <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
+                      <TextField
+                        name="other_district"
+                        label="Other District"
+                        required
+                        {...register('other_district', {
+                          required: {
+                            value: false,
+                            message: 'Other District is required',
+                          },
+                        })}
+                        error={!!errors.other_district}
+                        helperText={errors?.other_district?.message}
+                        sx={{ width: '100%', mb: 0.5 }}
+                        size="small"
+                        type="text"
+                      />
+                    </Stack>
+                  )}
                 </Stack>
                 <Box
                   sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -7,6 +7,7 @@ import {
   Dialog,
   Button,
   CardMedia,
+  Typography,
   DialogTitle,
   DialogContent,
   DialogActions,
@@ -26,16 +27,28 @@ export default function OtherProductModal({ open, setOpen }) {
   const router = useRouter();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
+  const [seconds, setSeconds] = useState(5);
+
   const handleClose = () => {
     setOpen(false);
     router?.push('/home');
   };
 
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     router?.push('/home');
+  //   }, 5000);
+  // }, [router]);
+
   useEffect(() => {
-    setTimeout(() => {
-      router?.push('/home');
-    }, 5000);
-  }, [router]);
+    if (seconds > 0) {
+      const timer = setInterval(() => {
+        setSeconds((prevSeconds) => prevSeconds - 1);
+      }, 1000);
+      return () => clearInterval(timer);
+    }
+    return router.push('/home');
+  }, [seconds, router]);
 
   return (
     <div>
@@ -88,6 +101,11 @@ export default function OtherProductModal({ open, setOpen }) {
               marginBottom: '20px',
             }}
           />
+          <Typography
+            variant="caption"
+            color="text.disabled"
+            fontSize={15}
+          >{`You will be redirected to Home page in ${seconds} sec`}</Typography>
         </DialogContent>
 
         <DialogActions
@@ -114,7 +132,7 @@ export default function OtherProductModal({ open, setOpen }) {
               },
             }}
           >
-            Go Back
+            Go back to home
           </Button>
         </DialogActions>
       </Dialog>

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import Button from '@mui/material/Button';
+import { LoadingButton } from '@mui/lab';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
@@ -30,10 +30,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function SchoolTableRow({
   row,
   selected,
-  onSelectRow,
-  onViewRow,
-  onEditRow,
-  onDeleteRow,
   loading,
   colSpan,
   index,
@@ -41,50 +37,29 @@ export default function SchoolTableRow({
   rowsPerPage,
 }) {
   const { createdAt, name, email, phone, lab_model, partner, _id } = row;
-  // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const navigate = useNavigate();
   const { role } = useGetRoles();
-  // const router = useRouter();
-  // const handleEditClick = (_id) => {
-  //   navigate(paths.dashboard.sale_view(_id), {
-  //     state: _id,
-  //   });
-  // };
-  // eslint-disable-next-line no-shadow
-  // const handleEditClick = (_id) => {
-  //   router.push({
-  //     pathname: paths.dashboard.school_update(_id),
-  //     query: { state: _id },
-  //   });
-  // };
+  const handleCloseDeleteDialog = () => {
+    confirm.onFalse();
+  };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       schoolId: id,
       dispatch,
-      // confirm.onFalse,
-      // Add other necessary properties if needed
+      handleCloseDeleteDialog,
     };
-
     dispatch(deleteSchool(credentials));
-    confirm.onFalse();
   };
-  // const handleDeleteConfirmClick = (_id) => {
-  //   const credentials = {
-  //     dispatch,
-  //     saleId: _id,
-  //   };
-  //   dispatch(deleteSale(credentials));
-  // };
 
   const handleViewClick = (id) => {
     navigate(paths.dashboard.school_view(id), {
       state: id,
     });
-    // handleCloseMenu();
   };
+
   return (
     <>
       {loading ? (
@@ -95,12 +70,8 @@ export default function SchoolTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
               {(page - 1) * rowsPerPage + index + 1}
             </Typography>
           </TableCell>
@@ -129,19 +100,6 @@ export default function SchoolTableRow({
               }}
             />
           </TableCell>
-          {/* <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
-                'default'
-              }
-            >
-              {sale_status}
-            </Label>
-          </TableCell> */}
           <TableCell align="start">{phone}</TableCell>
           <TableCell align="start">{email}</TableCell>
           <TableCell align="center">{lab_model?.title}</TableCell>
@@ -169,21 +127,10 @@ export default function SchoolTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem
-          onClick={() => handleViewClick(_id)}
-          // onClick={() => {
-          //   onViewRow();
-          //   popover.onClose();
-          // }}
-        >
+        <MenuItem onClick={() => handleViewClick(_id)}>
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>
-
-        {/* <MenuItem onClick={() => handleEditClick(_id)}>
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem> */}
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
@@ -205,9 +152,14 @@ export default function SchoolTableRow({
         title="Delete"
         content={`Are you sure want to delete '${name}' ?`}
         action={
-          <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
+          <LoadingButton
+            variant="contained"
+            loading={loading}
+            color="error"
+            onClick={() => handleDeleteConfirmClick(_id)}
+          >
             Delete
-          </Button>
+          </LoadingButton>
         }
       />
     </>
@@ -215,10 +167,6 @@ export default function SchoolTableRow({
 }
 
 SchoolTableRow.propTypes = {
-  onDeleteRow: PropTypes.func,
-  onEditRow: PropTypes.func,
-  onSelectRow: PropTypes.func,
-  onViewRow: PropTypes.func,
   row: PropTypes.object,
   selected: PropTypes.bool,
   loading: PropTypes.bool,

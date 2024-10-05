@@ -42,13 +42,20 @@ import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
+// import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+// import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
+// import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
+
+import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
+import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
+import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -75,17 +82,17 @@ const PartneredSchools = lazy(
 
 const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
-const PartnerRegistrationView = lazy(
-  () => import('src/sections/auth/partnerRegistration/partner-registration-view')
-);
+// const PartnerRegistrationView = lazy(
+//   () => import('src/sections/auth/partnerRegistration/partner-registration-view')
+// );
 
-const SchoolRegistrationView = lazy(
-  () => import('src/sections/auth/schoolRegistration/school-registration-view')
-);
+// const SchoolRegistrationView = lazy(
+//   () => import('src/sections/auth/schoolRegistration/school-registration-view')
+// );
 
-const AcademyRegistrationView = lazy(
-  () => import('src/sections/auth/academyRegistration/academy-register-view')
-);
+// const AcademyRegistrationView = lazy(
+//   () => import('src/sections/auth/academyRegistration/academy-register-view')
+// );
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
@@ -355,6 +362,7 @@ const publicRoutes = [
         route={paths.public.school_login}
       >
         <SchoolRegistrationView />
+        {/* <SchoolRegistrationView /> */}
       </RegisterLayout>
     ),
   },
@@ -365,12 +373,11 @@ const publicRoutes = [
         name="Academy"
         image={AcademyBg}
         text="Get the Complete Solution for STEM Education, Coding, Robotics, AI, IoT,
-         and more. Our programs help students learn important
-         skills for the future, making technology easy
-          to understand and use."
+       and more. Our programs help students learn important
+       skills for the future, making technology easy
+        to understand and use."
         route={paths.public.academy_login}
       >
-        {' '}
         <AcademyRegistrationView />
       </RegisterLayout>
     ),
