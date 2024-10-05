@@ -82,7 +82,7 @@ export default function MainHeader() {
         alignItems="center"
         justifyContent="center"
         padding={1}
-        sx={{ backgroundColor: colors.stem_blue }}
+        sx={{ backgroundColor: '#B20000' }}
       >
         <Typography
           variant={mobile ? 'caption' : 'body2'}
@@ -92,7 +92,7 @@ export default function MainHeader() {
         >
           EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
           <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
-          events!
+          events! 
         </Typography>
       </Stack>
 

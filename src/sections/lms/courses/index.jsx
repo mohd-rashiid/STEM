@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { TabList, TabContext } from '@mui/lab';
+// import { TabList, TabContext } from '@mui/lab';
 import Container from '@mui/material/Container';
-import { Box, Tab, Typography } from '@mui/material';
+// import { Box, Tab, Typography } from '@mui/material';
 
-import { colors } from 'src/theme/colors';
+// import { colors } from 'src/theme/colors';
 import { getAllClasses } from 'src/server/api/class';
 import { getLabModelList } from 'src/server/api/labModel';
 import { getAllPublicCourses } from 'src/server/api/courses';
@@ -20,7 +20,7 @@ import CourseList from './course-list';
 export default function CourseListView() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
-  const { courseList, loading, labModelList, classList } = useSelector((state) => ({
+  const { courseList, loading, labModelList } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
     labModelList: state.labModel.labModel,
@@ -30,13 +30,16 @@ export default function CourseListView() {
     title: 'All',
     _id: 1,
   });
-  const [currentClass, setCurrentClass] = useState(1);
+
+  console.log('labmodel list',courseList);
+  
+  // const [currentClass, setCurrentClass] = useState(1);
   const [coursePage, setCoursePage] = useState(1);
 
-  const handleChange = (event, newValue) => {
-    console.log('data :', newValue);
-    setCurrentClass(newValue);
-  };
+  // const handleChange = (event, newValue) => {
+  //   console.log('data :', newValue);
+  //   setCurrentClass(newValue);
+  // };
 
   const notFound = courseList?.total <= 0;
   useEffect(() => {
@@ -46,10 +49,10 @@ export default function CourseListView() {
       search: '',
       dispatch,
       labModel: selectedLabModel?._id !== 1 ? selectedLabModel?._id : '',
-      currentClass: currentClass !== 1 ? currentClass : '',
+      // currentClass: currentClass !== 1 ? currentClass : '',
     };
     dispatch(getAllPublicCourses(credentials));
-  }, [coursePage, currentClass, dispatch, selectedLabModel?._id]);
+  }, [coursePage, dispatch, selectedLabModel?._id]);
 
   useEffect(() => {
     const credentials = {
@@ -72,15 +75,15 @@ export default function CourseListView() {
     dispatch(getAllClasses(credentials));
   }, [dispatch]);
 
-  const classes = classList?.classes || [];
+  // const classes = classList?.classes || [];
 
-  const modifiedClassList = [
-    {
-      title: 'All',
-      _id: 1,
-    },
-    ...classes,
-  ];
+  // const modifiedClassList = [
+  //   {
+  //     title: 'All',
+  //     _id: 1,
+  //   },
+  //   ...classes,
+  // ];
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
@@ -89,7 +92,7 @@ export default function CourseListView() {
         selectedLabModel={selectedLabModel}
         setSelectedLabModel={setSelectedLabModel}
       />
-      <TabContext value={currentClass}>
+      {/* <TabContext value={currentClass}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
           <TabList onChange={handleChange} aria-label="lab API tabs example">
             {modifiedClassList?.map((item, key) => (
@@ -97,10 +100,10 @@ export default function CourseListView() {
             ))}
           </TabList>
         </Box>
-      </TabContext>
-      <Typography variant="h5" color={colors.stem_blue} my={2}>
+      </TabContext> */}
+      {/* <Typography variant="h5" color={colors.stem_blue} my={2}>
         All
-      </Typography>
+      </Typography> */}
 
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       {loading ? (

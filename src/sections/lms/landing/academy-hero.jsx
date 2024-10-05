@@ -1,19 +1,14 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
+import { Box, Stack, Container, Typography, CardContent } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
+import liveClassBg from 'src/assets/other/liveClassbg.png';
 
-import Image from 'src/components/image';
 import { varFade, MotionContainer } from 'src/components/animate';
-
-// ----------------------------------------------------------------------
 
 export default function AcademyHero() {
   const mobile = useResponsive('down', 'md');
@@ -32,11 +27,12 @@ export default function AcademyHero() {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
+            justifyContent: 'space-between',
             height: '100%',
             flexDirection: mobile ? 'column' : 'row',
           }}
         >
+          {/* Left Side: Hero Text and Animation */}
           <Box>
             <Stack
               spacing={1.5}
@@ -109,19 +105,61 @@ export default function AcademyHero() {
               </Typography>
             </m.div>
           </Box>
+
+          {/* Right Side: Image and Live Class Card */}
           <Box
             sx={{
-              width: mobile ? '100%' : '50%',
+              width: '220px',
+              height: '80%',
+              margin: 3,
               position: 'relative',
               flexShrink: 0,
               padding: 1,
+              backgroundImage: `url(${liveClassBg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              borderRadius: '12px',
+              display: 'flex',
+              flexDirection: 'column', // Arrange children in a column
+              justifyContent: 'space-between', // Space between heading and body text
             }}
           >
-            <Image
-              alt="home"
-              src="/assets/images/lms/academy_home.png"
-              sx={{ height: 1, borderRadius: 1.5 }}
-            />
+            <CardContent sx={{ textAlign: 'center', padding: '16px 8px' }}>
+              <Typography
+                variant="h5"
+                component="div"
+                sx={{
+                  fontWeight: 'bold',
+                  color: 'white',
+                }}
+              >
+                Live Class
+              </Typography>
+
+              {/* Light blue underline */}
+              <Box
+                sx={{
+                  width: '100%',
+                  height: '2px',
+                  backgroundColor: 'lightblue',
+                  marginTop: 1, 
+                  marginBottom: 2, 
+                }}
+              />
+
+              <Box
+                sx={{
+                  color: 'white',
+                  fontSize: '16px',
+                  textAlign: 'center',
+                  alignItems: 'center'
+                }}
+              >
+                <Typography variant="body2" sx={{ lineHeight: 1.5 }}>
+                  Explore the best live classes tailored for interactive learning.
+                </Typography>
+              </Box>
+            </CardContent>
           </Box>
         </Box>
       </Container>

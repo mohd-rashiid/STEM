@@ -1,10 +1,15 @@
+
+
+
+
+
 import React from 'react';
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
-import { Stack, Button } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+// import { useTheme } from '@mui/material/styles';
+import { Stack, Button, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -28,31 +33,31 @@ function LabModels({
   sx,
   ...other
 }) {
-  const theme = useTheme();
+  // const theme = useTheme();
   const isWeb = useResponsive('up', 'sm');
   const carousel = useCarousel({
-    slidesToShow: 4,
+    slidesToShow: 1, // Show one slide at a time
     arrows: true,
-    responsive: [
-      {
-        breakpoint: theme.breakpoints.values.lg,
-        settings: {
-          slidesToShow: 3,
-        },
-      },
-      {
-        breakpoint: theme.breakpoints.values.md,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: theme.breakpoints.values.sm,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-    ],
+     responsive: [
+      // {
+      //   breakpoint: theme.breakpoints.values.lg,
+      //   settings: {
+      //     slidesToShow: 3,
+      //   },
+      // },
+      // {
+      //   breakpoint: theme.breakpoints.values.md,
+      //   settings: {
+      //     slidesToShow: 2,
+      //   },
+      // },
+      // {
+      //   breakpoint: theme.breakpoints.values.sm,
+      //   settings: {
+      //     slidesToShow: 2,
+      //   },
+      // },
+    ]
   });
 
   const modifiedList = [
@@ -63,6 +68,12 @@ function LabModels({
     ...list,
   ];
 
+  // Group items into rows of eight
+  const rows = [];
+  for (let i = 0; i < modifiedList.length; i += 8) {
+    rows.push(modifiedList.slice(i, i + 8)); // Create groups of 8 (2 rows of 4)
+  }
+
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
       {!isWeb && (
@@ -72,18 +83,39 @@ function LabModels({
         </Stack>
       )}
       <Carousel ref={carousel.carouselRef} {...carousel.carouselSettings}>
-        {modifiedList?.map((item) => (
-          <LabModelItem
-            onClick={() =>
-              setSelectedLabModel({
-                title: item?.title,
-                _id: item?._id,
-              })
-            }
-            selectedLabModel={selectedLabModel}
-            key={item._id}
-            item={item}
-          />
+        {rows.map((row, rowIndex) => (
+          <Box key={rowIndex} sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Stack direction="row" spacing={2} justifyContent="center">
+              {row.slice(0, 4).map((item) => (
+                <LabModelItem
+                  onClick={() =>
+                    setSelectedLabModel({
+                      title: item?.title,
+                      _id: item?._id,
+                    })
+                  }
+                  selectedLabModel={selectedLabModel}
+                  key={item._id}
+                  item={item}
+                />
+              ))}
+            </Stack>
+            <Stack direction="row" spacing={2} justifyContent="center" mt={1}>
+              {row.slice(4, 8).map((item) => (
+                <LabModelItem
+                  onClick={() =>
+                    setSelectedLabModel({
+                      title: item?.title,
+                      _id: item?._id,
+                    })
+                  }
+                  selectedLabModel={selectedLabModel}
+                  key={item._id}
+                  item={item}
+                />
+              ))}
+            </Stack>
+          </Box>
         ))}
       </Carousel>
       {isWeb && (
@@ -112,6 +144,7 @@ LabModels.propTypes = {
 };
 
 export default React.memo(LabModels);
+
 // ----------------------------------------------------------------------
 
 function LabModelItem({ item, selectedLabModel, onClick }) {
@@ -121,7 +154,8 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
   return (
     <Paper
       sx={{
-        mr: 3,
+        width: 200, // Adjust the width as needed
+        mr: 2,
         position: 'relative',
       }}
     >
@@ -131,16 +165,19 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
         size="large"
         color={check ? 'info' : 'inherit'}
         sx={{
-          px: mobile ? 0 : '',
-          fontWeight: 300,
-          height: 65,
+            px: mobile ? 0 : '',
+
+          height: 50, // Height adjustment for two lines of text
           backgroundColor: check ? colors.stem_blue : colors.white,
           color: check ? colors.white : colors.stem_blue,
+          fontWeight: 'bold', // Set the text to bold
         }}
         onClick={onClick}
       >
-        <TextMaxLine variant="body2" line={mobile ? 2 : 1}>
-          {item?.title}
+         <TextMaxLine variant="body2" line={1}> {/* Allowing 2 lines of text */}
+             <Typography sx={{fontWeight:'bold'}}>
+                {item?.title}
+                </Typography>
         </TextMaxLine>
       </Button>
     </Paper>
