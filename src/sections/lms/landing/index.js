@@ -8,17 +8,17 @@ import AcademyHero from './academy-hero';
 export default function AcademyLandingView() {
   return (
     <Box component="main" sx={{ display: 'flex', width: '100%' }}>
-        <Box sx={{ width: '20%' }}>
-          <Sidebar />
-        </Box>
-
-        <Box sx={{ width: '80%' }}>
-          <Stack>
-            <AcademyHero />
-            {/* <AcademyBanner /> */}
-            <CourseListView />
-          </Stack>
-        </Box>
+      <Box sx={{ width: '20%' }}>
+        <Sidebar />
       </Box>
+
+      <Box sx={{ width: '80%' }}>
+        <Stack>
+          <AcademyHero />
+          {/* <AcademyBanner /> */}
+          <CourseListView />
+        </Stack>
+      </Box>
+    </Box>
   );
 }

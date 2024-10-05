@@ -257,7 +257,7 @@ export default function EarningListView() {
       )}
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Schools" 
+          heading="Schools"
           links={[
             {
               name: 'Dashboard',

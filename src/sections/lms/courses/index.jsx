@@ -31,8 +31,8 @@ export default function CourseListView() {
     _id: 1,
   });
 
-  console.log('labmodel list',courseList);
-  
+  console.log('labmodel list', courseList);
+
   // const [currentClass, setCurrentClass] = useState(1);
   const [coursePage, setCoursePage] = useState(1);
 

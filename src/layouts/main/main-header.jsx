@@ -92,7 +92,7 @@ export default function MainHeader() {
         >
           EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
           <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
-          events! 
+          events!
         </Typography>
       </Stack>
 

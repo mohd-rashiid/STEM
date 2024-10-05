@@ -142,8 +142,8 @@ export default function AcademyHero() {
                   width: '100%',
                   height: '2px',
                   backgroundColor: 'lightblue',
-                  marginTop: 1, 
-                  marginBottom: 2, 
+                  marginTop: 1,
+                  marginBottom: 2,
                 }}
               />
 
@@ -152,7 +152,7 @@ export default function AcademyHero() {
                   color: 'white',
                   fontSize: '16px',
                   textAlign: 'center',
-                  alignItems: 'center'
+                  alignItems: 'center',
                 }}
               >
                 <Typography variant="body2" sx={{ lineHeight: 1.5 }}>

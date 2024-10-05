@@ -1,8 +1,3 @@
-
-
-
-
-
 import React from 'react';
 import PropTypes from 'prop-types';
 
@@ -38,7 +33,7 @@ function LabModels({
   const carousel = useCarousel({
     slidesToShow: 1, // Show one slide at a time
     arrows: true,
-     responsive: [
+    responsive: [
       // {
       //   breakpoint: theme.breakpoints.values.lg,
       //   settings: {
@@ -57,7 +52,7 @@ function LabModels({
       //     slidesToShow: 2,
       //   },
       // },
-    ]
+    ],
   });
 
   const modifiedList = [
@@ -165,7 +160,7 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
         size="large"
         color={check ? 'info' : 'inherit'}
         sx={{
-            px: mobile ? 0 : '',
+          px: mobile ? 0 : '',
 
           height: 50, // Height adjustment for two lines of text
           backgroundColor: check ? colors.stem_blue : colors.white,
@@ -174,10 +169,10 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
         }}
         onClick={onClick}
       >
-         <TextMaxLine variant="body2" line={1}> {/* Allowing 2 lines of text */}
-             <Typography sx={{fontWeight:'bold'}}>
-                {item?.title}
-                </Typography>
+        <TextMaxLine variant="body2" line={1}>
+          {' '}
+          {/* Allowing 2 lines of text */}
+          <Typography sx={{ fontWeight: 'bold' }}>{item?.title}</Typography>
         </TextMaxLine>
       </Button>
     </Paper>

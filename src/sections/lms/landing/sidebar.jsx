@@ -48,8 +48,8 @@ const Sidebar = () => {
           </Typography>
           <List>
             {courses.map((course, index) => (
-              <ListItem  key={index}>
-                <ListItemText sx={{color:'#1A447B'}} primary={course} />
+              <ListItem key={index}>
+                <ListItemText sx={{ color: '#1A447B' }} primary={course} />
               </ListItem>
             ))}
           </List>
