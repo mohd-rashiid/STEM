@@ -18,13 +18,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function SchoolTableToolbar({
   filters,
   onFilters,
-  setSelectedLabModelId,
-  selectedLabModelId,
   isSearchAvailable,
-  dateFilter,
-  saleStatus,
-  setSaleStatus,
-  selectedLabModel,
   setSelectedLabModel,
   setSelectedPartner,
   setSelectedCountry,
@@ -100,8 +94,6 @@ export default function SchoolTableToolbar({
   ];
 
   const handleAutocompleteChangeCountry = (newValue) => {
-    console.log('selected country', newValue);
-
     setSelectedCountry(newValue);
   };
 
@@ -118,8 +110,6 @@ export default function SchoolTableToolbar({
   ];
 
   const handleAutocompleteChangeState = (_, newValue) => {
-    console.log('selected state', newValue);
-
     setSelectedState(newValue);
   };
 
@@ -136,8 +126,6 @@ export default function SchoolTableToolbar({
   ];
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
-    console.log('selected state', newValue);
-
     setSelectedDistrict(newValue);
   };
 
@@ -152,11 +140,11 @@ export default function SchoolTableToolbar({
     [onFilters]
   );
 
-  const handleTextFieldChange = (event) => {
+  const handleTextFieldChangeLabModel = (event) => {
     setSearchLabModel(event.target.value);
   };
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedLabModel(newValue?.value || '');
+  const handleAutocompleteChangeLabModel = (_, newValue) => {
+    setSelectedLabModel(newValue);
   };
 
   const optionLabModel = [
@@ -200,7 +188,7 @@ export default function SchoolTableToolbar({
   ];
 
   const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartner(newValue || '');
+    setSelectedPartner(newValue);
   };
 
   const handlePartnerTextFieldChange = (event) => {
@@ -219,19 +207,35 @@ export default function SchoolTableToolbar({
         }}
       >
         {/* First row: Lab Model, Partner, and Search */}
-        <Grid item xs={12} md={4}>
+        {isSearchAvailable && (
+          <Grid item xs={12} md={3}>
+            <TextField
+              fullWidth
+              // value={filters.name}
+              onChange={handleFilterName}
+              placeholder="Search a School"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
+        )}
+        <Grid item xs={12} md={3}>
           <Autocomplete
             id="labModel-select-demo"
             options={optionLabModel}
             autoHighlight
             getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
-            size="small"
+            onChange={handleAutocompleteChangeLabModel}
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Choose a Lab Model"
-                onChange={handleTextFieldChange}
+                label="Lab Model"
+                onChange={handleTextFieldChangeLabModel}
                 inputProps={{
                   ...params.inputProps,
                   autoComplete: 'new-password',
@@ -241,12 +245,11 @@ export default function SchoolTableToolbar({
           />
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} md={3}>
           <Autocomplete
             id="partnerType-select-demo"
             options={optionPartner}
             autoHighlight
-            size="small"
             getOptionLabel={(option) => option.label}
             onChange={handlePartnerAutocompleteChange}
             renderInput={(params) => (
@@ -263,32 +266,12 @@ export default function SchoolTableToolbar({
           />
         </Grid>
 
-        {isSearchAvailable && (
-          <Grid item xs={12} md={4}>
-            <TextField
-              fullWidth
-              value={filters.name}
-              onChange={handleFilterName}
-              placeholder="Search a School"
-              size="small"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Grid>
-        )}
-
         {/* Second row: Country, State, District */}
-        <Grid item xs={12} md={4}>
+        <Grid item xs={12} md={3}>
           <Autocomplete
             id="country-select-demo"
             options={optionCountry}
             autoHighlight
-            size="small"
             getOptionLabel={(option) => option.label}
             onChange={(e, v) => handleAutocompleteChangeCountry(v)}
             renderInput={(params) => (
@@ -305,13 +288,12 @@ export default function SchoolTableToolbar({
           />
         </Grid>
 
-        {selectedCountry && (
-          <Grid item xs={12} md={4}>
+        {selectedCountry?.value && (
+          <Grid item xs={12} md={3}>
             <Autocomplete
               id="state-select-demo"
               options={optionState}
               autoHighlight
-              size="small"
               onChange={handleAutocompleteChangeState}
               getOptionLabel={(option) => option.label}
               renderInput={(params) => (
@@ -329,13 +311,12 @@ export default function SchoolTableToolbar({
           </Grid>
         )}
 
-        {selectedState && (
-          <Grid item xs={12} md={4}>
+        {selectedState?.value && (
+          <Grid item xs={12} md={3}>
             <Autocomplete
               id="district-select-demo"
               options={optionDistrict}
               autoHighlight
-              size="small"
               onChange={handleAutocompleteChangeDistrict}
               getOptionLabel={(option) => option.label}
               renderInput={(params) => (

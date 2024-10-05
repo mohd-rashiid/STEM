@@ -100,7 +100,7 @@ export default function SchoolCourseTableToolbar({
 
       {/* Division Autocomplete */}
 
-      {selectedClass && (
+      {selectedClass?.value && schoolDivision?.schoolDivisions?.length > 0 && (
         <Autocomplete
           id="division-select"
           options={optionDivision}
