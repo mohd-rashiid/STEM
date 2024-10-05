@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useState, forwardRef } from 'react';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import PhoneNumberInput from 'react-phone-number-input/input';
 
 import TextField from '@mui/material/TextField';

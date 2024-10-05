@@ -151,8 +151,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       },
     };
 
-    console.log('academy registred data', registerData);
-
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
         delete registerData[key];
@@ -239,7 +237,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   };
   const optionState = [
     { label: 'Other', value: '' },
-    ...((searchValueState && stateList?.states) || []).map((results) => ({
+    ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -268,7 +266,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   const optionDistrict = [
     { label: 'Other', value: '' },
-    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
+    ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -410,6 +408,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
                 )}
               />
             )}
+
             {!UAE_COUNTRY_ID && selectedState?.value && (
               <Autocomplete
                 id="district-select-demo"

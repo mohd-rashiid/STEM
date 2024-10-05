@@ -97,11 +97,8 @@ export const createSchool = createAsyncThunk(
         dispatch(
           getAllSchool({
             page: 1,
-            search: '',
             dispatch,
-            limit: 10,
-            partner: '',
-            lab_model: '',
+            limit: sessionStorage.getItem(`rowsPerPage_school`),
           })
         );
         dispatch(activeSnack({ type: 'success', message: 'School Item created successfully' }));
@@ -122,11 +119,10 @@ export const getAllSchool = createAsyncThunk(
 
     try {
       const response = await get(
-        `/school/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&partner=${
+        `/school/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&partner=${
           partner || ''
         }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`
       );
-      console.log(response);
       if (response) {
         return response;
       }

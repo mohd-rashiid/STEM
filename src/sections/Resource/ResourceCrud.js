@@ -31,7 +31,8 @@ import { createResource, updateResourceDetails } from 'src/server/api/resource';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
 // import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
+// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 import { RHFSelect, RHFTextField, OspSelectAutocomplete } from 'src/components/hook-form';
 // import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
 
@@ -317,7 +318,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionLabModel}
             defaultValue={defaultLabModel || []}
             multiple
-            required={category === 'school'}
+            // required
             label="Lab Models"
             handleTextFieldChange={handleTextFieldChangeLabModel}
             size="small"
@@ -332,7 +333,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionCourse}
             defaultValue={defaultCourses || []}
             multiple
-            required={category === 'course'}
+            // required={category === 'course'}
             label="Courses"
             handleTextFieldChange={handleTextFieldChangeCourse}
             size="small"
@@ -402,7 +403,15 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
       {!isExternalUrl && (
         <Stack my={1}>
-          <FileUploadCustom
+          {/* <FileUploadCustom
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
+          /> */}
+          <ResourceFileUpload
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
