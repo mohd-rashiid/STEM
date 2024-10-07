@@ -11,7 +11,16 @@ import TelegramIcon from '@mui/icons-material/Telegram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import InstagramIcon from '@mui/icons-material/Instagram';
-import { Box, Grid, List, ListItem, Container, Typography, ListItemText } from '@mui/material';
+import {
+  Box,
+  Grid,
+  List,
+  Stack,
+  ListItem,
+  Container,
+  Typography,
+  ListItemText,
+} from '@mui/material';
 
 import { getSettingsDetails } from 'src/server/api/settings';
 
@@ -41,48 +50,35 @@ function MobileFooter({ company, quick }) {
         <Container>
           <Grid container spacing={2}>
             <Grid item xs={12} md={6}>
-              <Box>
+              <Stack spacing={1} mb={2}>
                 <img
                   className="footerlogo"
                   src="/assets/logo-black.png"
                   alt="Logo"
                   style={{ height: '80px', width: '100%', objectFit: 'contain', marginRight: 2 }}
                 />
-                <ul style={{ display: '', alignItems: 'center', justifyContent: '' }}>
-                  {/* <Typography
-                    sx={{
-                      color: 'rgba(255, 255, 255, 0.40)',
-                      px: 2,
-
-                      textAlign: 'center',
-                    }}
+                <Typography sx={{ color: '#A9A9A9' }}>
+                  <a
+                    target="_blank"
+                    href="mailto:contact@stem-xpert.com"
+                    style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                    rel="noreferrer"
                   >
-                    Be sure to take a look at our Terms of Use and Privacy Policy
-                  </Typography> */}
-                  <br />
-                  <Typography sx={{ color: '#A9A9A9' }}>
-                    <a
-                      target="_blank"
-                      href="mailto:contact@stem-xpert.com"
-                      style={{ color: '#d9cbcb', textDecoration: 'none' }}
-                      rel="noreferrer"
+                    <span
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
-                      <span
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                      >
-                        contact@stem-xpert.com
-                      </span>
-                    </a>
-                    <a style={{ color: '#d9cbcb', textDecoration: 'none' }} href="tel:9400 451 133">
-                      <span
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                      >
-                        +91 9400 451 133
-                      </span>
-                    </a>
-                  </Typography>
-                </ul>
-              </Box>
+                      contact@stem-xpert.com
+                    </span>
+                  </a>
+                  <a style={{ color: '#d9cbcb', textDecoration: 'none' }} href="tel:9400 451 133">
+                    <span
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                    >
+                      +91 9400 451 133
+                    </span>
+                  </a>
+                </Typography>
+              </Stack>
             </Grid>
 
             <Grid item xs={6} md={6}>
@@ -133,13 +129,13 @@ function MobileFooter({ company, quick }) {
               </List>
             </Grid>
 
-            <Grid item xs={12} md={6} display="flex" alignItems="center" justifyContent="center">
+            <Grid item xs={12} md={6}>
               <Typography
+                textAlign="center"
+                pb={2}
                 sx={{
                   marginTop: 1,
                   color: '#FFF',
-                  display: 'flex',
-                  alignItems: 'center',
                 }}
               >
                 Follow Us! &nbsp;
@@ -147,10 +143,11 @@ function MobileFooter({ company, quick }) {
               <Box
                 sx={{
                   display: 'flex',
-                  marginLeft: '15px',
                   flexWrap: 'wrap',
                   alignItems: 'center',
                   color: '#A9A9A9',
+                  justifyContent: 'center',
+                  gap: 3,
                 }}
               >
                 {socialLinks?.whatsapp_chanel && (
@@ -160,7 +157,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <WhatsAppIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <WhatsAppIcon fontSize="large" sx={{ color: '#25d366', borderRadius: '7px' }} />
                   </a>
                 )}
                 {socialLinks?.instagram && (
@@ -170,7 +167,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <InstagramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <InstagramIcon fontSize="large" className="instagram-gradient" />
                   </a>
                 )}
                 {socialLinks?.facebook && (
@@ -180,7 +177,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <FacebookIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <FacebookIcon fontSize="large" sx={{ color: '#316FF6', borderRadius: '7px' }} />
                   </a>
                 )}
                 {socialLinks?.youtube && (
@@ -190,7 +187,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <YouTubeIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <YouTubeIcon fontSize="large" sx={{ color: '#FF0000', borderRadius: '7px' }} />
                   </a>
                 )}
                 {socialLinks?.telegram && (
@@ -200,7 +197,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <TelegramIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <TelegramIcon fontSize="large" sx={{ color: '#229ED9', borderRadius: '7px' }} />
                   </a>
                 )}
                 {socialLinks?.x && (
@@ -210,7 +207,10 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <XIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <XIcon
+                      fontSize="large"
+                      sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
+                    />
                   </a>
                 )}
                 {socialLinks?.linkedIn && (
@@ -220,7 +220,7 @@ function MobileFooter({ company, quick }) {
                     style={{ textDecoration: 'none', color: '#d9cbcb' }}
                     rel="noreferrer"
                   >
-                    <LinkedInIcon sx={{ width: 26, height: 26, marginRight: 1 }} />
+                    <LinkedInIcon fontSize="large" sx={{ color: '#0077B5', borderRadius: '7px' }} />
                   </a>
                 )}
               </Box>

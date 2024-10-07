@@ -22,7 +22,7 @@ import SearchNotFound from '../search-not-found/search-not-found';
 
 // ----------------------------------------------------------------------
 
-export function CountryListPopover({ countryCode, onClickCountry }) {
+export function CountryListPopover({ countryCode, onClickCountry, positionValues }) {
   const popover = usePopover();
 
   const [searchCountry, setSearchCountry] = useState('');
@@ -39,6 +39,8 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
   });
 
   const notFound = !dataFiltered.length && !!setSearchCountry;
+
+  console.log('positionValues', positionValues);
 
   const renderButton = (
     <ButtonBase disableRipple onClick={popover.onOpen}>
@@ -96,9 +98,10 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
           popover.onClose();
           setSearchCountry('');
         }}
-        anchorOrigin={{ vertical: 'center', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'center', horizontal: 'right' }}
+        // anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        // transformOrigin={{ vertical: 'center', horizontal: 'right' }}
         className="country_code_popover"
+        sx={{ top: positionValues?.top, left: positionValues?.left }}
         slotProps={{
           paper: {
             sx: {
@@ -139,4 +142,5 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
 CountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
+  positionValues: PropTypes.any,
 };

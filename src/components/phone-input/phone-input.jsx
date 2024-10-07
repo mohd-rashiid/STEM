@@ -55,6 +55,7 @@ export const PhoneInput = forwardRef(
                     <CountryListPopover
                       countryCode={selectedCountry}
                       onClickCountry={(inputValue) => handleCode(inputValue)}
+                      positionValues={other?.countryCodePositions}
                     />
                   </InputAdornment>
                 ),

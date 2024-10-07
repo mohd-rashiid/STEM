@@ -277,6 +277,11 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
     })),
   ];
 
+  const countryCodePositions = {
+    left: isMobile ? '10%' : '75%',
+    top: '25%',
+  };
+
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -500,7 +505,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
   );
 
   const renderSecurity = (
-    <Card sx={{ mb: 5, minWidth: 450 }}>
+    <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
         <Stack>
           <Typography variant="subtitle1" fontWeight={900}>
@@ -514,6 +519,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
           placeholder="Enter Phone Number"
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+          countryCodePositions={countryCodePositions}
         />
         {isNewUser && (
           <>
