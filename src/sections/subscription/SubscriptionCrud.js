@@ -28,9 +28,9 @@ import {
 import { getAllSchool } from 'src/server/api/school';
 import { createSubscriptionList, updateSubscriptionListDetails } from 'src/server/api/subscription';
 
+import { RHFTextField } from 'src/components/hook-form';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
-import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 SubscriptionCrud.propTypes = {
   open: PropTypes.bool,
@@ -195,16 +195,16 @@ export default function SubscriptionCrud({
     reset(defaultValues);
   };
 
-  const paymentStatus = [
-    {
-      label: 'Paid',
-      value: 'paid',
-    },
-    {
-      label: 'Unpaid',
-      value: 'unpaid',
-    },
-  ];
+  // const paymentStatus = [
+  //   {
+  //     label: 'Paid',
+  //     value: 'paid',
+  //   },
+  //   {
+  //     label: 'Unpaid',
+  //     value: 'unpaid',
+  //   },
+  // ];
 
   const renderForm = (
     <>
@@ -235,6 +235,7 @@ export default function SubscriptionCrud({
               <TextField
                 {...params}
                 label="School"
+                required
                 onChange={handleTextFieldChangeSchool}
                 inputProps={{
                   ...params.inputProps,
@@ -313,7 +314,7 @@ export default function SubscriptionCrud({
           value={totalAmount}
         />
       </Stack>
-      {isUpdate?._id && (
+      {/* {isUpdate?._id && (
         <Stack spacing={2} direction="row" mb="24px">
           <RHFSelect
             native
@@ -328,7 +329,7 @@ export default function SubscriptionCrud({
             ))}
           </RHFSelect>
         </Stack>
-      )}
+      )} */}
     </>
   );
 

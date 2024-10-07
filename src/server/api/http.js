@@ -14,7 +14,7 @@ export const frontEndUrl = env === 'prod' ? frontEndUrlProd : frontEndUrlDev;
 
 export const DEV_BASE_URL = 'https://test.api.stem-xpert.com/';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
-export const LOC_BASE_URL = 'http://192.168.1.87:8000/';
+export const LOC_BASE_URL = 'http://192.168.1.37:5000/';
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 
 const axios = axiosApi.create({
