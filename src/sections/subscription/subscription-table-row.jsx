@@ -68,52 +68,52 @@ export default function SubscriptionTableRow({
 
   return (
     <>
-        <TableRow hover selected={selected}>
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
+      <TableRow hover selected={selected}>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={fDate(createdAt)}
+            secondary={fTime(createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
+        <TableCell align="start">{school?.name}</TableCell>
+        <TableCell align="start">{lab_model?.title}</TableCell>
+        <TableCell align="start">{fDate(start_date)}</TableCell>
+        <TableCell align="start">{fDate(end_date)}</TableCell>
+        <TableCell align="center">{lab_amount}</TableCell>
+        <TableCell align="center">{course_amount}</TableCell>
+        <TableCell align="center">{discount}</TableCell>
+        <TableCell align="center">{total_amount}</TableCell>
+        <TableCell align="start">
+          {payment_status === 'paid' ? (
+            <Label variant="soft" color={payment_status === 'paid' ? 'success' : 'error'}>
+              {payment_status}
+            </Label>
+          ) : (
+            <Switch
+              color="success"
+              checked={payment_status === 'paid'}
+              onChange={handlePaymentStatus}
             />
-          </TableCell>
-          <TableCell align="start">{school?.name}</TableCell>
-          <TableCell align="start">{lab_model?.title}</TableCell>
-          <TableCell align="start">{fDate(start_date)}</TableCell>
-          <TableCell align="start">{fDate(end_date)}</TableCell>
-          <TableCell align="center">{lab_amount}</TableCell>
-          <TableCell align="center">{course_amount}</TableCell>
-          <TableCell align="center">{discount}</TableCell>
-          <TableCell align="center">{total_amount}</TableCell>
-          <TableCell align="start">
-            {payment_status === 'paid' ? (
-              <Label variant="soft" color={payment_status === 'paid' ? 'success' : 'error'}>
-                {payment_status}
-              </Label>
-            ) : (
-              <Switch
-                color="success"
-                checked={payment_status === 'paid'}
-                onChange={handlePaymentStatus}
-              />
-            )}
-          </TableCell>
+          )}
+        </TableCell>
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
-        </TableRow>
+        <TableCell align="right" sx={{ px: 1 }}>
+          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <Iconify icon="eva:more-vertical-fill" />
+          </IconButton>
+        </TableCell>
+      </TableRow>
 
       <CustomPopover
         open={popover.open}

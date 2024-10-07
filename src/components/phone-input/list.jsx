@@ -40,7 +40,7 @@ export function CountryListPopover({ countryCode, onClickCountry, positionValues
 
   const notFound = !dataFiltered.length && !!setSearchCountry;
 
-  console.log("positionValues", positionValues);
+  console.log('positionValues', positionValues);
 
   const renderButton = (
     <ButtonBase disableRipple onClick={popover.onOpen}>
@@ -101,7 +101,7 @@ export function CountryListPopover({ countryCode, onClickCountry, positionValues
         // anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         // transformOrigin={{ vertical: 'center', horizontal: 'right' }}
         className="country_code_popover"
-        sx={{top: positionValues?.top, left: positionValues?.left}}
+        sx={{ top: positionValues?.top, left: positionValues?.left }}
         slotProps={{
           paper: {
             sx: {
@@ -142,5 +142,5 @@ export function CountryListPopover({ countryCode, onClickCountry, positionValues
 CountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
-  positionValues: PropTypes.any
+  positionValues: PropTypes.any,
 };

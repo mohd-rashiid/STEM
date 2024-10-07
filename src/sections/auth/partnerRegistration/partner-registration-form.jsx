@@ -484,7 +484,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
   );
 
   const renderSecurity = (
-    <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450  }}>
+    <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
         <Stack>
           <Typography variant="subtitle1" fontWeight={900}>
