@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
@@ -6,14 +7,17 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
+import { Switch, Typography } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
+import { updateSubscriptionPaymentStatus } from 'src/server/api/subscription';
+
 import Label from 'src/components/label';
+// import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -32,6 +36,7 @@ export default function SubscriptionTableRow({
   index,
   page,
   rowsPerPage,
+  subscriptionPage,
 }) {
   const {
     createdAt,
@@ -47,16 +52,22 @@ export default function SubscriptionTableRow({
   } = row;
   const confirm = useBoolean();
   const popover = usePopover();
+  const dispatch = useDispatch();
+
+  const handlePaymentStatus = (e, value) => {
+    const credentials = {
+      state: {
+        payment_status: value ? 'paid' : 'unpaid',
+      },
+      subscriptionId: row?._id,
+      subscriptionPage,
+      dispatch,
+    };
+    dispatch(updateSubscriptionPaymentStatus(credentials));
+  };
 
   return (
     <>
-      {loading ? (
-        <TableRow>
-          <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size={30} />
-          </TableCell>
-        </TableRow>
-      ) : (
         <TableRow hover selected={selected}>
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
@@ -84,9 +95,17 @@ export default function SubscriptionTableRow({
           <TableCell align="center">{discount}</TableCell>
           <TableCell align="center">{total_amount}</TableCell>
           <TableCell align="start">
-            <Label variant="soft" color={payment_status === 'paid' ? 'success' : 'error'}>
-              {payment_status}
-            </Label>
+            {payment_status === 'paid' ? (
+              <Label variant="soft" color={payment_status === 'paid' ? 'success' : 'error'}>
+                {payment_status}
+              </Label>
+            ) : (
+              <Switch
+                color="success"
+                checked={payment_status === 'paid'}
+                onChange={handlePaymentStatus}
+              />
+            )}
           </TableCell>
 
           <TableCell align="right" sx={{ px: 1 }}>
@@ -95,7 +114,6 @@ export default function SubscriptionTableRow({
             </IconButton>
           </TableCell>
         </TableRow>
-      )}
 
       <CustomPopover
         open={popover.open}
@@ -165,4 +183,5 @@ SubscriptionTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  subscriptionPage: PropTypes.any,
 };

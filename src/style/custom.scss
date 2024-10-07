@@ -581,6 +581,17 @@ input {
 
 .ql-align-center {
   text-align: center !important;
+  overflow-wrap: break-word;
+}
+
+.ql-align-right {
+  text-align: right !important;
+  overflow-wrap: break-word;
+}
+
+.ql-align-justify {
+  text-align: justify !important;
+  overflow-wrap: break-word;
 }
 
 .instagram-gradient {
@@ -592,13 +603,5 @@ input {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     width: 60%;
     max-width: none !important;
-  }
-
-  .ql-align-right {
-    text-align: right !important;
-  }
-
-  .ql-align-justify {
-    text-align: justify !important;
   }
 }

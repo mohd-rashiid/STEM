@@ -201,10 +201,10 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
-          {other_product && (
+          {/* {other_product && ( */}
             <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
               <ListItemText
-                primary={getSaleItemDetails()?.title}
+                primary={getSaleItemDetails()?.title || ""}
                 secondary={getSaleItemDetails()?.subtitle ?? ''}
                 primaryTypographyProps={{ typography: 'body2', noWrap: true }}
                 secondaryTypographyProps={{
@@ -214,7 +214,7 @@ export default function SaleTableRow({
                 }}
               />
             </TableCell>
-          )}
+          {/* // )} */}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
             {type === 'other' ? 'Other Product' : type}
