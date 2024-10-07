@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import Container from '@mui/material/Container';
 // import { Box, Tab, Typography } from '@mui/material';
 
+import { Box, Typography } from '@mui/material';
+
 // import { colors } from 'src/theme/colors';
 import { getAllClasses } from 'src/server/api/class';
 import { getLabModelList } from 'src/server/api/labModel';
@@ -31,7 +33,7 @@ export default function CourseListView() {
     _id: 1,
   });
 
-  console.log('labmodel list', courseList);
+  console.log('labmodel list', labModelList);
 
   // const [currentClass, setCurrentClass] = useState(1);
   const [coursePage, setCoursePage] = useState(1);
@@ -92,6 +94,12 @@ export default function CourseListView() {
         selectedLabModel={selectedLabModel}
         setSelectedLabModel={setSelectedLabModel}
       />
+   <Box sx={{mb:3 ,color:'gray'}}>
+      <Typography sx={{fontWeight:'bold'}}>Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
+         skill-centric learning. Tailored for K-12 students,
+         graduates, educators, and professionals alike.</Typography>
+
+         </Box>
       {/* <TabContext value={currentClass}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
           <TabList onChange={handleChange} aria-label="lab API tabs example">

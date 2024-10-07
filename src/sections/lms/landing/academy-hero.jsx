@@ -114,7 +114,6 @@ export default function AcademyHero() {
               margin: 3,
               position: 'relative',
               flexShrink: 0,
-              padding: 1,
               backgroundImage: `url(${liveClassBg})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
@@ -124,24 +123,37 @@ export default function AcademyHero() {
               justifyContent: 'space-between', // Space between heading and body text
             }}
           >
-            <CardContent sx={{ textAlign: 'center', padding: '16px 8px' }}>
-              <Typography
-                variant="h5"
-                component="div"
-                sx={{
-                  fontWeight: 'bold',
-                  color: 'white',
-                }}
+            <CardContent
+              sx={{
+                textAlign: 'center',
+                padding: '16px 8px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: '100%', // Ensure it takes full height of the card
+              }}
+            >
+              <Stack
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+                spacing={1}
+                sx={{ display: 'flex' }}
               >
-                Live Class
-              </Typography>
+                <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '}
+                {/* Adjust font size as needed */}
+                <Typography variant="h6" sx={{ color: 'white' }}>
+                  Live class
+                </Typography>
+              </Stack>
 
               {/* Light blue underline */}
               <Box
                 sx={{
                   width: '100%',
                   height: '2px',
-                  backgroundColor: 'lightblue',
+                  backgroundColor: '#1F5294',
                   marginTop: 1,
                   marginBottom: 2,
                 }}
@@ -153,12 +165,17 @@ export default function AcademyHero() {
                   fontSize: '16px',
                   textAlign: 'center',
                   alignItems: 'center',
+                  flexGrow: 1, 
+                  display: 'flex',
+                  justifyContent: 'center',
+                  mb:3
                 }}
               >
-                <Typography variant="body2" sx={{ lineHeight: 1.5 }}>
-                  Explore the best live classes tailored for interactive learning.
+                <Typography variant="body2" sx={{ lineHeight: 1.5 ,mb:4}}>
+                  No Classes Currently Scheduled. Stay Tuned for Updates
                 </Typography>
               </Box>
+              
             </CardContent>
           </Box>
         </Box>
