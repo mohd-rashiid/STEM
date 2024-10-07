@@ -201,20 +201,20 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
-          {other_product && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
-              <ListItemText
-                primary={getSaleItemDetails()?.title}
-                secondary={getSaleItemDetails()?.subtitle ?? ''}
-                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-                secondaryTypographyProps={{
-                  mt: 0.5,
-                  component: 'span',
-                  typography: 'caption',
-                }}
-              />
-            </TableCell>
-          )}
+          {/* {other_product && ( */}
+          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+            <ListItemText
+              primary={getSaleItemDetails()?.title || ''}
+              secondary={getSaleItemDetails()?.subtitle ?? ''}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+          {/* // )} */}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
             {type === 'other' ? 'Other Product' : type}

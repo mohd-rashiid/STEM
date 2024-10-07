@@ -36,6 +36,8 @@ import { getAllState, getAllDistrict } from 'src/server/api/address';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
+import { useDevice } from '../landingPage/hooks/useResponsive';
+
 CreateSchoolDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -45,6 +47,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
+  const { isMobile } = useDevice();
 
   const { loading, error, partnersList, labModelList, countryList, stateList, districtList } =
     useSelector((state) => ({
@@ -327,6 +330,11 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   const otherState = watch('address.other_state');
   const otherDistrict = watch('address.other_district');
 
+  const countryCodePositions = {
+    left: isMobile ? '10%' : '25%',
+    top: isMobile ? '40%' : '65%',
+  };
+
   return (
     <div>
       <Dialog
@@ -448,6 +456,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       placeholder="Enter Phone Number"
                       required
                       setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+                      countryCodePositions={countryCodePositions}
                     />
                     <RHFTextField
                       name="email"
