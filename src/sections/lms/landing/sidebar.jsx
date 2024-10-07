@@ -43,7 +43,7 @@ const Sidebar = () => {
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ padding: '16px' , color:'gray' }}>
+          <Typography variant="h6" sx={{ padding: '16px', color: 'gray' }}>
             Select your courses
           </Typography>
           <List>

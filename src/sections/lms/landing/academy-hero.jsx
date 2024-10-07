@@ -165,17 +165,16 @@ export default function AcademyHero() {
                   fontSize: '16px',
                   textAlign: 'center',
                   alignItems: 'center',
-                  flexGrow: 1, 
+                  flexGrow: 1,
                   display: 'flex',
                   justifyContent: 'center',
-                  mb:3
+                  mb: 3,
                 }}
               >
-                <Typography variant="body2" sx={{ lineHeight: 1.5 ,mb:4}}>
+                <Typography variant="body2" sx={{ lineHeight: 1.5, mb: 4 }}>
                   No Classes Currently Scheduled. Stay Tuned for Updates
                 </Typography>
               </Box>
-              
             </CardContent>
           </Box>
         </Box>

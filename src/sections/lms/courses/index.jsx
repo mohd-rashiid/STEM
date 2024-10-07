@@ -94,12 +94,13 @@ export default function CourseListView() {
         selectedLabModel={selectedLabModel}
         setSelectedLabModel={setSelectedLabModel}
       />
-   <Box sx={{mb:3 ,color:'gray'}}>
-      <Typography sx={{fontWeight:'bold'}}>Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
-         skill-centric learning. Tailored for K-12 students,
-         graduates, educators, and professionals alike.</Typography>
-
-         </Box>
+      <Box sx={{ mb: 3, color: 'gray' }}>
+        <Typography sx={{ fontWeight: 'bold' }}>
+          Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
+          skill-centric learning. Tailored for K-12 students, graduates, educators, and
+          professionals alike.
+        </Typography>
+      </Box>
       {/* <TabContext value={currentClass}>
         <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
           <TabList onChange={handleChange} aria-label="lab API tabs example">
