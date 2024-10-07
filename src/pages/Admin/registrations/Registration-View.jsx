@@ -66,7 +66,7 @@ export default function RegistrationView() {
       case 'NAME':
         return singleVeiwData?.name;
       case 'PHONE':
-        return singleVeiwData?.phone;
+        return `${singleVeiwData?.country_code ? `+${singleVeiwData?.country_code}` : ''} ${singleVeiwData?.phone}`;
       case 'EMAIL':
         return singleVeiwData?.email;
       case 'GRADE':

@@ -419,6 +419,14 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             imageSize={4}
             isResource
           />
+          {/* <ResourceFileUpload
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
+          /> */}
         </Stack>
       )}
       {/* <Stack flexDirection="row">

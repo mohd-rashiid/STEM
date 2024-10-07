@@ -14,12 +14,15 @@ import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui
 
 import { getSettingsDetails } from 'src/server/api/settings';
 
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+
+import MobileFooter from '../simple/MobileFooter';
+
 // import { useDevice } from '../../hooks/useResponsive';
-// import MobileFooter from './MobileFooter';
 
 const Footer = () => {
   // const location = useLocation();
-  // const { isMobile } = useDevice();
+  const { isMobile } = useDevice();
   const dispatch = useDispatch();
   const { settingsDetails } = useSelector((state) => ({
     settingsDetails: state.settings.settingsDetails?.settings,
@@ -74,152 +77,155 @@ const Footer = () => {
 
   return (
     <>
-      {/* {isMobile ? (
-        <> <MobileFooter company={footerCompanyItems} quick={footerQuickItems} /> </>
-      ) : ( */}
-      <>
-        <footer
-          style={{
-            backgroundColor: '#1A1A1A',
-            padding: '20px 0',
-            color: '#FFF',
-            border: '1px solid #212121',
-          }}
-        >
-          <Container maxWidth="xl">
-            <Grid container spacing={3}>
-              {/* Company Info */}
-              <Grid item xs={12} md={6}>
-                <Grid item className="">
-                  <Box width={200}>
-                    <img
-                      className="footerlogo"
-                      src="/assets/logo-black.png"
-                      alt="Logo"
-                      style={{
-                        height: '80px',
-                        width: '300px',
-                        objectFit: 'contain',
-                        marginLeft: -13,
-                      }}
-                    />
-                    <ul style={{ paddingLeft: '0px' }}>
-                      {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
+      {isMobile ? (
+        <>
+          {' '}
+          <MobileFooter company={footerCompanyItems} quick={footerQuickItems} />{' '}
+        </>
+      ) : (
+        <>
+          <footer
+            style={{
+              backgroundColor: '#1A1A1A',
+              padding: '20px 0',
+              color: '#FFF',
+              border: '1px solid #212121',
+            }}
+          >
+            <Container maxWidth="xl">
+              <Grid container spacing={3}>
+                {/* Company Info */}
+                <Grid item xs={12} md={6}>
+                  <Grid item className="">
+                    <Box width={200}>
+                      <img
+                        className="footerlogo"
+                        src="/assets/logo-black.png"
+                        alt="Logo"
+                        style={{
+                          height: '80px',
+                          width: '300px',
+                          objectFit: 'contain',
+                          marginLeft: -13,
+                        }}
+                      />
+                      <ul style={{ paddingLeft: '0px' }}>
+                        {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                           Be sure to take a look at
                           <br /> our Terms of Use and Privacy Policy
                         </Typography> */}
-                      <br />
-                      <Typography sx={{ color: '#d9cbcb' }}>
-                        <a
-                          style={{ color: '#d9cbcb', textDecoration: 'none' }}
-                          href="tel:9400 451 133"
-                        >
-                          +91 9400 451 133
-                        </a>
                         <br />
-                        <a
-                          target="_blank"
-                          href="mailto:contact@stem-xpert.com"
-                          style={{ color: '#d9cbcb', textDecoration: 'none' }}
-                          rel="noreferrer"
-                        >
-                          contact@stem-xpert.com
-                        </a>
-                      </Typography>
-                    </ul>
-                  </Box>
+                        <Typography sx={{ color: '#d9cbcb' }}>
+                          <a
+                            style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                            href="tel:9400 451 133"
+                          >
+                            +91 9400 451 133
+                          </a>
+                          <br />
+                          <a
+                            target="_blank"
+                            href="mailto:contact@stem-xpert.com"
+                            style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                            rel="noreferrer"
+                          >
+                            contact@stem-xpert.com
+                          </a>
+                        </Typography>
+                      </ul>
+                    </Box>
+                  </Grid>
                 </Grid>
-              </Grid>
 
-              {/* Quick Links */}
-              <Grid item xs={12} md={2}>
-                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
-                  <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
-                    <Typography
-                      sx={{
-                        color: '#FFF',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-start',
-                        paddingBottom: '25px',
-                        marginLeft: 2,
-                      }}
-                    >
-                      Company
-                    </Typography>
-                    {footerCompanyItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
-                        <ListItem
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'flex-start',
-                            justifyContent: 'flex-start',
-                            paddingBottom: '13px',
-                          }}
-                        >
-                          <ListItemText
-                            className="footer-item"
-                            sx={{ color: '#d9cbcb' }}
-                            primary={item?.itemName}
-                          />
-                        </ListItem>
-                      </Link>
-                    ))}
-                  </List>
-                </ul>
-              </Grid>
-              <Grid item xs={12} md={2}>
-                <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
-                  <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
-                    <Typography
-                      sx={{
-                        color: '#FFF',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-start',
-                        paddingBottom: '25px',
-                        marginLeft: 2,
-                      }}
-                    >
-                      Quick Links
-                    </Typography>
-                    {footerQuickItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
-                        <ListItem
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            paddingBottom: '13px',
-                          }}
-                        >
-                          <ListItemText
-                            className="footer-item"
-                            sx={{ color: '#d9cbcb' }}
-                            primary={item?.itemName}
-                          />
-                        </ListItem>
-                      </Link>
-                    ))}
-                  </List>
-                </ul>
-              </Grid>
+                {/* Quick Links */}
+                <Grid item xs={12} md={2}>
+                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
+                    <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
+                      <Typography
+                        sx={{
+                          color: '#FFF',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'flex-start',
+                          paddingBottom: '25px',
+                          marginLeft: 2,
+                        }}
+                      >
+                        Company
+                      </Typography>
+                      {footerCompanyItems?.map((item, key) => (
+                        <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                          <ListItem
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'flex-start',
+                              justifyContent: 'flex-start',
+                              paddingBottom: '13px',
+                            }}
+                          >
+                            <ListItemText
+                              className="footer-item"
+                              sx={{ color: '#d9cbcb' }}
+                              primary={item?.itemName}
+                            />
+                          </ListItem>
+                        </Link>
+                      ))}
+                    </List>
+                  </ul>
+                </Grid>
+                <Grid item xs={12} md={2}>
+                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
+                    <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
+                      <Typography
+                        sx={{
+                          color: '#FFF',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'flex-start',
+                          paddingBottom: '25px',
+                          marginLeft: 2,
+                        }}
+                      >
+                        Quick Links
+                      </Typography>
+                      {footerQuickItems?.map((item, key) => (
+                        <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                          <ListItem
+                            sx={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              paddingBottom: '13px',
+                            }}
+                          >
+                            <ListItemText
+                              className="footer-item"
+                              sx={{ color: '#d9cbcb' }}
+                              primary={item?.itemName}
+                            />
+                          </ListItem>
+                        </Link>
+                      ))}
+                    </List>
+                  </ul>
+                </Grid>
 
-              {/* Social Links */}
-              <Grid item xs={12} md={2}>
-                <Typography
-                  sx={{
-                    marginTop: 1,
-                    color: '#FFF',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'flex-start',
-                    paddingBottom: '30px',
-                  }}
-                >
-                  Follow Us!
-                </Typography>
-                {/* <Box
+                {/* Social Links */}
+                <Grid item xs={12} md={2}>
+                  <Typography
+                    sx={{
+                      marginTop: 1,
+                      color: '#FFF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'flex-start',
+                      paddingBottom: '30px',
+                    }}
+                  >
+                    Follow Us!
+                  </Typography>
+                  {/* <Box
                   sx={{
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -227,130 +233,130 @@ const Footer = () => {
                     color: '#d9cbcb',
                   }}
                 > */}
-                <Box
-                  columnGap={0}
-                  rowGap={2}
-                  display="grid"
-                  gridTemplateColumns={{
-                    xs: `repeat(4, 1fr)`,
-                    sm: `repeat(4, 1fr)`,
-                    md: `repeat(4, 1fr)`,
-                    lg: `repeat(5, 1fr)`,
-                  }}
-                >
-                  {socialLinks?.whatsapp_chanel && (
-                    <a
-                      href={socialLinks?.whatsapp_chanel}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <WhatsAppIcon
-                        fontSize="large"
-                        sx={{ color: '#25d366', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.instagram && (
-                    <a
-                      href={socialLinks?.instagram}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <InstagramIcon fontSize="large" className="instagram-gradient" />
-                    </a>
-                  )}
-                  {socialLinks?.facebook && (
-                    <a
-                      href={socialLinks?.facebook}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <FacebookIcon
-                        fontSize="large"
-                        sx={{ color: '#316FF6', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.youtube && (
-                    <a
-                      href={socialLinks?.youtube}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <YouTubeIcon
-                        fontSize="large"
-                        sx={{ color: '#FF0000', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.telegram && (
-                    <a
-                      href={socialLinks?.telegram}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <TelegramIcon
-                        fontSize="large"
-                        sx={{ color: '#229ED9', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.x && (
-                    <a
-                      href={socialLinks?.x}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <XIcon
-                        fontSize="large"
-                        sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.linkedIn && (
-                    <a
-                      href={socialLinks?.linkedIn}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <LinkedInIcon
-                        fontSize="large"
-                        sx={{ color: '#0077B5', borderRadius: '7px' }}
-                      />
-                    </a>
-                  )}
-                </Box>
+                  <Box
+                    columnGap={0}
+                    rowGap={2}
+                    display="grid"
+                    gridTemplateColumns={{
+                      xs: `repeat(4, 1fr)`,
+                      sm: `repeat(4, 1fr)`,
+                      md: `repeat(4, 1fr)`,
+                      lg: `repeat(5, 1fr)`,
+                    }}
+                  >
+                    {socialLinks?.whatsapp_chanel && (
+                      <a
+                        href={socialLinks?.whatsapp_chanel}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <WhatsAppIcon
+                          fontSize="large"
+                          sx={{ color: '#25d366', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                    {socialLinks?.instagram && (
+                      <a
+                        href={socialLinks?.instagram}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <InstagramIcon fontSize="large" className="instagram-gradient" />
+                      </a>
+                    )}
+                    {socialLinks?.facebook && (
+                      <a
+                        href={socialLinks?.facebook}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <FacebookIcon
+                          fontSize="large"
+                          sx={{ color: '#316FF6', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                    {socialLinks?.youtube && (
+                      <a
+                        href={socialLinks?.youtube}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <YouTubeIcon
+                          fontSize="large"
+                          sx={{ color: '#FF0000', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                    {socialLinks?.telegram && (
+                      <a
+                        href={socialLinks?.telegram}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <TelegramIcon
+                          fontSize="large"
+                          sx={{ color: '#229ED9', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                    {socialLinks?.x && (
+                      <a
+                        href={socialLinks?.x}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <XIcon
+                          fontSize="large"
+                          sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                    {socialLinks?.linkedIn && (
+                      <a
+                        href={socialLinks?.linkedIn}
+                        target="_blank"
+                        style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        rel="noreferrer"
+                      >
+                        <LinkedInIcon
+                          fontSize="large"
+                          sx={{ color: '#0077B5', borderRadius: '7px' }}
+                        />
+                      </a>
+                    )}
+                  </Box>
+                </Grid>
               </Grid>
-            </Grid>
-            {/* <WhatsAppIcon link={socialLinks?.whatsapp} isWeb /> */}
-          </Container>
-        </footer>
-        <Stack
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          padding={2}
-          sx={{ backgroundColor: '#1A1A1A' }}
-        >
-          <Typography className="footer-copyrights">
-            <span style={{ color: '#767676' }}>© 2024</span>
-            <span style={{ color: '#A9A9A9' }}> www.STEMxpert.com</span>{' '}
-            <span style={{ color: '#767676' }}>All rights reserved. Powered by</span>{' '}
-            <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
-              {' '}
-              osperb
-            </a>
-          </Typography>
-        </Stack>
-      </>
-      {/* )} */}
+              {/* <WhatsAppIcon link={socialLinks?.whatsapp} isWeb /> */}
+            </Container>
+          </footer>
+          <Stack
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            padding={2}
+            sx={{ backgroundColor: '#1A1A1A' }}
+          >
+            <Typography className="footer-copyrights">
+              <span style={{ color: '#767676' }}>© 2024</span>
+              <span style={{ color: '#A9A9A9' }}> www.STEMxpert.com</span>{' '}
+              <span style={{ color: '#767676' }}>All rights reserved. Powered by</span>{' '}
+              <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
+                {' '}
+                osperb
+              </a>
+            </Typography>
+          </Stack>
+        </>
+      )}
     </>
   );
 };

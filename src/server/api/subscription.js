@@ -8,7 +8,7 @@ export const getAllSubscriptionList = createAsyncThunk(
   async ({ page, search, dispatch, limit, school, labModel, payment, sortDate }) => {
     try {
       const response = await get(
-        `/subscription/admin/all?page=${page && page}&search=${search && search}&limit=${
+        `/subscription/admin/all?page=${page || 1}&search=${search || ''}&limit=${
           limit || 5
         }&school=${school || ''}&lab_model=${labModel || ''}&sort=${payment || ''}&dateFrom=${
           sortDate?.from || ''
@@ -97,6 +97,31 @@ export const deleteSubscriptionList = createAsyncThunk(
         dispatch(getAllSubscriptionList(cred));
         dispatch(activeSnack({ type: 'success', message: 'Subscription deleted Successfully' }));
         return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateSubscriptionPaymentStatus = createAsyncThunk(
+  'subscription/status',
+  async ({ state, dispatch, subscriptionPage, subscriptionId }) => {
+    try {
+      const URL = `/subscription/admin/school/status/update/${subscriptionId}`;
+      const response = await post(URL, state);
+      if (response) {
+        const cred = {
+          page: subscriptionPage,
+          search: '',
+          limit: sessionStorage.getItem(`rowsPerPage_subscription`),
+          dispatch,
+        };
+        dispatch(getAllSubscriptionList(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Status updated successfully' }));
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
