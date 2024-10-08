@@ -533,8 +533,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       <RHFTextField label="Name" required name="name" type="text" placeholder="Name" />
       <RHFPhoneInput
         name="phone"
-        label="Phone Number"
-        placeholder="Enter Phone Number"
+        label="Phone"
+        placeholder="Enter Phone"
         setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
         countryCodePositions={countryCodePositions}
       />

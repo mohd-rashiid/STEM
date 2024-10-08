@@ -541,8 +541,17 @@ export default function PartnerPage() {
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
-                    const { _id, name, type, head_partner, phone, email, partner_type, country } =
-                      item;
+                    const {
+                      _id,
+                      name,
+                      type,
+                      head_partner,
+                      phone,
+                      email,
+                      partner_type,
+                      country,
+                      other_country,
+                    } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -595,7 +604,7 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">{partner_type?.title || '---'}</TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
-                        <TableCell align="left">{country?.name}</TableCell>
+                        <TableCell align="left">{country?.name || other_country}</TableCell>
                         <TableCell align="right">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />

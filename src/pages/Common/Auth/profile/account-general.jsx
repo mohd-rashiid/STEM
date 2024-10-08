@@ -4,6 +4,7 @@ import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+// import { getCountryCallingCode } from 'libphonenumber-js';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -23,6 +24,7 @@ import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 // ----------------------------------------------------------------------
 
@@ -40,16 +42,17 @@ export default function AccountGeneral() {
   const UpdateUserSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     email: Yup.string().required('Email is required').email('Email must be a valid email address'),
-    phone: Yup.string()
-      .required('Phone required')
-      .min(10, 'Phone must be at least 10 characters')
-      .max(10, 'Phone must not exceed 10 characters'),
+    phone: Yup.string().required('Phone required'),
   });
 
+  const name = schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name || '';
+  const email = schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email || '';
+  const phone = schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone || '';
+
   const defaultValues = {
-    name: schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name || '',
-    email: schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email || '',
-    phone: schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone || '',
+    name,
+    email,
+    phone,
   };
 
   const methods = useForm({
@@ -59,9 +62,14 @@ export default function AccountGeneral() {
 
   const {
     reset,
+    // setValue,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
+
+  // useEffect(() => {
+  //   setValue('phone', '+919846500891', { shouldValidate: true });
+  // }, [setValue]);
 
   const onSubmit = handleSubmit(async (data) => {
     const credentials = {
@@ -92,11 +100,11 @@ export default function AccountGeneral() {
 
   useEffect(() => {
     reset({
-      name: schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name,
-      email: schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email,
-      phone: schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone,
+      name,
+      email,
+      phone,
     });
-  }, [reset, schoolUserProfile, partnerProfile, studentProfile]);
+  }, [reset, name, email, phone]);
 
   const headPartnerDetails = [
     {
@@ -116,6 +124,13 @@ export default function AccountGeneral() {
     },
   ];
 
+  // const [selectedCode, setSelectedCode] = useState('91');
+
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
+
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3} mb={5} alignItems="stretch">
@@ -133,6 +148,13 @@ export default function AccountGeneral() {
             >
               <RHFTextField name="name" label="Name" />
               <RHFTextField name="phone" label="Phone Number" />
+              {/* <RHFPhoneInput
+                name="phone"
+                label="Phone"
+                placeholder="Enter Phone"
+                setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+                // countryCodePositions={countryCodePositions}
+              /> */}
               <RHFTextField disabled name="email" label="Email Address" />
             </Box>
 

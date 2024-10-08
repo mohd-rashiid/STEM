@@ -102,6 +102,9 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
       state: Yup.string(),
       district: Yup.string(),
       country: Yup.string(),
+      other_country: Yup.string(),
+      other_state: Yup.string(),
+      other_district: Yup.string(),
     }),
   });
 
@@ -118,6 +121,9 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
         state: '',
         district: '',
         country: '',
+        other_country: '',
+        other_state: '',
+        other_district: '',
       },
     }),
     [email]
@@ -135,7 +141,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
     formState: { isSubmitting },
   } = methods;
 
-  const otherCountry = watch('other_country');
+  const otherCountry = watch('address.other_country');
   const otherState = watch('address.other_state');
   const otherDistrict = watch('address.other_district');
 
@@ -144,15 +150,30 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
       country_code: selectedCode,
-      country: selectedCountry?.value || null,
       address: {
         ...data?.address,
-        state: selectedState?.value || null,
-        district: selectedDistrict?.value || null,
+        country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
+        state:
+          selectedCountry?.label === 'Other' || selectedState?.label === 'Other'
+            ? null
+            : selectedState?.value || null,
+        district:
+          selectedCountry?.label === 'Other' ||
+          selectedState?.label === 'Other' ||
+          selectedDistrict?.label === 'Other'
+            ? null
+            : selectedDistrict?.value || null,
+        other_country: selectedCountry?.value ? '' : data?.address?.other_country,
+        other_state:
+          selectedState?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_state,
+        other_district:
+          selectedDistrict?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_district,
       },
     };
-
-    console.log('school registred data', registerData);
 
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
@@ -169,6 +190,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
       dispatch,
       router,
     };
+    // console.log("credentials", credentials);
     dispatch(registerSchoolV2(credentials));
   });
 
@@ -434,7 +456,6 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -449,7 +470,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
               <RHFTextField
                 label="Other Country"
                 required={!selectedCountry?.value}
-                name="other_country"
+                name="address.other_country"
                 type="text"
                 placeholder="Other Country"
               />
@@ -457,7 +478,6 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -472,7 +492,6 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
               <RHFTextField
                 label="Other District"
-                required={!selectedDistrict?.value}
                 name="address.other_district"
                 type="text"
                 placeholder="Other District"
@@ -576,7 +595,9 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
           >
             Complete Registration
           </LoadingButton>
-          <Button onClick={() => setActiveTab(1)}>Back</Button>
+          <Button sx={{ mt: 2 }} onClick={() => setActiveTab(1)}>
+            Back
+          </Button>
           <Typography
             justifyContent="center"
             variant="caption"
