@@ -73,14 +73,16 @@ export default function ProfileHome({ info, posts }) {
           <Box sx={{ typography: 'body2' }}>
             {`Live at `}
             <Link variant="subtitle2" color="inherit">
-              {partnerDetails?.country?._id ? partnerDetails?.country?.name : partnerDetails?.other_country}
+              {partnerDetails?.country?._id
+                ? partnerDetails?.country?.name
+                : partnerDetails?.other_country}
             </Link>
           </Box>
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
           <Iconify icon="fluent:phone-24-filled" width={24} sx={{ mr: 2 }} />
-          {partnerDetails?.country_code || ""} {partnerDetails.phone}
+          {partnerDetails?.country_code || ''} {partnerDetails.phone}
         </Stack>
 
         <Stack direction="row" alignItems="center" spacing={2}>

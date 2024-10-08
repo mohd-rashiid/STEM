@@ -121,9 +121,9 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
         state: '',
         district: '',
         country: '',
-        other_country: "",
-        other_state: "",
-        other_district: ""
+        other_country: '',
+        other_state: '',
+        other_district: '',
       },
     }),
     [email]
@@ -595,7 +595,9 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
           >
             Complete Registration
           </LoadingButton>
-          <Button sx={{mt: 2}} onClick={() => setActiveTab(1)}>Back</Button>
+          <Button sx={{ mt: 2 }} onClick={() => setActiveTab(1)}>
+            Back
+          </Button>
           <Typography
             justifyContent="center"
             variant="caption"
