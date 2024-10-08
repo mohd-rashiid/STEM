@@ -134,21 +134,31 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     [partnerDetails]
   );
 
-  const defaultState = useMemo(
-    () => ({
-      label: partnerDetails?.address?.state?.name,
-      value: partnerDetails?.address?.state?._id,
-    }),
-    [partnerDetails]
-  );
+  const defaultState = useMemo(() => {
+    if (!partnerDetails?.address?.other_state) {
+      return {
+        label: partnerDetails?.address?.state?.name || '',
+        value: partnerDetails?.address?.state?._id || '',
+      };
+    }
+    return {
+      label: 'Other',
+      value: '',
+    };
+  }, [partnerDetails]);
 
-  const defaultDistrict = useMemo(
-    () => ({
-      label: partnerDetails?.address?.district?.name,
-      value: partnerDetails?.address?.district?._id,
-    }),
-    [partnerDetails]
-  );
+  const defaultDistrict = useMemo(() => {
+    if (!partnerDetails?.address?.other_district) {
+      return {
+        label: partnerDetails?.address?.district?.name || '',
+        value: partnerDetails?.address?.district?._id || '',
+      };
+    }
+    return {
+      label: 'Other',
+      value: '',
+    };
+  }, [partnerDetails]);
 
   useEffect(() => {
     setSelectedCountryId(partnerDetails?.country?._id);
@@ -287,8 +297,16 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       ...data,
       address: {
         ...data.address,
-        district: selectedDistrictId?.value || null,
-        state: selectedStateId?.value || null,
+        state: selectedStateId?.label === 'Other' ? null : selectedStateId?.value || null,
+        district:
+          selectedStateId?.label === 'Other' || selectedDistrictId?.label === 'Other'
+            ? null
+            : selectedDistrictId?.value || null,
+        other_state: selectedStateId?.value ? '' : data?.address?.other_state,
+        other_district:
+          selectedDistrictId?.value && selectedStateId?.label !== 'Other'
+            ? ''
+            : data?.address?.other_district,
       },
       phone: data?.phone?.toString(),
       country: data?.country?.value,
@@ -320,6 +338,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   // sate
   const optionState = [
+    { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -328,6 +347,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   // district
   const optionDistrict = [
+    { label: 'Other', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -548,7 +568,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               <TextField
                 name="country"
                 label="Country"
-                value={partnerDetails?.country?.name || ''}
+                value={partnerDetails?.country?.name || partnerDetails?.other_country || ''}
                 sx={{ width: '50%' }}
                 disabled
               />
@@ -581,7 +601,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   />
                 )}
               />
-              {!UAE_COUNTRY_ID && (
+              {!UAE_COUNTRY_ID && selectedStateId?.label !== 'Other' && (
                 <Autocomplete
                   id="district-select-demo"
                   sx={{ width: '100%' }}
@@ -611,7 +631,21 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                   )}
                 />
               )}
+              {selectedStateId?.label === 'Other' && (
+                <RHFTextField name="address.other_state" label="Other State" type="text" />
+              )}
+              {(selectedStateId?.label === 'Other' || selectedDistrictId?.label === 'Other') && (
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              )}
             </Stack>
+            {/* <Stack direction="row" spacing={2}>
+              {selectedStateId?.label === 'Other' && (
+                <RHFTextField name="address.other_state" label="Other State" type="text" />
+              )}
+              {(selectedStateId?.label === 'Other' || selectedDistrictId?.label === 'Other') && (
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              )}
+            </Stack> */}
           </Stack>
         </Card>
       </Grid>

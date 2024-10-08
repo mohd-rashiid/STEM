@@ -10,8 +10,8 @@ import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import InputAdornment from '@mui/material/InputAdornment';
-import DateRangeIcon from '@mui/icons-material/DateRange';
+// import InputAdornment from '@mui/material/InputAdornment';
+// import DateRangeIcon from '@mui/icons-material/DateRange';
 import {
   Box,
   Grid,
@@ -29,7 +29,7 @@ import {
 // API imports
 import { createSchool } from 'src/server/api/school';
 import { getAllPartner } from 'src/server/api/partner';
-import { getAllLabModel } from 'src/server/api/labModel';
+// import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
@@ -49,16 +49,17 @@ export default function CreateSchoolDialog({ open, setOpen }) {
   const dispatch = useDispatch();
   const { isMobile } = useDevice();
 
-  const { loading, error, partnersList, labModelList, countryList, stateList, districtList } =
-    useSelector((state) => ({
+  const { loading, error, partnersList, countryList, stateList, districtList } = useSelector(
+    (state) => ({
       loading: state.school.loading,
       error: state.partnerType.error,
       partnersList: state.partner.partner,
-      labModelList: state.labModel.labModel,
+      // labModelList: state.labModel.labModel,
       countryList: state.country.country,
       stateList: state.address.state,
       districtList: state.address.district,
-    }));
+    })
+  );
 
   // partner variables for selections
   const [selectedPartner, setSelectedPartner] = useState({
@@ -69,11 +70,11 @@ export default function CreateSchoolDialog({ open, setOpen }) {
 
   // labmodel variables for selections
 
-  const [selectedLabmodel, setSelectedValueLabmodel] = useState({
-    label: '',
-    value: '',
-  });
-  const [searchValueLabmodel, setSearchValueLabmodel] = useState('');
+  // const [selectedLabmodel, setSelectedValueLabmodel] = useState({
+  //   label: '',
+  //   value: '',
+  // });
+  // const [searchValueLabmodel, setSearchValueLabmodel] = useState('');
 
   // country
   const [selectedCountry, setSelectedCountry] = useState({
@@ -183,32 +184,32 @@ export default function CreateSchoolDialog({ open, setOpen }) {
     setSearchValuePartner(event.target.value);
   };
 
-  const optionLabmodel = [
-    ...(labModelList?.labModels || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  // const optionLabmodel = [
+  //   ...(labModelList?.labModels || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValueLabmodel,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [dispatch, searchValueLabmodel]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchValueLabmodel,
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllLabModel(credentials));
+  // }, [dispatch, searchValueLabmodel]);
 
-  const handleAutocompleteChangeLabmodel = (_, newValue) => {
-    setSelectedValueLabmodel({
-      label: newValue?.label || '',
-      value: newValue?.value || '',
-    });
-  };
-  const handleTextFieldChangeLabmodel = (event) => {
-    setSearchValueLabmodel(event.target.value);
-  };
+  // const handleAutocompleteChangeLabmodel = (_, newValue) => {
+  //   setSelectedValueLabmodel({
+  //     label: newValue?.label || '',
+  //     value: newValue?.value || '',
+  //   });
+  // };
+  // const handleTextFieldChangeLabmodel = (event) => {
+  //   setSearchValueLabmodel(event.target.value);
+  // };
 
   const optionCountry = [
     { label: 'Other', value: '' },
@@ -313,7 +314,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
         district: selectedDistrict?.value || null,
       },
       partner: selectedPartner?.value || null,
-      lab_model: selectedLabmodel?.value || null,
+      // lab_model: selectedLabmodel?.value || null,
     };
     const credentials = {
       state: createData,
@@ -392,7 +393,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       )}
                     />
 
-                    <Autocomplete
+                    {/* <Autocomplete
                       id="labmodel-select-demo"
                       sx={{ width: '100%' }}
                       options={optionLabmodel}
@@ -419,10 +420,10 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                           }}
                         />
                       )}
-                    />
+                    /> */}
 
                     {/* Installation Date */}
-                    <Stack direction="row" spacing={1}>
+                    {/* <Stack direction="row" spacing={1}>
                       <TextField
                         name="installation_date"
                         label="Installation Date"
@@ -446,14 +447,16 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                         helperText={errors?.admin_name?.message}
                         type="text"
                       />
-                    </Stack>
+                    </Stack> */}
 
                     {/* School Admin */}
-                    <Typography sx={{ fontWeight: 'bold' }}>School Admin</Typography>
+                    <Typography sx={{ fontWeight: 'bold' }} pb={1}>
+                      School Admin
+                    </Typography>
                     <RHFPhoneInput
                       name="phone"
-                      label="Phone Number"
-                      placeholder="Enter Phone Number"
+                      label="Phone"
+                      placeholder="Enter Phone"
                       required
                       setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
                       countryCodePositions={countryCodePositions}
@@ -480,44 +483,42 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                       name="address.address_line1"
                       label="Address Line1"
                       required
-                      sx={{
-                        width: '100%',
-                        '& .MuiInputBase-root': {
-                          minHeight: '100px',
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          flexWrap: 'wrap',
-                        },
-                        '& .MuiInputBase-input': {
-                          fontSize: '12px',
-                        },
-                      }}
                       error={!!errors?.address_line1}
                       helperText={errors?.address_line1?.message}
-                      multiline
                       type="text"
+                      // sx={{
+                      //   width: '100%',
+                      //   '& .MuiInputBase-root': {
+                      //     minHeight: '100px',
+                      //     display: 'flex',
+                      //     alignItems: 'flex-start',
+                      //     flexWrap: 'wrap',
+                      //   },
+                      //   '& .MuiInputBase-input': {
+                      //     fontSize: '12px',
+                      //   },
+                      // }}
                     />
 
                     {/* Address Line 2 */}
                     <RHFTextField
                       name="address.address_line2"
                       label="Address Line2"
-                      sx={{
-                        width: '100%',
-                        '& .MuiInputBase-root': {
-                          minHeight: '100px',
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          flexWrap: 'wrap',
-                        },
-                        '& .MuiInputBase-input': {
-                          fontSize: '12px',
-                        },
-                      }}
                       error={!!errors?.address_line2}
                       helperText={errors?.address_line2?.message}
-                      multiline
                       type="text"
+                      // sx={{
+                      //   width: '100%',
+                      //   '& .MuiInputBase-root': {
+                      //     minHeight: '100px',
+                      //     display: 'flex',
+                      //     alignItems: 'flex-start',
+                      //     flexWrap: 'wrap',
+                      //   },
+                      //   '& .MuiInputBase-input': {
+                      //     fontSize: '12px',
+                      //   },
+                      // }}
                     />
 
                     {/* Pin Code */}
@@ -539,6 +540,7 @@ export default function CreateSchoolDialog({ open, setOpen }) {
                         value={selectedCountry}
                         getOptionLabel={(option) => option.label}
                         onChange={handleAutocompleteChange}
+                        sx={{ width: '50%' }}
                         renderOption={(props, option) => (
                           <Box component="li" {...props}>
                             {option.label}
