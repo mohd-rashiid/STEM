@@ -599,9 +599,21 @@ input {
   border-radius: 7px;
 }
 
+.instagram-gradient {
+  background: linear-gradient(45deg, #fd1d1d, #f77737, #e1306c, #c13584);
+  border-radius: 7px;
+}
+
 .width-full-modal-school {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     width: 60%;
     max-width: none !important;
+
+    @media screen and (max-width: 1200px) {
+      width: 90% !important;
+    }
+    @media screen and (min-width: 1200px) and (max-width: 1440px) {
+      width: 70% !important;
+    }
   }
 }

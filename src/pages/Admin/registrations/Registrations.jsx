@@ -194,6 +194,7 @@ export default function Registrations() {
                 )}
             </>
           }
+          sx={{ mb: { xs: 3, md: 5 } }}
         />
 
         <Card>
