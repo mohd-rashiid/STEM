@@ -63,8 +63,8 @@ export default function ProfileDetails({ formData }) {
   const addressDetails = [
     address?.address_line1,
     address?.address_line2,
-    address?.district?.name,
-    address?.state?.name,
+    address?.district?._id ? address?.district?.name : address?.other_district,
+    address?.state?._id ? address?.state?.name : address?.other_state,
     address?.pincode,
   ];
 

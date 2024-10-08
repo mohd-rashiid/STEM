@@ -132,22 +132,37 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   console.log(errors);
 
-  const otherCountry = watch('other_country');
+  const otherCountry = watch('address.other_country');
   const otherState = watch('address.other_state');
   const otherDistrict = watch('address.other_district');
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('submit fucmtions', data);
-
     const registerData = {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
       country_code: selectedCode,
       address: {
         ...data?.address,
-        country: selectedCountry?.value || null,
-        state: selectedState?.value || null,
-        district: selectedDistrict?.value || null,
+        country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
+        state:
+          selectedCountry?.label === 'Other' || selectedState?.label === 'Other'
+            ? null
+            : selectedState?.value || null,
+        district:
+          selectedCountry?.label === 'Other' ||
+          selectedState?.label === 'Other' ||
+          selectedDistrict?.label === 'Other'
+            ? null
+            : selectedDistrict?.value || null,
+        other_country: selectedCountry?.value ? '' : data?.address?.other_country,
+        other_state:
+          selectedState?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_state,
+        other_district:
+          selectedDistrict?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_district,
       },
     };
 
@@ -272,6 +287,10 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     })),
   ];
   const Grades = [
+    {
+      label: 'Select..',
+      value: '',
+    },
     {
       label: 'Grade 1',
       value: 'GRADE_1',
@@ -446,7 +465,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -469,7 +487,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -484,7 +501,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
               <RHFTextField
                 label="Other District"
-                required={!selectedDistrict?.value}
                 name="address.other_district"
                 type="text"
                 placeholder="Other District"
@@ -527,8 +543,8 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
         <RHFTextField label="Email" name="email" type="text" placeholder="Email" disabled />
         <RHFPhoneInput
           name="phone"
-          label="Phone Number"
-          placeholder="Enter Phone Number"
+          label="Phone"
+          placeholder="Enter Phone"
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
           countryCodePositions={countryCodePositions}
@@ -588,7 +604,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           >
             Complete Registration
           </LoadingButton>
-          <Button sx={{ marginTop: 2 }} onClick={() => setActiveTab(1)}>
+          <Button sx={{ mt: 2 }} onClick={() => setActiveTab(1)}>
             Back
           </Button>
           <Typography

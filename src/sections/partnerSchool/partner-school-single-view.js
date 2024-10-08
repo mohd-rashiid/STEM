@@ -64,9 +64,19 @@ export default function PartnerSchoolSingleViewDialog({
           <Typography variant="subtitle2">{isUpdate?.address?.address_line2}</Typography>
           <Typography variant="subtitle2">{isUpdate?.address?.pincode}</Typography>
           <Typography variant="subtitle2">
-            {isUpdate?.address?.district?.name}, {isUpdate?.address?.state?.name}
+            {isUpdate?.address?.district?._id
+              ? isUpdate?.address?.district?.name
+              : isUpdate?.address?.other_district}
+            ,{' '}
+            {isUpdate?.address?.state?._id
+              ? isUpdate?.address?.state?.name
+              : isUpdate?.address?.other_state}
           </Typography>
-          <Typography variant="subtitle2">{isUpdate?.address?.country?.name}</Typography>
+          <Typography variant="subtitle2">
+            {isUpdate?.address?.country?._id
+              ? isUpdate?.address?.country?.name
+              : isUpdate?.address?.other_country}
+          </Typography>
         </div>
       </Stack>
     </Stack>

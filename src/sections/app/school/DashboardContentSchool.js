@@ -45,7 +45,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         icon: <EmailRoundedIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.address?.district?.name},${schoolUserProfile?.school?.address?.state?.name}`,
+        title: `${schoolUserProfile?.school?.address?.district?._id ? schoolUserProfile?.school?.address?.district?.name : schoolUserProfile?.school?.address?.other_district},${schoolUserProfile?.school?.address?.state?._id ? schoolUserProfile?.school?.address?.state?.name : schoolUserProfile?.school?.address?.other_state}`,
         icon: <LocalPhoneRoundedIcon fontSize="small" />,
       },
     ],
@@ -55,7 +55,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         icon: <EmailRoundedIcon fontSize="small" />,
       },
       {
-        title: schoolUserProfile?.school?.phone,
+        title: `${schoolUserProfile?.school?.country_code ? `+${schoolUserProfile?.school?.country_code}` : ''} ${schoolUserProfile?.school?.phone}`,
         icon: <LocalPhoneRoundedIcon fontSize="small" />,
       },
     ],

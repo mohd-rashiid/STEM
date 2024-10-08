@@ -13,7 +13,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
+import { Alert, Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -133,7 +133,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     reset,
     watch,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
 
   const otherCountry = watch('other_country');
@@ -145,11 +145,28 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
       country_code: selectedCode,
-      country: selectedCountry?.value || null,
+      country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
+      other_country: selectedCountry?.value ? '' : data?.other_country,
       address: {
         ...data?.address,
-        state: selectedState?.value || null,
-        district: selectedDistrict?.value || null,
+        state:
+          selectedCountry?.label === 'Other' || selectedState?.label === 'Other'
+            ? null
+            : selectedState?.value || null,
+        district:
+          selectedCountry?.label === 'Other' ||
+          selectedState?.label === 'Other' ||
+          selectedDistrict?.label === 'Other'
+            ? null
+            : selectedDistrict?.value || null,
+        other_state:
+          selectedState?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_state,
+        other_district:
+          selectedDistrict?.value && selectedCountry?.label !== 'Other'
+            ? ''
+            : data?.address?.other_district,
       },
     };
     if (isNewUser) {
@@ -414,7 +431,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -437,7 +453,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
               <RHFTextField
                 label="Other State"
-                required={!selectedState?.value}
                 name="address.other_state"
                 type="text"
                 placeholder="Other State"
@@ -452,7 +467,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
               <RHFTextField
                 label="Other District"
-                required={!selectedDistrict?.value}
                 name="address.other_district"
                 type="text"
                 placeholder="Other District"
@@ -491,6 +505,20 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             Finish your registration
           </Typography>
         </Stack>
+        {Object.keys(errors).length > 0 && (
+          <Alert severity="error" sx={{ mb: 3 }}>
+            <Typography variant="caption">
+              Fill following required felids before submitting.
+            </Typography>
+            <Stack direction="row">
+              {Object.keys(errors).map((fieldName) => (
+                <Typography variant="caption" style={{ marginRight: 5 }} key={fieldName}>
+                  {fieldName},
+                </Typography>
+              ))}
+            </Stack>
+          </Alert>
+        )}
         <RHFTextField label="Email" name="email" type="text" placeholder="Email" disabled />
         <RHFPhoneInput
           name="phone"
@@ -555,7 +583,9 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
           >
             Complete Registration
           </LoadingButton>
-          <Button onClick={() => setActiveTab(1)}>Back</Button>
+          <Button sx={{ mt: 2 }} onClick={() => setActiveTab(1)}>
+            Back
+          </Button>
           <Typography
             justifyContent="center"
             variant="caption"
