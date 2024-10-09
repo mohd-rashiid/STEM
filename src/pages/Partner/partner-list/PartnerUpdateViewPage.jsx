@@ -653,7 +653,11 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 />
               )}
               {!selectedCountryId?.label === 'Other' && (
-                <RHFTextField name="address.other_state" label="Other State/Emirates/Province" type="text" />
+                <RHFTextField
+                  name="address.other_state"
+                  label="Other State/Emirates/Province"
+                  type="text"
+                />
               )}
               {!selectedCountryId?.label === 'Other' && (
                 <RHFTextField name="address.other_district" label="Other District" type="text" />

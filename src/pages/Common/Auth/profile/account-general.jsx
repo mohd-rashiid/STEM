@@ -34,7 +34,7 @@ export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
-  const {isMobile} = useDevice()
+  const { isMobile } = useDevice();
   const { loading, schoolUserProfile, partnerProfile, studentProfile } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
@@ -56,38 +56,39 @@ export default function AccountGeneral() {
   };
 
   const handleProfileData = () => {
-    if (role === "partner") {
+    if (role === 'partner') {
       return {
-        name : partnerProfile?.name,
+        name: partnerProfile?.name,
         email: partnerProfile?.email,
         phone: partnerProfile?.phone,
-        countryCode: studentProfile?.country_code || '91'
-      }
+        countryCode: studentProfile?.country_code || '91',
+      };
     }
-    if (role === "school_user") {
+    if (role === 'school_user') {
       return {
-        name : schoolUserProfile?.name,
+        name: schoolUserProfile?.name,
         email: schoolUserProfile?.email,
         phone: schoolUserProfile?.phone,
-        countryCode: studentProfile?.country_code || "91"
-      }
+        countryCode: studentProfile?.country_code || '91',
+      };
     }
-    if (role === "student") {
+    if (role === 'student') {
       return {
-        name : studentProfile?.name,
+        name: studentProfile?.name,
         email: studentProfile?.email,
         phone: studentProfile?.phone,
-        countryCode: studentProfile?.country_code || '91'
-      }
+        countryCode: studentProfile?.country_code || '91',
+      };
     }
-    return ''
-  }
+    return '';
+  };
 
   const name = handleProfileData()?.name || '';
   const email = handleProfileData()?.email || '';
-  const phone = `+${handleProfileData()?.countryCode}${handleProfileData()?.phone?.replace(/\s+/g, '')}` || '';
+  const phone =
+    `+${handleProfileData()?.countryCode}${handleProfileData()?.phone?.replace(/\s+/g, '')}` || '';
 
-  console.log("phone", phone);
+  console.log('phone', phone);
 
   const defaultValues = {
     name,
@@ -110,8 +111,8 @@ export default function AccountGeneral() {
     const credentials = {
       state: {
         ...data,
-      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-      country_code: selectedCode,
+        phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+        country_code: selectedCode,
       },
       dispatch,
       enqueueSnackbar,
