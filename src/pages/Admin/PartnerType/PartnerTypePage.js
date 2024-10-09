@@ -291,7 +291,7 @@ export default function PartnerType() {
             options={optionCountry}
             autoHighlight
             size="small"
-            className="small-select"
+            // className="small-select"
             getOptionLabel={(option) => option.label}
             onChange={(e, v) => handleAutocompleteChangeCountry(v)}
             renderOption={(props, option) => (

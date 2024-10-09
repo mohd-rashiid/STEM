@@ -235,7 +235,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -264,7 +263,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   };
 
   const optionDistrict = [
-    { label: 'Other', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -343,7 +341,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           </Typography>
         </Stack>
         <Stack container>
-          <RHFTextField required name="name" placeholder="School Name" label="School Name" />
+          <RHFTextField required name="name" placeholder="Name" label="Name" />
         </Stack>
         <Stack spacing={2} direction="row" mt="30px" mb="24px">
           <RHFSelect native name="grade" label="Grade" InputLabelProps={{ shrink: true }}>

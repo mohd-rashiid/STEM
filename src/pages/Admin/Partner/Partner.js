@@ -23,6 +23,7 @@ import {
   IconButton,
   Autocomplete,
   TableContainer,
+  InputAdornment,
   CircularProgress,
 } from '@mui/material';
 
@@ -47,7 +48,6 @@ import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
-import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 
@@ -87,11 +87,6 @@ export default function PartnerPage() {
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState();
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
-
-  const [staffType, setStaffType] = useState({
-    tab: 0,
-    label: 'all',
-  });
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -392,17 +387,8 @@ export default function PartnerPage() {
       </Stack>
 
       <Card sx={{ padding: 3 }}>
-        <Stack
-          direction="row"
-          sx={{
-            display: 'flex',
-            alignItems: 'start',
-            justifyContent: 'space-around',
-            flexWrap: 'wrap',
-            marginTop: '10px',
-          }}
-        >
-          <Box sx={{ mt: -1.2 }}>
+        <Stack direction="row" spacing={2} mb={3}>
+          {/* <Box sx={{ mt: -1.2 }}>
             <ListToolbar
               numSelected={selectedStaffIds.length}
               filterName={searchText}
@@ -414,14 +400,30 @@ export default function PartnerPage() {
                 subTitle: `Total ${partnersList?.total} Partner `,
               }}
             />
-          </Box>
+          </Box> */}
+          <TextField
+            fullWidth
+            className="small-select"
+            // value={filters.name}
+            onChange={handleFilterByName}
+            placeholder="Search..."
+            sx={{ width: '40%' }}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+            helperText={`Total ${partnersList?.total} Partner`}
+          />
           <Autocomplete
             id="country-select-demo"
-            sx={{ width: 180 }}
             options={optionCountry}
             autoHighlight
             size="small"
             className="small-select"
+            sx={{ width: '20%' }}
             getOptionLabel={(option) => option.label}
             onChange={(e, v) => handleAutocompleteChangeCountry(v)}
             renderOption={(props, option) => (
@@ -444,11 +446,11 @@ export default function PartnerPage() {
 
           <Autocomplete
             id="partnerType-select-demo"
-            sx={{ width: 180 }}
             options={optionPartnerType}
             autoHighlight
             size="small"
             className="small-select"
+            sx={{ width: '20%' }}
             getOptionLabel={(option) => option.label}
             onChange={handleAutocompleteChange}
             renderOption={(props, option) => (
@@ -468,10 +470,8 @@ export default function PartnerPage() {
               />
             )}
           />
-
           <TextField
             className="small-select"
-            sx={{ width: 180 }}
             id="outlined-select-verified"
             select
             label="Type"
@@ -480,6 +480,7 @@ export default function PartnerPage() {
             value={saleItemType}
             defaultValue={saleItemType || ''}
             onChange={handleSaleItemTypeChange}
+            sx={{ width: '20%' }}
           >
             {statusOptions.map((option) => (
               <MenuItem key={option.value} value={option.value}>

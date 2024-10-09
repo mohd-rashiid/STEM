@@ -73,8 +73,6 @@ export default function StudentExamList({ studentId }) {
     studentExams: state.studentExam.studentExams,
   }));
 
-  console.log('exam', studentExams);
-
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -110,7 +108,6 @@ export default function StudentExamList({ studentId }) {
     { id: 'pass_percentage', label: 'Pass %' },
     { id: 'status', label: 'Status' },
     { id: 'exam_grade', label: 'Grade' },
-    { id: '', label: '' },
   ];
   const studentLabel = { id: 'student', label: 'Student' };
   if (!studentId) {

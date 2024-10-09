@@ -103,7 +103,7 @@ export default function ProfileDetails({ formData }) {
             ? data?.lab_model?.images[0]?.url
             : labModel1
         }
-        alt="green iguana"
+        alt=""
       />
       <CardContent>
         <Typography fontSize={15} fontWeight={600} component="div">

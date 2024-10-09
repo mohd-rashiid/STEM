@@ -206,12 +206,16 @@ export default function ResourceView() {
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedCourse={setSelectedCourse}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+            onFilters={(e, searchTextValue) => {
+              setSearchText(searchTextValue);
+              setPageResource(1);
+            }}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             category={category}
             setCategory={setCategory}
             setSlectedFiletype={setSlectedFiletype}
+            setPageResource={setPageResource}
           />
         </Card>
         {loading ? (
