@@ -35,8 +35,7 @@ export default function CourseListView() {
 
   console.log('labmodel list', labModelList);
 
-  console.log('ALL COURSE LIST',courseList);
-
+  console.log('ALL COURSE LIST', courseList);
 
   // const [currentClass, setCurrentClass] = useState(1);
   const [coursePage, setCoursePage] = useState(1);
@@ -59,7 +58,6 @@ export default function CourseListView() {
     };
 
     dispatch(getAllPublicCourses(credentials));
-
   }, [coursePage, dispatch, selectedLabModel?._id]);
 
   useEffect(() => {
@@ -100,7 +98,7 @@ export default function CourseListView() {
         selectedLabModel={selectedLabModel}
         setSelectedLabModel={setSelectedLabModel}
       />
-      
+
       <Box sx={{ mb: 3, color: 'gray' }}>
         <Typography sx={{ fontWeight: 'bold' }}>
           Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,

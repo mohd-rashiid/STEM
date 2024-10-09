@@ -9,7 +9,7 @@ import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
 import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
- 
+
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 import TextMaxLine from 'src/components/text-max-line';
@@ -46,16 +46,16 @@ export default function CourseItem({ course }) {
                 src={exclusiveimage}
                 sx={{
                   position: 'absolute',
-                  top: 170, 
+                  top: 170,
                   right: 16,
-                 
-                  color:'white'
+
+                  color: 'white',
                 }}
               />
             )}
           </Box>
 
-          <Stack direction="row" spacing={1} sx={{ mt: 2, ml:2 }}>
+          <Stack direction="row" spacing={1} sx={{ mt: 2, ml: 2 }}>
             {grades?.map((grade, index) => (
               <Label key={index} variant="soft" sx={{ backgroundColor: '#F1ECCB' }}>
                 {grade.title}

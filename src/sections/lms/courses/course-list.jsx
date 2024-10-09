@@ -21,9 +21,7 @@ export default function CourseList({ course, page, setPage, total }) {
         }}
       >
         {course?.map((item) => (
-
-          <CourseItem key={item._id} course={item} />  
-          
+          <CourseItem key={item._id} course={item} />
         ))}
       </Box>
 
