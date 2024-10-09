@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -23,12 +24,16 @@ import { updateSchoolDetails } from 'src/server/api/school';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+
+import { useDevice } from '../landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
 export default function UpdateSchoolProfile({ schoolData }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { isMobile } = useDevice();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -59,6 +64,13 @@ export default function UpdateSchoolProfile({ schoolData }) {
   const [selectedDistrict, setSelectedDistrict] = useState();
   const [searchDistrictText, setSearchDistrictText] = useState('');
 
+  // const [selectedCode, setSelectedCode] = useState('91');
+
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
+
   const optionPartner = [
     ...(partnersList?.partners || []).map((results) => ({
       label: results?.name,
@@ -82,7 +94,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
   ];
 
   const optionState = [
-    { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -90,7 +101,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
   ];
 
   const optionDistrict = [
-    { label: 'Other', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -191,35 +201,25 @@ export default function UpdateSchoolProfile({ schoolData }) {
     setSelectedCountry(defaultCountry);
   }, [defaultCountry]);
 
-  const defaultState = useMemo(() => {
-    if (!schoolData?.address?.other_state) {
-      return {
-        label: schoolData?.address?.state?.name || '',
-        value: schoolData?.address?.state?._id || '',
-      };
-    }
-    return {
-      label: 'Other',
-      value: '',
-    };
-  }, [schoolData]);
+  const defaultState = useMemo(
+    () => ({
+      label: schoolData?.address?.state?.name || '',
+      value: schoolData?.address?.state?._id || '',
+    }),
+    [schoolData]
+  );
 
   useEffect(() => {
     setSelectedState(defaultState);
   }, [defaultState]);
 
-  const defaultDistrict = useMemo(() => {
-    if (!schoolData?.address?.other_district) {
-      return {
-        label: schoolData?.address?.district?.name || '',
-        value: schoolData?.address?.district?._id || '',
-      };
-    }
-    return {
-      label: 'Other',
-      value: '',
-    };
-  }, [schoolData]);
+  const defaultDistrict = useMemo(
+    () => ({
+      label: schoolData?.address?.district?.name || '',
+      value: schoolData?.address?.district?._id || '',
+    }),
+    [schoolData]
+  );
 
   useEffect(() => {
     setSelectedDistrict(defaultDistrict);
@@ -227,7 +227,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.number().required('Phone required'),
+    phone: Yup.string().required('Phone required'),
     email: Yup.string().email(),
     partner: Yup.object(),
     lab_model: Yup.object(),
@@ -248,18 +248,21 @@ export default function UpdateSchoolProfile({ schoolData }) {
     ? moment(schoolData?.installation_date).format('YYYY-MM-DD')
     : '';
 
+  const countryCode = schoolData?.countryCode || '91';
+  const phone = `+${countryCode}${schoolData?.phone?.replace(/\s+/g, '')}` || '';
+
   const defaultValues = useMemo(
     () => ({
       name: schoolData?.name || '',
       installation_date: formattedInstallationDate || '',
       email: schoolData?.email || '',
-      phone: schoolData?.phone || '',
+      phone,
       lab_model: defaultLabModel || {},
       partner: defaultPartner || {},
       address: {
         address_line1: schoolData?.address?.address_line1 || '',
         address_line2: schoolData?.address?.address_line2 || '',
-        pincode: schoolData?.address?.pincode || null,
+        pincode: schoolData?.address?.pincode || 0,
         other_country: schoolData?.address?.other_country || '',
         other_state: schoolData?.address?.other_state || '',
         other_district: schoolData?.address?.other_district || '',
@@ -283,7 +286,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
       schoolData?.address?.other_district,
       schoolData?.email,
       schoolData?.name,
-      schoolData?.phone,
+      phone,
     ]
   );
 
@@ -301,8 +304,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
   } = methods;
 
   const otherCountry = watch('address.other_country');
-  const otherState = watch('address.other_state');
-  const otherDistrict = watch('address.other_district');
 
   useEffect(() => {
     if (schoolData?._id) {
@@ -316,28 +317,17 @@ export default function UpdateSchoolProfile({ schoolData }) {
       ...data,
       partner: selectedPartner?.value || null,
       lab_model: selectedLabModel?.value || null,
+      // phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      // country_code: selectedCode,
       address: {
-        ...data.address,
+        ...data?.address,
+        pincode: data?.address?.pincode || null,
         country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
-        state:
-          selectedCountry?.label === 'Other' || selectedState?.label === 'Other'
-            ? null
-            : selectedState?.value || null,
-        district:
-          selectedCountry?.label === 'Other' ||
-          selectedState?.label === 'Other' ||
-          selectedDistrict?.label === 'Other'
-            ? null
-            : selectedDistrict?.value || null,
+        state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
+        district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
         other_country: selectedCountry?.value ? '' : data?.address?.other_country,
-        other_state:
-          selectedState?.value && selectedCountry?.label !== 'Other'
-            ? ''
-            : data?.address?.other_state,
-        other_district:
-          selectedDistrict?.value && selectedCountry?.label !== 'Other'
-            ? ''
-            : data?.address?.other_district,
+        other_state: selectedCountry?.value ? '' : data?.address?.other_state,
+        other_district: selectedCountry?.value ? '' : data?.address?.other_district,
       },
     };
     ['phone', 'email']?.forEach((key) => {
@@ -353,6 +343,11 @@ export default function UpdateSchoolProfile({ schoolData }) {
     // console.log('credentials', credentials);
     dispatch(updateSchoolDetails(credentials));
   });
+
+  const countryCodePositions = {
+    left: isMobile ? '10%' : '60%',
+    top: isMobile ? '40%' : '50%',
+  };
 
   const renderActions = (
     <>
@@ -437,7 +432,16 @@ export default function UpdateSchoolProfile({ schoolData }) {
           </Stack>
           <Stack spacing={2} direction="row">
             <RHFTextField name="name" label="Name" size="small" type="text" required />
-            <RHFTextField name="phone" label="Phone " disabled size="small" type="number" />
+            {/* <RHFTextField name="phone" label="Phone " disabled size="small" type="number" /> */}
+            <RHFPhoneInput
+              name="phone"
+              label="Phone"
+              placeholder="Enter Phone"
+              // setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+              countryCodePositions={countryCodePositions}
+              size="small"
+              disabled
+            />
           </Stack>
 
           <Stack spacing={2} direction="row">
@@ -518,7 +522,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
               )}
             />
           </Stack>
-          {selectedCountry?.label !== 'Other' && (
+          {selectedCountry?.value && (
             <Stack spacing={2} direction="row">
               <Autocomplete
                 id="partner-select-demo"
@@ -539,7 +543,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   <TextField
                     {...params}
                     label="State/Emirates/Province"
-                    required={!otherState}
+                    required={selectedCountry?.value && !UAE_COUNTRY_ID}
                     // name="head_partner_type"
                     onChange={(e) => setSearchStateText(e.target.value)}
                     inputProps={{
@@ -549,7 +553,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   />
                 )}
               />
-              {!UAE_COUNTRY_ID && selectedState?.label !== 'Other' && (
+              {!UAE_COUNTRY_ID && selectedState?.value && (
                 <Autocomplete
                   id="partner-select-demo"
                   sx={{ width: '100%' }}
@@ -569,7 +573,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
                     <TextField
                       {...params}
                       label="District"
-                      required={!otherDistrict}
+                      required={selectedCountry?.value && !UAE_COUNTRY_ID}
                       // name="head_partner_type"
                       onChange={(e) => setSearchDistrictText(e.target.value)}
                       inputProps={{
@@ -578,22 +582,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
                       size="small"
                     />
                   )}
-                />
-              )}
-              {selectedState?.label === 'Other' && (
-                <RHFTextField
-                  name="address.other_state"
-                  label="Other State"
-                  size="small"
-                  type="text"
-                />
-              )}
-              {(selectedState?.label === 'Other' || selectedDistrict?.label === 'Other') && (
-                <RHFTextField
-                  name="address.other_district"
-                  label="Other District"
-                  size="small"
-                  type="text"
                 />
               )}
             </Stack>
@@ -609,7 +597,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
               />
               <RHFTextField
                 name="address.other_state"
-                label="Other State"
+                label="Other State/Emirates/Province"
                 size="small"
                 type="text"
               />

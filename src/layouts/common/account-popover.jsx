@@ -111,7 +111,28 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
-  // console.log(account);
+
+  const handleProfileData = () => {
+    if (role === 'partner') {
+      return {
+        name: partnerProfile?.name,
+        email: partnerProfile?.email,
+        phone: partnerProfile?.phone,
+        countryCode: partnerProfile?.country_code,
+      };
+    }
+    return {
+      name: schoolUserProfile?.name,
+      email: schoolUserProfile?.email,
+      phone: schoolUserProfile?.phone,
+      countryCode: schoolUserProfile?.country_code,
+    };
+  };
+
+  const phoneNumber = handleProfileData()?.countryCode
+    ? `+${handleProfileData()?.countryCode} ${handleProfileData()?.phone}`
+    : handleProfileData()?.phone;
+
   return (
     <>
       <IconButton
@@ -135,15 +156,14 @@ export default function AccountPopover({ changeTheme }) {
           //   account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
           // }
           src="default-image-url"
-          alt={partnerProfile?.name || schoolUserProfile?.name}
+          alt={handleProfileData()?.name}
           sx={{
             width: 36,
             height: 36,
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         >
-          {partnerProfile?.name?.charAt(0).toUpperCase() ||
-            schoolUserProfile?.name?.charAt(0).toUpperCase()}
+          {handleProfileData()?.name?.charAt(0).toUpperCase() || ''}
         </Avatar>
         {/* <Avatar
           src={account?.photoURL}
@@ -161,7 +181,7 @@ export default function AccountPopover({ changeTheme }) {
       {mdUp && (
         <Stack onClick={popover.onOpen} alignItems="center" px={2}>
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
-            {partnerProfile?.name || schoolUserProfile?.name}
+            {handleProfileData()?.name}
           </Typography>
 
           {role === 'school_user' && (
@@ -219,7 +239,7 @@ export default function AccountPopover({ changeTheme }) {
               noWrap
               sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
-              <TextTruncate text={partnerProfile?.name || schoolUserProfile?.name} width={97} />
+              <TextTruncate text={handleProfileData()?.name} width={97} />
               <Chip
                 sx={{ ml: 1 }}
                 label={role.replace('_', ' ')}
@@ -230,10 +250,10 @@ export default function AccountPopover({ changeTheme }) {
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {partnerProfile?.email || schoolUserProfile?.email}
+              {handleProfileData()?.email}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {partnerProfile?.phone || schoolUserProfile?.phone}
+              {phoneNumber}
             </Typography>
           </Box>
           {account?.is_guest && (

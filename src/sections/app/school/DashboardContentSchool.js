@@ -32,6 +32,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     progressionData: state.dashboard.progressionData,
   }));
 
+  const phoneNumber = schoolUserProfile?.school?.country_code
+    ? `+${schoolUserProfile?.school?.country_code} ${schoolUserProfile?.school?.phone}`
+    : schoolUserProfile?.school?.phone;
+
   const aboutSchoolData = {
     locationData: [
       {
@@ -55,7 +59,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         icon: <EmailRoundedIcon fontSize="small" />,
       },
       {
-        title: `${schoolUserProfile?.school?.country_code ? `+${schoolUserProfile?.school?.country_code}` : ''} ${schoolUserProfile?.school?.phone}`,
+        title: phoneNumber,
         icon: <LocalPhoneRoundedIcon fontSize="small" />,
       },
     ],

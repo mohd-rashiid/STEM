@@ -1,10 +1,10 @@
 import * as Yup from 'yup';
-import { useEffect } from 'react';
 import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-// import { getCountryCallingCode } from 'libphonenumber-js';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -24,7 +24,9 @@ import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 // ----------------------------------------------------------------------
 
@@ -32,6 +34,7 @@ export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
+  const {isMobile} = useDevice()
   const { loading, schoolUserProfile, partnerProfile, studentProfile } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
@@ -45,9 +48,46 @@ export default function AccountGeneral() {
     phone: Yup.string().required('Phone required'),
   });
 
-  const name = schoolUserProfile?.name || partnerProfile?.name || studentProfile?.name || '';
-  const email = schoolUserProfile?.email || partnerProfile?.email || studentProfile?.email || '';
-  const phone = schoolUserProfile?.phone || partnerProfile?.phone || studentProfile?.phone || '';
+  const [selectedCode, setSelectedCode] = useState('91');
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
+  const handleProfileData = () => {
+    if (role === "partner") {
+      return {
+        name : partnerProfile?.name,
+        email: partnerProfile?.email,
+        phone: partnerProfile?.phone,
+        countryCode: studentProfile?.country_code || '91'
+      }
+    }
+    if (role === "school_user") {
+      return {
+        name : schoolUserProfile?.name,
+        email: schoolUserProfile?.email,
+        phone: schoolUserProfile?.phone,
+        countryCode: studentProfile?.country_code || "91"
+      }
+    }
+    if (role === "student") {
+      return {
+        name : studentProfile?.name,
+        email: studentProfile?.email,
+        phone: studentProfile?.phone,
+        countryCode: studentProfile?.country_code || '91'
+      }
+    }
+    return ''
+  }
+
+  const name = handleProfileData()?.name || '';
+  const email = handleProfileData()?.email || '';
+  const phone = `+${handleProfileData()?.countryCode}${handleProfileData()?.phone?.replace(/\s+/g, '')}` || '';
+
+  console.log("phone", phone);
 
   const defaultValues = {
     name,
@@ -62,19 +102,16 @@ export default function AccountGeneral() {
 
   const {
     reset,
-    // setValue,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
-
-  // useEffect(() => {
-  //   setValue('phone', '+919846500891', { shouldValidate: true });
-  // }, [setValue]);
 
   const onSubmit = handleSubmit(async (data) => {
     const credentials = {
       state: {
         ...data,
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      country_code: selectedCode,
       },
       dispatch,
       enqueueSnackbar,
@@ -83,6 +120,8 @@ export default function AccountGeneral() {
     const studentCredentials = {
       state: {
         ...data,
+        phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+        country_code: selectedCode,
         grade: studentProfile?.grade,
       },
       dispatch,
@@ -124,12 +163,10 @@ export default function AccountGeneral() {
     },
   ];
 
-  // const [selectedCode, setSelectedCode] = useState('91');
-
-  // const handlePhoneInputChange = (value, inputName) => {
-  //   const country_code = getCountryCallingCode(value);
-  //   setSelectedCode(country_code);
-  // };
+  const countryCodePositions = {
+    left: isMobile ? '10%' : '46%',
+    top: isMobile ? '40%' : '36%',
+  };
 
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -147,14 +184,14 @@ export default function AccountGeneral() {
               }}
             >
               <RHFTextField name="name" label="Name" />
-              <RHFTextField name="phone" label="Phone Number" />
-              {/* <RHFPhoneInput
+              {/* <RHFTextField name="phone" label="Phone Number" /> */}
+              <RHFPhoneInput
                 name="phone"
                 label="Phone"
                 placeholder="Enter Phone"
                 setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-                // countryCodePositions={countryCodePositions}
-              /> */}
+                countryCodePositions={countryCodePositions}
+              />
               <RHFTextField disabled name="email" label="Email Address" />
             </Box>
 

@@ -56,6 +56,7 @@ export const PhoneInput = forwardRef(
                       countryCode={selectedCountry}
                       onClickCountry={(inputValue) => handleCode(inputValue)}
                       positionValues={other?.countryCodePositions}
+                      disabled={other?.disabled}
                     />
                   </InputAdornment>
                 ),
