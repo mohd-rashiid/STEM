@@ -37,6 +37,7 @@ export default function ResourceTableToolbar({
   setCategory,
   setSlectedFiletype,
   resourcesCount,
+  setPageResource
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -69,6 +70,7 @@ export default function ResourceTableToolbar({
       value: newValue?.value || '',
       label: newValue?.label || '',
     });
+    setPageResource(1)
   };
   const optionLabModel = [
     { label: 'All', value: '' },
@@ -111,6 +113,7 @@ export default function ResourceTableToolbar({
       value: newValue?.value || '',
       label: newValue?.label || '',
     });
+    setPageResource(1)
   };
 
   const handleCourseTextFieldChange = (event) => {
@@ -122,6 +125,7 @@ export default function ResourceTableToolbar({
       value: newValue?.value || '',
       label: newValue?.label || '',
     });
+    setPageResource(1)
   };
 
   // const handleExamTextFieldChange = (event) => {
@@ -415,4 +419,5 @@ ResourceTableToolbar.propTypes = {
   setCategory: PropTypes.any,
   setSlectedFiletype: PropTypes.any,
   resourcesCount: PropTypes.any,
+  setPageResource: PropTypes.any
 };

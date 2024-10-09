@@ -40,12 +40,14 @@ export default function StudentCertificateTableRow({
   handleDownloadPDF,
 }) {
   // const certificateRef = useRef(null);
-  const { certificate_number, createdAt, title, name, phone, email, student_exam, _id, image } =
+  const { certificate_number, createdAt, title, name, phone, email, student_exam, _id, image, country_code } =
     row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
+
+  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -132,7 +134,7 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{name}</TableCell>
 
-          <TableCell>{phone}</TableCell>
+          <TableCell>{phoneNumber}</TableCell>
 
           <TableCell>{email}</TableCell>
 
