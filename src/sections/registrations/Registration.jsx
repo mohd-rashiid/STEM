@@ -15,10 +15,12 @@ import Label from 'src/components/label';
 // ----------------------------------------------------------------------
 
 export default function RegistrationsTableRow({ row, selected, type }) {
-  const { name, email, phone, is_paid, _id, createdAt, partner } = row;
+  const { name, email, phone, is_paid, _id, createdAt, partner, country_code } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
 
   const { role } = useGetRoles();
+
+  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
@@ -57,7 +59,7 @@ export default function RegistrationsTableRow({ row, selected, type }) {
       <TableCell>
         <Stack direction="column" spacing={0.5}>
           <Typography sx={{ color: 'black' }}>{email}</Typography>
-          <Typography>{phone}</Typography>
+          <Typography>{phoneNumber}</Typography>
         </Stack>
       </TableCell>
 

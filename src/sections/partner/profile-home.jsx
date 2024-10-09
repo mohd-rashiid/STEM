@@ -23,6 +23,10 @@ export default function ProfileHome({ info, posts }) {
     partnerDetails: state.partner.partnerDetails,
   }));
 
+  const phoneNumber = partnerDetails?.country_code
+    ? `+${partnerDetails?.country_code} ${partnerDetails?.phone}`
+    : partnerDetails?.phone;
+
   const renderFollows = (
     <Card sx={{ py: 3, textAlign: 'center', typography: 'h4' }}>
       <Stack
@@ -82,13 +86,13 @@ export default function ProfileHome({ info, posts }) {
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
           <Iconify icon="fluent:phone-24-filled" width={24} sx={{ mr: 2 }} />
-          {partnerDetails?.country_code || ''} {partnerDetails.phone}
+          {phoneNumber}
         </Stack>
 
         <Stack direction="row" alignItems="center" spacing={2}>
           <Iconify icon="ic:round-business-center" width={24} />
           <Tooltip title="Qualification">
-            <Box sx={{ typography: 'body2' }}>{partnerDetails.qualification}</Box>
+            <Box sx={{ typography: 'body2' }}>{partnerDetails?.qualification}</Box>
           </Tooltip>
         </Stack>
 
