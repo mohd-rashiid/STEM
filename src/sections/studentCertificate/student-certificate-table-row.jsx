@@ -40,8 +40,18 @@ export default function StudentCertificateTableRow({
   handleDownloadPDF,
 }) {
   // const certificateRef = useRef(null);
-  const { certificate_number, createdAt, title, name, phone, email, student_exam, _id, image, country_code } =
-    row;
+  const {
+    certificate_number,
+    createdAt,
+    title,
+    name,
+    phone,
+    email,
+    student_exam,
+    _id,
+    image,
+    country_code,
+  } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();

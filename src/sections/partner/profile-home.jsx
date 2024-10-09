@@ -23,7 +23,9 @@ export default function ProfileHome({ info, posts }) {
     partnerDetails: state.partner.partnerDetails,
   }));
 
-  const phoneNumber = partnerDetails?.country_code ? `+${partnerDetails?.country_code} ${partnerDetails?.phone}` : partnerDetails?.phone;
+  const phoneNumber = partnerDetails?.country_code
+    ? `+${partnerDetails?.country_code} ${partnerDetails?.phone}`
+    : partnerDetails?.phone;
 
   const renderFollows = (
     <Card sx={{ py: 3, textAlign: 'center', typography: 'h4' }}>
