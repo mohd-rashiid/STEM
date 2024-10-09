@@ -72,41 +72,41 @@ function LabModels({
       title: 'Three',
       _id: 4,
     },
-    {
-      title: 'Four',
-      _id: 5,
-    },
-    {
-      title: 'Five',
-      _id: 6,
-    },
-    {
-      title: 'Six',
-      _id: 7,
-    },
-    {
-      title: 'Seven',
-      _id: 8,
-    },
-    {
-      title: 'Egiht',
-      _id: 9,
-    },
-    {
-      title: 'nine',
-      _id: 10,
-    },
-    {
-      title: 'Ten',
-      _id: 11,
-    },
-    // ...list,
+    // {
+    //   title: 'Four',
+    //   _id: 5,
+    // },
+    // {
+    //   title: 'Five',
+    //   _id: 6,
+    // },
+    // {
+    //   title: 'Six',
+    //   _id: 7,
+    // },
+    // {
+    //   title: 'Seven',
+    //   _id: 8,
+    // },
+    // {
+    //   title: 'Egiht',
+    //   _id: 9,
+    // },
+    // {
+    //   title: 'nine',
+    //   _id: 10,
+    // },
+    // {
+    //   title: 'Ten',
+    //   _id: 11,
+    // },
+    ...list,
   ];
 
   // Group items into rows of eight
   const rows = [];
   for (let i = 0; i < modifiedList.length; i += 8) {
-    rows.push(modifiedList.slice(i, i + 8)); // Create groups of 8 (2 rows of 4)
+    rows.push(modifiedList.slice(i, i + 8));
   }
 
   return (
@@ -121,7 +121,7 @@ function LabModels({
         {rows.map((row, rowIndex) => (
           <Box key={rowIndex} sx={{ display: 'flex', flexDirection: 'column' }}>
             <Stack direction="row" spacing={1} justifyContent="center">
-              {row.slice(0, 5).map((item) => (
+              {row.slice(0, 4).map((item) => (
                 <LabModelItem
                   onClick={() =>
                     setSelectedLabModel({
@@ -136,7 +136,7 @@ function LabModels({
               ))}
             </Stack>
             <Stack direction="row" spacing={1} justifyContent="center" mt={1}>
-              {row.slice(4, 8).map((item) => (
+              {row.slice(4, 9).map((item) => (
                 <LabModelItem
                   onClick={() =>
                     setSelectedLabModel({

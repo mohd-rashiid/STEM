@@ -158,12 +158,14 @@ export const hardDeleteCourse = createAsyncThunk(
 // public
 export const getAllPublicCourses = createAsyncThunk(
   'Courses/list',
-  async ({ page, limit, search, labModel, currentClass, dispatch }) => {
+  async ({ page, limit, search, labModel, currentClass, dispatch,filterValue }) => {
+    console.log('filter value',filterValue);
+    
     try {
       const response = await get(
         `/course/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&lab_model=${labModel || ''}&class=${currentClass || ''}`
+        }&lab_model=${labModel || ''}&class=${currentClass ||''}&filterValue=${filterValue || ''}`
       );
       return response;
     } catch (error) {
