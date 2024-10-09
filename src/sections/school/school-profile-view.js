@@ -69,8 +69,6 @@ export default function SchoolProfileView() {
     }
   };
 
-  console.log('handleData', handleData());
-
   useEffect(() => {
     if (role === 'super_admin') {
       const credentials = {
@@ -94,8 +92,6 @@ export default function SchoolProfileView() {
   const handleChangeTab = useCallback((event, newValue) => {
     setCurrentTab(newValue);
   }, []);
-
-  console.log('tab', currentTab);
 
   return (
     <Stack>
