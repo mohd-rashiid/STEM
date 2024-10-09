@@ -88,8 +88,6 @@ export default function AccountGeneral() {
   const phone =
     `+${handleProfileData()?.countryCode}${handleProfileData()?.phone?.replace(/\s+/g, '')}` || '';
 
-  console.log('phone', phone);
-
   const defaultValues = {
     name,
     email,
@@ -146,6 +144,10 @@ export default function AccountGeneral() {
     });
   }, [reset, name, email, phone]);
 
+  const phoneNumber = partnerProfile?.head_partner?.country_code
+    ? `+${partnerProfile?.head_partner?.country_code} ${partnerProfile?.head_partner?.phone}`
+    : partnerProfile?.head_partner?.phone;
+
   const headPartnerDetails = [
     {
       label: 'Partner ID',
@@ -154,7 +156,7 @@ export default function AccountGeneral() {
     },
     {
       label: 'Phone',
-      value: partnerProfile?.head_partner?.phone || '',
+      value: phoneNumber || '',
       icon: <PhoneIcon sx={{ color: '#808080' }} />,
     },
     {

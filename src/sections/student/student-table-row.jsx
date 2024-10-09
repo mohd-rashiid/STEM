@@ -40,13 +40,15 @@ export default function StudentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { name, phone, email, _id, createdAt } = row;
+  const { name, phone, email, _id, createdAt, country_code } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
   const navigate = useNavigate();
+
+  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -99,7 +101,7 @@ export default function StudentTableRow({
           <TableCell>{name}</TableCell>
 
           <TableCell align="left">
-            <Typography variant="caption">{phone}</Typography>
+            <Typography variant="caption">{phoneNumber}</Typography>
           </TableCell>
 
           <TableCell align="left">

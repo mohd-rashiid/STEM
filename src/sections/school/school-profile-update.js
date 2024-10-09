@@ -13,7 +13,7 @@ import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { DateRangeIcon } from '@mui/x-date-pickers';
-import { Box, TextField, Autocomplete, InputAdornment } from '@mui/material';
+import { Box, TextField, Typography, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -371,8 +371,10 @@ export default function UpdateSchoolProfile({ schoolData }) {
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Card sx={{ padding: 4 }}>
-        <Stack spacing={2.5}>
-          <Stack spacing={2} direction="row">
+        <Stack direction="row" spacing={2}>
+          <Stack width="50%" spacing={2.5}>
+            <Typography variant="subtitle1">Basic Details</Typography>
+            <RHFTextField name="name" label="School Name" type="text" required />
             <Autocomplete
               id="partner-select-demo"
               sx={{ width: '100%' }}
@@ -397,7 +399,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   inputProps={{
                     ...params.inputProps,
                   }}
-                  size="small"
                 />
               )}
             />
@@ -420,32 +421,13 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 <TextField
                   {...params}
                   label="Lab Model"
-                  // name="head_partner_type"
                   onChange={(e) => setSearchLabModelText(e.target.value)}
                   inputProps={{
                     ...params.inputProps,
                   }}
-                  size="small"
                 />
               )}
             />
-          </Stack>
-          <Stack spacing={2} direction="row">
-            <RHFTextField name="name" label="Name" size="small" type="text" required />
-            {/* <RHFTextField name="phone" label="Phone " disabled size="small" type="number" /> */}
-            <RHFPhoneInput
-              name="phone"
-              label="Phone"
-              placeholder="Enter Phone"
-              // setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-              countryCodePositions={countryCodePositions}
-              size="small"
-              disabled
-            />
-          </Stack>
-
-          <Stack spacing={2} direction="row">
-            <RHFTextField name="email" label="Email" size="small" type="email" disabled />
             <TextField
               name="installation_date"
               label="Installation Date"
@@ -456,10 +438,9 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   message: 'Installation Date is required',
                 },
               })}
-              sx={{ width: '100%' }}
+              sx={{ width: '50%' }}
               error={!!errors?.installation_date}
               helperText={errors?.installation_date?.message}
-              size="small"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -468,66 +449,37 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 ),
               }}
             />
+            <Typography variant="subtitle1">School Admin</Typography>
+            <RHFPhoneInput
+              name="phone"
+              label="Phone"
+              placeholder="Enter Phone"
+              // setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+              countryCodePositions={countryCodePositions}
+              disabled
+            />
+            <RHFTextField name="email" label="Email" type="email" disabled />
           </Stack>
-          <Stack spacing={2} direction="row">
+          <Stack width="50%" spacing={2.5}>
+            <Typography variant="subtitle1">School Address</Typography>
             <RHFTextField
               name="address.address_line1"
               label="Address Line 1"
-              size="small"
               type="text"
               required
             />
-            <RHFTextField
-              name="address.address_line2"
-              label="Address Line 2"
-              size="small"
-              type="text"
-            />
-          </Stack>
-          <Stack spacing={2} direction="row">
-            <RHFTextField
-              name="address.pincode"
-              label="Pincode"
-              size="small"
-              type="number"
-              // required
-            />
-            <Autocomplete
-              id="partner-select-demo"
-              sx={{ width: '100%' }}
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              // value={defaultCountry}
-              defaultValue={defaultCountry}
-              onChange={(e, values) => setSelectedCountry(values)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  required={!otherCountry}
-                  // name="head_partner_type"
-                  onChange={(e) => setSearchCountryText(e.target.value)}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                  size="small"
-                />
-              )}
-            />
-          </Stack>
-          {selectedCountry?.value && (
+            <RHFTextField name="address.address_line2" label="Address Line 2" type="text" />
             <Stack spacing={2} direction="row">
+              <RHFTextField
+                name="address.pincode"
+                label="Pincode"
+                type="number"
+                // required
+              />
               <Autocomplete
                 id="partner-select-demo"
                 sx={{ width: '100%' }}
-                options={optionState}
+                options={optionCountry}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -536,28 +488,29 @@ export default function UpdateSchoolProfile({ schoolData }) {
                     {option?.label}
                   </Box>
                 )}
-                // value={defaultState}
-                defaultValue={defaultState}
-                onChange={(e, values) => setSelectedState(values)}
+                // value={defaultCountry}
+                defaultValue={defaultCountry}
+                onChange={(e, values) => setSelectedCountry(values)}
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="State/Emirates/Province"
-                    required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                    label="Country"
+                    required={!otherCountry}
                     // name="head_partner_type"
-                    onChange={(e) => setSearchStateText(e.target.value)}
+                    onChange={(e) => setSearchCountryText(e.target.value)}
                     inputProps={{
                       ...params.inputProps,
                     }}
-                    size="small"
                   />
                 )}
               />
-              {!UAE_COUNTRY_ID && selectedState?.value && (
+            </Stack>
+            {selectedCountry?.value && (
+              <Stack spacing={2} direction="row">
                 <Autocomplete
                   id="partner-select-demo"
-                  sx={{ width: '100%' }}
-                  options={optionDistrict}
+                  sx={{ width: '50%' }}
+                  options={optionState}
                   autoHighlight
                   getOptionLabel={(option) => option.label}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -566,49 +519,75 @@ export default function UpdateSchoolProfile({ schoolData }) {
                       {option?.label}
                     </Box>
                   )}
-                  // value={defaultDistrict}
-                  defaultValue={defaultDistrict}
-                  onChange={(e, values) => setSelectedDistrict(values)}
+                  // value={defaultState}
+                  defaultValue={defaultState}
+                  onChange={(e, values) => setSelectedState(values)}
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label="District"
+                      label="State/Emirates/Province"
                       required={selectedCountry?.value && !UAE_COUNTRY_ID}
                       // name="head_partner_type"
-                      onChange={(e) => setSearchDistrictText(e.target.value)}
+                      onChange={(e) => setSearchStateText(e.target.value)}
                       inputProps={{
                         ...params.inputProps,
                       }}
-                      size="small"
                     />
                   )}
                 />
-              )}
-            </Stack>
-          )}
-          {selectedCountry?.label === 'Other' && (
-            <Stack spacing={2} direction="row">
-              <RHFTextField
-                name="address.other_country"
-                label="Other Country"
-                size="small"
-                type="text"
-                required={!selectedCountry?.value}
-              />
-              <RHFTextField
-                name="address.other_state"
-                label="Other State/Emirates/Province"
-                size="small"
-                type="text"
-              />
-              <RHFTextField
-                name="address.other_district"
-                label="Other District"
-                size="small"
-                type="text"
-              />
-            </Stack>
-          )}
+                {!UAE_COUNTRY_ID && selectedState?.value && (
+                  <Autocomplete
+                    id="partner-select-demo"
+                    sx={{ width: '50%' }}
+                    options={optionDistrict}
+                    autoHighlight
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    // value={defaultDistrict}
+                    defaultValue={defaultDistrict}
+                    onChange={(e, values) => setSelectedDistrict(values)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="District"
+                        required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                        // name="head_partner_type"
+                        onChange={(e) => setSearchDistrictText(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              </Stack>
+            )}
+            {selectedCountry?.label === 'Other' && (
+              <Stack spacing={2} direction="row">
+                <RHFTextField
+                  name="address.other_country"
+                  label="Other Country"
+                  type="text"
+                  required={!selectedCountry?.value}
+                />
+                <RHFTextField
+                  name="address.other_state"
+                  label="Other State/Emirates/Province"
+                  type="text"
+                />
+              </Stack>
+            )}
+            {selectedCountry?.label === 'Other' && (
+              <Stack width="50%">
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              </Stack>
+            )}
+          </Stack>
         </Stack>
         {renderActions}
       </Card>
