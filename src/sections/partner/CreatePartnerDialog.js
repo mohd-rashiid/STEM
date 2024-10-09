@@ -252,12 +252,20 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         country_code: selectedCode,
         head_partner: selectedPartner?.value || isHeadPartner || null,
         partner_type: selectedPartnerType?.value || null,
-        country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id || null,
+        // country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id || null,
+        country:
+          selectedCountry?.label === 'Other'
+            ? null
+            : selectedCountry?.value || partnerDetails?.findPartner?.country?._id || null,
+        other_country: selectedCountry?.value ? '' : formData?.other_country,
         address: {
           ...formData?.address,
           pincode: parseInt(formData?.address?.pincode, 10),
-          state: selectedState?.value || null,
-          district: selectedDistrict?.value || null,
+          state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
+          district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+          other_state: selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_state,
+          other_district:
+            selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_district,
         },
       },
       dispatch,
@@ -289,7 +297,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'Other', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -317,7 +324,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   };
 
   const optionDistrict = [
-    { label: 'Other', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -395,8 +401,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   ]);
 
   const otherCountry = watch('other_country');
-  const otherState = watch('address.other_state');
-  const otherDistrict = watch('address.other_district');
 
   const countryCodePositions = {
     left: isMobile ? '10%' : '40%',
@@ -602,7 +606,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
               <TextField
                 {...params}
                 label="State/Emirates/Province"
-                required={!otherState}
+                required={selectedCountry?.value && !UAE_COUNTRY_ID}
                 onChange={handleTextFieldChangeState}
                 inputProps={{
                   ...params.inputProps,
@@ -628,7 +632,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  required={!UAE_COUNTRY_ID && !otherDistrict}
+                  required={selectedCountry?.value && !UAE_COUNTRY_ID}
                   label="District"
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
@@ -639,44 +643,20 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
               )}
             />
           )}
-          {selectedState?.label === 'Other' && (
-            <RHFTextField
-              label="Other State"
-              name="address.other_state"
-              type="text"
-              required={!selectedState?.value}
-              placeholder="Other State"
-            />
-          )}
         </Stack>
       )}
-      {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
+      {selectedCountry?.label === 'Other' && (
         <Stack spacing={2} direction="row">
-          {selectedState?.label !== 'Other' && (
-            <RHFTextField
-              label="Other State"
-              name="address.other_state"
-              type="text"
-              required={!selectedState?.value}
-              placeholder="Other State"
-            />
-          )}
           <RHFTextField
-            label="Other District"
-            name="address.other_district"
+            label="Other State/Emirates/Province"
+            name="address.other_state"
             type="text"
-            required={!selectedDistrict?.value}
-            placeholder="Other District"
+            placeholder="Other State/Emirates/Province"
           />
-        </Stack>
-      )}
-      {selectedDistrict?.label === 'Other' && (
-        <Stack spacing={2} direction="row">
           <RHFTextField
             label="Other District"
             name="address.other_district"
             type="text"
-            required={!selectedDistrict?.value}
             placeholder="Other District"
           />
         </Stack>

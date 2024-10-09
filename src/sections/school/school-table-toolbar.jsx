@@ -86,7 +86,7 @@ export default function SchoolTableToolbar({
   }, [dispatch, searchValueDistrict, selectedState]);
 
   const optionCountry = [
-    { label: 'Other', value: '' },
+    { label: 'All', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -102,7 +102,7 @@ export default function SchoolTableToolbar({
   };
 
   const optionState = [
-    { label: 'Other', value: '' },
+    { label: 'All', value: '' },
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -118,7 +118,7 @@ export default function SchoolTableToolbar({
   };
 
   const optionDistrict = [
-    { label: 'Other', value: '' },
+    { label: 'All', value: '' },
     ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,

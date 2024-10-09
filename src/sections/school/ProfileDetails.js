@@ -49,9 +49,11 @@ export default function ProfileDetails({ formData }) {
     setLabModelDetails(item);
   };
 
+  const phoneNumber = data?.country_code ? `+${data?.country_code} ${data?.phone}` : data?.phone;
+
   const contactDetails = [
     {
-      name: data?.phone,
+      name: phoneNumber,
       icon: 'eva:phone-fill',
     },
     {
