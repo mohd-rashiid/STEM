@@ -327,7 +327,7 @@ export const registerAcademyV2 = createAsyncThunk(
         if (router) {
           router.push(paths.public.academy_login);
         }
-        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Student Registered Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: response?.message }));

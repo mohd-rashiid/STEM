@@ -239,6 +239,8 @@ export const ResourceFileUpload = ({
   };
 
   const extension = imagesPreview && imagesPreview[0]?.url?.split('.').pop().toLowerCase();
+  const videoExtensions = 'mp4' || 'mkv';
+  const imageExtensions = 'jpeg' || 'jpg' || 'png';
 
   const moveImage = (fromIndex, toIndex) => {
     const updatedImages = [...imagesPreview];
@@ -313,42 +315,84 @@ export const ResourceFileUpload = ({
               justifyContent="space-between"
               mr={2}
             >
-              {extension === 'pdf' ? (
-                <Stack direction="row" alignItems="center">
-                  <img
-                    alt={img?.public_id}
-                    src={download}
-                    style={{
-                      width: '80px',
-                      height: '60px',
-                      objectFit: 'contain',
-                      filter:
-                        deleteLoad?.status && deleteLoad?.id === img?.public_id
-                          ? 'grayscale(1)'
-                          : 'none',
-                    }}
-                  />
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
-                    <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
-                  </Box>
-                </Stack>
-              ) : (
-                <Stack direction="row" alignItems="center">
-                  <img
-                    alt={img?.public_id}
-                    src={img?.url}
-                    style={{
-                      width: '80px',
-                      height: '60px',
-                      objectFit: 'contain',
-                      filter:
-                        deleteLoad?.status && deleteLoad?.id === img?.public_id
-                          ? 'grayscale(1)'
-                          : 'none',
-                    }}
-                  />
-                </Stack>
-              )}
+              {
+                // eslint-disable-next-line no-nested-ternary
+                extension === 'pdf' ? (
+                  <Stack direction="row" alignItems="center">
+                    <img
+                      alt={img?.public_id}
+                      src={download}
+                      style={{
+                        width: '80px',
+                        height: '60px',
+                        objectFit: 'contain',
+                        filter:
+                          deleteLoad?.status && deleteLoad?.id === img?.public_id
+                            ? 'grayscale(1)'
+                            : 'none',
+                      }}
+                    />
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                    </Box>
+                  </Stack>
+                ) : // eslint-disable-next-line no-nested-ternary
+                extension === videoExtensions ? (
+                  <Stack direction="row" alignItems="center">
+                    <img
+                      alt={img?.public_id}
+                      src="/assets/icons/files/ic_video.svg"
+                      style={{
+                        width: '60px',
+                        height: '50px',
+                        objectFit: 'contain',
+                        filter:
+                          deleteLoad?.status && deleteLoad?.id === img?.public_id
+                            ? 'grayscale(1)'
+                            : 'none',
+                      }}
+                    />
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                    </Box>
+                  </Stack>
+                ) : extension === imageExtensions ? (
+                  <Stack direction="row" alignItems="center">
+                    <img
+                      alt={img?.public_id}
+                      src={img?.url}
+                      style={{
+                        width: '80px',
+                        height: '60px',
+                        objectFit: 'contain',
+                        filter:
+                          deleteLoad?.status && deleteLoad?.id === img?.public_id
+                            ? 'grayscale(1)'
+                            : 'none',
+                      }}
+                    />
+                  </Stack>
+                ) : (
+                  <Stack direction="row" alignItems="center">
+                    <img
+                      alt={img?.public_id}
+                      src="/assets/icons/files/ic_document.svg"
+                      style={{
+                        width: '60px',
+                        height: '50px',
+                        objectFit: 'contain',
+                        filter:
+                          deleteLoad?.status && deleteLoad?.id === img?.public_id
+                            ? 'grayscale(1)'
+                            : 'none',
+                      }}
+                    />
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
+                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                    </Box>
+                  </Stack>
+                )
+              }
               {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
                 <CircularProgress size={14} sx={{ mx: 1 }} />
               ) : (
