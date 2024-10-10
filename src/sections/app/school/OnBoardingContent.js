@@ -279,7 +279,7 @@ export default function OnBoardingContent({ onBoardingData }) {
                         ? item?.images[0]?.url
                         : labModel1
                     }
-                    alt="green iguana"
+                    alt=""
                   />
                   <CardContent>
                     <Typography fontSize={15} fontWeight={600} component="div">
