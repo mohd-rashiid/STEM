@@ -107,45 +107,44 @@ function LabModels({
       </Carousel>
       {isWeb && (
         <Stack direction="row" justifyContent="end" mr={1} mt={2}>
-        <Box
-          sx={{
-            cursor: 'pointer',
-            position: 'absolute',
-            top: 30,
-            left: -35,
-            fontSize: 35,
-            borderRadius: '50%', 
-            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)', 
-            padding: 1, 
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          onClick={carousel.onPrev}
-        >
-          <ArrowBackIosNewIcon sx={{ fontSize: 24 }} />
-        </Box>
-      
-        <Box
-          sx={{
-            cursor: 'pointer',
-            position: 'absolute',
-            top: 30,
-            right: -13,
-            fontSize: 35,
-            borderRadius: '50%', 
-            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)', 
-            padding: 1,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-          onClick={carousel.onNext}
-        >
-          <ArrowForwardIosIcon sx={{ fontSize: 24 }} />
-        </Box>
-      </Stack>
-      
+          <Box
+            sx={{
+              cursor: 'pointer',
+              position: 'absolute',
+              top: 30,
+              left: -35,
+              fontSize: 35,
+              borderRadius: '50%',
+              boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+              padding: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onClick={carousel.onPrev}
+          >
+            <ArrowBackIosNewIcon sx={{ fontSize: 24 }} />
+          </Box>
+
+          <Box
+            sx={{
+              cursor: 'pointer',
+              position: 'absolute',
+              top: 30,
+              right: -13,
+              fontSize: 35,
+              borderRadius: '50%',
+              boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
+              padding: 1,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onClick={carousel.onNext}
+          >
+            <ArrowForwardIosIcon sx={{ fontSize: 24 }} />
+          </Box>
+        </Stack>
       )}
     </Box>
   );

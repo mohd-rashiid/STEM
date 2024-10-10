@@ -88,7 +88,7 @@ export default function CourseItem({ course }) {
             {price && (
               <Typography
                 variant="body2"
-                sx={{ color: 'text.disabled', textDecoration:`${offer_price&&'line-through'}`  }}
+                sx={{ color: 'text.disabled', textDecoration: `${offer_price && 'line-through'}` }}
               >
                 ₹{price}
               </Typography>
