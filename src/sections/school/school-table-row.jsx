@@ -36,12 +36,15 @@ export default function SchoolTableRow({
   page,
   rowsPerPage,
 }) {
-  const { createdAt, name, email, phone, lab_model, partner, _id } = row;
+  const { createdAt, name, email, phone, lab_model, partner, _id, country_code } = row;
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const navigate = useNavigate();
   const { role } = useGetRoles();
+
+  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
+
   const handleCloseDeleteDialog = () => {
     confirm.onFalse();
   };
@@ -100,7 +103,7 @@ export default function SchoolTableRow({
               }}
             />
           </TableCell>
-          <TableCell align="start">{phone}</TableCell>
+          <TableCell align="start">{phoneNumber}</TableCell>
           <TableCell align="start">{email}</TableCell>
           <TableCell align="center">{lab_model?.title}</TableCell>
           {role === 'super_admin' && (
