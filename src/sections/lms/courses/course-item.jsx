@@ -23,9 +23,9 @@ export default function CourseItem({ course }) {
     price && offer_price ? Math.round(((price - offer_price) / price) * 100) : null;
 
   return (
-    <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
-      <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
-        <Stack sx={{ p: 0, pb: 2 }}>
+    <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
+      <Stack sx={{ p: 0, pb: 2 }}>
+        <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
           <Box
             sx={{
               width: '100%',
@@ -54,47 +54,51 @@ export default function CourseItem({ course }) {
               />
             )}
           </Box>
+        </Link>
 
-          <Stack direction="row" spacing={1} sx={{ mt: 2, ml: 2 }}>
-            {grades?.map((grade, index) => (
-              <Label key={index} variant="soft" sx={{ backgroundColor: '#F1ECCB' }}>
-                {grade.title}
-              </Label>
-            ))}
-          </Stack>
+        <Stack direction="row" spacing={1} sx={{ mt: 2, ml: 2 }}>
+          {grades?.map((grade, index) => (
+            <Label key={index} variant="soft" sx={{ backgroundColor: '#F1ECCB' }}>
+              {grade.title}
+            </Label>
+          ))}
+        </Stack>
 
-          <ListItemText
-            sx={{ p: 2 }}
-            primary={title}
-            secondary={
-              <TextMaxLine variant="body2" line={2}>
-                {description}
-              </TextMaxLine>
-            }
-            primaryTypographyProps={{
-              typography: 'subtitle1',
-            }}
-            secondaryTypographyProps={{
-              mt: 1,
-              component: 'span',
-              typography: 'caption',
-              color: 'text.disabled',
-            }}
-          />
+        <ListItemText
+          sx={{ p: 2 }}
+          primary={title}
+          secondary={
+            <TextMaxLine variant="body2" line={2}>
+              {description}
+            </TextMaxLine>
+          }
+          primaryTypographyProps={{
+            typography: 'subtitle1',
+          }}
+          secondaryTypographyProps={{
+            mt: 1,
+            component: 'span',
+            typography: 'caption',
+            color: 'text.disabled',
+          }}
+        />
 
-          {/* Price Section */}
-          <Stack direction="row" alignItems="center" spacing={1} sx={{ px: 2 }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 2 }}>
+          <Stack direction="row" alignItems="center" spacing={1}>
             {price && (
               <Typography
                 variant="body2"
-                sx={{ color: 'text.disabled', textDecoration: 'line-through' }}
+                sx={{ color: 'text.disabled', textDecoration:`${offer_price&&'line-through'}`  }}
               >
                 ₹{price}
               </Typography>
             )}
-            <Typography variant="body2" sx={{ color: 'black', fontWeight: 'bold' }}>
-              ₹{offer_price}
-            </Typography>
+
+            {offer_price && (
+              <Typography variant="body2" sx={{ color: 'black', fontWeight: 'bold' }}>
+                ₹{offer_price}
+              </Typography>
+            )}
           </Stack>
 
           {discountPercentage !== null ? (
@@ -102,9 +106,6 @@ export default function CourseItem({ course }) {
               variant="soft"
               color="success"
               sx={{
-                position: 'absolute',
-                bottom: 16,
-                right: 16,
                 px: 1,
                 borderRadius: 1,
               }}
@@ -116,9 +117,6 @@ export default function CourseItem({ course }) {
               variant="soft"
               color="success"
               sx={{
-                position: 'absolute',
-                bottom: 16,
-                right: 16,
                 px: 1,
                 borderRadius: 1,
               }}
@@ -127,8 +125,8 @@ export default function CourseItem({ course }) {
             </Label>
           )}
         </Stack>
-      </Card>
-    </Link>
+      </Stack>
+    </Card>
   );
 }
 

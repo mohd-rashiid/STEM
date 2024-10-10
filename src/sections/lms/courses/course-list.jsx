@@ -17,7 +17,8 @@ export default function CourseList({ course, page, setPage, total }) {
         gridTemplateColumns={{
           xs: 'repeat(1, 1fr)',
           sm: 'repeat(2, 1fr)',
-          md: 'repeat(4, 1fr)',
+          md: 'repeat(3, 1fr)',
+          lg: 'repeat(4, 1fr)',
         }}
       >
         {course?.map((item) => (

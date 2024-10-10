@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
-// import { useTheme } from '@mui/material/styles';
 import { Stack, Button, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
@@ -28,31 +27,11 @@ function LabModels({
   sx,
   ...other
 }) {
-  // const theme = useTheme();
   const isWeb = useResponsive('up', 'sm');
+  const isSmallScreen = useResponsive('down', 'sm');
   const carousel = useCarousel({
-    slidesToShow: 1, // Show one slide at a time
+    slidesToShow: 1,
     arrows: true,
-    responsive: [
-      // {
-      //   breakpoint: theme.breakpoints.values.lg,
-      //   settings: {
-      //     slidesToShow: 3,
-      //   },
-      // },
-      // {
-      //   breakpoint: theme.breakpoints.values.md,
-      //   settings: {
-      //     slidesToShow: 2,
-      //   },
-      // },
-      // {
-      //   breakpoint: theme.breakpoints.values.sm,
-      //   settings: {
-      //     slidesToShow: 2,
-      //   },
-      // },
-    ],
   });
 
   const modifiedList = [
@@ -72,41 +51,14 @@ function LabModels({
       title: 'Three',
       _id: 4,
     },
-    // {
-    //   title: 'Four',
-    //   _id: 5,
-    // },
-    // {
-    //   title: 'Five',
-    //   _id: 6,
-    // },
-    // {
-    //   title: 'Six',
-    //   _id: 7,
-    // },
-    // {
-    //   title: 'Seven',
-    //   _id: 8,
-    // },
-    // {
-    //   title: 'Egiht',
-    //   _id: 9,
-    // },
-    // {
-    //   title: 'nine',
-    //   _id: 10,
-    // },
-    // {
-    //   title: 'Ten',
-    //   _id: 11,
-    // },
     ...list,
   ];
 
-  // Group items into rows of eight
+  const itemsPerRow = isSmallScreen ? 2 : 4;
+
   const rows = [];
-  for (let i = 0; i < modifiedList.length; i += 8) {
-    rows.push(modifiedList.slice(i, i + 8));
+  for (let i = 0; i < modifiedList.length; i += itemsPerRow * 2) {
+    rows.push(modifiedList.slice(i, i + itemsPerRow * 2));
   }
 
   return (
@@ -121,7 +73,7 @@ function LabModels({
         {rows.map((row, rowIndex) => (
           <Box key={rowIndex} sx={{ display: 'flex', flexDirection: 'column' }}>
             <Stack direction="row" spacing={1} justifyContent="center">
-              {row.slice(0, 4).map((item) => (
+              {row.slice(0, itemsPerRow).map((item) => (
                 <LabModelItem
                   onClick={() =>
                     setSelectedLabModel({
@@ -136,7 +88,7 @@ function LabModels({
               ))}
             </Stack>
             <Stack direction="row" spacing={1} justifyContent="center" mt={1}>
-              {row.slice(4, 9).map((item) => (
+              {row.slice(itemsPerRow, itemsPerRow * 2).map((item) => (
                 <LabModelItem
                   onClick={() =>
                     setSelectedLabModel({
@@ -155,15 +107,45 @@ function LabModels({
       </Carousel>
       {isWeb && (
         <Stack direction="row" justifyContent="end" mr={1} mt={2}>
-          <ArrowBackIosNewIcon
-            onClick={carousel.onPrev}
-            sx={{ cursor: 'pointer', position: 'absolute', top: 30, left: -35, fontSize: 35 }}
-          />
-          <ArrowForwardIosIcon
-            onClick={carousel.onNext}
-            sx={{ cursor: 'pointer', position: 'absolute', top: 30, right: -13, fontSize: 35 }}
-          />
-        </Stack>
+        <Box
+          sx={{
+            cursor: 'pointer',
+            position: 'absolute',
+            top: 30,
+            left: -35,
+            fontSize: 35,
+            borderRadius: '50%', 
+            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)', 
+            padding: 1, 
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onClick={carousel.onPrev}
+        >
+          <ArrowBackIosNewIcon sx={{ fontSize: 24 }} />
+        </Box>
+      
+        <Box
+          sx={{
+            cursor: 'pointer',
+            position: 'absolute',
+            top: 30,
+            right: -13,
+            fontSize: 35,
+            borderRadius: '50%', 
+            boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)', 
+            padding: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          onClick={carousel.onNext}
+        >
+          <ArrowForwardIosIcon sx={{ fontSize: 24 }} />
+        </Box>
+      </Stack>
+      
       )}
     </Box>
   );
@@ -210,8 +192,6 @@ function LabModelItem({ item, selectedLabModel, onClick }) {
         onClick={onClick}
       >
         <TextMaxLine variant="body2" line={1}>
-          {' '}
-          {/* Allowing 2 lines of text */}
           <Typography sx={{ fontWeight: 'bold' }}>{item?.title}</Typography>
         </TextMaxLine>
       </Button>

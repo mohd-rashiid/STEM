@@ -234,7 +234,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       value: 'course',
     },
     // {
-    //   label: 'Product',
+    //   label: 'Products',
     //   value: 'product',
     // },
     {
@@ -361,7 +361,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           <OspSelectAutocomplete
             name="products"
             control={control}
-            options={optionLabModel}
+            options={optionProducts}
             defaultValue={defaultLabModel || []}
             multiple
             label="Products"
