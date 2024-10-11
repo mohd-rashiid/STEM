@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
@@ -88,7 +89,11 @@ export default function CourseItem({ course }) {
             {price && (
               <Typography
                 variant="body2"
-                sx={{ color: 'text.disabled', textDecoration: `${offer_price && 'line-through'}` }}
+                sx={{
+                  color: offer_price ? 'text.disabled' : 'black',
+                  textDecoration: offer_price ? 'line-through' : 'none',
+                  fontWeight: offer_price ? 'normal' : 'bold',
+                }}
               >
                 ₹{price}
               </Typography>
@@ -102,16 +107,18 @@ export default function CourseItem({ course }) {
           </Stack>
 
           {discountPercentage !== null ? (
-            <Label
-              variant="soft"
-              color="success"
-              sx={{
-                px: 1,
-                borderRadius: 1,
-              }}
-            >
-              {discountPercentage}% off
-            </Label>
+            offer_price ? (
+              <Label
+                variant="soft"
+                color="success"
+                sx={{
+                  px: 1,
+                  borderRadius: 1,
+                }}
+              >
+                {discountPercentage}% off
+              </Label>      
+            ) : null
           ) : (
             <Label
               variant="soft"
