@@ -3,6 +3,7 @@ import React from 'react';
 import { Box, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
 const Sidebar = () => {
+
   const courses = [
     'Stem Facilitator',
     'Grade 1-12',
@@ -47,6 +48,7 @@ const Sidebar = () => {
             Select your courses
           </Typography>
           <List>
+
             {courses.map((course, index) => (
               <ListItem key={index}>
                 <ListItemText sx={{ color: '#1A447B' }} primary={course} />

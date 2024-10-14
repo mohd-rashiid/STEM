@@ -29,14 +29,12 @@ export default function NavList({ data }) {
       <NavItem
         open={openMenu}
         onClick={handleToggleMenu}
-        //
         title={data.title}
         path={data.path}
         icon={data.icon}
-        //
         hasChild={!!data.children}
-        externalLink={data.path.includes('http')}
-        //
+        // externalLink={data.path.includes('http')}
+     
         active={active}
       />
 
