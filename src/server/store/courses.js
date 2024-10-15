@@ -49,7 +49,7 @@ export const coursesSlice = createSlice({
 
     // get all course cateories
 
-     [getAllCoursesCategories.pending]: (state) => {
+    [getAllCoursesCategories.pending]: (state) => {
       state.loading = true;
     },
     [getAllCoursesCategories.fulfilled]: (state, action) => {

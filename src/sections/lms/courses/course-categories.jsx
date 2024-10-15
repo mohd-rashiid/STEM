@@ -34,11 +34,11 @@ function CourseCategories({
     arrows: true,
   });
 
-  const modifiedList = [ 
+  const modifiedList = [
     {
-       title: 'All',
-       _id: 1,
-   },
+      title: 'All',
+      _id: 1,
+    },
     ...list,
   ];
 
@@ -73,7 +73,7 @@ function CourseCategories({
                   key={item._id}
                   item={item}
                 />
-              ))} 
+              ))}
             </Stack>
             <Stack direction="row" spacing={1} justifyContent="center" mt={1}>
               {row.slice(itemsPerRow, itemsPerRow * 2).map((item) => (

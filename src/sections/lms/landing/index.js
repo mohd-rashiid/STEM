@@ -86,7 +86,6 @@ export default function AcademyLandingView() {
           />
         </Stack>
       </Box>
-
     </Box>
   );
 }

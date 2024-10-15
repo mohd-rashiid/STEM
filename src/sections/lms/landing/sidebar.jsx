@@ -40,7 +40,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                     color: '#1A447B',
                     cursor: 'pointer',
                     '&:hover': {
-                      color: '#0F305D', 
+                      color: '#0F305D',
                     },
                   }}
                   primary={course.title}
