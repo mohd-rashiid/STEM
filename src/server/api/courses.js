@@ -158,14 +158,33 @@ export const hardDeleteCourse = createAsyncThunk(
 // public
 export const getAllPublicCourses = createAsyncThunk(
   'Courses/list',
-  async ({ page, limit, search, labModel, currentClass, dispatch, filterValue }) => {
+  async ({ page, limit, search, labModel,courseCategory, currentClass, dispatch, filterValue }) => {
     console.log('filter value', filterValue);
 
     try {
       const response = await get(
         `/course/all?page=${page && page}&search=${search && search}&limit=${
           limit && limit
-        }&lab_model=${labModel || ''}&class=${currentClass || ''}&filterValue=${filterValue || ''}`
+        }&lab_model=${labModel || ''}&class=${currentClass || ''}&filterValue=${filterValue || ''}&categories=${courseCategory || ''}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// Coure Categories
+
+export const getAllCoursesCategories = createAsyncThunk(
+  'Courses/categories',
+  async ({ page, limit, search, labModel, currentClass, dispatch}) => {
+    try {
+      const response = await get(
+        `/course-category/all?page=${page && page}&search=${search && search}&limit=${
+          limit && limit
+        }&lab_model=${labModel || ''}&class=${currentClass || ''}`
       );
       return response;
     } catch (error) {

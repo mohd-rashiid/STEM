@@ -34,7 +34,7 @@ export default function NavList({ data }) {
         icon={data.icon}
         hasChild={!!data.children}
         // externalLink={data.path.includes('http')}
-     
+
         active={active}
       />
 

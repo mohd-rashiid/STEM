@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 
 // import { TabList, TabContext } from '@mui/lab';
 import Container from '@mui/material/Container';
@@ -8,37 +7,27 @@ import Container from '@mui/material/Container';
 import { Box, Typography } from '@mui/material';
 
 // import { colors } from 'src/theme/colors';
-import { getAllClasses } from 'src/server/api/class';
-import { getLabModelList } from 'src/server/api/labModel';
-import { getAllPublicCourses } from 'src/server/api/courses';
+// import { getAllClasses } from 'src/server/api/class';
+// import { getLabModelList } from 'src/server/api/labModel';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
-import LabModels from './lab-models';
+// import LabModels from './lab-models';
 import CourseList from './course-list';
+import CourseCategories from './course-categories';
 
-export default function CourseListView() {
-  const dispatch = useDispatch();
+export default function CourseListView({
+  courseList,
+  courseCategoriesList,
+  selectedCourseCategory,
+  setSelectedCourseCategory,
+  coursePage,
+  setCoursePage,
+  loading,
+}) {
   const settings = useSettingsContext();
-  const { courseList, loading, labModelList } = useSelector((state) => ({
-    loading: state.Course.loading,
-    courseList: state.Course.course,
-    labModelList: state.labModel.labModel,
-    classList: state.class.classes,
-  }));
-  const [selectedLabModel, setSelectedLabModel] = useState({
-    title: 'All',
-    _id: 1,
-  });
-
-  console.log('labmodel list', labModelList);
-
-  console.log('ALL COURSE LIST', courseList);
-
-  // const [currentClass, setCurrentClass] = useState(1);
-  const [coursePage, setCoursePage] = useState(1);
 
   // const handleChange = (event, newValue) => {
   //   console.log('data :', newValue);
@@ -46,40 +35,27 @@ export default function CourseListView() {
   // };
 
   const notFound = courseList?.total <= 0;
-  useEffect(() => {
-    const credentials = {
-      page: coursePage,
-      limit: 8,
-      search: '',
-      dispatch,
-      filterValue: 'ACADEMY',
-      labModel: selectedLabModel?._id !== 1 ? selectedLabModel?._id : '',
-      // currentClass: currentClass !== 1 ? currentClass : '',
-    };
 
-    dispatch(getAllPublicCourses(credentials));
-  }, [coursePage, dispatch, selectedLabModel?._id]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     limit: 10,
+  //     search: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getLabModelList(credentials));
+  // }, [dispatch]);
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      limit: 10,
-      search: '',
-      dispatch,
-    };
-    dispatch(getLabModelList(credentials));
-  }, [dispatch]);
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      limit: 10,
-      search: '',
-      dispatch,
-      labModel: '',
-    };
-    dispatch(getAllClasses(credentials));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     limit: 10,
+  //     search: '',
+  //     dispatch,
+  //     labModel: '',
+  //   };
+  //   dispatch(getAllClasses(credentials));
+  // }, [dispatch]);
 
   // const classes = classList?.classes || [];
 
@@ -93,12 +69,17 @@ export default function CourseListView() {
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
-      <LabModels
+      {/* <LabModels
         list={labModelList?.labModels || []}
         selectedLabModel={selectedLabModel}
         setSelectedLabModel={setSelectedLabModel}
-      />
+      /> */}
 
+      <CourseCategories
+        list={courseCategoriesList.courseCategories || []}
+        selectedCourseCategory={selectedCourseCategory}
+        setSelectedCourseCategory={setSelectedCourseCategory}
+      />
       <Box sx={{ mb: 3, color: 'gray' }}>
         <Typography sx={{ fontWeight: 'bold' }}>
           Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
@@ -111,7 +92,8 @@ export default function CourseListView() {
           <TabList onChange={handleChange} aria-label="lab API tabs example">
             {modifiedClassList?.map((item, key) => (
               <Tab label={item?.title} value={item?._id} key={key} />
-            ))}
+   
+              ))}
           </TabList>
         </Box>
       </TabContext> */}
@@ -133,3 +115,13 @@ export default function CourseListView() {
     </Container>
   );
 }
+
+CourseListView.propTypes = {
+  courseList: PropTypes.any,
+  courseCategoriesList: PropTypes.any,
+  selectedCourseCategory: PropTypes.any,
+  setSelectedCourseCategory: PropTypes.any,
+  coursePage: PropTypes.any,
+  setCoursePage: PropTypes.any,
+  loading: PropTypes.any,
+};

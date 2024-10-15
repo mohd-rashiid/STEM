@@ -1,26 +1,11 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 
 import { Box, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
-const Sidebar = () => {
+const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
+  const categoryList = courseCategoriesList?.courseCategories || [];
 
-  const courses = [
-    'Stem Facilitator',
-    'Grade 1-12',
-    'Graduate courses',
-    'Stem Facilitator',
-    'Grade 1-12',
-    'Internship Basic',
-    'Internship Advanced',
-    'AI & ML Courses',
-    'Robotic Courses',
-    'Stem Facilitator',
-    'Internship Basic',
-    'Stem Facilitator',
-    'Emerging technologies',
-    'STEM & Innovation Course',
-    'Grade 1-12',
-  ];
+  const courses = [...categoryList];
 
   return (
     <Box
@@ -48,10 +33,24 @@ const Sidebar = () => {
             Select your courses
           </Typography>
           <List>
-
             {courses.map((course, index) => (
               <ListItem key={index}>
-                <ListItemText sx={{ color: '#1A447B' }} primary={course} />
+                <ListItemText
+                  sx={{
+                    color: '#1A447B',
+                    cursor: 'pointer',
+                    '&:hover': {
+                      color: '#0F305D', 
+                    },
+                  }}
+                  primary={course.title}
+                  onClick={() =>
+                    setSelectedCourseCategory({
+                      title: course?.title,
+                      _id: course?._id,
+                    })
+                  }
+                />
               </ListItem>
             ))}
           </List>
@@ -62,3 +61,8 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+
+Sidebar.propTypes = {
+  courseCategoriesList: PropTypes.any,
+  setSelectedCourseCategory: PropTypes.any,
+};
