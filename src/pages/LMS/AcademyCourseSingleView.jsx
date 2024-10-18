@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, CardMedia, Typography } from '@mui/material';
+import { Box, Grid, Paper, Stack, Button, Container, CardMedia, Typography } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
@@ -13,6 +13,7 @@ import { getAcademyContentsByCourse } from 'src/server/api/content';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import ContentList from 'src/sections/lms/courses/contentList';
+import CourseOverView from 'src/sections/lms/courses/courseOverView';
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -28,9 +29,15 @@ export default function AcademyCourseSingleView({ minimal }) {
     loading: state.content.loading,
   }));
 
+  console.log('course content', contents);
+
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
+  const discountPrice =
+    courseDetails?.price && courseDetails?.offer_price
+      ? courseDetails.price - courseDetails.offer_price
+      : null;
 
   useEffect(() => {
     const credentials = {
@@ -56,110 +63,451 @@ export default function AcademyCourseSingleView({ minimal }) {
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
-          {/* {!minimal && (
-          <CustomBreadcrumbs
-            heading="Course Details"
-            links={[
-              {
-                name: 'Dashboard',
-                href: paths.dashboard.root,
-              },
-
-              {
-                name: 'Courses',
-                href: paths.dashboard.course,
-              },
-              {
-                name: 'Course View',
-              },
-            ]}
-            action=""
-            sx={{
-              mb: { xs: 3, md: 5 },
-            }}
-          />
-        )} */}
+        <Container sx={{ mb: 10, mt: 5 }}>
           {isWeb ? (
-            <Box display="flex" justifyContent="space-between" mt="14px">
-              <Box>
+            <Grid container spacing={3} mt="14px" alignItems="flex-start">
+              <Grid item xs={12} sm={8}>
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
-                </Typography>
-                {/* <Label variant="soft" color="success">
-                  {courseDetails?.completion_percentage}% Completed
-                </Label> */}
-                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                  {contents?.total} Sessions{' '}
                 </Typography>
                 <Typography
                   fontSize={15}
                   fontWeight={400}
                   color="#637381"
                   pt="8px"
-                  width="95%"
                   textAlign="justify"
                 >
                   {courseDetails?.description}
                 </Typography>
-              </Box>
+                <Button
+                  variant="contained"
+                  sx={{
+                    mt: 3,
+                    backgroundColor: '#1B3A61',
+                    color: 'white',
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    padding: '6px 16px',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                      backgroundColor: '#1A3360',
+                    },
+                  }}
+                >
+                  Enroll now
+                </Button>
+                {/* Ensure proper spacing from the button */}
+                <Box mt={4}>
+                  <CourseOverView
+                    highlights={courseDetails?.highlights}
+                    learningOutcomes={courseDetails?.learning_outcomes}
+                  />
+                  <ContentList
+                    isStudent
+                    sessionData={contents}
+                    schoolCourseData={courseDetails}
+                    page={pageContent}
+                    setPage={setPageContent}
+                    total={totalClassCount}
+                  />
+                </Box>
+              </Grid>
 
-              <CardMedia
-                component="img"
-                src={
-                  (courseDetails &&
-                    courseDetails?.images?.length > 0 &&
-                    courseDetails?.images[0]?.url) ||
-                  '/assets/images/lms/academy_bg.png'
-                }
-                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
-              />
-            </Box>
+              <Grid item xs={12} sm={4}>
+                <Paper elevation={2} sx={{ p: 2 }}>
+                  <CardMedia
+                    component="img"
+                    image={
+                      (courseDetails &&
+                        courseDetails?.images?.length > 0 &&
+                        courseDetails?.images[0]?.url) ||
+                      '/assets/images/lms/academy_bg.png'
+                    }
+                    sx={{
+                      height: { xs: '180px', sm: '220px', md: '250px' },
+                      width: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <Box mt={2}>
+                    <Stack spacing={2}>
+                      {/* Duration */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Duration
+                        </Typography>
+                        <Typography variant="body2" fontWeight={500}>
+                          {courseDetails?.duration}
+                        </Typography>
+                      </Stack>
+
+                      {/* Topics Covered */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Topics Covered
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.topicsCovered}
+                        </Typography>
+                      </Stack>
+
+                      {/* Grade */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Grade
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.grade}
+                        </Typography>
+                      </Stack>
+
+                      {/* Language */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Language
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.language}
+                        </Typography>
+                      </Stack>
+                    </Stack>
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#f5f5f5',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Typography fontWeight={600} sx={{ mb: 1 }}>
+                          Projects
+                        </Typography>
+
+                        {courseDetails?.projects?.map((project, index) => (
+                          <Typography key={index} sx={{ color: '#616161', fontSize: '14px' }}>
+                            • {project}
+                          </Typography>
+                        ))}
+                      </Box>
+                    </Stack>
+
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#EBF1FA',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={500}>
+                            {courseDetails?.title}
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.price}
+                          </Typography>
+                        </Stack>
+
+                        {/* Topics Covered */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Marker Kit
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            0
+                          </Typography>
+                        </Stack>
+
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Discount
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {discountPrice}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Total
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.offer_price}
+                          </Typography>
+                        </Stack>
+                      </Box>
+                      <Button
+                        variant="contained"
+                        sx={{
+                          mt: 1,
+                          backgroundColor: '#1B3A61',
+                          color: 'white',
+                          borderRadius: '5px',
+                          textTransform: 'none',
+                          padding: '6px 16px',
+                          fontWeight: 'bold',
+                          '&:hover': {
+                            backgroundColor: '#1A3360',
+                          },
+                        }}
+                      >
+                        Enroll now
+                      </Button>
+
+                      <Stack spacing={2}>
+                        <Box
+                          sx={{
+                            backgroundColor: '#f5f5f5',
+                            borderRadius: '8px',
+                            padding: '16px',
+                            mt: 2,
+                          }}
+                        >
+                          <Stack>
+                            <Typography variant="body2" fontWeight={500}>
+                              Doubt clearance/Support Class
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ mt: 2, color: 'gray' }}
+                              fontWeight={500}
+                            >
+                              Get instant, personalized doubt clearing and in-depth topic insights
+                              by directly interacting with our trainer. sessions, then affordable
+                              paid classes for further inquiry
+                            </Typography>
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                </Paper>
+              </Grid>
+            </Grid>
           ) : (
             <Box mt="14px">
-              <Box>
-                <CardMedia
-                  component="img"
-                  src={
-                    (courseDetails &&
-                      courseDetails?.images?.length > 0 &&
-                      courseDetails?.images[0]?.url) ||
-                    '/assets/images/lms/academy_bg.png'
-                  }
-                  sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
-                />
-              </Box>
-              <Box mt={2}>
+               <Box mt={2}>
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
                 </Typography>
-                {/* <Label variant="soft" color="success">
-                  {courseDetails?.completion_percentage}% Completed
-                </Label> */}
-                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                  {contents?.total} Sessions{' '}
-                </Typography>
+
                 <Typography
                   fontSize={15}
                   fontWeight={400}
                   color="#637381"
                   pt="8px"
-                  width="95%"
                   textAlign="justify"
                 >
                   {courseDetails?.description}
                 </Typography>
+                <Button
+                  variant="contained"
+                  sx={{
+                    mt: 3,
+                    backgroundColor: '#1B3A61',
+                    color: 'white',
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    padding: '6px 16px',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                      backgroundColor: '#1A3360',
+                    },
+                  }}
+                >
+                  Enroll now
+                </Button>
+                {/* Ensure proper spacing from the button */}
+                <Box mt={4}>
+                  <CourseOverView
+                    highlights={courseDetails?.highlights}
+                    learningOutcomes={courseDetails?.learning_outcomes}
+                  />
+                  <ContentList
+                    isStudent
+                    sessionData={contents}
+                    schoolCourseData={courseDetails}
+                    page={pageContent}
+                    setPage={setPageContent}
+                    total={totalClassCount}
+                  />
+                </Box>
               </Box>
+              <Grid item xs={12} sm={4}>
+                <Paper elevation={2} sx={{ p: 2 }}>
+                  <CardMedia
+                    component="img"
+                    image={
+                      (courseDetails &&
+                        courseDetails?.images?.length > 0 &&
+                        courseDetails?.images[0]?.url) ||
+                      '/assets/images/lms/academy_bg.png'
+                    }
+                    sx={{
+                      height: { xs: '180px', sm: '220px', md: '250px' },
+                      width: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <Box mt={2}>
+                    <Stack spacing={2}>
+                      {/* Duration */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Duration
+                        </Typography>
+                        <Typography variant="body2" fontWeight={500}>
+                          {courseDetails?.duration}
+                        </Typography>
+                      </Stack>
+
+                      {/* Topics Covered */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Topics Covered
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.topicsCovered}
+                        </Typography>
+                      </Stack>
+
+                      {/* Grade */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Grade
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.grade}
+                        </Typography>
+                      </Stack>
+
+                      {/* Language */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Language
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.language}
+                        </Typography>
+                      </Stack>
+                    </Stack>
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#f5f5f5',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Typography fontWeight={600} sx={{ mb: 1 }}>
+                          Projects
+                        </Typography>
+
+                        {courseDetails?.projects?.map((project, index) => (
+                          <Typography key={index} sx={{ color: '#616161', fontSize: '14px' }}>
+                            • {project}
+                          </Typography>
+                        ))}
+                      </Box>
+                    </Stack>
+
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#EBF1FA',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={500}>
+                            {courseDetails?.title}
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.price}
+                          </Typography>
+                        </Stack>
+
+                        {/* Topics Covered */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Marker Kit
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            0
+                          </Typography>
+                        </Stack>
+
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Discount
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {discountPrice}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Total
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.offer_price}
+                          </Typography>
+                        </Stack>
+                      </Box>
+                      <Button
+                        variant="contained"
+                        sx={{
+                          mt: 1,
+                          backgroundColor: '#1B3A61',
+                          color: 'white',
+                          borderRadius: '5px',
+                          textTransform: 'none',
+                          padding: '6px 16px',
+                          fontWeight: 'bold',
+                          '&:hover': {
+                            backgroundColor: '#1A3360',
+                          },
+                        }}
+                      >
+                        Enroll now
+                      </Button>
+
+                      <Stack spacing={2}>
+                        <Box
+                          sx={{
+                            backgroundColor: '#f5f5f5',
+                            borderRadius: '8px',
+                            padding: '16px',
+                            mt: 2,
+                          }}
+                        >
+                          <Stack>
+                            <Typography variant="body2" fontWeight={500}>
+                              Doubt clearance/Support Class
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ mt: 2, color: 'gray' }}
+                              fontWeight={500}
+                            >
+                              Get instant, personalized doubt clearing and in-depth topic insights
+                              by directly interacting with our trainer. sessions, then affordable
+                              paid classes for further inquiry
+                            </Typography>
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                </Paper>
+              </Grid>
+             
             </Box>
           )}
-          <ContentList
-            isStudent
-            sessionData={contents}
-            schoolCourseData={courseDetails}
-            page={pageContent}
-            setPage={setPageContent}
-            total={totalClassCount}
-          />
         </Container>
       )}
     </>
