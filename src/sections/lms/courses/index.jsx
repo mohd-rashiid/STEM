@@ -29,7 +29,6 @@ export default function CourseListView({
 }) {
   const settings = useSettingsContext();
 
-  
   // const handleChange = (event, newValue) => {
   //   console.log('data :', newValue);
   //   setCurrentClass(newValue);
@@ -67,7 +66,6 @@ export default function CourseListView({
   //   },
   //   ...classes,
 
-  
   // ];
 
   return (

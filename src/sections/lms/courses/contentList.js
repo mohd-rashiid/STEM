@@ -28,7 +28,7 @@ import EmptyContent from 'src/components/empty-content';
 
 const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, total }) => {
   const navigate = useNavigate();
-  const { enqueueSnackbar } = useSnackbar(); 
+  const { enqueueSnackbar } = useSnackbar();
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
 
@@ -61,7 +61,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
       </Typography>
 
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
-      
+
       <Stack sx={{ borderRadius: '12px', backgroundColor: '#F5F5F5', p: 3, mt: '32px' }}>
         <Grid container spacing={1}>
           {contentToShow?.map((item, key) => (
@@ -69,7 +69,12 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
               <Card sx={{ borderRadius: '0', minHeight: '92px' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
-                    <Typography fontWeight={600} fontSize={16} display="flex" flexDirection="column">
+                    <Typography
+                      fontWeight={600}
+                      fontSize={16}
+                      display="flex"
+                      flexDirection="column"
+                    >
                       {item?.title}
                     </Typography>
                   </Stack>
@@ -89,7 +94,10 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                           <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
                         )}
                         {(item?.video_url || item?.video_url?.length > 0) && (
-                          <PlayCircleIcon fontSize="small" sx={{ color: '#00008B', marginLeft: '10px' }} />
+                          <PlayCircleIcon
+                            fontSize="small"
+                            sx={{ color: '#00008B', marginLeft: '10px' }}
+                          />
                         )}
                       </Stack>
                     </Button>
@@ -104,21 +112,15 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
         </Grid>
 
         {sessionData?.contents?.length > 3 && !showAll && (
-          <Button
-            fullWidth
-            variant="outlined"
-            sx={{ mt: 2 }}
-            onClick={() => setShowAll(true)}
-          >
+          <Button fullWidth variant="outlined" sx={{ mt: 2 }} onClick={() => setShowAll(true)}>
             View All
           </Button>
-
         )}
-         <Box  sx={{display:'flex',justifyContent:'center',alignItems:'center',mt:2}}>
-            <Typography variant='body-2' size='small'>
-                 Preview Course
-            </Typography>
-          </Box>
+        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
+          <Typography variant="body-2" size="small">
+            Preview Course
+          </Typography>
+        </Box>
       </Stack>
 
       {sessionData?.total > 10 && (

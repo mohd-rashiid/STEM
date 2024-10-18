@@ -287,7 +287,7 @@ export default function AcademyCourseSingleView({ minimal }) {
             </Grid>
           ) : (
             <Box mt="14px">
-               <Box mt={2}>
+              <Box mt={2}>
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
                 </Typography>
@@ -505,7 +505,6 @@ export default function AcademyCourseSingleView({ minimal }) {
                   </Box>
                 </Paper>
               </Grid>
-             
             </Box>
           )}
         </Container>
