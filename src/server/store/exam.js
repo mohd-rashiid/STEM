@@ -5,7 +5,7 @@ import {
   createExam,
   deleteExam,
   getAllExams,
-  getExamDetails ,
+  getExamDetails,
   createExamContent,
   deleteExamContent,
   updateExamDetails,
@@ -24,7 +24,7 @@ export const examSlice = createSlice({
     examDetails: {},
     examContents: {},
     examContentDetails: {},
-    studentExams: {}
+    studentExams: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -59,7 +59,6 @@ export const examSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     [createExam.pending]: (state) => {
       state.loading = true;

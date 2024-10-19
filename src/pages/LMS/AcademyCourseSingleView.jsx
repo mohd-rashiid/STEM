@@ -24,13 +24,13 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { contents, loading, courseDetails,studentExams } = useSelector((state) => ({
+  const { contents, loading, courseDetails, studentExams } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     contents: state.content.contents,
     loading: state.content.loading,
     studentExams: state.exam.studentExams,
   }));
-  
+
   console.log('course exams', studentExams);
 
   const [pageContent, setPageContent] = useState(1);

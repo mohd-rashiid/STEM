@@ -207,11 +207,9 @@ export const deleteExamContent = createAsyncThunk(
 export const getAllStudentExams = createAsyncThunk(
   'student/exam/list',
 
-  async ({  courseId, dispatch }) => {
+  async ({ courseId, dispatch }) => {
     try {
-      const response = await get(
-        `/exam/student/all?&course=${courseId || ''}`
-      );
+      const response = await get(`/exam/student/all?&course=${courseId || ''}`);
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));

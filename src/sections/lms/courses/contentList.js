@@ -118,7 +118,10 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           </Button>
         )}
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-          <Link variant="body-2" sx={{textDecoration:'underline',color:'#637381', cursor:'pointer'}} >
+          <Link
+            variant="body-2"
+            sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+          >
             Preview Course
           </Link>
         </Box>
