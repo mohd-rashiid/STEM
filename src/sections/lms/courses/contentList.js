@@ -11,6 +11,7 @@ import {
   Box,
   Card,
   Grid,
+  Link,
   Stack,
   Button,
   Typography,
@@ -117,9 +118,9 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           </Button>
         )}
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-          <Typography variant="body-2" size="small">
+          <Link variant="body-2" sx={{textDecoration:'underline',color:'#637381', cursor:'pointer'}} >
             Preview Course
-          </Typography>
+          </Link>
         </Box>
       </Stack>
 

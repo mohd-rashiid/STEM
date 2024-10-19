@@ -7,6 +7,7 @@ import { Box, Grid, Paper, Stack, Button, Container, CardMedia, Typography } fro
 
 import useResponsive from 'src/hooks/useResponsive';
 
+import { getAllStudentExams } from 'src/server/api/exam';
 import { getPublicCourseDetails } from 'src/server/api/courses';
 import { getAcademyContentsByCourse } from 'src/server/api/content';
 
@@ -23,13 +24,14 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { contents, loading, courseDetails } = useSelector((state) => ({
+  const { contents, loading, courseDetails,studentExams } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     contents: state.content.contents,
     loading: state.content.loading,
+    studentExams: state.exam.studentExams,
   }));
-
-  console.log('course content', contents);
+  
+  console.log('course exams', studentExams);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -56,6 +58,14 @@ export default function AcademyCourseSingleView({ minimal }) {
       dispatch,
     };
     dispatch(getPublicCourseDetails(credentials));
+  }, [dispatch, params?.id]);
+
+  useEffect(() => {
+    const credentials = {
+      courseId: params?.id,
+      dispatch,
+    };
+    dispatch(getAllStudentExams(credentials));
   }, [dispatch, params?.id]);
 
   return (
@@ -486,7 +496,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                           }}
                         >
                           <Stack>
-                            <Typography variant="body2" fontWeight={500}>
+                            <Typography variant="body2" fontWeight={600}>
                               Doubt clearance/Support Class
                             </Typography>
                             <Typography
