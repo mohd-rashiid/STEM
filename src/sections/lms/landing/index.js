@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack } from '@mui/material';
 
+import useResponsive from 'src/hooks/useResponsive';
+
 import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/courses';
 
 import Sidebar from './sidebar';
@@ -11,6 +13,9 @@ import AcademyHero from './academy-hero';
 // import AcademyBanner from './academy-banner';
 
 export default function AcademyLandingView() {
+  const isWeb = useResponsive('up', 'sm'); // Detects if it's larger than small screens
+  const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
+
   const dispatch = useDispatch();
   const { courseList, loading, courseCategoriesList } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -40,13 +45,10 @@ export default function AcademyLandingView() {
       filterValue: 'ACADEMY',
       labModel: '',
       courseCategory: selectedCourseCategory?._id !== 1 ? selectedCourseCategory?._id : '',
-      // currentClass: currentClass !== 1 ? currentClass : '',
     };
 
     dispatch(getAllPublicCourses(credentials));
   }, [coursePage, dispatch, selectedCourseCategory?._id]);
-
-  // getAllCoursesCategories
 
   useEffect(() => {
     const credentials = {
@@ -63,15 +65,18 @@ export default function AcademyLandingView() {
 
   return (
     <Box component="main" sx={{ display: 'flex', width: '100%' }}>
-      <Box sx={{ width: '20%' }}>
-        <Sidebar
-          courseCategoriesList={courseCategoriesList}
-          selectedCourseCategory={selectedCourseCategory}
-          setSelectedCourseCategory={setSelectedCourseCategory}
-        />
-      </Box>
+      {/* Sidebar will only render on small screens */}
+      {isWeb && (
+        <Box sx={{ width: '20%' }}>
+          <Sidebar
+            courseCategoriesList={courseCategoriesList}
+            selectedCourseCategory={selectedCourseCategory}
+            setSelectedCourseCategory={setSelectedCourseCategory}
+          />
+        </Box>
+      )}
 
-      <Box sx={{ width: '80%' }}>
+      <Box sx={{ width: isWeb ? '80%' : '100%' }}>
         <Stack>
           <AcademyHero />
           {/* <AcademyBanner /> */}

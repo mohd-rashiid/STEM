@@ -9,8 +9,10 @@ import useResponsive from 'src/hooks/useResponsive';
 
 import { getAllStudentExams } from 'src/server/api/exam';
 import { getPublicCourseDetails } from 'src/server/api/courses';
+import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
 import { getAcademyContentsByCourse } from 'src/server/api/content';
 
+import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import ContentList from 'src/sections/lms/courses/contentList';
@@ -73,7 +75,8 @@ export default function AcademyCourseSingleView({ minimal }) {
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container sx={{ mb: 10, mt: 5 }}>
+        <Container sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2,lg:1 },
+      }}>
           {isWeb ? (
             <Grid container spacing={3} mt="14px" alignItems="flex-start">
               <Grid item xs={12} sm={8}>
@@ -124,21 +127,36 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Grid>
 
               <Grid item xs={12} sm={4}>
-                <Paper elevation={2} sx={{ p: 2 }}>
-                  <CardMedia
-                    component="img"
-                    image={
-                      (courseDetails &&
-                        courseDetails?.images?.length > 0 &&
-                        courseDetails?.images[0]?.url) ||
-                      '/assets/images/lms/academy_bg.png'
-                    }
-                    sx={{
-                      height: { xs: '180px', sm: '220px', md: '250px' },
-                      width: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
+                <Paper elevation={2} sx={{ p: 2 , }}>
+                  <Stack sx={{ position: 'relative' }}>
+                    <CardMedia
+                      component="img"
+                      image={
+                        (courseDetails &&
+                          courseDetails?.images?.length > 0 &&
+                          courseDetails?.images[0]?.url) ||
+                        '/assets/images/lms/academy_bg.png'
+                      }
+                      sx={{
+                        height: { xs: '180px', sm: '220px', md: '230px' },
+                        width: '100%',
+                        objectFit: 'cover',
+                      }}
+                    />
+
+                    {courseDetails?.is_exclusive && (
+                      <Image
+                        alt="exclusive badge"
+                        src={exclusiveimage}
+                        sx={{
+                          width: '80px',
+                          mt: -5, 
+                          alignSelf: 'flex-end', 
+                        }}
+                      />
+                    )}
+                  </Stack>
+
                   <Box mt={2}>
                     <Stack spacing={2}>
                       {/* Duration */}
@@ -177,7 +195,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                           Language
                         </Typography>
                         <Typography variant="body2" fontWeight={600}>
-                          {courseDetails?.language}
+                          {courseDetails?.video_language}
                         </Typography>
                       </Stack>
                     </Stack>
@@ -346,20 +364,34 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Box>
               <Grid item xs={12} sm={4}>
                 <Paper elevation={2} sx={{ p: 2 }}>
-                  <CardMedia
-                    component="img"
-                    image={
-                      (courseDetails &&
-                        courseDetails?.images?.length > 0 &&
-                        courseDetails?.images[0]?.url) ||
-                      '/assets/images/lms/academy_bg.png'
-                    }
-                    sx={{
-                      height: { xs: '180px', sm: '220px', md: '250px' },
-                      width: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
+                <Stack sx={{ position: 'relative' }}>
+                    <CardMedia
+                      component="img"
+                      image={
+                        (courseDetails &&
+                          courseDetails?.images?.length > 0 &&
+                          courseDetails?.images[0]?.url) ||
+                        '/assets/images/lms/academy_bg.png'
+                      }
+                      sx={{
+                        height: { xs: '180px', sm: '220px', md: '230px' },
+                        width: '100%',
+                        objectFit: 'cover',
+                      }}
+                    />
+
+                    {courseDetails?.is_exclusive && (
+                      <Image
+                        alt="exclusive badge"
+                        src={exclusiveimage}
+                        sx={{
+                          width: '80px',
+                          mt: -5, 
+                          alignSelf: 'flex-end', 
+                        }}
+                      />
+                    )}
+                  </Stack>
                   <Box mt={2}>
                     <Stack spacing={2}>
                       {/* Duration */}
@@ -398,7 +430,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                           Language
                         </Typography>
                         <Typography variant="body2" fontWeight={600}>
-                          {courseDetails?.language}
+                          {courseDetails?.video_language}
                         </Typography>
                       </Stack>
                     </Stack>
