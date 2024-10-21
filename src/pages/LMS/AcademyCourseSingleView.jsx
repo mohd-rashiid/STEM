@@ -75,8 +75,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2,lg:1 },
-      }}>
+        <Container sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
           {isWeb ? (
             <Grid container spacing={3} mt="14px" alignItems="flex-start">
               <Grid item xs={12} sm={8}>
@@ -127,7 +126,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Grid>
 
               <Grid item xs={12} sm={4}>
-                <Paper elevation={2} sx={{ p: 2 , }}>
+                <Paper elevation={2} sx={{ p: 2 }}>
                   <Stack sx={{ position: 'relative' }}>
                     <CardMedia
                       component="img"
@@ -150,8 +149,8 @@ export default function AcademyCourseSingleView({ minimal }) {
                         src={exclusiveimage}
                         sx={{
                           width: '80px',
-                          mt: -5, 
-                          alignSelf: 'flex-end', 
+                          mt: -5,
+                          alignSelf: 'flex-end',
                         }}
                       />
                     )}
@@ -364,7 +363,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Box>
               <Grid item xs={12} sm={4}>
                 <Paper elevation={2} sx={{ p: 2 }}>
-                <Stack sx={{ position: 'relative' }}>
+                  <Stack sx={{ position: 'relative' }}>
                     <CardMedia
                       component="img"
                       image={
@@ -386,8 +385,8 @@ export default function AcademyCourseSingleView({ minimal }) {
                         src={exclusiveimage}
                         sx={{
                           width: '80px',
-                          mt: -5, 
-                          alignSelf: 'flex-end', 
+                          mt: -5,
+                          alignSelf: 'flex-end',
                         }}
                       />
                     )}
