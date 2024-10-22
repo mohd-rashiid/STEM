@@ -3,7 +3,14 @@ import React, { useState } from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
-  Box, Grid, Paper, Button, Divider, TextField, Typography, IconButton,
+  Box,
+  Grid,
+  Paper,
+  Button,
+  Divider,
+  TextField,
+  Typography,
+  IconButton,
 } from '@mui/material';
 
 const CheckoutPage = () => {
@@ -33,10 +40,10 @@ const CheckoutPage = () => {
   };
 
   const handleEdit = (index) => {
-    const newAddress = prompt('Enter new address details:'); 
+    const newAddress = prompt('Enter new address details:');
     const updatedAddresses = [...addresses];
     if (newAddress) {
-      updatedAddresses[index].address1 = newAddress; 
+      updatedAddresses[index].address1 = newAddress;
     }
     setAddresses(updatedAddresses);
   };
@@ -56,7 +63,7 @@ const CheckoutPage = () => {
 
   const applyDiscount = () => {
     const discountAmount = '₹10'; // Example discount value
-    const newTotal = '₹152.02';  // Example new total after discount
+    const newTotal = '₹152.02'; // Example new total after discount
     setSummary((prevSummary) => ({
       ...prevSummary,
       discount: discountAmount,
@@ -107,16 +114,10 @@ const CheckoutPage = () => {
                   <Typography>{address.email}</Typography>
                 </Box>
                 <Box>
-                  <IconButton
-                    color="primary"
-                    onClick={() => handleEdit(index)}
-                  >
+                  <IconButton color="primary" onClick={() => handleEdit(index)}>
                     <EditIcon />
                   </IconButton>
-                  <IconButton
-                    color="error"
-                    onClick={() => handleDelete(index)}
-                  >
+                  <IconButton color="error" onClick={() => handleDelete(index)}>
                     <DeleteIcon />
                   </IconButton>
                 </Box>
@@ -137,10 +138,7 @@ const CheckoutPage = () => {
                 alignItems: 'center',
               }}
             >
-              <Button
-                onClick={handleAddAddress}
-                sx={{ width: '100%', height: '100%' }}
-              >
+              <Button onClick={handleAddAddress} sx={{ width: '100%', height: '100%' }}>
                 + Add new address
               </Button>
             </Paper>
@@ -151,11 +149,7 @@ const CheckoutPage = () => {
       {/* Order Summary Section (Right Side) */}
       <Grid item xs={12} md={6}>
         <Paper elevation={3} sx={{ padding: '1.5rem', borderRadius: '10px' }}>
-          <TextField
-            label="Referral Code"
-            fullWidth
-            sx={{ marginBottom: '1.5rem' }}
-          />
+          <TextField label="Referral Code" fullWidth sx={{ marginBottom: '1.5rem' }} />
           <Typography variant="h6">Summary</Typography>
 
           <Box display="flex" justifyContent="space-between" sx={{ mt: 3 }}>
@@ -177,16 +171,8 @@ const CheckoutPage = () => {
               {summary.discount}
             </Typography>
           </Box>
-          <Box
-            display="flex"
-            justifyContent="space-between"
-            fontWeight="bold"
-          >
-            <Typography
-              variant="body1"
-              fontWeight="bold"
-              sx={{ mt: 2 }}
-            >
+          <Box display="flex" justifyContent="space-between" fontWeight="bold">
+            <Typography variant="body1" fontWeight="bold" sx={{ mt: 2 }}>
               Total
             </Typography>
             <Typography variant="body2" fontWeight="bold">

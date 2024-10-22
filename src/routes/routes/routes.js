@@ -223,7 +223,7 @@ const lmsRoutes = [
         path: 'course/checkout/:id',
         element: (
           <PublicGuard isProtected>
-           <CheckoutPage/>
+            <CheckoutPage />
           </PublicGuard>
         ),
       },

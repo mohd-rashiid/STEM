@@ -36,7 +36,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
   const { role } = useGetRoles();
 
   const [showAll, setShowAll] = useState(false);
-  const [openPreview, setOpenPreview] = useState(false); 
+  const [openPreview, setOpenPreview] = useState(false);
 
   const handleOpenPreview = () => setOpenPreview(true);
   const handleClosePreview = () => setOpenPreview(false);
@@ -73,7 +73,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
         <Grid container spacing={1}>
           {contentToShow?.map((item, key) => (
             <Grid key={key} md={12}>
-              <Card sx={{ borderRadius: '0', minHeight: '92px',width:'100%' }}>
+              <Card sx={{ borderRadius: '0', minHeight: '92px', width: '100%' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
                     <Typography
@@ -124,13 +124,13 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           </Button>
         )}
         <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 1 }}>
-        <Link
-          variant="body-2"
-          sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
-          onClick={handleOpenPreview}
-        >
-          Preview Course
-        </Link>
+          <Link
+            variant="body-2"
+            sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+            onClick={handleOpenPreview}
+          >
+            Preview Course
+          </Link>
         </Box>
       </Stack>
 
@@ -147,10 +147,10 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           }}
         />
       )}
-       <CoursePreviewModal
+      <CoursePreviewModal
         open={openPreview}
         handleClose={handleClosePreview}
-        // previews={sessionData?.contents.map(item => item.title)||[]} 
+        // previews={sessionData?.contents.map(item => item.title)||[]}
       />
     </>
   );

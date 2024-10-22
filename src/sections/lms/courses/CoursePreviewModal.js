@@ -4,9 +4,6 @@ import PropType from 'prop-types';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Modal, Stack, IconButton, Typography } from '@mui/material';
 
-
-
-
 const CoursePreviewModal = ({ open, handleClose, previews }) => (
   <Modal
     open={open}
@@ -25,7 +22,7 @@ const CoursePreviewModal = ({ open, handleClose, previews }) => (
         borderRadius: '12px',
         boxShadow: 24,
         p: 4,
-        border:0
+        border: 0,
       }}
     >
       {/* Close Icon in the top-right corner */}
@@ -45,7 +42,7 @@ const CoursePreviewModal = ({ open, handleClose, previews }) => (
       <Typography id="course-preview-modal-title" variant="h6" component="h2">
         Course Previews
       </Typography>
-      
+
       <Stack spacing={2} mt={2}>
         {previews?.map((preview, index) => (
           <Typography key={index}>{preview}</Typography>

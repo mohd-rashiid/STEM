@@ -25,7 +25,7 @@ export const paths = {
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     other_product_view: (title) => `/products/${title}`,
-    course_checkout: (id) => `${ROOTS.LMS}/course/checkout/${id}`
+    course_checkout: (id) => `${ROOTS.LMS}/course/checkout/${id}`,
   },
   // AUTH
   auth: {
