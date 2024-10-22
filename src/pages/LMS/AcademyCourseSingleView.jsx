@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Grid, Paper, Stack, Button, Container, CardMedia, Typography } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import useResponsive from 'src/hooks/useResponsive';
 
 import { getAllStudentExams } from 'src/server/api/exam';
@@ -17,6 +19,7 @@ import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import ContentList from 'src/sections/lms/courses/contentList';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
+
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -93,6 +96,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                 </Typography>
                 <Button
                   variant="contained"
+                  href={paths.public.course_checkout(courseDetails?._id)}
                   sx={{
                     mt: 3,
                     backgroundColor: '#1B3A61',
@@ -266,6 +270,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                       </Box>
                       <Button
                         variant="contained"
+                        href={paths.public.course_checkout(courseDetails?._id)}
                         sx={{
                           mt: 1,
                           backgroundColor: '#1B3A61',
@@ -501,6 +506,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                       </Box>
                       <Button
                         variant="contained"
+                        href={paths.public.course_checkout(courseDetails?._id)}
                         sx={{
                           mt: 1,
                           backgroundColor: '#1B3A61',

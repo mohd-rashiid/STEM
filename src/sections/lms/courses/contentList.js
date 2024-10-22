@@ -27,6 +27,8 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import EmptyContent from 'src/components/empty-content';
 
+import CoursePreviewModal from './CoursePreviewModal';
+
 const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, total }) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
@@ -34,6 +36,10 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
   const { role } = useGetRoles();
 
   const [showAll, setShowAll] = useState(false);
+  const [openPreview, setOpenPreview] = useState(false); 
+
+  const handleOpenPreview = () => setOpenPreview(true);
+  const handleClosePreview = () => setOpenPreview(false);
 
   const checkUserLogged = () => {
     if (!token && role !== 'student') {
@@ -67,7 +73,7 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
         <Grid container spacing={1}>
           {contentToShow?.map((item, key) => (
             <Grid key={key} md={12}>
-              <Card sx={{ borderRadius: '0', minHeight: '92px' }}>
+              <Card sx={{ borderRadius: '0', minHeight: '92px',width:'100%' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
                     <Typography
@@ -117,13 +123,14 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
             View All
           </Button>
         )}
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-          <Link
-            variant="body-2"
-            sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
-          >
-            Preview Course
-          </Link>
+        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 1 }}>
+        <Link
+          variant="body-2"
+          sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+          onClick={handleOpenPreview}
+        >
+          Preview Course
+        </Link>
         </Box>
       </Stack>
 
@@ -140,6 +147,11 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           }}
         />
       )}
+       <CoursePreviewModal
+        open={openPreview}
+        handleClose={handleClosePreview}
+        // previews={sessionData?.contents.map(item => item.title)||[]} 
+      />
     </>
   );
 };

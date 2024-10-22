@@ -14,7 +14,7 @@ import AcademyHero from './academy-hero';
 
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm'); // Detects if it's larger than small screens
-  const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
+  // const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
 
   const dispatch = useDispatch();
   const { courseList, loading, courseCategoriesList } = useSelector((state) => ({
@@ -29,10 +29,6 @@ export default function AcademyLandingView() {
     title: 'All',
     _id: 1,
   });
-
-  console.log('corse categories list', courseCategoriesList);
-
-  console.log('ALL COURSE LIST', courseList);
 
   const [coursePage, setCoursePage] = useState(1);
 
