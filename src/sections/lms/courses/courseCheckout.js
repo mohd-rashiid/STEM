@@ -17,16 +17,17 @@ import {
 import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false); 
-  const [addresses, setAddresses] = useState([{
-    name: 'New User',
-    phone: '+91 1234567890',
-    address1: 'New Address Line 1',
-    address2: 'New Address Line 2',
-    city: 'New City',
-    postalCode: '123456',
-    email: 'newuser@example.com',
-  }
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [addresses, setAddresses] = useState([
+    {
+      name: 'New User',
+      phone: '+91 1234567890',
+      address1: 'New Address Line 1',
+      address2: 'New Address Line 2',
+      city: 'New City',
+      postalCode: '123456',
+      email: 'newuser@example.com',
+    },
   ]);
 
   const [summary, setSummary] = useState({
@@ -84,20 +85,20 @@ const CheckoutPage = () => {
       <Grid container spacing={4} sx={{ padding: '2rem 4rem' }}>
         {/* Checkout Heading */}
         <Grid item xs={12}>
-          <Typography variant="h4" sx={{fontWeight:700}}>
+          <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Checkout
           </Typography>
         </Grid>
 
         {/* Billing Address Section (Left Side) */}
         <Grid item xs={12} md={6}>
-          <Typography variant="h5" sx={{ mt: 3}} gutterBottom>
+          <Typography variant="h5" sx={{ mt: 3 }} gutterBottom>
             Billing Address
           </Typography>
 
           <Grid container spacing={2}>
             {addresses.map((address, index) => (
-              <Grid item xs={12} md={6} key={index} sx={{mt:2}}>
+              <Grid item xs={12} md={6} key={index} sx={{ mt: 2 }}>
                 <Paper
                   elevation={3}
                   sx={{
@@ -135,7 +136,7 @@ const CheckoutPage = () => {
             ))}
 
             {/* Add New Address Button */}
-            <Grid item xs={12} md={6} sx={{mt:2}}>
+            <Grid item xs={12} md={6} sx={{ mt: 2 }}>
               <Paper
                 elevation={3}
                 sx={{
@@ -156,11 +157,13 @@ const CheckoutPage = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#1A447B', 
+                    color: '#1A447B',
                   }}
                 >
-                  <AddIcon fontSize="large" sx={{ mb: 1 }} /> 
-                  <Typography sx={{ color: 'gray',fontWeight:'bold' }}>Add new address</Typography>
+                  <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                  <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                    Add new address
+                  </Typography>
                 </Button>
               </Paper>
             </Grid>

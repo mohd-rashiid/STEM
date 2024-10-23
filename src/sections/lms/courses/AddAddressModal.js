@@ -55,14 +55,14 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => (
             color: 'white',
             px: 2,
             '&:hover': {
-              backgroundColor: '#336699', 
+              backgroundColor: '#336699',
             },
           }}
           onClick={handleAddNewAddress}
         >
           Add this Address
         </Button>
-        <Button onClick={handleClose} sx={{ mr: 2,ml:2,border:1 }}>
+        <Button onClick={handleClose} sx={{ mr: 2, ml: 2, border: 1 }}>
           Cancel
         </Button>
       </Box>
