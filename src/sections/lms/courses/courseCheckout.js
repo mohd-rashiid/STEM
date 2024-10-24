@@ -62,8 +62,12 @@ const CheckoutPage = () => {
 
   return (
     <>
-   <Grid container spacing={4} sx={{ padding: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}>    
-      <Grid item xs={12}>
+      <Grid
+        container
+        spacing={4}
+        sx={{ padding: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
+      >
+        <Grid item xs={12}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Checkout
           </Typography>
@@ -75,7 +79,7 @@ const CheckoutPage = () => {
             </Typography>
           ) : (
             <Typography variant="h5" sx={{ mt: 2 }} gutterBottom>
-              Add Address 
+              Add Address
             </Typography>
           )}
 
