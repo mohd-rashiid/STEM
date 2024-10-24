@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -34,7 +35,11 @@ import DirectPartnerSchoolTableRow from 'src/sections/partnerSchool/directPartne
 
 // ----------------------------------------------------------------------
 
-export default function DirectPartneredSchools() {
+DirectPartneredSchools.propTypes = {
+  filterData: PropTypes.any,
+};
+
+export default function DirectPartneredSchools({ filterData }) {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -126,7 +131,8 @@ export default function DirectPartneredSchools() {
         setSelectedLabModel={setSelectedLabModel}
         onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
         dateError={dateError}
-        dateFilter={{ sate: sortDate, setSate: setSortDate }}
+        dateFilter={{ date: sortDate, setDate: setSortDate }}
+        filterData={filterData}
       />
 
       <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>

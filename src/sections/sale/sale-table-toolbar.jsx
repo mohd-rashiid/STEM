@@ -155,6 +155,20 @@ export default function SalesTableToolbar({
     }
   }, [currentPartnerType, role, dispatch, partnerSearchText]);
 
+  const handleDateFrom = (value) => {
+    setState({
+      ...state,
+      from: value,
+    });
+  };
+
+  const handleDateTo = (value) => {
+    setState({
+      ...state,
+      to: value,
+    });
+  };
+
   // const handleDate = (value) => {
   //   if (value?.length > 10) {
   //     setState({ ...state, to: '' });
@@ -190,12 +204,7 @@ export default function SalesTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
-            onChange={(e) =>
-              setState({
-                ...state,
-                from: e.target.value,
-              })
-            }
+            onChange={(e) => handleDateFrom(e.target.value)}
           />
 
           <TextField
@@ -207,12 +216,7 @@ export default function SalesTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
-            onChange={(e) =>
-              setState({
-                ...state,
-                to: e.target.value,
-              })
-            }
+            onChange={(e) => handleDateTo(e.target.value)}
           />
         </Stack>
         <Stack lg={3} sx={{ width: 250 }}>

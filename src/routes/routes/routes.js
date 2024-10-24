@@ -73,7 +73,7 @@ const ResourceLmsView = lazy(() => import('src/pages/LMS/Resource-lms-view'));
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
 const AuthModernCompactLayout = lazy(() => import('src/layouts/auth/modern-compact'));
-const PartnerSaleListView = lazy(() => import('src/pages/Partner/sale/SaleListView'));
+const PartneredSales = lazy(() => import('src/pages/Partner/sale/partner-sale-list-view'));
 const ResourceSchoolView = lazy(() => import('src/pages/School/resource/Resource-school-view'));
 const PartnerTypePartnerView = lazy(() => import('src/pages/Partner/partnerType/PartnerTypePage'));
 const PartneredSchools = lazy(
@@ -134,7 +134,9 @@ const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
 
-const PartnerRegistrations = lazy(() => import('src/pages/Partner/registrations/Registrations'));
+const PartneredRegistrations = lazy(
+  () => import('src/pages/Partner/registrations/partner-registration-list-view')
+);
 const PartnerRegistrationsView = lazy(
   () => import('src/pages/Partner/registrations/Registration-View')
 );
@@ -240,7 +242,7 @@ const publicRoutes = [
             element: <HomePage />,
           },
           {
-            path: 'products/:title',
+            path: 'page/:title',
             element: <OtherProduct />,
           },
           {
@@ -698,7 +700,7 @@ const partnerRoutes = [
 
   {
     path: 'sale',
-    element: <PartnerSaleListView />,
+    element: <PartneredSales />,
   },
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
@@ -722,7 +724,7 @@ const partnerRoutes = [
   },
   {
     path: 'registrations-partner',
-    element: <PartnerRegistrations />,
+    element: <PartneredRegistrations />,
   },
   {
     path: 'registrations-view/:id',

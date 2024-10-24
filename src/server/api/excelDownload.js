@@ -21,10 +21,12 @@ export const getExcelDetails = createAsyncThunk(
     student,
     student_exam,
     dispatch,
+    listType,
+    otherProductId,
   }) => {
     try {
       const response = await get(
-        `/static/admin/excel-download/${module_type || ''}?sort=${sort || ''}&search=${
+        `/static/admin/excel-download/${module_type || ''}?listType=${listType || ''}&sort=${sort || ''}&search=${
           search || ''
         }&lab_model=${lab_model || ''}&dateFrom=${(date && date.from) || ''}&dateTo=${
           (date && date.to) || ''
@@ -32,7 +34,7 @@ export const getExcelDetails = createAsyncThunk(
           type || ''
         }&country=${country || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
-        }&student_exam=${student_exam || ''}`
+        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}`
       );
       if (response) {
         return response;

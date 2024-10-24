@@ -4,6 +4,7 @@ import {
   getAllRegistrations,
   downloadRegistrations,
   getRegistrationSingleview,
+  getSubpartnerRegistrations,
 } from '../api/registrations';
 
 export const registrationsSlice = createSlice({
@@ -12,6 +13,7 @@ export const registrationsSlice = createSlice({
     loading: false,
     error: {},
     allRegistrations: [],
+    subpartnerRegistrations: [],
     singleVeiwData: {},
     downloadRegistrations: {},
   },
@@ -31,6 +33,18 @@ export const registrationsSlice = createSlice({
       state.allRegistrations = action.payload;
     },
     [getAllRegistrations.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getSubpartnerRegistrations.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSubpartnerRegistrations.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.subpartnerRegistrations = action.payload;
+    },
+    [getSubpartnerRegistrations.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

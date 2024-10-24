@@ -7,6 +7,7 @@ import {
   deleteSale,
   getSaleDetails,
   updateSaleDetails,
+  getSubPartnerSale,
   getSinglePartnerSale,
 } from '../api/sale';
 
@@ -17,6 +18,7 @@ export const saleSlice = createSlice({
     error: {},
     // sale
     sale: {},
+    subPartnerSale: {},
     staffDropList: [],
     saleDetails: {},
   },
@@ -58,6 +60,19 @@ export const saleSlice = createSlice({
       state.error = {};
     },
     [getAllSale.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getSubPartnerSale.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSubPartnerSale.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.subPartnerSale = action.payload;
+      state.error = {};
+    },
+    [getSubPartnerSale.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
