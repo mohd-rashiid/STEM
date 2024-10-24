@@ -128,12 +128,7 @@ export default function PartnerSchoolTableToolbar({
 
   return (
     <>
-      <Stack
-        direction="row"
-        spacing={2}
-        px={2}
-        py={2}
-      >
+      <Stack direction="row" spacing={2} px={2} py={2}>
         {isSearchAvailable && (
           <TextField
             fullWidth

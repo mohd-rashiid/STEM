@@ -46,9 +46,7 @@ import SalesTableToolbarPartner from 'src/sections/sale/sale-table-toolbar-partn
 
 // ----------------------------------------------------------------------
 
-export default function DirectPartnerSaleListView({
-  filterData
-}) {
+export default function DirectPartnerSaleListView({ filterData }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const theme = useTheme();

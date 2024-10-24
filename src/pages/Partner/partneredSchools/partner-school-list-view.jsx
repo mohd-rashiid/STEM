@@ -31,7 +31,7 @@ export default function PartneredSchools() {
   const theme = useTheme();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const { partnerProfile, excelData } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
@@ -40,10 +40,9 @@ export default function PartneredSchools() {
 
   const [sortTab, setSortTab] = useState('direct');
   const [search, setSearch] = useState('');
-  const [dateValueDownload, setDateValueDownload] = useState({from: '', to: ''});
+  const [dateValueDownload, setDateValueDownload] = useState({ from: '', to: '' });
   const [labModel, setLabModel] = useState('');
   const [partner, setPartner] = useState('');
-
 
   const handleDeleteRows = () => {};
 
@@ -102,8 +101,8 @@ export default function PartneredSchools() {
     setLabModel,
     setPartner,
     dateValueDownload,
-    sortTab
-  }
+    sortTab,
+  };
 
   return (
     <>
@@ -174,7 +173,11 @@ export default function PartneredSchools() {
               ))}
             </Tabs>
           )}
-          {sortTab === 'direct' ? <DirectPartneredSchools filterData={filterData} /> : <SubPartneredSchools filterData={filterData}  />}
+          {sortTab === 'direct' ? (
+            <DirectPartneredSchools filterData={filterData} />
+          ) : (
+            <SubPartneredSchools filterData={filterData} />
+          )}
         </Card>
       </Container>
 

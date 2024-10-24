@@ -86,16 +86,16 @@ export default function RegistrationTableToolbar({
   };
 
   const handleSearch = (value) => {
-    onSearch(value)
-  }
+    onSearch(value);
+  };
 
   const handleDateFrom = (key, value) => {
-    setDate(key, value)
-  }
+    setDate(key, value);
+  };
 
   const handleDateTo = (key, value) => {
-    setDate(key, value)
-  }
+    setDate(key, value);
+  };
 
   return (
     <Grid container item spacing={2} p={2.5}>

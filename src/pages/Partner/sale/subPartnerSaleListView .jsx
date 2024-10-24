@@ -55,7 +55,7 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
   const confirm = useBoolean();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
-  const { loading, saleList} = useSelector((state) => ({
+  const { loading, saleList } = useSelector((state) => ({
     loading: state.sale.loading,
     saleList: state.sale.subPartnerSale,
   }));
@@ -203,8 +203,8 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
   );
 
   const handleChangePage = () => {
-    table.setPage(0)
-  }
+    table.setPage(0);
+  };
 
   return (
     <>

@@ -117,5 +117,5 @@ RegistrationsTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
   type: PropTypes.any,
-  tab: PropTypes.any
+  tab: PropTypes.any,
 };

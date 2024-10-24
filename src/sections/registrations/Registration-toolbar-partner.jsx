@@ -25,7 +25,14 @@ export default function PartnerRegistrationTableToolbar({
     allOtherProducts: state.otherProducts.allOtherProducts,
   }));
 
-  const { setSearch, setOtherProduct, setPartner, setDateValueDownload, dateValueDownload, sortTab } = filterData;
+  const {
+    setSearch,
+    setOtherProduct,
+    setPartner,
+    setDateValueDownload,
+    dateValueDownload,
+    sortTab,
+  } = filterData;
 
   const { role } = useGetRoles();
 
@@ -56,7 +63,7 @@ export default function PartnerRegistrationTableToolbar({
 
   const handlePartnerAutocompleteChange = (e, newValue) => {
     setSelectedPartner(newValue || '');
-    setPartner(newValue?.value || '')
+    setPartner(newValue?.value || '');
   };
 
   const handlePartnerTextFieldChange = (event) => {
@@ -83,7 +90,7 @@ export default function PartnerRegistrationTableToolbar({
 
   const handleOtherProductsAutocompleteChange = (e, newValue) => {
     setSelectedOtherProduct(newValue || '');
-    setOtherProduct(newValue?.value || '')
+    setOtherProduct(newValue?.value || '');
   };
 
   const handleOtherProductsTextFieldChange = (event) => {
@@ -91,25 +98,25 @@ export default function PartnerRegistrationTableToolbar({
   };
 
   const handleSearch = (value) => {
-    onSearch(value)
-    setSearch(value)
-  }
+    onSearch(value);
+    setSearch(value);
+  };
 
   const handleDateFrom = (key, value) => {
-    setDate(key, value)
+    setDate(key, value);
     setDateValueDownload({
       ...dateValueDownload,
-      from: value
-    })
-  }
+      from: value,
+    });
+  };
 
   const handleDateTo = (key, value) => {
-    setDate(key, value)
+    setDate(key, value);
     setDateValueDownload({
       ...dateValueDownload,
-      to: value
-    })
-  }
+      to: value,
+    });
+  };
 
   return (
     <Grid container item spacing={2} p={2.5}>

@@ -93,7 +93,7 @@ export default function PartneredSales() {
     sortValue,
     date,
     search,
-    sortTab
+    sortTab,
   ]);
 
   const getSaleItemDetails = (item) => {

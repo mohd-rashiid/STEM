@@ -158,16 +158,16 @@ export default function SalesTableToolbar({
   const handleDateFrom = (value) => {
     setState({
       ...state,
-      from: value
-    })
-  }
+      from: value,
+    });
+  };
 
   const handleDateTo = (value) => {
     setState({
       ...state,
-      to: value
-    })
-  }
+      to: value,
+    });
+  };
 
   // const handleDate = (value) => {
   //   if (value?.length > 10) {
@@ -204,7 +204,7 @@ export default function SalesTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
-            onChange={(e) => handleDateFrom (e.target.value,)}
+            onChange={(e) => handleDateFrom(e.target.value)}
           />
 
           <TextField
@@ -216,7 +216,7 @@ export default function SalesTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             inputProps={{ min: '1000-01-01', max: '9999-12-31' }}
-            onChange={(e) => handleDateTo (e.target.value,)}
+            onChange={(e) => handleDateTo(e.target.value)}
           />
         </Stack>
         <Stack lg={3} sx={{ width: 250 }}>

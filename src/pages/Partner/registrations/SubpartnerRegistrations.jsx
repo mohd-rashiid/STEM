@@ -29,9 +29,7 @@ SubpartnerRegistrations.propTypes = {
   filterData: PropTypes.any,
 };
 
-export default function SubpartnerRegistrations({
-  filterData
-}) {
+export default function SubpartnerRegistrations({ filterData }) {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -41,13 +39,11 @@ export default function SubpartnerRegistrations({
   const [Category, setCategory] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
 
-  const { subpartnerRegistrations, partnerProfile, loading } = useSelector(
-    (state) => ({
-      loading: state.registrations.loading,
-      subpartnerRegistrations: state.registrations.subpartnerRegistrations,
-      partnerProfile: state.partner.profile?.findPartner,
-    })
-  );
+  const { subpartnerRegistrations, partnerProfile, loading } = useSelector((state) => ({
+    loading: state.registrations.loading,
+    subpartnerRegistrations: state.registrations.subpartnerRegistrations,
+    partnerProfile: state.partner.profile?.findPartner,
+  }));
 
   const totalPage = subpartnerRegistrations?.total;
   const identifier = 'subpartner-registrations';
@@ -99,7 +95,7 @@ export default function SubpartnerRegistrations({
     { id: 'name', label: 'Name' },
     { id: 'contact', label: 'Contact' },
     { id: 'otherprouct', label: 'Other Product' },
-    { id: 'partner', label: 'Partner'},
+    { id: 'partner', label: 'Partner' },
     { id: 'status', label: 'Status' },
     { id: 'price', label: 'Price' },
     { id: 'action', label: 'Action' },
