@@ -18,18 +18,7 @@ import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [addresses, setAddresses] = useState([
-    {
-      name: 'New User',
-      phone: '+91 1234567890',
-      address1: 'New Address Line 1',
-      address2: 'New Address Line 2',
-      city: 'New City',
-      postalCode: '123456',
-      email: 'newuser@example.com',
-    },
-  ]);
-
+  const [addresses, setAddresses] = useState([]);
   const [summary, setSummary] = useState({
     course: 'Mastering the Fundamentals of AI',
     makerKit: 'Maker Kit',
@@ -52,27 +41,18 @@ const CheckoutPage = () => {
     setAddresses(updatedAddresses);
   };
 
-  const handleAddNewAddress = () => {
-    const newAddress = {
-      name: 'New User',
-      phone: '+91 1234567890',
-      address1: 'New Address Line 1',
-      address2: 'New Address Line 2',
-      city: 'New City',
-      postalCode: '123456',
-      email: 'newuser@example.com',
-    };
+  const handleAddNewAddress = (newAddress) => {
     setAddresses([...addresses, newAddress]);
-    setIsModalOpen(false); // Close the modal after adding the new address
+    setIsModalOpen(false);
   };
 
   const handleAddAddress = () => {
-    setIsModalOpen(true); // Open modal when "Add new address" button is clicked
+    setIsModalOpen(true);
   };
 
   const applyDiscount = () => {
-    const discountAmount = '₹10'; // Example discount value
-    const newTotal = '₹152.02'; // Example new total after discount
+    const discountAmount = '₹10';
+    const newTotal = '₹152.02';
     setSummary((prevSummary) => ({
       ...prevSummary,
       discount: discountAmount,
@@ -82,91 +62,150 @@ const CheckoutPage = () => {
 
   return (
     <>
-      <Grid container spacing={4} sx={{ padding: '2rem 4rem' }}>
-        {/* Checkout Heading */}
-        <Grid item xs={12}>
+   <Grid container spacing={4} sx={{ padding: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}>    
+      <Grid item xs={12}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Checkout
           </Typography>
         </Grid>
-
-        {/* Billing Address Section (Left Side) */}
         <Grid item xs={12} md={6}>
-          <Typography variant="h5" sx={{ mt: 3 }} gutterBottom>
-            Billing Address
-          </Typography>
+          {addresses.length > 0 ? (
+            <Typography variant="h5" sx={{ mt: 2 }} gutterBottom>
+              Billing Address
+            </Typography>
+          ) : (
+            <Typography variant="h5" sx={{ mt: 2 }} gutterBottom>
+              Add Address 
+            </Typography>
+          )}
 
           <Grid container spacing={2}>
-            {addresses.map((address, index) => (
-              <Grid item xs={12} md={6} key={index} sx={{ mt: 2 }}>
-                <Paper
-                  elevation={3}
-                  sx={{
-                    padding: '1.5rem',
-                    borderRadius: '10px',
-                    height: '100%',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <Box>
-                    <Typography variant="subtitle1" fontWeight="bold">
-                      {address.name}
-                    </Typography>
-                    <Typography>{address.phone}</Typography>
-                    <Typography>
-                      {address.address1}, {address.address2}
-                    </Typography>
-                    <Typography>
-                      {address.city}, {address.postalCode}
-                    </Typography>
-                    <Typography>{address.email}</Typography>
-                  </Box>
-                  <Box>
-                    <IconButton color="primary" onClick={() => handleEdit(index)}>
-                      <EditIcon />
-                    </IconButton>
-                    <IconButton color="error" onClick={() => handleDelete(index)}>
-                      <DeleteIcon />
-                    </IconButton>
-                  </Box>
-                </Paper>
-              </Grid>
-            ))}
+            {addresses.length > 0 ? (
+              <>
+                {addresses.map((address, index) => (
+                  <Grid item xs={12} md={6} key={index} sx={{ mt: 2 }}>
+                    <Paper
+                      elevation={3}
+                      sx={{
+                        padding: '1.5rem',
+                        borderRadius: '10px',
+                        height: '100%',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Box>
+                        <Typography variant="subtitle1" fontWeight="bold">
+                          {address.name}
+                        </Typography>
+                        <Typography>{address.phone}</Typography>
+                        <Typography>
+                          {address.address1}, {address.address2}
+                        </Typography>
+                        <Typography>
+                          {address.city}, {address.postalCode}
+                        </Typography>
+                        <Typography>{address.email}</Typography>
+                      </Box>
+                      <Box>
+                        <IconButton color="primary" onClick={() => handleEdit(index)}>
+                          <EditIcon />
+                        </IconButton>
+                        <IconButton color="error" onClick={() => handleDelete(index)}>
+                          <DeleteIcon />
+                        </IconButton>
+                      </Box>
+                    </Paper>
+                  </Grid>
+                ))}
 
-            {/* Add New Address Button */}
-            <Grid item xs={12} md={6} sx={{ mt: 2 }}>
-              <Paper
-                elevation={3}
+                {/* Add New Address Button */}
+                <Grid item xs={12} md={6} sx={{ mt: 2 }}>
+                  <Paper
+                    elevation={3}
+                    sx={{
+                      padding: '1.5rem',
+                      borderRadius: '10px',
+                      height: '200px',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}
+                  >
+                    <Button
+                      onClick={handleAddAddress}
+                      sx={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#1A447B',
+                      }}
+                    >
+                      <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                      <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                        Add new address
+                      </Typography>
+                    </Button>
+                  </Paper>
+                </Grid>
+              </>
+            ) : (
+              <Box
                 sx={{
-                  padding: '1.5rem',
-                  borderRadius: '10px',
-                  height: '200px',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
+                  width: 600,
+                  padding: 2,
                 }}
               >
-                <Button
-                  onClick={handleAddAddress}
-                  sx={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#1A447B',
-                  }}
-                >
-                  <AddIcon fontSize="large" sx={{ mb: 1 }} />
-                  <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
-                    Add new address
-                  </Typography>
-                </Button>
-              </Paper>
-            </Grid>
+                <Grid container spacing={2}>
+                  <Grid item xs={12}>
+                    <TextField fullWidth label="Email" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="Full Name" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="Phone Number" />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <TextField fullWidth label="Address Line 1" />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <TextField fullWidth label="Address Line 2" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="City" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="State" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="District" />
+                  </Grid>
+                  <Grid item xs={12} sm={6}>
+                    <TextField fullWidth label="Postal Code" />
+                  </Grid>
+                </Grid>
+                <Box display="flex" justifyContent="flex-end" mt={3}>
+                  <Button
+                    sx={{
+                      backgroundColor: '#1A447B',
+                      color: 'white',
+                      px: 2,
+                      '&:hover': {
+                        backgroundColor: '#336699',
+                      },
+                    }}
+                    onClick={handleAddNewAddress}
+                  >
+                    Add this Address
+                  </Button>
+                </Box>
+              </Box>
+            )}
           </Grid>
         </Grid>
 
@@ -224,7 +263,6 @@ const CheckoutPage = () => {
         </Grid>
       </Grid>
 
-      {/* Modal for adding address */}
       <AddAddressModal
         open={isModalOpen}
         handleClose={() => setIsModalOpen(false)}
