@@ -41,6 +41,7 @@ export default function SaleTableRow({
   page,
   rowsPerPage,
   minimal,
+  tab
 }) {
   const {
     createdAt,
@@ -63,6 +64,7 @@ export default function SaleTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
+  console.log("tabvalue", tab);
   // const currency = CurrencySwitch();
   // console.log(partnerType === 'country_head');
 
@@ -146,7 +148,7 @@ export default function SaleTableRow({
               }}
             />
           </TableCell>
-          {partnerType === 'country_head' && (
+          {partnerType === 'country_head' && (tab === "subpartner" || !tab) && (
             <>
               <TableCell align="left">
                 <Link to={paths.dashboard.partner_view(partner?._id)}>
@@ -337,4 +339,5 @@ SaleTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   minimal: PropTypes.any,
+  tab: PropTypes.any,
 };

@@ -20,7 +20,7 @@ export default function DirectPartnerSchoolTableRow({
   page,
   rowsPerPage,
   index,
-  isSubPartner,
+  tab,
 }) {
   const { createdAt, name, email, phone, partner, lab_model } = row;
   return (
@@ -74,7 +74,7 @@ export default function DirectPartnerSchoolTableRow({
             {lab_model ? <Typography>{lab_model?.title}</Typography> : <Typography>---</Typography>}
           </TableCell>
 
-          {isSubPartner && (
+          {tab === 'subpartner' && (
             <TableCell align="left">
               <Stack direction="column" spacing={0.5}>
                 <Typography>{partner?.name}</Typography>
@@ -116,5 +116,5 @@ DirectPartnerSchoolTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   index: PropTypes.any,
-  isSubPartner: PropTypes.any,
+  tab: PropTypes.any,
 };

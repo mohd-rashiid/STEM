@@ -1,16 +1,20 @@
-import { useState } from 'react';
+import { map } from 'lodash';
+import { CSVLink } from 'react-csv';
 import { useTheme } from '@emotion/react';
-import { useSelector } from 'react-redux';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Card from '@mui/material/Card';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import { Tab, Tabs, alpha } from '@mui/material';
-// import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+
+import { getExcelDetails } from 'src/server/api/excelDownload';
 
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -27,51 +31,55 @@ export default function PartneredSchools() {
   const theme = useTheme();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const dispatch = useDispatch()
 
-  const { partnerProfile } = useSelector((state) => ({
+  const { partnerProfile, excelData } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
+    excelData: state.excel.ExcelData,
   }));
 
-  // const identifier = 'partnerSchool';
   const [sortTab, setSortTab] = useState('direct');
+  const [search, setSearch] = useState('');
+  const [dateValueDownload, setDateValueDownload] = useState({from: '', to: ''});
+  const [labModel, setLabModel] = useState('');
+  const [partner, setPartner] = useState('');
 
-  // lab model
-  // const [tableData, setTableData] = useState([]);
-  // const totalPage = handleSchoolList()?.total;
 
   const handleDeleteRows = () => {};
 
-  // useEffect(() => {
-  //   if (partnerProfile?.type !== 'affiliate') {
-  //     const credentials = {
-  //       module_type: 'school',
-  //       date: sortDate,
-  //       search: searchText,
-  //       lab_model: selectedLabModel?.value,
-  //       dispatch,
-  //     };
-  //     dispatch(getExcelDetails(credentials));
-  //   }
-  // }, [dispatch, partnerProfile?.type, searchText, selectedLabModel?.value, sortDate]);
+  useEffect(() => {
+    if (partnerProfile?.type !== 'affiliate') {
+      const credentials = {
+        module_type: 'school',
+        listType: sortTab === 'direct' ? 'DIRECT' : 'SUB_PARTNER',
+        date: dateValueDownload,
+        partner,
+        search,
+        lab_model: labModel,
+        dispatch,
+      };
+      dispatch(getExcelDetails(credentials));
+    }
+  }, [dateValueDownload, dispatch, labModel, partnerProfile?.type, search, partner, sortTab]);
 
-  // const headers = [
-  //   { label: 'sl', key: 'sl' },
-  //   { label: 'Name', key: 'name' },
-  //   { label: 'partner Code', key: 'partner_code' },
-  //   { label: 'Phone', key: 'phone' },
-  //   { label: 'Email', key: 'email' },
-  //   { label: 'Lab Model', key: 'lab_model' },
-  // ];
+  const headers = [
+    { label: 'sl', key: 'sl' },
+    { label: 'Name', key: 'name' },
+    { label: 'partner Code', key: 'partner_code' },
+    { label: 'Phone', key: 'phone' },
+    { label: 'Email', key: 'email' },
+    { label: 'Lab Model', key: 'lab_model' },
+  ];
 
-  // const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
-  //   ...item,
-  //   sl: key,
-  //   name: item.name,
-  //   partner_code: item?.partner_code,
-  //   phone: item.phone,
-  //   email: item.email,
-  //   lab_model: item?.lab_model?.title,
-  // }));
+  const excelDownloadData = map(excelData?.schools, (item, key) => ({
+    ...item,
+    sl: key,
+    name: item.name,
+    partner_code: item?.partner_code,
+    phone: item.phone,
+    email: item.email,
+    lab_model: item?.lab_model?.title,
+  }));
 
   const TABS = [];
 
@@ -86,6 +94,15 @@ export default function PartneredSchools() {
         label: 'Subpartner',
       }
     );
+  }
+
+  const filterData = {
+    setSearch,
+    setDateValueDownload,
+    setLabModel,
+    setPartner,
+    dateValueDownload,
+    sortTab
   }
 
   return (
@@ -103,40 +120,40 @@ export default function PartneredSchools() {
               name: ' Partnered Schools',
             },
           ]}
-          // action={
-          //   <>
-          //     {partnerProfile?.type !== 'affiliate' &&
-          //       ExcelData &&
-          //       ExcelData?.schools &&
-          //       ExcelData?.schools?.length > 0 && (
-          //         <Button
-          //           sx={{
-          //             borderRadius: '8px',
-          //             padding: '6px 16px',
-          //             fontSize: '14px',
+          action={
+            <>
+              {partnerProfile?.type !== 'affiliate' &&
+                excelData &&
+                excelData?.schools &&
+                excelData?.schools?.length > 0 && (
+                  <Button
+                    sx={{
+                      borderRadius: '8px',
+                      padding: '6px 16px',
+                      fontSize: '14px',
 
-          //             backgroundColor: '#fda92d',
-          //             ':hover': { backgroundColor: '#B66816' },
-          //           }}
-          //         >
-          //           <CSVLink
-          //             data={excelDownloadData}
-          //             headers={headers}
-          //             filename="School List.csv"
-          //             style={{
-          //               textDecoration: 'none',
-          //               color: 'white',
-          //               display: 'flex',
-          //               alignItems: 'center',
-          //             }}
-          //           >
-          //             <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-          //             {ExcelData?.schools.length})
-          //           </CSVLink>
-          //         </Button>
-          //       )}
-          //   </>
-          // }
+                      backgroundColor: '#fda92d',
+                      ':hover': { backgroundColor: '#B66816' },
+                    }}
+                  >
+                    <CSVLink
+                      data={excelDownloadData}
+                      headers={headers}
+                      filename="School-List.csv"
+                      style={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                      {excelData?.schools.length})
+                    </CSVLink>
+                  </Button>
+                )}
+            </>
+          }
           sx={{
             mb: { xs: 3, md: 5 },
           }}
@@ -157,7 +174,7 @@ export default function PartneredSchools() {
               ))}
             </Tabs>
           )}
-          {sortTab === 'direct' ? <DirectPartneredSchools /> : <SubPartneredSchools />}
+          {sortTab === 'direct' ? <DirectPartneredSchools filterData={filterData} /> : <SubPartneredSchools filterData={filterData}  />}
         </Card>
       </Container>
 

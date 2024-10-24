@@ -38,6 +38,36 @@ export const getAllRegistrations = createAsyncThunk(
   }
 );
 
+export const getSubpartnerRegistrations = createAsyncThunk(
+  'subpartner-registration/list',
+  async ({
+    page,
+    limit,
+    search,
+    dispatch,
+    paymentType,
+    otherproductId,
+    partner,
+    dateFrom,
+    dateTo,
+  }) => {
+    try {
+      const response = await get(
+        `registration/v2/sub-partner/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&other_product=${otherproductId || ''}&partner=${partner || ''}&payment_type=${paymentType || ''}&dateFrom=${dateFrom || ''}&dateTo=${
+          dateTo || ''
+        }`
+      );
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getRegistrationSingleview = createAsyncThunk(
   'registration/singleview',
   async ({ Id, dispatch }) => {

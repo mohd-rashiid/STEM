@@ -14,7 +14,7 @@ import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
-export default function RegistrationsTableRow({ row, selected, type }) {
+export default function RegistrationsTableRow({ row, selected, type, tab }) {
   const { name, email, phone, is_paid, _id, createdAt, partner, country_code } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
 
@@ -65,7 +65,7 @@ export default function RegistrationsTableRow({ row, selected, type }) {
 
       <TableCell>{title}</TableCell>
 
-      {(role === 'super_admin' || type === 'country_head') && (
+      {(role === 'super_admin' || type === 'country_head') && (tab === 'subpartner' || !tab) && (
         <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
       )}
 
@@ -117,4 +117,5 @@ RegistrationsTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
   type: PropTypes.any,
+  tab: PropTypes.any
 };

@@ -85,6 +85,18 @@ export default function RegistrationTableToolbar({
     setOtherProductSearchText(event.target.value);
   };
 
+  const handleSearch = (value) => {
+    onSearch(value)
+  }
+
+  const handleDateFrom = (key, value) => {
+    setDate(key, value)
+  }
+
+  const handleDateTo = (key, value) => {
+    setDate(key, value)
+  }
+
   return (
     <Grid container item spacing={2} p={2.5}>
       <Grid item md={3} sm={6}>
@@ -96,7 +108,8 @@ export default function RegistrationTableToolbar({
           className="small-select"
           label="Search"
           value={searchValue}
-          onChange={(e) => onSearch(e.target.value)}
+          // onChange={(e) => onSearch(e.target.value)}
+          onChange={(e) => handleSearch(e.target.value)}
         />
       </Grid>
       <Grid item md={3} sm={6}>
@@ -173,7 +186,7 @@ export default function RegistrationTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             value={dateValue.from}
-            onChange={(e) => setDate('from', e.target.value)}
+            onChange={(e) => handleDateFrom('from', e.target.value)}
           />
 
           <TextField
@@ -184,7 +197,7 @@ export default function RegistrationTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             value={dateValue.to}
-            onChange={(e) => setDate('to', e.target.value)}
+            onChange={(e) => handleDateTo('to', e.target.value)}
           />
         </Stack>
       </Grid>

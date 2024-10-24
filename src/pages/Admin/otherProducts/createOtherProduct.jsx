@@ -69,6 +69,7 @@ export default function CreateOtherProduct() {
     price: Yup.number(),
     offer_price: Yup.number(),
     partner_commission_amount: Yup.number(),
+    partner_commission_percentage: Yup.number(),
     is_payment_required: Yup.boolean(),
   });
 
@@ -80,6 +81,7 @@ export default function CreateOtherProduct() {
         price: otherProductDetails?.price,
         offer_price: otherProductDetails?.offer_price,
         partner_commission_amount: otherProductDetails?.partner_commission_amount,
+        partner_commission_percentage: otherProductDetails?.partner_commission_percentage,
         is_payment_required: otherProductDetails?.is_payment_required,
       };
     }
@@ -89,6 +91,7 @@ export default function CreateOtherProduct() {
       price: 0,
       offer_price: 0,
       partner_commission_amount: 0,
+      partner_commission_percentage: 0,
       is_payment_required: false,
     };
   }, [otherProductDetails]);
@@ -113,6 +116,7 @@ export default function CreateOtherProduct() {
     reset,
     watch,
     handleSubmit,
+    setValue,
     // formState: {  },
   } = methods;
 
@@ -144,6 +148,10 @@ export default function CreateOtherProduct() {
     const credentials = {
       state: {
         ...data,
+        price: isPaymentRequired ? data?.price : 0,
+        offer_price: isPaymentRequired ? data?.offer_price : 0,
+        partner_commission_amount: isPaymentRequired ? data?.partner_commission_amount : 0,
+        partner_commission_percentage: isPaymentRequired ? data?.partner_commission_percentage : 0,
         category: selectedCategory,
         app_banner_images: appBannerPreview,
         web_banner_images: webBannerPreview,
@@ -263,6 +271,8 @@ export default function CreateOtherProduct() {
                   isPaymentRequired={isPaymentRequired}
                   selectedCategory={selectedCategory}
                   setSelectedCategory={handleSetselectedCategory}
+                  watch={watch}
+                  setValue={setValue}
                 />
               )}
               {activeTab === 'formData' && (

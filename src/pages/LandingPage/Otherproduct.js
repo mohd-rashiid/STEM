@@ -1,7 +1,7 @@
 import Slider from 'react-slick';
-import { useEffect } from 'react';
 import parse from 'html-react-parser';
 import 'slick-carousel/slick/slick.css';
+import { useRef, useEffect } from 'react';
 import 'slick-carousel/slick/slick-theme.css';
 import { useParams, useLocation } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
@@ -41,6 +41,7 @@ const CustomDot = styled('li')(({ active }) => ({
 export default function OtherProduct() {
   const dispatch = useDispatch();
   const params = useParams();
+  const formRef = useRef(null);
 
   const path = useLocation();
   const query = path.search;
@@ -107,6 +108,12 @@ export default function OtherProduct() {
     return productData?.web_section_images;
   };
 
+  const scrollToForm = () => {
+    if (formRef.current) {
+      formRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <>
       {/* Carousel Section */}
@@ -114,7 +121,12 @@ export default function OtherProduct() {
         <Stack sx={{ overflow: 'hidden' }}>
           <Slider {...carouselSettings}>
             {handleBanner()?.map((item, key) => (
-              <Box key={key} className="image-mini-carousal" sx={{ width: '100%' }}>
+              <Box
+                key={key}
+                className="image-mini-carousal"
+                sx={{ width: '100%', cursor: 'pointer' }}
+                onClick={scrollToForm}
+              >
                 <CardMedia
                   component="img"
                   src={item?.url}
@@ -176,13 +188,15 @@ export default function OtherProduct() {
 
         {/* Form Component */}
         {productData?.form_data_fields?.length > 0 && (
-          <OtherProductForm
-            formFields={productData.form_data_fields}
-            offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
-            productId={productData._id}
-            isPaymentRequired={productData.is_payment_required}
-            refId={refId}
-          />
+          <Box ref={formRef}>
+            <OtherProductForm
+              formFields={productData.form_data_fields}
+              offerAmount={productData.is_payment_required ? productData.offer_price : undefined}
+              productId={productData._id}
+              isPaymentRequired={productData.is_payment_required}
+              refId={refId}
+            />
+          </Box>
         )}
       </Container>
     </>

@@ -107,10 +107,10 @@ export const getAllPartner = createAsyncThunk(
   async ({ page, search, dispatch, limit, type, partner_type, country, partnerType }) => {
     try {
       const URL = page
-        ? `/partner/admin/all?page=${page && page}&search=${search && search}&limit=${
+        ? `/partner/admin/all?page=${page || 1}&search=${search || ''}&limit=${
             limit || 5
           }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`
-        : `/partner/admin/all?search=${search && search}&limit=${limit || 5}`;
+        : `/partner/admin/all?search=${search || ''}&limit=${limit || 5}`;
 
       // const SUB_PARTNER_URL = `/partner/admin/sub-partner/list?page=${page && page}&search=${
       //   search && search
