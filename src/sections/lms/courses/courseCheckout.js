@@ -65,7 +65,7 @@ const CheckoutPage = () => {
       <Grid
         container
         spacing={4}
-        sx={{ mt:1 , px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
+        sx={{ mt: 1, px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
       >
         <Grid item xs={12}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
@@ -221,17 +221,17 @@ const CheckoutPage = () => {
             <Box display="flex" justifyContent="space-between" sx={{ mt: 3 }}>
               <Typography variant="body1">{summary.course}</Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
-            </Box>  
-            <Box display="flex" justifyContent="space-between" sx={{mt:2}}>
+            </Box>
+            <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1">{summary.makerKit}</Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
             </Box>
-            <Divider sx={{ marginBottom: '1rem',mt:2 }} />
+            <Divider sx={{ marginBottom: '1rem', mt: 2 }} />
             <Box display="flex" justifyContent="space-between">
               <Typography variant="body1">Sub total</Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
             </Box>
-            <Box display="flex" justifyContent="space-between" sx={{mt:2}}>
+            <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1">Discount</Typography>
               <Typography variant="body2" color="green">
                 {summary.discount}
@@ -271,7 +271,7 @@ const CheckoutPage = () => {
         open={isModalOpen}
         handleClose={() => setIsModalOpen(false)}
         handleAddNewAddress={handleAddNewAddress}
-       />
+      />
     </>
   );
 };
