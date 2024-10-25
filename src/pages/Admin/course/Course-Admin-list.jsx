@@ -266,6 +266,10 @@ export default function Course() {
     description: item?.description,
   }));
 
+  const setPage = () => {
+    table.setPage(0)
+  }
+
   return (
     <>
       <MetaHelmet title="Course" />
@@ -376,6 +380,7 @@ export default function Course() {
             isSearchAvailable
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedLabModel={setSelectedLabModel}
+            setPage={setPage}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult
