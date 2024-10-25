@@ -28,7 +28,7 @@ export default function EarningsTableToolbarPartner({
   setSelectedPartner,
   // dateFilter,
   dateFilter,
-  filterData
+  filterData,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -286,5 +286,5 @@ EarningsTableToolbarPartner.propTypes = {
   setSelectedPartnerType: PropTypes.func,
   setSelectedPartner: PropTypes.func,
   onFilters: PropTypes.func,
-  filterData: PropTypes.any
+  filterData: PropTypes.any,
 };

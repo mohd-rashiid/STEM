@@ -267,8 +267,8 @@ export default function Course() {
   }));
 
   const setPage = () => {
-    table.setPage(0)
-  }
+    table.setPage(0);
+  };
 
   return (
     <>
