@@ -43,7 +43,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { fDate } from 'src/utils/format-time';
 
 import { getExcelDetails } from 'src/server/api/excelDownload';
-import { deletePartner, getAllPartner } from 'src/server/api/partner';
+import { deletePartner, getAllPartner, getAllDirectPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
 import { TablePaginationCustom } from 'src/components/table';
@@ -64,7 +64,7 @@ export default function PartnerPage() {
 
   const { loading, partnersList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.partner.loading,
-    partnersList: state.partner.partner,
+    partnersList: state.partner.directPartner,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
@@ -120,7 +120,7 @@ export default function PartnerPage() {
       country: partnerProfile?.country?._id && partnerProfile?.country?._id,
       partnerType: partnerProfile?.type,
     };
-    dispatch(getAllPartner(credentials));
+    dispatch(getAllDirectPartner(credentials));
   }, [
     dispatch,
     page,

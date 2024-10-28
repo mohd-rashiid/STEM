@@ -139,6 +139,43 @@ export const getAllPartner = createAsyncThunk(
   }
 );
 
+export const getAllDirectPartner = createAsyncThunk(
+  'partner/direct/list',
+  async ({ page, search, dispatch, limit, type, partner_type, country, partnerType }) => {
+    try {
+      const URL = page
+        ? `/partner/direct/all?page=${page || 1}&search=${search || ''}&limit=${
+            limit || 5
+          }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}`
+        : `/partner/admin/all?search=${search || ''}&limit=${limit || 5}`;
+
+      // const SUB_PARTNER_URL = `/partner/admin/sub-partner/list?page=${page && page}&search=${
+      //   search && search
+      // }&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${
+      //   country || ''
+      // }`;
+
+      const response = await get(URL);
+      // console.log(response);
+      // if (response) {
+      //   return {
+      //     // response,
+      //     partners: response?.partners,
+      //     total: response?.total,
+      //     page: response?.page,
+      //   };
+      // }
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getPartnerDetails = createAsyncThunk(
   'partner/single',
   async ({ partnerId, dispatch }) => {
