@@ -73,7 +73,7 @@ export default function SubPartnerPage() {
 
   const [sort, setSort] = useState('');
   const [selectedPartnerType, setSelectedPartnerType] = useState();
-  const identifier = 'partner';
+  const identifier = 'sub-partner';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [open, setOpen] = useState(null);
@@ -292,23 +292,76 @@ export default function SubPartnerPage() {
         title="Partner"
       />
 
-      <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
-          Partners
-        </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
         {partnerProfile?.type !== 'sub_head' && (
-          <Button
-            onClick={() => setOpenCreatePartnerDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
+          <Tabs
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
           >
-            New Partner
-          </Button>
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs>
         )}
+        <Stack direction="row" spacing={1} pr={1}>
+          {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="Partner-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.partners.length})
+              </CSVLink>
+            </Button>
+          )}
+          {partnerProfile?.type !== 'sub_head' && (
+            <Button
+              onClick={() => setOpenCreatePartnerDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              New Partner
+            </Button>
+          )}
+        </Stack>
       </Stack>
 
-      <Card sx={{ padding: 3 }}>
-        <Stack
+      <Card>
+        {/* <Stack
           flexDirection="row"
           justifyContent={partnerProfile?.type !== 'sub_head' ? 'space-between' : 'flex-end'}
           alignItems="center"
@@ -367,7 +420,7 @@ export default function SubPartnerPage() {
               </CSVLink>
             </Button>
           )}
-        </Stack>
+        </Stack> */}
         <Stack>
           <Stack
             direction="row"
