@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 
 import AddIcon from '@mui/icons-material/Add';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
 import {
   Box,
   Grid,
   Paper,
+  Stack,
   Button,
   Divider,
   TextField,
   Typography,
-  IconButton,
 } from '@mui/material';
 
 import AddAddressModal from './AddAddressModal';
@@ -68,15 +66,32 @@ const CheckoutPage = () => {
         sx={{ mt: 1, px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
       >
         <Grid item xs={12}>
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>
-            Checkout
-          </Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: '28px' }}>Checkout</Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           {addresses.length > 0 ? (
-            <Typography variant="h5" sx={{ mt: 2 }} gutterBottom>
-              Billing Address
-            </Typography>
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="center"
+              sx={{ mt: 2 }}
+            >
+              <Typography variant="h5">Billing Address</Typography>
+              {addresses.length > 1 && (
+                <Button
+                  onClick={handleAddAddress}
+                  sx={{
+                    height: '100%',
+                    color: '#1A447B',
+                  }}
+                >
+                  <AddIcon fontSize="large" />
+                  <Typography sx={{ fontWeight: 'bold', color: '#1A447B' }}>
+                    Add new address
+                  </Typography>
+                </Button>
+              )}
+            </Stack>
           ) : (
             <Typography variant="h5" sx={{ mt: 2 }} gutterBottom>
               Add Address
@@ -95,8 +110,9 @@ const CheckoutPage = () => {
                         borderRadius: '10px',
                         height: '100%',
                         display: 'flex',
+                        flexDirection: 'column',
                         justifyContent: 'space-between',
-                        alignItems: 'center',
+                        alignItems: 'flex-start',
                       }}
                     >
                       <Box>
@@ -112,50 +128,61 @@ const CheckoutPage = () => {
                         </Typography>
                         <Typography>{address.email}</Typography>
                       </Box>
-                      <Box>
-                        <IconButton color="primary" onClick={() => handleEdit(index)}>
-                          <EditIcon />
-                        </IconButton>
-                        <IconButton color="error" onClick={() => handleDelete(index)}>
-                          <DeleteIcon />
-                        </IconButton>
+                      <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                        <Button
+                          variant="text"
+                          color="error"
+                          onClick={() => handleDelete(index)}
+                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        >
+                          Delete
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          onClick={() => handleEdit(index)}
+                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        >
+                          Edit
+                        </Button>
                       </Box>
                     </Paper>
                   </Grid>
                 ))}
 
                 {/* Add New Address Button */}
-                <Grid item xs={12} sm={6} md={6} sx={{ mt: 2 }}>
-                  <Paper
-                    elevation={3}
-                    sx={{
-                      padding: '1.5rem',
-                      borderRadius: '10px',
-                      height: '200px',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <Button
-                      onClick={handleAddAddress}
+                {addresses.length === 1 && (
+                  <Grid item xs={12} sm={6} md={6} sx={{ mt: 2 }}>
+                    <Paper
+                      elevation={3}
                       sx={{
-                        width: '100%',
-                        height: '100%',
+                        padding: '1.5rem',
+                        borderRadius: '10px',
+                        height: '200px',
                         display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#1A447B',
+                        alignItems: 'center',
                       }}
                     >
-                      <AddIcon fontSize="large" sx={{ mb: 1 }} />
-                      <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
-                        Add new address
-                      </Typography>
-                    </Button>
-                  </Paper>
-                </Grid>
+                      <Button
+                        onClick={handleAddAddress}
+                        sx={{
+                          width: '100%',
+                          height: '100%',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#1A447B',
+                        }}
+                      >
+                        <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                        <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                          Add new address
+                        </Typography>
+                      </Button>
+                    </Paper>
+                  </Grid>
+                )}
               </>
             ) : (
               <Box
