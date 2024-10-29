@@ -51,7 +51,7 @@ const CheckoutPage = () => {
       <Grid
         container
         spacing={4}
-        sx={{ mt: 1, mb:5 , px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
+        sx={{ mt: 1, mb: 5, px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
       >
         <Grid item xs={12}>
           <Typography sx={{ fontWeight: 800, fontSize: '28px' }}>Checkout</Typography>
@@ -288,11 +288,11 @@ const CheckoutPage = () => {
                 component="img"
                 src={Googlepay}
                 alt="Google Pay"
-                sx={{ height: 20, width: 35, mt:'2px' }}
+                sx={{ height: 20, width: 35, mt: '2px' }}
               />
               <Box component="img" src={Paytm} alt="Paytm" sx={{ height: 25, width: 40 }} />
 
-              <Box component="img" src={CardVisaLogo} alt="Visa"  sx={{ height: 25, width: 40 }} />
+              <Box component="img" src={CardVisaLogo} alt="Visa" sx={{ height: 25, width: 40 }} />
               <Box
                 component="img"
                 src={MasterCard}
@@ -300,7 +300,7 @@ const CheckoutPage = () => {
                 sx={{ height: 20, width: 40 }}
               />
 
-              <Box component="img" src={Upilogo} alt="UPI"  sx={{ height: 25, width: 40 }} />
+              <Box component="img" src={Upilogo} alt="UPI" sx={{ height: 25, width: 40 }} />
               <Box
                 component="img"
                 src={RazorPayLogo}
