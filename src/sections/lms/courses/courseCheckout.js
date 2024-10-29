@@ -3,18 +3,25 @@ import React, { useState } from 'react';
 import AddIcon from '@mui/icons-material/Add';
 import { Box, Grid, Paper, Stack, Button, Divider, TextField, Typography } from '@mui/material';
 
+import Paytm from 'src/assets/other/Paytm.svg';
+import Upilogo from 'src/assets/other/UPI_logo.svg';
+import Googlepay from 'src/assets/other/Googlepay.svg';
+import MasterCard from 'src/assets/other/Mastercard.svg';
+import RazorPayLogo from 'src/assets/other/Razorpay.svg';
+import CardVisaLogo from 'src/assets/other/CardVisa.svg';
+
 import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addresses, setAddresses] = useState([]);
-  const [summary, setSummary] = useState({
+  const summary = {
     course: 'Mastering the Fundamentals of AI',
     makerKit: 'Maker Kit',
-    subtotal: '₹175.79',
+    subtotal: '₹5.79',
     discount: '₹5',
-    total: '₹162.02',
-  });
+    total: '₹62.02',
+  };
 
   const handleDelete = (index) => {
     const updatedAddresses = addresses.filter((_, i) => i !== index);
@@ -39,22 +46,12 @@ const CheckoutPage = () => {
     setIsModalOpen(true);
   };
 
-  const applyDiscount = () => {
-    const discountAmount = '₹10';
-    const newTotal = '₹152.02';
-    setSummary((prevSummary) => ({
-      ...prevSummary,
-      discount: discountAmount,
-      total: newTotal,
-    }));
-  };
-
   return (
     <>
       <Grid
         container
         spacing={4}
-        sx={{ mt: 1, px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
+        sx={{ mt: 1, mb:5 , px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
       >
         <Grid item xs={12}>
           <Typography sx={{ fontWeight: 800, fontSize: '28px' }}>Checkout</Typography>
@@ -107,11 +104,9 @@ const CheckoutPage = () => {
                       }}
                     >
                       <Box>
-                        <Typography variant="subtitle1" fontWeight="bold">
-                          {address.name}
-                        </Typography>
+                        <Typography variant="subtitle1">{address.name}</Typography>
                         <Typography>{address.phone}</Typography>
-                        <Typography>
+                        <Typography fontWeight="bold" color="gray">
                           {address.address1}, {address.address2}
                         </Typography>
                         <Typography>
@@ -223,7 +218,7 @@ const CheckoutPage = () => {
                     }}
                     onClick={handleAddNewAddress}
                   >
-                    Add this Address
+                    Add Address
                   </Button>
                 </Box>
               </Box>
@@ -237,51 +232,83 @@ const CheckoutPage = () => {
             <Typography variant="h6">Summary</Typography>
 
             <Box display="flex" justifyContent="space-between" sx={{ mt: 3 }}>
-              <Typography variant="body1">{summary.course}</Typography>
+              <Typography variant="body1" color="gray">
+                {summary.course}
+              </Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
-              <Typography variant="body1">{summary.makerKit}</Typography>
+              <Typography variant="body1" color="gray">
+                {summary.makerKit}
+              </Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
             </Box>
             <Divider sx={{ marginBottom: '1rem', mt: 2 }} />
             <Box display="flex" justifyContent="space-between">
-              <Typography variant="body1">Sub total</Typography>
+              <Typography variant="body1" color="gray">
+                Sub total
+              </Typography>
               <Typography variant="body2">{summary.subtotal}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
-              <Typography variant="body1">Discount</Typography>
+              <Typography variant="body1" fontWeight={400} color="gray">
+                Discount
+              </Typography>
               <Typography variant="body2" color="green">
                 {summary.discount}
               </Typography>
             </Box>
-            <Box display="flex" justifyContent="space-between" fontWeight="bold">
-              <Typography variant="body1" fontWeight="bold" sx={{ mt: 2 }}>
+            <Box display="flex" justifyContent="space-between">
+              <Typography variant="body1" fontWeight="bold" color="black" sx={{ mt: 2 }}>
                 Total
               </Typography>
               <Typography variant="body2" fontWeight="bold">
                 {summary.total}
               </Typography>
             </Box>
-            <Button
-              variant="contained"
-              sx={{
-                width: '100%',
-                marginTop: '2rem',
-                backgroundColor: '#001B71',
-                color: '#fff',
-              }}
-            >
-              Pay {summary.total}
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={applyDiscount}
-              sx={{ width: '100%', marginTop: '1rem' }}
-            >
-              Apply Discount
-            </Button>
           </Paper>
+
+          <Grid>
+            <Stack>
+              <Button
+                variant="contained"
+                sx={{
+                  width: '100%',
+                  marginTop: '2rem',
+                  padding: '10px',
+                  backgroundColor: '#001B71',
+                  color: '#fff',
+                }}
+              >
+                Pay {summary.total}
+              </Button>
+            </Stack>
+            <Stack direction="row" spacing={3} mt={2} mb={1} justifyContent="center">
+              <Box
+                component="img"
+                src={Googlepay}
+                alt="Google Pay"
+                sx={{ height: 20, width: 35, mt:'2px' }}
+              />
+              <Box component="img" src={Paytm} alt="Paytm" sx={{ height: 25, width: 40 }} />
+
+              <Box component="img" src={CardVisaLogo} alt="Visa"  sx={{ height: 25, width: 40 }} />
+              <Box
+                component="img"
+                src={MasterCard}
+                alt="MasterCard"
+                sx={{ height: 20, width: 40 }}
+              />
+
+              <Box component="img" src={Upilogo} alt="UPI"  sx={{ height: 25, width: 40 }} />
+              <Box
+                component="img"
+                src={RazorPayLogo}
+                alt="Razorpay"
+                sx={{ height: 25, width: 40 }}
+              />
+            </Stack>
+          </Grid>
         </Grid>
       </Grid>
 
