@@ -264,11 +264,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     })),
   ];
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '75%',
-    top: '25%',
-  };
-
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -493,7 +488,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
           placeholder="Enter Phone Number"
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-          countryCodePositions={countryCodePositions}
         />
         {isNewUser && (
           <>
