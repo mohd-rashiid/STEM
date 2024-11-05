@@ -61,7 +61,7 @@ export default function Registrations() {
   }));
 
   const totalPage = allRegistrations?.total;
-  const counts = allRegistrations?.count
+  const counts = allRegistrations?.count;
   const identifier = 'admin-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -93,7 +93,7 @@ export default function Registrations() {
     storedRowsPerPage,
     searchText,
     selctedParner,
-    payment
+    payment,
   ]);
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export default function Registrations() {
     searchText,
     selctedParner.value,
     selectedOtherProduct.value,
-    payment
+    payment,
   ]);
 
   const headers = [
@@ -167,19 +167,19 @@ export default function Registrations() {
       label: 'All',
       value: '',
       color: 'default',
-      count: counts?.allCount
+      count: counts?.allCount,
     },
     {
       label: 'Paid',
       value: 'PAID',
       color: 'success',
-      count: counts?.paidCounts
+      count: counts?.paidCounts,
     },
     {
       label: 'Unpaid',
       value: 'UN_PAID',
       color: 'error',
-      count: counts?.unPaidCounts
+      count: counts?.unPaidCounts,
     },
   ];
 
@@ -227,32 +227,32 @@ export default function Registrations() {
         />
 
         <Card>
-        <Tabs
-          value={payment}
-          onChange={(e, newValue) => setPayment(newValue)}
-          sx={{
-            pt: 2,
-            px: 2.5,
-            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-          }}
-        >
-          {PaymentTabs?.map((tab) => (
-            <Tab
-              key={tab.value}
-              value={tab.value}
-              label={tab.label}
-              iconPosition="end"
-              icon={
-                <Label
-                  variant={((tab.value === 'all' || tab.value === payment) && 'filled') || 'soft'}
-                  color={tab.color}
-                >
-                  {tab.count}
-                </Label>
-              }
-            />
-          ))}
-        </Tabs>
+          <Tabs
+            value={payment}
+            onChange={(e, newValue) => setPayment(newValue)}
+            sx={{
+              pt: 2,
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {PaymentTabs?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === payment) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs>
           <RegistrationTableToolbar
             searchValue={searchText}
             onSearch={setSearchText}

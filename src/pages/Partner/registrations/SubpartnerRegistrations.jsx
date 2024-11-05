@@ -50,7 +50,7 @@ export default function SubpartnerRegistrations({ filterData }) {
   }));
 
   const totalPage = subpartnerRegistrations?.total;
-  const counts = subpartnerRegistrations?.count
+  const counts = subpartnerRegistrations?.count;
   const identifier = 'subpartner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -88,7 +88,7 @@ export default function SubpartnerRegistrations({ filterData }) {
     storedRowsPerPage,
     searchText,
     selctedParner?.value,
-    payment
+    payment,
   ]);
 
   useEffect(() => {
@@ -108,32 +108,31 @@ export default function SubpartnerRegistrations({ filterData }) {
     { id: 'action', label: 'Action' },
   ];
 
-
   const PaymentTabs = [
     {
       label: 'All',
       value: '',
       color: 'default',
-      count: counts?.allCount
+      count: counts?.allCount,
     },
     {
       label: 'Paid',
       value: 'PAID',
       color: 'success',
-      count: counts?.paidCounts
+      count: counts?.paidCounts,
     },
     {
       label: 'Unpaid',
       value: 'UN_PAID',
       color: 'error',
-      count: counts?.unPaidCounts
+      count: counts?.unPaidCounts,
     },
   ];
 
   return (
     <>
       <Card>
-      <Tabs
+        <Tabs
           value={payment}
           onChange={(e, newValue) => setPayment(newValue)}
           sx={{
