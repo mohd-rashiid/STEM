@@ -1,15 +1,13 @@
+import { useRef } from 'react';
 import Slider from 'react-slick';
 import parse from 'html-react-parser';
 import 'slick-carousel/slick/slick.css';
-import { useRef, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { useLocation } from 'react-router';
 import 'slick-carousel/slick/slick-theme.css';
-import { useParams, useLocation } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
 
 import { styled } from '@mui/material/styles';
 import { Box, Stack, CardMedia, Container, Typography } from '@mui/material';
-
-import { getallotherproductpublic } from 'src/server/api/otherProduct';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -39,8 +37,6 @@ const CustomDot = styled('li')(({ active }) => ({
 }));
 
 export default function OtherProduct() {
-  const dispatch = useDispatch();
-  const params = useParams();
   const formRef = useRef(null);
 
   const path = useLocation();
@@ -49,24 +45,10 @@ export default function OtherProduct() {
   const refId = query.split('?ref_id=')[1]?.split('&')[0];
 
   const { alldatas } = useSelector((state) => ({
-    loading: state.otherProducts.loading,
-    error: state.otherProducts.error,
     alldatas: state.otherProducts.alldatas,
   }));
 
   const { isMobile } = useDevice();
-
-  const formatedtitle = params?.title.replaceAll('-', ' ');
-
-  useEffect(() => {
-    if (formatedtitle) {
-      const credentials = {
-        title: formatedtitle,
-        dispatch,
-      };
-      dispatch(getallotherproductpublic(credentials));
-    }
-  }, [dispatch, formatedtitle]);
 
   const carouselSettings = {
     dots: true,

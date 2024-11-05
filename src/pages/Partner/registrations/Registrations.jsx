@@ -49,6 +49,7 @@ export default function DirectRegistrations({ filterData }) {
   }));
 
   const totalPage = allRegistrations?.total;
+  const counts = allRegistrations?.count
   const identifier = 'partner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -67,9 +68,9 @@ export default function DirectRegistrations({ filterData }) {
       limit: storedRowsPerPage || table.rowsPerPage,
       otherproductId: selectedOtherProduct.value,
       partner: selctedParner.value,
-      paymentType: '',
       dateFrom: dateRange.from,
       dateTo: dateRange.to,
+      filterValue: payment,
       dispatch,
     };
     dispatch(getAllRegistrations(credentials));
@@ -83,6 +84,7 @@ export default function DirectRegistrations({ filterData }) {
     storedRowsPerPage,
     searchText,
     selctedParner?.value,
+    payment
   ]);
 
   useEffect(() => {
@@ -106,16 +108,19 @@ export default function DirectRegistrations({ filterData }) {
       label: 'All',
       value: '',
       color: 'default',
+      count: counts?.allCount
     },
     {
       label: 'Paid',
-      value: 'paid',
+      value: 'PAID',
       color: 'success',
+      count: counts?.paidCounts
     },
     {
       label: 'Unpaid',
-      value: 'unpaid',
+      value: 'UN_PAID',
       color: 'error',
+      count: counts?.unPaidCounts
     },
   ];
 

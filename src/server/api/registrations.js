@@ -18,6 +18,7 @@ export const getAllRegistrations = createAsyncThunk(
     district,
     dateFrom,
     dateTo,
+    filterValue,
   }) => {
     try {
       const response = await get(
@@ -27,7 +28,7 @@ export const getAllRegistrations = createAsyncThunk(
           country || ''
         }&state=${state || ''}&district=${district || ''}&dateFrom=${dateFrom || ''}&dateTo=${
           dateTo || ''
-        }`
+        }&filterValue=${filterValue || ''}`
       );
 
       return response;
@@ -50,6 +51,7 @@ export const getSubpartnerRegistrations = createAsyncThunk(
     partner,
     dateFrom,
     dateTo,
+    filterValue,
   }) => {
     try {
       const response = await get(
@@ -57,7 +59,7 @@ export const getSubpartnerRegistrations = createAsyncThunk(
           limit ?? 5
         }&other_product=${otherproductId || ''}&partner=${partner || ''}&payment_type=${paymentType || ''}&dateFrom=${dateFrom || ''}&dateTo=${
           dateTo || ''
-        }`
+        }&filterValue=${filterValue || ''}`
       );
 
       return response;
@@ -85,10 +87,10 @@ export const getRegistrationSingleview = createAsyncThunk(
 
 export const downloadRegistrations = createAsyncThunk(
   'registrations/download',
-  async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo }) => {
+  async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo, filterValue }) => {
     try {
       const response = await get(
-        `registration/admin/download/all?search=${search ?? ''}&other_product=${otherproductId || ''}&partner=${partner || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}`
+        `registration/admin/download/all?search=${search ?? ''}&other_product=${otherproductId || ''}&partner=${partner || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}&filterValue=${filterValue || ''}`
       );
       return response;
     } catch (error) {
