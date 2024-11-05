@@ -469,8 +469,21 @@ export default function PartnerPage() {
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
-                    const { _id, name, type, head_partner, phone, partner_type, createdAt } = item;
+                    const {
+                      _id,
+                      name,
+                      type,
+                      head_partner,
+                      phone,
+                      partner_type,
+                      createdAt,
+                      country_code,
+                    } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    const formattedCountryCode = country_code?.startsWith('+')
+                      ? country_code?.slice(1)
+                      : `${country_code}`;
+                    const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
                     return (
                       <TableRow
                         hover
@@ -506,7 +519,7 @@ export default function PartnerPage() {
                             {name}
                           </Stack>
                         </TableCell>
-                        <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left">{phoneNumber}</TableCell>
                         <TableCell align="left">
                           <Chip
                             color="default"

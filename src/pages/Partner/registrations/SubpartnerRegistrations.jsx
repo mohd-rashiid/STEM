@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -7,12 +8,13 @@ import Table from '@mui/material/Table';
 import Button from '@mui/material/Button';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
-import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getSubpartnerRegistrations } from 'src/server/api/registrations';
 
+import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import {
@@ -33,11 +35,13 @@ export default function SubpartnerRegistrations({ filterData }) {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const theme = useTheme();
 
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [Category, setCategory] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
+  const [payment, setPayment] = useState('');
 
   const { subpartnerRegistrations, partnerProfile, loading } = useSelector((state) => ({
     loading: state.registrations.loading,
@@ -46,6 +50,7 @@ export default function SubpartnerRegistrations({ filterData }) {
   }));
 
   const totalPage = subpartnerRegistrations?.total;
+  const counts = subpartnerRegistrations?.count;
   const identifier = 'subpartner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -68,6 +73,7 @@ export default function SubpartnerRegistrations({ filterData }) {
       paymentType: '',
       dateFrom: dateRange.from,
       dateTo: dateRange.to,
+      filterValue: payment,
       dispatch,
     };
     dispatch(getSubpartnerRegistrations(credentials));
@@ -82,6 +88,7 @@ export default function SubpartnerRegistrations({ filterData }) {
     storedRowsPerPage,
     searchText,
     selctedParner?.value,
+    payment,
   ]);
 
   useEffect(() => {
@@ -101,9 +108,56 @@ export default function SubpartnerRegistrations({ filterData }) {
     { id: 'action', label: 'Action' },
   ];
 
+  const PaymentTabs = [
+    {
+      label: 'All',
+      value: '',
+      color: 'default',
+      count: counts?.allCount,
+    },
+    {
+      label: 'Paid',
+      value: 'PAID',
+      color: 'success',
+      count: counts?.paidCounts,
+    },
+    {
+      label: 'Unpaid',
+      value: 'UN_PAID',
+      color: 'error',
+      count: counts?.unPaidCounts,
+    },
+  ];
+
   return (
     <>
       <Card>
+        <Tabs
+          value={payment}
+          onChange={(e, newValue) => setPayment(newValue)}
+          sx={{
+            pt: 2,
+            px: 2.5,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {PaymentTabs?.map((tab) => (
+            <Tab
+              key={tab.value}
+              value={tab.value}
+              label={tab.label}
+              iconPosition="end"
+              icon={
+                <Label
+                  variant={((tab.value === 'all' || tab.value === payment) && 'filled') || 'soft'}
+                  color={tab.color}
+                >
+                  {tab.count}
+                </Label>
+              }
+            />
+          ))}
+        </Tabs>
         <PartnerRegistrationTableToolbar
           searchValue={searchText}
           onSearch={setSearchText}

@@ -26,15 +26,12 @@ import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
-
 // ----------------------------------------------------------------------
 
 export default function AccountGeneral() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
-  const { isMobile } = useDevice();
   const { loading, schoolUserProfile, partnerProfile, studentProfile } = useSelector((state) => ({
     partnerProfile: state.partner.profile?.findPartner,
     loading: state.auth.loading,
@@ -166,11 +163,6 @@ export default function AccountGeneral() {
     },
   ];
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '46%',
-    top: isMobile ? '40%' : '36%',
-  };
-
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3} mb={5} alignItems="stretch">
@@ -193,7 +185,6 @@ export default function AccountGeneral() {
                 label="Phone"
                 placeholder="Enter Phone"
                 setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-                countryCodePositions={countryCodePositions}
               />
               <RHFTextField disabled name="email" label="Email Address" />
             </Box>

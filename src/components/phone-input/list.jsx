@@ -16,14 +16,14 @@ import { countries } from 'src/assets/data/countries';
 
 import Iconify from '../iconify';
 // import { FlagIcon } from './flag-icon';
-import { usePopover } from '../custom-popover';
 import { getCountry, applyFilter } from './utils';
 import SearchNotFound from '../search-not-found/search-not-found';
+import useCountryCodePopover from '../custom-popover/use-country-code-popover';
 
 // ----------------------------------------------------------------------
 
-export function CountryListPopover({ countryCode, onClickCountry, positionValues, disabled }) {
-  const popover = usePopover();
+export function CountryListPopover({ countryCode, onClickCountry, disabled }) {
+  const popover = useCountryCodePopover();
 
   const [searchCountry, setSearchCountry] = useState('');
 
@@ -99,7 +99,7 @@ export function CountryListPopover({ countryCode, onClickCountry, positionValues
         // anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         // transformOrigin={{ vertical: 'center', horizontal: 'right' }}
         className="country_code_popover"
-        sx={{ top: positionValues?.top, left: positionValues?.left }}
+        // sx={{ top: positionValues?.top, left: positionValues?.left }}
         slotProps={{
           paper: {
             sx: {
@@ -140,6 +140,5 @@ export function CountryListPopover({ countryCode, onClickCountry, positionValues
 CountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
-  positionValues: PropTypes.any,
   disabled: PropTypes.any,
 };

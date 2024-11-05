@@ -23,8 +23,6 @@ import {
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
-
 import OtherProductModal from './OtherproductModal';
 
 export default function OtherProductForm({
@@ -36,7 +34,6 @@ export default function OtherProductForm({
 }) {
   // const router = useRouter();
   const Razorpay = useRazorpay();
-  const { isMobile } = useDevice();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [countrySearchText, setCountrySearchText] = useState('');
@@ -448,11 +445,6 @@ export default function OtherProductForm({
     setSelectedCode(country_code);
   };
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '49%',
-    top: '25%',
-  };
-
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
       case 'NAME':
@@ -498,7 +490,6 @@ export default function OtherProductForm({
               placeholder="Enter Phone Number"
               required={fieldData?.is_required}
               setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-              countryCodePositions={countryCodePositions}
             />
           </Stack>
         );

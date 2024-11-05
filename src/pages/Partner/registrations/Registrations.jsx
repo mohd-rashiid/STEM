@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -7,12 +8,13 @@ import Table from '@mui/material/Table';
 import Button from '@mui/material/Button';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
-import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllRegistrations } from 'src/server/api/registrations';
 
+import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import {
@@ -33,10 +35,12 @@ export default function DirectRegistrations({ filterData }) {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const theme = useTheme();
 
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
+  const [payment, setPayment] = useState('');
 
   const { allRegistrations, partnerProfile, loading } = useSelector((state) => ({
     loading: state.registrations.loading,
@@ -45,6 +49,7 @@ export default function DirectRegistrations({ filterData }) {
   }));
 
   const totalPage = allRegistrations?.total;
+  const counts = allRegistrations?.count;
   const identifier = 'partner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -63,9 +68,9 @@ export default function DirectRegistrations({ filterData }) {
       limit: storedRowsPerPage || table.rowsPerPage,
       otherproductId: selectedOtherProduct.value,
       partner: selctedParner.value,
-      paymentType: '',
       dateFrom: dateRange.from,
       dateTo: dateRange.to,
+      filterValue: payment,
       dispatch,
     };
     dispatch(getAllRegistrations(credentials));
@@ -79,6 +84,7 @@ export default function DirectRegistrations({ filterData }) {
     storedRowsPerPage,
     searchText,
     selctedParner?.value,
+    payment,
   ]);
 
   useEffect(() => {
@@ -97,6 +103,27 @@ export default function DirectRegistrations({ filterData }) {
     { id: 'action', label: 'Action' },
   ];
 
+  const PaymentTabs = [
+    {
+      label: 'All',
+      value: '',
+      color: 'default',
+      count: counts?.allCount,
+    },
+    {
+      label: 'Paid',
+      value: 'PAID',
+      color: 'success',
+      count: counts?.paidCounts,
+    },
+    {
+      label: 'Unpaid',
+      value: 'UN_PAID',
+      color: 'error',
+      count: counts?.unPaidCounts,
+    },
+  ];
+
   // if (partnerProfile?.type === 'country_head') {
   //   TABLE_HEAD.splice(4, 0, { id: 'partner', label: 'Partner', alignRight: true });
   // }
@@ -104,6 +131,32 @@ export default function DirectRegistrations({ filterData }) {
   return (
     <>
       <Card>
+        <Tabs
+          value={payment}
+          onChange={(e, newValue) => setPayment(newValue)}
+          sx={{
+            pt: 2,
+            px: 2.5,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {PaymentTabs?.map((tab) => (
+            <Tab
+              key={tab.value}
+              value={tab.value}
+              label={tab.label}
+              iconPosition="end"
+              icon={
+                <Label
+                  variant={((tab.value === 'all' || tab.value === payment) && 'filled') || 'soft'}
+                  color={tab.color}
+                >
+                  {tab.count}
+                </Label>
+              }
+            />
+          ))}
+        </Tabs>
         <PartnerRegistrationTableToolbar
           searchValue={searchText}
           onSearch={setSearchText}

@@ -128,7 +128,7 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
-const OtherProduct = lazy(() => import('src/pages/LandingPage/Otherproduct'));
+const OtherProductPage = lazy(() => import('src/pages/LandingPage/otherProductPage'));
 const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/otherProducts'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
@@ -243,7 +243,7 @@ const publicRoutes = [
           },
           {
             path: 'page/:title',
-            element: <OtherProduct />,
+            element: <OtherProductPage />,
           },
           {
             path: 'robotics-ai-course',

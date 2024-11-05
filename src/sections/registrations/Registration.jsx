@@ -10,17 +10,22 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { fDate } from 'src/utils/format-time';
+
 import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
 export default function RegistrationsTableRow({ row, selected, type, tab }) {
-  const { name, email, phone, is_paid, _id, createdAt, partner, country_code } = row;
+  const { name, email, phone, is_paid, _id, createdAt, partner, country_code, paid_at } = row;
   const { title, offer_price, price, is_payment_required } = row.other_product;
 
   const { role } = useGetRoles();
 
-  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
+  const formattedCountryCode = country_code?.startsWith('+')
+    ? country_code?.slice(1)
+    : `${country_code}`;
+  const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
@@ -30,11 +35,11 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
     ) : (
       <Stack direction="row" alignItems="center" spacing={1}>
         {offer_price > 0 && (
-          <Typography variant="caption" sx={{ color: 'black', textDecoration: 'line-through' }}>
+          <Typography variant="caption" sx={{ textDecoration: 'line-through' }}>
             ₹{price}
           </Typography>
         )}
-        <Typography variant="caption" sx={{ color: 'black', fontWeight: 'bold' }}>
+        <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
           ₹{offer_price > 0 ? offer_price : price}
         </Typography>
       </Stack>
@@ -58,7 +63,7 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
       <TableCell>
         <Stack direction="column" spacing={0.5}>
-          <Typography sx={{ color: 'black' }}>{email}</Typography>
+          <Typography>{email}</Typography>
           <Typography>{phoneNumber}</Typography>
         </Stack>
       </TableCell>
@@ -71,13 +76,20 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
       {is_payment_required ? (
         <TableCell>
-          <Label variant="soft" color={ispaid === 'Paid' ? 'success' : 'error'}>
-            {ispaid}
-          </Label>
+          <Stack display="flex" flexDirection="column" alignItems="start" gap={0.5}>
+            <Label
+              variant="soft"
+              color={ispaid === 'Paid' ? 'success' : 'error'}
+              sx={{ borderRadius: '2px' }}
+            >
+              {ispaid}
+            </Label>
+            <Typography variant="caption">{fDate(paid_at)}</Typography>
+          </Stack>
         </TableCell>
       ) : (
         <TableCell>
-          <Label variant="soft" color="default">
+          <Label variant="soft" color="default" sx={{ borderRadius: '2px' }}>
             N/A
           </Label>
         </TableCell>
