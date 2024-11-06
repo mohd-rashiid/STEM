@@ -5,6 +5,8 @@ import {
   downloadRegistrations,
   getRegistrationSingleview,
   getSubpartnerRegistrations,
+  getRegistrationPaymentCount,
+  getSubPartnerRegistrationPaymentCount,
 } from '../api/registrations';
 
 export const registrationsSlice = createSlice({
@@ -16,6 +18,8 @@ export const registrationsSlice = createSlice({
     subpartnerRegistrations: [],
     singleVeiwData: {},
     downloadRegistrations: {},
+    paymentCount: {},
+    subPartnerPaymentCount: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -59,6 +63,30 @@ export const registrationsSlice = createSlice({
       state.singleVeiwData = action.payload;
     },
     [getRegistrationSingleview.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getRegistrationPaymentCount.pending]: (state) => {
+      state.loading = true;
+    },
+    [getRegistrationPaymentCount.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.paymentCount = action.payload;
+    },
+    [getRegistrationPaymentCount.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getSubPartnerRegistrationPaymentCount.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSubPartnerRegistrationPaymentCount.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.subPartnerPaymentCount = action.payload;
+    },
+    [getSubPartnerRegistrationPaymentCount.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

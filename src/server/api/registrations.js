@@ -85,6 +85,42 @@ export const getRegistrationSingleview = createAsyncThunk(
   }
 );
 
+export const getRegistrationPaymentCount = createAsyncThunk(
+  'registration/payment-count',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`registration/v2/admin/count/all`);
+      return response;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSubPartnerRegistrationPaymentCount = createAsyncThunk(
+  'registration/subPartner-payment-count',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`registration/v2/sub-partner/count/all`);
+      return response;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const downloadRegistrations = createAsyncThunk(
   'registrations/download',
   async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo, filterValue }) => {
