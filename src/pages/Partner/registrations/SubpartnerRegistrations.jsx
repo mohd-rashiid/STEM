@@ -12,7 +12,10 @@ import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { getSubpartnerRegistrations, getSubPartnerRegistrationPaymentCount } from 'src/server/api/registrations';
+import {
+  getSubpartnerRegistrations,
+  getSubPartnerRegistrationPaymentCount,
+} from 'src/server/api/registrations';
 
 import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
@@ -43,12 +46,14 @@ export default function SubpartnerRegistrations({ filterData }) {
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
   const [payment, setPayment] = useState('');
 
-  const { subpartnerRegistrations, partnerProfile, loading, subPartnerPaymentCount } = useSelector((state) => ({
-    loading: state.registrations.loading,
-    subpartnerRegistrations: state.registrations.subpartnerRegistrations,
-    partnerProfile: state.partner.profile?.findPartner,
-    subPartnerPaymentCount: state.registrations.subPartnerPaymentCount?.counts,
-  }));
+  const { subpartnerRegistrations, partnerProfile, loading, subPartnerPaymentCount } = useSelector(
+    (state) => ({
+      loading: state.registrations.loading,
+      subpartnerRegistrations: state.registrations.subpartnerRegistrations,
+      partnerProfile: state.partner.profile?.findPartner,
+      subPartnerPaymentCount: state.registrations.subPartnerPaymentCount?.counts,
+    })
+  );
 
   const totalPage = subpartnerRegistrations?.total;
   const identifier = 'subpartner-registrations';
