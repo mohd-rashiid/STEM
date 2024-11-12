@@ -658,8 +658,8 @@ export default function OtherProductForm({
                       <RHFTextField
                         name={field.custom_field?.title || ''}
                         label={capitalizeFirstLetter(field.custom_field?.title)}
-                        type={field.custom_field?.type}
-                        required={field.custom_field?.required}
+                        type={field.custom_field?.custom_field_type}
+                        required={field?.is_required}
                         fullWidth
                       />
                     )}

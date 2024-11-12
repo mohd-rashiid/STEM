@@ -28,7 +28,7 @@ import {
 // components
 import { colors } from 'src/theme/colors';
 import { getAllSessions } from 'src/server/api/session';
-import { createLabModel, getLabModelDetails, updateLabModelDetails } from 'src/server/api/labModel';
+import { createLabModel, updateLabModelDetails } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
@@ -94,18 +94,17 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     handleClear();
   };
 
-  const { loading, error, LabModelDetails } = useSelector((state) => ({
+  const { loading, error } = useSelector((state) => ({
     loading: state.country.loading,
     error: state.country.error,
-    LabModelDetails: state.labModel.LabModelDetails,
   }));
 
   const defaultSession = useMemo(
     () => ({
-      label: `${LabModelDetails?.default_session?.title} (${LabModelDetails?.default_session?.count})`,
-      value: LabModelDetails?.default_session?._id,
+      label: `${isUpdate?.default_session?.title} (${isUpdate?.default_session?.count})`,
+      value: isUpdate?.default_session?._id,
     }),
-    [LabModelDetails]
+    [isUpdate]
   );
 
   const [selectedSession, setSelectedSession] = useState(defaultSession || '');
@@ -162,11 +161,13 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   }, [isUpdate?.images]);
 
   useEffect(() => {
-    setSelectedSession({
-      label: `${LabModelDetails?.default_session?.title} (${LabModelDetails?.default_session?.count})`,
-      value: LabModelDetails?.default_session?._id,
-    });
-  }, [LabModelDetails]);
+    if (isUpdate?._id) {
+      setSelectedSession({
+        label: `${isUpdate?.default_session?.title} (${isUpdate?.default_session?.count})`,
+        value: isUpdate?.default_session?._id,
+      });
+    }
+  }, [isUpdate]);
 
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
@@ -227,16 +228,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     };
     dispatch(getAllSessions(credentials));
   }, [dispatch, searchSession]);
-
-  useEffect(() => {
-    if (isUpdate?._id) {
-      const credentialsCreate = {
-        labModelId: isUpdate?._id,
-        dispatch,
-      };
-      dispatch(getLabModelDetails(credentialsCreate));
-    }
-  }, [dispatch, isUpdate?._id]);
 
   return (
     <div>
