@@ -12,7 +12,10 @@ import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { getSubpartnerRegistrations } from 'src/server/api/registrations';
+import {
+  getSubpartnerRegistrations,
+  getSubPartnerRegistrationPaymentCount,
+} from 'src/server/api/registrations';
 
 import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
@@ -43,14 +46,16 @@ export default function SubpartnerRegistrations({ filterData }) {
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
   const [payment, setPayment] = useState('');
 
-  const { subpartnerRegistrations, partnerProfile, loading } = useSelector((state) => ({
-    loading: state.registrations.loading,
-    subpartnerRegistrations: state.registrations.subpartnerRegistrations,
-    partnerProfile: state.partner.profile?.findPartner,
-  }));
+  const { subpartnerRegistrations, partnerProfile, loading, subPartnerPaymentCount } = useSelector(
+    (state) => ({
+      loading: state.registrations.loading,
+      subpartnerRegistrations: state.registrations.subpartnerRegistrations,
+      partnerProfile: state.partner.profile?.findPartner,
+      subPartnerPaymentCount: state.registrations.subPartnerPaymentCount?.counts,
+    })
+  );
 
   const totalPage = subpartnerRegistrations?.total;
-  const counts = subpartnerRegistrations?.count;
   const identifier = 'subpartner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -95,6 +100,10 @@ export default function SubpartnerRegistrations({ filterData }) {
     setTableData(subpartnerRegistrations?.registrations);
   }, [subpartnerRegistrations]);
 
+  useEffect(() => {
+    dispatch(getSubPartnerRegistrationPaymentCount({ dispatch }));
+  }, [dispatch]);
+
   const notFound = !tableData?.length;
 
   const TABLE_HEAD = [
@@ -113,19 +122,19 @@ export default function SubpartnerRegistrations({ filterData }) {
       label: 'All',
       value: '',
       color: 'default',
-      count: counts?.allCount,
+      count: subPartnerPaymentCount?.allRegistrations,
     },
     {
       label: 'Paid',
       value: 'PAID',
       color: 'success',
-      count: counts?.paidCounts,
+      count: subPartnerPaymentCount?.paidRegistrations,
     },
     {
       label: 'Unpaid',
       value: 'UN_PAID',
       color: 'error',
-      count: counts?.unPaidCounts,
+      count: subPartnerPaymentCount?.unPaidRegistrations,
     },
   ];
 

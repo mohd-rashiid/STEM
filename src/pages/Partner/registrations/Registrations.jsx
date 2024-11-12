@@ -12,7 +12,7 @@ import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { getAllRegistrations } from 'src/server/api/registrations';
+import { getAllRegistrations, getRegistrationPaymentCount } from 'src/server/api/registrations';
 
 import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
@@ -42,14 +42,14 @@ export default function DirectRegistrations({ filterData }) {
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
   const [payment, setPayment] = useState('');
 
-  const { allRegistrations, partnerProfile, loading } = useSelector((state) => ({
+  const { allRegistrations, partnerProfile, loading, paymentCount } = useSelector((state) => ({
     loading: state.registrations.loading,
     allRegistrations: state.registrations.allRegistrations,
     partnerProfile: state.partner.profile?.findPartner,
+    paymentCount: state.registrations.paymentCount?.counts,
   }));
 
   const totalPage = allRegistrations?.total;
-  const counts = allRegistrations?.count;
   const identifier = 'partner-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -91,6 +91,10 @@ export default function DirectRegistrations({ filterData }) {
     setTableData(allRegistrations?.registrations);
   }, [allRegistrations]);
 
+  useEffect(() => {
+    dispatch(getRegistrationPaymentCount({ dispatch }));
+  }, [dispatch]);
+
   const notFound = !tableData?.length;
 
   const TABLE_HEAD = [
@@ -108,19 +112,19 @@ export default function DirectRegistrations({ filterData }) {
       label: 'All',
       value: '',
       color: 'default',
-      count: counts?.allCount,
+      count: paymentCount?.allRegistrations,
     },
     {
       label: 'Paid',
       value: 'PAID',
       color: 'success',
-      count: counts?.paidCounts,
+      count: paymentCount?.paidRegistrations,
     },
     {
       label: 'Unpaid',
       value: 'UN_PAID',
       color: 'error',
-      count: counts?.unPaidCounts,
+      count: paymentCount?.unPaidRegistrations,
     },
   ];
 

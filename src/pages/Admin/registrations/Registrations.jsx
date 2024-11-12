@@ -20,7 +20,11 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllRegistrations, downloadRegistrations } from 'src/server/api/registrations';
+import {
+  getAllRegistrations,
+  downloadRegistrations,
+  getRegistrationPaymentCount,
+} from 'src/server/api/registrations';
 
 import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
@@ -54,14 +58,14 @@ export default function Registrations() {
   const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
   const [payment, setPayment] = useState('');
 
-  const { allRegistrations, loading, downloadData } = useSelector((state) => ({
+  const { allRegistrations, loading, downloadData, paymentCount } = useSelector((state) => ({
     loading: state.registrations.loading,
     allRegistrations: state.registrations.allRegistrations,
     downloadData: state.registrations.downloadRegistrations,
+    paymentCount: state.registrations.paymentCount?.counts,
   }));
 
   const totalPage = allRegistrations?.total;
-  const counts = allRegistrations?.count;
   const identifier = 'admin-registrations';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -134,6 +138,10 @@ export default function Registrations() {
     payment,
   ]);
 
+  useEffect(() => {
+    dispatch(getRegistrationPaymentCount({ dispatch }));
+  }, [dispatch]);
+
   const headers = [
     { label: 'Date', key: 'date' },
     { label: 'Name', key: 'name' },
@@ -167,19 +175,19 @@ export default function Registrations() {
       label: 'All',
       value: '',
       color: 'default',
-      count: counts?.allCount,
+      count: paymentCount?.allRegistrations,
     },
     {
       label: 'Paid',
       value: 'PAID',
       color: 'success',
-      count: counts?.paidCounts,
+      count: paymentCount?.paidRegistrations,
     },
     {
       label: 'Unpaid',
       value: 'UN_PAID',
       color: 'error',
-      count: counts?.unPaidCounts,
+      count: paymentCount?.unPaidRegistrations,
     },
   ];
 

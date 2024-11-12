@@ -31,7 +31,11 @@ export default function OtherProductPage() {
 
   return (
     <Container maxWidth="xl">
-      {otherProductData?.is_active ? <OtherProduct /> : <DraftProductPage />}
+      {otherProductData?._id && !otherProductData?.is_active ? (
+        <DraftProductPage />
+      ) : (
+        <OtherProduct />
+      )}
     </Container>
   );
 }
