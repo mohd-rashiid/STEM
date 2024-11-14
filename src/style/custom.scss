@@ -10,6 +10,12 @@
     width: 60%;
     max-width: none !important;
   }
+
+  .css-1ft8eua {
+    width: 60%;
+    max-width: none !important;
+  }
+
   .css-1ft8eua {
     width: 60%;
     max-width: none !important;
@@ -51,6 +57,7 @@
 }
 
 .image-contain {
+
   .css-3j6ntj,
   MuiBox-root.css-3j6ntj {
     object-fit: contain !important;
@@ -248,8 +255,7 @@
       left: 0;
     }
 
-    &.inactive {
-    }
+    &.inactive {}
   }
 }
 
@@ -616,10 +622,12 @@ input {
     @media screen and (max-width: 1200px) {
       width: 90% !important;
     }
+
     @media screen and (min-width: 1200px) and (max-width: 1440px) {
       width: 70% !important;
     }
   }
+
   .css-1ft8eua {
     width: 60%;
     max-width: none !important;
@@ -627,8 +635,38 @@ input {
     @media screen and (max-width: 1200px) {
       width: 90% !important;
     }
+
     @media screen and (min-width: 1200px) and (max-width: 1440px) {
       width: 70% !important;
     }
   }
+
+  .css-1ft8eua {
+    width: 60%;
+    max-width: none !important;
+
+    @media screen and (max-width: 1200px) {
+      width: 90% !important;
+    }
+
+    @media screen and (min-width: 1200px) and (max-width: 1440px) {
+      width: 70% !important;
+    }
+  }
+
 }
+
+// .width-full-modal-school div:nth-child(3) {
+//   div {
+//     width: 60%;
+//     max-width: none !important;
+
+//     @media screen and (max-width: 1200px) {
+//       width: 90% !important;
+//     }
+
+//     @media screen and (min-width: 1200px) and (max-width: 1440px) {
+//       width: 70% !important;
+//     }
+//   }
+// }
