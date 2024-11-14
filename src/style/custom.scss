@@ -57,7 +57,6 @@
 }
 
 .image-contain {
-
   .css-3j6ntj,
   MuiBox-root.css-3j6ntj {
     object-fit: contain !important;
@@ -255,7 +254,8 @@
       left: 0;
     }
 
-    &.inactive {}
+    &.inactive {
+    }
   }
 }
 
@@ -653,7 +653,6 @@ input {
       width: 70% !important;
     }
   }
-
 }
 
 // .width-full-modal-school div:nth-child(3) {
