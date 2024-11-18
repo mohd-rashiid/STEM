@@ -552,8 +552,13 @@ export default function PartnerPage() {
                       partner_type,
                       country,
                       other_country,
+                      country_code,
                     } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    const formattedCountryCode = country_code?.startsWith('+')
+                      ? country_code?.slice(1)
+                      : `${country_code}`;
+                    const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
                     return (
                       <TableRow
                         hover
@@ -589,7 +594,7 @@ export default function PartnerPage() {
                             {name}
                           </Stack>
                         </TableCell>
-                        <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left">{phoneNumber}</TableCell>
                         <TableCell align="left">{email}</TableCell>
 
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>

@@ -28,6 +28,7 @@ export default function CourseTableToolbar({
   setSelectedClass,
 
   dateFilter,
+  setPage,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
@@ -231,12 +232,13 @@ export default function CourseTableToolbar({
             variant="filled"
             inputProps={{ maxLength: 4 }}
             InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
+            onChange={(e) => {
               setState({
                 ...state,
                 from: e.target.value,
-              })
-            }
+              });
+              setPage();
+            }}
           />
           <TextField
             name="date"
@@ -246,12 +248,13 @@ export default function CourseTableToolbar({
             type="date"
             variant="filled"
             InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
+            onChange={(e) => {
               setState({
                 ...state,
                 to: e.target.value,
-              })
-            }
+              });
+              setPage();
+            }}
           />
         </Stack>
         {isSearchAvailable && (
@@ -335,4 +338,5 @@ CourseTableToolbar.propTypes = {
   setSelectedLabModel: PropTypes.any,
 
   setSelectedClass: PropTypes.any,
+  setPage: PropTypes.any,
 };

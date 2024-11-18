@@ -26,14 +26,11 @@ import { getAllState, getAllDistrict } from 'src/server/api/address';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-import { useDevice } from '../landingPage/hooks/useResponsive';
-
 // ----------------------------------------------------------------------
 
 export default function UpdateSchoolProfile({ schoolData }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { isMobile } = useDevice();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -344,11 +341,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
     dispatch(updateSchoolDetails(credentials));
   });
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '60%',
-    top: isMobile ? '40%' : '50%',
-  };
-
   const renderActions = (
     <>
       {mdUp && <Grid md={4} />}
@@ -455,7 +447,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
               label="Phone"
               placeholder="Enter Phone"
               // setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-              countryCodePositions={countryCodePositions}
               disabled
             />
             <RHFTextField name="email" label="Email" type="email" disabled />
