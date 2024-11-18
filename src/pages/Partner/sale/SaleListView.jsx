@@ -28,7 +28,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 import { fDate, isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
 import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -246,6 +246,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     if (partnerProfile?.type !== 'affiliate') {
       const credentials = {
         module_type: 'sale',
+        listType: 'SUB_PARTNER',
         sort: '',
         date: sortDate,
         search: '',
@@ -257,7 +258,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         country: '',
         dispatch,
       };
-      dispatch(getExcelDetails(credentials));
+      dispatch(getExcelDetailsV2(credentials));
     }
   }, [
     dispatch,

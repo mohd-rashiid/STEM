@@ -10,6 +10,7 @@ import {
   registerPartnerV2,
   emailVerifyPartner,
   getAllPartnerSchool,
+  getAllDirectPartner,
   updatePartnerDetails,
   updatePartnerProfile,
   getAllSubPartnerSchool,
@@ -23,6 +24,7 @@ export const partnerSlice = createSlice({
     error: {},
     // partner
     partner: {},
+    directPartner: {},
     staffDropList: [],
     partnerDetails: {},
     profile: {},
@@ -124,6 +126,19 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getAllPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getAllDirectPartner.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllDirectPartner.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.directPartner = action.payload;
+      state.error = {};
+    },
+    [getAllDirectPartner.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

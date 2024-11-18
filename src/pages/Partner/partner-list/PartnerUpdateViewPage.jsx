@@ -27,15 +27,12 @@ import { getAllPartner, updatePartnerDetails } from 'src/server/api/partner';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
-import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
-
 // ----------------------------------------------------------------------
 
 export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   const router = useRouter();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
-  const { isMobile } = useDevice();
 
   const mdUp = useResponsive('up', 'md');
 
@@ -411,11 +408,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     typeValue,
   ]);
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '50%',
-    top: isMobile ? '40%' : '63%',
-  };
-
   const basicDetails = (
     <>
       {mdUp && (
@@ -528,7 +520,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 label="Phone"
                 placeholder="Enter Phone"
                 setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-                countryCodePositions={countryCodePositions}
                 required
               />
               <RHFTextField name="qualification" label="Qualification" />

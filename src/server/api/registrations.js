@@ -18,6 +18,7 @@ export const getAllRegistrations = createAsyncThunk(
     district,
     dateFrom,
     dateTo,
+    filterValue,
   }) => {
     try {
       const response = await get(
@@ -27,7 +28,38 @@ export const getAllRegistrations = createAsyncThunk(
           country || ''
         }&state=${state || ''}&district=${district || ''}&dateFrom=${dateFrom || ''}&dateTo=${
           dateTo || ''
-        }`
+        }&filterValue=${filterValue || ''}`
+      );
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSubpartnerRegistrations = createAsyncThunk(
+  'subpartner-registration/list',
+  async ({
+    page,
+    limit,
+    search,
+    dispatch,
+    paymentType,
+    otherproductId,
+    partner,
+    dateFrom,
+    dateTo,
+    filterValue,
+  }) => {
+    try {
+      const response = await get(
+        `registration/v2/sub-partner/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
+          limit ?? 5
+        }&other_product=${otherproductId || ''}&partner=${partner || ''}&payment_type=${paymentType || ''}&dateFrom=${dateFrom || ''}&dateTo=${
+          dateTo || ''
+        }&filterValue=${filterValue || ''}`
       );
 
       return response;
@@ -53,12 +85,48 @@ export const getRegistrationSingleview = createAsyncThunk(
   }
 );
 
+export const getRegistrationPaymentCount = createAsyncThunk(
+  'registration/payment-count',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`registration/v2/admin/count/all`);
+      return response;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getSubPartnerRegistrationPaymentCount = createAsyncThunk(
+  'registration/subPartner-payment-count',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`registration/v2/sub-partner/count/all`);
+      return response;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'something went wrong',
+        })
+      );
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const downloadRegistrations = createAsyncThunk(
   'registrations/download',
-  async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo }) => {
+  async ({ search, dispatch, otherproductId, partner, dateFrom, dateTo, filterValue }) => {
     try {
       const response = await get(
-        `registration/admin/download/all?search=${search ?? ''}&other_product=${otherproductId || ''}&partner=${partner || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}`
+        `registration/admin/download/all?search=${search ?? ''}&other_product=${otherproductId || ''}&partner=${partner || ''}&dateFrom=${dateFrom || ''}&dateTo=${dateTo || ''}&filterValue=${filterValue || ''}`
       );
       return response;
     } catch (error) {

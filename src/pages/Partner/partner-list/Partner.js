@@ -42,8 +42,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate } from 'src/utils/format-time';
 
-import { getExcelDetails } from 'src/server/api/excelDownload';
-import { deletePartner, getAllPartner } from 'src/server/api/partner';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
+import { deletePartner, getAllPartner, getAllDirectPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
 import { TablePaginationCustom } from 'src/components/table';
@@ -64,7 +64,7 @@ export default function PartnerPage() {
 
   const { loading, partnersList, ExcelData, partnerProfile } = useSelector((state) => ({
     loading: state.partner.loading,
-    partnersList: state.partner.partner,
+    partnersList: state.partner.directPartner,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
     ExcelData: state.excel.ExcelData,
@@ -120,7 +120,7 @@ export default function PartnerPage() {
       country: partnerProfile?.country?._id && partnerProfile?.country?._id,
       partnerType: partnerProfile?.type,
     };
-    dispatch(getAllPartner(credentials));
+    dispatch(getAllDirectPartner(credentials));
   }, [
     dispatch,
     page,
@@ -236,10 +236,11 @@ export default function PartnerPage() {
       count: partnersList?.count?.sub_head,
     },
   ];
+
   useEffect(() => {
     const credentials = {
       module_type: 'partner',
-      sort,
+      listType: 'DIRECT',
       date: '',
       search: searchText,
       partner: '',
@@ -250,8 +251,9 @@ export default function PartnerPage() {
       country: partnerProfile?.country?._id && partnerProfile?.country?._id,
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
+    dispatch(getExcelDetailsV2(credentials));
   }, [dispatch, searchText, selectedPartnerType?.value, sort, partnerProfile]);
+
   const headers = [
     { label: 'sl', key: 'sl' },
     { label: 'Name', key: 'name' },
@@ -291,23 +293,76 @@ export default function PartnerPage() {
         title="Partner"
       />
 
-      <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom sx={{ marginBottom: '0px' }}>
-          Partners
-        </Typography>
+      <Stack direction="row" alignItems="center" justifyContent="space-between">
         {partnerProfile?.type !== 'sub_head' && (
-          <Button
-            onClick={() => setOpenCreatePartnerDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
+          <Tabs
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
           >
-            New Partner
-          </Button>
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs>
         )}
+        <Stack direction="row" spacing={1} pr={1}>
+          {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
+            <Button
+              sx={{
+                borderRadius: '8px',
+                padding: '6px 16px',
+                fontSize: '14px',
+
+                backgroundColor: '#fda92d',
+                ':hover': { backgroundColor: '#B66816' },
+              }}
+            >
+              <CSVLink
+                data={excelDownloadData}
+                headers={headers}
+                filename="Partner-List.csv"
+                style={{
+                  textDecoration: 'none',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
+                {ExcelData?.partners.length})
+              </CSVLink>
+            </Button>
+          )}
+          {partnerProfile?.type !== 'sub_head' && (
+            <Button
+              onClick={() => setOpenCreatePartnerDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              New Partner
+            </Button>
+          )}
+        </Stack>
       </Stack>
 
-      <Card sx={{ padding: 3 }}>
-        <Stack
+      <Card>
+        {/* <Stack
           flexDirection="row"
           justifyContent={partnerProfile?.type !== 'sub_head' ? 'space-between' : 'flex-end'}
           alignItems="center"
@@ -339,34 +394,7 @@ export default function PartnerPage() {
               ))}
             </Tabs>
           )}
-          {ExcelData && ExcelData?.partners && ExcelData?.partners?.length > 0 && (
-            <Button
-              sx={{
-                borderRadius: '8px',
-                padding: '6px 16px',
-                fontSize: '14px',
-
-                backgroundColor: '#fda92d',
-                ':hover': { backgroundColor: '#B66816' },
-              }}
-            >
-              <CSVLink
-                data={excelDownloadData}
-                headers={headers}
-                filename="Partner-List.csv"
-                style={{
-                  textDecoration: 'none',
-                  color: 'white',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
-                <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                {ExcelData?.partners.length})
-              </CSVLink>
-            </Button>
-          )}
-        </Stack>
+        </Stack> */}
         <Stack>
           <Stack
             direction="row"
@@ -441,8 +469,21 @@ export default function PartnerPage() {
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
-                    const { _id, name, type, head_partner, phone, partner_type, createdAt } = item;
+                    const {
+                      _id,
+                      name,
+                      type,
+                      head_partner,
+                      phone,
+                      partner_type,
+                      createdAt,
+                      country_code,
+                    } = item;
                     const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    const formattedCountryCode = country_code?.startsWith('+')
+                      ? country_code?.slice(1)
+                      : `${country_code}`;
+                    const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
                     return (
                       <TableRow
                         hover
@@ -478,7 +519,7 @@ export default function PartnerPage() {
                             {name}
                           </Stack>
                         </TableCell>
-                        <TableCell align="left">{phone}</TableCell>
+                        <TableCell align="left">{phoneNumber}</TableCell>
                         <TableCell align="left">
                           <Chip
                             color="default"

@@ -1,5 +1,5 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React, { useEffect } from 'react';
 
 import { Box, Grid, Stack, Button, Typography } from '@mui/material';
 
@@ -9,13 +9,36 @@ BasicDetailsSection.propTypes = {
   isPaymentRequired: PropTypes.any,
   selectedCategory: PropTypes.any,
   setSelectedCategory: PropTypes.any,
+  watch: PropTypes.any,
+  setValue: PropTypes.any,
 };
 
 export default function BasicDetailsSection({
   isPaymentRequired,
   selectedCategory,
   setSelectedCategory,
+  watch,
+  setValue,
 }) {
+  const price = watch('price');
+  const offerPrice = watch('offer_price');
+  const percentage = watch('partner_commission_percentage');
+  const percentageAmountValue = watch('partner_commission_amount');
+
+  useEffect(() => {
+    const percentageAmount = offerPrice
+      ? (percentage / 100) * offerPrice
+      : (percentage / 100) * price;
+    setValue('partner_commission_amount', percentageAmount || 0);
+  }, [offerPrice, percentage, price, setValue]);
+
+  useEffect(() => {
+    const commisionPercentage = offerPrice
+      ? (percentageAmountValue / offerPrice) * 100
+      : (percentageAmountValue / price) * 100;
+    setValue('partner_commission_percentage', commisionPercentage || 0);
+  }, [offerPrice, percentageAmountValue, price, setValue]);
+
   return (
     <Box>
       <Stack mb={3}>
@@ -86,9 +109,16 @@ export default function BasicDetailsSection({
             </Grid>
             <Grid item md={3}>
               <RHFTextField
+                name="partner_commission_percentage"
+                type="number"
+                label="Partner Commission Percentage"
+              />
+            </Grid>
+            <Grid item md={3}>
+              <RHFTextField
                 name="partner_commission_amount"
                 type="number"
-                label="Partner Commission"
+                label="Partner Commission Amount"
               />
             </Grid>
           </Grid>
