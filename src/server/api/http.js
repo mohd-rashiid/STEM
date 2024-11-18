@@ -3,7 +3,6 @@ import axiosApi from 'axios';
 // eslint-disable-next-line import/no-cycle
 import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
-// apply base url for axios
 export const TOKEN_PREFIX = 'token';
 
 const env = 'dev'; // dev prod
