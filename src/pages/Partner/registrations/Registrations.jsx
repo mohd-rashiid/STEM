@@ -122,7 +122,7 @@ export default function DirectRegistrations({ filterData }) {
     },
     {
       label: 'Unpaid',
-      value: 'UN_PAID',
+      value: 'UNPAID',
       color: 'error',
       count: paymentCount?.unPaidRegistrations,
     },

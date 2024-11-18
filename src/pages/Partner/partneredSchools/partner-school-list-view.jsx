@@ -14,7 +14,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
 
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -57,7 +57,7 @@ export default function PartneredSchools() {
         lab_model: labModel,
         dispatch,
       };
-      dispatch(getExcelDetails(credentials));
+      dispatch(getExcelDetailsV2(credentials));
     }
   }, [dateValueDownload, dispatch, labModel, partnerProfile?.type, search, partner, sortTab]);
 

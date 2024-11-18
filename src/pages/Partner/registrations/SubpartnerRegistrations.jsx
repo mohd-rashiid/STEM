@@ -132,7 +132,7 @@ export default function SubpartnerRegistrations({ filterData }) {
     },
     {
       label: 'Unpaid',
-      value: 'UN_PAID',
+      value: 'UNPAID',
       color: 'error',
       count: subPartnerPaymentCount?.unPaidRegistrations,
     },

@@ -42,7 +42,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate } from 'src/utils/format-time';
 
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner, getAllDirectPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
@@ -251,7 +251,7 @@ export default function PartnerPage() {
       country: partnerProfile?.country?._id && partnerProfile?.country?._id,
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
+    dispatch(getExcelDetailsV2(credentials));
   }, [dispatch, searchText, selectedPartnerType?.value, sort, partnerProfile]);
 
   const headers = [
