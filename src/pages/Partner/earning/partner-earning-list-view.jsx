@@ -15,7 +15,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
 
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -78,7 +78,7 @@ export default function PartneredEarnings() {
         sort: sortValue,
         dispatch,
       };
-      dispatch(getExcelDetails(credentials));
+      dispatch(getExcelDetailsV2(credentials));
     }
   }, [dispatch, partnerProfile?.type, partner, partnerType, sortValue, date, search, sortTab]);
 

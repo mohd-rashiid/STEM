@@ -40,7 +40,8 @@ export default function DirectRegistrations({ filterData }) {
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
-  const [payment, setPayment] = useState('');
+  const { payment, setPayment } = filterData;
+  // const [payment, setPayment] = useState('');
 
   const { allRegistrations, partnerProfile, loading, paymentCount } = useSelector((state) => ({
     loading: state.registrations.loading,
@@ -122,7 +123,7 @@ export default function DirectRegistrations({ filterData }) {
     },
     {
       label: 'Unpaid',
-      value: 'UN_PAID',
+      value: 'UNPAID',
       color: 'error',
       count: paymentCount?.unPaidRegistrations,
     },

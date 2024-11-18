@@ -185,7 +185,7 @@ export default function Registrations() {
     },
     {
       label: 'Unpaid',
-      value: 'UN_PAID',
+      value: 'UNPAID',
       color: 'error',
       count: paymentCount?.unPaidRegistrations,
     },

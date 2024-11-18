@@ -2,17 +2,33 @@ import { Link } from 'react-router-dom';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import XIcon from '@mui/icons-material/X';
+// import XIcon from '@mui/icons-material/X';
 import Container from '@mui/material/Container';
-import YouTubeIcon from '@mui/icons-material/YouTube';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import TelegramIcon from '@mui/icons-material/Telegram';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
+// import YouTubeIcon from '@mui/icons-material/YouTube';
+// import FacebookIcon from '@mui/icons-material/Facebook';
+// import LinkedInIcon from '@mui/icons-material/LinkedIn';
+// import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+// import TelegramIcon from '@mui/icons-material/Telegram';
+// import InstagramIcon from '@mui/icons-material/Instagram';
+import {
+  Box,
+  Grid,
+  List,
+  Stack,
+  ListItem,
+  CardMedia,
+  Typography,
+  ListItemText,
+} from '@mui/material';
 
 import { getSettingsDetails } from 'src/server/api/settings';
+import youtube from 'src/assets/icons/socialIcons/youtube.png';
+import twitter from 'src/assets/icons/socialIcons/twitter.png';
+import whatsapp from 'src/assets/icons/socialIcons/whatsapp.png';
+import faceBook from 'src/assets/icons/socialIcons/facebook.png';
+import telegram from 'src/assets/icons/socialIcons/telegram.png';
+import linkedin from 'src/assets/icons/socialIcons/linkedin.png';
+import instagram from 'src/assets/icons/socialIcons/instagram.png';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
@@ -234,7 +250,7 @@ const Footer = () => {
                   }}
                 > */}
                   <Box
-                    columnGap={0}
+                    columnGap={1.7}
                     rowGap={2}
                     display="grid"
                     gridTemplateColumns={{
@@ -251,10 +267,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <WhatsAppIcon
+                        {/* <WhatsAppIcon
                           fontSize="large"
                           sx={{ color: '#25d366', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={whatsapp} alt="" />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -264,7 +281,8 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <InstagramIcon fontSize="large" className="instagram-gradient" />
+                        {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
+                        <CardMedia component="img" src={instagram} alt="" />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -274,10 +292,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <FacebookIcon
+                        {/* <FacebookIcon
                           fontSize="large"
                           sx={{ color: '#316FF6', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={faceBook} alt="" />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -287,10 +306,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <YouTubeIcon
+                        {/* <YouTubeIcon
                           fontSize="large"
                           sx={{ color: '#FF0000', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={youtube} alt="" />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -300,10 +320,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <TelegramIcon
+                        {/* <TelegramIcon
                           fontSize="large"
                           sx={{ color: '#229ED9', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={telegram} alt="" />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -313,10 +334,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <XIcon
+                        {/* <XIcon
                           fontSize="large"
                           sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={twitter} alt="" />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -326,10 +348,11 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        <LinkedInIcon
+                        {/* <LinkedInIcon
                           fontSize="large"
                           sx={{ color: '#0077B5', borderRadius: '7px' }}
-                        />
+                        /> */}
+                        <CardMedia component="img" src={linkedin} alt="" />
                       </a>
                     )}
                   </Box>
