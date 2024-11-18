@@ -23,6 +23,7 @@ export const getExcelDetails = createAsyncThunk(
     dispatch,
     listType,
     otherProductId,
+    filterValue,
   }) => {
     try {
       const response = await get(
@@ -34,7 +35,7 @@ export const getExcelDetails = createAsyncThunk(
           type || ''
         }&country=${country || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
-        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}`
+        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`
       );
       if (response) {
         return response;
@@ -68,6 +69,7 @@ export const getExcelDetailsV2 = createAsyncThunk(
     dispatch,
     listType,
     otherProductId,
+    filterValue,
   }) => {
     try {
       const response = await get(
@@ -79,7 +81,7 @@ export const getExcelDetailsV2 = createAsyncThunk(
           type || ''
         }&country=${country || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
-        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}`
+        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`
       );
       if (response) {
         return response;

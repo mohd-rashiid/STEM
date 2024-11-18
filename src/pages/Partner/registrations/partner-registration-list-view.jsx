@@ -44,6 +44,7 @@ export default function PartneredRegistrations() {
   const [search, setSearch] = useState('');
   const [otherProduct, setOtherProduct] = useState('');
   const [partner, setPartner] = useState('');
+  const [payment, setPayment] = useState('');
   const [dateValueDownload, setDateValueDownload] = useState({ from: '', to: '' });
 
   const handleDeleteRows = () => {};
@@ -71,10 +72,11 @@ export default function PartneredRegistrations() {
       otherProductId: otherProduct,
       partner,
       date: dateValueDownload,
+      filterValue: payment,
       dispatch,
     };
     dispatch(getExcelDetailsV2(credentials));
-  }, [dateValueDownload, dispatch, otherProduct, partner, search, sortTab]);
+  }, [dateValueDownload, dispatch, otherProduct, partner, search, sortTab, payment]);
 
   const headers = [
     { label: 'Date', key: 'date' },
@@ -109,6 +111,8 @@ export default function PartneredRegistrations() {
     setDateValueDownload,
     dateValueDownload,
     sortTab,
+    payment,
+    setPayment
   };
 
   return (

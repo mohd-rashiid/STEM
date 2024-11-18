@@ -44,7 +44,8 @@ export default function SubpartnerRegistrations({ filterData }) {
   const [searchText, setSearchText] = useState('');
   const [Category, setCategory] = useState('');
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
-  const [payment, setPayment] = useState('');
+  const { payment, setPayment } = filterData;
+  // const [payment, setPayment] = useState('');
 
   const { subpartnerRegistrations, partnerProfile, loading, subPartnerPaymentCount } = useSelector(
     (state) => ({
