@@ -112,7 +112,7 @@ export default function PartneredRegistrations() {
     dateValueDownload,
     sortTab,
     payment,
-    setPayment
+    setPayment,
   };
 
   return (
