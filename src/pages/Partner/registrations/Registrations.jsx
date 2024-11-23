@@ -93,8 +93,15 @@ export default function DirectRegistrations({ filterData }) {
   }, [allRegistrations]);
 
   useEffect(() => {
-    dispatch(getRegistrationPaymentCount({ dispatch }));
-  }, [dispatch]);
+    const credentials = {
+      search: searchText || '',
+      otherproductId: selectedOtherProduct.value,
+      dateFrom: dateRange.from,
+      dateTo: dateRange.to,
+      dispatch,
+    };
+    dispatch(getRegistrationPaymentCount(credentials));
+  }, [dateRange.from, dateRange.to, dispatch, searchText, selectedOtherProduct.value]);
 
   const notFound = !tableData?.length;
 

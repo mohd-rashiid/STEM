@@ -87,9 +87,13 @@ export const getRegistrationSingleview = createAsyncThunk(
 
 export const getRegistrationPaymentCount = createAsyncThunk(
   'registration/payment-count',
-  async ({ dispatch }) => {
+  async ({ otherproductId, search, dateFrom, dateTo, partner, dispatch }) => {
     try {
-      const response = await get(`registration/v2/admin/count/all`);
+      const response = await get(
+        `registration/v2/admin/count/all?search=${search || ''}&other_product=${otherproductId || ''}&dateFrom=${dateFrom || ''}&dateTo=${
+          dateTo || ''
+        }&partner=${partner || ''}`
+      );
       return response;
     } catch (error) {
       dispatch(
@@ -105,9 +109,13 @@ export const getRegistrationPaymentCount = createAsyncThunk(
 
 export const getSubPartnerRegistrationPaymentCount = createAsyncThunk(
   'registration/subPartner-payment-count',
-  async ({ dispatch }) => {
+  async ({ otherproductId, search, dateFrom, dateTo, dispatch }) => {
     try {
-      const response = await get(`registration/v2/sub-partner/count/all`);
+      const response = await get(
+        `registration/v2/sub-partner/count/all?search=${search || ''}&other_product=${otherproductId || ''}&dateFrom=${dateFrom || ''}&dateTo=${
+          dateTo || ''
+        }`
+      );
       return response;
     } catch (error) {
       dispatch(
