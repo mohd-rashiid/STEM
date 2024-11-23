@@ -139,8 +139,23 @@ export default function Registrations() {
   ]);
 
   useEffect(() => {
-    dispatch(getRegistrationPaymentCount({ dispatch }));
-  }, [dispatch]);
+    const credentials = {
+      search: searchText || '',
+      otherproductId: selectedOtherProduct.value,
+      dateFrom: dateRange.from,
+      dateTo: dateRange.to,
+      partner: selctedParner.value,
+      dispatch,
+    };
+    dispatch(getRegistrationPaymentCount(credentials));
+  }, [
+    dateRange.from,
+    dateRange.to,
+    dispatch,
+    searchText,
+    selectedOtherProduct.value,
+    selctedParner.value,
+  ]);
 
   const headers = [
     { label: 'Date', key: 'date' },

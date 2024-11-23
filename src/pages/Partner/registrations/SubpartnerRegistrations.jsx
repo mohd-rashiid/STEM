@@ -102,8 +102,15 @@ export default function SubpartnerRegistrations({ filterData }) {
   }, [subpartnerRegistrations]);
 
   useEffect(() => {
-    dispatch(getSubPartnerRegistrationPaymentCount({ dispatch }));
-  }, [dispatch]);
+    const credentials = {
+      search: searchText || '',
+      otherproductId: selectedOtherProduct.value,
+      dateFrom: dateRange.from,
+      dateTo: dateRange.to,
+      dispatch,
+    };
+    dispatch(getSubPartnerRegistrationPaymentCount(credentials));
+  }, [dateRange.from, dateRange.to, dispatch, searchText, selectedOtherProduct.value]);
 
   const notFound = !tableData?.length;
 
