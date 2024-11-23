@@ -148,7 +148,14 @@ export default function Registrations() {
       dispatch,
     };
     dispatch(getRegistrationPaymentCount(credentials));
-  }, [dateRange.from, dateRange.to, dispatch, searchText, selectedOtherProduct.value, selctedParner.value]);
+  }, [
+    dateRange.from,
+    dateRange.to,
+    dispatch,
+    searchText,
+    selectedOtherProduct.value,
+    selctedParner.value,
+  ]);
 
   const headers = [
     { label: 'Date', key: 'date' },
