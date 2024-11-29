@@ -252,7 +252,10 @@ export default function Registrations() {
         <Card>
           <Tabs
             value={payment}
-            onChange={(e, newValue) => setPayment(newValue)}
+            onChange={(e, newValue) => {
+              setPayment(newValue);
+              table.setPage(0);
+            }}
             sx={{
               pt: 2,
               px: 2.5,
