@@ -28,8 +28,9 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
     country_code,
     paid_at,
     is_payment_required,
+    amount,
+    offer_amount,
   } = row;
-  const { title, offer_price, price } = row.other_product;
 
   const { role } = useGetRoles();
 
@@ -40,21 +41,20 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
-  const priceDisplay =
-    price === 0 ? (
-      <Typography sx={{ color: 'green', fontWeight: 'bold' }}>Free</Typography>
-    ) : (
-      <Stack direction="row" alignItems="center" spacing={1}>
-        {offer_price > 0 && (
-          <Typography variant="caption" sx={{ textDecoration: 'line-through' }}>
-            ₹{price}
-          </Typography>
-        )}
-        <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
-          ₹{offer_price > 0 ? offer_price : price}
+  const priceDisplay = !is_payment_required ? (
+    <Typography sx={{ color: 'green', fontWeight: 'bold' }}>Free</Typography>
+  ) : (
+    <Stack direction="row" alignItems="center" spacing={1}>
+      {offer_amount > 0 && (
+        <Typography variant="caption" sx={{ textDecoration: 'line-through' }}>
+          ₹{offer_amount + amount}
         </Typography>
-      </Stack>
-    );
+      )}
+      <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
+        ₹{amount}
+      </Typography>
+    </Stack>
+  );
 
   const ispaid = is_paid ? 'Paid' : 'Unpaid';
 
@@ -79,7 +79,7 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
         </Stack>
       </TableCell>
 
-      <TableCell>{title}</TableCell>
+      <TableCell>{row?.other_product?.title}</TableCell>
 
       {(role === 'super_admin' || type === 'country_head') && (tab === 'subpartner' || !tab) && (
         <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
