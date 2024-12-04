@@ -246,7 +246,7 @@ export default function ShareLinkAllCourse() {
                     >
                       <Button
                         variant="contained"
-                        disabled={index === 1} 
+                        disabled={index === 1}
                         sx={{
                           backgroundColor: index === 1 ? '#FFB380' : '#FF5630', // Orange color for disabled
                           display: 'flex',
@@ -255,9 +255,9 @@ export default function ShareLinkAllCourse() {
                           gap: 1,
                           padding: '8px 16px',
                           '&.Mui-disabled': {
-                            backgroundColor: '#FFB380', 
-                            color: '#fff', 
-                            opacity: 1, 
+                            backgroundColor: '#FFB380',
+                            color: '#fff',
+                            opacity: 1,
                           },
                           '&:hover': {
                             backgroundColor: index === 1 ? '#FFB380' : '#FF5630', // Keep the disabled hover effect same
