@@ -193,8 +193,8 @@ export default function OtherProductForm({
       reset,
       state: {
         ...lowerCaseData,
-        phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-        country_code: selectedCode,
+        phone: data?.phone ? parsePhoneNumberFromString(data?.phone)?.nationalNumber : '',
+        country_code: data?.phone ? selectedCode : '',
         other_product: productId,
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
@@ -202,10 +202,10 @@ export default function OtherProductForm({
         district: selectedDistrict?.value || null,
         referral_id: refId || null,
       },
+      handlemModal,
     };
     // console.log('credentials', credentials);
     dispatch(registerOtherProduct(credentials));
-    handlemModal();
   };
 
   console.log('title =>');
@@ -466,12 +466,9 @@ export default function OtherProductForm({
               // eslint-disable-next-line no-nested-ternary
               fieldData?.default_field === 'EMAIL'
                 ? 'email'
-                : // eslint-disable-next-line no-nested-ternary
-                  fieldData?.default_field === 'PHONE'
-                  ? 'number'
-                  : fieldData.is_default_field
-                    ? fieldData.field_type
-                    : fieldData.custom_field?.type
+                : fieldData.is_default_field
+                  ? fieldData.field_type
+                  : fieldData.custom_field?.type
             }
             required={
               fieldData?.is_default_field
