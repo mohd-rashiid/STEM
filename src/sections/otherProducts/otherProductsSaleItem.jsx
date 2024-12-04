@@ -103,7 +103,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
               px: 1.5,
               height: 22,
               fontWeight: 600,
-              color: category === 'OTHER' ? '#37007B' : '#003B7B'
+              color: category === 'OTHER' ? '#37007B' : '#003B7B',
             }}
           >
             {category?.toLowerCase()}
@@ -123,9 +123,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
       </TableCell>
 
       <TableCell align="left">
-        <Typography variant="body2" >
-          {formattedDate}
-        </Typography>
+        <Typography variant="body2">{formattedDate}</Typography>
       </TableCell>
       {role === 'super_admin' && (
         <TableCell align="left">
@@ -163,8 +161,8 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
                 cursor: 'pointer',
                 borderRadius: '4px',
                 px: '12px',
-                height: 30, 
-                fontWeight: 700
+                height: 30,
+                fontWeight: 700,
               }}
             >
               Preview
@@ -194,7 +192,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
                 borderRadius: '4px',
                 px: '12px',
                 height: 30,
-                fontWeight: 700
+                fontWeight: 700,
               }}
             >
               {/* <ContentCopyIcon
@@ -202,7 +200,10 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
                   fontSize: '17px',
                 }}
               /> */}
-              <Iconify icon='fluent:copy-16-filled' sx={{width: '16px', height: '16px', mr: 0.5}} />
+              <Iconify
+                icon="fluent:copy-16-filled"
+                sx={{ width: '16px', height: '16px', mr: 0.5 }}
+              />
               Copy link
             </Label>
           </CopyToClipboard>
