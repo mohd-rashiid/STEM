@@ -1,20 +1,12 @@
-import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
-import { Link, useLocation } from 'react-router-dom';
-import CopyToClipboard from 'react-copy-to-clipboard';
+import { useLocation } from 'react-router-dom';
 
-import { Box, Grid, Stack, Button } from '@mui/material';
+import { Stack } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useResponsive } from 'src/hooks/use-responsive';
-
-import { frontEndUrl } from 'src/server/api/http';
-import { SeoIllustration } from 'src/assets/illustrations';
-
+import { SaleItemCards } from 'src/sections/saleItem/saleItemCards';
 import SaleItemListView from 'src/sections/saleItem/saleItemListView';
-import EarnCourse from 'src/sections/common/ShareLinkAllCourse/earn-course';
-import EarnReward from 'src/sections/common/ShareLinkAllCourse/earn-reward';
 import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 
 export default function ShareLinkAllCourse() {
@@ -23,19 +15,19 @@ export default function ShareLinkAllCourse() {
     courseList: state.Course.courses,
     partnerDetails: state.partner.profile,
   }));
-  const mdUp = useResponsive('up', 'md');
+  // const mdUp = useResponsive('up', 'md');
   const location = useLocation();
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   // const [sort, setSort] = useState('school');
 
-  const handleCopy = () => {
-    enqueueSnackbar('Link copied!', { variant: 'success' });
-  };
+  // const handleCopy = () => {
+  //   enqueueSnackbar('Link copied!', { variant: 'success' });
+  // };
   // const SPACING = 3;
   // console.log(location);
   return (
     <>
-      <Stack
+      {/* <Stack
         sx={{
           flexDirection: 'row',
           gap: '1rem',
@@ -89,9 +81,12 @@ export default function ShareLinkAllCourse() {
         <Box sx={{ width: mdUp ? '37%' : '100%' }}>
           <EarnCourse partnerCode={partnerDetails?.findPartner?.partner_code} />
         </Box>
+      </Stack> */}
+      <Stack mt={2}>
+        <SaleItemCards />
       </Stack>
 
-      <Stack lg={12} sx={{ marginTop: '1rem' }}>
+      <Stack lg={12} mt={5}>
         {location?.pathname === `${paths.dashboard.root}/app` ? (
           <AllCourseShare />
         ) : (
