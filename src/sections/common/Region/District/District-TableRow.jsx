@@ -2,12 +2,11 @@
 import PropTypes from 'prop-types';
 // import { Link } from 'react-router-dom';
 
-import {  Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
 // import { paths } from 'src/routes/routes/paths';
-
 
 // import { fDate } from 'src/utils/format-time';
 
@@ -19,7 +18,6 @@ export default function DistrictTableRow({ row, selected, type, tab }) {
   console.log('row state', row);
 
   const { state, name } = row;
-
 
   return (
     <TableRow hover selected={selected}>

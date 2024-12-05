@@ -5,19 +5,19 @@ import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import {
-//   Tab,
+  //   Tab,
   Card,
-//   Tabs,
+  //   Tabs,
   Table,
   Stack,
   Paper,
-//   alpha,
-//   Button,
+  //   alpha,
+  //   Button,
   TableRow,
   TableBody,
   TableCell,
   Typography,
-//   IconButton,
+  //   IconButton,
   TableContainer,
   CircularProgress,
 } from '@mui/material';
@@ -48,22 +48,21 @@ const TABLE_HEAD = [
 
 export default function StatePage() {
   const dispatch = useDispatch();
-//   const theme = useTheme();
+  //   const theme = useTheme();
 
   const { loading, stateList } = useSelector((state) => ({
     loading: state.state.loading,
     stateList: state.state.states,
   }));
 
-  
   const [Type, setType] = useState({
     tab: 0,
     label: 'courses',
   });
 
-//   const [openCountryId, setOpenCountryId] = useState({});
-//   const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
-//   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
+  //   const [openCountryId, setOpenCountryId] = useState({});
+  //   const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
+  //   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
@@ -86,9 +85,9 @@ export default function StatePage() {
     dispatch(getAllState(credentials));
   }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
-//   const handleCloseDeleteDialog = () => {
-//     setOpenDeleteConfirmDialog(false);
-//   };
+  //   const handleCloseDeleteDialog = () => {
+  //     setOpenDeleteConfirmDialog(false);
+  //   };
 
   const handleRequestSort = (event, property) => {
     const isAsc = sortBy === property && sortDirection === 'asc';
@@ -121,26 +120,26 @@ export default function StatePage() {
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
-//   const handleDeleteClick = (item) => {
-//     setOpenCountryId(item);
-//     setOpenDeleteConfirmDialog(true);
-//   };
+  //   const handleDeleteClick = (item) => {
+  //     setOpenCountryId(item);
+  //     setOpenDeleteConfirmDialog(true);
+  //   };
 
-//   const handleDeleteConfirmClick = () => {
-//     const credentials = {
-//       dispatch,
-//       countryId: openCountryId?._id,
-//       handleCloseDeleteDialog,
-//     };
-//     dispatch(deleteCountry(credentials));
-//   };
+  //   const handleDeleteConfirmClick = () => {
+  //     const credentials = {
+  //       dispatch,
+  //       countryId: openCountryId?._id,
+  //       handleCloseDeleteDialog,
+  //     };
+  //     dispatch(deleteCountry(credentials));
+  //   };
 
-//   const handleEditClick = (item) => {
-//     if (item) {
-//       setOpenCountryId(item);
-//     }
-//     setOpenCreateCountryDialog(true);
-//   };
+  //   const handleEditClick = (item) => {
+  //     if (item) {
+  //       setOpenCountryId(item);
+  //     }
+  //     setOpenCreateCountryDialog(true);
+  //   };
   return (
     <>
       <MetaHelmet title="Region" />
@@ -241,7 +240,7 @@ export default function StatePage() {
                     <StateTableRow
                       key={row._id}
                       row={row}
-                    //   selected={selectedCountryIds.includes(row._id)}
+                      //   selected={selectedCountryIds.includes(row._id)}
                       onSelectRow={() =>
                         setSelectedCountryIds((prev) =>
                           prev.includes(row._id)
@@ -249,8 +248,8 @@ export default function StatePage() {
                             : [...prev, row._id]
                         )
                       }
-                    //   onEditClick={() => handleEditClick(row)}
-                    //   onDeleteClick={() => handleDeleteClick(row)}
+                      //   onEditClick={() => handleEditClick(row)}
+                      //   onDeleteClick={() => handleDeleteClick(row)}
                     />
                   ))}
                 </TableBody>

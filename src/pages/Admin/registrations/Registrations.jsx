@@ -58,8 +58,7 @@ export default function Registrations() {
   const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
   const [payment, setPayment] = useState('');
 
-  console.log('payment',payment);
-  
+  console.log('payment', payment);
 
   const { allRegistrations, loading, downloadData, paymentCount } = useSelector((state) => ({
     loading: state.registrations.loading,

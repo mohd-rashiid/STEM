@@ -2,10 +2,10 @@ import { createSlice } from '@reduxjs/toolkit';
 
 // import { covertToJSON } from '../../utils/stateToJson';
 import {
-//   createCountry,
-//   getAllCountry,
-//   deleteCountry,
-//   getCountryDetails,
+  //   createCountry,
+  //   getAllCountry,
+  //   deleteCountry,
+  //   getCountryDetails,
   getAllState,
 } from '../api/state';
 
@@ -19,7 +19,7 @@ export const stateSlice = createSlice({
     staffDropList: [],
     StateDetails: {},
   },
-  reducers: { 
+  reducers: {
     clearStaffError: (state) => {
       state.error = true;
     },

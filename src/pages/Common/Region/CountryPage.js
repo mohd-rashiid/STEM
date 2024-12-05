@@ -145,8 +145,6 @@ export default function CountryPage() {
     setOpenCreateCountryDialog(true);
   };
 
-
-
   // const handleTabChange = (event, newValue) => {
   //   setSelectedTabType(newValue); // Directly set the tab's value (e.g., "country", "state")
   //   setPage(0); // Reset the page when the tab changes
@@ -172,10 +170,7 @@ export default function CountryPage() {
         title="Region"
       />
 
-   
       <Card>
-       
-
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
           <CountryToolbar
             numSelected={selectedCountryIds.length}
@@ -228,14 +223,14 @@ export default function CountryPage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-                  <TableHeadCustom
-                     order={sortDirection}
-                     orderBy={sortBy}
-                     headLabel={TABLE_HEAD}
-                     rowCount={total}
-                     onRequestSort={handleRequestSort}
-                     numSelected={selectedCountryIds.length}
-                     onSelectAllClick={handleSelectAllClick}
+                <TableHeadCustom
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedCountryIds.length}
+                  onSelectAllClick={handleSelectAllClick}
                 />
                 <TableBody>
                   {countryList?.countries?.map((row) => (

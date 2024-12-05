@@ -5,19 +5,19 @@ import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import {
-//   Tab,
+  //   Tab,
   Card,
-//   Tabs,
+  //   Tabs,
   Table,
   Stack,
   Paper,
-//   alpha,
-//   Button,
+  //   alpha,
+  //   Button,
   TableRow,
   TableBody,
   TableCell,
   Typography,
-//   IconButton,
+  //   IconButton,
   TableContainer,
   CircularProgress,
 } from '@mui/material';
@@ -54,27 +54,27 @@ const TABLE_HEAD = [
 
 export default function TalukPage() {
   const dispatch = useDispatch();
-//   const theme = useTheme();
+  //   const theme = useTheme();
 
   const { loading, talukList } = useSelector((state) => ({
     loading: state.country.loading,
     talukList: state.taluk.taluk,
   }));
 
-  console.log('talukList',talukList);
-  
+  console.log('talukList', talukList);
+
   const [Type, setType] = useState({
     tab: 0,
     label: 'courses',
   });
 
-//   const [openCountryId, setOpenCountryId] = useState({});
-//   const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
-//   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
+  //   const [openCountryId, setOpenCountryId] = useState({});
+  //   const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
+  //   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
-//   const [selectedTabType, setSelectedTabType] = useState('country');
+  //   const [selectedTabType, setSelectedTabType] = useState('country');
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -94,9 +94,9 @@ export default function TalukPage() {
     dispatch(getAllTaluk(credentials));
   }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
-//   const handleCloseDeleteDialog = () => {
-//     setOpenDeleteConfirmDialog(false);
-//   };
+  //   const handleCloseDeleteDialog = () => {
+  //     setOpenDeleteConfirmDialog(false);
+  //   };
 
   const handleRequestSort = (event, property) => {
     const isAsc = sortBy === property && sortDirection === 'asc';
@@ -129,33 +129,31 @@ export default function TalukPage() {
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
-//   const handleDeleteClick = (item) => {
-//     setOpenCountryId(item);
-//     setOpenDeleteConfirmDialog(true);
-//   };
+  //   const handleDeleteClick = (item) => {
+  //     setOpenCountryId(item);
+  //     setOpenDeleteConfirmDialog(true);
+  //   };
 
-//   const handleDeleteConfirmClick = () => {
-//     const credentials = {
-//       dispatch,
-//       countryId: openCountryId?._id,
-//       handleCloseDeleteDialog,
-//     };
-//     dispatch(deleteCountry(credentials));
-//   };
+  //   const handleDeleteConfirmClick = () => {
+  //     const credentials = {
+  //       dispatch,
+  //       countryId: openCountryId?._id,
+  //       handleCloseDeleteDialog,
+  //     };
+  //     dispatch(deleteCountry(credentials));
+  //   };
 
-//   const handleEditClick = (item) => {
-//     if (item) {
-//       setOpenCountryId(item);
-//     }
-//     setOpenCreateCountryDialog(true);
-//   };
+  //   const handleEditClick = (item) => {
+  //     if (item) {
+  //       setOpenCountryId(item);
+  //     }
+  //     setOpenCreateCountryDialog(true);
+  //   };
 
-
-
-//   const handleTabChange = (event, newValue) => {
-//     setSelectedTabType(newValue); // Directly set the tab's value (e.g., "country", "state")
-//     setPage(0); // Reset the page when the tab changes
-//   };
+  //   const handleTabChange = (event, newValue) => {
+  //     setSelectedTabType(newValue); // Directly set the tab's value (e.g., "country", "state")
+  //     setPage(0); // Reset the page when the tab changes
+  //   };
 
   return (
     <>
@@ -177,10 +175,7 @@ export default function TalukPage() {
         title="Region"
       /> */}
 
-      
       <Card>
-       
-
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
           <TalukTableToolbar
             numSelected={selectedCountryIds.length}
@@ -233,14 +228,14 @@ export default function TalukPage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-                  <TableHeadCustom
-                     order={sortDirection}
-                     orderBy={sortBy}
-                     headLabel={TABLE_HEAD}
-                     rowCount={total}
-                     onRequestSort={handleRequestSort}
-                     numSelected={selectedCountryIds.length}
-                     onSelectAllClick={handleSelectAllClick}
+                <TableHeadCustom
+                  order={sortDirection}
+                  orderBy={sortBy}
+                  headLabel={TABLE_HEAD}
+                  rowCount={total}
+                  onRequestSort={handleRequestSort}
+                  numSelected={selectedCountryIds.length}
+                  onSelectAllClick={handleSelectAllClick}
                 />
                 <TableBody>
                   {talukList?.taluks?.map((row) => (
@@ -255,8 +250,8 @@ export default function TalukPage() {
                             : [...prev, row._id]
                         )
                       }
-                    //   onEditClick={() => handleEditClick(row)}
-                    //   onDeleteClick={() => handleDeleteClick(row)}
+                      //   onEditClick={() => handleEditClick(row)}
+                      //   onDeleteClick={() => handleDeleteClick(row)}
                     />
                   ))}
                 </TableBody>

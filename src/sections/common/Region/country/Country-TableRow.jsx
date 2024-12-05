@@ -29,13 +29,13 @@ export default function CountryTableRow({ row, selected, type, tab }) {
     name,
   } = row;
 
-// 
-//   const formattedCountryCode = country_code?.startsWith('+')
-//     ? country_code?.slice(1)
-//     : `${country_code}`;
+  //
+  //   const formattedCountryCode = country_code?.startsWith('+')
+  //     ? country_code?.slice(1)
+  //     : `${country_code}`;
   //   const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
 
-//   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
+  //   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
   return (
     <TableRow hover selected={selected}>
@@ -51,7 +51,8 @@ export default function CountryTableRow({ row, selected, type, tab }) {
 
       <TableCell align="left">
         {flag_image && flag_image.url && (
-          <CardMedia component='img'
+          <CardMedia
+            component="img"
             src={flag_image.url}
             alt={`Flag of ${name}`}
             style={{ height: '50px', width: '50px' }}
@@ -64,7 +65,6 @@ export default function CountryTableRow({ row, selected, type, tab }) {
 
       <TableCell align="left">{country_code}</TableCell>
       <TableCell align="left">{currency_symbol}</TableCell>
-
     </TableRow>
   );
 }

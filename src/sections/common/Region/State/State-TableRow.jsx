@@ -1,9 +1,8 @@
 import PropTypes from 'prop-types';
 
-import {  Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-
 
 // ----------------------------------------------------------------------
 
@@ -11,7 +10,6 @@ export default function StateTableRow({ row, selected, type, tab }) {
   console.log('row state', row);
 
   const { country, name } = row;
-
 
   return (
     <TableRow hover selected={selected}>

@@ -4,15 +4,12 @@ import { Typography } from '@mui/material';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
-
 // ----------------------------------------------------------------------
 
 export default function TalukTableRow({ row, selected, type, tab }) {
-
   const { district, name } = row;
 
-  const {state, country} = district
-
+  const { state, country } = district;
 
   return (
     <TableRow hover selected={selected}>

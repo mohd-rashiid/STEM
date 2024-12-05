@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import {  get } from './http';
+import { get } from './http';
 import { activeSnack } from '../store/common';
 
 // export const createCountry = createAsyncThunk(
@@ -30,7 +30,7 @@ export const getAllTaluk = createAsyncThunk(
       const response = await get(
         `taluk/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
       );
-      console.log("response states",response );
+      console.log('response states', response);
       if (response) {
         return response;
       }

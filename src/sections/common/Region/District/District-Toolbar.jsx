@@ -1,21 +1,11 @@
 import PropTypes from 'prop-types';
 
-import {  Grid, TextField } from '@mui/material';
+import { Grid, TextField } from '@mui/material';
 
-;
-
-
-
-export default function DistrictTableToolbar({
-  searchValue,
-  onSearch,
- 
-}) {
-  
+export default function DistrictTableToolbar({ searchValue, onSearch }) {
   const handleSearch = (value) => {
     onSearch(value);
   };
-
 
   return (
     <Grid container item spacing={2} p={2.5}>
@@ -32,7 +22,6 @@ export default function DistrictTableToolbar({
           onChange={(e) => handleSearch(e.target.value)}
         />
       </Grid>
-     
     </Grid>
   );
 }
@@ -40,5 +29,4 @@ export default function DistrictTableToolbar({
 DistrictTableToolbar.propTypes = {
   searchValue: PropTypes.string,
   onSearch: PropTypes.func,
-
 };

@@ -4,7 +4,7 @@ import appReducer from './app';
 import examReducer from './exam';
 import authReducer from './auth';
 import saleReducer from './sale';
-import talukReducer from './taluk'
+import talukReducer from './taluk';
 import ClassReducer from './class';
 import StateReducer from './state';
 import commonReducer from './common';
@@ -18,7 +18,7 @@ import earningReducer from './earning';
 import addressReducer from './address';
 import contentReducer from './content';
 import lmsExamReducer from './lmsExam';
-import districtReducer from './district'
+import districtReducer from './district';
 import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
@@ -40,7 +40,6 @@ import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
 import certificateTemplateReducer from './certificateTemplate';
 
-
 export default configureStore({
   reducer: {
     common: commonReducer,
@@ -51,7 +50,7 @@ export default configureStore({
     country: CountryReducer,
     state: StateReducer,
     district: districtReducer,
-    taluk : talukReducer,
+    taluk: talukReducer,
     partner: partnerReducer,
     saleItem: saleItemReducer,
     Course: CourseReducer,

@@ -4,16 +4,7 @@ import { useTheme } from '@emotion/react';
 // import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
-import {
-  Tab,
-  Box,
-  Card,
-  Tabs,
-  Stack,
-  alpha,
-  Button,
-  Typography,
-} from '@mui/material';
+import { Tab, Box, Card, Tabs, Stack, alpha, Button, Typography } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -26,7 +17,7 @@ import CountryPage from './CountryPage';
 import DistrictPage from './DistrictPage';
 
 export default function Region() {
-//   const dispatch = useDispatch();
+  //   const dispatch = useDispatch();
   const theme = useTheme();
 
   const [selectedTabType, setSelectedTabType] = useState('country');
@@ -94,7 +85,7 @@ export default function Region() {
           {getHeadingText()}
         </Typography>
         <Button
-          // onClick={() => setOpenCreateDialog(true)} 
+          // onClick={() => setOpenCreateDialog(true)}
           variant="contained"
           startIcon={<Iconify icon="eva:plus-fill" />}
           type="button"
