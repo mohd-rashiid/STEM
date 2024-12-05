@@ -42,8 +42,10 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
     },
     {
       title: 'Share and earn with study kits',
+      // description:
+      //   'Refer STEM study kits designed for hands-on learning in Robotics, IoT, and Electronics. Earn rewards for every successful purchase while supporting learners with tools to innovate.',
       description:
-        'Refer STEM study kits designed for hands-on learning in Robotics, IoT, and Electronics. Earn rewards for every successful purchase while supporting learners with tools to innovate.',
+        'Explore STEM study kits for hands-on learning in Robotics, IoT, and Electronics. Earn rewards with every purchase while empowering learners to innovate.',
       buttonLabel: 'Share & Earn',
       image: StudyKit,
       type: 'kit',
@@ -285,6 +287,7 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                   <Button
                     variant="outlined"
                     onClick={() => handleScroll(card?.type)}
+                    disabled={card?.type === 'kit'}
                     sx={{
                       backgroundColor: 'white',
                       color: 'black',
