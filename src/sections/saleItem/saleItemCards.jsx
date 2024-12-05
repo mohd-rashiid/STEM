@@ -95,6 +95,7 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
               flexDirection: { xs: 'column', md: 'row' },
               p: 2,
               height: '100%',
+              gap: 2.5,
               boxShadow: '0px 1px 4px 0px #919EAB5C',
             }}
           >
@@ -103,7 +104,6 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                mr: { md: 2 },
                 mb: { xs: 2, md: 0 },
               }}
             >
@@ -134,7 +134,7 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                 variant="caption"
                 color="#637381"
                 fontSize={13}
-                sx={{ mb: 1, height: 80, width: 600 }}
+                sx={{ mb: 1, height: 80, width: { sm: '100%', md: 600 } }}
               >
                 {card.description}
               </Typography>
@@ -206,6 +206,7 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
               flexDirection: { xs: 'column', md: 'row' },
               p: 2,
               height: '100%',
+              gap: 2.5,
               boxShadow: '0px 1px 4px 0px #919EAB5C',
             }}
           >
@@ -218,7 +219,6 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
             <Box
               sx={{
                 flex: 1,
-                ml: { md: 2 },
                 mt: { xs: 2, md: 0 },
                 display: 'flex',
                 flexDirection: 'column',
