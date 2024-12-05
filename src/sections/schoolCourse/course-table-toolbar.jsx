@@ -21,7 +21,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function CourseTableToolbar({
   filters,
   onFilters,
-  //
   isSearchAvailable,
   // dateFilter,
   // saleStatus,

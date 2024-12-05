@@ -9,8 +9,17 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import { Tab, Card, Tabs, alpha } from '@mui/material';
 import TableContainer from '@mui/material/TableContainer';
+import {
+  Tab,
+  Card,
+  Tabs,
+  alpha,
+  Paper,
+  TableRow,
+  TableCell,
+  CircularProgress,
+} from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -37,13 +46,14 @@ import {
 } from 'src/components/table';
 
 import SaleItemTableRow from 'src/sections/saleItem/saleItem-table-row';
-import OtherProductsTableRow from 'src/sections/otherProducts/otherProducts';
 import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
 import OtherProductTableToolbar from 'src/sections/otherProducts/OtherProduct-toolbar';
 
+import OtherProductsTableRowSaleItem from '../otherProducts/otherProductsSaleItem';
+
 // ----------------------------------------------------------------------
 
-export default function SaleItemListView({ minimal, partnerCode }) {
+export default function SaleItemListView({ minimal, partnerCode, activeTab, setActiveTab }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -56,10 +66,11 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
-  const { loading, courses, otherProducts } = useSelector((state) => ({
+  const { loading, courses, otherProducts, otherProductLoading } = useSelector((state) => ({
     loading: state.Course.loading,
     courses: state.Course.course,
     otherProducts: state.otherProducts.allOtherProducts,
+    otherProductLoading: state.otherProducts.loading,
   }));
 
   const [searchText, setSearchText] = useState();
@@ -67,7 +78,6 @@ export default function SaleItemListView({ minimal, partnerCode }) {
     from: '',
     to: '',
   });
-  const [activeTab, setActiveTab] = useState('courses');
 
   const [tableData, setTableData] = useState([]);
 
@@ -113,7 +123,6 @@ export default function SaleItemListView({ minimal, partnerCode }) {
 
   const OTHER_PRODUCTS_TABLE_HEAD = [
     { id: 'title', label: 'Title' },
-    { id: 'category', label: 'Category' },
     { id: 'price', label: 'Price' },
     { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },
@@ -121,12 +130,17 @@ export default function SaleItemListView({ minimal, partnerCode }) {
     { id: 'action', label: 'Action' },
   ];
 
+  if (activeTab !== 'partnership') {
+    OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
+  }
+
   useEffect(() => {
     const otherProductCredentials = {
       page: otherProductsTable.page + 1,
       search: otherProductsSearchText || '',
       limit: storedRowsPerPage || otherProductsTable.rowsPerPage,
-      category: otherProductsCategory.toLocaleUpperCase(),
+      category:
+        activeTab === 'partnership' ? 'PARTNER' : otherProductsCategory?.toLocaleUpperCase(),
       filterValue: '',
       dispatch,
     };
@@ -139,6 +153,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
     otherProductsTable.page,
     otherProductsTable.rowsPerPage,
     otherProductsCategory,
+    activeTab,
   ]);
 
   useEffect(() => {
@@ -190,6 +205,7 @@ export default function SaleItemListView({ minimal, partnerCode }) {
   const TABS = [
     { value: 'courses', label: 'Courses' },
     { value: 'otherproduct', label: 'Other Products' },
+    { value: 'partnership', label: 'Partnership' },
   ];
   return (
     <Card>
@@ -321,19 +337,87 @@ export default function SaleItemListView({ minimal, partnerCode }) {
                   numSelected={table.selected.length}
                   onSort={table.onSort}
                 />
-                <TableBody>
-                  {otherProductsTableData.map((row) => (
-                    <OtherProductsTableRow
-                      key={row._id}
-                      row={row}
-                      selected={table.selected.includes(row._id)}
-                      onSelectRow={() => table.onSelectRow(row._id)}
-                      onViewRow={() => handleViewRow(row._id)}
-                      onEditRow={() => handleEditRow(row._id)}
-                    />
-                  ))}
-                </TableBody>
-                <TableNoData notFound={notFound} />
+                {otherProductLoading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {otherProductsTableData?.map((row) => (
+                      <OtherProductsTableRowSaleItem
+                        key={row._id}
+                        row={row}
+                        selected={table.selected.includes(row._id)}
+                      />
+                    ))}
+                  </TableBody>
+                )}
+                {!tableData?.length && <TableNoData notFound={notFound} />}
+              </Table>
+            </Scrollbar>
+          </TableContainer>
+
+          <TablePaginationCustom
+            count={otherProductsTotalPage || 0}
+            page={otherProductsTable.page}
+            rowsPerPage={otherProductsTable.rowsPerPage}
+            onPageChange={otherProductsTable.onChangePage}
+            onRowsPerPageChange={otherProductsTable.onChangeRowsPerPage}
+            dense={otherProductsTable.dense}
+            onChangeDense={otherProductsTable.onChangeDense}
+            identifier={identifier}
+          />
+        </>
+      )}
+      {activeTab === 'partnership' && (
+        <>
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <Scrollbar>
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={OTHER_PRODUCTS_TABLE_HEAD}
+                  numSelected={table.selected.length}
+                  onSort={table.onSort}
+                />
+                {otherProductLoading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {otherProductsTableData?.map((row) => (
+                      <OtherProductsTableRowSaleItem
+                        key={row._id}
+                        row={row}
+                        selected={table.selected.includes(row._id)}
+                        activeTab={activeTab}
+                      />
+                    ))}
+                  </TableBody>
+                )}
+                {!tableData?.length && <TableNoData notFound={notFound} />}
               </Table>
             </Scrollbar>
           </TableContainer>
@@ -380,4 +464,6 @@ export default function SaleItemListView({ minimal, partnerCode }) {
 SaleItemListView.propTypes = {
   minimal: PropTypes.any,
   partnerCode: PropTypes.any,
+  activeTab: PropTypes.any,
+  setActiveTab: PropTypes.any,
 };
