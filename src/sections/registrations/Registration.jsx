@@ -30,6 +30,7 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
     is_payment_required,
     amount,
     offer_amount,
+    title,
   } = row;
 
   const { role } = useGetRoles();
@@ -79,7 +80,7 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
         </Stack>
       </TableCell>
 
-      <TableCell>{row?.other_product?.title}</TableCell>
+      <TableCell>{title || row?.other_product?.title}</TableCell>
 
       {(role === 'super_admin' || type === 'country_head') && (tab === 'subpartner' || !tab) && (
         <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
