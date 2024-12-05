@@ -100,7 +100,7 @@ const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const SchoolPage = lazy(() => import('src/pages/Admin/school/School-list-view'));
 const PartnersList = lazy(() => import('src/pages/Partner/partner-list/partner-list-view'));
-const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
+const RegionPage = lazy(() => import('src/pages/Common/Region/index'));
 const LabModelPage = lazy(() => import('src/pages/Admin/labModel/LabModelPage'));
 const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
 const SchoolUserPage = lazy(() => import('src/pages/Admin/SchoolUser/SchoolUserPage'));
@@ -567,8 +567,8 @@ const adminRoutes = [
   //   element: <StudentCertificate2 />,
   // },
   {
-    path: 'country',
-    element: <CountryPage />,
+    path: 'region',
+    element: <RegionPage />,
   },
   {
     path: 'other-products',
