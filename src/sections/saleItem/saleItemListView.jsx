@@ -169,6 +169,8 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
+  const notFoundOther =
+    (!otherProductsTableData?.length && canReset) || !otherProductsTableData?.length;
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -340,7 +342,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                 {otherProductLoading ? (
                   <TableBody>
                     <TableRow>
-                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                      <TableCell align="center" colSpan={12} sx={{ py: 40 }}>
                         <Paper
                           sx={{
                             textAlign: 'center',
@@ -362,7 +364,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                     ))}
                   </TableBody>
                 )}
-                {!tableData?.length && <TableNoData notFound={notFound} />}
+                {!otherProductsTableData?.length && <TableNoData notFound={notFoundOther} />}
               </Table>
             </Scrollbar>
           </TableContainer>
@@ -381,6 +383,13 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       )}
       {activeTab === 'partnership' && (
         <>
+          <OtherProductTableToolbar
+            searchValue={otherProductsSearchText}
+            onSearch={setOtherProductsSearchText}
+            filters={otherProductsCategory}
+            onCategory={setOtherProductsCategory}
+            activeTab={activeTab}
+          />
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <Scrollbar>
               <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
@@ -394,7 +403,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                 {otherProductLoading ? (
                   <TableBody>
                     <TableRow>
-                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                      <TableCell align="center" colSpan={12} sx={{ py: 40 }}>
                         <Paper
                           sx={{
                             textAlign: 'center',
@@ -417,7 +426,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                     ))}
                   </TableBody>
                 )}
-                {!tableData?.length && <TableNoData notFound={notFound} />}
+                {!otherProductsTableData?.length && <TableNoData notFound={notFoundOther} />}
               </Table>
             </Scrollbar>
           </TableContainer>
