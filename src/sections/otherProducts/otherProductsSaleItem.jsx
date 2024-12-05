@@ -87,9 +87,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
   return (
     <TableRow hover selected={selected}>
       <TableCell>
-        <Typography variant="body2" sx={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
-          {title}
-        </Typography>
+        <Typography variant="body2">{title}</Typography>
       </TableCell>
 
       {activeTab !== 'partnership' && (
@@ -156,7 +154,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
               variant="soft"
               sx={{
                 backgroundColor: '#EAF4FF',
-                color: 'blue',
+                color: '#005DC7',
                 textTransform: 'none',
                 cursor: 'pointer',
                 borderRadius: '4px',
@@ -186,7 +184,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
               variant="soft"
               sx={{
                 backgroundColor: '#EAF4FF',
-                color: 'blue',
+                color: '#005DC7',
                 textTransform: 'none',
                 cursor: 'pointer',
                 borderRadius: '4px',

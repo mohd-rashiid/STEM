@@ -4,11 +4,12 @@ import { useSnackbar } from 'notistack';
 import { useSelector } from 'react-redux';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
+// import LinkIcon from 'src/assets/other/link.png';
+import LinkIcon from '@mui/icons-material/Link';
 import { Box, Grid, Card, Button, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import LinkIcon from 'src/assets/other/link.png';
 import { frontEndUrl } from 'src/server/api/http';
 import StudyKit from 'src/assets/other/StudyKit.svg';
 import EearningImg from 'src/assets/other/EarningImg.svg';
@@ -152,28 +153,25 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                 >
                   <Button
                     variant="contained"
+                    startIcon={<LinkIcon sx={{ fontSize: 16 }} />}
                     sx={{
                       backgroundColor: '#FF5630',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 1,
                       padding: '8px 16px',
                       '&:hover': {
                         backgroundColor: '#FF5630',
                       },
                     }}
                   >
-                    <CardMedia
+                    {/* <CardMedia
                       component="img"
                       src={LinkIcon}
                       alt="icon"
                       sx={{
-                        width: 24,
-                        height: 24,
+                        width: 10,
+                        height: 10,
                         borderRadius: '50%',
                       }}
-                    />
+                    /> */}
                     {card?.buttonLabel}
                   </Button>
                 </CopyToClipboard>
@@ -252,12 +250,9 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                     <Button
                       variant="contained"
                       disabled={index === 1}
+                      startIcon={<LinkIcon sx={{ fontSize: 16 }} />}
                       sx={{
                         backgroundColor: index === 1 ? '#FFB380' : '#FF5630', // Orange color for disabled
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 1,
                         padding: '8px 16px',
                         '&.Mui-disabled': {
                           backgroundColor: '#FFB380',
@@ -269,16 +264,6 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                         },
                       }}
                     >
-                      <CardMedia
-                        component="img"
-                        src={LinkIcon}
-                        alt="icon"
-                        sx={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: '50%',
-                        }}
-                      />
                       {card.buttonLabel}
                     </Button>
                   </CopyToClipboard>
