@@ -38,7 +38,7 @@ export const registerSchoolV2 = createAsyncThunk(
         if (router) {
           router.push(paths.public.school_login);
         }
-        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'School Registered Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: response?.message }));
