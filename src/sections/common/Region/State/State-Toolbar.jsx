@@ -1,10 +1,57 @@
 import PropTypes from 'prop-types';
+import { useState,useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField, Autocomplete } from '@mui/material';
 
-export default function StateTableToolbar({ searchValue, onSearch }) {
+import { getAllCountry } from 'src/server/api/country';
+
+
+
+export default function StateTableToolbar({ searchValue, setSelectedcountry, onSearch }) {
+  const dispatch = useDispatch();
+
+  const {
+    // loading,
+    countryList,
+  } = useSelector((state) => ({
+    loading: state.partner.loading,
+    countryList: state.country.country,
+  }));
+
+  const [countrySearchText, setCountrySearchText] = useState('');
+
+
+  
   const handleSearch = (value) => {
     onSearch(value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page:  1,
+      search: countrySearchText,
+      dispatch,
+      limit:10,
+    };
+    dispatch(getAllCountry(credentials));
+  }, [dispatch, countrySearchText]);
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleCountryAutocompleteChange = (e, newValue) => {
+    console.log('newValue',newValue);
+    
+    setSelectedcountry(newValue || '');
+  };
+  const handleCountryTextFieldChange = (event) => {
+    setCountrySearchText(event.target.value);
   };
 
   return (
@@ -22,11 +69,39 @@ export default function StateTableToolbar({ searchValue, onSearch }) {
           onChange={(e) => handleSearch(e.target.value)}
         />
       </Grid>
+      <Grid item md={3} sm={6}>
+        <Autocomplete
+          id="partnerType-select-demo"
+          options={optionCountry}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleCountryAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Country"
+              onChange={handleCountryTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
     </Grid>
   );
 }
 
 StateTableToolbar.propTypes = {
-  searchValue: PropTypes.string,
-  onSearch: PropTypes.func,
+  searchValue: PropTypes.any,
+  onSearch: PropTypes.any,
+  setSelectedcountry: PropTypes.any,
 };

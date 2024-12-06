@@ -2,9 +2,9 @@
 import PropTypes from 'prop-types';
 // import { Link } from 'react-router-dom';
 
-import { CardMedia } from '@mui/material';
-import TableRow from '@mui/material/TableRow';
-import TableCell from '@mui/material/TableCell';
+import { Stack, TableRow, TableCell, CardMedia, IconButton } from '@mui/material';
+
+import Iconify from 'src/components/iconify';
 
 // import { paths } from 'src/routes/routes/paths';
 
@@ -65,6 +65,24 @@ export default function CountryTableRow({ row, selected, type, tab }) {
 
       <TableCell align="left">{country_code}</TableCell>
       <TableCell align="left">{currency_symbol}</TableCell>
+      <TableCell >
+        <Stack direction="row" >
+          <IconButton
+            size="large"
+            color="inherit"
+            // onClick={() => handleEditClick(item)}
+          >
+            <Iconify icon="eva:edit-fill" />
+          </IconButton>
+          <IconButton
+            size="large"
+            color="error"
+            // onClick={() => handleDeleteClick(item)}
+          >
+            <Iconify icon="eva:trash-2-outline" />
+          </IconButton>
+        </Stack>
+      </TableCell>
     </TableRow>
   );
 }

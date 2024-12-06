@@ -31,9 +31,9 @@ import { TableHeadCustom, TablePaginationCustom } from 'src/components/table';
 
 // import ListHead from 'src/sections/common/ListHead';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
 import CountryToolbar from 'src/sections/common/Region/country/Country-Toolbar';
 import CountryTableRow from 'src/sections/common/Region/country/Country-TableRow';
+import CreateCountryDialog from 'src/sections/common/Region/country/CountryCreate';
 
 // ----------------------------------------------------------------------
 
@@ -67,8 +67,8 @@ export default function CountryPage() {
   const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
-  const [sortDirection, setSortDirection] = useState('asc');
-  const [sortBy, setSortBy] = useState('');
+  // const [sortDirection, setSortDirection] = useState('asc');
+  // const [sortBy, setSortBy] = useState('');
   // const [selectedTabType, setSelectedTabType] = useState('country');
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
@@ -93,11 +93,11 @@ export default function CountryPage() {
     setOpenDeleteConfirmDialog(false);
   };
 
-  const handleRequestSort = (event, property) => {
-    const isAsc = sortBy === property && sortDirection === 'asc';
-    setSortDirection(isAsc ? 'desc' : 'asc');
-    setSortBy(property);
-  };
+  // const handleRequestSort = (event, property) => {
+  //   const isAsc = sortBy === property && sortDirection === 'asc';
+  //   setSortDirection(isAsc ? 'desc' : 'asc');
+  //   setSortBy(property);
+  // };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
@@ -178,7 +178,7 @@ export default function CountryPage() {
             onFilterName={handleFilterByName}
             setType={setType}
             type={Type}
-            heading={{ title: 'Country list', subTitle: `Total ${countryList?.total} Country` }}
+            // heading={{ title: 'Country list', subTitle: `Total ${countryList?.total} Country` }}
           />
         </Stack>
 
@@ -224,11 +224,11 @@ export default function CountryPage() {
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
                 <TableHeadCustom
-                  order={sortDirection}
-                  orderBy={sortBy}
+                  // order={sortDirection}
+                  // orderBy={sortBy}
                   headLabel={TABLE_HEAD}
-                  rowCount={total}
-                  onRequestSort={handleRequestSort}
+                  // rowCount={total}
+                  // onRequestSort={handleRequestSort}
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 />

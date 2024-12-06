@@ -42,8 +42,8 @@ import DistrictTableToolbar from 'src/sections/common/Region/District/District-T
 
 const TABLE_HEAD = [
   { _id: 'name', label: 'Name', alignRight: false },
-  { _id: 'country', label: 'Country ', alignRight: false },
   { _id: 'state', label: 'State', alignRight: false },
+  { _id: 'country', label: 'Country ', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
 
@@ -69,7 +69,13 @@ export default function DistrictPage() {
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
-  //   const [selectedTabType, setSelectedTabType] = useState('country');
+  const [selectedcountry,setSelectedcountry]= useState('')
+  const [selectedState,setSelectedState]= useState('')
+
+  console.log('selectedState',selectedState);
+  
+
+
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -83,11 +89,13 @@ export default function DistrictPage() {
     const credentials = {
       page: page + 1,
       search: searchText,
+      country: selectedcountry?.value,
+      state: selectedState?.value,
       dispatch,
       limit: storedRowsPerPage || limit,
     };
     dispatch(getAllDistrict(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedcountry, selectedState?.value]);
 
   //   const handleCloseDeleteDialog = () => {
   //     setOpenDeleteConfirmDialog(false);
@@ -117,10 +125,10 @@ export default function DistrictPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-  const handleFilterByName = (event) => {
-    setPage(0);
-    setSearchText(event.target.value);
-  };
+  // const handleFilterByName = (event) => {
+  //   setPage(0);
+  //   setSearchText(event.target.value);
+  // };
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
@@ -175,7 +183,10 @@ export default function DistrictPage() {
           <DistrictTableToolbar
             numSelected={selectedCountryIds.length}
             filterName={searchText}
-            onFilterName={handleFilterByName}
+            onSearch={setSearchText}
+            selectedcountry = {selectedcountry}
+            setSelectedcountry= {setSelectedcountry}
+            setSelectedState = {setSelectedState}
             setType={setType}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${districtList?.total} Country` }}
@@ -202,7 +213,7 @@ export default function DistrictPage() {
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
                     <Paper sx={{ textAlign: 'center' }}>
                       <Typography variant="h6" paragraph>
-                        No Country yet!
+                        No District yet!
                       </Typography>
                       <Typography variant="body2">
                         No results found &nbsp;

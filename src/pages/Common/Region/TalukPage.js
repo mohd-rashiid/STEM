@@ -41,12 +41,10 @@ import TalukTableToolbar from 'src/sections/common/Region/Taluk/Taluk-Toolbar';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
-  { _id: 'created_on', label: 'Date', alignRight: false },
-  { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'name', label: 'Name', alignRight: false },
-  { _id: 'currency', label: 'Currency ', alignRight: false },
-  { _id: 'country_code', label: 'Country code', alignRight: false },
-  { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },
+  { _id: 'district', label: 'District ', alignRight: false },
+  { _id: 'state', label: 'State', alignRight: false },
+  { _id: 'country', label: 'Country', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
 
@@ -61,7 +59,6 @@ export default function TalukPage() {
     talukList: state.taluk.taluk,
   }));
 
-  console.log('talukList', talukList);
 
   const [Type, setType] = useState({
     tab: 0,
@@ -74,25 +71,38 @@ export default function TalukPage() {
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
-  //   const [selectedTabType, setSelectedTabType] = useState('country');
+  const [selectedcountry, setSelectedcountry] = useState('');
+  const [selectedState, setSelectedState] = useState('');
+  const [selectedDistrict, setSelectedDistrict] = useState('');
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState(10);
   const total = talukList?.total;
-  const identifier = 'country';
+  const identifier = 'taluk';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
+      country: selectedState?.value,
+      state: selectedState?.value,
+      district: selectedDistrict?.value,
       dispatch,
       limit: storedRowsPerPage || limit,
     };
     dispatch(getAllTaluk(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [
+    dispatch,
+    page,
+    limit,
+    searchText,
+    storedRowsPerPage,
+    selectedState?.value,
+    selectedDistrict?.value,
+  ]);
 
   //   const handleCloseDeleteDialog = () => {
   //     setOpenDeleteConfirmDialog(false);
@@ -120,11 +130,6 @@ export default function TalukPage() {
   const handleChangeRowsPerPage = (event) => {
     setPage(0);
     setLimit(parseInt(event.target.value, 10));
-  };
-
-  const handleFilterByName = (event) => {
-    setPage(0);
-    setSearchText(event.target.value);
   };
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
@@ -180,7 +185,12 @@ export default function TalukPage() {
           <TalukTableToolbar
             numSelected={selectedCountryIds.length}
             filterName={searchText}
-            onFilterName={handleFilterByName}
+            onSearch={setSearchText}
+            setSelectedDistrict={setSelectedDistrict}
+            selectedState={selectedState}
+            setSelectedState={setSelectedState}
+            selectedcountry={selectedcountry}
+            setSelectedcountry={setSelectedcountry}
             setType={setType}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${talukList?.total} Country` }}
@@ -207,7 +217,7 @@ export default function TalukPage() {
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
                     <Paper sx={{ textAlign: 'center' }}>
                       <Typography variant="h6" paragraph>
-                        No Country yet!
+                        No Taluk yet!
                       </Typography>
                       <Typography variant="body2">
                         No results found &nbsp;

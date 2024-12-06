@@ -25,10 +25,10 @@ import { activeSnack } from '../store/common';
 
 export const getAllDistrict = createAsyncThunk(
   'district/list',
-  async ({ page, search, dispatch, limit }) => {
+  async ({ page, search,state,country, dispatch, limit }) => {
     try {
       const response = await get(
-        `district/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `district/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}`
       );
       console.log('response states', response);
       if (response) {

@@ -114,7 +114,7 @@ CountryToolbar.propTypes = {
   type: PropTypes.any,
   tabs: PropTypes.any,
   children: PropTypes.any,
-  heading: PropTypes.object,
+  // heading: PropTypes.object,
 };
 
 export default function CountryToolbar({
@@ -125,7 +125,7 @@ export default function CountryToolbar({
   type,
   handleDelete,
   tabs,
-  heading,
+  // heading,
   children,
 }) {
   const handleChange = (event, newValue) => {
@@ -193,9 +193,9 @@ export default function CountryToolbar({
                   </InputAdornment>
                 }
               />
-              <Typography component="div" variant="caption">
+              {/* <Typography component="div" variant="caption">
                 {heading?.subTitle}
-              </Typography>
+              </Typography> */}
             </>
           ) : (
             <>
@@ -249,9 +249,9 @@ export default function CountryToolbar({
                   </InputAdornment>
                 }
               />
-              <Typography sx={{ padding: 1 }} component="div" variant="caption">
+              {/* <Typography sx={{ padding: 1 }} component="div" variant="caption">
                 {heading?.subTitle}
-              </Typography>
+              </Typography> */}
             </>
           )}
           {/* <Tooltip title="Filter list" sx={{ mr: 3 }}>

@@ -1,7 +1,5 @@
-// import moment from 'moment';
 import { useState } from 'react';
 import { useTheme } from '@emotion/react';
-// import { useDispatch, useSelector } from 'react-redux';
 
 // @mui
 import { Tab, Box, Card, Tabs, Stack, alpha, Button, Typography } from '@mui/material';
@@ -10,6 +8,11 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import Iconify from 'src/components/iconify';
 
+import CreateStateDialog from 'src/sections/common/Region/State/StateCreate';
+import CreateTalukDialog from 'src/sections/common/Region/Taluk/TalukCreate';
+import CreateCountryDialog from 'src/sections/common/Region/country/CountryCreate';
+import CreateDistrictDialog from 'src/sections/common/Region/District/DistrictCreate';
+
 // Components
 import StatePage from './StatePage';
 import TalukPage from './TalukPage';
@@ -17,34 +20,38 @@ import CountryPage from './CountryPage';
 import DistrictPage from './DistrictPage';
 
 export default function Region() {
-  //   const dispatch = useDispatch();
   const theme = useTheme();
 
   const [selectedTabType, setSelectedTabType] = useState('country');
+  const [openDialogType, setOpenDialogType] = useState(null); 
+  // const [openCountryId, setOpenCountryId] = useState(null); // State to track country ID
+  const [isUpdate, setIsUpdate] = useState(null); // State to track update object
 
   // Tabs configuration
   const TABS = [
-    {
-      label: 'Country',
-      value: 'country',
-    },
-    {
-      label: 'State',
-      value: 'state',
-    },
-    {
-      label: 'District',
-      value: 'district',
-    },
-    {
-      label: 'Taluk',
-      value: 'taluk',
-    },
+    { label: 'Country', value: 'country' },
+    { label: 'State', value: 'state' },
+    { label: 'District', value: 'district' },
+    { label: 'Taluk', value: 'taluk' },
   ];
 
-  // Handle tab changes
   const handleTabChange = (event, newValue) => {
-    setSelectedTabType(newValue); // Set the selected tab's value (e.g., "country", "state")
+    setSelectedTabType(newValue);
+  };
+
+  const handleOpenDialog = () => {
+    setOpenDialogType(selectedTabType);
+  };
+
+  const handleCloseDialog = () => {
+    setOpenDialogType(null);
+    setIsUpdate(null); 
+  };
+
+  const handleEditCountry = (countryId, countryData) => {
+    // setOpenCountryId(countryId);
+    setIsUpdate(countryData);
+    setOpenDialogType('country'); // Open the dialog for editing
   };
 
   const getHeadingText = () => {
@@ -85,7 +92,7 @@ export default function Region() {
           {getHeadingText()}
         </Typography>
         <Button
-          // onClick={() => setOpenCreateDialog(true)}
+          onClick={handleOpenDialog}
           variant="contained"
           startIcon={<Iconify icon="eva:plus-fill" />}
           type="button"
@@ -109,14 +116,46 @@ export default function Region() {
           ))}
         </Tabs>
 
-        {/* Conditionally render the component based on selected tab */}
         <Box sx={{ p: 3 }}>
-          {selectedTabType === 'country' && <CountryPage />}
+          {selectedTabType === 'country' && (
+            <CountryPage onEditCountry={handleEditCountry} />
+          )}
           {selectedTabType === 'state' && <StatePage />}
           {selectedTabType === 'district' && <DistrictPage />}
           {selectedTabType === 'taluk' && <TalukPage />}
         </Box>
       </Card>
+
+      {/* Render dialogs conditionally */}
+      {openDialogType === 'country' && (
+        <CreateCountryDialog
+          open
+          setOpen={handleCloseDialog}
+          // setOpenCountryId={setOpenCountryId}
+          isUpdate={isUpdate}
+        />
+      )}
+      {openDialogType === 'state' && (
+        <CreateStateDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
+      )}
+      {openDialogType === 'district' && (
+        <CreateDistrictDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
+      )}
+      {openDialogType === 'taluk' && (
+        <CreateTalukDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
+      )}
     </>
   );
 }

@@ -1,10 +1,88 @@
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { Grid, TextField } from '@mui/material';
+import { Box, Grid, TextField, Autocomplete } from '@mui/material';
 
-export default function DistrictTableToolbar({ searchValue, onSearch }) {
+import { getAllState } from 'src/server/api/state';
+import { getAllCountry } from 'src/server/api/country';
+
+export default function DistrictTableToolbar({
+  searchValue,
+  setSelectedcountry,
+  setSelectedState,
+  selectedcountry,
+  onSearch,
+}) {
+  const dispatch = useDispatch();
+  const {
+    // loading,
+    countryList,
+    stateList,
+  } = useSelector((state) => ({
+    loading: state.partner.loading,
+    countryList: state.country.country,
+    stateList: state.state.states,
+  }));
+
+  const [countrySearchText, setCountrySearchText] = useState('');
+  const [stateSearchText, setstateSearchText] = useState('');
+
   const handleSearch = (value) => {
     onSearch(value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: countrySearchText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountry(credentials));
+  }, [dispatch, countrySearchText]);
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleCountryAutocompleteChange = (e, newValue) => {
+    setSelectedcountry(newValue || '');
+  };
+  const handleCountryTextFieldChange = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: stateSearchText,
+      country: selectedcountry?.value,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, selectedcountry?.value, stateSearchText]);
+
+  const optionState = [
+    { label: 'All', value: '' },
+    ...(stateList.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleStateAutocompleteChange = (e, newValue) => {
+    console.log('newValue', newValue);
+
+    setSelectedState(newValue || '');
+  };
+  const handleStateTextFieldChange = (event) => {
+    setstateSearchText(event.target.value);
   };
 
   return (
@@ -22,6 +100,62 @@ export default function DistrictTableToolbar({ searchValue, onSearch }) {
           onChange={(e) => handleSearch(e.target.value)}
         />
       </Grid>
+      <Grid item md={3} sm={6}>
+        <Autocomplete
+          id="partnerType-select-demo"
+          options={optionCountry}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleCountryAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Country"
+              onChange={handleCountryTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
+      {selectedcountry && (
+        <Grid item md={3} sm={6}>
+          <Autocomplete
+            id="partnerType-select-demo"
+            options={optionState}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleStateAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="State"
+                onChange={handleStateTextFieldChange}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Grid>
+      )}
     </Grid>
   );
 }
@@ -29,4 +163,7 @@ export default function DistrictTableToolbar({ searchValue, onSearch }) {
 DistrictTableToolbar.propTypes = {
   searchValue: PropTypes.string,
   onSearch: PropTypes.func,
+  setSelectedcountry: PropTypes.any,
+  setSelectedState: PropTypes.any,
+  selectedcountry: PropTypes.any,
 };

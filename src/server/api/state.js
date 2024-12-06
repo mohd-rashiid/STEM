@@ -25,10 +25,10 @@ import { activeSnack } from '../store/common';
 
 export const getAllState = createAsyncThunk(
   'state/list',
-  async ({ page, search, dispatch, limit }) => {
+  async ({ page, search, dispatch, limit ,country }) => {
     try {
       const response = await get(
-        `state/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `state/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country||''}`
       );
       console.log('response states', response);
       if (response) {

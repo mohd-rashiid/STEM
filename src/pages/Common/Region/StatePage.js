@@ -41,7 +41,7 @@ import StateTableToolbar from 'src/sections/common/Region/State/State-Toolbar';
 const TABLE_HEAD = [
   { _id: 'country', label: 'Country', alignRight: false },
   { _id: 'state', label: 'State ', alignRight: false },
-  { _id: '', label: '', alignRight: false },
+  { _id: '', label: 'Action', alignRight: false },
 ];
 
 // ----------------------------------------------------------------------
@@ -66,6 +66,7 @@ export default function StatePage() {
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
+  const [selectedcountry,setSelectedcountry]= useState('')
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -79,11 +80,12 @@ export default function StatePage() {
     const credentials = {
       page: page + 1,
       search: searchText,
+      country: selectedcountry?.value,
       dispatch,
       limit: storedRowsPerPage || limit,
     };
     dispatch(getAllState(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedcountry?.value]);
 
   //   const handleCloseDeleteDialog = () => {
   //     setOpenDeleteConfirmDialog(false);
@@ -113,10 +115,10 @@ export default function StatePage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-  const handleFilterByName = (event) => {
-    setPage(0);
-    setSearchText(event.target.value);
-  };
+  // const handleFilterByName = (event) => {
+  //   setPage(0);
+  //   setSearchText(event.target.value);
+  // };
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
@@ -178,7 +180,8 @@ export default function StatePage() {
           <StateTableToolbar
             numSelected={selectedCountryIds.length}
             filterName={searchText}
-            onFilterName={handleFilterByName}
+            onSearch={setSearchText}
+            setSelectedcountry={setSelectedcountry}
             setType={setType}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${stateList?.total} Country` }}
@@ -205,7 +208,7 @@ export default function StatePage() {
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
                     <Paper sx={{ textAlign: 'center' }}>
                       <Typography variant="h6" paragraph>
-                        No Country yet!
+                        No State yet!
                       </Typography>
                       <Typography variant="body2">
                         No results found &nbsp;
