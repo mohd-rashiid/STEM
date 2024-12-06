@@ -25,7 +25,7 @@ import { activeSnack } from '../store/common';
 
 export const getAllTaluk = createAsyncThunk(
   'taluk/list',
-  async ({ page, search,country,state,district, dispatch, limit }) => {
+  async ({ page, search, country, state, district, dispatch, limit }) => {
     try {
       const response = await get(
         `taluk/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`

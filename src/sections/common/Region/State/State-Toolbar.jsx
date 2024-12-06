@@ -1,12 +1,10 @@
 import PropTypes from 'prop-types';
-import { useState,useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Grid, TextField, Autocomplete } from '@mui/material';
 
 import { getAllCountry } from 'src/server/api/country';
-
-
 
 export default function StateTableToolbar({ searchValue, setSelectedcountry, onSearch }) {
   const dispatch = useDispatch();
@@ -21,18 +19,16 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
 
   const [countrySearchText, setCountrySearchText] = useState('');
 
-
-  
   const handleSearch = (value) => {
     onSearch(value);
   };
 
   useEffect(() => {
     const credentials = {
-      page:  1,
+      page: 1,
       search: countrySearchText,
       dispatch,
-      limit:10,
+      limit: 10,
     };
     dispatch(getAllCountry(credentials));
   }, [dispatch, countrySearchText]);
@@ -46,8 +42,8 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
   ];
 
   const handleCountryAutocompleteChange = (e, newValue) => {
-    console.log('newValue',newValue);
-    
+    console.log('newValue', newValue);
+
     setSelectedcountry(newValue || '');
   };
   const handleCountryTextFieldChange = (event) => {

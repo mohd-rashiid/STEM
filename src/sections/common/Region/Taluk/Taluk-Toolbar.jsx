@@ -17,9 +17,8 @@ export default function TalukTableToolbar({
   selectedState,
   onSearch,
 }) {
+  console.log('selectedStatejknjknjk', selectedState);
 
-  console.log('selectedStatejknjknjk',selectedState);
-  
   const dispatch = useDispatch();
   const {
     // loading,

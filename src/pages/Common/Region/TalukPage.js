@@ -59,7 +59,6 @@ export default function TalukPage() {
     talukList: state.taluk.taluk,
   }));
 
-
   const [Type, setType] = useState({
     tab: 0,
     label: 'courses',

@@ -66,7 +66,7 @@ export default function StatePage() {
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
-  const [selectedcountry,setSelectedcountry]= useState('')
+  const [selectedcountry, setSelectedcountry] = useState('');
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');

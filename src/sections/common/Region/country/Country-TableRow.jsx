@@ -65,8 +65,8 @@ export default function CountryTableRow({ row, selected, type, tab }) {
 
       <TableCell align="left">{country_code}</TableCell>
       <TableCell align="left">{currency_symbol}</TableCell>
-      <TableCell >
-        <Stack direction="row" >
+      <TableCell>
+        <Stack direction="row">
           <IconButton
             size="large"
             color="inherit"

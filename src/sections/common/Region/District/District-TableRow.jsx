@@ -32,21 +32,21 @@ export default function DistrictTableRow({ row, selected, type, tab }) {
       </TableCell>
       <TableCell align="left">{state?.country?.name}</TableCell>
       <Stack direction="row">
-          <IconButton
-            size="large"
-            color="inherit"
-            // onClick={() => handleEditClick(item)}
-          >
-            <Iconify icon="eva:edit-fill" />
-          </IconButton>
-          <IconButton
-            size="large"
-            color="error"
-            // onClick={() => handleDeleteClick(item)}
-          >
-            <Iconify icon="eva:trash-2-outline" />
-          </IconButton>
-        </Stack>
+        <IconButton
+          size="large"
+          color="inherit"
+          // onClick={() => handleEditClick(item)}
+        >
+          <Iconify icon="eva:edit-fill" />
+        </IconButton>
+        <IconButton
+          size="large"
+          color="error"
+          // onClick={() => handleDeleteClick(item)}
+        >
+          <Iconify icon="eva:trash-2-outline" />
+        </IconButton>
+      </Stack>
     </TableRow>
   );
 }

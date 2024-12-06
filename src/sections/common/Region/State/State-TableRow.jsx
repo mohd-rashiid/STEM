@@ -21,22 +21,22 @@ export default function StateTableRow({ row, selected, type, tab }) {
       {/* Name */}
 
       <TableCell align="left">{name}</TableCell>
-      <Stack direction="row" >
-          <IconButton
-            size="large"
-            color="inherit"
-            // onClick={() => handleEditClick(item)}
-          >
-            <Iconify icon="eva:edit-fill" />
-          </IconButton>
-          <IconButton
-            size="large"
-            color="error"
-            // onClick={() => handleDeleteClick(item)}
-          >
-            <Iconify icon="eva:trash-2-outline" />
-          </IconButton>
-        </Stack>
+      <Stack direction="row">
+        <IconButton
+          size="large"
+          color="inherit"
+          // onClick={() => handleEditClick(item)}
+        >
+          <Iconify icon="eva:edit-fill" />
+        </IconButton>
+        <IconButton
+          size="large"
+          color="error"
+          // onClick={() => handleDeleteClick(item)}
+        >
+          <Iconify icon="eva:trash-2-outline" />
+        </IconButton>
+      </Stack>
     </TableRow>
   );
 }

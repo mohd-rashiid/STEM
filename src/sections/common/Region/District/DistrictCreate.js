@@ -93,10 +93,7 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate, setOpenC
 
   // Remove invalid flag image previews
   useEffect(() => {
-    if (
-      flagImagePreview[0] &&
-      (!flagImagePreview[0]?.public_id || !flagImagePreview[0]?.url)
-    ) {
+    if (flagImagePreview[0] && (!flagImagePreview[0]?.public_id || !flagImagePreview[0]?.url)) {
       setFlagImagePreview([]);
     }
   }, [flagImagePreview]);
@@ -138,7 +135,7 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate, setOpenC
       <DialogTitle id="responsive-dialog-title">
         {isUpdateMode ? 'Update District' : 'Create District'}
       </DialogTitle>
-      <DialogContent sx={{ minWidth: '450px',mt:5 }}>
+      <DialogContent sx={{ minWidth: '450px', mt: 5 }}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Stack direction="column" sx={{ mt: 2 }}>
             {error?.message && (

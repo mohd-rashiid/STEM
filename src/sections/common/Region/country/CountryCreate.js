@@ -93,10 +93,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
 
   // Remove invalid flag image previews
   useEffect(() => {
-    if (
-      flagImagePreview[0] &&
-      (!flagImagePreview[0]?.public_id || !flagImagePreview[0]?.url)
-    ) {
+    if (flagImagePreview[0] && (!flagImagePreview[0]?.public_id || !flagImagePreview[0]?.url)) {
       setFlagImagePreview([]);
     }
   }, [flagImagePreview]);
@@ -138,7 +135,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate, setOpenCo
       <DialogTitle id="responsive-dialog-title">
         {isUpdateMode ? 'Update Country' : 'Create Country'}
       </DialogTitle>
-      <DialogContent sx={{ minWidth: '450px',mt:5 }}>
+      <DialogContent sx={{ minWidth: '450px', mt: 5 }}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Stack direction="column" sx={{ mt: 2 }}>
             {error?.message && (

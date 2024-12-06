@@ -69,13 +69,10 @@ export default function DistrictPage() {
 
   const [sortDirection, setSortDirection] = useState('asc');
   const [sortBy, setSortBy] = useState('');
-  const [selectedcountry,setSelectedcountry]= useState('')
-  const [selectedState,setSelectedState]= useState('')
+  const [selectedcountry, setSelectedcountry] = useState('');
+  const [selectedState, setSelectedState] = useState('');
 
-  console.log('selectedState',selectedState);
-  
-
-
+  console.log('selectedState', selectedState);
 
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -184,9 +181,9 @@ export default function DistrictPage() {
             numSelected={selectedCountryIds.length}
             filterName={searchText}
             onSearch={setSearchText}
-            selectedcountry = {selectedcountry}
-            setSelectedcountry= {setSelectedcountry}
-            setSelectedState = {setSelectedState}
+            selectedcountry={selectedcountry}
+            setSelectedcountry={setSelectedcountry}
+            setSelectedState={setSelectedState}
             setType={setType}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${districtList?.total} Country` }}

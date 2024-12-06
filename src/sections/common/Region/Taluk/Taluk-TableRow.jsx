@@ -11,11 +11,10 @@ import Iconify from 'src/components/iconify';
 export default function TalukTableRow({ row, selected, type, tab }) {
   const { district, name } = row;
 
-  console.log('row taluk',row);
-  
+  console.log('row taluk', row);
 
   const { state } = district;
-  const {country} = state;
+  const { country } = state;
 
   return (
     <TableRow hover selected={selected}>
@@ -31,22 +30,22 @@ export default function TalukTableRow({ row, selected, type, tab }) {
       </TableCell>
 
       <TableCell align="left">{country?.name}</TableCell>
-      <Stack direction="row" >
-          <IconButton
-            size="large"
-            color="inherit"
-            // onClick={() => handleEditClick(item)}
-          >
-            <Iconify icon="eva:edit-fill" />
-          </IconButton>
-          <IconButton
-            size="large"
-            color="error"
-            // onClick={() => handleDeleteClick(item)}
-          >
-            <Iconify icon="eva:trash-2-outline" />
-          </IconButton>
-        </Stack>
+      <Stack direction="row">
+        <IconButton
+          size="large"
+          color="inherit"
+          // onClick={() => handleEditClick(item)}
+        >
+          <Iconify icon="eva:edit-fill" />
+        </IconButton>
+        <IconButton
+          size="large"
+          color="error"
+          // onClick={() => handleDeleteClick(item)}
+        >
+          <Iconify icon="eva:trash-2-outline" />
+        </IconButton>
+      </Stack>
     </TableRow>
   );
 }

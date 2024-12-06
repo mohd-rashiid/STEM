@@ -40,8 +40,8 @@ export default function SchoolTableToolbar({
     })
   );
 
-  console.log('countrly list school',countryList);
-  
+  console.log('countrly list school', countryList);
+
   const popover = usePopover();
   const dispatch = useDispatch();
 
