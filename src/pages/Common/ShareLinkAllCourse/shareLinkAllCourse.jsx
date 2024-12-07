@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Stack } from '@mui/material';
 
@@ -7,9 +7,9 @@ import { paths } from 'src/routes/routes/paths';
 
 import { SaleItemCards } from 'src/sections/saleItem/saleItemCards';
 import SaleItemListView from 'src/sections/saleItem/saleItemListView';
-import AllCourseShare from 'src/sections/common/ShareLinkAllCourse/all-course-share';
 
 export default function ShareLinkAllCourse() {
+  const navigate = useNavigate();
   const { partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.courses,
@@ -25,6 +25,10 @@ export default function ShareLinkAllCourse() {
   // };
   // const SPACING = 3;
   // console.log(location);
+
+  const handleScroll = (type) => {
+    navigate(paths.dashboard.sale_items, { state: type });
+  };
   return (
     <>
       {/* <Stack
@@ -83,16 +87,19 @@ export default function ShareLinkAllCourse() {
         </Box>
       </Stack> */}
       <Stack mt={2}>
-        <SaleItemCards />
+        <SaleItemCards handleScroll={handleScroll} />
       </Stack>
 
-      <Stack lg={12} mt={5}>
-        {location?.pathname === `${paths.dashboard.root}/app` ? (
+      {location?.pathname !== `${paths.dashboard.root}/app` && (
+        <Stack lg={12} mt={5}>
+          <SaleItemListView partnerCode={partnerDetails?.findPartner?.partner_code} />
+          {/* {location?.pathname === `${paths.dashboard.root}/app` ? (
           <AllCourseShare />
         ) : (
           <SaleItemListView partnerCode={partnerDetails?.findPartner?.partner_code} />
-        )}
-      </Stack>
+        )} */}
+        </Stack>
+      )}
     </>
   );
 }

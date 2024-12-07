@@ -50,8 +50,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   const [selectedCode, setSelectedCode] = useState('91');
 
-  const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
-
   // country
   const [selectedCountry, setSelectedCountry] = useState({
     label: '',
@@ -85,7 +83,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     // .min(10, 'Phone must be at least 10 characters')
     // .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
-
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
       address_line1: Yup.string(),
@@ -106,6 +103,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       phone: '',
       email,
       password: '',
+      partner_code: '',
       address: {
         state: '',
         district: '',
@@ -127,10 +125,12 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     reset,
     watch,
     handleSubmit,
+    setValue,
     formState: { isSubmitting, errors },
   } = methods;
 
   const otherCountry = watch('address.other_country');
+  const partnerCodeValue = watch('partner_code');
 
   const isValidateCountry = selectedCountry?.value || otherCountry;
 
@@ -175,15 +175,15 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   useEffect(() => {
     if (partnerCode) {
-      setPartnerCodeCheck(partnerCode);
+      setValue('partner_code', partnerCode);
     }
-  }, [partnerCode]);
+  }, [partnerCode, setValue]);
 
   useEffect(() => {
-    if (partnerCodeCheck) {
-      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeCheck } }));
+    if (partnerCodeValue?.length >= 6) {
+      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeValue } }));
     }
-  }, [dispatch, partnerCodeCheck]);
+  }, [dispatch, partnerCodeValue]);
 
   const optionCountry = [
     { label: 'Other', value: '' },

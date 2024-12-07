@@ -17,7 +17,7 @@ import PartnerImg from 'src/assets/other/PartnerRefer.svg';
 import ProductEran from 'src/assets/other/productEarn.svg';
 import SchoolImg from 'src/assets/other/saleitemSchool.svg';
 
-export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
+export const SaleItemCards = ({ handleScroll = () => {} }) => {
   const { enqueueSnackbar } = useSnackbar();
 
   const { partnerDetails } = useSelector((state) => ({
@@ -177,18 +177,16 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                 </CopyToClipboard>
 
                 {/* View All Button */}
-                {isView && (
-                  <Button
-                    variant="outlined"
-                    onClick={() => handleScroll(card?.type)}
-                    sx={{
-                      backgroundColor: 'white',
-                      color: 'black',
-                    }}
-                  >
-                    View all
-                  </Button>
-                )}
+                <Button
+                  variant="outlined"
+                  onClick={() => handleScroll(card?.type)}
+                  sx={{
+                    backgroundColor: 'white',
+                    color: 'black',
+                  }}
+                >
+                  View all
+                </Button>
               </Box>
             </Box>
           </Card>
@@ -268,19 +266,17 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
                     </Button>
                   </CopyToClipboard>
                 )}
-                {isView && (
-                  <Button
-                    variant="outlined"
-                    onClick={() => handleScroll(card?.type)}
-                    disabled={card?.type === 'kit'}
-                    sx={{
-                      backgroundColor: 'white',
-                      color: 'black',
-                    }}
-                  >
-                    View all
-                  </Button>
-                )}
+                <Button
+                  variant="outlined"
+                  onClick={() => handleScroll(card?.type)}
+                  disabled={card?.type === 'kit'}
+                  sx={{
+                    backgroundColor: 'white',
+                    color: 'black',
+                  }}
+                >
+                  View all
+                </Button>
               </Box>
             </Box>
           </Card>
@@ -292,5 +288,4 @@ export const SaleItemCards = ({ handleScroll = () => {}, isView }) => {
 
 SaleItemCards.propTypes = {
   handleScroll: PropTypes.any,
-  isView: PropTypes.any,
 };
