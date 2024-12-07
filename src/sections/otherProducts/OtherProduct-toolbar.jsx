@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-import { Stack, TextField, Autocomplete, InputAdornment } from '@mui/material';
+import { Stack, TextField, InputAdornment } from '@mui/material';
 
 import Iconify from 'src/components/iconify';
 
@@ -12,10 +12,10 @@ export default function OtherProductsTableToolbar({
   onCategory,
   activeTab,
 }) {
-  const optionPartnerType = [
-    { label: 'Other', value: 'other' },
-    { label: 'Partner', value: 'partner' },
-  ];
+  // const optionPartnerType = [
+  //   { label: 'Other', value: 'other' },
+  //   { label: 'Partner', value: 'partner' },
+  // ];
 
   return (
     <Stack
@@ -59,8 +59,7 @@ export default function OtherProductsTableToolbar({
       />
 
       {/* Partner Type Autocomplete */}
-      {activeTab !== 'partnership' && (
-        <Autocomplete
+      {/* <Autocomplete
           id="partnerType-select-demo"
           sx={{
             width: { xs: '45%', sm: '45%', md: '250px' },
@@ -75,8 +74,7 @@ export default function OtherProductsTableToolbar({
           }}
           getOptionLabel={(option) => option.label}
           renderInput={(params) => <TextField {...params} label="Category" size="small" />}
-        />
-      )}
+        /> */}
     </Stack>
   );
 }

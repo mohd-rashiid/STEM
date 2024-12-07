@@ -130,9 +130,9 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { id: 'action', label: 'Action' },
   ];
 
-  if (activeTab !== 'partnership') {
-    OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
-  }
+  // if (activeTab !== 'partnership') {
+  //   OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
+  // }
 
   useEffect(() => {
     const otherProductCredentials = {
@@ -140,7 +140,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       search: otherProductsSearchText || '',
       limit: storedRowsPerPage || otherProductsTable.rowsPerPage,
       category:
-        activeTab === 'partnership' ? 'PARTNER' : otherProductsCategory?.toLocaleUpperCase(),
+        activeTab === 'partnership' ? 'PARTNER' : 'OTHER',
       filterValue: '',
       dispatch,
     };

@@ -11,12 +11,12 @@ import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumbe
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+// import FormControlLabel from '@mui/material/FormControlLabel';
+import DoneIcon from '@mui/icons-material/Done';
 // import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-
-import { useRouter } from 'src/routes/hooks';
-// import FormControlLabel from '@mui/material/FormControlLabel';
+import ReportGmailerrorredIcon from '@mui/icons-material/ReportGmailerrorred';
 // import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   Box,
@@ -27,6 +27,8 @@ import {
   Autocomplete,
   InputAdornment,
 } from '@mui/material';
+
+import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -56,20 +58,19 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
   const partnerCode = location?.search?.split('?ref_id=')[1];
   // console.log(location);
   // console.log(partnerCode);
-  const { loading, countryList, districtList, stateList } = useSelector((state) => ({
-    loading: state.school.loading,
-    countryList: state.country.country,
-    labModelList: state.labModel.labModel,
-    stateList: state.address.state,
-    districtList: state.address.district,
-    partnerCodesCheck: state.school.checkPartnerCodes,
-  }));
-  // console.log(partnerCodesCheck);
+  const { loading, countryList, districtList, stateList, partnerCodesCheck } = useSelector(
+    (state) => ({
+      loading: state.school.loading,
+      countryList: state.country.country,
+      labModelList: state.labModel.labModel,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      partnerCodesCheck: state.school.checkPartnerCodes,
+    })
+  );
 
   const [selectedCode, setSelectedCode] = useState('91');
 
-  const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
-  // country
   // country
   const [selectedCountry, setSelectedCountry] = useState({
     label: '',
@@ -146,10 +147,12 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
     reset,
     watch,
     handleSubmit,
+    setValue,
     formState: { isSubmitting, errors },
   } = methods;
 
   const otherCountry = watch('address.other_country');
+  const partnerCodeValue = watch('partner_code');
 
   const isValidateCountry = selectedCountry?.value || otherCountry;
 
@@ -184,28 +187,28 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
       dispatch,
       router,
     };
-    // console.log("credentials", credentials);
+    // console.log('credentials', credentials);
     dispatch(registerSchoolV2(credentials));
   });
 
-  const handlePartnerCodeChange = (event) => {
-    const { value } = event.target;
-    setPartnerCodeCheck(value);
-  };
+  // const handlePartnerCodeChange = (event) => {
+  //   const { value } = event.target;
+  //   setPartnerCodeCheck(value);
+  // };
 
   useEffect(() => {
     if (partnerCode) {
-      setPartnerCodeCheck(partnerCode);
+      setValue('partner_code', partnerCode);
     }
-  }, [partnerCode]);
+  }, [partnerCode, setValue]);
 
   useEffect(() => {
     // Check if partnerCodeCheck state exists and is not undefined
-    if (partnerCodeCheck) {
+    if (partnerCodeValue?.length >= 6) {
       // Dispatch the action to check the partner code
-      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeCheck } }));
+      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeValue } }));
     }
-  }, [dispatch, partnerCodeCheck]);
+  }, [dispatch, partnerCodeValue]);
 
   const optionCountry = [
     { label: 'Other', value: '' },
@@ -309,14 +312,47 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             label="School Name"
             sx={{ width: '65%' }}
           />
-          <RHFTextField
-            name="partner_code"
-            placeholder="Partner Code"
-            label="Partner Code"
-            onChange={handlePartnerCodeChange}
-            value={partnerCodeCheck}
-            sx={{ width: '35%' }}
-          />
+          <Box width="50%">
+            <RHFTextField
+              name="partner_code"
+              placeholder="Partner Code"
+              label="Partner Code"
+              // onChange={handlePartnerCodeChange}
+              // value={partnerCodeCheck}
+              // sx={{ width: '35%' }}
+            />
+            {partnerCodeValue?.length >= 6 && (
+              <>
+                {partnerCodesCheck?.is_verify ? (
+                  <Typography
+                    variant="caption"
+                    pl={1}
+                    display="flex"
+                    alignItems="start"
+                    color="green"
+                    gap={0.3}
+                    pt={0.2}
+                  >
+                    <DoneIcon sx={{ fontSize: 15 }} />
+                    Verified
+                  </Typography>
+                ) : (
+                  <Typography
+                    variant="caption"
+                    pl={1}
+                    display="flex"
+                    alignItems="start"
+                    color="red"
+                    gap={0.3}
+                    pt={0.2}
+                  >
+                    <ReportGmailerrorredIcon sx={{ fontSize: 15 }} />
+                    Invalid Referral ID
+                  </Typography>
+                )}
+              </>
+            )}
+          </Box>
         </Stack>
         {/* <Stack spacing={1}>
           <Typography variant="subtitle2">Partner Type</Typography>
@@ -487,7 +523,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             '&:hover': { backgroundColor: '#ED672B', color: 'white' },
           }}
           onClick={() => setActiveTab(2)}
-          disabled={!isValidateCountry}
+          disabled={!isValidateCountry || partnerCodeValue && !partnerCodesCheck?.is_verify}
         >
           Continue
         </Button>
