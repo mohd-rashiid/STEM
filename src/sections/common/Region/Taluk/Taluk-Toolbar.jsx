@@ -100,7 +100,7 @@ export default function TalukTableToolbar({
       limit: 10,
     };
     dispatch(getAllDistrict(credentials));
-  }, [dispatch,selectedState.value, districtSearchText]);
+  }, [dispatch, selectedState.value, districtSearchText]);
 
   const optionDistrict = [
     { label: 'All', value: '' },

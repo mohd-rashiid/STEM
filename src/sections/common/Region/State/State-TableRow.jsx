@@ -30,46 +30,36 @@ export default function StateTableRow({ row, selected, type, tab }) {
 
   return (
     <>
-    <TableRow hover selected={selected}>
-      <TableCell>
-        <Typography variant="body2">{country?.name}</Typography>
-      </TableCell>
-      {/* Name */}
+      <TableRow hover selected={selected}>
+        <TableCell>
+          <Typography variant="body2">{country?.name}</Typography>
+        </TableCell>
+        {/* Name */}
 
-      <TableCell align="left">{name}</TableCell>
-      <Stack direction="row">
-        <IconButton
-          size="large"
-          color="inherit"
-          // onClick={() => handleEditClick(item)}
-        >
-          <Iconify icon="eva:edit-fill" />
-        </IconButton>
-        <IconButton
-          size="large"
-          color="error"
-          onClick={handleDeleteClick} 
-        >
-          <Iconify icon="eva:trash-2-outline" />
-        </IconButton>
-      </Stack>
-    </TableRow>
-     {isUpdate && (
-      <CreateStateDialog
-        open={isUpdate}
-        setOpen={setIsUpdate} 
-        isUpdate={row} 
-      />
-    )}
-     {deleteDialogOpen && (
-      <DeleteConfirmDialog
-        open={deleteDialogOpen}
-        setOpen={setDeleteDialogOpen} 
-        onConfirmClick={handleConfirmDelete} 
-        item={row} 
-        title={name} 
-      />
-    )}
+        <TableCell align="left">{name}</TableCell>
+        <Stack direction="row">
+          <IconButton
+            size="large"
+            color="inherit"
+            // onClick={() => handleEditClick(item)}
+          >
+            <Iconify icon="eva:edit-fill" />
+          </IconButton>
+          <IconButton size="large" color="error" onClick={handleDeleteClick}>
+            <Iconify icon="eva:trash-2-outline" />
+          </IconButton>
+        </Stack>
+      </TableRow>
+      {isUpdate && <CreateStateDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
+      {deleteDialogOpen && (
+        <DeleteConfirmDialog
+          open={deleteDialogOpen}
+          setOpen={setDeleteDialogOpen}
+          onConfirmClick={handleConfirmDelete}
+          item={row}
+          title={name}
+        />
+      )}
     </>
   );
 }

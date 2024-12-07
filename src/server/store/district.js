@@ -6,7 +6,7 @@ import { createSlice } from '@reduxjs/toolkit';
 //   //   getAllCountry,
 //   //   deleteCountry,
 //   //   getCountryDetails,
-//   getAllDistrict, 
+//   getAllDistrict,
 // } from '../api/district';
 import { getAllDistrict } from '../api/district';
 

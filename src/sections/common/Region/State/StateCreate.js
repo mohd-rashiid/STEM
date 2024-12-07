@@ -22,7 +22,7 @@ import {
   DialogActions,
 } from '@mui/material';
 
-import { getAllCountry} from 'src/server/api/country';
+import { getAllCountry } from 'src/server/api/country';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
@@ -53,16 +53,12 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
   const defaultValues = useMemo(
     () => ({
       name: isUpdate?.name || '',
-     
     }),
     [isUpdate]
   );
 
-
-
   const RegisterSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-   
   });
 
   const methods = useForm({
@@ -139,8 +135,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     // setFlagImagePreview([]); // Clear image preview on close
     // setExistingImage(''); // Clear the existing image
   };
-;
-
   return (
     <Dialog
       fullScreen={fullScreen}

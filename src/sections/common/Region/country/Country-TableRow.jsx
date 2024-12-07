@@ -68,20 +68,14 @@ export default function CountryTableRow({ row, selected }) {
       </TableRow>
 
       {/* Conditional Rendering for Dialog */}
-      {isUpdate && (
-        <CreateCountryDialog
-          open={isUpdate}
-          setOpen={setIsUpdate} 
-          isUpdate={row} 
-        />
-      )}
-       {deleteDialogOpen && (
+      {isUpdate && <CreateCountryDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
+      {deleteDialogOpen && (
         <DeleteConfirmDialog
           open={deleteDialogOpen}
-          setOpen={setDeleteDialogOpen} 
-          onConfirmClick={handleConfirmDelete} 
-          item={row} 
-          title={name} 
+          setOpen={setDeleteDialogOpen}
+          onConfirmClick={handleConfirmDelete}
+          item={row}
+          title={name}
         />
       )}
     </>

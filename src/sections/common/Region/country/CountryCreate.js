@@ -10,14 +10,7 @@ import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import {
-  Stack,
-  Alert,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from '@mui/material';
+import { Stack, Alert, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 
 import { createCountry, updateCountryDetails } from 'src/server/api/country';
 
@@ -77,7 +70,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     defaultValues,
   });
 
-  const { reset, handleSubmit  } = methods;
+  const { reset, handleSubmit } = methods;
 
   const onSubmit = handleSubmit(async (formData) => {
     console.log('formData', formData);
@@ -193,15 +186,10 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
             )}
           </Stack>
           <DialogActions sx={{ mt: 3 }}>
-            <Button onClick={handleClose} sx={{color:'black'}}>
+            <Button onClick={handleClose} sx={{ color: 'black' }}>
               Cancel
             </Button>
-            <LoadingButton
-              type="submit"
-              variant="contained"
-              color="success"
-              loading={loading}
-            >
+            <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
               {isUpdateMode ? 'Update' : 'Create'}
             </LoadingButton>
           </DialogActions>
