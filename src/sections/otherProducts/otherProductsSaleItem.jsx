@@ -26,7 +26,6 @@ import Label from 'src/components/label/label';
 export default function OtherProductsTableRowSaleItem({ row, selected, activeTab }) {
   const {
     title,
-    category,
     offer_price,
     price,
     partner_commission_amount,
@@ -90,8 +89,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
         <Typography variant="body2">{title}</Typography>
       </TableCell>
 
-      {activeTab !== 'partnership' && (
-        <TableCell align="start">
+      {/* <TableCell align="start">
           <Label
             variant="soft"
             color={category === 'OTHER' ? 'secondary' : 'info'}
@@ -106,8 +104,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
           >
             {category?.toLowerCase()}
           </Label>
-        </TableCell>
-      )}
+        </TableCell> */}
 
       <TableCell align="start">{priceDisplay}</TableCell>
 
