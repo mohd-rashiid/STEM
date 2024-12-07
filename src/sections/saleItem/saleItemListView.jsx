@@ -139,8 +139,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       page: otherProductsTable.page + 1,
       search: otherProductsSearchText || '',
       limit: storedRowsPerPage || otherProductsTable.rowsPerPage,
-      category:
-        activeTab === 'partnership' ? 'PARTNER' : 'OTHER',
+      category: activeTab === 'partnership' ? 'PARTNER' : 'OTHER',
       filterValue: '',
       dispatch,
     };

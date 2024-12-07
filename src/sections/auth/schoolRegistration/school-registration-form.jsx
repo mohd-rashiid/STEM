@@ -523,7 +523,7 @@ export default function SchoolRegistrationForm({ openDialog, email, isNewUser })
             '&:hover': { backgroundColor: '#ED672B', color: 'white' },
           }}
           onClick={() => setActiveTab(2)}
-          disabled={!isValidateCountry || partnerCodeValue && !partnerCodesCheck?.is_verify}
+          disabled={!isValidateCountry || (partnerCodeValue && !partnerCodesCheck?.is_verify)}
         >
           Continue
         </Button>

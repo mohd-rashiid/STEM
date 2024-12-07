@@ -89,7 +89,7 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
         <Typography variant="body2">{title}</Typography>
       </TableCell>
 
-        {/* <TableCell align="start">
+      {/* <TableCell align="start">
           <Label
             variant="soft"
             color={category === 'OTHER' ? 'secondary' : 'info'}
