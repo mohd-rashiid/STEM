@@ -1,6 +1,8 @@
+import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
@@ -9,121 +11,135 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Box,
   Stack,
   Alert,
   Dialog,
   TextField,
   DialogTitle,
+  Autocomplete,
   DialogContent,
   DialogActions,
 } from '@mui/material';
 
-// components
-import { colors } from 'src/theme/colors';
-import { createCountry, updateCountryDetails } from 'src/server/api/country';
+import { getAllCountry} from 'src/server/api/country';
 
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
-CreateStateDialog.propTypes = {
+CreateCountryDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenCountryId: PropTypes.func,
   isUpdate: PropTypes.object,
 };
 
-export default function CreateStateDialog({ open, setOpen, isUpdate, setOpenCountryId }) {
+export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const dispatch = useDispatch();
-
-  const { loading, error } = useSelector((state) => ({
+  const { loading, error, countryList } = useSelector((state) => ({
     loading: state.country.loading,
     error: state.country.error,
+    countryList: state.country.country,
   }));
 
   const isUpdateMode = Boolean(isUpdate?._id);
-  const [flagImagePreview, setFlagImagePreview] = useState([]);
+  // const [flagImagePreview, setFlagImagePreview] = useState([]);
+  // const [existingImage, setExistingImage] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const [countrySearchText, setCountrySearchText] = useState('');
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const initialValues = {
-    country_code: '',
-    currency: '',
-    currency_symbol: '',
-    name: '',
-  };
+  // Prefill default values based on the isUpdate data
+  const defaultValues = useMemo(
+    () => ({
+      name: isUpdate?.name || '',
+     
+    }),
+    [isUpdate]
+  );
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm({
-    defaultValues: initialValues,
+
+
+  const RegisterSchema = Yup.object().shape({
+    name: Yup.string().required('Name is required'),
+   
   });
 
-  // Handle dialog close
+  const methods = useForm({
+    resolver: yupResolver(RegisterSchema),
+    defaultValues,
+  });
+
+  const {
+    reset,
+    // watch,
+    handleSubmit,
+    // formState: { isSubmitting, errors },
+  } = methods;
+
+  const onSubmit = handleSubmit(async (formData) => {
+    console.log('formData', formData);
+
+    // Create the payload with name and selected country
+    // const commonPayload = {
+    //   ...formData,
+    //   selectedCountry: selectedCountry?.value,  // Send selected country value
+    // };
+
+    // Handle create or update
+    // if (isUpdateMode) {
+    //   dispatch(
+    //     updateCountryDetails({
+    //       state: commonPayload,
+    //       countryId: isUpdate._id,
+    //       dispatch,
+    //       handleClose,
+    //     })
+    //   );
+    // } else {
+    //   dispatch(
+    //     createCountry({
+    //       state: commonPayload,
+    //       dispatch,
+    //       handleClose,
+    //     })
+    //   );
+    // }
+  });
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: countrySearchText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountry(credentials));
+  }, [dispatch, countrySearchText]);
+
+  const optionCountry = [
+    { label: 'All', value: '' },
+    ...(countryList.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleCountryAutocompleteChange = (e, newValue) => {
+    setSelectedCountry(newValue || null);
+  };
+
+  const handleCountryTextFieldChange = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
   const handleClose = () => {
     setOpen(false);
-    setOpenCountryId({});
-    reset(initialValues);
-    setFlagImagePreview([]);
+    reset(defaultValues);
+    // setFlagImagePreview([]); // Clear image preview on close
+    // setExistingImage(''); // Clear the existing image
   };
-
-  // Initialize form data for update mode
-  useEffect(() => {
-    if (isUpdateMode) {
-      reset({
-        country_code: isUpdate?.country_code || '',
-        currency: isUpdate?.currency || '',
-        currency_symbol: isUpdate?.currency_symbol || '',
-        name: isUpdate?.name || '',
-      });
-      setFlagImagePreview([
-        {
-          public_id: isUpdate?.flag_image?.public_id || '',
-          url: isUpdate?.flag_image?.url || '',
-        },
-      ]);
-    } else {
-      reset(initialValues);
-      setFlagImagePreview([]);
-    }
-  }, [isUpdateMode, isUpdate, reset, initialValues]);
-
-  // Remove invalid flag image previews
-  useEffect(() => {
-    if (flagImagePreview[0] && (!flagImagePreview[0]?.public_id || !flagImagePreview[0]?.url)) {
-      setFlagImagePreview([]);
-    }
-  }, [flagImagePreview]);
-
-  // Handle form submission
-  const onSubmit = (formData) => {
-    const commonPayload = {
-      ...formData,
-      flag_image: flagImagePreview[0] || {},
-    };
-
-    if (isUpdateMode) {
-      dispatch(
-        updateCountryDetails({
-          state: commonPayload,
-          countryId: isUpdate?._id,
-          dispatch,
-          handleClose,
-        })
-      );
-    } else {
-      dispatch(
-        createCountry({
-          state: commonPayload,
-          dispatch,
-          handleClose,
-        })
-      );
-    }
-  };
+;
 
   return (
     <Dialog
@@ -133,106 +149,62 @@ export default function CreateStateDialog({ open, setOpen, isUpdate, setOpenCoun
       aria-labelledby="responsive-dialog-title"
     >
       <DialogTitle id="responsive-dialog-title">
-        {isUpdateMode ? 'Update State' : 'Create State'}
+        {isUpdateMode ? 'Update Country' : 'Create Country'}
       </DialogTitle>
       <DialogContent sx={{ minWidth: '450px', mt: 5 }}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Stack direction="column" sx={{ mt: 2 }}>
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <Stack direction="column" spacing={2}>
             {error?.message && (
-              <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
-                <Alert severity="error">{error?.message}</Alert>
-              </Stack>
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {error.message}
+              </Alert>
             )}
-            <Stack spacing={2} direction="row" sx={{ marginBottom: '10px' }}>
-              <TextField
+            <Stack spacing={2} direction="row" mt={2}>
+              <RHFTextField
                 required
                 name="name"
                 label="Name"
-                {...register('name', {
-                  required: { value: true, message: 'Name is required' },
-                })}
-                error={!!errors?.name}
-                helperText={errors?.name?.message}
-                sx={{ width: '100%', mb: 2 }}
                 size="small"
                 InputLabelProps={{ shrink: true }}
+                fullWidth
               />
-              <TextField
-                required
-                name="country_code"
-                label="Country Code"
-                {...register('country_code', {
-                  required: { value: true, message: 'Country code is required' },
-                })}
-                error={!!errors?.country_code}
-                helperText={errors?.country_code?.message}
-                sx={{ width: '100%', mb: 2 }}
+              <Autocomplete
+                id="country-select"
+                options={optionCountry}
+                autoHighlight
                 size="small"
-                InputLabelProps={{ shrink: true }}
+                className="small-select"
+                getOptionLabel={(option) => option.label}
+                onChange={handleCountryAutocompleteChange}
+                value={selectedCountry}
+                renderOption={(props, option) => (
+                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Country"
+                    onChange={handleCountryTextFieldChange}
+                    inputProps={{
+                      ...params.inputProps,
+                      autoComplete: 'new-password',
+                    }}
+                  />
+                )}
               />
             </Stack>
-            <Stack spacing={2} direction="row" sx={{ marginBottom: '10px' }}>
-              <TextField
-                required
-                name="currency"
-                label="Currency"
-                {...register('currency', {
-                  required: { value: true, message: 'Currency is required' },
-                })}
-                error={!!errors?.currency}
-                helperText={errors?.currency?.message}
-                sx={{ width: '100%', mb: 2 }}
-                size="small"
-                InputLabelProps={{ shrink: true }}
-              />
-              <TextField
-                required
-                name="currency_symbol"
-                label="Currency Symbol"
-                {...register('currency_symbol', {
-                  required: { value: true, message: 'Currency symbol is required' },
-                })}
-                error={!!errors?.currency_symbol}
-                helperText={errors?.currency_symbol?.message}
-                sx={{ width: '100%', mb: 2 }}
-                size="small"
-                InputLabelProps={{ shrink: true }}
-              />
-            </Stack>
-            <Stack spacing={2} direction="row">
-              <FileUploadCustom
-                uploadUrl="stemxpert"
-                setImagesPreview={setFlagImagePreview}
-                imagesPreview={flagImagePreview}
-                title="Upload Image"
-                isMultiple
-                imageSize={4}
-                // onChangeUpdate={updateProductWhenImageChange}
-                isUpdate={isUpdateMode}
-              />
-            </Stack>
-            <DialogActions sx={{ mt: 2 }}>
-              <Button autoFocus onClick={handleClose}>
-                Cancel
-              </Button>
-              <LoadingButton
-                sx={{
-                  backgroundColor: colors.green,
-                  color: 'white',
-                  padding: '5px 20px',
-                }}
-                size="small"
-                type="submit"
-                variant="contained"
-                color="info"
-                loading={loading}
-                autoFocus
-              >
-                {isUpdateMode ? 'Update' : 'Create'}
-              </LoadingButton>
-            </DialogActions>
           </Stack>
-        </form>
+          <DialogActions sx={{ mt: 3 }}>
+            <Button onClick={handleClose} color="error">
+              Cancel
+            </Button>
+            <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
+              {isUpdateMode ? 'Update' : 'Create'}
+            </LoadingButton>
+          </DialogActions>
+        </FormProvider>
       </DialogContent>
     </Dialog>
   );

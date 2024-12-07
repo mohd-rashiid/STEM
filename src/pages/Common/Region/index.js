@@ -23,9 +23,9 @@ export default function Region() {
   const theme = useTheme();
 
   const [selectedTabType, setSelectedTabType] = useState('country');
-  const [openDialogType, setOpenDialogType] = useState(null);
-  // const [openCountryId, setOpenCountryId] = useState(null); // State to track country ID
-  const [isUpdate, setIsUpdate] = useState(null); // State to track update object
+  const [openDialogType, setOpenDialogType] = useState(null); 
+  // const [openCountryId, setOpenCountryId] = useState(null); 
+  const [isUpdate, setIsUpdate] = useState(null); 
 
   // Tabs configuration
   const TABS = [
@@ -45,14 +45,14 @@ export default function Region() {
 
   const handleCloseDialog = () => {
     setOpenDialogType(null);
-    setIsUpdate(null);
+    setIsUpdate(null); 
   };
 
-  const handleEditCountry = (countryId, countryData) => {
-    // setOpenCountryId(countryId);
-    setIsUpdate(countryData);
-    setOpenDialogType('country'); // Open the dialog for editing
-  };
+  // const handleEditCountry = (countryId, countryData) => {
+  //   setOpenCountryId(countryId);
+  //   setIsUpdate(countryData);
+  //   setOpenDialogType('country'); 
+  // };
 
   const getHeadingText = () => {
     switch (selectedTabType) {
@@ -117,7 +117,9 @@ export default function Region() {
         </Tabs>
 
         <Box sx={{ p: 3 }}>
-          {selectedTabType === 'country' && <CountryPage onEditCountry={handleEditCountry} />}
+          {selectedTabType === 'country' && (
+            <CountryPage  />
+          )}
           {selectedTabType === 'state' && <StatePage />}
           {selectedTabType === 'district' && <DistrictPage />}
           {selectedTabType === 'taluk' && <TalukPage />}
@@ -134,13 +136,25 @@ export default function Region() {
         />
       )}
       {openDialogType === 'state' && (
-        <CreateStateDialog open setOpen={handleCloseDialog} isUpdate={isUpdate} />
+        <CreateStateDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
       )}
       {openDialogType === 'district' && (
-        <CreateDistrictDialog open setOpen={handleCloseDialog} isUpdate={isUpdate} />
+        <CreateDistrictDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
       )}
       {openDialogType === 'taluk' && (
-        <CreateTalukDialog open setOpen={handleCloseDialog} isUpdate={isUpdate} />
+        <CreateTalukDialog
+          open
+          setOpen={handleCloseDialog}
+          isUpdate={isUpdate}
+        />
       )}
     </>
   );

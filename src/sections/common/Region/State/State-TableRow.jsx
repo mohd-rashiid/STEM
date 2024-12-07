@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 
 import TableRow from '@mui/material/TableRow';
@@ -6,6 +7,9 @@ import { Stack, IconButton, Typography } from '@mui/material';
 
 import Iconify from 'src/components/iconify';
 
+import CreateStateDialog from './StateCreate';
+import DeleteConfirmDialog from '../../DeleteConfirm';
+
 // ----------------------------------------------------------------------
 
 export default function StateTableRow({ row, selected, type, tab }) {
@@ -13,7 +17,19 @@ export default function StateTableRow({ row, selected, type, tab }) {
 
   const { country, name } = row;
 
+  const [isUpdate, setIsUpdate] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  const handleDeleteClick = () => {
+    setDeleteDialogOpen(true);
+  };
+  const handleConfirmDelete = () => {
+    setDeleteDialogOpen(false);
+    // onDelete(_id); // Pass the ID to the parent for deletion
+  };
+
   return (
+    <>
     <TableRow hover selected={selected}>
       <TableCell>
         <Typography variant="body2">{country?.name}</Typography>
@@ -32,12 +48,29 @@ export default function StateTableRow({ row, selected, type, tab }) {
         <IconButton
           size="large"
           color="error"
-          // onClick={() => handleDeleteClick(item)}
+          onClick={handleDeleteClick} 
         >
           <Iconify icon="eva:trash-2-outline" />
         </IconButton>
       </Stack>
     </TableRow>
+     {isUpdate && (
+      <CreateStateDialog
+        open={isUpdate}
+        setOpen={setIsUpdate} 
+        isUpdate={row} 
+      />
+    )}
+     {deleteDialogOpen && (
+      <DeleteConfirmDialog
+        open={deleteDialogOpen}
+        setOpen={setDeleteDialogOpen} 
+        onConfirmClick={handleConfirmDelete} 
+        item={row} 
+        title={name} 
+      />
+    )}
+    </>
   );
 }
 

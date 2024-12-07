@@ -17,7 +17,7 @@ export default function TalukTableToolbar({
   selectedState,
   onSearch,
 }) {
-  console.log('selectedStatejknjknjk', selectedState);
+  console.log('selectedState', selectedState);
 
   const dispatch = useDispatch();
   const {
@@ -100,7 +100,7 @@ export default function TalukTableToolbar({
       limit: 10,
     };
     dispatch(getAllDistrict(credentials));
-  }, [dispatch, selectedcountry, selectedState.value, districtSearchText]);
+  }, [dispatch,selectedState.value, districtSearchText]);
 
   const optionDistrict = [
     { label: 'All', value: '' },

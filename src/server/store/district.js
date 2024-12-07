@@ -1,13 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 // import { covertToJSON } from '../../utils/stateToJson';
-import {
-  //   createCountry,
-  //   getAllCountry,
-  //   deleteCountry,
-  //   getCountryDetails,
-  getAllDistrict,
-} from '../api/district';
+// import {
+//   //   createCountry,
+//   //   getAllCountry,
+//   //   deleteCountry,
+//   //   getCountryDetails,
+//   getAllDistrict, 
+// } from '../api/district';
+import { getAllDistrict } from '../api/district';
 
 export const districtSlice = createSlice({
   name: 'district',

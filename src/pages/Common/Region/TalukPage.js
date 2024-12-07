@@ -86,22 +86,14 @@ export default function TalukPage() {
     const credentials = {
       page: page + 1,
       search: searchText,
-      country: selectedState?.value,
+      country: selectedcountry?.value,
       state: selectedState?.value,
       district: selectedDistrict?.value,
       dispatch,
       limit: storedRowsPerPage || limit,
     };
     dispatch(getAllTaluk(credentials));
-  }, [
-    dispatch,
-    page,
-    limit,
-    searchText,
-    storedRowsPerPage,
-    selectedState?.value,
-    selectedDistrict?.value,
-  ]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedState?.value, selectedDistrict?.value, selectedcountry?.value]);
 
   //   const handleCloseDeleteDialog = () => {
   //     setOpenDeleteConfirmDialog(false);
