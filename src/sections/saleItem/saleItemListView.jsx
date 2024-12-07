@@ -130,17 +130,16 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { id: 'action', label: 'Action' },
   ];
 
-  if (activeTab !== 'partnership') {
-    OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
-  }
+  // if (activeTab !== 'partnership') {
+  //   OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
+  // }
 
   useEffect(() => {
     const otherProductCredentials = {
       page: otherProductsTable.page + 1,
       search: otherProductsSearchText || '',
       limit: storedRowsPerPage || otherProductsTable.rowsPerPage,
-      category:
-        activeTab === 'partnership' ? 'PARTNER' : otherProductsCategory?.toLocaleUpperCase(),
+      category: activeTab === 'partnership' ? 'PARTNER' : 'OTHER',
       filterValue: '',
       dispatch,
     };

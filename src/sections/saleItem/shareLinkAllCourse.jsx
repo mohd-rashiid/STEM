@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
 import { Box, Stack } from '@mui/material';
 
@@ -35,9 +35,18 @@ export default function ShareLinkAllCourse() {
     }
   };
 
+  useEffect(() => {
+    if (location?.state) {
+      handleScroll(location?.state);
+      setTimeout(() => {
+        tableSection?.current?.scrollIntoView({ behavior: 'smooth' });
+      }, 500);
+    }
+  }, [location?.state]);
+
   return (
     <Box sx={{ p: 2 }}>
-      <SaleItemCards isView handleScroll={handleScroll} />
+      <SaleItemCards handleScroll={handleScroll} />
 
       <Stack ref={tableSection} sx={{ marginTop: 5 }}>
         {location?.pathname === `${paths.dashboard.root}/app` ? (

@@ -30,7 +30,7 @@ export const getAllLmsExamCertificate = createAsyncThunk(
     try {
       const response = await get(
         `/student-certificate/admin/all?page=${page || 1}&search=${search || ''}&limit=${
-          limit || 10
+          limit || 5
         }&student=${student || ''}&exam=${exam || ''}&course=${course || ''}`
       );
       // console.log(response);
