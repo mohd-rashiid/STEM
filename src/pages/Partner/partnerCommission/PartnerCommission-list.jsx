@@ -93,7 +93,7 @@ export default function PartneredCommission() {
   const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerCommissionList?.response?.total;
+  const totalPage = partnerCommissionList?.total;
   console.log(tableData);
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -143,7 +143,7 @@ export default function PartneredCommission() {
   ]);
 
   useEffect(() => {
-    setTableData(partnerCommissionList?.response?.partnerCommissions);
+    setTableData(partnerCommissionList?.partnerCommissions);
   }, [partnerCommissionList]);
 
   const dataInPage = [];
@@ -157,19 +157,19 @@ export default function PartneredCommission() {
       value: 'school',
       label: 'School',
       color: 'info',
-      count: partnerCommissionList?.response?.count?.totalSchoolCount,
+      count: partnerCommissionList?.count?.totalSchoolCount,
     },
     {
       value: 'course',
       label: 'Course',
       color: 'success',
-      count: partnerCommissionList?.response?.count?.totalCourseCount,
+      count: partnerCommissionList?.count?.totalCourseCount,
     },
     {
       value: 'product',
       label: 'Product',
       color: 'error',
-      count: partnerCommissionList?.response?.count?.totalProductCount,
+      count: partnerCommissionList?.count?.totalProductCount,
     },
 
     // {
