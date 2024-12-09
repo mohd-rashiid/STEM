@@ -213,8 +213,8 @@ export function useNavData() {
         subheader: 'SETTINGS',
         items: [
           {
-            title: 'Countries',
-            path: paths.dashboard.country,
+            title: 'Regions',
+            path: paths.dashboard.region,
             icon: <FlagIcon />,
             info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
           },

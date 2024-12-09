@@ -59,7 +59,7 @@ export const paths = {
 
     profile: `${ROOTS.DASHBOARD}/profile`,
 
-    country: `${ROOTS.DASHBOARD}/country`,
+    region: `${ROOTS.DASHBOARD}/region`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     registrations: `${ROOTS.DASHBOARD}/registrations`,
     registration_view: (id) => `${ROOTS.DASHBOARD}/registration/${id}`,
