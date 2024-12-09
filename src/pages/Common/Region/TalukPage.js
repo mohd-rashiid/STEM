@@ -32,7 +32,7 @@ import { TableHeadCustom, TablePaginationCustom } from 'src/components/table';
 
 // import ListHead from 'src/sections/common/ListHead';
 // import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import { getAllTaluk } from 'src/server/api/taluk';
+import { deleteTaluk, getAllTaluk } from 'src/server/api/taluk';
 
 import TalukTableRow from 'src/sections/common/Region/Taluk/Taluk-TableRow';
 // import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
@@ -132,6 +132,17 @@ export default function TalukPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
+
+  const handleDelete = (id) => {
+
+    console.log('id in page',id);
+    
+    const credentials = {
+      dispatch,
+      talukId:id,
+    };
+    dispatch(deleteTaluk(credentials));
+  };
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
   //   const handleDeleteClick = (item) => {
@@ -261,8 +272,8 @@ export default function TalukPage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      //   onDeleteClick={() => handleDeleteClick(row)}
-                    />
+                      onDelete = {handleDelete}                    />
+               
                   ))}
                 </TableBody>
               </>

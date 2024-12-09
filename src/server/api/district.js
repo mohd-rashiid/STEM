@@ -1,27 +1,28 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get } from './http';
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
-// export const createCountry = createAsyncThunk(
-//   'country/create',
-//   async ({ state, dispatch, handleClose, handleClear }) => {
-//     try {
-//       const URL = `/country/admin/new`;
-//       const response = await post(URL, state);
-//       if (response) {
-//         handleClose();
-//         handleClear();
-//         dispatch(activeSnack({ type: 'success', message: 'country created successfully' }));
-//         return response;
-//       }
-//       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-//     } catch (error) {
-//       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-//       throw error?.response?.data?.message;
-//     }
-//   }
-// );
+export const createDistrict = createAsyncThunk(
+  'district/create',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `district/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        dispatch(activeSnack({ type: 'success', message: 'district created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 
 export const getAllDistrict = createAsyncThunk(
   'district/list',
@@ -59,45 +60,45 @@ export const getAllDistrict = createAsyncThunk(
 //   }
 // );
 
-// export const updateCountryDetails = createAsyncThunk(
-//   'country/update',
-//   async ({ state, countryId, dispatch, handleClose, handleClear }) => {
-//     try {
-//       const URL = `/country/admin/${countryId}`;
+export const updateDistrictDetails = createAsyncThunk(
+  'country/update',
+  async ({ state, districtId, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/district/admin/${districtId}`;
 
-//       const response = await put(URL, state);
-//       if (response) {
-//         if (handleClose) {
-//           handleClose();
-//         }
-//         dispatch(activeSnack({ type: 'success', message: 'country updated Successfully' }));
-//         return response;
-//       }
-//       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-//     } catch (error) {
-//       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-//       throw error?.response?.data?.message;
-//     }
-//   }
-// );
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'district updated Successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
-// export const deleteCountry = createAsyncThunk(
-//   'country/delete',
-//   async ({ countryId, dispatch, handleCloseDeleteDialog }) => {
-//     try {
-//       const response = await del(`/country/admin/${countryId}/`);
-//       if (response) {
-//         handleCloseDeleteDialog();
-//         dispatch(activeSnack({ type: 'success', message: 'country deleted Successfully' }));
-//         return response?._id;
-//       }
-//       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-//     } catch (error) {
-//       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-//       throw error?.response?.data?.message;
-//     }
-//   }
-// );
+export const deleteDistrict = createAsyncThunk(
+  'district/delete',
+  async ({ districtId, dispatch, handleCloseDeleteDialog }) => {
+    try {
+      const response = await del(`/district/admin/${districtId}/`);
+      if (response) {
+        handleCloseDeleteDialog();
+        dispatch(activeSnack({ type: 'success', message: 'district deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 // export const getAllCountries = createAsyncThunk(
 //   'country/list',

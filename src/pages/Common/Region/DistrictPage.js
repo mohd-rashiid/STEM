@@ -32,7 +32,7 @@ import { TableHeadCustom, TablePaginationCustom } from 'src/components/table';
 
 // import ListHead from 'src/sections/common/ListHead';
 // import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import { getAllDistrict } from 'src/server/api/district';
+import { deleteDistrict, getAllDistrict } from 'src/server/api/district';
 
 import DistrictTableRow from 'src/sections/common/Region/District/District-TableRow';
 // import CreateCountryDialog from 'src/sections/countrys/CountryCreate';
@@ -121,6 +121,19 @@ export default function DistrictPage() {
     setPage(0);
     setLimit(parseInt(event.target.value, 10));
   };
+
+
+  const handleDelete = (id) => {
+
+    console.log('id in page',id);
+    
+    const credentials = {
+      dispatch,
+      districtId:id,
+    };
+    dispatch(deleteDistrict(credentials));
+
+  }
 
   // const handleFilterByName = (event) => {
   //   setPage(0);
@@ -254,8 +267,8 @@ export default function DistrictPage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      //   onDeleteClick={() => handleDeleteClick(row)}
-                    />
+                      onDelete = {handleDelete}                    />
+                   
                   ))}
                 </TableBody>
               </>

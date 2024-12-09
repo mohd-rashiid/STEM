@@ -22,9 +22,11 @@ export default function DistrictTableToolbar({
   } = useSelector((state) => ({
     loading: state.partner.loading,
     countryList: state.country.country,
-    stateList: state.state.states,
+    stateList: state.state.stateList,
   }));
 
+  console.log('stateList', stateList);
+  
   const [countrySearchText, setCountrySearchText] = useState('');
   const [stateSearchText, setstateSearchText] = useState('');
 

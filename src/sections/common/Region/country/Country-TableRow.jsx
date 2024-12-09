@@ -5,10 +5,10 @@ import { Stack, TableRow, TableCell, CardMedia, IconButton } from '@mui/material
 
 import Iconify from 'src/components/iconify';
 
+import ConfirmDialog from '../../DeleteConfirm';
 import CreateCountryDialog from './CountryCreate';
-import DeleteConfirmDialog from '../../DeleteConfirm';
 
-export default function CountryTableRow({ row, selected }) {
+export default function CountryTableRow({ row, selected, onDelete }) {
   const { country_code, currency, currency_symbol, flag_image, name } = row;
 
   const [isUpdate, setIsUpdate] = useState(false);
@@ -17,9 +17,12 @@ export default function CountryTableRow({ row, selected }) {
   const handleDeleteClick = () => {
     setDeleteDialogOpen(true);
   };
+
   const handleConfirmDelete = () => {
+    console.log('in row funtion');
+    
     setDeleteDialogOpen(false);
-    // onDelete(_id); // Pass the ID to the parent for deletion
+    onDelete(row._id); 
   };
 
   return (
@@ -67,15 +70,14 @@ export default function CountryTableRow({ row, selected }) {
         </TableCell>
       </TableRow>
 
-      {/* Conditional Rendering for Dialog */}
+      {/* Conditional Rendering for Dialogs */}
       {isUpdate && <CreateCountryDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
       {deleteDialogOpen && (
-        <DeleteConfirmDialog
+        <ConfirmDialog
           open={deleteDialogOpen}
           setOpen={setDeleteDialogOpen}
           onConfirmClick={handleConfirmDelete}
-          item={row}
-          title={name}
+          title={`Delete ${name}?`}
         />
       )}
     </>
@@ -85,4 +87,5 @@ export default function CountryTableRow({ row, selected }) {
 CountryTableRow.propTypes = {
   row: PropTypes.object.isRequired,
   selected: PropTypes.bool,
+  onDelete: PropTypes.func.isRequired, // Prop to handle the delete action
 };

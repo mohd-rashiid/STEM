@@ -1,12 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// import { covertToJSON } from '../../utils/stateToJson';
+import { covertToJSON } from '../../utils/stateToJson';
 import {
-  //   createCountry,
-  //   getAllCountry,
+  createTaluk,
+    //   getAllCountry,
   //   deleteCountry,
   //   getCountryDetails,
   getAllTaluk,
+  deleteTaluk,
+  updateTalukDetails,
 } from '../api/taluk';
 
 export const talukSlice = createSlice({
@@ -17,7 +19,7 @@ export const talukSlice = createSlice({
     // staff
     taluk: {},
     staffDropList: [],
-    talukDetails: {},
+    TalukDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -26,28 +28,28 @@ export const talukSlice = createSlice({
   },
   extraReducers: {
     // create staff details
-    // [createCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [createCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const newCountrysList = jsonState?.countries;
+    [createTaluk.pending]: (state) => {
+      state.loading = true;
+    },
+    [createTaluk.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.taluk;
+      const newTalukList = jsonState?.taluks;
 
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: Array.isArray(newCountrysList)
-    //       ? [action.payload, ...newCountrysList]
-    //       : [action.payload],
-    //   };
-    //   state.loading = false;
-    //   state.CountryDetails = action.payload;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [createCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+      const modifiedTalukList = {
+        ...jsonState,
+        countries: Array.isArray(newTalukList)
+          ? [action.payload, ...newTalukList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.TalukDetails = action.payload;
+      state.taluk = modifiedTalukList;
+      state.error = {};
+    },
+    [createTaluk.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
     // get all country
     [getAllTaluk.pending]: (state) => {
@@ -62,6 +64,34 @@ export const talukSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+
+    [updateTalukDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateTalukDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.taluk;
+      const modifiedTalukList = {
+        ...jsonState,
+        taluks: jsonState.taluks?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.country = modifiedCountryList;
+      state.TalukDetails = action.payload;
+      state.taluk = modifiedTalukList;
+      state.error = {};
+    },
+
+    [updateTalukDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
+
 
     // // get single staff details
     // [getCountryDetails.pending]: (state) => {
@@ -119,23 +149,23 @@ export const talukSlice = createSlice({
     //   state.error = action.error;
     // },
 
-    // [deleteCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [deleteCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: jsonState.countries?.filter((country) => country._id !== action.payload),
-    //   };
-    //   state.loading = false;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [deleteCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+    [deleteTaluk.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteTaluk.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.taluk;
+      const modifiedTalukList = {
+        ...jsonState,
+        taluks: jsonState.taluks?.filter((taluk) => taluk._id !== action.payload),
+      };
+      state.loading = false;
+      state.taluk = modifiedTalukList;
+      state.error = {};
+    },
+    [deleteTaluk.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 export const { clearStaffError } = talukSlice.actions;

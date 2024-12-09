@@ -12,6 +12,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
   Box,
+  Grid,
   Stack,
   Alert,
   Dialog,
@@ -23,6 +24,7 @@ import {
 } from '@mui/material';
 
 import { getAllCountry } from 'src/server/api/country';
+import { createState, updateStateDetails } from 'src/server/api/state';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 
@@ -44,8 +46,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
   }));
 
   const isUpdateMode = Boolean(isUpdate?._id);
-  // const [flagImagePreview, setFlagImagePreview] = useState([]);
-  // const [existingImage, setExistingImage] = useState('');
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [countrySearchText, setCountrySearchText] = useState('');
 
@@ -66,41 +66,25 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     defaultValues,
   });
 
-  const {
-    reset,
-    // watch,
-    handleSubmit,
-    // formState: { isSubmitting, errors },
-  } = methods;
+  const { reset, handleSubmit } = methods;
 
   const onSubmit = handleSubmit(async (formData) => {
-    console.log('formData', formData);
-
-    // Create the payload with name and selected country
-    // const commonPayload = {
-    //   ...formData,
-    //   selectedCountry: selectedCountry?.value,  // Send selected country value
-    // };
-
-    // Handle create or update
-    // if (isUpdateMode) {
-    //   dispatch(
-    //     updateCountryDetails({
-    //       state: commonPayload,
-    //       countryId: isUpdate._id,
-    //       dispatch,
-    //       handleClose,
-    //     })
-    //   );
-    // } else {
-    //   dispatch(
-    //     createCountry({
-    //       state: commonPayload,
-    //       dispatch,
-    //       handleClose,
-    //     })
-    //   );
-    // }
+    if (isUpdateMode) {
+      dispatch(
+        updateStateDetails({
+          state: { ...formData, country: selectedCountry?.value },
+          stateId: isUpdate._id,
+          dispatch,
+          handleClose,
+        })
+      );
+    } else {
+      const credentials = {
+        ...formData,
+        country: selectedCountry?.value,
+      };
+      dispatch(createState({ state: credentials, dispatch, handleClose }));
+    }
   });
 
   useEffect(() => {
@@ -112,6 +96,16 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     };
     dispatch(getAllCountry(credentials));
   }, [dispatch, countrySearchText]);
+
+  useEffect(() => {
+    if (isUpdate && isUpdate.country) {
+      const countryOption = {
+        label: isUpdate.country.name,
+        value: isUpdate.country._id,
+      };
+      setSelectedCountry(countryOption);
+    }
+  }, [isUpdate]);
 
   const optionCountry = [
     { label: 'All', value: '' },
@@ -132,9 +126,9 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
   const handleClose = () => {
     setOpen(false);
     reset(defaultValues);
-    // setFlagImagePreview([]); // Clear image preview on close
-    // setExistingImage(''); // Clear the existing image
+    setSelectedCountry(null);
   };
+
   return (
     <Dialog
       fullScreen={fullScreen}
@@ -145,7 +139,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
       <DialogTitle id="responsive-dialog-title">
         {isUpdateMode ? 'Update Country' : 'Create Country'}
       </DialogTitle>
-      <DialogContent sx={{ minWidth: '450px', mt: 5 }}>
+      <DialogContent sx={{ minWidth: '450px' }}>
         <FormProvider methods={methods} onSubmit={onSubmit}>
           <Stack direction="column" spacing={2}>
             {error?.message && (
@@ -153,45 +147,56 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
                 {error.message}
               </Alert>
             )}
-            <Stack spacing={2} direction="row" mt={2}>
-              <RHFTextField
-                required
-                name="name"
-                label="Name"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
-              <Autocomplete
-                id="country-select"
-                options={optionCountry}
-                autoHighlight
-                size="small"
-                className="small-select"
-                getOptionLabel={(option) => option.label}
-                onChange={handleCountryAutocompleteChange}
-                value={selectedCountry}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Country"
-                    onChange={handleCountryTextFieldChange}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password',
-                    }}
-                  />
-                )}
-              />
-            </Stack>
+
+            <Grid container spacing={2} mt={1}>
+              {/* Name Field */}
+              <Grid item xs={12}>
+                <RHFTextField
+                  required
+                  name="name"
+                  label="Name"
+                  size="small"
+                  InputLabelProps={{ shrink: true }}
+                  fullWidth
+                />
+              </Grid>
+
+              {/* Country Autocomplete */}
+              <Grid item xs={12}>
+                <Autocomplete
+                  id="country-select"
+                  options={optionCountry}
+                  autoHighlight
+                  size="small"
+                  className="small-select"
+                  getOptionLabel={(option) => option.label || ''}
+                  onChange={handleCountryAutocompleteChange}
+                  value={selectedCountry}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      name="country"
+                      label="Country"
+                      onChange={handleCountryTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                      fullWidth
+                    />
+                  )}
+                  fullWidth
+                />
+              </Grid>
+            </Grid>
           </Stack>
           <DialogActions sx={{ mt: 3 }}>
-            <Button onClick={handleClose} color="error">
+            <Button onClick={handleClose} sx={{ color: 'black' }}>
               Cancel
             </Button>
             <LoadingButton type="submit" variant="contained" color="success" loading={loading}>

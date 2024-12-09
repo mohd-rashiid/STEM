@@ -1,12 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// import { covertToJSON } from '../../utils/stateToJson';
+import { covertToJSON } from '../../utils/stateToJson';
 import {
-  //   createCountry,
+  createState,
   //   getAllCountry,
-  //   deleteCountry,
+  deleteState,
   //   getCountryDetails,
   getAllState,
+  updateStateDetails,
 } from '../api/state';
 
 export const stateSlice = createSlice({
@@ -15,7 +16,7 @@ export const stateSlice = createSlice({
     loading: false,
     error: {},
     // staff
-    states: {},
+    stateList: {},
     staffDropList: [],
     StateDetails: {},
   },
@@ -26,28 +27,28 @@ export const stateSlice = createSlice({
   },
   extraReducers: {
     // create staff details
-    // [createCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [createCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const newCountrysList = jsonState?.countries;
+    [createState.pending]: (state) => {
+      state.loading = true;
+    },
+    [createState.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.stateList;
+      const newStateList = jsonState?.states;
 
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: Array.isArray(newCountrysList)
-    //       ? [action.payload, ...newCountrysList]
-    //       : [action.payload],
-    //   };
-    //   state.loading = false;
-    //   state.CountryDetails = action.payload;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [createCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+      const modifiedStateList = {
+        ...jsonState,
+        states: Array.isArray(newStateList)
+          ? [action.payload, ...newStateList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.StateDetails = action.payload;
+      state.stateList = modifiedStateList;
+      state.error = {};
+    },
+    [createState.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
     // get all country
     [getAllState.pending]: (state) => {
@@ -55,18 +56,39 @@ export const stateSlice = createSlice({
     },
     [getAllState.fulfilled]: (state, action) => {
       state.loading = false;
-      state.states = action.payload;
+      state.stateList = action.payload;
       state.error = {};
     },
     [getAllState.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
+// update state detiels
 
-    // // get single staff details
-    // [getCountryDetails.pending]: (state) => {
-    //   state.loading = true;
-    // },
+    [updateStateDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateStateDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.state;
+      const modifiedStateList = {
+        ...jsonState,
+        states: jsonState.states?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.country = modifiedCountryList;
+      state.StateDetails = action.payload;
+      state.state = modifiedStateList;
+      state.error = {};
+    },
+
+    [updateStateDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // [getCountryDetails.fulfilled]: (state, action) => {
     //   state.loading = false;
     //   state.CountryDetails = action.payload;
@@ -119,23 +141,23 @@ export const stateSlice = createSlice({
     //   state.error = action.error;
     // },
 
-    // [deleteCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [deleteCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: jsonState.countries?.filter((country) => country._id !== action.payload),
-    //   };
-    //   state.loading = false;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [deleteCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+    [deleteState.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteState.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.stateList;
+      const modifiedStateList = {
+        ...jsonState,
+        state: jsonState.states?.filter((stat) => stat._id !== action.payload),
+      };
+      state.loading = false;
+      state.stateList = modifiedStateList;
+      state.error = {};
+    },
+    [deleteState.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 export const { clearStaffError } = stateSlice.actions;

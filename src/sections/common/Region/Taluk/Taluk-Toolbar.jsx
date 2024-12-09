@@ -28,7 +28,7 @@ export default function TalukTableToolbar({
   } = useSelector((state) => ({
     loading: state.partner.loading,
     countryList: state.country.country,
-    stateList: state.state.states,
+    stateList: state.state.stateList,
     districtList: state.district.district,
   }));
 

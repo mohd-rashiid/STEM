@@ -22,8 +22,8 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-import { getAllState } from 'src/server/api/state';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { deleteState, getAllState } from 'src/server/api/state';
 // import { getAllCountry, deleteCountry } from 'src/server/api/country';
 
 // components
@@ -52,12 +52,14 @@ export default function StatePage() {
 
   const { loading, stateList } = useSelector((state) => ({
     loading: state.state.loading,
-    stateList: state.state.states,
+    stateList: state.state.stateList,
   }));
 
+  console.log('stateListkkkkk', stateList);
+  
   const [Type, setType] = useState({
     tab: 0,
-    label: 'courses',
+    label: 'states',
   });
 
   //   const [openCountryId, setOpenCountryId] = useState({});
@@ -115,6 +117,19 @@ export default function StatePage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
+
+ 
+
+  const handleDelete = (id) => {
+
+    console.log('id in page',id);
+    
+    const credentials = {
+      dispatch,
+      stateId:id,
+    };
+    dispatch(deleteState(credentials));
+  };
   // const handleFilterByName = (event) => {
   //   setPage(0);
   //   setSearchText(event.target.value);
@@ -252,8 +267,7 @@ export default function StatePage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      //   onDeleteClick={() => handleDeleteClick(row)}
-                    />
+                      onDelete = {handleDelete}                    />
                   ))}
                 </TableBody>
               </>

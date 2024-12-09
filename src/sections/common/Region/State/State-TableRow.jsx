@@ -12,8 +12,7 @@ import DeleteConfirmDialog from '../../DeleteConfirm';
 
 // ----------------------------------------------------------------------
 
-export default function StateTableRow({ row, selected, type, tab }) {
-  console.log('row state', row);
+export default function StateTableRow({ row, selected, onDelete }) {
 
   const { country, name } = row;
 
@@ -24,9 +23,11 @@ export default function StateTableRow({ row, selected, type, tab }) {
     setDeleteDialogOpen(true);
   };
   const handleConfirmDelete = () => {
+
+    console.log('delte fucntion row');
+    
     setDeleteDialogOpen(false);
-    // onDelete(_id); // Pass the ID to the parent for deletion
-  };
+    onDelete(row._id);   };
 
   return (
     <>
@@ -38,16 +39,20 @@ export default function StateTableRow({ row, selected, type, tab }) {
 
         <TableCell align="left">{name}</TableCell>
         <Stack direction="row">
-          <IconButton
-            size="large"
-            color="inherit"
-            // onClick={() => handleEditClick(item)}
-          >
-            <Iconify icon="eva:edit-fill" />
-          </IconButton>
-          <IconButton size="large" color="error" onClick={handleDeleteClick}>
-            <Iconify icon="eva:trash-2-outline" />
-          </IconButton>
+        <IconButton
+              size="large"
+              color="inherit"
+              onClick={() => setIsUpdate(true)} 
+            >
+              <Iconify icon="eva:edit-fill" />
+            </IconButton>
+            <IconButton
+              size="large"
+              color="error"
+              onClick={handleDeleteClick} // Open delete confirmation dialog
+            >
+              <Iconify icon="eva:trash-2-outline" />
+            </IconButton>
         </Stack>
       </TableRow>
       {isUpdate && <CreateStateDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
@@ -67,6 +72,6 @@ export default function StateTableRow({ row, selected, type, tab }) {
 StateTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
-  type: PropTypes.any,
-  tab: PropTypes.any,
+  onDelete: PropTypes.any,
+  
 };

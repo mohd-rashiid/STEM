@@ -30,10 +30,10 @@ import { getAllCountry, deleteCountry } from 'src/server/api/country';
 import { TableHeadCustom, TablePaginationCustom } from 'src/components/table';
 
 // import ListHead from 'src/sections/common/ListHead';
-import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
+// import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CountryToolbar from 'src/sections/common/Region/country/Country-Toolbar';
 import CountryTableRow from 'src/sections/common/Region/country/Country-TableRow';
-import CreateCountryDialog from 'src/sections/common/Region/country/CountryCreate';
+// import CreateCountryDialog from 'src/sections/common/Region/country/CountryCreate';
 
 // ----------------------------------------------------------------------
 
@@ -63,9 +63,9 @@ export default function CountryPage() {
     label: 'courses',
   });
 
-  const [openCountryId, setOpenCountryId] = useState({});
-  const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
-  const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
+  // const [openCountryId, setOpenCountryId] = useState({});
+  // const [openCreateCountryDialog, setOpenCreateCountryDialog] = useState(false);
+  // const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
   // const [sortDirection, setSortDirection] = useState('asc');
   // const [sortBy, setSortBy] = useState('');
@@ -89,9 +89,6 @@ export default function CountryPage() {
     dispatch(getAllCountry(credentials));
   }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
-  const handleCloseDeleteDialog = () => {
-    setOpenDeleteConfirmDialog(false);
-  };
 
   // const handleRequestSort = (event, property) => {
   //   const isAsc = sortBy === property && sortDirection === 'asc';
@@ -124,26 +121,26 @@ export default function CountryPage() {
 
   // const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
-  const handleDeleteClick = (item) => {
-    setOpenCountryId(item);
-    setOpenDeleteConfirmDialog(true);
-  };
+  // const handleDeleteClick = (item) => {
+  //   setOpenCountryId(item);
+  //   setOpenDeleteConfirmDialog(true);
+  // };
 
-  const handleDeleteConfirmClick = () => {
+  const handleDelete = (id) => {
     const credentials = {
       dispatch,
-      countryId: openCountryId?._id,
-      handleCloseDeleteDialog,
+      countryId:id,
     };
     dispatch(deleteCountry(credentials));
   };
+ 
 
-  const handleEditClick = (item) => {
-    if (item) {
-      setOpenCountryId(item);
-    }
-    setOpenCreateCountryDialog(true);
-  };
+  // const handleEditClick = (item) => {
+  //   if (item) {
+  //     setOpenCountryId(item);
+  //   }
+  //   setOpenCreateCountryDialog(true);
+  // };
 
   // const handleTabChange = (event, newValue) => {
   //   setSelectedTabType(newValue); // Directly set the tab's value (e.g., "country", "state")
@@ -153,22 +150,22 @@ export default function CountryPage() {
   return (
     <>
       <MetaHelmet title="Region" />
-      {openCreateCountryDialog && (
+      {/* {openCreateCountryDialog && (
         <CreateCountryDialog
           setOpen={setOpenCreateCountryDialog}
           open={openCreateCountryDialog}
           isUpdate={openCountryId}
           setOpenCountryId={setOpenCountryId}
         />
-      )}
+      )} */}
 
-      <DeleteConfirmDialog
+      {/* <DeleteConfirmDialog
         onConfirmClick={handleDeleteConfirmClick}
         setOpen={setOpenDeleteConfirmDialog}
         open={openDeleteConfirmDialog}
         item={[openCountryId.name]}
         title="Region"
-      />
+      /> */}
 
       <Card>
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
@@ -245,9 +242,9 @@ export default function CountryPage() {
                             : [...prev, row._id]
                         )
                       }
-                      onEditClick={() => handleEditClick(row)}
-                      onDeleteClick={() => handleDeleteClick(row)}
-                    />
+                      // onEditClick={() => handleEditClick(row)}
+                      onDelete={handleDelete}
+                      />
                   ))}
                 </TableBody>
               </>

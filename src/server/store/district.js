@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// import { covertToJSON } from '../../utils/stateToJson';
+import { covertToJSON } from '../../utils/stateToJson';
 // import {
 //   //   createCountry,
 //   //   getAllCountry,
@@ -8,7 +8,7 @@ import { createSlice } from '@reduxjs/toolkit';
 //   //   getCountryDetails,
 //   getAllDistrict,
 // } from '../api/district';
-import { getAllDistrict } from '../api/district';
+import { getAllDistrict, createDistrict, deleteDistrict, updateDistrictDetails } from '../api/district';
 
 export const districtSlice = createSlice({
   name: 'district',
@@ -18,7 +18,7 @@ export const districtSlice = createSlice({
     // staff
     district: {},
     staffDropList: [],
-    StateDetails: {},
+    DistrictDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -27,28 +27,28 @@ export const districtSlice = createSlice({
   },
   extraReducers: {
     // create staff details
-    // [createCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [createCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const newCountrysList = jsonState?.countries;
+    [createDistrict.pending]: (state) => {
+      state.loading = true;
+    },
+    [createDistrict.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.district;
+      const newDitrictsList = jsonState?.districts;
 
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: Array.isArray(newCountrysList)
-    //       ? [action.payload, ...newCountrysList]
-    //       : [action.payload],
-    //   };
-    //   state.loading = false;
-    //   state.CountryDetails = action.payload;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [createCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+      const modifiedDistrictList = {
+        ...jsonState,
+        countries: Array.isArray(newDitrictsList)
+          ? [action.payload, ...newDitrictsList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.CountryDetails = action.payload;
+      state.district = modifiedDistrictList;
+      state.error = {};
+    },
+    [createDistrict.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
     // get all country
     [getAllDistrict.pending]: (state) => {
@@ -64,6 +64,31 @@ export const districtSlice = createSlice({
       state.error = action.error;
     },
 
+    // update District detiels
+
+    [updateDistrictDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateDistrictDetails.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.district;
+      const modifiedDistrictList = {
+        ...jsonState,
+        districts: jsonState.districts?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.country = modifiedCountryList;
+      state.DistrictDetails = action.payload;
+      state.district = modifiedDistrictList;
+      state.error = {};
+    },
+
+    [updateDistrictDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // // get single staff details
     // [getCountryDetails.pending]: (state) => {
     //   state.loading = true;
@@ -120,23 +145,23 @@ export const districtSlice = createSlice({
     //   state.error = action.error;
     // },
 
-    // [deleteCountry.pending]: (state) => {
-    //   state.loading = true;
-    // },
-    // [deleteCountry.fulfilled]: (state, action) => {
-    //   const jsonState = covertToJSON(state)?.country;
-    //   const modifiedCountryList = {
-    //     ...jsonState,
-    //     countries: jsonState.countries?.filter((country) => country._id !== action.payload),
-    //   };
-    //   state.loading = false;
-    //   state.country = modifiedCountryList;
-    //   state.error = {};
-    // },
-    // [deleteCountry.rejected]: (state, action) => {
-    //   state.loading = false;
-    //   state.error = action.error;
-    // },
+    [deleteDistrict.pending]: (state) => {
+      state.loading = true;
+    },
+    [deleteDistrict.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.district;
+      const modifiedDistrictList = {
+        ...jsonState,
+        districts: jsonState.districts?.filter((district) => district._id !== action.payload),
+      };
+      state.loading = false;
+      state.district = modifiedDistrictList;
+      state.error = {};
+    },
+    [deleteDistrict.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 export const { clearStaffError } = districtSlice.actions;
