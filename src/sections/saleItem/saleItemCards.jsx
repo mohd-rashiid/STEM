@@ -26,33 +26,33 @@ export const SaleItemCards = ({ handleScroll = () => {} }) => {
 
   const cards = [
     {
-      title: 'Bring STEM labs to your school, register your school now.',
+      title: 'STEM & Tinkering Labs to Your School',
       description:
-        'Register a school directly to share your unique link to earn rewards with every school that signs up through you. Discover cutting-edge technology firsthand in our advanced STEM labs.',
+        'Empower your school with advanced STEM labs for hands-on learning in Coding, Robotics, AI, and IoT. Share your referral link to help schools unlock rewards while transforming education and building a tech-driven generation.',
       buttonLabel: 'Share & Earn',
       image: SchoolImg,
       type: 'school',
     },
     {
-      title: 'Earn with courses',
+      title: 'Earn with Courses',
       description:
-        'Start earning effortlessly by sharing all our courses with your school. Share your unique link and enjoy rewards.',
+        'Promote and earn effortlessly with specialized courses in Robotics, AI and more. Share your referral link to connect learners with programs ranging from foundational to advanced STEM education.',
       buttonLabel: 'Share & Earn',
       image: EearningImg,
       type: 'course',
     },
     {
-      title: 'Share and earn with study kits',
+      title: 'Earn with DIY Kits',
       // description:
       //   'Refer STEM study kits designed for hands-on learning in Robotics, IoT, and Electronics. Earn rewards for every successful purchase while supporting learners with tools to innovate.',
       description:
-        'Explore STEM study kits for hands-on learning in Robotics, IoT, and Electronics. Earn rewards with every purchase while empowering learners to innovate.',
+        'Refer STEM study kits designed for hands-on learning in Robotics, IoT, and Electronics. Earn rewards for every successful purchase while supporting learners with tools to innovate.',
       buttonLabel: 'Share & Earn',
       image: StudyKit,
       type: 'kit',
     },
     {
-      title: 'Refer a partner',
+      title: 'Earn with Partners',
       description:
         'Expand the STEM network by referring new partners and enjoy valuable rewards. Join the community of shaping the future of education.',
       buttonLabel: 'Share & Earn',
@@ -60,9 +60,9 @@ export const SaleItemCards = ({ handleScroll = () => {} }) => {
       type: 'partner',
     },
     {
-      title: 'Earn with other products',
+      title: 'Earn with Products',
       description:
-        'Promote STEM events, fests, and competitions within your network to unlock rewards for every successful sign-up and create valuable educational opportunities.',
+        'Promote STEM events, fests, and competitions within your network to unlock rewards for every successful sign-up and create valuable educational opportunities.',
       image: ProductEran,
       type: 'other_product',
     },
