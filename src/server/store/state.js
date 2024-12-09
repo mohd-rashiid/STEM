@@ -36,9 +36,7 @@ export const stateSlice = createSlice({
 
       const modifiedStateList = {
         ...jsonState,
-        states: Array.isArray(newStateList)
-          ? [action.payload, ...newStateList]
-          : [action.payload],
+        states: Array.isArray(newStateList) ? [action.payload, ...newStateList] : [action.payload],
       };
       state.loading = false;
       state.StateDetails = action.payload;
@@ -63,7 +61,7 @@ export const stateSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-// update state detiels
+    // update state detiels
 
     [updateStateDetails.pending]: (state) => {
       state.loading = true;
@@ -72,9 +70,7 @@ export const stateSlice = createSlice({
       const jsonState = covertToJSON(state)?.state;
       const modifiedStateList = {
         ...jsonState,
-        states: jsonState.states?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
-        ),
+        states: jsonState.states?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
       };
 
       state.loading = false;

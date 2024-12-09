@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { del,get, put, post } from './http';
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const createState = createAsyncThunk(
@@ -22,7 +22,6 @@ export const createState = createAsyncThunk(
     }
   }
 );
-
 
 export const getAllState = createAsyncThunk(
   'state/list',

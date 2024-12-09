@@ -25,9 +25,9 @@ export default function TalukTableRow({ row, selected, onDelete }) {
 
   const handleConfirmDelete = () => {
     console.log('in row funtion');
-    
+
     setDeleteDialogOpen(false);
-    onDelete(row._id); 
+    onDelete(row._id);
   };
 
   const { state } = district;
@@ -52,13 +52,9 @@ export default function TalukTableRow({ row, selected, onDelete }) {
           <IconButton size="large" color="inherit" onClick={() => setIsUpdate(true)}>
             <Iconify icon="eva:edit-fill" />
           </IconButton>
-          <IconButton
-              size="large"
-              color="error"
-              onClick={handleDeleteClick} 
-            >
-              <Iconify icon="eva:trash-2-outline" />
-            </IconButton>
+          <IconButton size="large" color="error" onClick={handleDeleteClick}>
+            <Iconify icon="eva:trash-2-outline" />
+          </IconButton>
         </Stack>
       </TableRow>
       {isUpdate && <CreateTalukDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}

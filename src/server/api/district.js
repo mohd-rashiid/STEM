@@ -23,7 +23,6 @@ export const createDistrict = createAsyncThunk(
   }
 );
 
-
 export const getAllDistrict = createAsyncThunk(
   'district/list',
   async ({ page, search, state, country, dispatch, limit }) => {

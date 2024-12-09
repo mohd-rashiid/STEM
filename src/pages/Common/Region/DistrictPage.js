@@ -122,18 +122,15 @@ export default function DistrictPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-
   const handleDelete = (id) => {
+    console.log('id in page', id);
 
-    console.log('id in page',id);
-    
     const credentials = {
       dispatch,
-      districtId:id,
+      districtId: id,
     };
     dispatch(deleteDistrict(credentials));
-
-  }
+  };
 
   // const handleFilterByName = (event) => {
   //   setPage(0);
@@ -267,8 +264,8 @@ export default function DistrictPage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      onDelete = {handleDelete}                    />
-                   
+                      onDelete={handleDelete}
+                    />
                   ))}
                 </TableBody>
               </>

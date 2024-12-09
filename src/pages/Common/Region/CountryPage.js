@@ -89,7 +89,6 @@ export default function CountryPage() {
     dispatch(getAllCountry(credentials));
   }, [dispatch, page, limit, searchText, storedRowsPerPage]);
 
-
   // const handleRequestSort = (event, property) => {
   //   const isAsc = sortBy === property && sortDirection === 'asc';
   //   setSortDirection(isAsc ? 'desc' : 'asc');
@@ -129,11 +128,10 @@ export default function CountryPage() {
   const handleDelete = (id) => {
     const credentials = {
       dispatch,
-      countryId:id,
+      countryId: id,
     };
     dispatch(deleteCountry(credentials));
   };
- 
 
   // const handleEditClick = (item) => {
   //   if (item) {
@@ -244,7 +242,7 @@ export default function CountryPage() {
                       }
                       // onEditClick={() => handleEditClick(row)}
                       onDelete={handleDelete}
-                      />
+                    />
                   ))}
                 </TableBody>
               </>

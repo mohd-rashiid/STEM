@@ -26,7 +26,7 @@ export default function DistrictTableToolbar({
   }));
 
   console.log('stateList', stateList);
-  
+
   const [countrySearchText, setCountrySearchText] = useState('');
   const [stateSearchText, setstateSearchText] = useState('');
 

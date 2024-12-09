@@ -132,14 +132,12 @@ export default function TalukPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-
   const handleDelete = (id) => {
+    console.log('id in page', id);
 
-    console.log('id in page',id);
-    
     const credentials = {
       dispatch,
-      talukId:id,
+      talukId: id,
     };
     dispatch(deleteTaluk(credentials));
   };
@@ -272,8 +270,8 @@ export default function TalukPage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      onDelete = {handleDelete}                    />
-               
+                      onDelete={handleDelete}
+                    />
                   ))}
                 </TableBody>
               </>

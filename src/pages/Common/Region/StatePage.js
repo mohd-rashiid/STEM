@@ -56,7 +56,7 @@ export default function StatePage() {
   }));
 
   console.log('stateListkkkkk', stateList);
-  
+
   const [Type, setType] = useState({
     tab: 0,
     label: 'states',
@@ -117,16 +117,12 @@ export default function StatePage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-
- 
-
   const handleDelete = (id) => {
+    console.log('id in page', id);
 
-    console.log('id in page',id);
-    
     const credentials = {
       dispatch,
-      stateId:id,
+      stateId: id,
     };
     dispatch(deleteState(credentials));
   };
@@ -267,7 +263,8 @@ export default function StatePage() {
                         )
                       }
                       //   onEditClick={() => handleEditClick(row)}
-                      onDelete = {handleDelete}                    />
+                      onDelete={handleDelete}
+                    />
                   ))}
                 </TableBody>
               </>

@@ -8,7 +8,12 @@ import { covertToJSON } from '../../utils/stateToJson';
 //   //   getCountryDetails,
 //   getAllDistrict,
 // } from '../api/district';
-import { getAllDistrict, createDistrict, deleteDistrict, updateDistrictDetails } from '../api/district';
+import {
+  getAllDistrict,
+  createDistrict,
+  deleteDistrict,
+  updateDistrictDetails,
+} from '../api/district';
 
 export const districtSlice = createSlice({
   name: 'district',

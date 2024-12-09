@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { covertToJSON } from '../../utils/stateToJson';
 import {
   createTaluk,
-    //   getAllCountry,
+  //   getAllCountry,
   //   deleteCountry,
   //   getCountryDetails,
   getAllTaluk,
@@ -65,7 +65,6 @@ export const talukSlice = createSlice({
       state.error = action.error;
     },
 
-
     [updateTalukDetails.pending]: (state) => {
       state.loading = true;
     },
@@ -73,9 +72,7 @@ export const talukSlice = createSlice({
       const jsonState = covertToJSON(state)?.taluk;
       const modifiedTalukList = {
         ...jsonState,
-        taluks: jsonState.taluks?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
-        ),
+        taluks: jsonState.taluks?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
       };
 
       state.loading = false;
@@ -89,9 +86,6 @@ export const talukSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
-
-
 
     // // get single staff details
     // [getCountryDetails.pending]: (state) => {

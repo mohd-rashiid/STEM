@@ -23,7 +23,7 @@ import {
   DialogActions,
 } from '@mui/material';
 
-import {  getAllState } from 'src/server/api/state';
+import { getAllState } from 'src/server/api/state';
 import { createDistrict, updateDistrictDetails } from 'src/server/api/district';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -45,8 +45,6 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate }) {
     // countryList: state.country.country,
     stateList: state.state.stateList,
   }));
-
-  
 
   const isUpdateMode = Boolean(isUpdate?._id);
   const [selectedState, setSelectedState] = useState(null);
@@ -85,7 +83,7 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate }) {
       const credentials = {
         ...formData,
         state: selectedState?.value,
-      };      
+      };
       dispatch(createDistrict({ state: credentials, dispatch, handleClose }));
     }
   });
@@ -143,69 +141,69 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate }) {
         {isUpdateMode ? 'Update District' : 'Create District'}
       </DialogTitle>
       <DialogContent sx={{ minWidth: '450px' }}>
-      <FormProvider methods={methods} onSubmit={onSubmit}>
-        <Stack direction="column" spacing={2}>
-          {error?.message && (
-            <Alert severity="error" sx={{ mb: 2 }}>
-              {error.message}
-            </Alert>
-          )}
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <Stack direction="column" spacing={2}>
+            {error?.message && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {error.message}
+              </Alert>
+            )}
 
-          <Grid container spacing={2} mt={1}>
-            {/* Name Field */}
-            <Grid item xs={12}>
-              <RHFTextField
-                required
-                name="name"
-                label="Name"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
-            </Grid>
+            <Grid container spacing={2} mt={1}>
+              {/* Name Field */}
+              <Grid item xs={12}>
+                <RHFTextField
+                  required
+                  name="name"
+                  label="Name"
+                  size="small"
+                  InputLabelProps={{ shrink: true }}
+                  fullWidth
+                />
+              </Grid>
 
-            {/* State Autocomplete */}
-            <Grid item xs={12}>
-              <Autocomplete
-                id="state-select"
-                options={optionState}
-                autoHighlight
-                size="small"
-                getOptionLabel={(option) => option.label || ''}
-                onChange={handleCountryAutocompleteChange}
-                value={selectedState}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    name="district"
-                    label="State"
-                    onChange={handleCountryTextFieldChange}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password',
-                    }}
-                    fullWidth
-                  />
-                )}
-                fullWidth
-              />
+              {/* State Autocomplete */}
+              <Grid item xs={12}>
+                <Autocomplete
+                  id="state-select"
+                  options={optionState}
+                  autoHighlight
+                  size="small"
+                  getOptionLabel={(option) => option.label || ''}
+                  onChange={handleCountryAutocompleteChange}
+                  value={selectedState}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      name="district"
+                      label="State"
+                      onChange={handleCountryTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                      fullWidth
+                    />
+                  )}
+                  fullWidth
+                />
+              </Grid>
             </Grid>
-          </Grid>
-        </Stack>
-        <DialogActions sx={{ mt: 3 }}>
-          <Button onClick={handleClose} sx={{ color: 'black' }}>
-            Cancel
-          </Button>
-          <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
-            {isUpdateMode ? 'Update' : 'Create'}
-          </LoadingButton>
-        </DialogActions>
-      </FormProvider>
+          </Stack>
+          <DialogActions sx={{ mt: 3 }}>
+            <Button onClick={handleClose} sx={{ color: 'black' }}>
+              Cancel
+            </Button>
+            <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
+              {isUpdateMode ? 'Update' : 'Create'}
+            </LoadingButton>
+          </DialogActions>
+        </FormProvider>
       </DialogContent>
     </Dialog>
   );

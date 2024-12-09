@@ -21,11 +21,10 @@ import CreateDistrictDialog from './DistrictCreate';
 // ----------------------------------------------------------------------
 
 export default function DistrictTableRow({ row, selected, onDelete }) {
-
   const { state, name } = row;
 
   console.log('row district', row);
-  
+
   const [isUpdate, setIsUpdate] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
@@ -33,41 +32,37 @@ export default function DistrictTableRow({ row, selected, onDelete }) {
     setDeleteDialogOpen(true);
   };
 
-  const handleConfirmDelete = () => {    
+  const handleConfirmDelete = () => {
     setDeleteDialogOpen(false);
-    onDelete(row._id); 
+    onDelete(row._id);
   };
 
   return (
     <>
-    <TableRow hover selected={selected}>
-      <TableCell>
-        <Typography variant="body2">{name}</Typography>
-      </TableCell>
-      {/* Name */}
-      <TableCell>
-        <Typography variant="body2">{state?.name}</Typography>
-      </TableCell>
-      <TableCell align="left">{state?.country?.name}</TableCell>
-      <Stack direction="row">
-      <IconButton
-              size="large"
-              color="inherit"
-              onClick={() => setIsUpdate(true)} 
-            >
-              <Iconify icon="eva:edit-fill" />
-            </IconButton>
-            <IconButton
-              size="large"
-              color="error"
-              onClick={handleDeleteClick} // Open delete confirmation dialog
-            >
-              <Iconify icon="eva:trash-2-outline" />
-            </IconButton>
-      </Stack>
-    </TableRow>
-          {isUpdate && <CreateDistrictDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
-          {deleteDialogOpen && (
+      <TableRow hover selected={selected}>
+        <TableCell>
+          <Typography variant="body2">{name}</Typography>
+        </TableCell>
+        {/* Name */}
+        <TableCell>
+          <Typography variant="body2">{state?.name}</Typography>
+        </TableCell>
+        <TableCell align="left">{state?.country?.name}</TableCell>
+        <Stack direction="row">
+          <IconButton size="large" color="inherit" onClick={() => setIsUpdate(true)}>
+            <Iconify icon="eva:edit-fill" />
+          </IconButton>
+          <IconButton
+            size="large"
+            color="error"
+            onClick={handleDeleteClick} // Open delete confirmation dialog
+          >
+            <Iconify icon="eva:trash-2-outline" />
+          </IconButton>
+        </Stack>
+      </TableRow>
+      {isUpdate && <CreateDistrictDialog open={isUpdate} setOpen={setIsUpdate} isUpdate={row} />}
+      {deleteDialogOpen && (
         <ConfirmDialog
           open={deleteDialogOpen}
           setOpen={setDeleteDialogOpen}
@@ -75,7 +70,7 @@ export default function DistrictTableRow({ row, selected, onDelete }) {
           title={`Delete ${name}?`}
         />
       )}
-</>
+    </>
   );
 }
 

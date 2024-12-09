@@ -16,7 +16,7 @@ import CreateDistrictDialog from 'src/sections/common/Region/District/DistrictCr
 // Components
 import StatePage from './StatePage';
 import TalukPage from './TalukPage';
-import CountryPage from './CountryPage'; 
+import CountryPage from './CountryPage';
 import DistrictPage from './DistrictPage';
 
 export default function Region() {

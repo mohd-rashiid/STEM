@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import {del, get, put, post } from './http';
+import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const createTaluk = createAsyncThunk(
@@ -9,8 +9,8 @@ export const createTaluk = createAsyncThunk(
     try {
       const URL = `/taluk/admin/new`;
 
-      console.log('form dats in api',state);
-      
+      console.log('form dats in api', state);
+
       const response = await post(URL, state);
       if (response) {
         handleClose();

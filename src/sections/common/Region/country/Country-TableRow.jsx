@@ -20,9 +20,9 @@ export default function CountryTableRow({ row, selected, onDelete }) {
 
   const handleConfirmDelete = () => {
     console.log('in row funtion');
-    
+
     setDeleteDialogOpen(false);
-    onDelete(row._id); 
+    onDelete(row._id);
   };
 
   return (
