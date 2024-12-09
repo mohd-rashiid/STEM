@@ -129,10 +129,10 @@ export default function PartnerCommissionTableRow({
           </TableCell> */}
         <TableCell>{partner_type?.title}</TableCell>
 
-        <TableCell align="center">
+        <TableCell>
           <Typography variant="caption">{direct_commission}</Typography>
         </TableCell>
-        <TableCell align="center">
+        <TableCell>
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
             {hierarchy_commission}
           </Typography>

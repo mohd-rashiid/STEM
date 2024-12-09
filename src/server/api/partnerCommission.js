@@ -43,9 +43,7 @@ export const getAllPartnerCommission = createAsyncThunk(
       );
       // console.log(response);
       if (response) {
-        return {
-          response,
-        };
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -118,7 +116,7 @@ export const deletePartnerCommission = createAsyncThunk(
         const cred = {
           page: 1,
           limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
-          type: 'school',
+          type: response?.type,
           dispatch,
         };
         dispatch(getAllPartnerCommission(cred));
