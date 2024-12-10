@@ -203,7 +203,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
 
   const canReset = false;
 
-  const notFountLabmodel = (!labModelsTableData.length && canReset) || !labModelsTableData.length
+  const notFountLabmodel = (!labModelsTableData.length && canReset) || !labModelsTableData.length;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   const notFoundOther =

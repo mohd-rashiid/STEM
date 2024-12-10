@@ -176,7 +176,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
         ...data?.address,
         state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
         district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
-        taluk:  selectedCountry?.label === 'Other' ? null : selectedTaluk?.value || null,
+        taluk: selectedCountry?.label === 'Other' ? null : selectedTaluk?.value || null,
         other_state: selectedCountry?.label !== 'Other' ? '' : data?.address?.other_state,
         other_district: selectedCountry?.label !== 'Other' ? '' : data?.address?.other_district,
       },
@@ -536,7 +536,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
                   onChange={handleTextFieldChangeTaluk}
                   inputProps={{
                     ...params.inputProps,
-                    autoComplete: 'new-password', 
+                    autoComplete: 'new-password',
                   }}
                 />
               )}

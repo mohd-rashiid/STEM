@@ -30,9 +30,8 @@ export default function LabmodelTableToolbar({
   // selectedSchool,
   setSelectedSchool,
 }) {
+  console.log('labmodel table row');
 
-  console.log('labmodel table row',);
-  
   const popover = usePopover();
   // const dispatch = useDispatch();
   // const { enqueueSnackbar } = useSnackbar();
@@ -127,35 +126,32 @@ export default function LabmodelTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        
-       
-          <Stack
-            lg={3}
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: 1 }}
-          >
-            <TextField
-              size='small'
-              value={searchValue}
-              onChange={(e)=>onSearch(e.target.value)}
-              placeholder="Search For a lab Model"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
+        <Stack
+          lg={3}
+          direction="row"
+          alignItems="center"
+          spacing={2}
+          flexGrow={1}
+          sx={{ width: 1 }}
+        >
+          <TextField
+            size="small"
+            value={searchValue}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder="Search For a lab Model"
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+          />
 
-            {/* <IconButton onClick={popover.onOpen}>
+          {/* <IconButton onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
             </IconButton> */}
-          </Stack>
-      
+        </Stack>
       </Stack>
 
       <CustomPopover
