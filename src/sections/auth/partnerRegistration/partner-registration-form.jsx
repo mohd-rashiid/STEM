@@ -21,6 +21,7 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
+import { getAllTaluk } from 'src/server/api/taluk';
 import { getAllCountries } from 'src/server/api/country';
 import { CheckPartnerCode } from 'src/server/api/school';
 import { registerPartnerV2 } from 'src/server/api/partner';
@@ -41,16 +42,16 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
   const location = useLocation();
   const { isMobile } = useDevice();
 
-  const { loading, countryList, stateList, districtList, partnerCodesCheck } = useSelector(
-    (state) => ({
+  const { loading, countryList, stateList, districtList, partnerCodesCheck, talukList } =
+    useSelector((state) => ({
       error: state.partner.error,
       loading: state.partner.loading,
       countryList: state.country.country,
       stateList: state.address.state,
       districtList: state.address.district,
       partnerCodesCheck: state.school.checkPartnerCodes,
-    })
-  );
+      talukList: state.taluk.taluk,
+    }));
 
   const partnerCode = location?.search?.split('?ref_id=')[1];
 
@@ -75,6 +76,12 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     value: '',
   });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const [selectedTaluk, setSelectedTaluk] = useState({
+    label: '',
+    value: '',
+  });
+  const [searchTextTaluk, setSearchvalueTaluk] = useState('');
 
   const [activeTab, setActiveTab] = useState(1);
 
@@ -106,6 +113,10 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
         label: Yup.string(),
         value: Yup.string(),
       }),
+      taluk: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
       other_state: Yup.string(),
       other_district: Yup.string(),
     }),
@@ -128,6 +139,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
         pincode: '',
         state: {},
         district: {},
+        taluk: {},
         other_state: '',
         other_district: '',
       },
@@ -164,6 +176,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
         ...data?.address,
         state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
         district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+        taluk:  selectedCountry?.label === 'Other' ? null : selectedTaluk?.value || null,
         other_state: selectedCountry?.label !== 'Other' ? '' : data?.address?.other_state,
         other_district: selectedCountry?.label !== 'Other' ? '' : data?.address?.other_district,
       },
@@ -284,6 +297,33 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
 
   const optionDistrict = [
     ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchTextTaluk,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllTaluk(credentials));
+  }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);
+
+  const handleAutocompleteChangeTaluk = (_, newValue) => {
+    setSelectedTaluk({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeTaluk = (event) => {
+    setSearchvalueTaluk(event.target.value);
+  };
+
+  const optionTaluk = [
+    ...(talukList?.taluks || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -442,7 +482,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             />
             {!UAE_COUNTRY_ID && selectedState?.value && (
               <Autocomplete
-                id="district-select-demo"
+                id="taluk-select-demo"
                 sx={{ width: '50%' }}
                 options={optionDistrict}
                 autoHighlight
@@ -471,6 +511,39 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             )}
           </Stack>
         )}
+
+        {selectedDistrict?.value && (
+          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+            <Autocomplete
+              id="state-select-demo"
+              sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+              options={optionTaluk}
+              autoHighlight
+              value={selectedTaluk}
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeTaluk}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Taluk"
+                  required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                  name="address.taluk"
+                  onChange={handleTextFieldChangeTaluk}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', 
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
+
         {selectedCountry?.label === 'Other' && (
           <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
             <RHFTextField
