@@ -183,7 +183,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     };
 
     console.log('registerData', registerData);
-    
+
     if (isNewUser) {
       ['confirmNewPassword']?.forEach((key) => {
         delete registerData[key];

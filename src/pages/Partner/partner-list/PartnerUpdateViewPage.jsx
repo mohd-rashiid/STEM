@@ -77,7 +77,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
   });
   const [searchTextTaluk, setSearchvalueTaluk] = useState('');
 
-
   const [selectedPartner, setSelectedPartner] = useState({
     label: '',
     value: '',
@@ -706,32 +705,32 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
                 {selectedDistrictId?.value && (
                   <Autocomplete
-                  id="taluk-select-demo"
-                  sx={{ width: '33%' }}
-                  options={optionTaluk}
-                  autoHighlight
-                  onChange={handleAutocompleteChangeTaluk}
-                  getOptionLabel={(option) => option.label}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  value={selectedTaluk}
-                  renderOption={(props, option) => (
-                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                      {option?.label}
-                    </Box>
-                  )}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="Taluk"
-                      required={selectedCountryId?.value && !UAE_COUNTRY_ID}
-                      name="taluk"
-                      onChange={(e) => handleTextFieldChangeTaluk(e.target.value)}
-                      inputProps={{
-                        ...params.inputProps,
-                      }}
-                    />
-                  )}
-                />
+                    id="taluk-select-demo"
+                    sx={{ width: '33%' }}
+                    options={optionTaluk}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeTaluk}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedTaluk}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Taluk"
+                        required={selectedCountryId?.value && !UAE_COUNTRY_ID}
+                        name="taluk"
+                        onChange={(e) => handleTextFieldChangeTaluk(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
                 )}
               </Stack>
 

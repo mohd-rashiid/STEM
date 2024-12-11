@@ -4,7 +4,7 @@ import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
-// @mui            
+// @mui
 import {
   Box,
   Card,
@@ -62,7 +62,7 @@ const TABLE_HEAD = [
   { _id: 'partner_type', label: 'Partner Type', alignRight: false },
   { _id: 'head_partner', label: 'Head Partner', alignRight: false },
 
-  { _id: 'country', label: 'country', alignRight: false }, 
+  { _id: 'country', label: 'country', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
 

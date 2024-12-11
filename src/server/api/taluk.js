@@ -13,7 +13,7 @@ export const createTaluk = createAsyncThunk(
       if (response) {
         handleClose();
         dispatch(activeSnack({ type: 'success', message: 'taluk created successfully' }));
-        dispatch(getAllTaluk({dispatch}))
+        dispatch(getAllTaluk({ dispatch }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -71,7 +71,7 @@ export const updateTalukDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
-        dispatch(getAllTaluk({dispatch}))
+        dispatch(getAllTaluk({ dispatch }));
         dispatch(activeSnack({ type: 'success', message: 'district updated Successfully' }));
         return response;
       }
@@ -90,7 +90,7 @@ export const deleteTaluk = createAsyncThunk(
       const response = await del(`/taluk/admin/${talukId}/`);
       if (response) {
         handleCloseDeleteDialog();
-        dispatch(getAllTaluk({dispatch}))
+        dispatch(getAllTaluk({ dispatch }));
         dispatch(activeSnack({ type: 'success', message: 'taluk deleted Successfully' }));
         return response?._id;
       }

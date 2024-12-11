@@ -49,7 +49,6 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
   const isUpdateMode = Boolean(isUpdate?._id);
   const [selectedDistrict, setSelectedState] = useState(null);
   const [districtSearchText, setCountrySearchText] = useState('');
-  
 
   // Prefill default values based on the isUpdate data
   const defaultValues = useMemo(

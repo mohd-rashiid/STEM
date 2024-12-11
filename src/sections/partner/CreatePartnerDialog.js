@@ -85,7 +85,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   }));
 
   console.log('partnerdiltes', partnerDetails);
-  
+
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -238,7 +238,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       label: partnerDetails?.findPartner?.country?.name || '',
       value: partnerDetails?.findPartner?.country?._id || '',
     });
-   
   }, [partnerDetails]);
 
   const methods = useForm({
@@ -298,7 +297,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     };
 
     console.log('form datas', credentials);
-    
+
     // console.log('credentials', credentials);
     dispatch(createPartner(credentials));
   });
@@ -439,8 +438,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);
 
   const handleAutocompleteChangeTaluk = (_, newValue) => {
-
-    
     setSelectedTaluk({
       label: newValue?.label || '',
       value: newValue?.value || '',
@@ -636,10 +633,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           disabled
         />
       )}
-      {selectedCountry?.value  && (
+      {selectedCountry?.value && (
         <Stack spacing={2} direction="row">
           <Autocomplete
-            id="state-select-demo" 
+            id="state-select-demo"
             sx={{ width: '100%' }}
             options={optionState}
             autoHighlight
@@ -685,7 +682,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
                     ...params.inputProps,
-                    autoComplete: 'new-password', 
+                    autoComplete: 'new-password',
                   }}
                 />
               )}

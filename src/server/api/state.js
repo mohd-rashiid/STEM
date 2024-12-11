@@ -11,7 +11,7 @@ export const createState = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        dispatch(getAllState({dispatch}))
+        dispatch(getAllState({ dispatch }));
         dispatch(activeSnack({ type: 'success', message: 'state created successfully' }));
         return response;
       }
@@ -89,7 +89,7 @@ export const deleteState = createAsyncThunk(
       if (response) {
         handleCloseDeleteDialog();
         dispatch(activeSnack({ type: 'success', message: 'state deleted Successfully' }));
-        dispatch(getAllState({dispatch}))
+        dispatch(getAllState({ dispatch }));
         return response?._id;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
