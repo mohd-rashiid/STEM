@@ -5,17 +5,15 @@ import { activeSnack } from '../store/common';
 
 export const createTaluk = createAsyncThunk(
   'taluk/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/taluk/admin/new`;
-
-      console.log('form dats in api', state);
 
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        handleClear();
         dispatch(activeSnack({ type: 'success', message: 'taluk created successfully' }));
+        dispatch(getAllTaluk({dispatch}))
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -31,7 +29,7 @@ export const getAllTaluk = createAsyncThunk(
   async ({ page, search, country, state, district, dispatch, limit }) => {
     try {
       const response = await get(
-        `taluk/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`
+        `taluk/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`
       );
       console.log('response states', response);
       if (response) {
@@ -73,6 +71,7 @@ export const updateTalukDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
+        dispatch(getAllTaluk({dispatch}))
         dispatch(activeSnack({ type: 'success', message: 'district updated Successfully' }));
         return response;
       }
@@ -91,6 +90,7 @@ export const deleteTaluk = createAsyncThunk(
       const response = await del(`/taluk/admin/${talukId}/`);
       if (response) {
         handleCloseDeleteDialog();
+        dispatch(getAllTaluk({dispatch}))
         dispatch(activeSnack({ type: 'success', message: 'taluk deleted Successfully' }));
         return response?._id;
       }

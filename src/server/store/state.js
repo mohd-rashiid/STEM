@@ -31,16 +31,16 @@ export const stateSlice = createSlice({
       state.loading = true;
     },
     [createState.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.stateList;
-      const newStateList = jsonState?.states;
+      // const jsonState = covertToJSON(state)?.stateList;
+      // const newStateList = jsonState?.states;
 
-      const modifiedStateList = {
-        ...jsonState,
-        states: Array.isArray(newStateList) ? [action.payload, ...newStateList] : [action.payload],
-      };
+      // const modifiedStateList = {
+      //   ...jsonState,
+      //   states: Array.isArray(newStateList) ? [action.payload, ...newStateList] : [action.payload],
+      // };
       state.loading = false;
-      state.StateDetails = action.payload;
-      state.stateList = modifiedStateList;
+      // state.StateDetails = action.payload;
+      state.stateList = action.payload;
       state.error = {};
     },
     [createState.rejected]: (state, action) => {

@@ -35,6 +35,7 @@ import {
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { colors } from 'src/theme/colors';
+import { getAllTaluk } from 'src/server/api/taluk';
 // components
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
@@ -69,6 +70,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     partnerDetails,
     stateList,
     districtList,
+    talukList,
   } = useSelector((state) => ({
     loading: state.partner.loading,
     error: state.partner.error,
@@ -79,8 +81,11 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     stateList: state.address.state,
     districtList: state.address.district,
     partnerType: state.partnerType.partnerType,
+    talukList: state.taluk.taluk,
   }));
 
+  console.log('partnerdiltes', partnerDetails);
+  
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -93,6 +98,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   // district
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const [selectedTaluk, setSelectedTaluk] = useState({
+    label: '',
+    value: '',
+  });
+
+  const [searchTextTaluk, setSearchvalueTaluk] = useState('');
 
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState({
@@ -129,6 +141,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         value: Yup.string(),
       }),
       district: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
+      taluk: Yup.object().shape({
         label: Yup.string(),
         value: Yup.string(),
       }),
@@ -209,12 +225,21 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         pincode: '',
         state: {},
         district: {},
+        taluk: {},
         other_state: '',
         other_district: '',
       },
     }),
     []
   );
+
+  useEffect(() => {
+    setSelectedCountry({
+      label: partnerDetails?.findPartner?.country?.name || '',
+      value: partnerDetails?.findPartner?.country?._id || '',
+    });
+   
+  }, [partnerDetails]);
 
   const methods = useForm({
     resolver: yupResolver(PartnerSchema),
@@ -260,6 +285,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           pincode: parseInt(formData?.address?.pincode, 10),
           state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
           district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+          taluk: selectedCountry?.label === 'Other' ? null : selectedTaluk?.value || null,
           other_state: selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_state,
           other_district:
             selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_district,
@@ -270,6 +296,9 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       handleClear,
       identifier,
     };
+
+    console.log('form datas', credentials);
+    
     // console.log('credentials', credentials);
     dispatch(createPartner(credentials));
   });
@@ -399,6 +428,34 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   const otherCountry = watch('other_country');
 
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchTextTaluk,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllTaluk(credentials));
+  }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);
+
+  const handleAutocompleteChangeTaluk = (_, newValue) => {
+
+    
+    setSelectedTaluk({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeTaluk = (event) => {
+    setSearchvalueTaluk(event.target.value);
+  };
+
+  const optionTaluk = [
+    ...(talukList?.taluks || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
   const renderPartner = (
     <Stack>
       {role === 'super_admin' && (
@@ -579,10 +636,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           disabled
         />
       )}
-      {selectedCountry?.value && (
+      {selectedCountry?.value  && (
         <Stack spacing={2} direction="row">
           <Autocomplete
-            id="state-select-demo"
+            id="state-select-demo" 
             sx={{ width: '100%' }}
             options={optionState}
             autoHighlight
@@ -628,7 +685,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   onChange={handleTextFieldChangeDistrict}
                   inputProps={{
                     ...params.inputProps,
-                    autoComplete: 'new-password', // disable autocomplete and autofill
+                    autoComplete: 'new-password', 
                   }}
                 />
               )}
@@ -636,6 +693,39 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           )}
         </Stack>
       )}
+
+      {selectedDistrict?.value && (
+        <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+          <Autocomplete
+            id="taluk-select-demo"
+            sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+            options={optionTaluk}
+            autoHighlight
+            value={selectedTaluk}
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChangeTaluk}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Taluk"
+                required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                name="address.taluk"
+                onChange={handleTextFieldChangeTaluk}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
+      )}
+
       {selectedCountry?.label === 'Other' && (
         <Stack spacing={2} direction="row">
           <RHFTextField

@@ -5,13 +5,13 @@ import { activeSnack } from '../store/common';
 
 export const createDistrict = createAsyncThunk(
   'district/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `district/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        handleClear();
+        dispatch(getAllDistrict({dispatch}))
         dispatch(activeSnack({ type: 'success', message: 'district created successfully' }));
         return response;
       }
@@ -28,7 +28,7 @@ export const getAllDistrict = createAsyncThunk(
   async ({ page, search, state, country, dispatch, limit }) => {
     try {
       const response = await get(
-        `district/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}`
+        `district/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}`
       );
       console.log('response states', response);
       if (response) {
@@ -70,6 +70,7 @@ export const updateDistrictDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
+        dispatch(getAllDistrict({dispatch}))
         dispatch(activeSnack({ type: 'success', message: 'district updated Successfully' }));
         return response;
       }
@@ -88,6 +89,7 @@ export const deleteDistrict = createAsyncThunk(
       const response = await del(`/district/admin/${districtId}/`);
       if (response) {
         handleCloseDeleteDialog();
+        dispatch(getAllDistrict({dispatch}))
         dispatch(activeSnack({ type: 'success', message: 'district deleted Successfully' }));
         return response?._id;
       }

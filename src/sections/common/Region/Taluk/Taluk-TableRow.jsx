@@ -24,7 +24,6 @@ export default function TalukTableRow({ row, selected, onDelete }) {
   };
 
   const handleConfirmDelete = () => {
-    console.log('in row funtion');
 
     setDeleteDialogOpen(false);
     onDelete(row._id);

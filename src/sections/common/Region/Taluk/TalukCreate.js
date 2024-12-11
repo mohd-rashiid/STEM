@@ -49,6 +49,7 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
   const isUpdateMode = Boolean(isUpdate?._id);
   const [selectedDistrict, setSelectedState] = useState(null);
   const [districtSearchText, setCountrySearchText] = useState('');
+  
 
   // Prefill default values based on the isUpdate data
   const defaultValues = useMemo(
@@ -73,7 +74,7 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
     if (isUpdateMode) {
       dispatch(
         updateTalukDetails({
-          state: { ...formData, state: selectedDistrict?.value },
+          state: { ...formData, district: selectedDistrict?.value },
           districtId: isUpdate._id,
           dispatch,
           handleClose,
@@ -84,7 +85,6 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
         ...formData,
         district: selectedDistrict?.value,
       };
-      console.log('credentials', credentials);
       dispatch(createTaluk({ state: credentials, dispatch, handleClose }));
     }
   });
@@ -140,7 +140,7 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
       aria-labelledby="responsive-dialog-title"
     >
       <DialogTitle id="responsive-dialog-title">
-        {isUpdateMode ? 'Update District' : 'Create District'}
+        {isUpdateMode ? 'Update Taluk' : 'Create Taluk'}
       </DialogTitle>
       <DialogContent sx={{ minWidth: '450px' }}>
         <FormProvider methods={methods} onSubmit={onSubmit}>

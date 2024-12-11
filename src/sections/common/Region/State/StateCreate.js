@@ -137,7 +137,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
       aria-labelledby="responsive-dialog-title"
     >
       <DialogTitle id="responsive-dialog-title">
-        {isUpdateMode ? 'Update Country' : 'Create Country'}
+        {isUpdateMode ? 'Update State' : 'Create State'}
       </DialogTitle>
       <DialogContent sx={{ minWidth: '450px' }}>
         <FormProvider methods={methods} onSubmit={onSubmit}>
