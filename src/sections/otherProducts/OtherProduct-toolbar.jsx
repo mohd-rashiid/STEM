@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 
-import { Stack, TextField, Autocomplete } from '@mui/material';
+import { Stack, TextField, InputAdornment } from '@mui/material';
+
+import Iconify from 'src/components/iconify';
 
 export default function OtherProductsTableToolbar({
   searchValue,
@@ -8,11 +10,12 @@ export default function OtherProductsTableToolbar({
   onFilters,
   filters,
   onCategory,
+  activeTab,
 }) {
-  const optionPartnerType = [
-    { label: 'Other', value: 'other' },
-    { label: 'Partner', value: 'partner' },
-  ];
+  // const optionPartnerType = [
+  //   { label: 'Other', value: 'other' },
+  //   { label: 'Partner', value: 'partner' },
+  // ];
 
   return (
     <Stack
@@ -27,7 +30,7 @@ export default function OtherProductsTableToolbar({
       }}
     >
       {/* Search TextField */}
-      <TextField
+      {/* <TextField
         sx={{
           width: { xs: '45%', sm: '45%', md: '300px' },
           height: '40px',
@@ -36,25 +39,42 @@ export default function OtherProductsTableToolbar({
         label="Search"
         value={searchValue}
         onChange={(e) => onSearch(e.target.value)}
+      /> */}
+      <TextField
+        size="small"
+        className="small-select"
+        // value={filters.name}
+        onChange={(e) => onSearch(e.target.value)}
+        placeholder="Search.."
+        sx={{
+          width: { xs: '45%', sm: '45%', md: '300px' },
+        }}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+            </InputAdornment>
+          ),
+        }}
       />
 
       {/* Partner Type Autocomplete */}
-      <Autocomplete
-        id="partnerType-select-demo"
-        sx={{
-          width: { xs: '45%', sm: '45%', md: '250px' },
-          height: '40px',
-        }}
-        options={optionPartnerType}
-        autoHighlight
-        size="small"
-        value={optionPartnerType.find((opt) => opt.value === filters) || null}
-        onChange={(event, newValue) => {
-          onCategory(newValue ? newValue.value : '');
-        }}
-        getOptionLabel={(option) => option.label}
-        renderInput={(params) => <TextField {...params} label="Category" size="small" />}
-      />
+      {/* <Autocomplete
+          id="partnerType-select-demo"
+          sx={{
+            width: { xs: '45%', sm: '45%', md: '250px' },
+            height: '40px',
+          }}
+          options={optionPartnerType}
+          autoHighlight
+          size="small"
+          value={optionPartnerType.find((opt) => opt.value === filters) || null}
+          onChange={(event, newValue) => {
+            onCategory(newValue ? newValue.value : '');
+          }}
+          getOptionLabel={(option) => option.label}
+          renderInput={(params) => <TextField {...params} label="Category" size="small" />}
+        /> */}
     </Stack>
   );
 }
@@ -65,4 +85,5 @@ OtherProductsTableToolbar.propTypes = {
   onSearch: PropTypes.func,
   filters: PropTypes.string,
   onCategory: PropTypes.func,
+  activeTab: PropTypes.any,
 };

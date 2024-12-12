@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
+import { Link, useLocation } from 'react-router-dom';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -11,8 +11,10 @@ import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumbe
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
+import DoneIcon from '@mui/icons-material/Done';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import ReportGmailerrorredIcon from '@mui/icons-material/ReportGmailerrorred';
 import { Alert, Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
@@ -20,6 +22,7 @@ import { useRouter } from 'src/routes/hooks';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCountries } from 'src/server/api/country';
+import { CheckPartnerCode } from 'src/server/api/school';
 import { registerPartnerV2 } from 'src/server/api/partner';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
@@ -35,15 +38,21 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
   const dispatch = useDispatch();
   const router = useRouter();
   const password = useBoolean();
+  const location = useLocation();
   const { isMobile } = useDevice();
 
-  const { loading, countryList, stateList, districtList } = useSelector((state) => ({
-    error: state.partner.error,
-    loading: state.partner.loading,
-    countryList: state.country.country,
-    stateList: state.address.state,
-    districtList: state.address.district,
-  }));
+  const { loading, countryList, stateList, districtList, partnerCodesCheck } = useSelector(
+    (state) => ({
+      error: state.partner.error,
+      loading: state.partner.loading,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      partnerCodesCheck: state.school.checkPartnerCodes,
+    })
+  );
+
+  const partnerCode = location?.search?.split('?ref_id=')[1];
 
   const [selectedCode, setSelectedCode] = useState('91');
 
@@ -79,6 +88,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     qualification: Yup.string(),
     type: Yup.string(),
     password: Yup.string(),
+    partner_code: Yup.string(),
     country: Yup.object().shape({
       label: Yup.string(),
       value: Yup.string(),
@@ -111,6 +121,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
       password: '',
       country: {},
       other_country: '',
+      partner_code: '',
       address: {
         address_line1: '',
         address_line2: '',
@@ -133,10 +144,12 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     reset,
     watch,
     handleSubmit,
+    setValue,
     formState: { isSubmitting, errors },
   } = methods;
 
   const otherCountry = watch('other_country');
+  const partnerCodeValue = watch('partner_code');
 
   const isValidateCountry = selectedCountry?.value || otherCountry;
 
@@ -173,6 +186,18 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     // console.log('credentials', credentials);
     dispatch(registerPartnerV2(credentials));
   });
+
+  useEffect(() => {
+    if (partnerCode) {
+      setValue('partner_code', partnerCode);
+    }
+  }, [partnerCode, setValue]);
+
+  useEffect(() => {
+    if (partnerCodeValue?.length >= 6) {
+      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeValue } }));
+    }
+  }, [dispatch, partnerCodeValue]);
 
   const PARTNER_TYPE_OPTIONS = [
     { value: 'affiliate', label: 'Affiliate' },
@@ -264,11 +289,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
     })),
   ];
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '75%',
-    top: '25%',
-  };
-
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
@@ -280,13 +300,52 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
         <Stack spacing={1.5}>
           <RHFTextField required name="name" placeholder="Name" label="Name" />
         </Stack>
-        <Stack spacing={1.5}>
+        <Stack spacing="5px" direction="row">
           <RHFTextField
             label="Qualifications"
             name="qualification"
             type="text"
             placeholder="Qualifications"
           />
+          <Box width="50%">
+            <RHFTextField
+              label="Partner Code"
+              name="partner_code"
+              type="text"
+              placeholder="Partner code"
+            />
+            {partnerCodeValue?.length >= 6 && (
+              <>
+                {partnerCodesCheck?.is_verify ? (
+                  <Typography
+                    variant="caption"
+                    pl={1}
+                    display="flex"
+                    alignItems="start"
+                    color="green"
+                    gap={0.3}
+                    pt={0.2}
+                  >
+                    <DoneIcon sx={{ fontSize: 15 }} />
+                    Verified
+                  </Typography>
+                ) : (
+                  <Typography
+                    variant="caption"
+                    pl={1}
+                    display="flex"
+                    alignItems="start"
+                    color="red"
+                    gap={0.3}
+                    pt={0.2}
+                  >
+                    <ReportGmailerrorredIcon sx={{ fontSize: 15 }} />
+                    Invalid Referral ID
+                  </Typography>
+                )}
+              </>
+            )}
+          </Box>
         </Stack>
         <Stack spacing={1}>
           <Typography variant="subtitle2">Partner Type</Typography>
@@ -456,7 +515,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
             '&:hover': { backgroundColor: '#ED672B', color: 'white' },
           }}
           onClick={() => setActiveTab(2)}
-          disabled={!isValidateCountry}
+          disabled={!isValidateCountry || (partnerCodeValue && !partnerCodesCheck?.is_verify)}
         >
           Continue
         </Button>
@@ -493,7 +552,6 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
           placeholder="Enter Phone Number"
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-          countryCodePositions={countryCodePositions}
         />
         {isNewUser && (
           <>

@@ -45,8 +45,6 @@ import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-import { useDevice } from '../landingPage/hooks/useResponsive';
-
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -62,7 +60,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const { data: userType } = useGetEncryptLocalData('partnerType');
 
   const dispatch = useDispatch();
-  const { isMobile } = useDevice();
 
   const {
     loading,
@@ -402,11 +399,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   const otherCountry = watch('other_country');
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '40%',
-    top: '35%',
-  };
-
   const renderPartner = (
     <Stack>
       {role === 'super_admin' && (
@@ -540,7 +532,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         label="Phone"
         placeholder="Enter Phone"
         setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-        countryCodePositions={countryCodePositions}
       />
       <RHFTextField label="Email" required name="email" type="email" placeholder="Email" />
       <RHFTextField

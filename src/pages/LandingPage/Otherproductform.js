@@ -23,8 +23,6 @@ import {
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
-
 import OtherProductModal from './OtherproductModal';
 
 export default function OtherProductForm({
@@ -36,7 +34,6 @@ export default function OtherProductForm({
 }) {
   // const router = useRouter();
   const Razorpay = useRazorpay();
-  const { isMobile } = useDevice();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [countrySearchText, setCountrySearchText] = useState('');
@@ -196,8 +193,8 @@ export default function OtherProductForm({
       reset,
       state: {
         ...lowerCaseData,
-        phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-        country_code: selectedCode,
+        phone: data?.phone ? parsePhoneNumberFromString(data?.phone)?.nationalNumber : '',
+        country_code: data?.phone ? selectedCode : '',
         other_product: productId,
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
@@ -205,10 +202,10 @@ export default function OtherProductForm({
         district: selectedDistrict?.value || null,
         referral_id: refId || null,
       },
+      handlemModal,
     };
     // console.log('credentials', credentials);
     dispatch(registerOtherProduct(credentials));
-    handlemModal();
   };
 
   console.log('title =>');
@@ -448,11 +445,6 @@ export default function OtherProductForm({
     setSelectedCode(country_code);
   };
 
-  const countryCodePositions = {
-    left: isMobile ? '10%' : '49%',
-    top: '25%',
-  };
-
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
       case 'NAME':
@@ -474,12 +466,9 @@ export default function OtherProductForm({
               // eslint-disable-next-line no-nested-ternary
               fieldData?.default_field === 'EMAIL'
                 ? 'email'
-                : // eslint-disable-next-line no-nested-ternary
-                  fieldData?.default_field === 'PHONE'
-                  ? 'number'
-                  : fieldData.is_default_field
-                    ? fieldData.field_type
-                    : fieldData.custom_field?.type
+                : fieldData.is_default_field
+                  ? fieldData.field_type
+                  : fieldData.custom_field?.type
             }
             required={
               fieldData?.is_default_field
@@ -498,7 +487,6 @@ export default function OtherProductForm({
               placeholder="Enter Phone Number"
               required={fieldData?.is_required}
               setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-              countryCodePositions={countryCodePositions}
             />
           </Stack>
         );
