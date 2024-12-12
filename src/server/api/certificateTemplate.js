@@ -104,17 +104,14 @@ export const deleteCertificateTemplate = createAsyncThunk(
   }
 );
 
-
-export const  verifyCertificate = createAsyncThunk(
+export const verifyCertificate = createAsyncThunk(
   'verify/certificate',
   async ({ certificatNum, dispatch }) => {
     try {
-      const response = await get(
-        `/student-certificate/verify/${certificatNum}`
-      )
+      const response = await get(`/student-certificate/verify/${certificatNum}`);
 
       console.log('api called');
-      
+
       // console.log(response);
       if (response) {
         return response;

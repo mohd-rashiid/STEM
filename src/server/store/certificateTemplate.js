@@ -19,7 +19,7 @@ export const certificateTemplatelice = createSlice({
     certificateTemplates: {},
     staffDropList: [],
     certificateTemplateDetails: {},
-    certificate:{}
+    certificate: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -68,8 +68,8 @@ export const certificateTemplatelice = createSlice({
     },
     [verifyCertificate.fulfilled]: (state, action) => {
       state.loading = false;
-      console.log('flefl',action.payload);
-      
+      console.log('flefl', action.payload);
+
       state.certificate = action.payload;
       state.error = {};
     },

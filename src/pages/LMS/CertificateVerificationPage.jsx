@@ -10,7 +10,7 @@ import certificatePageBanner from 'src/assets/other/CertificateVerifyBanner.svg'
 export default function CertificateVerificationPage() {
   const dispatch = useDispatch();
   const [certificatNum, setCertificateNum] = useState('');
-  const {  certificate } = useSelector((state) => ({
+  const { certificate } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
     certificate: state.certificateTemplate.certificate,
   }));
