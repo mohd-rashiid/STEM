@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Button, Container, TextField, Typography } from '@mui/material';
+import { Box, Card, Button, CardMedia, Container, TextField, Typography } from '@mui/material';
 
 import rightTic from 'src/assets/other/rightTic.svg';
+import { verifyCertificate } from 'src/server/api/certificateTemplate';
 import certificatePageBanner from 'src/assets/other/CertificateVerifyBanner.svg';
 
 export default function CertificateVerificationPage() {
-  const [certificate, setCertificate] = useState(null);
+  const dispatch = useDispatch();
+  const [certificatNum, setCertificateNum] = useState('');
+  const {  certificate } = useSelector((state) => ({
+    loading: state.certificateTemplate.loading,
+    certificate: state.certificateTemplate.certificate,
+  }));
+
+  console.log('certficate num', certificatNum);
+
+  console.log('verified cerifcatefg', certificate);
 
   const handleVerify = () => {
-    // Simulate certificate data (you can replace this with actual API calls)
-    setCertificate({
-      id: 'CERT12345',
-      name: 'Rashid Zain',
-      grade: 'Grade 1-2',
-      issueDate: '12th May 2024',
-    });
+    if (certificatNum) {
+      dispatch(verifyCertificate({ certificatNum, dispatch }));
+    }
   };
 
   return (
@@ -51,6 +58,8 @@ export default function CertificateVerificationPage() {
         <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', borderRadius: 1 }}>
           <TextField
             placeholder="Enter your certificate number"
+            value={certificatNum}
+            onChange={(e) => setCertificateNum(e.target.value)}
             sx={{
               borderRadius: 1,
               flex: 1,
@@ -74,7 +83,7 @@ export default function CertificateVerificationPage() {
       </Container>
 
       {/* Certificate Display Section */}
-      {certificate && (
+      {certificate?.exists && (
         <Container
           sx={{
             mt: 4,
@@ -97,12 +106,24 @@ export default function CertificateVerificationPage() {
               maxWidth: 600,
             }}
           >
-            <img src="/path-to-certificate-image.jpg" alt="Certificate" style={{ width: '100%' }} />
+            <Card>
+              <CardMedia
+                component="img"
+                src={certificate?.image?.url || '/path-to-certificate-image.jpg'}
+                alt="Certificate"
+                sx={{ width: '100%' }}
+              />
+            </Card>
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, mb: 2 }}>
-            <img src={rightTic} alt="Verified" style={{ width: 20, height: 20, marginRight: 8 }} />
+            <CardMedia
+              component="img"
+              image={rightTic}
+              alt="Verified"
+              sx={{ width: 20, height: 20, mr: 1 }}
+            />
             <Typography variant="body1" color="textSecondary">
-              This certificate has been issued to <strong>{certificate.name}</strong>
+              This certificate has been issued to <strong>{certificate?.certificate?.name}</strong>
             </Typography>
           </Box>
         </Container>

@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
 import {
+  verifyCertificate,
   createCertificateTemplate,
   deleteCertificateTemplate,
   getAllCertificateTemplate,
@@ -18,6 +19,7 @@ export const certificateTemplatelice = createSlice({
     certificateTemplates: {},
     staffDropList: [],
     certificateTemplateDetails: {},
+    certificate:{}
   },
   reducers: {
     clearStaffError: (state) => {
@@ -56,6 +58,22 @@ export const certificateTemplatelice = createSlice({
       state.error = {};
     },
     [getAllCertificateTemplate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // verify school
+    [verifyCertificate.pending]: (state) => {
+      state.loading = true;
+    },
+    [verifyCertificate.fulfilled]: (state, action) => {
+      state.loading = false;
+      console.log('flefl',action.payload);
+      
+      state.certificate = action.payload;
+      state.error = {};
+    },
+    [verifyCertificate.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
