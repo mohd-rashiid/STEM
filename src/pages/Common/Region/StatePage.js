@@ -73,7 +73,7 @@ export default function StatePage() {
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(5);
   const total = stateList?.total;
   const identifier = 'state';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -118,8 +118,6 @@ export default function StatePage() {
   };
 
   const handleDelete = (id) => {
-    console.log('id in page', id);
-
     const credentials = {
       dispatch,
       stateId: id,

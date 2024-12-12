@@ -2,10 +2,12 @@ import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, TextField, Autocomplete } from '@mui/material';
+import { Box, Grid, TextField, Autocomplete, InputAdornment } from '@mui/material';
 
 import { getAllState } from 'src/server/api/state';
 import { getAllCountry } from 'src/server/api/country';
+
+import Iconify from 'src/components/iconify';
 
 export default function DistrictTableToolbar({
   searchValue,
@@ -24,8 +26,6 @@ export default function DistrictTableToolbar({
     countryList: state.country.country,
     stateList: state.state.stateList,
   }));
-
-  console.log('stateList', stateList);
 
   const [countrySearchText, setCountrySearchText] = useState('');
   const [stateSearchText, setstateSearchText] = useState('');
@@ -90,16 +90,27 @@ export default function DistrictTableToolbar({
   return (
     <Grid container item spacing={2} p={2.5}>
       <Grid item md={3} sm={6}>
+     
+
         <TextField
           sx={{
             width: '100%',
           }}
           size="small"
           className="small-select"
-          label="Search"
+          placeholder="Search"
           value={searchValue}
-          // onChange={(e) => onSearch(e.target.value)}
           onChange={(e) => handleSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify
+                  icon="eva:search-fill"
+                  sx={{ color: 'text.disabled', width: 20, height: 20 }}
+                />
+              </InputAdornment>
+            ),
+          }}
         />
       </Grid>
       <Grid item md={3} sm={6}>

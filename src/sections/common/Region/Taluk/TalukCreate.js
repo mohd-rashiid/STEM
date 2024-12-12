@@ -40,8 +40,8 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
 
   const dispatch = useDispatch();
   const { loading, error, districtList } = useSelector((state) => ({
-    loading: state.district.loading,
-    error: state.district.error,
+    loading: state.taluk.loading,
+    error: state.taluk.error,
     // countryList: state.country.country,
     districtList: state.district.district,
   }));

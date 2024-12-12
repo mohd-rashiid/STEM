@@ -50,6 +50,7 @@ import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
+import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
@@ -141,6 +142,8 @@ const PartnerRegistrationsView = lazy(
   () => import('src/pages/Partner/registrations/Registration-View')
 );
 
+
+
 // LMS
 const lmsRoutes = [
   {
@@ -213,6 +216,14 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExamsView />
+          </PublicGuard>
+        ),
+      },      
+      {
+        path: 'verify-certificate',
+        element: (
+          <PublicGuard isProtected>
+            <CertificateVerificationPage />
           </PublicGuard>
         ),
       },

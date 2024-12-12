@@ -40,7 +40,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
 
   const dispatch = useDispatch();
   const { loading, error, countryList } = useSelector((state) => ({
-    loading: state.country.loading,
+    loading: state.state.loading,
     error: state.country.error,
     countryList: state.country.country,
   }));
@@ -66,16 +66,20 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     defaultValues,
   });
 
-  const { reset, handleSubmit } = methods;
+  const {
+    reset,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = methods;
 
   const onSubmit = handleSubmit(async (formData) => {
     if (isUpdateMode) {
       dispatch(
         updateStateDetails({
-          state: { ...formData, country: selectedCountry?.value },
+          state: {...formData, country: selectedCountry?.value },
           stateId: isUpdate._id,
           dispatch,
-          handleClose,
+          // handleClose,
         })
       );
     } else {
@@ -83,7 +87,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
         ...formData,
         country: selectedCountry?.value,
       };
-      dispatch(createState({ state: credentials, dispatch, handleClose }));
+      dispatch(createState({ state: credentials, dispatch,handleClose }));
     }
   });
 
@@ -199,7 +203,12 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
             <Button onClick={handleClose} sx={{ color: 'black' }}>
               Cancel
             </Button>
-            <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
+            <LoadingButton
+              type="submit"
+              variant="contained"
+              color="success"
+              loading={isSubmitting || loading}
+            >
               {isUpdateMode ? 'Update' : 'Create'}
             </LoadingButton>
           </DialogActions>

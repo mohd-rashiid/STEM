@@ -2,9 +2,11 @@ import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, TextField, Autocomplete } from '@mui/material';
+import { Box, Grid, TextField, Autocomplete, InputAdornment } from '@mui/material';
 
 import { getAllCountry } from 'src/server/api/country';
+
+import Iconify from 'src/components/iconify';
 
 export default function StateTableToolbar({ searchValue, setSelectedcountry, onSearch }) {
   const dispatch = useDispatch();
@@ -59,10 +61,19 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
           }}
           size="small"
           className="small-select"
-          label="Search"
+          placeholder="Search"
           value={searchValue}
-          // onChange={(e) => onSearch(e.target.value)}
           onChange={(e) => handleSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify
+                  icon="eva:search-fill"
+                  sx={{ color: 'text.disabled', width: 20, height: 20 }}
+                />
+              </InputAdornment>
+            ),
+          }}
         />
       </Grid>
       <Grid item md={3} sm={6}>

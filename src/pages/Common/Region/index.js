@@ -116,7 +116,7 @@ export default function Region() {
           ))}
         </Tabs>
 
-        <Box sx={{ p: 3 }}>
+        <Box >
           {selectedTabType === 'country' && <CountryPage />}
           {selectedTabType === 'state' && <StatePage />}
           {selectedTabType === 'district' && <DistrictPage />}

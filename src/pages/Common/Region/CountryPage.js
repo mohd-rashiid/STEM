@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 // @mui
 import {
   // Tab,
-  Card,
   // Tabs,
   Table,
   Stack,
@@ -165,7 +164,7 @@ export default function CountryPage() {
         title="Region"
       /> */}
 
-      <Card>
+      
         <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
           <CountryToolbar
             numSelected={selectedCountryIds.length}
@@ -257,7 +256,7 @@ export default function CountryPage() {
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
-      </Card>
+    
     </>
   );
 }

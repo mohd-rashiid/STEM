@@ -77,7 +77,7 @@ export default function TalukPage() {
   const [selectedCountryIds, setSelectedCountryIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
-  const [limit, setLimit] = useState(10);
+  const [limit, setLimit] = useState(5);
   const total = talukList?.total;
   const identifier = 'taluk';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);

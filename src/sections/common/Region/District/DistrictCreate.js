@@ -40,8 +40,8 @@ export default function CreateDistrictDialog({ open, setOpen, isUpdate }) {
 
   const dispatch = useDispatch();
   const { loading, error, stateList } = useSelector((state) => ({
-    loading: state.country.loading,
-    error: state.country.error,
+    loading: state.district.loading,
+    error: state.district.error,
     // countryList: state.country.country,
     stateList: state.state.stateList,
   }));

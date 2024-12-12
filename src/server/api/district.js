@@ -61,7 +61,7 @@ export const getAllDistrict = createAsyncThunk(
 
 export const updateDistrictDetails = createAsyncThunk(
   'country/update',
-  async ({ state, districtId, dispatch, handleClose, handleClear }) => {
+  async ({ state, districtId, dispatch, handleClose }) => {
     try {
       const URL = `/district/admin/${districtId}`;
 
@@ -71,7 +71,7 @@ export const updateDistrictDetails = createAsyncThunk(
           handleClose();
         }
         dispatch(getAllDistrict({ dispatch }));
-        dispatch(activeSnack({ type: 'success', message: 'district updated Successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'District updated Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -84,11 +84,10 @@ export const updateDistrictDetails = createAsyncThunk(
 
 export const deleteDistrict = createAsyncThunk(
   'district/delete',
-  async ({ districtId, dispatch, handleCloseDeleteDialog }) => {
-    try {
+  async ({ districtId, dispatch }) => {
+    try { 
       const response = await del(`/district/admin/${districtId}/`);
       if (response) {
-        handleCloseDeleteDialog();
         dispatch(getAllDistrict({ dispatch }));
         dispatch(activeSnack({ type: 'success', message: 'district deleted Successfully' }));
         return response?._id;

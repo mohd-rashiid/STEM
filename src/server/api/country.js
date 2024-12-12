@@ -12,7 +12,7 @@ export const createCountry = createAsyncThunk(
       if (response) {
         handleClose();
         handleClear();
-        dispatch(activeSnack({ type: 'success', message: 'country created successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Country created successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
