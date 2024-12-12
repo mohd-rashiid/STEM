@@ -49,8 +49,8 @@ import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
-import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
+import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
