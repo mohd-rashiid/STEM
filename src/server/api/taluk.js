@@ -83,23 +83,20 @@ export const updateTalukDetails = createAsyncThunk(
   }
 );
 
-export const deleteTaluk = createAsyncThunk(
-  'taluk/delete',
-  async ({ talukId, dispatch}) => {
-    try {
-      const response = await del(`/taluk/admin/${talukId}/`);
-      if (response) {
-        dispatch(getAllTaluk({ dispatch }));
-        dispatch(activeSnack({ type: 'success', message: 'taluk deleted Successfully' }));
-        return response?._id;
-      }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
-    } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+export const deleteTaluk = createAsyncThunk('taluk/delete', async ({ talukId, dispatch }) => {
+  try {
+    const response = await del(`/taluk/admin/${talukId}/`);
+    if (response) {
+      dispatch(getAllTaluk({ dispatch }));
+      dispatch(activeSnack({ type: 'success', message: 'taluk deleted Successfully' }));
+      return response?._id;
     }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
   }
-);
+});
 
 // export const getAllCountries = createAsyncThunk(
 //   'country/list',

@@ -39,7 +39,7 @@ export const stateSlice = createSlice({
         states: Array.isArray(newStateList) ? [action.payload, ...newStateList] : [action.payload],
       };
       state.loading = false;
-      state.StateDetails =modifiedStateList;
+      state.StateDetails = modifiedStateList;
       state.stateList = action.payload;
       state.error = {};
     },

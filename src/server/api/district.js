@@ -85,7 +85,7 @@ export const updateDistrictDetails = createAsyncThunk(
 export const deleteDistrict = createAsyncThunk(
   'district/delete',
   async ({ districtId, dispatch }) => {
-    try { 
+    try {
       const response = await del(`/district/admin/${districtId}/`);
       if (response) {
         dispatch(getAllDistrict({ dispatch }));

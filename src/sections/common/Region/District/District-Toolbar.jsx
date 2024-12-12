@@ -90,8 +90,6 @@ export default function DistrictTableToolbar({
   return (
     <Grid container item spacing={2} p={2.5}>
       <Grid item md={3} sm={6}>
-     
-
         <TextField
           sx={{
             width: '100%',

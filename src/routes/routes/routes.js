@@ -142,8 +142,6 @@ const PartnerRegistrationsView = lazy(
   () => import('src/pages/Partner/registrations/Registration-View')
 );
 
-
-
 // LMS
 const lmsRoutes = [
   {
@@ -218,7 +216,7 @@ const lmsRoutes = [
             <AcademyExamsView />
           </PublicGuard>
         ),
-      },      
+      },
       {
         path: 'verify-certificate',
         element: (

@@ -164,51 +164,50 @@ export default function CountryPage() {
         title="Region"
       /> */}
 
-      
-        <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
-          <CountryToolbar
-            numSelected={selectedCountryIds.length}
-            filterName={searchText}
-            onFilterName={handleFilterByName}
-            setType={setType}
-            type={Type}
-            // heading={{ title: 'Country list', subTitle: `Total ${countryList?.total} Country` }}
-          />
-        </Stack>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" display="flex">
+        <CountryToolbar
+          numSelected={selectedCountryIds.length}
+          filterName={searchText}
+          onFilterName={handleFilterByName}
+          setType={setType}
+          type={Type}
+          // heading={{ title: 'Country list', subTitle: `Total ${countryList?.total} Country` }}
+        />
+      </Stack>
 
-        <TableContainer sx={{ minWidth: 800 }}>
-          <Table>
-            {loading && (
-              <TableBody>
-                <TableRow>
-                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                    <Paper sx={{ textAlign: 'center' }}>
-                      <CircularProgress color="warning" />
-                    </Paper>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            )}
+      <TableContainer sx={{ minWidth: 800 }}>
+        <Table>
+          {loading && (
+            <TableBody>
+              <TableRow>
+                <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                  <Paper sx={{ textAlign: 'center' }}>
+                    <CircularProgress color="warning" />
+                  </Paper>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          )}
 
-            {countryList?.countries?.length === 0 ? (
-              <TableBody>
-                <TableRow>
-                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                    <Paper sx={{ textAlign: 'center' }}>
-                      <Typography variant="h6" paragraph>
-                        No Country yet!
-                      </Typography>
-                      <Typography variant="body2">
-                        No results found &nbsp;
-                        <br /> Try checking for typos or using complete words.
-                      </Typography>
-                    </Paper>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            ) : (
-              <>
-                {/* <ListHead
+          {countryList?.countries?.length === 0 ? (
+            <TableBody>
+              <TableRow>
+                <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                  <Paper sx={{ textAlign: 'center' }}>
+                    <Typography variant="h6" paragraph>
+                      No Country yet!
+                    </Typography>
+                    <Typography variant="body2">
+                      No results found &nbsp;
+                      <br /> Try checking for typos or using complete words.
+                    </Typography>
+                  </Paper>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          ) : (
+            <>
+              {/* <ListHead
                   order={sortDirection}
                   orderBy={sortBy}
                   headLabel={TABLE_HEAD}
@@ -217,46 +216,45 @@ export default function CountryPage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-                <TableHeadCustom
-                  // order={sortDirection}
-                  // orderBy={sortBy}
-                  headLabel={TABLE_HEAD}
-                  // rowCount={total}
-                  // onRequestSort={handleRequestSort}
-                  numSelected={selectedCountryIds.length}
-                  onSelectAllClick={handleSelectAllClick}
-                />
-                <TableBody>
-                  {countryList?.countries?.map((row) => (
-                    <CountryTableRow
-                      key={row._id}
-                      row={row}
-                      selected={selectedCountryIds.includes(row._id)}
-                      onSelectRow={() =>
-                        setSelectedCountryIds((prev) =>
-                          prev.includes(row._id)
-                            ? prev.filter((id) => id !== row._id)
-                            : [...prev, row._id]
-                        )
-                      }
-                      // onEditClick={() => handleEditClick(row)}
-                      onDelete={handleDelete}
-                    />
-                  ))}
-                </TableBody>
-              </>
-            )}
-          </Table>
-        </TableContainer>
+              <TableHeadCustom
+                // order={sortDirection}
+                // orderBy={sortBy}
+                headLabel={TABLE_HEAD}
+                // rowCount={total}
+                // onRequestSort={handleRequestSort}
+                numSelected={selectedCountryIds.length}
+                onSelectAllClick={handleSelectAllClick}
+              />
+              <TableBody>
+                {countryList?.countries?.map((row) => (
+                  <CountryTableRow
+                    key={row._id}
+                    row={row}
+                    selected={selectedCountryIds.includes(row._id)}
+                    onSelectRow={() =>
+                      setSelectedCountryIds((prev) =>
+                        prev.includes(row._id)
+                          ? prev.filter((id) => id !== row._id)
+                          : [...prev, row._id]
+                      )
+                    }
+                    // onEditClick={() => handleEditClick(row)}
+                    onDelete={handleDelete}
+                  />
+                ))}
+              </TableBody>
+            </>
+          )}
+        </Table>
+      </TableContainer>
 
-        <TablePaginationCustom
-          count={total}
-          page={page}
-          rowsPerPage={limit}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-        />
-    
+      <TablePaginationCustom
+        count={total}
+        page={page}
+        rowsPerPage={limit}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+      />
     </>
   );
 }

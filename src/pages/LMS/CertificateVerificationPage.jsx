@@ -97,18 +97,10 @@ export default function CertificateVerificationPage() {
               maxWidth: 600,
             }}
           >
-            <img
-              src="/path-to-certificate-image.jpg"
-              alt="Certificate"
-              style={{ width: '100%' }}
-            />
+            <img src="/path-to-certificate-image.jpg" alt="Certificate" style={{ width: '100%' }} />
           </Box>
-          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2,mb:2 }}>
-            <img
-              src={rightTic}
-              alt="Verified"
-              style={{ width: 20, height: 20, marginRight: 8 }}
-            />
+          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, mb: 2 }}>
+            <img src={rightTic} alt="Verified" style={{ width: 20, height: 20, marginRight: 8 }} />
             <Typography variant="body1" color="textSecondary">
               This certificate has been issued to <strong>{certificate.name}</strong>
             </Typography>

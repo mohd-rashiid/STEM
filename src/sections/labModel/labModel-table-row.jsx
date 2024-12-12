@@ -152,7 +152,7 @@ export default function LabmodelTableRow({
             />
           </TableCell>
           <TableCell>
-            <Stack direction="row" alignItems="center" >
+            <Stack direction="row" alignItems="center">
               <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                 ₹
               </Typography>

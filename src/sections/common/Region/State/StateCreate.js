@@ -76,7 +76,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     if (isUpdateMode) {
       dispatch(
         updateStateDetails({
-          state: {...formData, country: selectedCountry?.value },
+          state: { ...formData, country: selectedCountry?.value },
           stateId: isUpdate._id,
           dispatch,
           // handleClose,
@@ -87,7 +87,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
         ...formData,
         country: selectedCountry?.value,
       };
-      dispatch(createState({ state: credentials, dispatch,handleClose }));
+      dispatch(createState({ state: credentials, dispatch, handleClose }));
     }
   });
 
