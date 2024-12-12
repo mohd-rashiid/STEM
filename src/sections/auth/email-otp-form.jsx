@@ -224,7 +224,7 @@ export default function EmailOtpForm({ name }) {
             },
           }}
         >
-          {isOtp?.value ? 'Verify email' : 'Send Otp'}
+          {isOtp?.value ? 'Verify email' : 'Send OTP'}
         </LoadingButton>
       </Stack>
     </Card>
