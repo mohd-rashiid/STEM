@@ -121,8 +121,8 @@ export default function StudentCertificateList({ studentId }) {
     selectedCourse?.value,
   ]);
 
-  console.log('studentCertificates',studentCertificates);
-  
+  console.log('studentCertificates', studentCertificates);
+
   useEffect(() => {
     if (studentCertificates) {
       setTableData(studentCertificates?.studentCertificates);

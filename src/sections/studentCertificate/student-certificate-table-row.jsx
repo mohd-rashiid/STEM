@@ -54,12 +54,12 @@ export default function StudentCertificateTableRow({
     country_code,
   } = row;
 
-  console.log('row of student certificate',row);
-  
+  console.log('row of student certificate', row);
+
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
-  
+
   const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
