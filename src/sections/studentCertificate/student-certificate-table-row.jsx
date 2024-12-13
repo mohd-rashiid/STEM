@@ -46,6 +46,7 @@ export default function StudentCertificateTableRow({
     title,
     name,
     phone,
+    exam,
     email,
     student_exam,
     _id,
@@ -53,10 +54,12 @@ export default function StudentCertificateTableRow({
     country_code,
   } = row;
 
+  console.log('row of student certificate',row);
+  
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
-
+  
   const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
@@ -148,9 +151,9 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{email}</TableCell>
 
-          <TableCell>{student_exam?.exam?.title || '------'}</TableCell>
+          <TableCell>{exam?.title || '------'}</TableCell>
 
-          <TableCell>{student_exam?.course?.title || '------'}</TableCell>
+          <TableCell>{exam?.course || '------'}</TableCell>
 
           <TableCell>
             <Button variant="outlined" onClick={handleDownloadPDF} disabled={!image?.url}>
