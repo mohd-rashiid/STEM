@@ -22,10 +22,15 @@ export default function ShareLinkAllCourse() {
 
   const [activeTab, setActiveTab] = useState('courses');
 
+  console.log('labmodelsdfdf', activeTab);
+
   const handleScroll = (type) => {
+    console.log('type', type);
+
     tableSection?.current?.scrollIntoView({ behavior: 'smooth' });
     switch (type) {
       case 'school':
+        return setActiveTab('lab_meodels');
       case 'course':
         return setActiveTab('courses');
       case 'partner':

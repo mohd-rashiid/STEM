@@ -49,6 +49,7 @@ import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
+import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -100,7 +101,7 @@ const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const SchoolPage = lazy(() => import('src/pages/Admin/school/School-list-view'));
 const PartnersList = lazy(() => import('src/pages/Partner/partner-list/partner-list-view'));
-const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
+const RegionPage = lazy(() => import('src/pages/Common/Region/index'));
 const LabModelPage = lazy(() => import('src/pages/Admin/labModel/LabModelPage'));
 const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
 const SchoolUserPage = lazy(() => import('src/pages/Admin/SchoolUser/SchoolUserPage'));
@@ -213,6 +214,14 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExamsView />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'verify-certificate',
+        element: (
+          <PublicGuard isProtected>
+            <CertificateVerificationPage />
           </PublicGuard>
         ),
       },
@@ -567,8 +576,8 @@ const adminRoutes = [
   //   element: <StudentCertificate2 />,
   // },
   {
-    path: 'country',
-    element: <CountryPage />,
+    path: 'region',
+    element: <RegionPage />,
   },
   {
     path: 'other-products',

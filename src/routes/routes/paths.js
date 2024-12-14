@@ -25,6 +25,7 @@ export const paths = {
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     other_product_view: (title) => `/page/${title}`,
+    verify_certificate: '/verify-certificate',
   },
   // AUTH
   auth: {
@@ -59,7 +60,7 @@ export const paths = {
 
     profile: `${ROOTS.DASHBOARD}/profile`,
 
-    country: `${ROOTS.DASHBOARD}/country`,
+    region: `${ROOTS.DASHBOARD}/region`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     registrations: `${ROOTS.DASHBOARD}/registrations`,
     registration_view: (id) => `${ROOTS.DASHBOARD}/registration/${id}`,
