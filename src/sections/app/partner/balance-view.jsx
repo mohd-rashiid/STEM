@@ -28,7 +28,6 @@ export default function PartnerCheckInWidgets({
   chart,
   ...other
 }) {
-
   // const theme = useTheme();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();

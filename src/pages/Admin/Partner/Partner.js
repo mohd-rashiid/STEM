@@ -329,7 +329,7 @@ export default function PartnerPage() {
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch,sortType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
+  }, [dispatch, sortType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -443,7 +443,7 @@ export default function PartnerPage() {
             // table.setPage(0);
           }}
           sx={{
-            px:2,
+            px: 2,
             boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
           }}
         >

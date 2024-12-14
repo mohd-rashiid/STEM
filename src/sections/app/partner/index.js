@@ -25,15 +25,15 @@ const SPACING = 2;
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   // const theme = useTheme();
   const mdUp = useResponsive('up', 'md');
-  const { dashboardData, earningsChartData, salesChart, productSoldCounts } = useSelector((state) => ({
-    dashboardData: state.dashboard.dashboardData,
-    loading: state.dashboard.loading,
-    earningsChartData: state.dashboard.earningsChart,
-    salesChart: state.dashboard.salesChart,
-    productSoldCounts: state.dashboard.productSoldCounts,
-  }));
-
-
+  const { dashboardData, earningsChartData, salesChart, productSoldCounts } = useSelector(
+    (state) => ({
+      dashboardData: state.dashboard.dashboardData,
+      loading: state.dashboard.loading,
+      earningsChartData: state.dashboard.earningsChart,
+      salesChart: state.dashboard.salesChart,
+      productSoldCounts: state.dashboard.productSoldCounts,
+    })
+  );
 
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
@@ -46,10 +46,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     setSelectedYear(newYear);
   };
   const totalSold =
-  (productSoldCounts?.dashboardCounts?.productSalesCount || 0) +
-  (productSoldCounts?.dashboardCounts?.otherProductSalesCount || 0) +
-  (productSoldCounts?.dashboardCounts?.schoolCourseSalesCount || 0) +
-  (productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount || 0) ;
+    (productSoldCounts?.dashboardCounts?.productSalesCount || 0) +
+    (productSoldCounts?.dashboardCounts?.otherProductSalesCount || 0) +
+    (productSoldCounts?.dashboardCounts?.schoolCourseSalesCount || 0) +
+    (productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount || 0);
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>

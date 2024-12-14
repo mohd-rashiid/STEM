@@ -55,8 +55,7 @@ export const dashboardSlice = createSlice({
       state.error = action.error;
     },
 
-
-   // product sold counts
+    // product sold counts
 
     [getProductSoldCounts.pending]: (state) => {
       state.loading = true;
@@ -70,7 +69,6 @@ export const dashboardSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     [getPartnerEarningChartData.pending]: (state) => {
       state.chartLoading = true;

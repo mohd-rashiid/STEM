@@ -21,7 +21,7 @@ export default function AdminCheckInWidgets({
   totalOtherProduct,
   incrementBalance,
   totalSold,
- 
+
   totalCourse,
   totalSchool,
   chart,
@@ -117,9 +117,11 @@ export default function AdminCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   OtherProduct
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalOtherProduct}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
+                  {totalOtherProduct}
+                </Typography>
               </Grid>
-              <Grid sx={{ display: 'flex', justifyContent: 'space-between',mt:1 }}>
+              <Grid sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   PartnerShip
                 </Typography>
