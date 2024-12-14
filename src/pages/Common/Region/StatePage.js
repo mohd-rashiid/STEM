@@ -55,8 +55,6 @@ export default function StatePage() {
     stateList: state.state.stateList,
   }));
 
-  console.log('stateListkkkkk', stateList);
-
   const [Type, setType] = useState({
     tab: 0,
     label: 'states',
@@ -194,12 +192,13 @@ export default function StatePage() {
             setType={setType}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${stateList?.total} Country` }}
+            setPage={setPage}
           />
         </Stack>
 
         <TableContainer sx={{ minWidth: 800 }}>
           <Table>
-            {loading && (
+            {loading ? (
               <TableBody>
                 <TableRow>
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -209,27 +208,27 @@ export default function StatePage() {
                   </TableCell>
                 </TableRow>
               </TableBody>
-            )}
-
-            {stateList?.states?.length === 0 ? (
-              <TableBody>
-                <TableRow>
-                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                    <Paper sx={{ textAlign: 'center' }}>
-                      <Typography variant="h6" paragraph>
-                        No State yet!
-                      </Typography>
-                      <Typography variant="body2">
-                        No results found &nbsp;
-                        <br /> Try checking for typos or using complete words.
-                      </Typography>
-                    </Paper>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
             ) : (
               <>
-                {/* <ListHead
+                {stateList?.states?.length === 0 ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper sx={{ textAlign: 'center' }}>
+                          <Typography variant="h6" paragraph>
+                            No States yet!
+                          </Typography>
+                          <Typography variant="body2">
+                            No results found &nbsp;
+                            <br /> Try checking for typos or using complete words.
+                          </Typography>
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <>
+                    {/* <ListHead
                   order={sortDirection}
                   orderBy={sortBy}
                   headLabel={TABLE_HEAD}
@@ -238,33 +237,35 @@ export default function StatePage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-                <TableHeadCustom
-                  order={sortDirection}
-                  orderBy={sortBy}
-                  headLabel={TABLE_HEAD}
-                  rowCount={total}
-                  onRequestSort={handleRequestSort}
-                  numSelected={selectedCountryIds.length}
-                  onSelectAllClick={handleSelectAllClick}
-                />
-                <TableBody>
-                  {stateList?.states?.map((row) => (
-                    <StateTableRow
-                      key={row._id}
-                      row={row}
-                      //   selected={selectedCountryIds.includes(row._id)}
-                      onSelectRow={() =>
-                        setSelectedCountryIds((prev) =>
-                          prev.includes(row._id)
-                            ? prev.filter((id) => id !== row._id)
-                            : [...prev, row._id]
-                        )
-                      }
-                      //   onEditClick={() => handleEditClick(row)}
-                      onDelete={handleDelete}
+                    <TableHeadCustom
+                      order={sortDirection}
+                      orderBy={sortBy}
+                      headLabel={TABLE_HEAD}
+                      rowCount={total}
+                      onRequestSort={handleRequestSort}
+                      numSelected={selectedCountryIds.length}
+                      onSelectAllClick={handleSelectAllClick}
                     />
-                  ))}
-                </TableBody>
+                    <TableBody>
+                      {stateList?.states?.map((row) => (
+                        <StateTableRow
+                          key={row._id}
+                          row={row}
+                          //   selected={selectedCountryIds.includes(row._id)}
+                          onSelectRow={() =>
+                            setSelectedCountryIds((prev) =>
+                              prev.includes(row._id)
+                                ? prev.filter((id) => id !== row._id)
+                                : [...prev, row._id]
+                            )
+                          }
+                          //   onEditClick={() => handleEditClick(row)}
+                          onDelete={handleDelete}
+                        />
+                      ))}
+                    </TableBody>
+                  </>
+                )}
               </>
             )}
           </Table>

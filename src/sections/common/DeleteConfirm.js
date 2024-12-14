@@ -1,9 +1,10 @@
 import * as React from 'react';
 import PropTypes from 'prop-types';
 
+import { LoadingButton } from '@mui/lab';
 import { Dialog, Button, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 
-export default function ConfirmDialog({ open, setOpen, onConfirmClick, title }) {
+export default function ConfirmDialog({ open, setOpen, onConfirmClick, title, loading }) {
   const handleClose = () => {
     setOpen(false);
   };
@@ -20,9 +21,9 @@ export default function ConfirmDialog({ open, setOpen, onConfirmClick, title }) 
       <DialogContent>Are you sure you want to proceed?</DialogContent>
       <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button onClick={onConfirmClick} color="error" variant="contained">
+        <LoadingButton loading={loading} onClick={onConfirmClick} color="error" variant="contained">
           Confirm
-        </Button>
+        </LoadingButton>
       </DialogActions>
     </Dialog>
   );
@@ -33,4 +34,5 @@ ConfirmDialog.propTypes = {
   setOpen: PropTypes.func.isRequired,
   onConfirmClick: PropTypes.func.isRequired,
   title: PropTypes.string,
+  loading: PropTypes.any,
 };

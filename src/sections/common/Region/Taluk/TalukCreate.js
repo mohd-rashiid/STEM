@@ -12,9 +12,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
   Box,
-  Grid,
   Stack,
-  Alert,
   Dialog,
   TextField,
   DialogTitle,
@@ -39,10 +37,8 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const dispatch = useDispatch();
-  const { loading, error, districtList } = useSelector((state) => ({
+  const { loading, districtList } = useSelector((state) => ({
     loading: state.taluk.loading,
-    error: state.taluk.error,
-    // countryList: state.country.country,
     districtList: state.district.district,
   }));
 
@@ -143,59 +139,35 @@ export default function CreateTalukDialog({ open, setOpen, isUpdate }) {
       </DialogTitle>
       <DialogContent sx={{ minWidth: '450px' }}>
         <FormProvider methods={methods} onSubmit={onSubmit}>
-          <Stack direction="column" spacing={2}>
-            {error?.message && (
-              <Alert severity="error" sx={{ mb: 2 }}>
-                {error.message}
-              </Alert>
-            )}
-
-            <Grid container spacing={2} mt={1}>
-              {/* Name Field */}
-              <Grid item xs={12}>
-                <RHFTextField
-                  required
-                  name="name"
-                  label="Name"
-                  size="small"
-                  InputLabelProps={{ shrink: true }}
+          <Stack direction="column" spacing={2} mt={1}>
+            <RHFTextField required name="name" label="Name" fullWidth />
+            <Autocomplete
+              id="country-select"
+              options={optiondistrict}
+              autoHighlight
+              getOptionLabel={(option) => option.label || ''}
+              onChange={handleCountryAutocompleteChange}
+              value={selectedDistrict}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  name="district"
+                  label="District"
+                  onChange={handleCountryTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
                   fullWidth
                 />
-              </Grid>
-
-              {/* Country Autocomplete */}
-              <Grid item xs={12}>
-                <Autocomplete
-                  id="country-select"
-                  options={optiondistrict}
-                  autoHighlight
-                  size="small"
-                  className="small-select"
-                  getOptionLabel={(option) => option.label || ''}
-                  onChange={handleCountryAutocompleteChange}
-                  value={selectedDistrict}
-                  renderOption={(props, option) => (
-                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                      {option.label}
-                    </Box>
-                  )}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      name="district"
-                      label="District"
-                      onChange={handleCountryTextFieldChange}
-                      inputProps={{
-                        ...params.inputProps,
-                        autoComplete: 'new-password',
-                      }}
-                      fullWidth
-                    />
-                  )}
-                  fullWidth
-                />
-              </Grid>
-            </Grid>
+              )}
+              fullWidth
+            />
           </Stack>
           <DialogActions sx={{ mt: 3 }}>
             <Button onClick={handleClose} sx={{ color: 'black' }}>

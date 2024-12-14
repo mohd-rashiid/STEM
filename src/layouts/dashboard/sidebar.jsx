@@ -216,7 +216,7 @@ export function useNavData() {
             title: 'Regions',
             path: paths.dashboard.region,
             icon: <FlagIcon />,
-            info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
+            // info: <Label color="warning">{counts?.totalCountriesCount}</Label>,
           },
           {
             title: 'Certificate Templates',

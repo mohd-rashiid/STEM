@@ -69,16 +69,16 @@ export const talukSlice = createSlice({
       state.loading = true;
     },
     [updateTalukDetails.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.taluk;
-      const modifiedTalukList = {
-        ...jsonState,
-        taluks: jsonState.taluks?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
-      };
+      // const jsonState = covertToJSON(state)?.taluk;
+      // const modifiedTalukList = {
+      //   ...jsonState,
+      //   taluks: jsonState.taluks?.map((i) => (i._id === action.payload._id ? action?.payload : i)),
+      // };
 
       state.loading = false;
       // state.country = modifiedCountryList;
       state.TalukDetails = action.payload;
-      state.taluk = modifiedTalukList;
+      state.taluk = action.payload;
       state.error = {};
     },
 

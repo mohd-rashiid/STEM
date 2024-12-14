@@ -8,7 +8,7 @@ import { getAllCountry } from 'src/server/api/country';
 
 import Iconify from 'src/components/iconify';
 
-export default function StateTableToolbar({ searchValue, setSelectedcountry, onSearch }) {
+export default function StateTableToolbar({ searchValue, setSelectedcountry, onSearch, setPage }) {
   const dispatch = useDispatch();
 
   const {
@@ -23,6 +23,7 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
 
   const handleSearch = (value) => {
     onSearch(value);
+    setPage(0);
   };
 
   useEffect(() => {
@@ -44,9 +45,8 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
   ];
 
   const handleCountryAutocompleteChange = (e, newValue) => {
-    console.log('newValue', newValue);
-
     setSelectedcountry(newValue || '');
+    setPage(0)
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);
@@ -60,8 +60,8 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
             width: '100%',
           }}
           size="small"
-          className="small-select"
-          placeholder="Search"
+          // className="small-select"
+          placeholder="Search state"
           value={searchValue}
           onChange={(e) => handleSearch(e.target.value)}
           InputProps={{
@@ -82,7 +82,7 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
           options={optionCountry}
           autoHighlight
           size="small"
-          className="small-select"
+          // className="small-select"
           getOptionLabel={(option) => option.label}
           onChange={handleCountryAutocompleteChange}
           renderOption={(props, option) => (
@@ -111,4 +111,5 @@ StateTableToolbar.propTypes = {
   searchValue: PropTypes.any,
   onSearch: PropTypes.any,
   setSelectedcountry: PropTypes.any,
+  setPage: PropTypes.any,
 };
