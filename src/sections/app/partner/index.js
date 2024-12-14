@@ -25,12 +25,16 @@ const SPACING = 2;
 export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
   // const theme = useTheme();
   const mdUp = useResponsive('up', 'md');
-  const { dashboardData, earningsChartData, salesChart } = useSelector((state) => ({
+  const { dashboardData, earningsChartData, salesChart, productSoldCounts } = useSelector((state) => ({
     dashboardData: state.dashboard.dashboardData,
     loading: state.dashboard.loading,
     earningsChartData: state.dashboard.earningsChart,
     salesChart: state.dashboard.salesChart,
+    productSoldCounts: state.dashboard.productSoldCounts,
   }));
+
+
+
   const { totalSalesCount, totalSalesValue, totalEarningsValue, totalEarningsCount } =
     dashboardData;
   const averageSales = totalSalesValue / totalSalesCount;
@@ -42,9 +46,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     setSelectedYear(newYear);
   };
   const totalSold =
-    (dashboardData?.totalSoldCount?.totalSchoolSoldCount || 0) +
-    (dashboardData?.totalSoldCount?.totalCourseSoldCount || 0) +
-    (dashboardData?.totalSoldCount?.totalProductSoldCount || 0);
+  (productSoldCounts?.dashboardCounts?.productSalesCount || 0) +
+  (productSoldCounts?.dashboardCounts?.otherProductSalesCount || 0) +
+  (productSoldCounts?.dashboardCounts?.schoolCourseSalesCount || 0) +
+  (productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount || 0) ;
 
   return (
     <Grid container spacing={SPACING} disableEqualOverflow>
@@ -147,9 +152,10 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         <BalanceView
           percentageIncrement={dashboardData?.percentageIncrement}
           incrementBalance={dashboardData?.incrementBalance}
-          totalProduct={dashboardData?.totalSoldCount?.totalProductSoldCount}
-          totalCourse={dashboardData?.totalSoldCount?.totalCourseSoldCount}
-          totalSchool={dashboardData?.totalSoldCount?.totalSchoolSoldCount}
+          totalOtherProduct={productSoldCounts?.dashboardCounts?.otherProductSalesCount}
+          partnership={productSoldCounts?.dashboardCounts?.productSalesCount}
+          totalCourse={productSoldCounts?.dashboardCounts?.schoolCourseSalesCount}
+          totalSchool={productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount}
           totalSold={totalSold}
           chart={{
             series: [

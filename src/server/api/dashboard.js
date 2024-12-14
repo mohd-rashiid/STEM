@@ -30,6 +30,19 @@ export const getDashboardData = createAsyncThunk(
   }
 );
 
+export const getProductSoldCounts = createAsyncThunk(
+  'static/product-sold-count',
+  async ({ enqueueSnackbar }) => {
+    try {
+      const response = await get('static/admin/product-sold/counts');
+      return response;
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 // partner charts
 export const getPartnerEarningChartData = createAsyncThunk(
   'earning/admin',

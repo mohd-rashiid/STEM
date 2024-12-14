@@ -17,9 +17,11 @@ import AdminWidgetSummary from './admin-widget-summary2';
 
 export default function AdminCheckInWidgets({
   // percentageIncrement,
+  partnership,
+  totalOtherProduct,
   incrementBalance,
   totalSold,
-  totalProduct,
+ 
   totalCourse,
   totalSchool,
   chart,
@@ -113,9 +115,15 @@ export default function AdminCheckInWidgets({
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  Products
+                  OtherProduct
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalProduct}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalOtherProduct}</Typography>
+              </Grid>
+              <Grid sx={{ display: 'flex', justifyContent: 'space-between',mt:1 }}>
+                <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
+                  PartnerShip
+                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{partnership}</Typography>
               </Grid>
             </Stack>
           </Stack>
@@ -214,4 +222,6 @@ AdminCheckInWidgets.propTypes = {
   totalCourse: PropTypes.any,
   totalSchool: PropTypes.any,
   totalProduct: PropTypes.any,
+  partnership: PropTypes.any,
+  totalOtherProduct: PropTypes.any,
 };

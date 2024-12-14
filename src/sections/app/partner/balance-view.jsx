@@ -17,14 +17,18 @@ import PartnerWidgetSummary from './partner-widget-summary2';
 
 export default function PartnerCheckInWidgets({
   // percentageIncrement,
-  incrementBalance,
-  totalSold,
-  totalProduct,
+
+  totalOtherProduct,
+  partnership,
   totalCourse,
   totalSchool,
+  incrementBalance,
+  totalSold,
+
   chart,
   ...other
 }) {
+
   // const theme = useTheme();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
@@ -111,9 +115,17 @@ export default function PartnerCheckInWidgets({
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  Products
+                  OtherProduct
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalProduct}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
+                  {totalOtherProduct}
+                </Typography>
+              </Grid>
+              <Grid sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
+                <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
+                  Partnership
+                </Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{partnership}</Typography>
               </Grid>
             </Stack>
           </Stack>
@@ -209,4 +221,6 @@ PartnerCheckInWidgets.propTypes = {
   totalCourse: PropTypes.any,
   totalSchool: PropTypes.any,
   totalProduct: PropTypes.any,
+  totalOtherProduct: PropTypes.any,
+  partnership: PropTypes.any,
 };

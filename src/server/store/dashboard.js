@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import {
   getDashboardData,
+  getProductSoldCounts,
   getProgressionGraphData,
   getSidebarItemCountData,
   getPartnerSalesChartData,
@@ -16,6 +17,7 @@ export const dashboardSlice = createSlice({
     loading: false,
     chartLoading: false,
     dashboardData: {},
+    productSoldCounts: {},
     earningsChart: [],
     salesChart: [],
     balanceChart: [],
@@ -52,6 +54,24 @@ export const dashboardSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+
+   // product sold counts
+
+    [getProductSoldCounts.pending]: (state) => {
+      state.loading = true;
+    },
+    [getProductSoldCounts.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.productSoldCounts = action.payload;
+      state.error = {};
+    },
+    [getProductSoldCounts.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
     [getPartnerEarningChartData.pending]: (state) => {
       state.chartLoading = true;
     },

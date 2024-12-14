@@ -7,15 +7,19 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
   Box,
+  Tab,
   Card,
   Chip,
+  Tabs,
   Table,
   Stack,
   Paper,
+  alpha,
   Button,
   Popover,
   TableRow,
   MenuItem,
+  useTheme,
   TableBody,
   TableCell,
   TextField,
@@ -44,6 +48,7 @@ import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
+import Label from 'src/components/label';
 import { TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
@@ -55,11 +60,9 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 
 const TABLE_HEAD = [
   { _id: 'name', label: 'name', alignRight: false },
-  { _id: 'phone', label: 'Phone', alignRight: false },
-  { _id: 'email', label: 'Email', alignRight: false },
+  { _id: 'contact', label: 'Contact', alignRight: false },
 
   { _id: 'type', label: 'Type', alignRight: false },
-  { _id: 'partner_type', label: 'Partner Type', alignRight: false },
   { _id: 'head_partner', label: 'Head Partner', alignRight: false },
 
   { _id: 'country', label: 'country', alignRight: false },
@@ -69,6 +72,7 @@ const TABLE_HEAD = [
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const theme = useTheme();
 
   const { loading, partnersList, partnerType, countryList, ExcelData } = useSelector((state) => ({
     loading: state.partner.loading,
@@ -78,11 +82,13 @@ export default function PartnerPage() {
     ExcelData: state.excel.ExcelData,
   }));
 
+  console.log('partnerTypes', partnersList);
+
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [countrySearchText, setCountrySearchText] = useState('');
 
-  const [saleItemType, setSaleItemType] = useState('');
+  const [sortType, setType] = useState('');
 
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState();
@@ -109,17 +115,20 @@ export default function PartnerPage() {
   const identifier = 'admin-partner';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
-  const handleSaleItemTypeChange = (event) => {
-    setSaleItemType(event.target.value);
-    setPage(0);
-  };
+  // const handleSaleItemTypeChange = (event) => {
+  //   setSaleItemType(event.target.value);
+  //   setPage(0);
+  // };
+
+  console.log('selectedPartnerType', selectedPartnerType?.value);
+
   useEffect(() => {
     const credentials = {
       page: page + 1,
       search: searchText,
       dispatch,
       limit: storedRowsPerPage || limit,
-      type: saleItemType,
+      type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
     };
@@ -129,10 +138,10 @@ export default function PartnerPage() {
     page,
     limit,
     searchText,
-    saleItemType,
     storedRowsPerPage,
     selectedCountry?.value,
     selectedPartnerType?.value,
+    sortType,
   ]);
 
   const handleClose = () => {
@@ -142,7 +151,7 @@ export default function PartnerPage() {
       search: searchText,
       dispatch,
       limit: storedRowsPerPage || limit,
-      type: saleItemType,
+      type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
     };
@@ -271,12 +280,37 @@ export default function PartnerPage() {
     });
   };
 
-  const statusOptions = [
-    { label: 'All', value: '' },
-    { label: 'Affiliate', value: 'affiliate' },
-    { label: 'Learning Center', value: 'franchise' },
-    { label: 'Sub Partner', value: 'sub_head' },
-    { label: 'Partner', value: 'country_head' },
+  const sortOptions = [
+    {
+      label: 'All',
+      value: '',
+      color: 'default',
+      count: partnersList?.partnerTypeCounts?.AllPartnerCount,
+    },
+    {
+      label: 'Affiliate',
+      value: 'affiliate',
+      color: 'warning',
+      count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
+    },
+    {
+      label: 'Learning Center',
+      value: 'franchise',
+      color: 'warning',
+      count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
+    },
+    {
+      label: 'Sub Partner',
+      value: 'sub_head',
+      color: 'warning',
+      count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
+    },
+    {
+      label: 'Partner',
+      value: 'country_head',
+      color: 'warning',
+      count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
+    },
   ];
 
   useEffect(() => {
@@ -289,13 +323,13 @@ export default function PartnerPage() {
       partner_type: selectedPartnerType?.value,
       lab_model: '',
       status: '',
-      type: saleItemType,
+      type: sortType,
       country: selectedCountry?.value,
 
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, saleItemType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
+  }, [dispatch,sortType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -322,6 +356,21 @@ export default function PartnerPage() {
     type: item?.type,
     country: item?.country?.name,
   }));
+
+  // const TABS = [
+  //   {
+  //     label: 'All',
+  //     value: '',
+  //     color: 'default',
+  //     // count: paymentCount?.allRegistrations,
+  //   },
+  //   ...(partnerType?.partnerTypes?.map((type) => ({
+  //     label: type.title,
+  //     value: type._id,
+  //     // color: 'default',
+  //   })) || []),
+  // ];
+
   return (
     <>
       <MetaHelmet title="Partners" />
@@ -386,8 +435,33 @@ export default function PartnerPage() {
         </Stack>
       </Stack>
 
-      <Card sx={{ padding: 3 }}>
-        <Stack direction="row" spacing={2} mb={3}>
+      <Card>
+        <Tabs
+          value={sortType}
+          onChange={(e, newValue) => {
+            setType(newValue);
+            // table.setPage(0);
+          }}
+          sx={{
+            px:2,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {sortOptions?.map((tab) => (
+            <Tab
+              key={tab.value}
+              value={tab.value}
+              label={tab.label}
+              iconPosition="end"
+              icon={
+                <Label variant={(tab.value === 'all' && 'filled') || 'soft'} color={tab.color}>
+                  {tab.count}
+                </Label>
+              }
+            />
+          ))}
+        </Tabs>
+        <Stack direction="row" spacing={2} mb={3} p={2} mt={1}>
           {/* <Box sx={{ mt: -1.2 }}>
             <ListToolbar
               numSelected={selectedStaffIds.length}
@@ -421,7 +495,6 @@ export default function PartnerPage() {
             id="country-select-demo"
             options={optionCountry}
             autoHighlight
-            size="small"
             className="small-select"
             sx={{ width: '20%' }}
             getOptionLabel={(option) => option.label}
@@ -448,7 +521,6 @@ export default function PartnerPage() {
             id="partnerType-select-demo"
             options={optionPartnerType}
             autoHighlight
-            size="small"
             className="small-select"
             sx={{ width: '20%' }}
             getOptionLabel={(option) => option.label}
@@ -470,7 +542,7 @@ export default function PartnerPage() {
               />
             )}
           />
-          <TextField
+          {/* <TextField
             className="small-select"
             id="outlined-select-verified"
             select
@@ -487,7 +559,7 @@ export default function PartnerPage() {
                 {option.label}
               </MenuItem>
             ))}
-          </TextField>
+          </TextField> */}
         </Stack>
 
         <TableContainer sx={{ minWidth: 800 }}>
@@ -549,7 +621,7 @@ export default function PartnerPage() {
                       head_partner,
                       phone,
                       email,
-                      partner_type,
+                      // partner_type,
                       country,
                       other_country,
                       country_code,
@@ -582,7 +654,6 @@ export default function PartnerPage() {
                             </Typography>
                           </TableCell> */}
                         {/* <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>  */}
-
                         <TableCell align="left">
                           <Stack
                             direction="row"
@@ -594,9 +665,11 @@ export default function PartnerPage() {
                             {name}
                           </Stack>
                         </TableCell>
-                        <TableCell align="left">{phoneNumber}</TableCell>
-                        <TableCell align="left">{email}</TableCell>
-
+                        {/* <Typography></Typography> */}
+                        <TableCell align="left">
+                          <Typography>{phoneNumber}</Typography>
+                          <Typography sx={{ color: '#919EAB' }}>{email}</Typography>
+                        </TableCell>{' '}
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
                           {type === 'country_head' && (
                             <Chip label="Partner" color="warning" size="small" />
@@ -608,7 +681,6 @@ export default function PartnerPage() {
                             <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
                           )}
                         </TableCell>
-                        <TableCell align="left">{partner_type?.title || '---'}</TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
                         <TableCell align="left">{country?.name || other_country}</TableCell>
                         <TableCell align="right">
