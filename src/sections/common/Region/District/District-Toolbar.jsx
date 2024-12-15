@@ -15,6 +15,7 @@ export default function DistrictTableToolbar({
   setSelectedState,
   selectedcountry,
   onSearch,
+  setPage,
 }) {
   const dispatch = useDispatch();
   const {
@@ -32,6 +33,7 @@ export default function DistrictTableToolbar({
 
   const handleSearch = (value) => {
     onSearch(value);
+    setPage(0);
   };
 
   useEffect(() => {
@@ -54,6 +56,7 @@ export default function DistrictTableToolbar({
 
   const handleCountryAutocompleteChange = (e, newValue) => {
     setSelectedcountry(newValue || '');
+    setPage(0);
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);
@@ -79,9 +82,8 @@ export default function DistrictTableToolbar({
   ];
 
   const handleStateAutocompleteChange = (e, newValue) => {
-    console.log('newValue', newValue);
-
     setSelectedState(newValue || '');
+    setPage(0);
   };
   const handleStateTextFieldChange = (event) => {
     setstateSearchText(event.target.value);
@@ -95,8 +97,7 @@ export default function DistrictTableToolbar({
             width: '100%',
           }}
           size="small"
-          className="small-select"
-          placeholder="Search"
+          placeholder="Search district"
           value={searchValue}
           onChange={(e) => handleSearch(e.target.value)}
           InputProps={{
@@ -113,11 +114,10 @@ export default function DistrictTableToolbar({
       </Grid>
       <Grid item md={3} sm={6}>
         <Autocomplete
+          size="small"
           id="partnerType-select-demo"
           options={optionCountry}
           autoHighlight
-          size="small"
-          className="small-select"
           getOptionLabel={(option) => option.label}
           onChange={handleCountryAutocompleteChange}
           renderOption={(props, option) => (
@@ -138,35 +138,32 @@ export default function DistrictTableToolbar({
           )}
         />
       </Grid>
-      {selectedcountry && (
-        <Grid item md={3} sm={6}>
-          <Autocomplete
-            id="partnerType-select-demo"
-            options={optionState}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleStateAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="State"
-                onChange={handleStateTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Grid>
-      )}
+      <Grid item md={3} sm={6}>
+        <Autocomplete
+          size="small"
+          id="partnerType-select-demo"
+          options={optionState}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleStateAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="State"
+              onChange={handleStateTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
     </Grid>
   );
 }
@@ -177,4 +174,5 @@ DistrictTableToolbar.propTypes = {
   setSelectedcountry: PropTypes.any,
   setSelectedState: PropTypes.any,
   selectedcountry: PropTypes.any,
+  setPage: PropTypes.any,
 };

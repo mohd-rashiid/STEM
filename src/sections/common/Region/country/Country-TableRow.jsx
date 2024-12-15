@@ -8,7 +8,7 @@ import Iconify from 'src/components/iconify';
 import ConfirmDialog from '../../DeleteConfirm';
 import CreateCountryDialog from './CountryCreate';
 
-export default function CountryTableRow({ row, selected, onDelete }) {
+export default function CountryTableRow({ row, selected, onDelete, loading }) {
   const { country_code, currency, currency_symbol, flag_image, name } = row;
 
   const [isUpdate, setIsUpdate] = useState(false);
@@ -18,11 +18,12 @@ export default function CountryTableRow({ row, selected, onDelete }) {
     setDeleteDialogOpen(true);
   };
 
-  const handleConfirmDelete = () => {
-    console.log('in row funtion');
-
+  const handleClose = () => {
     setDeleteDialogOpen(false);
-    onDelete(row._id);
+  };
+
+  const handleConfirmDelete = () => {
+    onDelete(row._id, handleClose);
   };
 
   return (
@@ -78,6 +79,7 @@ export default function CountryTableRow({ row, selected, onDelete }) {
           setOpen={setDeleteDialogOpen}
           onConfirmClick={handleConfirmDelete}
           title={`Delete ${name}?`}
+          loading={loading}
         />
       )}
     </>
@@ -88,4 +90,5 @@ CountryTableRow.propTypes = {
   row: PropTypes.object.isRequired,
   selected: PropTypes.bool,
   onDelete: PropTypes.func.isRequired, // Prop to handle the delete action
+  loading: PropTypes.any,
 };
