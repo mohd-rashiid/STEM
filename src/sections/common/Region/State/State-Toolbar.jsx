@@ -46,7 +46,7 @@ export default function StateTableToolbar({ searchValue, setSelectedcountry, onS
 
   const handleCountryAutocompleteChange = (e, newValue) => {
     setSelectedcountry(newValue || '');
-    setPage(0)
+    setPage(0);
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);

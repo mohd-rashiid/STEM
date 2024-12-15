@@ -19,8 +19,8 @@ export default function CountryTableRow({ row, selected, onDelete, loading }) {
   };
 
   const handleClose = () => {
-    setDeleteDialogOpen(false)
-  }
+    setDeleteDialogOpen(false);
+  };
 
   const handleConfirmDelete = () => {
     onDelete(row._id, handleClose);
@@ -90,5 +90,5 @@ CountryTableRow.propTypes = {
   row: PropTypes.object.isRequired,
   selected: PropTypes.bool,
   onDelete: PropTypes.func.isRequired, // Prop to handle the delete action
-  loading: PropTypes.any
+  loading: PropTypes.any,
 };

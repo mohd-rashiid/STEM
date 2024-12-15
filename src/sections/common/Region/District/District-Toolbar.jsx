@@ -15,7 +15,7 @@ export default function DistrictTableToolbar({
   setSelectedState,
   selectedcountry,
   onSearch,
-  setPage
+  setPage,
 }) {
   const dispatch = useDispatch();
   const {
@@ -33,7 +33,7 @@ export default function DistrictTableToolbar({
 
   const handleSearch = (value) => {
     onSearch(value);
-    setPage(0)
+    setPage(0);
   };
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function DistrictTableToolbar({
 
   const handleCountryAutocompleteChange = (e, newValue) => {
     setSelectedcountry(newValue || '');
-    setPage(0)
+    setPage(0);
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);
@@ -83,7 +83,7 @@ export default function DistrictTableToolbar({
 
   const handleStateAutocompleteChange = (e, newValue) => {
     setSelectedState(newValue || '');
-    setPage(0)
+    setPage(0);
   };
   const handleStateTextFieldChange = (event) => {
     setstateSearchText(event.target.value);
