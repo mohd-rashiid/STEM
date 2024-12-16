@@ -20,6 +20,8 @@ const axios = axiosApi.create({
   baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
 });
 
+
+
 axios.interceptors.request.use(
   (config) => {
     const { token } = useGetToken(TOKEN_PREFIX);

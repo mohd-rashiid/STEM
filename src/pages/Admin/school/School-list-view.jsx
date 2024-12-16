@@ -275,6 +275,7 @@ export default function EarningListView() {
             setSelectedDistrict={setSelectedDistrict}
             selectedCountry={selectedCountry}
             selectedState={selectedState}
+            selectedPartner={selectedPartner}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
           />
 

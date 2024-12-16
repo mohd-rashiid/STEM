@@ -1,4 +1,4 @@
-import { map, debounce } from 'lodash';
+import { map } from 'lodash';
 import { useNavigate } from 'react-router-dom';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -6,7 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 // @mui
 import {
-  Box,
   Tab,
   Card,
   Chip,
@@ -22,12 +21,9 @@ import {
   useTheme,
   TableBody,
   TableCell,
-  TextField,
   Typography,
   IconButton,
-  Autocomplete,
   TableContainer,
-  InputAdornment,
   CircularProgress,
 } from '@mui/material';
 
@@ -35,6 +31,14 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 // components
 import Iconify from 'src/components/iconify';
+import {
+  useTable,
+  TableNoData,
+  TableHeadCustom,
+  TablePaginationCustom,
+} from 'src/components/table';
+
+import PartnerTableToolbar from 'src/sections/admin/partner/partner-table-toolbar';
 // import { deletePartner, getAllStaff } from 'src/server/api/users';
 
 import { CSVLink } from 'react-csv';
@@ -43,15 +47,11 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { getAllCountry } from 'src/server/api/country';
-import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
 import Label from 'src/components/label';
-import { TablePaginationCustom } from 'src/components/table';
 
-import ListHead from 'src/sections/common/ListHead';
 // sections
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
@@ -66,33 +66,41 @@ const TABLE_HEAD = [
   { _id: 'head_partner', label: 'Head Partner', alignRight: false },
 
   { _id: 'country', label: 'country', alignRight: false },
-  { _id: '', label: 'Action', alignRight: true },
+  { _id: '', label: 'Action', alignRight: false },
 ];
 
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const table = useTable({ defaultOrderBy: 'createdAt' });
+
   const theme = useTheme();
 
-  const { loading, partnersList, partnerType, countryList, ExcelData } = useSelector((state) => ({
+  const { loading, partnersList, ExcelData } = useSelector((state) => ({
     loading: state.partner.loading,
     partnersList: state.partner.partner,
-    countryList: state.country.country,
-    partnerType: state.partnerType.partnerType,
+    // countryList: state.country.country,
     ExcelData: state.excel.ExcelData,
   }));
 
-  console.log('partnerTypes', partnersList);
-
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
-  const [countrySearchText, setCountrySearchText] = useState('');
+  const [selectedState, setSelectedState] = useState('');
+  const [selectedDistrict, setSelectedDistrict] = useState('');
+  const [selectedTaluk, setSelectedTaluk] = useState('');
+
+  console.log('selectedTaluk', selectedTaluk);
+
+  console.log('selectedState', selectedState);
+
+  // const [countrySearchText, setCountrySearchText] = useState('');
 
   const [sortType, setType] = useState('');
 
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState();
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+
+  console.log('selectedPartnerType', selectedPartnerType?.value);
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -103,10 +111,10 @@ export default function PartnerPage() {
   const [openCreatePartnerDialog, setOpenCreatePartnerDialog] = useState(false);
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
-  const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
-  const [sortBy, setSortBy] = useState('');
+  // const [sortDirection, setSortDirection] = useState('asc'); // asc , desc
+  // const [sortBy, setSortBy] = useState('');
 
-  const [selectedStaffIds, setSelectedStaffIds] = useState([]);
+  // const [selectedStaffIds, setSelectedStaffIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [page, setPage] = useState(0);
   const [limit, setLimit] = useState('');
@@ -120,7 +128,7 @@ export default function PartnerPage() {
   //   setPage(0);
   // };
 
-  console.log('selectedPartnerType', selectedPartnerType?.value);
+  const notFound = !partnersList?.partners?.length;
 
   useEffect(() => {
     const credentials = {
@@ -131,6 +139,9 @@ export default function PartnerPage() {
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
+      state: selectedState?.value,
+      district: selectedDistrict?.value,
+      taluk: selectedTaluk?.value,
     };
     dispatch(getAllPartner(credentials));
   }, [
@@ -142,6 +153,9 @@ export default function PartnerPage() {
     selectedCountry?.value,
     selectedPartnerType?.value,
     sortType,
+    selectedState?.value,
+    selectedDistrict?.value,
+    selectedTaluk?.value,
   ]);
 
   const handleClose = () => {
@@ -154,63 +168,12 @@ export default function PartnerPage() {
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
+      state: selectedState?.value,
+      district: selectedDistrict?.value,
+      taluk: selectedTaluk?.value,
     };
     dispatch(getAllPartner(credentials));
   };
-
-  const handleAutocompleteChangeCountry = (newValue) => {
-    setSelectedCountry(newValue || '');
-    setPage(0);
-  };
-
-  const optionCountry = [
-    { label: 'All', value: '' },
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
-
-  const handleEntersCountry = (textEntered) => {
-    setCountrySearchText(textEntered);
-  };
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      limit: '',
-      search: countrySearchText,
-      dispatch,
-    };
-    dispatch(getAllCountry(credentials));
-  }, [countrySearchText, dispatch]);
-
-  // partner type
-  const optionPartnerType = [
-    { label: 'All', value: '' },
-    ...(partnerType?.partnerTypes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-
-  const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
-    setPage(0);
-  };
-
-  const handleTextFieldChange = (event) => {
-    setPartnerTypeSearchText(event.target.value);
-  };
-
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerTypeSearchText,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
 
   const handleCloseMenu = () => {
     setOpen(null);
@@ -220,20 +183,14 @@ export default function PartnerPage() {
     setOpenDeleteConfirmDialog(false);
   };
 
-  const handleRequestSort = (event, property) => {
-    const isAsc = sortBy === property && sortDirection === 'asc';
-    setSortDirection(isAsc ? 'desc' : 'asc');
-    setSortBy(property);
-  };
-
-  const handleSelectAllClick = (event) => {
-    if (event.target.checked) {
-      const newSelectedIds = partnersList?.list?.map((n) => n._id);
-      setSelectedStaffIds(newSelectedIds);
-      return;
-    }
-    setSelectedStaffIds([]);
-  };
+  // const handleSelectAllClick = (event) => {
+  //   if (event.target.checked) {
+  //     const newSelectedIds = partnersList?.list?.map((n) => n._id);
+  //     setSelectedStaffIds(newSelectedIds);
+  //     return;
+  //   }
+  //   setSelectedStaffIds([]);
+  // };
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -244,15 +201,15 @@ export default function PartnerPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-  const handleFilterByName = (event) => {
-    setPage(0);
-    const text = event.target.value;
-    debouncedSetSearchText(text);
-  };
+  // const handleFilterByName = (event) => {
+  //   setPage(0);
+  //   const text = event.target.value;
+  //   debouncedSetSearchText(text);
+  // };
 
-  const debouncedSetSearchText = debounce((text) => {
-    setSearchText(text);
-  }, 600);
+  // const debouncedSetSearchText = debounce((text) => {
+  //   setSearchText(text);
+  // }, 600);
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
@@ -454,14 +411,38 @@ export default function PartnerPage() {
               label={tab.label}
               iconPosition="end"
               icon={
-                <Label variant={(tab.value === 'all' && 'filled') || 'soft'} color={tab.color}>
+                <Label
+                  variant={((tab.value === 'all' || tab.value === sortType) && 'filled') || 'soft'}
+                  color={tab.color}
+                >
                   {tab.count}
                 </Label>
               }
             />
           ))}
         </Tabs>
-        <Stack direction="row" spacing={2} mb={3} p={2} mt={1}>
+        <Stack direction="row" spacing={2} p={2} mt={2}>
+          <PartnerTableToolbar
+            searchValue={searchText}
+            selectedPartnerType={selectedPartnerType}
+            setSelectedPartnerType={setSelectedPartnerType}
+            onSearch={setSearchText}
+            selectedCountry={selectedCountry}
+            setSelectedCountry={setSelectedCountry}
+            selectedState={selectedState}
+            setSelectedState={setSelectedState}
+            selectedDistrict={selectedDistrict}
+            setSelectedDistrict={setSelectedDistrict}
+            selectedTaluk={selectedTaluk}
+            setSelectedTaluk={setSelectedTaluk}
+            sortType={sortType}
+            //  handleFilterByName={handleFilterByName}
+            //  onCategory={setCategory}
+            //  dateValue={dateRange}
+            //  setDate={handleDateChange}
+            //  setSelectedPartner={setSelectedPartner}
+            //  setSelectedOtherProduct={setSelectedOtherProduct}
+          />
           {/* <Box sx={{ mt: -1.2 }}>
             <ListToolbar
               numSelected={selectedStaffIds.length}
@@ -474,75 +455,9 @@ export default function PartnerPage() {
                 subTitle: `Total ${partnersList?.total} Partner `,
               }}
             />
-          </Box> */}
+          </Box>
+         
           <TextField
-            fullWidth
-            className="small-select"
-            // value={filters.name}
-            onChange={handleFilterByName}
-            placeholder="Search..."
-            sx={{ width: '40%' }}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                </InputAdornment>
-              ),
-            }}
-            helperText={`Total ${partnersList?.total} Partner`}
-          />
-          <Autocomplete
-            id="country-select-demo"
-            options={optionCountry}
-            autoHighlight
-            className="small-select"
-            sx={{ width: '20%' }}
-            getOptionLabel={(option) => option.label}
-            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Country"
-                onChange={handleEntersCountry}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-
-          <Autocomplete
-            id="partnerType-select-demo"
-            options={optionPartnerType}
-            autoHighlight
-            className="small-select"
-            sx={{ width: '20%' }}
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Partner Type"
-                onChange={handleTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-          {/* <TextField
             className="small-select"
             id="outlined-select-verified"
             select
@@ -564,7 +479,7 @@ export default function PartnerPage() {
 
         <TableContainer sx={{ minWidth: 800 }}>
           <Table>
-            {loading && (
+            {/* {loading && (
               <TableBody>
                 <TableRow>
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -583,9 +498,9 @@ export default function PartnerPage() {
                   </TableCell>
                 </TableRow>
               </TableBody>
-            )}
+            )} */}
 
-            {partnersList?.partners <= 0 ? (
+            {loading ? (
               <TableBody>
                 <TableRow>
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -594,23 +509,34 @@ export default function PartnerPage() {
                         textAlign: 'center',
                       }}
                     >
-                      <Typography variant="h6" paragraph>
-                        No Partners yet!
-                      </Typography>
+                      <CircularProgress color="warning" />
                     </Paper>
+                    {searchText?.length > 0 && (
+                      <Typography variant="body2">
+                        Try checking for typos or using complete words.
+                      </Typography>
+                    )}
                   </TableCell>
                 </TableRow>
               </TableBody>
             ) : (
               <>
-                <ListHead
+                {/* <ListHead
                   order={sortDirection}
                   orderBy={sortBy}
                   headLabel={TABLE_HEAD}
                   rowCount={total}
-                  onRequestSort={handleRequestSort}
+                  // onRequestSort={handleRequestSort}
                   numSelected={selectedStaffIds.length}
-                  onSelectAllClick={handleSelectAllClick}
+                  // onSelectAllClick={handleSelectAllClick}
+                /> */}
+
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={TABLE_HEAD}
+                  // numSelected={table.selected.length}
+                  onSort={table.onSort}
                 />
                 <TableBody>
                   {partnersList?.partners?.map((item) => {
@@ -626,7 +552,7 @@ export default function PartnerPage() {
                       other_country,
                       country_code,
                     } = item;
-                    const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
+                    // const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                     const formattedCountryCode = country_code?.startsWith('+')
                       ? country_code?.slice(1)
                       : `${country_code}`;
@@ -637,7 +563,7 @@ export default function PartnerPage() {
                         key={`${_id}-staff-table`}
                         tabIndex={-1}
                         role="checkbox"
-                        selected={selectedStaff}
+                        // selected={selectedStaff}
                       >
                         {/* <TableCell padding="checkbox">
                               <Checkbox checked={selectedStaff} onChange={(event) => handleClick(event, _id)} />
@@ -683,11 +609,11 @@ export default function PartnerPage() {
                         </TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
                         <TableCell align="left">{country?.name || other_country}</TableCell>
-                        <TableCell align="right">
+                        <TableCell align="left">
                           {/* <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id, name)}>
                               <MoreVertIcon />
                             </IconButton> */}
-                          <Stack direction="row" alignItems="center" justifyContent="end">
+                          <Stack direction="row">
                             <IconButton
                               size="large"
                               color="inherit"
@@ -715,6 +641,8 @@ export default function PartnerPage() {
                 </TableBody>
               </>
             )}
+
+            <TableNoData notFound={notFound} />
           </Table>
         </TableContainer>
 
