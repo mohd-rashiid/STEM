@@ -114,7 +114,12 @@ export default function BulkCertificateTableRow({ row, selected }) {
       </TableCell>
 
       <TableCell>
-        <LoadingButton disabled={status !== 'SUCCESS'} variant="outlined" onClick={handleDownload} loading={loading}>
+        <LoadingButton
+          disabled={status !== 'SUCCESS'}
+          variant="outlined"
+          onClick={handleDownload}
+          loading={loading}
+        >
           Download
         </LoadingButton>
       </TableCell>
