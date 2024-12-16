@@ -177,6 +177,14 @@ export function useNavData() {
             info: <Label color="warning">{counts?.totalStudentCertificateCount}</Label>,
           },
           {
+            title: 'Bulk Certificates',
+            path: paths.dashboard.bulk_certificate,
+            icon: (
+              <Iconify icon="material-symbols:drive-folder-upload" sx={{ width: 25, height: 25 }} />
+            ),
+            info: <Label color="warning">{counts?.totalBulkCertificate}</Label>,
+          },
+          {
             title: 'Student Exams',
             path: paths.dashboard.student_exams,
             icon: <NoteAltIcon />,
