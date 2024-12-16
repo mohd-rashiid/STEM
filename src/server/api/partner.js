@@ -104,7 +104,18 @@ export const createPartner = createAsyncThunk(
 
 export const getAllPartner = createAsyncThunk(
   'partner/list',
-  async ({ page, search, dispatch, limit, type, partner_type, country,state,district,taluk}) => {
+  async ({
+    page,
+    search,
+    dispatch,
+    limit,
+    type,
+    partner_type,
+    country,
+    state,
+    district,
+    taluk,
+  }) => {
     try {
       const URL = page
         ? `/partner/admin/all?page=${page || 1}&search=${search || ''}&limit=${

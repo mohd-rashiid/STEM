@@ -3,13 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Autocomplete from '@mui/material/Autocomplete';
-import {
-  Stack,
-  Button,
-  MenuItem,
-  TextField,
-  InputAdornment,
-} from '@mui/material';
+import { Stack, Button, MenuItem, TextField, InputAdornment } from '@mui/material';
 import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui/icons-material';
 
 import { getAllPartner } from 'src/server/api/partner';
@@ -56,7 +50,6 @@ export default function SchoolTableToolbar({
   const dispatch = useDispatch();
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-
 
   const [partnerSearchText, setPartnerSearchText] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
@@ -468,48 +461,45 @@ export default function SchoolTableToolbar({
             )}
           />
 
-         
-            <Autocomplete
-              id="state-select-demo"
-              options={optionState}
-              autoHighlight
-              onChange={handleAutocompleteChangeState}
-              getOptionLabel={(option) => option.label}
-              sx={{ width: { xs: '100%', sm: '17%' } }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="State/Emirates/Province"
-                  onChange={handleTextFieldChangeState}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          
+          <Autocomplete
+            id="state-select-demo"
+            options={optionState}
+            autoHighlight
+            onChange={handleAutocompleteChangeState}
+            getOptionLabel={(option) => option.label}
+            sx={{ width: { xs: '100%', sm: '17%' } }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="State/Emirates/Province"
+                onChange={handleTextFieldChangeState}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
 
-            <Autocomplete
-              id="district-select-demo"
-              options={optionDistrict}
-              autoHighlight
-              onChange={handleAutocompleteChangeDistrict}
-              getOptionLabel={(option) => option.label}
-              sx={{ width: { xs: '100%', sm: '17%' } }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="District/City"
-                  onChange={handleTextFieldChangeDistrict}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          
+          <Autocomplete
+            id="district-select-demo"
+            options={optionDistrict}
+            autoHighlight
+            onChange={handleAutocompleteChangeDistrict}
+            getOptionLabel={(option) => option.label}
+            sx={{ width: { xs: '100%', sm: '17%' } }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="District/City"
+                onChange={handleTextFieldChangeDistrict}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
         </Stack>
       </Stack>
 
