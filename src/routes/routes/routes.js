@@ -47,6 +47,7 @@ import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
+import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
 import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
@@ -70,6 +71,7 @@ const StudentProfile = lazy(() => import('src/pages/LMS/studentProfile'));
 const ResourceView = lazy(() => import('src/pages/Admin/resource/Resource-view'));
 const SubscriptionView = lazy(() => import('src/pages/Admin/subscription/Subscription-view'));
 const ResourceLmsView = lazy(() => import('src/pages/LMS/Resource-lms-view'));
+const BulkCertificateList = lazy(() => import('src/pages/Admin/bulkCertificates'));
 
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
@@ -130,7 +132,6 @@ const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
 const OtherProductPage = lazy(() => import('src/pages/LandingPage/otherProductPage'));
-const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/otherProducts'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
@@ -581,7 +582,7 @@ const adminRoutes = [
   },
   {
     path: 'other-products',
-    element: <OtherProductsDashboard />,
+    element: <OtherProducts />,
   },
 
   {
@@ -677,6 +678,10 @@ const adminRoutes = [
   {
     path: 'student-certificates',
     element: <StudentCertificatePage />,
+  },
+  {
+    path: 'bulk-certificate',
+    element: <BulkCertificateList />,
   },
   {
     path: 'certificate-template',
