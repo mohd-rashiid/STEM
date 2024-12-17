@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Button, CardMedia, Container, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Card,
+  Stack,
+  Button,
+  CardMedia,
+  TextField,
+  Typography,
+  CircularProgress,
+} from '@mui/material';
 
 import rightTic from 'src/assets/other/rightTic.svg';
 import invalidIcon from 'src/assets/other/invalid.svg';
@@ -9,32 +18,35 @@ import noCertificate from 'src/assets/other/noCertificate.svg';
 import { verifyCertificate } from 'src/server/api/certificateTemplate';
 import certificatePageBanner from 'src/assets/other/CertificateVerifyBanner.svg';
 
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+
 export default function CertificateVerificationPage() {
   const dispatch = useDispatch();
+  const { isMobile } = useDevice();
 
-  const { certificate } = useSelector((state) => ({
+  const { certificate, loading } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
     certificate: state.certificateTemplate.certificate,
   }));
-  const [certificatNum, setCertificateNum] = useState('');
+  const [certificateNumber, setCertificateNumber] = useState('');
   const [isVerify, setIsVerify] = useState(false);
-
-  console.log('certificate', certificate);
+  // const [certificateLoading, setCertificateLoading] = useState(false);
 
   const handleVerify = () => {
-    if (certificatNum) {
-      dispatch(verifyCertificate({ certificatNum, dispatch }));
-      setIsVerify(true);
+    if (certificateNumber) {
+      dispatch(
+        verifyCertificate({ certificateNumber, dispatch, setIsVerify })
+      );
     }
   };
 
   return (
-    <Box sx={{ width: '100%', minHeight: '100vh', bgcolor: 'background.default' }}>
+    <Box sx={{ width: '100%', minHeight: '55vh', bgcolor: '#F5F8FA', pb: 10 }}>
       {/* Full-Width Banner Section */}
       <Box
         sx={{
           width: '100%',
-          height: '300px',
+          height: 310,
           backgroundImage: `url(${certificatePageBanner})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -44,35 +56,26 @@ export default function CertificateVerificationPage() {
         }}
       />
 
-      {/* Verification Section */}
-      <Container
-        sx={{
-          mt: -2,
-          p: 1,
-          borderRadius: 1,
-          bgcolor: '#E1E8EB',
-          boxShadow: 3,
-          display: 'flex',
-          flexDirection: 'column',
-          width: 450,
-        }}
-      >
-        <Box
+      <Stack direction="row" justifyContent="center" mt={-1.5} px={isMobile ? 2 : 0}>
+        <Card
+          variant="outlined"
           sx={{
             display: 'flex',
-            height: '50px',
-            width: '100%',
-            borderRadius: 1,
+            gap: 1,
+            p: 1.5,
+            width: 550,
+            // backgroundColor: '#F5F8FA',
+            borderRadius: '12px',
+            boxShadow: '0px 1px 2px 0px #6A6A6A29',
           }}
         >
           <TextField
             placeholder="Enter your certificate number"
-            value={certificatNum}
-            onChange={(e) => setCertificateNum(e.target.value)}
+            value={certificateNumber}
+            onChange={(e) => setCertificateNumber(e.target.value)}
             sx={{
               borderRadius: 1,
-              flex: 1,
-              mr: 1,
+              width: '90%',
               outline: 'none',
               bgcolor: '#FFFFFF',
               height: '50px',
@@ -93,102 +96,97 @@ export default function CertificateVerificationPage() {
               minWidth: '80px',
             }}
           >
-            Verify
+            {loading ? <CircularProgress size={20} sx={{ color: 'white' }} /> : 'Verify'}
           </Button>
-        </Box>
-      </Container>
-
-      {isVerify &&
-        (certificate?.exists ? (
-          <Container
-            sx={{
-              mt: 4,
-              pt: 2,
-              borderRadius: 1,
-              bgcolor: 'white',
-              boxShadow: 2,
-              width: 450,
-              mb: 5,
-            }}
-          >
-            <Box
+        </Card>
+      </Stack>
+      {isVerify ? (
+        <Stack direction="row" justifyContent="center" mt={5} px={isMobile ? 2 : 0}>
+          {certificate?.exists ? (
+            <Card
+              variant="outlined"
               sx={{
-                overflow: 'hidden',
-                width: '100%',
-                maxWidth: 600,
+                borderRadius: '12px',
+                width: 550,
+                p: '20px',
               }}
             >
-              <Box sx={{ borderRadius: 1 }}>
-                <CardMedia
-                  component="img"
-                  src={certificate?.certificate?.image?.url || '/path-to-certificate-image.jpg'}
-                  alt="Certificate"
-                  sx={{ width: '100%', borderRadius: 1 }}
-                />
-              </Box>
-            </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'start', mt: 2, mb: 3 }}>
+              {/* {certificateLoading && (
+                <Box
+                  sx={{
+                    background: `linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%)`,
+                    backgroundSize: '400% 100%',
+                    animation: 'gradientLoading 1.5s infinite',
+                    width: 500,
+                    height: 350,
+                    borderRadius: 1,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    '@keyframes gradientLoading': {
+                      '0%': { backgroundPosition: '100% 0' },
+                      '100%': { backgroundPosition: '-100% 0' },
+                    },
+                  }}
+                >
+                  <Typography>Loading certificate...</Typography>
+                </Box>
+              )} */}
               <CardMedia
                 component="img"
-                image={rightTic}
-                alt="Verified"
-                sx={{ width: 20, height: 20, mr: 1 }}
+                src={certificate?.certificate?.image?.url || '/path-to-certificate-image.jpg'}
+                alt="Certificate"
+                sx={{ width: '100%', borderRadius: 1 }}
               />
-              <Typography variant="body1" sx={{ display: 'flex', mb: 2 }}>
+              <Typography display="flex" alignItems="center" pt={2} gap={0.5}>
+                <CardMedia
+                  component="img"
+                  image={rightTic}
+                  alt="Verified"
+                  sx={{ width: 18, height: 18 }}
+                />
                 This certificate has been issued to{' '}
-                <Typography sx={{ fontWeight: 'bold', color: '#212B36', ml: 1 }}>
+                <Typography sx={{ fontWeight: 'bold', color: '#212B36', pl: 0.5 }}>
                   {certificate?.certificate?.name}
                 </Typography>
               </Typography>
-            </Box>
-          </Container>
-        ) : (
-          <Container
-            sx={{
-              mt: 4,
-              pt: 2,
-              borderRadius: 1,
-              bgcolor: 'white',
-              boxShadow: 2,
-              display: 'flex',
-              flexDirection: 'column',
-              width: 450,
-              mb: 5,
-            }}
-          >
-            <Box
+            </Card>
+          ) : (
+            <Card
+              variant="outlined"
               sx={{
-                borderRadius: 1,
-                overflow: 'hidden',
-                width: '100%',
-                bgcolor: '#FFF5F5',
-                maxWidth: 600,
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                height: 250,
+                borderRadius: '12px',
+                width: 550,
+                p: '20px',
               }}
             >
-              <CardMedia
-                component="img"
-                src={noCertificate}
-                alt="No Certificate Found"
-                sx={{ width: 80, height: 80 }}
-              />
-            </Box>
-            <Box sx={{ display: 'flex', justifyContent: 'start', mt: 2, mb: 2 }}>
-              <CardMedia
-                component="img"
-                src={invalidIcon}
-                alt="Invalid"
-                sx={{ width: 20, height: 20, mr: 1 }}
-              />
-              <Typography variant="body1" sx={{ color: '#212B36' }}>
+              <Box
+                sx={{
+                  bgcolor: '#FFF5F5',
+                }}
+              >
+                <CardMedia
+                  component="img"
+                  src={noCertificate}
+                  alt="No Certificate Found"
+                  sx={{ width: '100%', borderRadius: 1 }}
+                />
+              </Box>
+              <Typography display="flex" alignItems="center" pt={2} gap={0.5}>
+                <CardMedia
+                  component="img"
+                  src={invalidIcon}
+                  alt="Invalid"
+                  sx={{ width: 18, height: 18 }}
+                />
                 Invalid Certificate No.
               </Typography>
-            </Box>
-          </Container>
-        ))}
+            </Card>
+          )}
+        </Stack>
+      ) : (
+        ''
+      )}
     </Box>
   );
 }
