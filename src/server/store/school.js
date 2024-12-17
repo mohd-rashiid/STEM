@@ -21,7 +21,7 @@ export const schoolSlice = createSlice({
     error: {},
     // sale
     school: {},
-    schoolV3:{},
+    schoolV3: {},
     checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
@@ -123,7 +123,6 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
-
     // getAllSchoolV3
     [getAllSchoolV3.pending]: (state) => {
       state.loading = true;
@@ -137,7 +136,6 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     // get single school details
     [getSchoolDetails.pending]: (state) => {

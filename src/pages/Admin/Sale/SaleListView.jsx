@@ -26,7 +26,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, isAfter } from 'src/utils/format-time';
 
-import {  getAllSaleV3 } from 'src/server/api/sale';
+import { getAllSaleV3 } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
@@ -72,8 +72,8 @@ export default function SaleListView() {
     excelData: state.excel.ExcelData,
   }));
 
-  console.log('saleList',saleList);
-  
+  console.log('saleList', saleList);
+
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   console.log(saleTypeLabel);

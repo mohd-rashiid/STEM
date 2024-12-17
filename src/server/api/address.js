@@ -36,7 +36,7 @@ export const getAllDistrict = createAsyncThunk(
         }&limit=${limit && limit}`
       );
       console.log(response);
-      if (response) {         
+      if (response) {
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

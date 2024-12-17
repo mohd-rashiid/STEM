@@ -66,19 +66,19 @@ export const saleSlice = createSlice({
       state.error = action.error;
     },
 
-      // get all sale v3
-      [getAllSaleV3.pending]: (state) => {
-        state.loading = true;
-      },
-      [getAllSaleV3.fulfilled]: (state, action) => {
-        state.loading = false;
-        state.saleV3= action.payload;
-        state.error = {};
-      },
-      [getAllSaleV3.rejected]: (state, action) => {
-        state.loading = false;
-        state.error = action.error;
-      },
+    // get all sale v3
+    [getAllSaleV3.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllSaleV3.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.saleV3 = action.payload;
+      state.error = {};
+    },
+    [getAllSaleV3.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
     [getSubPartnerSale.pending]: (state) => {
       state.loading = true;

@@ -37,7 +37,7 @@ export const getAllTaluk = createAsyncThunk(
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message; 
+      throw error?.response?.data?.message;
     }
   }
 );

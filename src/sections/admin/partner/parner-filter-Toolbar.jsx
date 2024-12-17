@@ -73,18 +73,18 @@ export default function PartnerFilterToolbar({
 
   // const {} = filterValue
 
-//   const popover = usePopover();
+  //   const popover = usePopover();
   const dispatch = useDispatch();
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
   const [partnerSearchText, setPartnerSearchTexts] = useState('');
-//   const [searchLabModel, setSearchLabModel] = useState('');
+  //   const [searchLabModel, setSearchLabModel] = useState('');
 
   const [countrySearchText, setCountrySearchText] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
-  const [serchValueTaluk,setSearchValueTaluk] = useState('')
+  const [serchValueTaluk, setSearchValueTaluk] = useState('');
 
   useEffect(() => {
     const credentials = {
@@ -95,7 +95,6 @@ export default function PartnerFilterToolbar({
     dispatch(getAllCountry(credentials));
   }, [dispatch, countrySearchText]);
 
-    
   const optionCountry = [
     { label: 'All', value: '' },
     ...(countryList?.countries || []).map((results) => ({
@@ -117,7 +116,6 @@ export default function PartnerFilterToolbar({
     }
   }, [dispatch, parnterCountry, searchValueState]);
 
-
   const optionState = [
     { label: 'All', value: '' },
     ...(stateList?.states || []).map((results) => ({
@@ -136,13 +134,11 @@ export default function PartnerFilterToolbar({
       stateId: partnerState,
     };
     if (partnerState) {
-    dispatch(getAllDistrict(credentials));
+      dispatch(getAllDistrict(credentials));
     }
   }, [dispatch, partnerState, searchValueDistrict]);
 
-
   const handleAutocompleteChangeCountry = (newValue) => {
-
     setPartnerCountry(newValue?.value);
   };
 
@@ -150,9 +146,7 @@ export default function PartnerFilterToolbar({
     setCountrySearchText(event.target.value);
   };
 
-
   const handleAutocompleteChangeState = (newValue) => {
-    
     setPartnerState(newValue?.value);
   };
 
@@ -169,8 +163,6 @@ export default function PartnerFilterToolbar({
   ];
 
   const handleAutocompleteChangeDistrict = (newValue) => {
-
-    
     setPartnerDistrict(newValue?.value);
   };
 
@@ -186,8 +178,6 @@ export default function PartnerFilterToolbar({
   //   );
 
   useEffect(() => {
-
-
     const credentials = {
       page: 1,
       search: serchValueTaluk,
@@ -197,7 +187,6 @@ export default function PartnerFilterToolbar({
     };
 
     dispatch(getAllTaluk(credentials));
-
   }, [dispatch, partnerDistrict, searchValueDistrict, serchValueTaluk]);
 
   const optionTaluk = [
@@ -216,19 +205,16 @@ export default function PartnerFilterToolbar({
     setSearchValueTaluk(event.target.value);
   };
 
-
-
-
-//   useEffect(() => {
-//     const credentials = {
-//       page: 1,
-//       search: searchLabModel,
-//       limit: 10,
-//       school: '',
-//       dispatch,
-//     };
-//     dispatch(getAllLabModel(credentials));
-//   }, [dispatch, searchLabModel]);
+  //   useEffect(() => {
+  //     const credentials = {
+  //       page: 1,
+  //       search: searchLabModel,
+  //       limit: 10,
+  //       school: '',
+  //       dispatch,
+  //     };
+  //     dispatch(getAllLabModel(credentials));
+  //   }, [dispatch, searchLabModel]);
 
   useEffect(() => {
     const credentials = {

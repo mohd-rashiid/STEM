@@ -84,7 +84,6 @@ export default function EarningListView() {
   const [partnerDistrict, setPartnerDistrict] = useState();
   const [partnerTaluk, setPartnerTaluk] = useState();
 
-
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolList?.total;
   const TABLE_HEAD = [
@@ -108,19 +107,17 @@ export default function EarningListView() {
     partnerTaluk,
   };
 
-
   useEffect(() => {
     const partnerFilterValue = {
       search: partnerSerach,
       partnerType,
       type,
       country: parnterCountry,
-      state: partnerState ,
+      state: partnerState,
       district: partnerDistrict,
       taluk: partnerTaluk,
     };
 
-    
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
@@ -130,11 +127,29 @@ export default function EarningListView() {
       countryId: selectedCountry?.value || '',
       stateId: selectedState?.value || '',
       districtId: selectedDistrict?.value || '',
-      state: partnerFilterValue|| {},
+      state: partnerFilterValue || {},
       dispatch,
     };
     dispatch(getAllSchoolV3(credentials));
-  }, [dispatch, parnterCountry, partnerDistrict, partnerSerach, partnerState, partnerTaluk, partnerType, searchText, selectedCountry?.value, selectedDistrict?.value, selectedLabModel?.value, selectedPartner?.value, selectedState?.value, storedRowsPerPage, table.page, table.rowsPerPage, type]);
+  }, [
+    dispatch,
+    parnterCountry,
+    partnerDistrict,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
+    partnerType,
+    searchText,
+    selectedCountry?.value,
+    selectedDistrict?.value,
+    selectedLabModel?.value,
+    selectedPartner?.value,
+    selectedState?.value,
+    storedRowsPerPage,
+    table.page,
+    table.rowsPerPage,
+    type,
+  ]);
 
   useEffect(() => {
     setTableData(schoolList?.schools);

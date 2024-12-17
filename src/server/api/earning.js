@@ -24,18 +24,17 @@ export const getAllEarning = createAsyncThunk(
   }
 );
 
-
 export const getAllEarningV3 = createAsyncThunk(
   'earning/list/v3',
-  async ({ page, sort, date, limit, dispatch, partner_type, partner,state }) => {
+  async ({ page, sort, date, limit, dispatch, partner_type, partner, state }) => {
     try {
+      console.log('state', state);
 
-      console.log('state',state);
-      
       const response = await post(
         `/earning/v3/admin/all?page=${page || 1}&limit=${limit || 5}&sort=${sort || ''}&dateFrom=${
           date?.from || ''
-        }&dateTo=${date?.to || ''}&partner_type=${partner_type || ''}&partner=${partner || ''}`,state
+        }&dateTo=${date?.to || ''}&partner_type=${partner_type || ''}&partner=${partner || ''}`,
+        state
       );
       // console.log(response);
       if (response) {
@@ -48,7 +47,6 @@ export const getAllEarningV3 = createAsyncThunk(
     }
   }
 );
-
 
 export const getSubPartnerEarnings = createAsyncThunk(
   'subPartner-earning/list',

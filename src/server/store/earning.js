@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getAllEarning,getAllEarningV3, getSubPartnerEarnings, getSinglePartnerEarning } from '../api/earning';
+import {
+  getAllEarning,
+  getAllEarningV3,
+  getSubPartnerEarnings,
+  getSinglePartnerEarning,
+} from '../api/earning';
 
 export const countrySlice = createSlice({
   name: 'earning',
@@ -44,7 +49,6 @@ export const countrySlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     [getSubPartnerEarnings.pending]: (state) => {
       state.loading = true;
