@@ -23,6 +23,29 @@ export const createSale = createAsyncThunk(
   }
 );
 
+export const getAllSaleV3 = createAsyncThunk(
+  'Sale/list/v3',
+  async ({ page, limit, partner, status, type, dispatch, partnerType, date, country, state }) => {
+    try {
+      const response = await post(
+        `/sale/v3/admin/all?page=${page && page}&limit=${limit || 5}&partner=${partner || ''}&status=${
+          status || ''
+        }&type=${type || ''}&partner_type=${partnerType || ''}&dateFrom=${date.from}&dateTo=${
+          date.to
+        }&country=${country || ''}`,
+        state
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAllSale = createAsyncThunk(
   'Sale/list',
   async ({ page, limit, partner, status, type, dispatch, partnerType, date, country }) => {

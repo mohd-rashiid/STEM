@@ -26,19 +26,18 @@ export const createTaluk = createAsyncThunk(
 
 export const getAllTaluk = createAsyncThunk(
   'taluk/list',
-  async ({ page, search, country, state, district, dispatch, limit }) => {
+  async ({ page, search, country, state, districtId, dispatch, limit }) => {
     try {
       const response = await get(
-        `taluk/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`
+        `taluk/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${districtId || ''}`
       );
-      console.log('response states', response);
       if (response) {
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      throw error?.response?.data?.message; 
     }
   }
 );

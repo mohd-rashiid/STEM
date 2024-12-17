@@ -28,13 +28,15 @@ export const getAllDistrict = createAsyncThunk(
   'district/list',
   async ({ page, search, limit, dispatch, stateId }) => {
     try {
+      console.log('api for district');
+
       const response = await get(
         `/district/all?state=${stateId && stateId}&page=${page && page}&search=${
           search && search
         }&limit=${limit && limit}`
       );
       console.log(response);
-      if (response) {
+      if (response) {         
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

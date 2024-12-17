@@ -3,13 +3,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Autocomplete from '@mui/material/Autocomplete';
-import { Stack, Button, MenuItem, TextField, InputAdornment } from '@mui/material';
-import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui/icons-material';
+import { Stack, MenuItem, TextField, InputAdornment } from '@mui/material';
+// import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui/icons-material';
 
-import { getAllPartner } from 'src/server/api/partner';
+// import { getAllPartner } from 'src/server/api/partner';
 import { getAllCountry } from 'src/server/api/country';
 import { getAllLabModel } from 'src/server/api/labModel';
-import { getAllPartnerType } from 'src/server/api/partnerType';
+// import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
@@ -30,8 +30,8 @@ export default function SchoolTableToolbar({
   selectedState,
   selectedPartner,
 }) {
-  const { labModelList, partnersList, countryList, districtList, stateList, partnerType } =
-    useSelector((state) => ({
+  const { labModelList, countryList, districtList, stateList, partnerType } = useSelector(
+    (state) => ({
       loadingCountry: state.partner.loading,
       loadingState: state.address.loading,
       countryList: state.country.country,
@@ -41,7 +41,8 @@ export default function SchoolTableToolbar({
       labModelList: state.labModel.labModel,
       partnersList: state.partner.partner,
       partnerType: state.partnerType.partnerType,
-    }));
+    })
+  );
 
   console.log('selectedPartner', selectedPartner);
   console.log('partnerType', partnerType);
@@ -49,9 +50,9 @@ export default function SchoolTableToolbar({
   const popover = usePopover();
   const dispatch = useDispatch();
 
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  // const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
-  const [partnerSearchText, setPartnerSearchText] = useState('');
+  // const [partnerSearchText, setPartnerSearchText] = useState('');
   const [searchLabModel, setSearchLabModel] = useState('');
 
   const [countrySearchText, setCountrySearchText] = useState('');
@@ -102,6 +103,8 @@ export default function SchoolTableToolbar({
   ];
 
   const handleAutocompleteChangeCountry = (newValue) => {
+    console.log('selectd shool value  country', newValue);
+
     setSelectedCountry(newValue);
   };
 
@@ -174,71 +177,71 @@ export default function SchoolTableToolbar({
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchLabModel]);
 
-  useEffect(() => {
-    const credentials = {
-      page: '',
-      search: '',
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: '',
+  //     search: '',
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllPartnerType(credentials));
+  // }, [dispatch]);
 
-  const optionPartnerType = [
-    { label: 'All', value: '' },
-    ...(partnerType.partnerTypes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: partnerSearchText,
-      dispatch,
-      limit: 10,
-      type: '',
-      partner_type: '',
-      country: '',
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
+  // const optionPartnerType = [
+  //   { label: 'All', value: '' },
+  //   ...(partnerType.partnerTypes || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: partnerSearchText,
+  //     dispatch,
+  //     limit: 10,
+  //     type: '',
+  //     partner_type: '',
+  //     country: '',
+  //   };
+  //   dispatch(getAllPartner(credentials));
+  // }, [dispatch, partnerSearchText]);
 
-  const optionParnter = [
-    {
-      label: 'All',
-      value: '',
-      count: partnersList?.partnerTypeCounts?.AllPartnerCount,
-    },
-    {
-      label: 'Affiliate',
-      value: 'affiliate',
-      count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
-    },
-    {
-      label: 'Learning Center',
-      value: 'franchise',
-      count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
-    },
-    {
-      label: 'Sub Partner',
-      value: 'sub_head',
-      count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
-    },
-    {
-      label: 'Partner',
-      value: 'country_head',
-      count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
-    },
-  ];
+  // const optionParnter = [
+  //   {
+  //     label: 'All',
+  //     value: '',
+  //     count: partnersList?.partnerTypeCounts?.AllPartnerCount,
+  //   },
+  //   {
+  //     label: 'Affiliate',
+  //     value: 'affiliate',
+  //     count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
+  //   },
+  //   {
+  //     label: 'Learning Center',
+  //     value: 'franchise',
+  //     count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
+  //   },
+  //   {
+  //     label: 'Sub Partner',
+  //     value: 'sub_head',
+  //     count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
+  //   },
+  //   {
+  //     label: 'Partner',
+  //     value: 'country_head',
+  //     count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
+  //   },
+  // ];
 
-  const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartner(newValue);
-  };
+  // const handlePartnerAutocompleteChange = (e, newValue) => {
+  //   setSelectedPartner(newValue);
+  // };
 
-  const handlePartnerTextFieldChange = (event) => {
-    setPartnerSearchText(event.target.value);
-  };
+  // const handlePartnerTextFieldChange = (event) => {
+  //   setPartnerSearchText(event.target.value);
+  // };
 
   return (
     <>
@@ -250,137 +253,6 @@ export default function SchoolTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack direction="column" alignItems="start" m={1}>
-          <Stack mb={1}>
-            <Button
-              sx={{ backgroundColor: '#FFAB0014', color: '#B76E00' }}
-              onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-              endIcon={isFiltersOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-            >
-              Partner Filters
-            </Button>
-          </Stack>
-
-          {isFiltersOpen && (
-            <Stack
-              spacing={2}
-              p={2}
-              sx={{ backgroundColor: '#F4F6F8', borderRadius: '12px', width: '100%' }}
-            >
-              {/* First Row: Search, Type, Partner Type */}
-              <Stack direction="row" spacing={2} flexWrap="wrap">
-                {isSearchAvailable && (
-                  <TextField
-                    fullWidth
-                    placeholder="Search Partner"
-                    size="small"
-                    sx={{
-                      flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                      backgroundColor: 'white',
-                      borderRadius: 1,
-                    }}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                        </InputAdornment>
-                      ),
-                    }}
-                    onChange={(e) => onFilters('name', e.target.value)}
-                  />
-                )}
-
-                <Autocomplete
-                  options={optionParnter}
-                  size="small"
-                  sx={{
-                    flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                    backgroundColor: 'white',
-                    borderRadius: 1,
-                  }}
-                  onChange={handlePartnerAutocompleteChange}
-                  getOptionLabel={(option) => option.label}
-                  renderInput={(params) => (
-                    <TextField {...params} onChange={handlePartnerTextFieldChange} label="Type" />
-                  )}
-                />
-                {selectedPartner?.value === 'sub_head' && (
-                  <Autocomplete
-                    options={optionPartnerType}
-                    size="small"
-                    sx={{
-                      flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                      backgroundColor: 'white',
-                      borderRadius: 1,
-                    }}
-                    getOptionLabel={(option) => option.label}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Partner Type"
-                        inputProps={{
-                          ...params.inputProps,
-                          autoComplete: 'new-password',
-                        }}
-                      />
-                    )}
-                  />
-                )}
-              </Stack>
-
-              {/* Second Row: Partner Country, Partner State, Partner District, Partner Taluk */}
-              <Stack direction="row" spacing={2} flexWrap="wrap">
-                <Autocomplete
-                  options={optionCountry}
-                  size="small"
-                  sx={{
-                    flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                    backgroundColor: 'white',
-                    borderRadius: 1,
-                  }}
-                  getOptionLabel={(option) => option.label}
-                  renderInput={(params) => <TextField {...params} label="Partner Country" />}
-                />
-
-                <Autocomplete
-                  options={optionState}
-                  size="small"
-                  sx={{
-                    flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                    backgroundColor: 'white',
-                    borderRadius: 1,
-                  }}
-                  getOptionLabel={(option) => option.label}
-                  renderInput={(params) => <TextField {...params} label="Partner State" />}
-                />
-
-                <Autocomplete
-                  options={optionDistrict}
-                  size="small"
-                  sx={{
-                    flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                    backgroundColor: 'white',
-                    borderRadius: 1,
-                  }}
-                  getOptionLabel={(option) => option.label}
-                  renderInput={(params) => <TextField {...params} label="Partner District" />}
-                />
-
-                <Autocomplete
-                  options={optionDistrict}
-                  size="small"
-                  sx={{
-                    flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                    backgroundColor: 'white',
-                    borderRadius: 1,
-                  }}
-                  getOptionLabel={(option) => option.label}
-                  renderInput={(params) => <TextField {...params} label="Partner Taluk" />}
-                />
-              </Stack>
-            </Stack>
-          )}
-        </Stack>
         {/* First row: Lab Model, Partner, and Search */}
 
         <Stack direction="row" spacing={2} m={1} flexWrap="wrap">
