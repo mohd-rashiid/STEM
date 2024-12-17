@@ -103,3 +103,23 @@ export const deleteCertificateTemplate = createAsyncThunk(
     }
   }
 );
+
+export const verifyCertificate = createAsyncThunk(
+  'verify/certificate',
+  async ({ certificatNum, dispatch }) => {
+    try {
+      const response = await get(`/student-certificate/verify/${certificatNum}`);
+
+      console.log('api called');
+
+      // console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
