@@ -34,9 +34,7 @@ export default function CertificateVerificationPage() {
 
   const handleVerify = () => {
     if (certificateNumber) {
-      dispatch(
-        verifyCertificate({ certificateNumber, dispatch, setIsVerify })
-      );
+      dispatch(verifyCertificate({ certificateNumber, dispatch, setIsVerify }));
     }
   };
 
