@@ -122,7 +122,7 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
     // if (partnerType === 'country_head' && selectedPartner?.value) {
     //   dispatch(getSinglePartnerSale(credentials));
     // } else {
-      dispatch(getSubPartnerSale(credentials));
+    dispatch(getSubPartnerSale(credentials));
     // }
   }, [
     dispatch,

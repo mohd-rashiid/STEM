@@ -45,8 +45,14 @@ export default function RegistrationView() {
     return <Typography>Loading...</Typography>;
   }
 
-  const { amount, is_paid, other_product, custom_field_data, payment_transaction_id, is_payment_required } =
-    singleVeiwData;
+  const {
+    amount,
+    is_paid,
+    other_product,
+    custom_field_data,
+    payment_transaction_id,
+    is_payment_required,
+  } = singleVeiwData;
 
   const handleCustomField = (customField) => {
     const filterCustom = custom_field_data?.find((item) => item?.custom_field?._id === customField);
