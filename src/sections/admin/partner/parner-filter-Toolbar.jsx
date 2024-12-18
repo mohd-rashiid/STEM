@@ -17,81 +17,56 @@ import {
 } from '@mui/material';
 
 import { getAllTaluk } from 'src/server/api/taluk';
-import { getAllPartner } from 'src/server/api/partner';
 import { getAllCountry } from 'src/server/api/country';
-// import { getAllLabModel } from 'src/server/api/labModel';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
-// import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
-export default function PartnerFilterToolbar({
-  filterValue,
-  setPartnerSearchText,
-  setType,
-  setPartnerType,
-  setPartnerCountry,
-  setPartnerState,
-  setPartnerDistrict,
-  setPartnerTaluk,
-}) {
-  const {
-    // labModelList,
-    // partnersList,
-    talukList,
-    countryList,
-    districtList,
-    stateList,
-    partnerTypes,
-  } = useSelector((state) => ({
-    loadingCountry: state.partner.loading,
-    loadingState: state.address.loading,
-    countryList: state.country.country,
-    stateList: state.address.state,
-    districtList: state.address.district,
-    talukList: state.taluk.taluk,
-    loading: state.partner.loading,
-    labModelList: state.labModel.labModel,
-    partnersList: state.partner.partner,
-    partnerTypes: state.partnerType.partnerType,
-  }));
+export default function PartnerFilterToolbar({ partnerFilters }) {
+  const { talukList, countryList, districtList, stateList, partnerTypes } = useSelector(
+    (state) => ({
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      talukList: state.taluk.taluk,
+      partnerTypes: state.partnerType.partnerType,
+    })
+  );
 
   const {
-    partnerSerach,
+    setPartnerSearchText,
+    setType,
+    setPartnerType,
+    setPartnerCountry,
+    setPartnerState,
+    setPartnerDistrict,
+    setPartnerTaluk,
     type,
-    // partnerType,
     parnterCountry,
     partnerState,
     partnerDistrict,
-    // partnerTaluk,
-  } = filterValue;
-
-  //   console.log('selectedPartner', setPartnerFilterData);
-
-  // const {} = filterValue
-
-  //   const popover = usePopover();
+    handleSetPage
+  } = partnerFilters;
   const dispatch = useDispatch();
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-
-  const [partnerSearchText, setPartnerSearchTexts] = useState('');
-  //   const [searchLabModel, setSearchLabModel] = useState('');
-
   const [countrySearchText, setCountrySearchText] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
   const [serchValueTaluk, setSearchValueTaluk] = useState('');
+  const [serchValuePartnerType, setSearchValuePartnerType] = useState('');
 
+  // country
   useEffect(() => {
-    const credentials = {
-      dispatch,
-      page: 1,
-      search: '',
-    };
-    dispatch(getAllCountry(credentials));
-  }, [dispatch, countrySearchText]);
+    if (isFiltersOpen) {
+      const credentials = {
+        search: countrySearchText,
+        dispatch,
+      };
+      dispatch(getAllCountry(credentials));
+    }
+  }, [dispatch, countrySearchText, isFiltersOpen]);
 
   const optionCountry = [
     { label: 'All', value: '' },
@@ -101,18 +76,26 @@ export default function PartnerFilterToolbar({
     })),
   ];
 
+  const handleAutocompleteChangeCountry = (_, newValue) => {
+    setPartnerCountry(newValue);
+    handleSetPage()
+  };
+
+  const handleEntersCountry = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
+  // state
   useEffect(() => {
-    if (parnterCountry) {
-      dispatch(
-        getAllState({
-          countryId: parnterCountry,
-          page: '',
-          search: searchValueState,
-          limit: '',
-        })
-      );
+    if (isFiltersOpen) {
+      const credentials = {
+        countryId: parnterCountry?.value,
+        search: searchValueState,
+        dispatch,
+      };
+      dispatch(getAllState(credentials));
     }
-  }, [dispatch, parnterCountry, searchValueState]);
+  }, [searchValueState, parnterCountry?.value, isFiltersOpen, dispatch]);
 
   const optionState = [
     { label: 'All', value: '' },
@@ -122,35 +105,26 @@ export default function PartnerFilterToolbar({
     })),
   ];
 
-  // district
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValueDistrict,
-      limit: '',
-      dispatch,
-      stateId: partnerState,
-    };
-    if (partnerState) {
-      dispatch(getAllDistrict(credentials));
-    }
-  }, [dispatch, partnerState, searchValueDistrict]);
-
-  const handleAutocompleteChangeCountry = (newValue) => {
-    setPartnerCountry(newValue?.value);
-  };
-
-  const handleEntersCountry = (event) => {
-    setCountrySearchText(event.target.value);
-  };
-
   const handleAutocompleteChangeState = (newValue) => {
-    setPartnerState(newValue?.value);
+    setPartnerState(newValue);
+    handleSetPage()
   };
 
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
+
+  // district
+  useEffect(() => {
+    if (isFiltersOpen) {
+      const credentials = {
+        stateId: partnerState?.value,
+        search: searchValueDistrict,
+        dispatch,
+      };
+      dispatch(getAllDistrict(credentials));
+    }
+  }, [dispatch, partnerState?.value, searchValueDistrict, isFiltersOpen]);
 
   const optionDistrict = [
     { label: 'All', value: '' },
@@ -161,31 +135,25 @@ export default function PartnerFilterToolbar({
   ];
 
   const handleAutocompleteChangeDistrict = (newValue) => {
-    setPartnerDistrict(newValue?.value);
+    setPartnerDistrict(newValue);
+    handleSetPage()
   };
 
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
 
-  //   const handleFilterName = useCallback(
-  //     (event) => {
-  //       onFilters('name', event.target.value);
-  //     },
-  //     [onFilters]
-  //   );
-
+  // taluk
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: serchValueTaluk,
-      limit: '',
-      dispatch,
-      districtId: partnerDistrict,
-    };
-
-    dispatch(getAllTaluk(credentials));
-  }, [dispatch, partnerDistrict, searchValueDistrict, serchValueTaluk]);
+    if (isFiltersOpen) {
+      const credentials = {
+        district: partnerDistrict?.value,
+        search: serchValueTaluk,
+        dispatch,
+      };
+      dispatch(getAllTaluk(credentials));
+    }
+  }, [dispatch, partnerDistrict?.value, serchValueTaluk, isFiltersOpen]);
 
   const optionTaluk = [
     { label: 'All', value: '' },
@@ -196,33 +164,24 @@ export default function PartnerFilterToolbar({
   ];
 
   const handleAutocompleteChangeTaluk = (newValue) => {
-    setPartnerTaluk(newValue?.value);
+    setPartnerTaluk(newValue);
+    handleSetPage()
   };
 
   const handleTextFieldChangeTaluk = (event) => {
     setSearchValueTaluk(event.target.value);
   };
 
-  //   useEffect(() => {
-  //     const credentials = {
-  //       page: 1,
-  //       search: searchLabModel,
-  //       limit: 10,
-  //       school: '',
-  //       dispatch,
-  //     };
-  //     dispatch(getAllLabModel(credentials));
-  //   }, [dispatch, searchLabModel]);
-
+  // partnerType
   useEffect(() => {
-    const credentials = {
-      page: '',
-      search: '',
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch]);
+    if (isFiltersOpen) {
+      const credentials = {
+        search: serchValuePartnerType,
+        dispatch,
+      };
+      dispatch(getAllPartnerType(credentials));
+    }
+  }, [dispatch, serchValuePartnerType, isFiltersOpen]);
 
   const optionPartnerType = [
     { label: 'All', value: '' },
@@ -231,72 +190,61 @@ export default function PartnerFilterToolbar({
       value: results?._id,
     })),
   ];
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: setPartnerSearchTexts,
-      dispatch,
-      limit: 10,
-      type: '',
-      partner_type: '',
-      country: '',
-    };
-    dispatch(getAllPartner(credentials));
-  }, [dispatch, partnerSearchText]);
 
-  const optionParnter = [
+  const handleAutocompleteChangePartnerType = (newvalue) => {
+    setPartnerType(newvalue);
+    handleSetPage()
+  };
+
+  const handleTextFieldChangePartnerType = (event) => {
+    setSearchValuePartnerType(event.target.value);
+  };
+
+  const typeOptions = [
     {
-      label: 'None',
+      label: 'All',
       value: '',
-      //   count: partnersList?.partnerTypeCounts?.AllPartnerCount,
     },
     {
       label: 'Affiliate',
       value: 'affiliate',
-      //   count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
     },
     {
       label: 'Learning Center',
       value: 'franchise',
-      //   count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
     },
     {
       label: 'Sub Partner',
       value: 'sub_head',
-      //   count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
     },
     {
       label: 'Partner',
       value: 'country_head',
-      //   count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
     },
   ];
 
-  //   const handlePartnerAutocompleteChange = (_, newValue) => {
-  //     console.log('new value partner', newValue);
-
-  //     setSelectedPartner(newValue);
-  //   };
-
   const handleTypeChange = (event) => {
     setType(event.target.value);
-    // setSaleTypeLabel(event?.target.value);
+    handleSetPage()
   };
-
-  const handleAutocompleteChangePartnerType = (newvalue) => {
-    setPartnerType(newvalue?.value);
-  };
-
-  const handlePartnerTypeTextChange = (event) => {};
 
   const handleFilterName = (event) => {
     setPartnerSearchText(event.target.value);
+    handleSetPage()
   };
 
   return (
-    <Stack direction="column" spacing={0.3} alignItems="start" px={3} pt={2}>
+    <Stack
+      direction="column"
+      spacing={0.3}
+      alignItems="start"
+      px={3}
+      pt={2}
+      mb={isFiltersOpen ? 1.5 : 0}
+    >
       <Stack mb={2}>
         <Button
+          size="small"
           sx={{ backgroundColor: '#FFAB0014', color: '#B76E00' }}
           onClick={() => setIsFiltersOpen(!isFiltersOpen)}
           endIcon={isFiltersOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
@@ -338,13 +286,8 @@ export default function PartnerFilterToolbar({
             />
             <FormControl fullWidth size="small">
               <InputLabel id="demo-simple-select-label">Type</InputLabel>
-              <Select
-                value={partnerSerach}
-                onChange={handleTypeChange}
-                displayEmpty
-                className="custom-select"
-              >
-                {optionParnter.map((option) => (
+              <Select onChange={handleTypeChange} displayEmpty className="custom-select">
+                {typeOptions.map((option) => (
                   <MenuItem key={option.value} title={option?.label} value={option.value}>
                     {option.label}
                   </MenuItem>
@@ -366,7 +309,7 @@ export default function PartnerFilterToolbar({
                   <TextField
                     {...params}
                     label="Partner Type"
-                    onChange={handlePartnerTypeTextChange}
+                    onChange={handleTextFieldChangePartnerType}
                     inputProps={{
                       ...params.inputProps,
                       autoComplete: 'new-password',
@@ -393,7 +336,7 @@ export default function PartnerFilterToolbar({
               options={optionCountry}
               autoHighlight
               getOptionLabel={(option) => option.label}
-              onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+              onChange={handleAutocompleteChangeCountry}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
                 backgroundColor: 'white',
@@ -466,91 +409,6 @@ export default function PartnerFilterToolbar({
               )}
             />
           </Box>
-
-          {/* Second Row: Partner Country, Partner State, Partner District, Partner Taluk */}
-          {/* <Stack direction="row" spacing={2} flexWrap="wrap">
-            <Autocomplete
-              id="country-select-demo"
-              size="small"
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              onChange={(e, v) => handleAutocompleteChangeCountry(v)}
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  onChange={handleEntersCountry}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-
-            <Autocomplete
-              options={optionState}
-              size="small"
-              onChange={(e, v) => handleAutocompleteChangeState(v)}
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-              getOptionLabel={(option) => option.label}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  onChange={handleTextFieldChangeState}
-                  label="Partner State"
-                />
-              )}
-            />
-
-            <Autocomplete
-              options={optionDistrict}
-              size="small"
-              onChange={(e, v) => handleAutocompleteChangeDistrict(v)}
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-              getOptionLabel={(option) => option.label}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  onChange={handleTextFieldChangeDistrict}
-                  label="Partner District"
-                />
-              )}
-            />
-
-            <Autocomplete
-              options={optionTaluk}
-              size="small"
-              onChange={(e, v) => handleAutocompleteChangeTaluk(v)}
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-              getOptionLabel={(option) => option.label}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  onChange={handleTextFieldChangeTaluk}
-                  label="Partner Taluk"
-                />
-              )}
-            />
-          </Stack> */}
         </Stack>
       )}
     </Stack>
@@ -558,13 +416,5 @@ export default function PartnerFilterToolbar({
 }
 
 PartnerFilterToolbar.propTypes = {
-  setPartnerFilterData: PropTypes.any,
-  filterValue: PropTypes.any,
-  setPartnerSearchText: PropTypes.any,
-  setType: PropTypes.any,
-  setPartnerType: PropTypes.any,
-  setPartnerCountry: PropTypes.any,
-  setPartnerState: PropTypes.any,
-  setPartnerDistrict: PropTypes.any,
-  setPartnerTaluk: PropTypes.any,
+  partnerFilters: PropTypes.any,
 };

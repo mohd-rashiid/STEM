@@ -1,98 +1,52 @@
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Autocomplete from '@mui/material/Autocomplete';
-import { Stack, MenuItem, TextField, InputAdornment } from '@mui/material';
-// import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui/icons-material';
+import { Box, TextField, InputAdornment } from '@mui/material';
 
-// import { getAllPartner } from 'src/server/api/partner';
 import { getAllCountry } from 'src/server/api/country';
 import { getAllLabModel } from 'src/server/api/labModel';
-// import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
-export default function SchoolTableToolbar({
-  filters,
-  onFilters,
-  isSearchAvailable,
-  setSelectedLabModel,
-  setSelectedPartner,
-  setSelectedCountry,
-  setSelectedState,
-  setSelectedDistrict,
-  selectedCountry,
-  selectedState,
-  selectedPartner,
-}) {
-  const { labModelList, countryList, districtList, stateList, partnerType } = useSelector(
-    (state) => ({
-      loadingCountry: state.partner.loading,
-      loadingState: state.address.loading,
-      countryList: state.country.country,
-      stateList: state.address.state,
-      districtList: state.address.district,
-      loading: state.partner.loading,
-      labModelList: state.labModel.labModel,
-      partnersList: state.partner.partner,
-      partnerType: state.partnerType.partnerType,
-    })
-  );
-
-  console.log('selectedPartner', selectedPartner);
-  console.log('partnerType', partnerType);
-
-  const popover = usePopover();
+export default function SchoolTableToolbar({ schoolFilters }) {
   const dispatch = useDispatch();
 
-  // const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const { labModelList, countryList, districtList, stateList } = useSelector((state) => ({
+    countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
+    labModelList: state.labModel.labModel,
+  }));
 
-  // const [partnerSearchText, setPartnerSearchText] = useState('');
+  const {
+    setSelectedLabModel,
+    setSelectedCountry,
+    setSelectedState,
+    setSelectedDistrict,
+    selectedCountry,
+    selectedState,
+    handleSearchSchool,
+    handleSetPage
+  } = schoolFilters;
+
   const [searchLabModel, setSearchLabModel] = useState('');
-
   const [countrySearchText, setCountrySearchText] = useState('');
   const [searchValueState, setSearchValueSate] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
+  // country
   useEffect(() => {
     const credentials = {
+      search: countrySearchText,
       dispatch,
-      page: 1,
-      search: '',
     };
     dispatch(getAllCountry(credentials));
   }, [dispatch, countrySearchText]);
-
-  useEffect(() => {
-    if (selectedCountry?.value) {
-      dispatch(
-        getAllState({
-          countryId: selectedCountry?.value,
-          page: '',
-          search: searchValueState,
-          limit: '',
-        })
-      );
-    }
-  }, [dispatch, selectedCountry, searchValueState]);
-
-  // district
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValueDistrict,
-      limit: '',
-      dispatch,
-      stateId: selectedState?.value,
-    };
-
-    dispatch(getAllDistrict(credentials));
-  }, [dispatch, searchValueDistrict, selectedState]);
 
   const optionCountry = [
     { label: 'All', value: '' },
@@ -102,15 +56,24 @@ export default function SchoolTableToolbar({
     })),
   ];
 
-  const handleAutocompleteChangeCountry = (newValue) => {
-    console.log('selectd shool value  country', newValue);
-
+  const handleAutocompleteChangeCountry = (_, newValue) => {
     setSelectedCountry(newValue);
+    handleSetPage()
   };
 
   const handleEntersCountry = (event) => {
     setCountrySearchText(event.target.value);
   };
+
+  // state
+  useEffect(() => {
+    const credentials = {
+      countryId: selectedCountry?.value,
+      search: searchValueState,
+      dispatch,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, selectedCountry?.value, searchValueState]);
 
   const optionState = [
     { label: 'All', value: '' },
@@ -122,11 +85,22 @@ export default function SchoolTableToolbar({
 
   const handleAutocompleteChangeState = (_, newValue) => {
     setSelectedState(newValue);
+    handleSetPage()
   };
 
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
+
+  // district
+  useEffect(() => {
+    const credentials = {
+      stateId: selectedState?.value,
+      search: searchValueDistrict,
+      dispatch,
+    };
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState?.value]);
 
   const optionDistrict = [
     { label: 'All', value: '' },
@@ -138,25 +112,21 @@ export default function SchoolTableToolbar({
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrict(newValue);
+    handleSetPage()
   };
 
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
 
-  const handleFilterName = useCallback(
-    (event) => {
-      onFilters('name', event.target.value);
-    },
-    [onFilters]
-  );
-
-  const handleTextFieldChangeLabModel = (event) => {
-    setSearchLabModel(event.target.value);
-  };
-  const handleAutocompleteChangeLabModel = (_, newValue) => {
-    setSelectedLabModel(newValue);
-  };
+  // labmodel
+  useEffect(() => {
+    const credentials = {
+      search: searchLabModel,
+      dispatch,
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchLabModel]);
 
   const optionLabModel = [
     { label: 'All', value: '' },
@@ -166,268 +136,120 @@ export default function SchoolTableToolbar({
     })),
   ];
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchLabModel,
-      limit: 10,
-      school: '',
-      dispatch,
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [dispatch, searchLabModel]);
+  const handleAutocompleteChangeLabModel = (_, newValue) => {
+    setSelectedLabModel(newValue);
+    handleSetPage()
+  };
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: '',
-  //     search: '',
-  //     dispatch,
-  //     limit: 10,
-  //   };
-  //   dispatch(getAllPartnerType(credentials));
-  // }, [dispatch]);
-
-  // const optionPartnerType = [
-  //   { label: 'All', value: '' },
-  //   ...(partnerType.partnerTypes || []).map((results) => ({
-  //     label: results?.title,
-  //     value: results?._id,
-  //   })),
-  // ];
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     search: partnerSearchText,
-  //     dispatch,
-  //     limit: 10,
-  //     type: '',
-  //     partner_type: '',
-  //     country: '',
-  //   };
-  //   dispatch(getAllPartner(credentials));
-  // }, [dispatch, partnerSearchText]);
-
-  // const optionParnter = [
-  //   {
-  //     label: 'All',
-  //     value: '',
-  //     count: partnersList?.partnerTypeCounts?.AllPartnerCount,
-  //   },
-  //   {
-  //     label: 'Affiliate',
-  //     value: 'affiliate',
-  //     count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
-  //   },
-  //   {
-  //     label: 'Learning Center',
-  //     value: 'franchise',
-  //     count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
-  //   },
-  //   {
-  //     label: 'Sub Partner',
-  //     value: 'sub_head',
-  //     count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
-  //   },
-  //   {
-  //     label: 'Partner',
-  //     value: 'country_head',
-  //     count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
-  //   },
-  // ];
-
-  // const handlePartnerAutocompleteChange = (e, newValue) => {
-  //   setSelectedPartner(newValue);
-  // };
-
-  // const handlePartnerTextFieldChange = (event) => {
-  //   setPartnerSearchText(event.target.value);
-  // };
+  const handleTextFieldChangeLabModel = (event) => {
+    setSearchLabModel(event.target.value);
+  };
 
   return (
-    <>
-      <Stack
-        container
-        spacing={2}
-        sx={{
-          p: 2,
-          pr: { xs: 2.5, md: 1 },
-        }}
-      >
-        {/* First row: Lab Model, Partner, and Search */}
-
-        <Stack direction="row" spacing={2} m={1} flexWrap="wrap">
-          {isSearchAvailable && (
-            <TextField
-              fullWidth
-              // value={filters.name}
-              onChange={handleFilterName}
-              placeholder="Search a School"
-              sx={{ width: { xs: '100%', sm: '25%' } }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-          )}
-
-          <Autocomplete
-            id="labModel-select-demo"
-            options={optionLabModel}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChangeLabModel}
-            sx={{ width: { xs: '100%', sm: '17%' } }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Lab Model"
-                onChange={handleTextFieldChangeLabModel}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-
-          {/* Uncomment and adjust if Partner field is needed */}
-          {/* <Autocomplete
-    id="partnerType-select-demo"
-    options={optionPartner}
-    autoHighlight
-    getOptionLabel={(option) => option.label}
-    onChange={handlePartnerAutocompleteChange}
-    renderInput={(params) => (
+    <Box
+      columnGap={1.7}
+      rowGap={2}
+      display="grid"
+      gridTemplateColumns={{
+        xs: `repeat(1, 1fr)`,
+        sm: `repeat(3, 1fr)`,
+        md: `repeat(4, 1fr)`,
+        lg: `repeat(5, 1fr)`,
+      }}
+      p={3}
+    >
       <TextField
-        {...params}
-        label="Partner"
-        onChange={handlePartnerTextFieldChange}
-        inputProps={{
-          ...params.inputProps,
-          autoComplete: 'new-password',
+        fullWidth
+        onChange={(e) => handleSearchSchool(e.target.value)}
+        placeholder="Search a School"
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+            </InputAdornment>
+          ),
         }}
       />
-    )}
-  /> */}
 
-          <Autocomplete
-            id="country-select-demo"
-            options={optionCountry}
-            autoHighlight
-            getOptionLabel={(option) => option.label}
-            onChange={(e, v) => handleAutocompleteChangeCountry(v)}
-            sx={{ width: { xs: '100%', sm: '17%' } }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Country"
-                onChange={handleEntersCountry}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
+      <Autocomplete
+        id="labModel-select-demo"
+        options={optionLabModel}
+        autoHighlight
+        getOptionLabel={(option) => option.label}
+        onChange={handleAutocompleteChangeLabModel}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Lab Model"
+            onChange={handleTextFieldChangeLabModel}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
           />
+        )}
+      />
 
-          <Autocomplete
-            id="state-select-demo"
-            options={optionState}
-            autoHighlight
-            onChange={handleAutocompleteChangeState}
-            getOptionLabel={(option) => option.label}
-            sx={{ width: { xs: '100%', sm: '17%' } }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="State/Emirates/Province"
-                onChange={handleTextFieldChangeState}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
+      <Autocomplete
+        id="country-select-demo"
+        options={optionCountry}
+        autoHighlight
+        getOptionLabel={(option) => option.label}
+        onChange={handleAutocompleteChangeCountry}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Country"
+            onChange={handleEntersCountry}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
           />
+        )}
+      />
 
-          <Autocomplete
-            id="district-select-demo"
-            options={optionDistrict}
-            autoHighlight
-            onChange={handleAutocompleteChangeDistrict}
-            getOptionLabel={(option) => option.label}
-            sx={{ width: { xs: '100%', sm: '17%' } }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="District/City"
-                onChange={handleTextFieldChangeDistrict}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
+      <Autocomplete
+        id="state-select-demo"
+        options={optionState}
+        autoHighlight
+        onChange={handleAutocompleteChangeState}
+        getOptionLabel={(option) => option.label}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="State/Emirates/Province"
+            onChange={handleTextFieldChangeState}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
           />
-        </Stack>
-      </Stack>
+        )}
+      />
 
-      <CustomPopover
-        open={popover.open}
-        onClose={popover.onClose}
-        arrow="right-top"
-        sx={{ width: 140 }}
-      >
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:printer-minimalistic-bold" />
-          Print
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:import-bold" />
-          Import
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:export-bold" />
-          Export
-        </MenuItem>
-      </CustomPopover>
-    </>
+      <Autocomplete
+        id="district-select-demo"
+        options={optionDistrict}
+        autoHighlight
+        onChange={handleAutocompleteChangeDistrict}
+        getOptionLabel={(option) => option.label}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="District/City"
+            onChange={handleTextFieldChangeDistrict}
+            inputProps={{
+              ...params.inputProps,
+              autoComplete: 'new-password',
+            }}
+          />
+        )}
+      />
+    </Box>
   );
 }
 
 SchoolTableToolbar.propTypes = {
-  isSearchAvailable: PropTypes.bool,
-  filters: PropTypes.object,
-  dateFilter: PropTypes.object,
-  onFilters: PropTypes.func,
-  saleStatus: PropTypes.any,
-  setSaleStatus: PropTypes.any,
-  setSelectedLabModelId: PropTypes.any,
-  selectedLabModelId: PropTypes.any,
-  setSelectedLabModel: PropTypes.any,
-  selectedLabModel: PropTypes.any,
-  setSelectedPartner: PropTypes.any,
-  setSelectedCountry: PropTypes.any,
-  setSelectedState: PropTypes.func,
-  setSelectedDistrict: PropTypes.func,
-  selectedCountry: PropTypes.any,
-  selectedState: PropTypes.any,
-  selectedPartner: PropTypes.any,
+  schoolFilters: PropTypes.any,
 };

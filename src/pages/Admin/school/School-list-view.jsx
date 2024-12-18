@@ -1,7 +1,7 @@
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
@@ -15,7 +15,6 @@ import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
-import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
@@ -27,8 +26,6 @@ import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { useSnackbar } from 'src/components/snackbar';
-import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
@@ -49,15 +46,11 @@ import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolb
 // ----------------------------------------------------------------------
 
 export default function EarningListView() {
-  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
   const settings = useSettingsContext();
-  const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
-  const [selectedPartner, setSelectedPartner] = useState('');
 
   const { loading, schoolList, ExcelData, excelLoading } = useSelector((state) => ({
     loading: state.school.loading,
@@ -69,8 +62,7 @@ export default function EarningListView() {
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const [openCreateSchoolDialog, setOpenCreateSchoolDialog] = useState(false);
 
-  const [searchText, setSearchText] = useState();
-  // lab model
+  const [searchText, setSearchText] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
   const [selectedCountry, setSelectedCountry] = useState();
   const [selectedState, setSelectedState] = useState();
@@ -83,9 +75,10 @@ export default function EarningListView() {
   const [partnerState, setPartnerState] = useState();
   const [partnerDistrict, setPartnerDistrict] = useState();
   const [partnerTaluk, setPartnerTaluk] = useState();
-
   const [tableData, setTableData] = useState([]);
+
   const totalPage = schoolList?.total;
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -97,38 +90,27 @@ export default function EarningListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
-  const filterValue = {
-    partnerSerach,
-    type,
-    partnerType,
-    parnterCountry,
-    partnerState,
-    partnerDistrict,
-    partnerTaluk,
-  };
 
   useEffect(() => {
     const partnerFilterValue = {
       partnerFilterValue: {
         search: partnerSerach,
-        partnerType,
+        partnerType: partnerType?.value,
         type,
-        country: parnterCountry,
-        state: partnerState,
-        district: partnerDistrict,
-        taluk: partnerTaluk,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
       },
     };
-
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
+      search: searchText,
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner: selectedPartner?.value,
       lab_model: selectedLabModel?.value,
-      countryId: selectedCountry?.value || '',
-      stateId: selectedState?.value || '',
-      districtId: selectedDistrict?.value || '',
+      countryId: selectedCountry?.value,
+      stateId: selectedState?.value,
+      districtId: selectedDistrict?.value,
       state: partnerFilterValue || {},
       dispatch,
     };
@@ -145,7 +127,6 @@ export default function EarningListView() {
     selectedCountry?.value,
     selectedDistrict?.value,
     selectedLabModel?.value,
-    selectedPartner?.value,
     selectedState?.value,
     storedRowsPerPage,
     table.page,
@@ -157,42 +138,12 @@ export default function EarningListView() {
     setTableData(schoolList?.schools);
   }, [schoolList]);
 
-  const dataInPage = [];
-
   const denseHeight = table.dense ? 56 : 56 + 20;
 
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData?.filter((row) => row.id !== id);
-
-      enqueueSnackbar('Delete success!');
-
-      setTableData(deleteRow);
-
-      table.onUpdatePageDeleteRow(dataInPage?.length);
-    },
-    [dataInPage?.length, enqueueSnackbar, table, tableData]
-  );
-
-  const handleDeleteRows = () => {};
-
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
-
-  const handleViewRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.details(id));
-    },
-    [router]
-  );
   useEffect(() => {
     const partnerFilterValue = {
       partnerFilterValue: {
@@ -208,7 +159,6 @@ export default function EarningListView() {
     const credentials = {
       module_type: 'school',
       search: searchText || '',
-      partner: selectedPartner?.value,
       lab_model: selectedLabModel?.value,
       country: selectedCountry?.value,
       stateId: selectedState?.value || '',
@@ -229,7 +179,6 @@ export default function EarningListView() {
     selectedCountry?.value,
     selectedDistrict?.value,
     selectedLabModel?.value,
-    selectedPartner?.value,
     selectedState?.value,
     type,
   ]);
@@ -254,6 +203,42 @@ export default function EarningListView() {
     lab_model: item?.lab_model?.title,
     partner: item?.partner?.name,
   }));
+
+  const handleSetPage = () => {
+    table.setPage(0)
+  }
+
+  const handleSearchSchool = (value) => {
+    setSearchText(value);
+    handleSetPage()
+  };
+
+  const schoolFilters = {
+    setSelectedLabModel,
+    setSelectedCountry,
+    setSelectedState,
+    setSelectedDistrict,
+    selectedCountry,
+    selectedState,
+    handleSearchSchool,
+    handleSetPage
+  };
+
+  const partnerFilters = {
+    setPartnerSearchText,
+    setType,
+    setPartnerType,
+    setPartnerCountry,
+    setPartnerState,
+    setPartnerDistrict,
+    setPartnerTaluk,
+    type,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    handleSetPage
+  };
+
   return (
     <>
       <MetaHelmet title="School" />
@@ -323,29 +308,8 @@ export default function EarningListView() {
         />
 
         <Card>
-          <PartnerFilterToolbar
-            filterValue={filterValue}
-            setPartnerSearchText={setPartnerSearchText}
-            setType={setType}
-            setPartnerType={setPartnerType}
-            setPartnerCountry={setPartnerCountry}
-            setPartnerState={setPartnerState}
-            setPartnerDistrict={setPartnerDistrict}
-            setPartnerTaluk={setPartnerTaluk}
-          />
-          <SchoolTableToolbar
-            isSearchAvailable
-            selectedLabModel={selectedLabModel}
-            setSelectedLabModel={setSelectedLabModel}
-            setSelectedPartner={setSelectedPartner}
-            setSelectedCountry={setSelectedCountry}
-            setSelectedState={setSelectedState}
-            setSelectedDistrict={setSelectedDistrict}
-            selectedCountry={selectedCountry}
-            selectedState={selectedState}
-            selectedPartner={selectedPartner}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-          />
+          <PartnerFilterToolbar partnerFilters={partnerFilters} />
+          <SchoolTableToolbar schoolFilters={schoolFilters} />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -413,10 +377,6 @@ export default function EarningListView() {
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
                       selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
                     />
@@ -444,29 +404,6 @@ export default function EarningListView() {
           />
         </Card>
       </Container>
-
-      <ConfirmDialog
-        open={confirm.value}
-        onClose={confirm.onFalse}
-        title="Delete"
-        content={
-          <>
-            Are you sure want to delete <strong> {table.selected.length} </strong> items?
-          </>
-        }
-        action={
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => {
-              handleDeleteRows();
-              confirm.onFalse();
-            }}
-          >
-            Delete
-          </Button>
-        }
-      />
     </>
   );
 }

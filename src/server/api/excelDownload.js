@@ -18,6 +18,7 @@ export const getExcelDetails = createAsyncThunk(
     country,
     stateId,
     districtId,
+    talukId,
     school,
     classID,
     student,
@@ -35,7 +36,7 @@ export const getExcelDetails = createAsyncThunk(
           (date && date.to) || ''
         }&partner=${partner || ''}&partner_type=${partner_type || ''}&status=${status || ''}&type=${
           type || ''
-        }&country=${country || ''}&state=${stateId || ''}&district=${districtId || ''}&school=${school || ''}&class=${classID || ''}&student=${
+        }&country=${country || ''}&state=${stateId || ''}&district=${districtId || ''}&taluk=${talukId || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
         }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`
       );

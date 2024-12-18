@@ -41,8 +41,6 @@ export default function EarningTableRow({
   const currency = CurrencySwitch();
   const { role } = useGetRoles();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
-  console.log((page - 1) * rowsPerPage + index + 1);
-  console.log(partnerType);
 
   return (
     <>

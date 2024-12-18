@@ -277,24 +277,29 @@ export default function PartnerPage() {
   useEffect(() => {
     const credentials = {
       module_type: 'partner',
-      sort: '',
-      date: '',
       search: searchText,
-      partner: '',
       partner_type: selectedPartnerType?.value,
-      lab_model: '',
-      status: '',
       type: sortType,
       country: selectedCountry?.value,
-
+      stateId: selectedState?.value,
+      districtId: selectedDistrict?.value,
+      talukId: selectedTaluk?.value,
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, sortType, searchText, selectedCountry?.value, selectedPartnerType?.value]);
+  }, [
+    dispatch,
+    searchText,
+    selectedCountry?.value,
+    selectedDistrict?.value,
+    selectedPartnerType?.value,
+    selectedState?.value,
+    selectedTaluk?.value,
+    sortType,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
-
     { label: 'Name', key: 'name' },
     { label: 'Email', key: 'email' },
     { label: 'Partner_code', key: 'partner_code' },
@@ -311,8 +316,6 @@ export default function PartnerPage() {
     email: item?.email,
     partner_code: item.partner_code,
     phone: item.phone,
-    // eslint-disable-next-line no-dupe-keys
-    email: item.email,
     qualification: item?.qualification,
     type: item?.type,
     country: item?.country?.name,

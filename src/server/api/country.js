@@ -27,9 +27,8 @@ export const getAllCountry = createAsyncThunk(
   async ({ page, search, dispatch, limit }) => {
     try {
       const response = await get(
-        `country/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `country/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}`
       );
-      console.log(response);
       if (response) {
         return response;
       }
