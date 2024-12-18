@@ -327,7 +327,7 @@ export default function PartnerFilterToolbar({
               size="small"
               onChange={handleFilterName}
               placeholder="Search Partner"
-              className='custom-search'
+              className="custom-search"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -338,7 +338,12 @@ export default function PartnerFilterToolbar({
             />
             <FormControl fullWidth size="small">
               <InputLabel id="demo-simple-select-label">Type</InputLabel>
-              <Select value={partnerSerach} onChange={handleTypeChange} displayEmpty className='custom-select'>
+              <Select
+                value={partnerSerach}
+                onChange={handleTypeChange}
+                displayEmpty
+                className="custom-select"
+              >
                 {optionParnter.map((option) => (
                   <MenuItem key={option.value} title={option?.label} value={option.value}>
                     {option.label}
