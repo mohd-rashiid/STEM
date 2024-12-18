@@ -259,16 +259,16 @@ export default function SaleListView() {
       sort: '',
       date: sortDate,
       search: '',
-      partner: '',
+      partner: selectedPartner?.value,
       partner_type: '',
       lab_model: '',
       status: sort,
       type: saleType,
-      country: '',
+      country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, saleType, sort, sortDate]);
+  }, [dispatch, saleType, sort, sortDate, selectedPartner?.value, selectedCountry?.value]);
 
   const getSaleItemDetails = (item) => {
     switch (item?.type) {

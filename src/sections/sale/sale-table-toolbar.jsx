@@ -136,8 +136,8 @@ export default function SalesTableToolbar({
     dispatch(getAllCountries(credentials));
   }, [dispatch, countrySearchText]);
 
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
+  const handleEntersPartner = (e) => {
+    setPartnerSearchText(e.target.value);
   };
 
   useEffect(() => {

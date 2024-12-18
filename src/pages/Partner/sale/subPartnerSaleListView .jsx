@@ -23,7 +23,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
-import { getSubPartnerSale, getSinglePartnerSale } from 'src/server/api/sale';
+import { getSubPartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -115,16 +115,15 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
       partner: selectedPartner?.value,
       status: sort,
       type: saleType,
-
       dispatch,
       partnerType: selectedPartnerType?.value,
       date: sortDate,
     };
-    if (partnerType === 'country_head' && selectedPartner?.value) {
-      dispatch(getSinglePartnerSale(credentials));
-    } else {
+    // if (partnerType === 'country_head' && selectedPartner?.value) {
+    //   dispatch(getSinglePartnerSale(credentials));
+    // } else {
       dispatch(getSubPartnerSale(credentials));
-    }
+    // }
   }, [
     dispatch,
     saleType,
