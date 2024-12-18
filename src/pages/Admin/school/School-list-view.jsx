@@ -23,7 +23,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllSchoolV3 } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import {getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -194,26 +194,31 @@ export default function EarningListView() {
     [router]
   );
   useEffect(() => {
+
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType,
+        type,
+        country: parnterCountry,
+        state: partnerState,
+        district: partnerDistrict,
+        taluk: partnerTaluk,
+      },
+    };
     const credentials = {
       module_type: 'school',
       search: searchText || '',
       partner: selectedPartner?.value,
       lab_model: selectedLabModel?.value,
       country: selectedCountry?.value,
-      state: selectedState?.value,
-      district: selectedDistrict?.value,
+      stateId: selectedState?.value || '',
+      districtId: selectedDistrict?.value || '',
+      state: partnerFilterValue || {},
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [
-    dispatch,
-    searchText,
-    selectedCountry?.value,
-    selectedDistrict?.value,
-    selectedLabModel?.value,
-    selectedPartner?.value,
-    selectedState?.value,
-  ]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [dispatch, parnterCountry, partnerDistrict, partnerSerach, partnerState, partnerTaluk, partnerType, searchText, selectedCountry?.value, selectedDistrict?.value, selectedLabModel?.value, selectedPartner?.value, selectedState?.value, type]);
 
   const headers = [
     { label: 'sl', key: 'sl' },

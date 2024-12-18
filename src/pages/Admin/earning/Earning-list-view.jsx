@@ -16,7 +16,7 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-import { Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Chip, Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -27,7 +27,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 import { getAllEarningV3, getSinglePartnerEarning } from 'src/server/api/earning';
 
 // import Label from 'src/components/label';
@@ -45,6 +45,7 @@ import {
 } from 'src/components/table';
 
 import EarningTableRow from 'src/sections/earning/earning-table-row';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
 import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
@@ -69,6 +70,8 @@ export default function EarningListView({ minimal, partnerId }) {
   // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
+  const { isMobile } = useDevice();
+
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const { data: partnerTypes } = useGetEncryptLocalData('partnerType');
 
@@ -120,13 +123,15 @@ export default function EarningListView({ minimal, partnerId }) {
 
   useEffect(() => {
     const partnerFilterValue = {
-      search: partnerSerach,
-      partnerType,
-      type,
-      country: parnterCountry,
-      state: partnerState,
-      district: partnerDistrict,
-      taluk: partnerTaluk,
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType,
+        type,
+        country: parnterCountry,
+        state: partnerState,
+        district: partnerDistrict,
+        taluk: partnerTaluk,
+      },
     };
 
     const credentials = {
@@ -227,6 +232,17 @@ export default function EarningListView({ minimal, partnerId }) {
     [router]
   );
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType,
+        type,
+        country: parnterCountry,
+        state: partnerState,
+        district: partnerDistrict,
+        taluk: partnerTaluk,
+      },
+    };
     const credentials = {
       module_type: 'earning',
       // sort,
@@ -238,10 +254,25 @@ export default function EarningListView({ minimal, partnerId }) {
       status: '',
       type: '',
       country: '',
+      state: partnerFilterValue || {},
+
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sortDate]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [
+    dispatch,
+    parnterCountry,
+    partnerDistrict,
+    partnerId,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
+    partnerType,
+    selectedPartner?.value,
+    selectedPartnerType?.value,
+    sortDate,
+    type,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -349,13 +380,7 @@ export default function EarningListView({ minimal, partnerId }) {
               ))}
             </Tabs>
 
-            <Chip
-              color="success"
-              variant="filled"
-              size="small"
-              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount} `}
-            />
+           
           </Stack> */}
           <PartnerFilterToolbar
             filterValue={filterValue}
@@ -367,16 +392,26 @@ export default function EarningListView({ minimal, partnerId }) {
             setPartnerDistrict={setPartnerDistrict}
             setPartnerTaluk={setPartnerTaluk}
           />
-          <EarningsTableToolbar
-            // filters={sort}
-            isSearchAvailable
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ state: sortDate, setState: setSortDate }}
-            setSelectedPartnerType={setSelectedPartnerType}
-            setSelectedPartner={setSelectedPartner}
-            // add other filters dropdown
-          />
+
+          <Stack direction={isMobile ? ' column' : 'row'} justifyContent="space-between" pr={2} >
+            <EarningsTableToolbar
+              // filters={sort}
+              isSearchAvailable
+              onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+              dateError={dateError}
+              dateFilter={{ state: sortDate, setState: setSortDate }}
+              setSelectedPartnerType={setSelectedPartnerType}
+              setSelectedPartner={setSelectedPartner}
+              // add other filters dropdown
+            />
+            <Chip
+              color="success"
+              variant="filled"
+              size="small"
+              sx={{ mr: 5,mb:1,mt:3, mx: isMobile ? 'auto' : 'unset', textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              label={`Total Amount of earnings : ₹ ${earningList?.totalEarningsAmount} `}
+            />
+          </Stack>
           {/* {!table?.dense && (
             <EarningTableFiltersResult
               filters={[

@@ -116,8 +116,10 @@ export default function ProfileHome({ info, posts }) {
           <Typography variant="body2">{address?.address_line2}</Typography>
           <Typography variant="body2">{address?.pincode}</Typography>
           <Typography variant="body2">
+            {address?.taluk?.name}
+            {address?.taluk?._id ? ',' : ''}
+            {address?.district?._id ? address?.district?.name : address?.other_district},
             {address?.state?._id ? address?.state?.name : address?.other_state},
-            {address?.district?._id ? address?.district?.name : address?.other_district}
           </Typography>
           <Typography variant="body2">
             {partnerDetails?.country?._id

@@ -28,7 +28,7 @@ import { fDate, isAfter } from 'src/utils/format-time';
 
 import { getAllSaleV3 } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -49,6 +49,7 @@ import {
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
 import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
@@ -65,6 +66,7 @@ export default function SaleListView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
+   const { isMobile } = useDevice();
 
   const { loading, saleList, excelData } = useSelector((state) => ({
     loading: state.sale.loading,
@@ -316,6 +318,17 @@ export default function SaleListView() {
   //   }
   // };
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType,
+        type,
+        country: parnterCountry,
+        state: partnerState,
+        district: partnerDistrict,
+        taluk: partnerTaluk,
+      },
+    };
     const credentials = {
       module_type: 'sale',
       sort: '',
@@ -327,10 +340,24 @@ export default function SaleListView() {
       status: sort,
       type: saleType,
       country: '',
+      state: partnerFilterValue || {},
+
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, saleType, sort, sortDate]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [
+    dispatch,
+    parnterCountry,
+    partnerDistrict,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
+    partnerType,
+    saleType,
+    sort,
+    sortDate,
+    type,
+  ]);
 
   const getSaleItemDetails = (item) => {
     switch (item?.type) {
@@ -449,7 +476,7 @@ export default function SaleListView() {
             setPartnerDistrict={setPartnerDistrict}
             setPartnerTaluk={setPartnerTaluk}
           />
-          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
+          <Stack direction={isMobile ? 'column' : 'row'} alignItems={isMobile ? 'start' : 'center'} spacing={isMobile ? 2 : 0}>
             <Tabs
               value={sort}
               onChange={(e, newValue) => {
@@ -459,6 +486,7 @@ export default function SaleListView() {
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+                width: isMobile ? '100%' : '85%'
               }}
             >
               {TABS?.map((tab) => (
@@ -483,7 +511,7 @@ export default function SaleListView() {
               color="success"
               variant="filled"
               size="small"
-              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F', mx: isMobile ? 'auto' : 'unset'}}
               label={`Total ${sort} Sale Value: ₹ ${saleList?.totalSalesAmount}`}
             />
           </Stack>
