@@ -51,7 +51,7 @@ export default function PartnerSingleView() {
 
   const { partnerDetails } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
-  }));  
+  }));
 
   const [currentTab, setCurrentTab] = useState('profile');
   const handleChangeTab = useCallback((event, newValue) => {

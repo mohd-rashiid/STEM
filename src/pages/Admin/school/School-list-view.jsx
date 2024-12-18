@@ -23,7 +23,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllSchoolV3 } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import {getExcelDetailsV3 } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -194,7 +194,6 @@ export default function EarningListView() {
     [router]
   );
   useEffect(() => {
-
     const partnerFilterValue = {
       partnerFilterValue: {
         search: partnerSerach,
@@ -218,7 +217,22 @@ export default function EarningListView() {
       dispatch,
     };
     dispatch(getExcelDetailsV3(credentials));
-  }, [dispatch, parnterCountry, partnerDistrict, partnerSerach, partnerState, partnerTaluk, partnerType, searchText, selectedCountry?.value, selectedDistrict?.value, selectedLabModel?.value, selectedPartner?.value, selectedState?.value, type]);
+  }, [
+    dispatch,
+    parnterCountry,
+    partnerDistrict,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
+    partnerType,
+    searchText,
+    selectedCountry?.value,
+    selectedDistrict?.value,
+    selectedLabModel?.value,
+    selectedPartner?.value,
+    selectedState?.value,
+    type,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },

@@ -42,7 +42,6 @@ export const countrySlice = createSlice({
       state.error = action.error;
     },
 
-
     [getExcelDetailsV3.pending]: (state) => {
       state.loading = true;
     },

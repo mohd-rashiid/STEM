@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { get,post } from './http';
+import { get, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const getExcelDetails = createAsyncThunk(
@@ -35,7 +35,7 @@ export const getExcelDetails = createAsyncThunk(
           (date && date.to) || ''
         }&partner=${partner || ''}&partner_type=${partner_type || ''}&status=${status || ''}&type=${
           type || ''
-        }&country=${country || ''}&state=${stateId || ''}&district=${districtId|| ''}&school=${school || ''}&class=${classID || ''}&student=${
+        }&country=${country || ''}&state=${stateId || ''}&district=${districtId || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
         }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`
       );
@@ -50,7 +50,6 @@ export const getExcelDetails = createAsyncThunk(
     }
   }
 );
-
 
 export const getExcelDetailsV3 = createAsyncThunk(
   'static/excel-download/v3',
@@ -85,11 +84,12 @@ export const getExcelDetailsV3 = createAsyncThunk(
           (date && date.to) || ''
         }&partner=${partner || ''}&partner_type=${partner_type || ''}&status=${status || ''}&type=${
           type || ''
-        }&country=${country || ''}&state=${stateId || ''}&district=${districtId|| ''}&school=${school || ''}&class=${classID || ''}&student=${
+        }&country=${country || ''}&state=${stateId || ''}&district=${districtId || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
-        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`,state
+        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`,
+        state
       );
-      
+
       if (response) {
         return response;
       }
@@ -101,12 +101,6 @@ export const getExcelDetailsV3 = createAsyncThunk(
     }
   }
 );
-
-
-
-
-
-
 
 export const getExcelDetailsV2 = createAsyncThunk(
   'static/excel-download/v2',

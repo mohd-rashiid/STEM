@@ -66,7 +66,7 @@ export default function SaleListView() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
-   const { isMobile } = useDevice();
+  const { isMobile } = useDevice();
 
   const { loading, saleList, excelData } = useSelector((state) => ({
     loading: state.sale.loading,
@@ -476,7 +476,11 @@ export default function SaleListView() {
             setPartnerDistrict={setPartnerDistrict}
             setPartnerTaluk={setPartnerTaluk}
           />
-          <Stack direction={isMobile ? 'column' : 'row'} alignItems={isMobile ? 'start' : 'center'} spacing={isMobile ? 2 : 0}>
+          <Stack
+            direction={isMobile ? 'column' : 'row'}
+            alignItems={isMobile ? 'start' : 'center'}
+            spacing={isMobile ? 2 : 0}
+          >
             <Tabs
               value={sort}
               onChange={(e, newValue) => {
@@ -486,7 +490,7 @@ export default function SaleListView() {
               sx={{
                 px: 2.5,
                 boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-                width: isMobile ? '100%' : '85%'
+                width: isMobile ? '100%' : '85%',
               }}
             >
               {TABS?.map((tab) => (
@@ -511,7 +515,12 @@ export default function SaleListView() {
               color="success"
               variant="filled"
               size="small"
-              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F', mx: isMobile ? 'auto' : 'unset'}}
+              sx={{
+                mr: 2,
+                textTransform: 'capitalize',
+                backgroundColor: '#00A76F',
+                mx: isMobile ? 'auto' : 'unset',
+              }}
               label={`Total ${sort} Sale Value: ₹ ${saleList?.totalSalesAmount}`}
             />
           </Stack>

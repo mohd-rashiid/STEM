@@ -393,7 +393,7 @@ export default function EarningListView({ minimal, partnerId }) {
             setPartnerTaluk={setPartnerTaluk}
           />
 
-          <Stack direction={isMobile ? ' column' : 'row'} justifyContent="space-between" pr={2} >
+          <Stack direction={isMobile ? ' column' : 'row'} justifyContent="space-between" pr={2}>
             <EarningsTableToolbar
               // filters={sort}
               isSearchAvailable
@@ -408,7 +408,14 @@ export default function EarningListView({ minimal, partnerId }) {
               color="success"
               variant="filled"
               size="small"
-              sx={{ mr: 5,mb:1,mt:3, mx: isMobile ? 'auto' : 'unset', textTransform: 'capitalize', backgroundColor: '#00A76F' }}
+              sx={{
+                mr: 5,
+                mb: 1,
+                mt: 3,
+                mx: isMobile ? 'auto' : 'unset',
+                textTransform: 'capitalize',
+                backgroundColor: '#00A76F',
+              }}
               label={`Total Amount of earnings : ₹ ${earningList?.totalEarningsAmount} `}
             />
           </Stack>
