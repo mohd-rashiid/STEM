@@ -295,8 +295,6 @@ export default function PartnerFilterToolbar({
 
   return (
     <Stack direction="column" spacing={0.3} alignItems="start" px={3} pt={2}>
-
-  
       <Stack mb={2}>
         <Button
           sx={{ backgroundColor: '#FFAB0014', color: '#B76E00' }}
@@ -311,7 +309,6 @@ export default function PartnerFilterToolbar({
         <Stack
           spacing={2}
           p={2}
-         
           sx={{ backgroundColor: '#F4F6F8', borderRadius: '12px', width: '100%' }}
         >
           {/* First Row: Search, Type, Partner Type */}
@@ -400,7 +397,6 @@ export default function PartnerFilterToolbar({
                       autoComplete: 'new-password',
                     }}
                   />
-                  
                 )}
               />
             )}

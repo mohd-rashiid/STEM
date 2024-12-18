@@ -238,7 +238,7 @@ export default function PartnerTableToolbar({
       <Stack direction="row" spacing={2} px={2} alignItems="center" width="100%" flexWrap="wrap">
         <TextField
           sx={{
-            width: { xs: '100%', sm: '100%', md: '25%' }, 
+            width: { xs: '100%', sm: '100%', md: '25%' },
           }}
           placeholder="Search"
           value={searchValue}
@@ -266,7 +266,7 @@ export default function PartnerTableToolbar({
             </Box>
           )}
           sx={{
-            width: { xs: '100%', sm: '100%', md: '18%' }, 
+            width: { xs: '100%', sm: '100%', md: '18%' },
           }}
           renderInput={(params) => (
             <TextField
@@ -292,7 +292,7 @@ export default function PartnerTableToolbar({
             </Box>
           )}
           sx={{
-            width: { xs: '100%', sm: '100%', md: '18%' }, 
+            width: { xs: '100%', sm: '100%', md: '18%' },
           }}
           renderInput={(params) => (
             <TextField
@@ -318,7 +318,7 @@ export default function PartnerTableToolbar({
             </Box>
           )}
           sx={{
-            width: { xs: '100%', sm: '100%', md: '16%' }, 
+            width: { xs: '100%', sm: '100%', md: '16%' },
           }}
           renderInput={(params) => (
             <TextField
@@ -344,7 +344,7 @@ export default function PartnerTableToolbar({
             </Box>
           )}
           sx={{
-            width: { xs: '100%', sm: '100%', md: '16%' }, 
+            width: { xs: '100%', sm: '100%', md: '16%' },
           }}
           renderInput={(params) => (
             <TextField
