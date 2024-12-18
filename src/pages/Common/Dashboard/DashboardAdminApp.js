@@ -8,6 +8,7 @@ import { Container } from '@mui/material';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import {
   getDashboardData,
+  getProductSoldCounts,
   getPartnerSalesChartData,
   getPartnerEarningChartData,
 } from 'src/server/api/dashboard';
@@ -39,6 +40,13 @@ export default function DashboardAdminApp() {
       enqueueSnackbar,
     };
     dispatch(getDashboardData(credentials));
+  }, [dispatch, enqueueSnackbar]);
+
+  useEffect(() => {
+    const credentials = {
+      enqueueSnackbar,
+    };
+    dispatch(getProductSoldCounts(credentials));
   }, [dispatch, enqueueSnackbar]);
 
   useEffect(() => {

@@ -26,7 +26,7 @@ export const createTaluk = createAsyncThunk(
 
 export const getAllTaluk = createAsyncThunk(
   'taluk/list',
-  async ({ page, search, country, state, district, dispatch, limit }) => {
+  async ({ page, search, country, state, districtId, dispatch, limit }) => {
     try {
       const response = await get(
         `taluk/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`

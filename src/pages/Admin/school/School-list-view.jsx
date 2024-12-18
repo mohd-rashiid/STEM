@@ -21,7 +21,7 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllSchool } from 'src/server/api/school';
+import { getAllSchoolV3 } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
@@ -44,6 +44,7 @@ import {
 import SchoolTableRow from 'src/sections/school/school-table-row';
 import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
 import SchoolTableToolbar from 'src/sections/school/school-table-toolbar';
+import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -62,7 +63,7 @@ export default function EarningListView() {
     loading: state.school.loading,
     excelLoading: state.excel.loading,
     ExcelData: state.excel.ExcelData,
-    schoolList: state.school.school,
+    schoolList: state.school.schoolV3,
   }));
   const identifier = 'school';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -74,6 +75,14 @@ export default function EarningListView() {
   const [selectedCountry, setSelectedCountry] = useState();
   const [selectedState, setSelectedState] = useState();
   const [selectedDistrict, setSelectedDistrict] = useState();
+
+  const [partnerSerach, setPartnerSearchText] = useState();
+  const [type, setType] = useState();
+  const [partnerType, setPartnerType] = useState();
+  const [parnterCountry, setPartnerCountry] = useState();
+  const [partnerState, setPartnerState] = useState();
+  const [partnerDistrict, setPartnerDistrict] = useState();
+  const [partnerTaluk, setPartnerTaluk] = useState();
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolList?.total;
@@ -88,7 +97,27 @@ export default function EarningListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
+  const filterValue = {
+    partnerSerach,
+    type,
+    partnerType,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    partnerTaluk,
+  };
+
   useEffect(() => {
+    const partnerFilterValue = {
+      search: partnerSerach,
+      partnerType,
+      type,
+      country: parnterCountry,
+      state: partnerState,
+      district: partnerDistrict,
+      taluk: partnerTaluk,
+    };
+
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
@@ -98,11 +127,18 @@ export default function EarningListView() {
       countryId: selectedCountry?.value || '',
       stateId: selectedState?.value || '',
       districtId: selectedDistrict?.value || '',
+      state: partnerFilterValue || {},
       dispatch,
     };
-    dispatch(getAllSchool(credentials));
+    dispatch(getAllSchoolV3(credentials));
   }, [
     dispatch,
+    parnterCountry,
+    partnerDistrict,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
+    partnerType,
     searchText,
     selectedCountry?.value,
     selectedDistrict?.value,
@@ -112,6 +148,7 @@ export default function EarningListView() {
     storedRowsPerPage,
     table.page,
     table.rowsPerPage,
+    type,
   ]);
 
   useEffect(() => {
@@ -265,6 +302,16 @@ export default function EarningListView() {
         />
 
         <Card>
+          <PartnerFilterToolbar
+            filterValue={filterValue}
+            setPartnerSearchText={setPartnerSearchText}
+            setType={setType}
+            setPartnerType={setPartnerType}
+            setPartnerCountry={setPartnerCountry}
+            setPartnerState={setPartnerState}
+            setPartnerDistrict={setPartnerDistrict}
+            setPartnerTaluk={setPartnerTaluk}
+          />
           <SchoolTableToolbar
             isSearchAvailable
             selectedLabModel={selectedLabModel}
@@ -275,6 +322,7 @@ export default function EarningListView() {
             setSelectedDistrict={setSelectedDistrict}
             selectedCountry={selectedCountry}
             selectedState={selectedState}
+            selectedPartner={selectedPartner}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
           />
 

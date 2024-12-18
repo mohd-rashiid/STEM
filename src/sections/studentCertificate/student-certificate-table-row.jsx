@@ -151,7 +151,7 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{email}</TableCell>
 
-          <TableCell>{exam?.title || '------'}</TableCell>
+          <TableCell sx={{ width: '100%' }}>{exam?.title || '------'}</TableCell>
 
           <TableCell>{exam?.course || '------'}</TableCell>
 

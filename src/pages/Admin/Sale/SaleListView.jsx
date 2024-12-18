@@ -26,7 +26,7 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, isAfter } from 'src/utils/format-time';
 
-import { getAllSale } from 'src/server/api/sale';
+import { getAllSaleV3 } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
@@ -50,6 +50,7 @@ import {
 import SaleTableRow from 'src/sections/sale/sale-table-row';
 import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
+import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
 // ----------------------------------------------------------------------
 
@@ -67,9 +68,12 @@ export default function SaleListView() {
 
   const { loading, saleList, excelData } = useSelector((state) => ({
     loading: state.sale.loading,
-    saleList: state.sale.sale,
+    saleList: state.sale.saleV3,
     excelData: state.excel.ExcelData,
   }));
+
+  console.log('saleList', saleList);
+
   const [saleType, setSaleType] = useState('');
   const [saleTypeLabel, setSaleTypeLabel] = useState();
   console.log(saleTypeLabel);
@@ -79,6 +83,14 @@ export default function SaleListView() {
 
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
+
+  const [partnerSerach, setPartnerSearchText] = useState();
+  const [type, setType] = useState();
+  const [partnerType, setPartnerType] = useState();
+  const [parnterCountry, setPartnerCountry] = useState();
+  const [partnerState, setPartnerState] = useState();
+  const [partnerDistrict, setPartnerDistrict] = useState();
+  const [partnerTaluk, setPartnerTaluk] = useState();
 
   const identifier = 'admin-sale';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -116,22 +128,44 @@ export default function SaleListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
+
+  const filterValue = {
+    partnerSerach,
+    type,
+    partnerType,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    partnerTaluk,
+  };
+
   useEffect(() => {
+    const partnerFilterValue = {
+      search: partnerSerach,
+      partnerType,
+      type,
+      country: parnterCountry,
+      state: partnerState,
+      district: partnerDistrict,
+      taluk: partnerTaluk,
+    };
+
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
       // date: sortDate,
       limit: storedRowsPerPage || table.rowsPerPage,
       partner: selectedPartner?.value,
-      status: sort,
+      status: saleType,
 
-      type: saleType,
+      type: sort,
       date: sortDate,
       // sort,.
       dispatch,
       country: selectedCountry?.value,
+      state: partnerFilterValue || {},
     };
-    dispatch(getAllSale(credentials));
+    dispatch(getAllSaleV3(credentials));
   }, [
     dispatch,
     searchText,
@@ -143,6 +177,13 @@ export default function SaleListView() {
     saleType,
     selectedPartner?.value,
     selectedCountry?.value,
+    partnerSerach,
+    partnerType,
+    type,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    partnerTaluk,
   ]);
 
   useEffect(() => {
@@ -175,25 +216,46 @@ export default function SaleListView() {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: saleList?.count?.allCount ?? 0 },
+    // { value: '', label: 'All', color: 'default', count: saleList?.count?.allCount ?? 0 },
+    // {
+    //   value: 'processing',
+    //   label: 'Processing',
+    //   color: 'info',
+    //   count: saleList?.count?.processing ?? 0,
+    // },
+    // {
+    //   value: 'approved',
+    //   label: 'Approved',
+    //   color: 'success',
+    //   count: saleList?.count?.approved ?? 0,
+    // },
+    // {
+    //   value: 'rejected',
+    //   label: 'Rejected',
+    //   color: 'error',
+    //   count: saleList?.count?.rejected ?? 0,
+    // },
+
+    { label: 'All', value: '', color: 'default', count: saleList?.saleCounts?.AllSalesCount ?? 0 },
     {
-      value: 'processing',
-      label: 'Processing',
+      label: 'School',
+      value: 'school',
       color: 'info',
-      count: saleList?.count?.processing ?? 0,
+      count: saleList?.saleCounts?.schoolSalesCount ?? 0,
     },
     {
-      value: 'approved',
-      label: 'Approved',
-      color: 'success',
-      count: saleList?.count?.approved ?? 0,
-    },
-    {
-      value: 'rejected',
-      label: 'Rejected',
+      label: 'Course',
+      value: 'course',
       color: 'error',
-      count: saleList?.count?.rejected ?? 0,
+      count: saleList?.saleCounts?.courseSalesCount ?? 0,
     },
+    {
+      label: 'Product',
+      value: 'product',
+      color: 'error',
+      count: saleList?.saleCounts?.productHeadSalesCount ?? 0,
+    },
+    // { label: 'Other', value: 'other' },
   ];
 
   const handleDeleteRow = useCallback(
@@ -377,6 +439,16 @@ export default function SaleListView() {
         />
 
         <Card>
+          <PartnerFilterToolbar
+            filterValue={filterValue}
+            setPartnerSearchText={setPartnerSearchText}
+            setType={setType}
+            setPartnerType={setPartnerType}
+            setPartnerCountry={setPartnerCountry}
+            setPartnerState={setPartnerState}
+            setPartnerDistrict={setPartnerDistrict}
+            setPartnerTaluk={setPartnerTaluk}
+          />
           <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
             <Tabs
               value={sort}

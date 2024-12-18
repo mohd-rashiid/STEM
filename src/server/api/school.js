@@ -115,13 +115,43 @@ export const createSchool = createAsyncThunk(
 export const getAllSchool = createAsyncThunk(
   'school/list',
   async ({ page, search, limit, partner, lab_model, dispatch, countryId, stateId, districtId }) => {
-    console.log('inside api', countryId, stateId, districtId);
-
     try {
       const response = await get(
         `/school/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&partner=${
           partner || ''
         }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllSchoolV3 = createAsyncThunk(
+  'school/list/v3',
+  async ({
+    page,
+    search,
+    limit,
+    partner,
+    lab_model,
+    dispatch,
+    countryId,
+    stateId,
+    districtId,
+    state,
+  }) => {
+    try {
+      const response = await post(
+        `/school/v3/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&partner=${
+          partner || ''
+        }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`,
+        state
       );
       if (response) {
         return response;
