@@ -311,19 +311,23 @@ export default function PartnerFilterToolbar({
           p={2}
           sx={{ backgroundColor: '#F4F6F8', borderRadius: '12px', width: '100%' }}
         >
-          {/* First Row: Search, Type, Partner Type */}
-          <Stack direction="row" spacing={2} flexWrap="wrap">
+          <Box
+            columnGap={1.7}
+            rowGap={2}
+            display="grid"
+            gridTemplateColumns={{
+              xs: `repeat(1, 1fr)`,
+              sm: `repeat(1, 1fr)`,
+              md: `repeat(3, 1fr)`,
+              lg: `repeat(3, 1fr)`,
+            }}
+          >
             <TextField
               fullWidth
               size="small"
-              // value={filters.name}
               onChange={handleFilterName}
               placeholder="Search Partner"
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
+              className='custom-search'
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -332,61 +336,27 @@ export default function PartnerFilterToolbar({
                 ),
               }}
             />
-
-            <Box
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-            >
-              <FormControl fullWidth size="small" className="small-select">
-                <InputLabel sx={{ backgroundColor: 'white' }}>Type</InputLabel>
-                <Select value={partnerSerach} onChange={handleTypeChange} displayEmpty>
-                  {optionParnter.map((option) => (
-                    <MenuItem key={option.value} title={option?.label} value={option.value}>
-                      {option.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-
-            {/* <Autocomplete
-              id="country-select-demo"
-              options={optionParnter}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              onChange={(e, v) => handlePartnerAutocompleteChange(v)}
-              sx={{
-                flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
-                backgroundColor: 'white',
-                borderRadius: 1,
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Type"
-                  onChange={handlePartnerTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            /> */}
-
+            <FormControl fullWidth size="small">
+              <InputLabel id="demo-simple-select-label">Type</InputLabel>
+              <Select value={partnerSerach} onChange={handleTypeChange} displayEmpty className='custom-select'>
+                {optionParnter.map((option) => (
+                  <MenuItem key={option.value} title={option?.label} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
             {type === 'sub_head' && (
               <Autocomplete
                 options={optionPartnerType}
                 size="small"
                 onChange={(e, v) => handleAutocompleteChangePartnerType(v)}
+                getOptionLabel={(option) => option.label}
                 sx={{
-                  flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
+                  flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
                   backgroundColor: 'white',
                   borderRadius: 1,
                 }}
-                getOptionLabel={(option) => option.label}
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -400,10 +370,100 @@ export default function PartnerFilterToolbar({
                 )}
               />
             )}
-          </Stack>
+          </Box>
+          <Box
+            columnGap={1.7}
+            rowGap={2}
+            display="grid"
+            gridTemplateColumns={{
+              xs: `repeat(1, 1fr)`,
+              sm: `repeat(1, 1fr)`,
+              md: `repeat(2, 1fr)`,
+              lg: `repeat(4, 1fr)`,
+            }}
+          >
+            <Autocomplete
+              id="country-select-demo"
+              size="small"
+              options={optionCountry}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              onChange={(e, v) => handleAutocompleteChangeCountry(v)}
+              sx={{
+                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
+                backgroundColor: 'white',
+                borderRadius: 1,
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  onChange={handleEntersCountry}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+            <Autocomplete
+              options={optionState}
+              size="small"
+              onChange={(e, v) => handleAutocompleteChangeState(v)}
+              sx={{
+                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
+                backgroundColor: 'white',
+                borderRadius: 1,
+              }}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  onChange={handleTextFieldChangeState}
+                  label="Partner State"
+                />
+              )}
+            />
+            <Autocomplete
+              options={optionDistrict}
+              size="small"
+              onChange={(e, v) => handleAutocompleteChangeDistrict(v)}
+              sx={{
+                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
+                backgroundColor: 'white',
+                borderRadius: 1,
+              }}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  onChange={handleTextFieldChangeDistrict}
+                  label="Partner District"
+                />
+              )}
+            />
+            <Autocomplete
+              options={optionTaluk}
+              size="small"
+              onChange={(e, v) => handleAutocompleteChangeTaluk(v)}
+              sx={{
+                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
+                backgroundColor: 'white',
+                borderRadius: 1,
+              }}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  onChange={handleTextFieldChangeTaluk}
+                  label="Partner Taluk"
+                />
+              )}
+            />
+          </Box>
 
           {/* Second Row: Partner Country, Partner State, Partner District, Partner Taluk */}
-          <Stack direction="row" spacing={2} flexWrap="wrap">
+          {/* <Stack direction="row" spacing={2} flexWrap="wrap">
             <Autocomplete
               id="country-select-demo"
               size="small"
@@ -485,7 +545,7 @@ export default function PartnerFilterToolbar({
                 />
               )}
             />
-          </Stack>
+          </Stack> */}
         </Stack>
       )}
     </Stack>

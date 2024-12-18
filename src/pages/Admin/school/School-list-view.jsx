@@ -109,13 +109,15 @@ export default function EarningListView() {
 
   useEffect(() => {
     const partnerFilterValue = {
-      search: partnerSerach,
-      partnerType,
-      type,
-      country: parnterCountry,
-      state: partnerState,
-      district: partnerDistrict,
-      taluk: partnerTaluk,
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType,
+        type,
+        country: parnterCountry,
+        state: partnerState,
+        district: partnerDistrict,
+        taluk: partnerTaluk,
+      },
     };
 
     const credentials = {
