@@ -226,12 +226,12 @@ export default function SaleListView() {
   }));
 
   const handleSetPage = () => {
-    table.setPage(0)
-  }
+    table.setPage(0);
+  };
 
   const handleChangeTab = (value) => {
     setSort(value);
-    handleSetPage()
+    handleSetPage();
   };
 
   const partnerFilters = {
@@ -246,7 +246,7 @@ export default function SaleListView() {
     parnterCountry,
     partnerState,
     partnerDistrict,
-    handleSetPage
+    handleSetPage,
   };
 
   const saleFilters = {
@@ -255,7 +255,7 @@ export default function SaleListView() {
     handleChangeTab,
     sortDate,
     setSortDate,
-    handleSetPage
+    handleSetPage,
   };
 
   return (

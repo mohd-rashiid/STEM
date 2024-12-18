@@ -31,7 +31,7 @@ export default function SchoolTableToolbar({ schoolFilters }) {
     selectedCountry,
     selectedState,
     handleSearchSchool,
-    handleSetPage
+    handleSetPage,
   } = schoolFilters;
 
   const [searchLabModel, setSearchLabModel] = useState('');
@@ -58,7 +58,7 @@ export default function SchoolTableToolbar({ schoolFilters }) {
 
   const handleAutocompleteChangeCountry = (_, newValue) => {
     setSelectedCountry(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleEntersCountry = (event) => {
@@ -85,7 +85,7 @@ export default function SchoolTableToolbar({ schoolFilters }) {
 
   const handleAutocompleteChangeState = (_, newValue) => {
     setSelectedState(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeState = (event) => {
@@ -112,7 +112,7 @@ export default function SchoolTableToolbar({ schoolFilters }) {
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrict(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeDistrict = (event) => {
@@ -138,7 +138,7 @@ export default function SchoolTableToolbar({ schoolFilters }) {
 
   const handleAutocompleteChangeLabModel = (_, newValue) => {
     setSelectedLabModel(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeLabModel = (event) => {

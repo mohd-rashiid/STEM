@@ -46,7 +46,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
     parnterCountry,
     partnerState,
     partnerDistrict,
-    handleSetPage
+    handleSetPage,
   } = partnerFilters;
   const dispatch = useDispatch();
 
@@ -78,7 +78,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleAutocompleteChangeCountry = (_, newValue) => {
     setPartnerCountry(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleEntersCountry = (event) => {
@@ -107,7 +107,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleAutocompleteChangeState = (newValue) => {
     setPartnerState(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeState = (event) => {
@@ -136,7 +136,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleAutocompleteChangeDistrict = (newValue) => {
     setPartnerDistrict(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeDistrict = (event) => {
@@ -165,7 +165,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleAutocompleteChangeTaluk = (newValue) => {
     setPartnerTaluk(newValue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangeTaluk = (event) => {
@@ -193,7 +193,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleAutocompleteChangePartnerType = (newvalue) => {
     setPartnerType(newvalue);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleTextFieldChangePartnerType = (event) => {
@@ -225,12 +225,12 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
 
   const handleTypeChange = (event) => {
     setType(event.target.value);
-    handleSetPage()
+    handleSetPage();
   };
 
   const handleFilterName = (event) => {
     setPartnerSearchText(event.target.value);
-    handleSetPage()
+    handleSetPage();
   };
 
   return (

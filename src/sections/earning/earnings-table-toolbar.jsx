@@ -11,7 +11,7 @@ export default function EarningsTableToolbar({ earningFilters }) {
   const { earningList, sortDate, setSortDate, handleSetPage } = earningFilters;
 
   const handleDateFrom = (value) => {
-    handleSetPage()
+    handleSetPage();
     setSortDate({
       ...sortDate,
       from: value,
@@ -19,7 +19,7 @@ export default function EarningsTableToolbar({ earningFilters }) {
   };
 
   const handleDateTo = (value) => {
-    handleSetPage()
+    handleSetPage();
     setSortDate({
       ...sortDate,
       to: value,

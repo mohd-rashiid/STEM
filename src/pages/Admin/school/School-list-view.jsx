@@ -205,12 +205,12 @@ export default function EarningListView() {
   }));
 
   const handleSetPage = () => {
-    table.setPage(0)
-  }
+    table.setPage(0);
+  };
 
   const handleSearchSchool = (value) => {
     setSearchText(value);
-    handleSetPage()
+    handleSetPage();
   };
 
   const schoolFilters = {
@@ -221,7 +221,7 @@ export default function EarningListView() {
     selectedCountry,
     selectedState,
     handleSearchSchool,
-    handleSetPage
+    handleSetPage,
   };
 
   const partnerFilters = {
@@ -236,7 +236,7 @@ export default function EarningListView() {
     parnterCountry,
     partnerState,
     partnerDistrict,
-    handleSetPage
+    handleSetPage,
   };
 
   return (

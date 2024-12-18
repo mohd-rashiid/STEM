@@ -220,8 +220,8 @@ export default function EarningListView({ minimal, partnerId }) {
   }));
 
   const handleSetPage = () => {
-    table.setPage(0)
-  }
+    table.setPage(0);
+  };
 
   const partnerFilters = {
     setPartnerSearchText,
@@ -235,14 +235,14 @@ export default function EarningListView({ minimal, partnerId }) {
     parnterCountry,
     partnerState,
     partnerDistrict,
-    handleSetPage
+    handleSetPage,
   };
 
   const earningFilters = {
     earningList,
     sortDate,
     setSortDate,
-    handleSetPage
+    handleSetPage,
   };
 
   return (

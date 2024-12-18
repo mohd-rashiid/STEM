@@ -18,7 +18,7 @@ export default function SalesTableToolbar({ saleFilters }) {
   const { saleList, sort, handleChangeTab, sortDate, setSortDate, handleSetPage } = saleFilters;
 
   const handleDateFrom = (value) => {
-    handleSetPage()
+    handleSetPage();
     setSortDate({
       ...sortDate,
       from: value,
@@ -26,7 +26,7 @@ export default function SalesTableToolbar({ saleFilters }) {
   };
 
   const handleDateTo = (value) => {
-    handleSetPage()
+    handleSetPage();
     setSortDate({
       ...sortDate,
       to: value,
