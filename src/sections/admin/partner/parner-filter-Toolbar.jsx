@@ -57,8 +57,6 @@ export default function PartnerFilterToolbar({
     partnerTypes: state.partnerType.partnerType,
   }));
 
-  console.log('district list', districtList);
-
   const {
     partnerSerach,
     type,
@@ -281,24 +279,17 @@ export default function PartnerFilterToolbar({
   //   };
 
   const handleTypeChange = (event) => {
-    console.log('new value partner', event.target);
-
     setType(event.target.value);
     // setSaleTypeLabel(event?.target.value);
   };
 
   const handleAutocompleteChangePartnerType = (newvalue) => {
-    console.log('value of partner type', newvalue);
     setPartnerType(newvalue?.value);
   };
 
-  const handlePartnerTypeTextChange = (event) => {
-    console.log('search text partner type', event);
-  };
+  const handlePartnerTypeTextChange = (event) => {};
 
   const handleFilterName = (event) => {
-    console.log('partner search text', event.target.value);
-
     setPartnerSearchText(event.target.value);
   };
 
@@ -327,7 +318,7 @@ export default function PartnerFilterToolbar({
               size="small"
               // value={filters.name}
               onChange={handleFilterName}
-              placeholder="Search a School"
+              placeholder="Search Partner"
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(33.333% - 16px)' },
                 backgroundColor: 'white',

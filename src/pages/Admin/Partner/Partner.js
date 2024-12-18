@@ -201,6 +201,10 @@ export default function PartnerPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
+  const setTablePage = () => {
+    setPage(0);
+  };
+
   // const handleFilterByName = (event) => {
   //   setPage(0);
   //   const text = event.target.value;
@@ -436,6 +440,7 @@ export default function PartnerPage() {
             selectedTaluk={selectedTaluk}
             setSelectedTaluk={setSelectedTaluk}
             sortType={sortType}
+            setPage={setTablePage}
             //  handleFilterByName={handleFilterByName}
             //  onCategory={setCategory}
             //  dateValue={dateRange}
