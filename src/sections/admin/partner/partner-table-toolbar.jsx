@@ -34,6 +34,7 @@ export default function PartnerTableToolbar({
   selectedTaluk,
   setSelectedTaluk,
   sortType,
+  setPage,
 }) {
   const dispatch = useDispatch();
   const {
@@ -60,6 +61,7 @@ export default function PartnerTableToolbar({
 
   const handleSearch = (value) => {
     onSearch(value);
+    setPage()
   };
 
   useEffect(() => {
@@ -82,6 +84,7 @@ export default function PartnerTableToolbar({
 
   const handleCountryAutocompleteChange = (e, newValue) => {
     setSelectedCountry(newValue || '');
+    setPage()
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);
@@ -108,6 +111,7 @@ export default function PartnerTableToolbar({
 
   const handleStateAutocompleteChange = (e, newValue) => {
     setSelectedState(newValue || '');
+    setPage()
   };
   const handleStateTextFieldChange = (event) => {
     setstateSearchText(event.target.value);
@@ -134,6 +138,7 @@ export default function PartnerTableToolbar({
 
   const handleDistrictAutocompleteChange = (e, newValue) => {
     setSelectedDistrict(newValue || '');
+    setPage()
   };
   const handleDistrictTextFieldChange = (event) => {
     setDistrictSearchText(event.target.value);
@@ -160,6 +165,7 @@ export default function PartnerTableToolbar({
 
   const handleTalukAutocompleteChange = (e, newValue) => {
     setSelectedTaluk(newValue || '');
+    setPage()
   };
   const handleTalukTextFieldChange = (event) => {
     setTalukSearchText(event.target.value);
@@ -185,6 +191,7 @@ export default function PartnerTableToolbar({
 
   const handlePartnerTypeAutocompleteChange = (e, newValue) => {
     setSelectedPartnerType(newValue || '');
+    setPage()
   };
   const handlePartnerTypeTextFieldChange = (event) => {
     setpartnerTypeSearchText(event.target.value);
@@ -382,4 +389,5 @@ PartnerTableToolbar.propTypes = {
   selectedTaluk: PropTypes.any,
   setSelectedTaluk: PropTypes.any,
   sortType: PropTypes.any,
+  setPage: PropTypes.any,
 };
