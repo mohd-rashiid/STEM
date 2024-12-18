@@ -10,7 +10,7 @@ import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Alert, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
+import { Stack, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 
 import { createCountry, updateCountryDetails } from 'src/server/api/country';
 
@@ -28,9 +28,8 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
 
   const dispatch = useDispatch();
-  const { loading, error } = useSelector((state) => ({
+  const { loading } = useSelector((state) => ({
     loading: state.country.loading,
-    error: state.country.error,
   }));
 
   const isUpdateMode = Boolean(isUpdate?._id);
@@ -46,7 +45,7 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
       currency_symbol: isUpdate?.currency_symbol || '',
       flag_image: '', // This will be handled separately for update
     }),
-    [isUpdate]
+    [isUpdate?.country_code, isUpdate?.currency, isUpdate?.currency_symbol, isUpdate?.name]
   );
 
   useEffect(() => {
@@ -72,9 +71,14 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
 
   const { reset, handleSubmit } = methods;
 
-  const onSubmit = handleSubmit(async (formData) => {
-    console.log('formData', formData);
+  const handleClose = () => {
+    setOpen(false);
+    reset(defaultValues);
+    setFlagImagePreview([]); // Clear image preview on close
+    setExistingImage(''); // Clear the existing image
+  };
 
+  const onSubmit = handleSubmit(async (formData) => {
     const commonPayload = {
       ...formData,
       flag_image: flagImagePreview[0] || existingImage, // If updating, use existing image if no new image uploaded
@@ -100,13 +104,6 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
     }
   });
 
-  const handleClose = () => {
-    setOpen(false);
-    reset(defaultValues);
-    setFlagImagePreview([]); // Clear image preview on close
-    setExistingImage(''); // Clear the existing image
-  };
-
   const handleDeleteImage = () => {
     setFlagImagePreview([]); // Clear image preview
     setExistingImage(''); // Clear the existing image
@@ -122,49 +119,16 @@ export default function CreateCountryDialog({ open, setOpen, isUpdate }) {
       <DialogTitle id="responsive-dialog-title">
         {isUpdateMode ? 'Update Country' : 'Create Country'}
       </DialogTitle>
-      <DialogContent sx={{ minWidth: '450px', mt: 5 }}>
+      <DialogContent sx={{ minWidth: '450px' }}>
         <FormProvider methods={methods} onSubmit={onSubmit}>
-          <Stack direction="column" spacing={2}>
-            {error?.message && (
-              <Alert severity="error" sx={{ mb: 2 }}>
-                {error.message}
-              </Alert>
-            )}
+          <Stack spacing={3}>
             <Stack spacing={2} direction="row" mt={2}>
-              <RHFTextField
-                required
-                name="name"
-                label="Name"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
-              <RHFTextField
-                required
-                name="country_code"
-                label="Country Code"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
+              <RHFTextField required name="name" label="Name" fullWidth />
             </Stack>
             <Stack spacing={2} direction="row">
-              <RHFTextField
-                required
-                name="currency"
-                label="Currency"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
-              <RHFTextField
-                required
-                name="currency_symbol"
-                label="Currency Symbol"
-                size="small"
-                InputLabelProps={{ shrink: true }}
-                fullWidth
-              />
+              <RHFTextField required name="country_code" label="Country Code" fullWidth />
+              <RHFTextField required name="currency" label="Currency" fullWidth />
+              <RHFTextField required name="currency_symbol" label="Currency Symbol" fullWidth />
             </Stack>
             <FileUploadCustom
               uploadUrl="stemxpert"

@@ -202,13 +202,14 @@ export default function TalukPage() {
             setSelectedcountry={setSelectedcountry}
             setType={setType}
             type={Type}
+            setPage={setPage}
             heading={{ title: 'Country list', subTitle: `Total ${talukList?.total} Country` }}
           />
         </Stack>
 
         <TableContainer sx={{ minWidth: 800 }}>
           <Table>
-            {loading && (
+            {loading ? (
               <TableBody>
                 <TableRow>
                   <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -218,27 +219,27 @@ export default function TalukPage() {
                   </TableCell>
                 </TableRow>
               </TableBody>
-            )}
-
-            {talukList?.taluks?.length === 0 ? (
-              <TableBody>
-                <TableRow>
-                  <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                    <Paper sx={{ textAlign: 'center' }}>
-                      <Typography variant="h6" paragraph>
-                        No Taluk yet!
-                      </Typography>
-                      <Typography variant="body2">
-                        No results found &nbsp;
-                        <br /> Try checking for typos or using complete words.
-                      </Typography>
-                    </Paper>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
             ) : (
               <>
-                {/* <ListHead
+                {talukList?.taluks?.length === 0 ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper sx={{ textAlign: 'center' }}>
+                          <Typography variant="h6" paragraph>
+                            No Taluks yet!
+                          </Typography>
+                          <Typography variant="body2">
+                            No results found &nbsp;
+                            <br /> Try checking for typos or using complete words.
+                          </Typography>
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <>
+                    {/* <ListHead
                   order={sortDirection}
                   orderBy={sortBy}
                   headLabel={TABLE_HEAD}
@@ -247,33 +248,35 @@ export default function TalukPage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-                <TableHeadCustom
-                  order={sortDirection}
-                  orderBy={sortBy}
-                  headLabel={TABLE_HEAD}
-                  rowCount={total}
-                  onRequestSort={handleRequestSort}
-                  numSelected={selectedCountryIds.length}
-                  onSelectAllClick={handleSelectAllClick}
-                />
-                <TableBody>
-                  {talukList?.taluks?.map((row) => (
-                    <TalukTableRow
-                      key={row._id}
-                      row={row}
-                      selected={selectedCountryIds.includes(row._id)}
-                      onSelectRow={() =>
-                        setSelectedCountryIds((prev) =>
-                          prev.includes(row._id)
-                            ? prev.filter((id) => id !== row._id)
-                            : [...prev, row._id]
-                        )
-                      }
-                      //   onEditClick={() => handleEditClick(row)}
-                      onDelete={handleDelete}
+                    <TableHeadCustom
+                      order={sortDirection}
+                      orderBy={sortBy}
+                      headLabel={TABLE_HEAD}
+                      rowCount={total}
+                      onRequestSort={handleRequestSort}
+                      numSelected={selectedCountryIds.length}
+                      onSelectAllClick={handleSelectAllClick}
                     />
-                  ))}
-                </TableBody>
+                    <TableBody>
+                      {talukList?.taluks?.map((row) => (
+                        <TalukTableRow
+                          key={row._id}
+                          row={row}
+                          selected={selectedCountryIds.includes(row._id)}
+                          onSelectRow={() =>
+                            setSelectedCountryIds((prev) =>
+                              prev.includes(row._id)
+                                ? prev.filter((id) => id !== row._id)
+                                : [...prev, row._id]
+                            )
+                          }
+                          //   onEditClick={() => handleEditClick(row)}
+                          onDelete={handleDelete}
+                        />
+                      ))}
+                    </TableBody>
+                  </>
+                )}
               </>
             )}
           </Table>

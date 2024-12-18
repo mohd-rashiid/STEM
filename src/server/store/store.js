@@ -36,6 +36,7 @@ import otherProductReducer from './otherProduct';
 import registrationsReducer from './registrations';
 import schoolDivisionReducer from './schoolDivision';
 import supportMaterialReducer from './supportMaterial';
+import bulkCertificateReducer from './bulkCertificate';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
 import certificateTemplateReducer from './certificateTemplate';
@@ -81,5 +82,6 @@ export default configureStore({
     otherProducts: otherProductReducer,
     registrations: registrationsReducer,
     customField: customFieldReducer,
+    bulkCertificate: bulkCertificateReducer,
   },
 });

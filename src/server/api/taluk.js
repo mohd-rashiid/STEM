@@ -13,7 +13,7 @@ export const createTaluk = createAsyncThunk(
       if (response) {
         handleClose();
         dispatch(activeSnack({ type: 'success', message: 'Taluk created successfully' }));
-        dispatch(getAllTaluk({ dispatch }));
+        dispatch(getAllTaluk({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_taluk`) }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -29,7 +29,7 @@ export const getAllTaluk = createAsyncThunk(
   async ({ page, search, country, state, districtId, dispatch, limit }) => {
     try {
       const response = await get(
-        `taluk/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${districtId || ''}`
+        `taluk/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&country=${country || ''}&state=${state || ''}&district=${district || ''}`
       );
       if (response) {
         return response;
@@ -70,7 +70,7 @@ export const updateTalukDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
-        dispatch(getAllTaluk({ dispatch }));
+        dispatch(getAllTaluk({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_taluk`) }));
         dispatch(activeSnack({ type: 'success', message: 'taluk updated Successfully' }));
         return response;
       }
@@ -86,7 +86,7 @@ export const deleteTaluk = createAsyncThunk('taluk/delete', async ({ talukId, di
   try {
     const response = await del(`/taluk/admin/${talukId}/`);
     if (response) {
-      dispatch(getAllTaluk({ dispatch }));
+      dispatch(getAllTaluk({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_taluk`) }));
       dispatch(activeSnack({ type: 'success', message: 'taluk deleted Successfully' }));
       return response?._id;
     }
