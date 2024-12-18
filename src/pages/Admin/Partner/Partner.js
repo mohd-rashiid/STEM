@@ -201,10 +201,9 @@ export default function PartnerPage() {
     setLimit(parseInt(event.target.value, 10));
   };
 
-  const setTablePage =()=>{
+  const setTablePage = () => {
     setPage(0);
-  }
-
+  };
 
   // const handleFilterByName = (event) => {
   //   setPage(0);

@@ -57,7 +57,6 @@ export default function PartnerFilterToolbar({
     partnerTypes: state.partnerType.partnerType,
   }));
 
-
   const {
     partnerSerach,
     type,
@@ -280,7 +279,6 @@ export default function PartnerFilterToolbar({
   //   };
 
   const handleTypeChange = (event) => {
-
     setType(event.target.value);
     // setSaleTypeLabel(event?.target.value);
   };
@@ -289,11 +287,9 @@ export default function PartnerFilterToolbar({
     setPartnerType(newvalue?.value);
   };
 
-  const handlePartnerTypeTextChange = (event) => {
-  };
+  const handlePartnerTypeTextChange = (event) => {};
 
   const handleFilterName = (event) => {
-
     setPartnerSearchText(event.target.value);
   };
 
