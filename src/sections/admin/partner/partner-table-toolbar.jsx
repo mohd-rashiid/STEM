@@ -208,7 +208,7 @@ export default function PartnerTableToolbar({
             id="partnerType-select-demo"
             options={optionPartnerType}
             autoHighlight
-            className="small-select"
+            // className="small-select"
             getOptionLabel={(option) => option.label}
             onChange={handlePartnerTypeAutocompleteChange}
             renderOption={(props, option) => (
@@ -235,12 +235,11 @@ export default function PartnerTableToolbar({
       )}
 
       {/* <Grid item xs={12} container spacing={2}> */}
-      <Stack direction="row" spacing={2} px={2} alignItems="center" width="100%">
+      <Stack direction="row" spacing={2} px={2} alignItems="center" width="100%" flexWrap="wrap">
         <TextField
           sx={{
-            width: '25%',
+            width: { xs: '100%', sm: '100%', md: '25%' }, 
           }}
-          className="small-select"
           placeholder="Search"
           value={searchValue}
           onChange={(e) => handleSearch(e.target.value)}
@@ -259,7 +258,6 @@ export default function PartnerTableToolbar({
           id="country-select-demo"
           options={optionCountry}
           autoHighlight
-          className="small-select"
           getOptionLabel={(option) => option.label}
           onChange={handleCountryAutocompleteChange}
           renderOption={(props, option) => (
@@ -268,7 +266,7 @@ export default function PartnerTableToolbar({
             </Box>
           )}
           sx={{
-            width: '20%',
+            width: { xs: '100%', sm: '100%', md: '18%' }, 
           }}
           renderInput={(params) => (
             <TextField
@@ -282,94 +280,84 @@ export default function PartnerTableToolbar({
             />
           )}
         />
-        {selectedCountry && (
-          <Autocomplete
-            id="partnerType-select-demo"
-            options={optionState}
-            autoHighlight
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleStateAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            sx={{
-              width: '20%',
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="State"
-                onChange={handleStateTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        )}
-        {selectedState && (
-          <Autocomplete
-            id="district-select-demo"
-            options={optionDistrict}
-            autoHighlight
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleDistrictAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            sx={{
-              width: '20%',
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="District"
-                onChange={handleDistrictTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        )}
-
-        {selectedDistrict && (
-          <Autocomplete
-            id="taluk-select-demo"
-            options={optionTaluk}
-            autoHighlight
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleTalukAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            sx={{
-              width: '20%',
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Taluk"
-                onChange={handleTalukTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        )}
+        <Autocomplete
+          id="state-select-demo"
+          options={optionState}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleStateAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          sx={{
+            width: { xs: '100%', sm: '100%', md: '18%' }, 
+          }}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="State"
+              onChange={handleStateTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+        <Autocomplete
+          id="district-select-demo"
+          options={optionDistrict}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleDistrictAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          sx={{
+            width: { xs: '100%', sm: '100%', md: '16%' }, 
+          }}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="District"
+              onChange={handleDistrictTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+        <Autocomplete
+          id="taluk-select-demo"
+          options={optionTaluk}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          onChange={handleTalukAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          sx={{
+            width: { xs: '100%', sm: '100%', md: '16%' }, 
+          }}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Taluk"
+              onChange={handleTalukTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
       </Stack>
     </Grid>
   );
