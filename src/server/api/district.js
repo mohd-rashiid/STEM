@@ -11,7 +11,9 @@ export const createDistrict = createAsyncThunk(
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        dispatch(getAllDistrict({ dispatch }));
+        dispatch(
+          getAllDistrict({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_district`) })
+        );
         dispatch(activeSnack({ type: 'success', message: 'district created successfully' }));
         return response;
       }
@@ -70,7 +72,9 @@ export const updateDistrictDetails = createAsyncThunk(
         if (handleClose) {
           handleClose();
         }
-        dispatch(getAllDistrict({ dispatch }));
+        dispatch(
+          getAllDistrict({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_district`) })
+        );
         dispatch(activeSnack({ type: 'success', message: 'District updated Successfully' }));
         return response;
       }
@@ -88,7 +92,9 @@ export const deleteDistrict = createAsyncThunk(
     try {
       const response = await del(`/district/admin/${districtId}/`);
       if (response) {
-        dispatch(getAllDistrict({ dispatch }));
+        dispatch(
+          getAllDistrict({ dispatch, limit: sessionStorage.getItem(`rowsPerPage_district`) })
+        );
         dispatch(activeSnack({ type: 'success', message: 'district deleted Successfully' }));
         return response?._id;
       }

@@ -5,13 +5,12 @@ import { activeSnack } from '../store/common';
 
 export const createCountry = createAsyncThunk(
   'country/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/country/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        handleClear();
         dispatch(activeSnack({ type: 'success', message: 'Country created successfully' }));
         return response;
       }
@@ -61,7 +60,7 @@ export const getCountryDetails = createAsyncThunk(
 
 export const updateCountryDetails = createAsyncThunk(
   'country/update',
-  async ({ state, countryId, dispatch, handleClose, handleClear }) => {
+  async ({ state, countryId, dispatch, handleClose }) => {
     try {
       const URL = `/country/admin/${countryId}`;
 
@@ -83,11 +82,13 @@ export const updateCountryDetails = createAsyncThunk(
 
 export const deleteCountry = createAsyncThunk(
   'country/delete',
-  async ({ countryId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ countryId, dispatch, handleClose }) => {
     try {
       const response = await del(`/country/admin/${countryId}/`);
       if (response) {
-        handleCloseDeleteDialog();
+        if (handleClose) {
+          handleClose();
+        }
         dispatch(activeSnack({ type: 'success', message: 'country deleted Successfully' }));
         return response?._id;
       }

@@ -48,9 +48,6 @@ import {
 import PartnerCommissionTableRow from 'src/sections/partnerCommission/partnerCommissiom-table-row';
 import CreatePartnerCommissionDialog from 'src/sections/partnerCommission/PartnerCommissionCreate';
 import PartnerCommissionTableToolbar from 'src/sections/partnerCommission/partnerCommission-table-toolbar';
-import PartnerCommissionFiltersResult from 'src/sections/partnerCommission/partnerCommission-filters-result';
-
-// ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
@@ -97,7 +94,7 @@ export default function PartneredCommission() {
   const [sort, setSort] = useState('school');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerCommissionList?.response?.total;
+  const totalPage = partnerCommissionList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -136,7 +133,7 @@ export default function PartneredCommission() {
   ]);
 
   useEffect(() => {
-    setTableData(partnerCommissionList?.response?.partnerCommissions);
+    setTableData(partnerCommissionList?.partnerCommissions);
   }, [partnerCommissionList]);
 
   const dataInPage = [];
@@ -156,13 +153,13 @@ export default function PartneredCommission() {
       value: 'school',
       label: 'School',
       color: 'info',
-      count: partnerCommissionList?.response?.count?.totalSchoolCount,
+      count: partnerCommissionList?.count?.totalSchoolCount,
     },
     {
       value: 'course',
       label: 'Course',
       color: 'success',
-      count: partnerCommissionList?.response?.count?.totalCourseCount,
+      count: partnerCommissionList?.count?.totalCourseCount,
     },
     // {
     //   value: 'product',
@@ -175,7 +172,7 @@ export default function PartneredCommission() {
       value: 'product',
       label: 'Product',
       color: 'error',
-      count: partnerCommissionList?.response?.count?.totalProductCount,
+      count: partnerCommissionList?.count?.totalProductCount,
     },
   ];
 
@@ -210,38 +207,33 @@ export default function PartneredCommission() {
     }
     setOpenCreatePartnerCommissionDialog(true);
   };
-  const handleFilters = (Type) => {
-    switch (Type) {
-      case 'Status':
-        break;
+  // const handleFilters = (Type) => {
+  //   switch (Type) {
+  //     case 'Status':
+  //       break;
 
-      case 'Partner Type':
-        setSelectedPartnerType();
-        break;
-      case 'Country':
-        setSelectedCountry();
-        break;
+  //     case 'Partner Type':
+  //       setSelectedPartnerType();
+  //       break;
+  //     case 'Country':
+  //       setSelectedCountry();
+  //       break;
 
-      case 'Reset':
-        setSelectedPartnerType();
-        setSelectedCountry();
+  //     case 'Reset':
+  //       setSelectedPartnerType();
+  //       setSelectedCountry();
 
-        break;
+  //       break;
 
-      default:
-        break;
-    }
-  };
+  //     default:
+  //       break;
+  //   }
+  // };
   useEffect(() => {
     const credentials = {
       module_type: 'partner_commission',
-      sort: '',
-      date: '',
       search: searchText,
-      partner: '',
       partner_type: selectedPartnerType?.value,
-      lab_model: '',
-      status: '',
       type: sort,
       country: selectedCountry?.value,
       dispatch,
@@ -281,6 +273,15 @@ export default function PartneredCommission() {
       dispatch,
     };
     dispatch(getAllPartnerCommission(credentials));
+    const downloadCredentials = {
+      module_type: 'partner_commission',
+      search: searchText,
+      partner_type: selectedPartnerType?.value,
+      type: sort,
+      country: selectedCountry?.value,
+      dispatch,
+    };
+    dispatch(getExcelDetails(downloadCredentials));
   };
 
   return (
@@ -404,7 +405,7 @@ export default function PartneredCommission() {
               setSelectedCountry={setSelectedCountry}
             />
           </Stack>
-          {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (
+          {/* {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (
             <PartnerCommissionFiltersResult
               filters={[
                 {
@@ -421,7 +422,7 @@ export default function PartneredCommission() {
               results={tableData?.length}
               sx={{ p: 2.5, pt: 0 }}
             />
-          )}
+          )} */}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -479,7 +480,7 @@ export default function PartneredCommission() {
                   // }
                 />
 
-                {loading && (
+                {loading ? (
                   <TableBody>
                     <TableRow>
                       <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -493,29 +494,29 @@ export default function PartneredCommission() {
                       </TableCell>
                     </TableRow>
                   </TableBody>
+                ) : (
+                  <TableBody>
+                    {(tableData || []).map((row, index) => (
+                      <PartnerCommissionTableRow
+                        // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
+                        // setOpenCountryId={setOpenCountryId}
+                        index={index}
+                        page={table.page + 1}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        handleEditClick={handleEditClick}
+                        key={row.id}
+                        row={row}
+                        selected={table?.selected?.includes(row.id)}
+                        onSelectRow={() => table.onSelectRow(row.id)}
+                        onViewRow={() => handleViewRow(row.id)}
+                        onEditRow={() => handleEditRow(row.id)}
+                        onDeleteRow={() => handleDeleteRow(row.id)}
+                        loading={loading}
+                        colSpan={TABLE_HEAD?.length}
+                      />
+                    ))}
+                  </TableBody>
                 )}
-
-                <TableBody>
-                  {(tableData || []).map((row, index) => (
-                    <PartnerCommissionTableRow
-                      // setOpenCreatePartnerCommissionDialog={setOpenCreatePartnerCommissionDialog}
-                      // setOpenCountryId={setOpenCountryId}
-                      index={index}
-                      page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
-                      key={row.id}
-                      row={row}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
                 {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}

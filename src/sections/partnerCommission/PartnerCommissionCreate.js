@@ -29,6 +29,7 @@ import { activeSnack } from 'src/server/store/common';
 // components
 import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import {
   createPartnerCommission,
   getAllPartnerCommission,
@@ -52,7 +53,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   // console.log('handleClose', handleClose);
   // const { enqueueSnackbar } = useSnackbar();
-  const { loading, countryList, partnerTypesList, partnerCommissionList } = useSelector(
+  const { loading, countryList, partnerTypesList, partnerCommissionList, ExcelData } = useSelector(
     (state) => ({
       loading: state.partnerCommission.loading,
       countryList: state.country.country,
@@ -60,11 +61,10 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       stateList: state.address.state,
       partnerTypesList: state.partnerType.partnerType,
       partnerCommissionList: state.partnerCommission.partnerCommission,
+      ExcelData: state.excel.ExcelData,
     })
   );
-  console.log(partnerCommissionList);
-
-  const partnerCommisions = partnerCommissionList?.response?.partnerCommissions;
+  const partnerCommisions = partnerCommissionList?.partnerCommissions;
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [searchValue, setSearchValue] = useState('');
@@ -97,6 +97,12 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     priority: Yup.number(),
   });
 
+  // const defaultCommission = ExcelData?.partnerCommissions?.filter(
+  //   (item) => item?.partner_type?._id === selectedPartnerType
+  // );
+
+  // console.log('defaultCommission', defaultCommission);
+
   const schoolDirectCommision = partnerCommisions?.find((item) => item?.type === 'school');
   const courseDirectCommision = partnerCommisions?.find((item) => item?.type === 'course');
   const productDirectCommision = partnerCommisions?.find((item) => item?.type === 'product');
@@ -104,12 +110,18 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
-        direct_commission_school: schoolDirectCommision?.direct_commission || 0,
-        hierarchy_commission_school: schoolDirectCommision?.hierarchy_commission || 0,
-        direct_commission_course: courseDirectCommision?.direct_commission || 0,
-        hierarchy_commission_course: courseDirectCommision?.hierarchy_commission || 0,
-        direct_commission_product: productDirectCommision?.direct_commission || 0,
-        hierarchy_commission_product: productDirectCommision?.hierarchy_commission || 0,
+        // direct_commission_school: schoolDirectCommision?.direct_commission || 0,
+        // hierarchy_commission_school: schoolDirectCommision?.hierarchy_commission || 0,
+        // direct_commission_course: courseDirectCommision?.direct_commission || 0,
+        // hierarchy_commission_course: courseDirectCommision?.hierarchy_commission || 0,
+        // direct_commission_product: productDirectCommision?.direct_commission || 0,
+        // hierarchy_commission_product: productDirectCommision?.hierarchy_commission || 0,
+        direct_commission_school: 0,
+        hierarchy_commission_school: 0,
+        direct_commission_course: 0,
+        hierarchy_commission_course: 0,
+        direct_commission_product: 0,
+        hierarchy_commission_product: 0,
         partner_type: defaultPartnertype || {},
         country: defaultCountry || {},
         priority: isUpdate?.priority || 0,
@@ -127,28 +139,21 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       type: '',
       priority: 0,
     };
-  }, [
-    defaultCountry,
-    defaultPartnertype,
-    courseDirectCommision?.direct_commission,
-    courseDirectCommision?.hierarchy_commission,
-    productDirectCommision?.direct_commission,
-    productDirectCommision?.hierarchy_commission,
-    schoolDirectCommision?.direct_commission,
-    schoolDirectCommision?.hierarchy_commission,
-    isUpdate?._id,
-    isUpdate?.priority,
-  ]);
+  }, [defaultCountry, defaultPartnertype, isUpdate?._id, isUpdate?.priority]);
 
   useEffect(() => {
-    if (isUpdate) {
-      setSelectedCountry(isUpdate?.country?._id);
-      setSelectedPartnerType(isUpdate?.district?._id);
-    } else {
-      setSelectedCountry('');
-      setSelectedPartnerType('');
+    if (isUpdate?._id) {
+      setSelectedPartnerType(isUpdate?.partner_type?._id || '');
     }
   }, [isUpdate]);
+
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_commission',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -172,7 +177,22 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     reset,
     handleSubmit,
     formState: { isSubmitting },
+    setValue,
   } = methods;
+
+  useEffect(() => {
+    const defaultCommission = ExcelData?.partnerCommissions?.filter(
+      (item) => item?.partner_type?._id === selectedPartnerType
+    );
+    if (defaultCommission?.length > 0) {
+      setValue('direct_commission_school', defaultCommission[0]?.direct_commission || 0);
+      setValue('hierarchy_commission_school', defaultCommission[0]?.hierarchy_commission || 0);
+      setValue('direct_commission_course', defaultCommission[1]?.direct_commission || 0);
+      setValue('hierarchy_commission_course', defaultCommission[1]?.hierarchy_commission || 0);
+      setValue('direct_commission_product', defaultCommission[2]?.direct_commission || 0);
+      setValue('hierarchy_commission_product', defaultCommission[2]?.hierarchy_commission || 0);
+    }
+  }, [ExcelData?.partnerCommissions, selectedPartnerType, setValue]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -188,7 +208,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     const dataArray = [];
     if (data?.direct_commission_school || data?.hierarchy_commission_school) {
       dataArray.push({
-        _id: schoolDirectCommision?._id,
+        _id: schoolDirectCommision?._id || '',
         country: selectedCountry || isUpdate?.country?._id,
         partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
         direct_commission: parseInt(data?.direct_commission_school),
@@ -199,7 +219,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     }
     if (data?.direct_commission_course || data?.hierarchy_commission_course) {
       dataArray.push({
-        _id: courseDirectCommision?._id,
+        _id: courseDirectCommision?._id || '',
         country: selectedCountry || isUpdate?.country?._id,
         partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
         direct_commission: parseInt(data?.direct_commission_course),
@@ -210,7 +230,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     }
     if (data?.direct_commission_product || data?.hierarchy_commission_product) {
       dataArray.push({
-        _id: productDirectCommision?._id,
+        _id: productDirectCommision?._id || '',
         country: selectedCountry || isUpdate?.country?._id,
         partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
         direct_commission: parseInt(data?.direct_commission_product),
@@ -238,8 +258,9 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       handleClear,
     };
 
+    console.log('dataArray', dataArray);
+
     if (isUpdate?._id) {
-      // console.log('UpdateCredentials', UpdateCredentials);
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
     } else if (dataArray?.length > 0) {
       dispatch(createPartnerCommission(CreateCredentials));
@@ -307,75 +328,65 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
       {role === 'super_admin' && (
         <Stack>
-          {isUpdate?._id ? (
-            <TextField name="country" label="Country" value={isUpdate?.country?.name} />
-          ) : (
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '100%' }}
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              defaultValue={defaultCountry}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              onChange={handleAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  required
-                  onChange={handleTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          )}
-        </Stack>
-      )}
-      <Stack>
-        {isUpdate?._id ? (
-          <TextField
-            name="partner_type"
-            label="Partner Type"
-            value={isUpdate?.partner_type?.title}
-          />
-        ) : (
           <Autocomplete
             id="country-select-demo"
             sx={{ width: '100%' }}
-            options={optionPartnerType}
+            options={optionCountry}
             autoHighlight
             getOptionLabel={(option) => option.label}
-            defaultValue={defaultPartnertype}
+            defaultValue={defaultCountry}
             isOptionEqualToValue={(option, value) => option.value === value.value}
-            onChange={handleAutocompleteChangePartnerType}
+            onChange={handleAutocompleteChange}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
               </Box>
             )}
+            disabled={isUpdate?._id}
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Partner Type"
+                label="Country"
                 required
-                onChange={handleTextFieldChangePartnerType}
+                onChange={handleTextFieldChange}
                 inputProps={{
                   ...params.inputProps,
-                  autoComplete: 'new-password', // disable autocomplete and autofill
+                  autoComplete: 'new-password',
                 }}
               />
             )}
           />
-        )}
+        </Stack>
+      )}
+      <Stack>
+        <Autocomplete
+          id="country-select-demo"
+          sx={{ width: '100%' }}
+          options={optionPartnerType}
+          autoHighlight
+          getOptionLabel={(option) => option.label}
+          defaultValue={defaultPartnertype}
+          isOptionEqualToValue={(option, value) => option.value === value.value}
+          onChange={handleAutocompleteChangePartnerType}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          disabled={isUpdate?._id}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Partner Type"
+              required
+              onChange={handleTextFieldChangePartnerType}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password', // disable autocomplete and autofill
+              }}
+            />
+          )}
+        />
       </Stack>
 
       <Stack direction="row" spacing={1.5}>

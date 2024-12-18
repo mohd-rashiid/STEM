@@ -124,14 +124,14 @@ export default function CountryPage() {
   //   setOpenDeleteConfirmDialog(true);
   // };
 
-  const handleDelete = (id) => {
+  const handleDelete = (id, handleClose) => {
     const credentials = {
       dispatch,
       countryId: id,
+      handleClose,
     };
     dispatch(deleteCountry(credentials));
   };
-
   // const handleEditClick = (item) => {
   //   if (item) {
   //     setOpenCountryId(item);
@@ -177,7 +177,7 @@ export default function CountryPage() {
 
       <TableContainer sx={{ minWidth: 800 }}>
         <Table>
-          {loading && (
+          {loading ? (
             <TableBody>
               <TableRow>
                 <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
@@ -187,27 +187,27 @@ export default function CountryPage() {
                 </TableCell>
               </TableRow>
             </TableBody>
-          )}
-
-          {countryList?.countries?.length === 0 ? (
-            <TableBody>
-              <TableRow>
-                <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                  <Paper sx={{ textAlign: 'center' }}>
-                    <Typography variant="h6" paragraph>
-                      No Country yet!
-                    </Typography>
-                    <Typography variant="body2">
-                      No results found &nbsp;
-                      <br /> Try checking for typos or using complete words.
-                    </Typography>
-                  </Paper>
-                </TableCell>
-              </TableRow>
-            </TableBody>
           ) : (
             <>
-              {/* <ListHead
+              {countryList?.countries?.length === 0 ? (
+                <TableBody>
+                  <TableRow>
+                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                      <Paper sx={{ textAlign: 'center' }}>
+                        <Typography variant="h6" paragraph>
+                          No Country yet!
+                        </Typography>
+                        <Typography variant="body2">
+                          No results found &nbsp;
+                          <br /> Try checking for typos or using complete words.
+                        </Typography>
+                      </Paper>
+                    </TableCell>
+                  </TableRow>
+                </TableBody>
+              ) : (
+                <>
+                  {/* <ListHead
                   order={sortDirection}
                   orderBy={sortBy}
                   headLabel={TABLE_HEAD}
@@ -216,33 +216,36 @@ export default function CountryPage() {
                   numSelected={selectedCountryIds.length}
                   onSelectAllClick={handleSelectAllClick}
                 /> */}
-              <TableHeadCustom
-                // order={sortDirection}
-                // orderBy={sortBy}
-                headLabel={TABLE_HEAD}
-                // rowCount={total}
-                // onRequestSort={handleRequestSort}
-                numSelected={selectedCountryIds.length}
-                onSelectAllClick={handleSelectAllClick}
-              />
-              <TableBody>
-                {countryList?.countries?.map((row) => (
-                  <CountryTableRow
-                    key={row._id}
-                    row={row}
-                    selected={selectedCountryIds.includes(row._id)}
-                    onSelectRow={() =>
-                      setSelectedCountryIds((prev) =>
-                        prev.includes(row._id)
-                          ? prev.filter((id) => id !== row._id)
-                          : [...prev, row._id]
-                      )
-                    }
-                    // onEditClick={() => handleEditClick(row)}
-                    onDelete={handleDelete}
+                  <TableHeadCustom
+                    // order={sortDirection}
+                    // orderBy={sortBy}
+                    headLabel={TABLE_HEAD}
+                    // rowCount={total}
+                    // onRequestSort={handleRequestSort}
+                    numSelected={selectedCountryIds.length}
+                    onSelectAllClick={handleSelectAllClick}
                   />
-                ))}
-              </TableBody>
+                  <TableBody>
+                    {countryList?.countries?.map((row) => (
+                      <CountryTableRow
+                        key={row._id}
+                        row={row}
+                        selected={selectedCountryIds.includes(row._id)}
+                        onSelectRow={() =>
+                          setSelectedCountryIds((prev) =>
+                            prev.includes(row._id)
+                              ? prev.filter((id) => id !== row._id)
+                              : [...prev, row._id]
+                          )
+                        }
+                        // onEditClick={() => handleEditClick(row)}
+                        onDelete={handleDelete}
+                        loading={loading}
+                      />
+                    ))}
+                  </TableBody>
+                </>
+              )}
             </>
           )}
         </Table>

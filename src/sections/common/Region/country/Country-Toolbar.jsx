@@ -239,7 +239,7 @@ export default function CountryToolbar({
                 size="small"
                 sx={{ mr: 1, mt: 0 }}
                 onChange={onFilterName}
-                placeholder="Search..."
+                placeholder="Search country"
                 startAdornment={
                   <InputAdornment position="start">
                     <Iconify

@@ -18,6 +18,7 @@ export default function TalukTableToolbar({
   setSelectedDistrict,
   selectedState,
   onSearch,
+  setPage,
 }) {
   console.log('selectedState', selectedState);
 
@@ -40,6 +41,7 @@ export default function TalukTableToolbar({
 
   const handleSearch = (value) => {
     onSearch(value);
+    setPage(0);
   };
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export default function TalukTableToolbar({
 
   const handleCountryAutocompleteChange = (e, newValue) => {
     setSelectedcountry(newValue || '');
+    setPage(0);
   };
   const handleCountryTextFieldChange = (event) => {
     setCountrySearchText(event.target.value);
@@ -88,6 +91,7 @@ export default function TalukTableToolbar({
 
   const handleStateAutocompleteChange = (e, newValue) => {
     setSelectedState(newValue || '');
+    setPage(0);
   };
   const handleStateTextFieldChange = (event) => {
     setstateSearchText(event.target.value);
@@ -114,6 +118,7 @@ export default function TalukTableToolbar({
 
   const handleDistrictAutocompleteChange = (e, newValue) => {
     setSelectedDistrict(newValue || '');
+    setPage(0);
   };
   const handleDistrictTextFieldChange = (event) => {
     setDistrictSearchText(event.target.value);
@@ -127,8 +132,7 @@ export default function TalukTableToolbar({
             width: '100%',
           }}
           size="small"
-          className="small-select"
-          placeholder="Search"
+          placeholder="Search taluk"
           value={searchValue}
           onChange={(e) => handleSearch(e.target.value)}
           InputProps={{
@@ -149,7 +153,6 @@ export default function TalukTableToolbar({
           options={optionCountry}
           autoHighlight
           size="small"
-          className="small-select"
           getOptionLabel={(option) => option.label}
           onChange={handleCountryAutocompleteChange}
           renderOption={(props, option) => (
@@ -170,64 +173,58 @@ export default function TalukTableToolbar({
           )}
         />
       </Grid>
-      {selectedcountry && (
-        <Grid item md={3} sm={6}>
-          <Autocomplete
-            id="partnerType-select-demo"
-            options={optionState}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleStateAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="State"
-                onChange={handleStateTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Grid>
-      )}
-      {selectedState && selectedcountry && (
-        <Grid item md={3} sm={6}>
-          <Autocomplete
-            id="partnerType-select-demo"
-            options={optionDistrict}
-            autoHighlight
-            size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleDistrictAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="District"
-                onChange={handleDistrictTextFieldChange}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
-          />
-        </Grid>
-      )}
+      <Grid item md={3} sm={6}>
+        <Autocomplete
+          id="partnerType-select-demo"
+          options={optionState}
+          autoHighlight
+          size="small"
+          getOptionLabel={(option) => option.label}
+          onChange={handleStateAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="State"
+              onChange={handleStateTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
+      <Grid item md={3} sm={6}>
+        <Autocomplete
+          id="partnerType-select-demo"
+          options={optionDistrict}
+          autoHighlight
+          size="small"
+          getOptionLabel={(option) => option.label}
+          onChange={handleDistrictAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="District"
+              onChange={handleDistrictTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+      </Grid>
     </Grid>
   );
 }
@@ -240,4 +237,5 @@ TalukTableToolbar.propTypes = {
   selectedcountry: PropTypes.any,
   setSelectedDistrict: PropTypes.any,
   selectedState: PropTypes.any,
+  setPage: PropTypes.any,
 };
