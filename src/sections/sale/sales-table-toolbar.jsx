@@ -101,7 +101,7 @@ export default function SalesTableToolbar({ saleFilters }) {
               textTransform: 'capitalize',
               backgroundColor: '#00A76F',
               position: 'absolute',
-              top: 0,
+              top: 20,
               right: 20,
             }}
           >{`Total ${sort} Sale Value: ₹ ${saleList?.totalSalesAmount || 0}`}</Label>
