@@ -82,9 +82,10 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
       <TableCell>{title || row?.other_product?.title}</TableCell>
 
-      {(role === 'super_admin' || type === 'country_head') && (tab === 'subpartner' || !tab) && (
-        <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
-      )}
+      {(role === 'super_admin' || type === 'country_head' || type === 'sub_head') &&
+        (tab === 'subpartner' || !tab) && (
+          <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
+        )}
 
       {is_payment_required ? (
         <TableCell>
