@@ -11,6 +11,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getPartnerProfile } from 'src/server/api/partner';
 import {
   getDashboardData,
+  getProductSoldCounts,
   getPartnerSalesChartData,
   getPartnerEarningChartData,
 } from 'src/server/api/dashboard';
@@ -43,6 +44,13 @@ export default function DashboardPartnerApp() {
       enqueueSnackbar,
     };
     dispatch(getDashboardData(credentials));
+  }, [dispatch, enqueueSnackbar]);
+
+  useEffect(() => {
+    const credentials = {
+      enqueueSnackbar,
+    };
+    dispatch(getProductSoldCounts(credentials));
   }, [dispatch, enqueueSnackbar]);
 
   useEffect(() => {

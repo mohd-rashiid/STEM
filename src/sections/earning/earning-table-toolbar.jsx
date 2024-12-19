@@ -5,15 +5,15 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 // import IconButton from '@mui/material/IconButton';
 
-import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+// import { useState, useEffect } from 'react';
+// import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Autocomplete } from '@mui/material';
+// // import { Box, Autocomplete } from '@mui/material';
 
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+// import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { getAllPartner } from 'src/server/api/partner';
-import { getAllPartnerType } from 'src/server/api/partnerType';
+// import { getAllPartner } from 'src/server/api/partner';
+// import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -30,75 +30,75 @@ export default function EarningsTableToolbar({
   dateFilter,
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
-  const { data: userType } = useGetEncryptLocalData('partnerType');
-  const { role } = useGetRoles();
+  // const dispatch = useDispatch();
+  // const { data: userType } = useGetEncryptLocalData('partnerType');
+  // const { role } = useGetRoles();
 
-  const { partnerType, partnersList } = useSelector((state) => ({
-    partnerType: state.partnerType.partnerType,
-    partnersList: state.partner.partner,
-  }));
+  // const { partnersList } = useSelector((state) => ({
+  //   partnerType: state.partnerType.partnerType,
+  //   partnersList: state.partner.partner,
+  // }));
   const { state, setState } = dateFilter;
 
   // partner type
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
-  const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
-  };
-  const optionPartnerType = [
-    { label: 'All', value: '' },
-    ...(partnerType?.partnerTypes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-  const handleTextFieldChange = (event) => {
-    setPartnerTypeSearchText(event.target.value);
-  };
-  useEffect(() => {
-    if (userType === 'country_head' || role === 'super_admin') {
-      const credentials = {
-        page: '',
-        search: partnerTypeSearchText,
-        dispatch,
-        limit: '',
-        sort: '',
-      };
-      dispatch(getAllPartnerType(credentials));
-    }
-  }, [dispatch, partnerTypeSearchText, role, userType]);
+  // const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+  // const handleAutocompleteChange = (e, newValue) => {
+  //   setSelectedPartnerType(newValue || '');
+  // };
+  // const optionPartnerType = [
+  //   { label: 'All', value: '' },
+  //   ...(partnerType?.partnerTypes || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // const handleTextFieldChange = (event) => {
+  //   setPartnerTypeSearchText(event.target.value);
+  // };
+  // useEffect(() => {
+  //   if (userType === 'country_head' || role === 'super_admin') {
+  //     const credentials = {
+  //       page: '',
+  //       search: partnerTypeSearchText,
+  //       dispatch,
+  //       limit: '',
+  //       sort: '',
+  //     };
+  //     dispatch(getAllPartnerType(credentials));
+  //   }
+  // }, [dispatch, partnerTypeSearchText, role, userType]);
 
   // partner
-  const [partnerSearchText, setPartnerSearchText] = useState('');
-  const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartner(newValue || '');
-  };
-  const optionPartner = [
-    { label: 'All', value: '' },
-    ...(partnersList?.partners || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const [partnerSearchText, setPartnerSearchText] = useState('');
+  // const handlePartnerAutocompleteChange = (e, newValue) => {
+  //   setSelectedPartner(newValue || '');
+  // };
+  // const optionPartner = [
+  //   { label: 'All', value: '' },
+  //   ...(partnersList?.partners || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleEntersPartner = (textEntered) => {
-    setPartnerSearchText(textEntered);
-  };
+  // const handleEntersPartner = (textEntered) => {
+  //   setPartnerSearchText(textEntered);
+  // };
 
-  useEffect(() => {
-    if (userType === 'country_head' || role === 'super_admin') {
-      const credentials = {
-        page: '',
-        search: partnerSearchText,
-        dispatch,
-        limit: '',
-        type: '',
-        partner_type: '',
-        country: '',
-      };
-      dispatch(getAllPartner(credentials));
-    }
-  }, [dispatch, partnerSearchText, role, userType]);
+  // useEffect(() => {
+  //   if (userType === 'country_head' || role === 'super_admin') {
+  //     const credentials = {
+  //       page: '',
+  //       search: partnerSearchText,
+  //       dispatch,
+  //       limit: '',
+  //       type: '',
+  //       partner_type: '',
+  //       country: '',
+  //     };
+  //     dispatch(getAllPartner(credentials));
+  //   }
+  // }, [dispatch, partnerSearchText, role, userType]);
 
   return (
     <>
@@ -115,7 +115,7 @@ export default function EarningsTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {userType === 'country_head' ||
+        {/* {userType === 'country_head' ||
           (role === 'super_admin' && (
             <Stack flexDirection="row">
               <Stack lg={3} sx={{ mr: 2 }}>
@@ -175,7 +175,7 @@ export default function EarningsTableToolbar({
                 />
               </Stack>
             </Stack>
-          ))}
+          ))} */}
 
         <Stack flexDirection="row" lg={4}>
           <TextField

@@ -47,8 +47,10 @@ import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
+import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
+import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
@@ -69,6 +71,7 @@ const StudentProfile = lazy(() => import('src/pages/LMS/studentProfile'));
 const ResourceView = lazy(() => import('src/pages/Admin/resource/Resource-view'));
 const SubscriptionView = lazy(() => import('src/pages/Admin/subscription/Subscription-view'));
 const ResourceLmsView = lazy(() => import('src/pages/LMS/Resource-lms-view'));
+const BulkCertificateList = lazy(() => import('src/pages/Admin/bulkCertificates'));
 
 const NewPasswordPage = lazy(() => import('src/pages/Common/Auth/NewPassword'));
 const ForgotPasswordPage = lazy(() => import('src/pages/Common/Auth/ForgotPassword'));
@@ -100,7 +103,7 @@ const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
 const CompactLayout = lazy(() => import('src/layouts/compact'));
 const SchoolPage = lazy(() => import('src/pages/Admin/school/School-list-view'));
 const PartnersList = lazy(() => import('src/pages/Partner/partner-list/partner-list-view'));
-const CountryPage = lazy(() => import('src/pages/Common/Country/CountryPage'));
+const RegionPage = lazy(() => import('src/pages/Common/Region/index'));
 const LabModelPage = lazy(() => import('src/pages/Admin/labModel/LabModelPage'));
 const SaleDetailsPage = lazy(() => import('src/pages/Admin/Sale/SaleUpdatePage'));
 const SchoolUserPage = lazy(() => import('src/pages/Admin/SchoolUser/SchoolUserPage'));
@@ -129,7 +132,6 @@ const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
 const OtherProductPage = lazy(() => import('src/pages/LandingPage/otherProductPage'));
-const OtherProductsDashboard = lazy(() => import('src/pages/Admin/otherProducts/otherProducts'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
 const RegistrationView = lazy(() => import('src/pages/Admin/registrations/Registration-View'));
@@ -213,6 +215,14 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExamsView />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'verify-certificate',
+        element: (
+          <PublicGuard isProtected>
+            <CertificateVerificationPage />
           </PublicGuard>
         ),
       },
@@ -567,12 +577,12 @@ const adminRoutes = [
   //   element: <StudentCertificate2 />,
   // },
   {
-    path: 'country',
-    element: <CountryPage />,
+    path: 'region',
+    element: <RegionPage />,
   },
   {
     path: 'other-products',
-    element: <OtherProductsDashboard />,
+    element: <OtherProducts />,
   },
 
   {
@@ -668,6 +678,10 @@ const adminRoutes = [
   {
     path: 'student-certificates',
     element: <StudentCertificatePage />,
+  },
+  {
+    path: 'bulk-certificate',
+    element: <BulkCertificateList />,
   },
   {
     path: 'certificate-template',

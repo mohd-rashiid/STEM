@@ -33,6 +33,8 @@ import { getAllOtherProducts } from 'src/server/api/otherProduct';
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 
+import { getAllLabModel } from 'src/server/api/labModel';
+
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -49,6 +51,8 @@ import SaleItemTableRow from 'src/sections/saleItem/saleItem-table-row';
 import CourseTableToolbar from 'src/sections/schoolCourse/course-table-toolbar';
 import OtherProductTableToolbar from 'src/sections/otherProducts/OtherProduct-toolbar';
 
+import LabmodelTableRow from '../labModel/labModel-table-row';
+import LabmodelTableToolbar from '../labModel/labModel-table-toolbar';
 import OtherProductsTableRowSaleItem from '../otherProducts/otherProductsSaleItem';
 
 // ----------------------------------------------------------------------
@@ -66,12 +70,17 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
-  const { loading, courses, otherProducts, otherProductLoading } = useSelector((state) => ({
-    loading: state.Course.loading,
-    courses: state.Course.course,
-    otherProducts: state.otherProducts.allOtherProducts,
-    otherProductLoading: state.otherProducts.loading,
-  }));
+  const { loading, courses, otherProducts, labModelList, otherProductLoading, labModelLoading } =
+    useSelector((state) => ({
+      loading: state.Course.loading,
+      courses: state.Course.course,
+      otherProducts: state.otherProducts.allOtherProducts,
+      labModelList: state.labModel.labModel,
+      otherProductLoading: state.otherProducts.loading,
+      labModelLoading: state.labModel.loading,
+    }));
+
+  console.log('labModelList', labModelList);
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -86,6 +95,9 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const [otherProductsCategory, setOtherProductsCategory] = useState('');
   // const [otherProductsSort, setOtherProductsSort] = useState('');
 
+  const [labModelsTableData, setLabModelTableData] = useState([]);
+
+  const [labModelsearchText, setLbModelSearchText] = useState('');
   // console.log(tableData);
 
   const handleTabChange = (e, newValue) => {
@@ -130,6 +142,13 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { id: 'action', label: 'Action' },
   ];
 
+  const LAB_MODELS_TABLE_HEAD = [
+    { id: 'title', label: 'Title' },
+    { id: 'price', label: 'Price' },
+    // { id: 'active', label: 'Active' },
+    { id: 'action', label: 'Action' },
+  ];
+
   // if (activeTab !== 'partnership') {
   //   OTHER_PRODUCTS_TABLE_HEAD.splice(1, 0, { id: 'category', label: 'Category' });
   // }
@@ -161,11 +180,30 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     }
   }, [otherProducts]);
 
+  useEffect(() => {
+    const credentials = {
+      page: table.page + 1,
+      search: labModelsearchText || '',
+      dispatch,
+      limit: storedRowsPerPage || table.rowsPerPage,
+      // school: selectedSchool?.value,
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchText, storedRowsPerPage, table.page, table.rowsPerPage, labModelsearchText]);
+
+  useEffect(() => {
+    if (labModelList && labModelList.labModels) {
+      setLabModelTableData(labModelList.labModels);
+    }
+  }, [labModelList]);
+
   const dateError = isAfter(sortDate.from, sortDate.to);
 
   const dataInPage = [];
 
   const canReset = false;
+
+  const notFountLabmodel = (!labModelsTableData.length && canReset) || !labModelsTableData.length;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
   const notFoundOther =
@@ -207,6 +245,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { value: 'courses', label: 'Courses' },
     { value: 'otherproduct', label: 'Other Products' },
     { value: 'partnership', label: 'Partnership' },
+    { value: 'lab_meodels', label: 'Lab Models' },
   ];
   return (
     <Card>
@@ -426,6 +465,67 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                   </TableBody>
                 )}
                 {!otherProductsTableData?.length && <TableNoData notFound={notFoundOther} />}
+              </Table>
+            </Scrollbar>
+          </TableContainer>
+
+          <TablePaginationCustom
+            count={otherProductsTotalPage || 0}
+            page={otherProductsTable.page}
+            rowsPerPage={otherProductsTable.rowsPerPage}
+            onPageChange={otherProductsTable.onChangePage}
+            onRowsPerPageChange={otherProductsTable.onChangeRowsPerPage}
+            dense={otherProductsTable.dense}
+            onChangeDense={otherProductsTable.onChangeDense}
+            identifier={identifier}
+          />
+        </>
+      )}
+      {activeTab === 'lab_meodels' && (
+        <>
+          <LabmodelTableToolbar
+            searchValue={labModelsearchText}
+            onSearch={setLbModelSearchText}
+            // filters={otherProductsCategory}
+            // onCategory={setOtherProductsCategory}
+          />
+
+          <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+            <Scrollbar>
+              <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                <TableHeadCustom
+                  order={table.order}
+                  orderBy={table.orderBy}
+                  headLabel={LAB_MODELS_TABLE_HEAD}
+                  numSelected={table.selected.length}
+                  onSort={table.onSort}
+                />
+                {labModelLoading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 40 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {labModelsTableData?.map((row) => (
+                      <LabmodelTableRow
+                        key={row._id}
+                        row={row}
+                        selected={table.selected.includes(row._id)}
+                      />
+                    ))}
+                  </TableBody>
+                )}
+                {!labModelsTableData?.length && <TableNoData notFound={notFountLabmodel} />}
               </Table>
             </Scrollbar>
           </TableContainer>

@@ -4,8 +4,6 @@ import { CSVLink } from 'react-csv';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
@@ -13,10 +11,9 @@ import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-import { Chip, Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Paper, Button, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -24,13 +21,10 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { isAfter } from 'src/utils/format-time';
-
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
-import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
+import { getAllEarningV3, getSinglePartnerEarning } from 'src/server/api/earning';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -45,120 +39,106 @@ import {
 } from 'src/components/table';
 
 import EarningTableRow from 'src/sections/earning/earning-table-row';
-import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
-
-// ----------------------------------------------------------------------
-
-const TABLE_HEAD = [
-  { id: '', label: 'No.' },
-  { id: 'createDate', label: 'Date' },
-  { id: 'sale_type', label: 'Sale Value' },
-  { id: 'commission', label: 'Commission ' },
-  { id: 'partner', label: 'Partner' },
-  { id: 'partner_type', label: 'Partner Type' },
-  // { id: 'total_price', label: 'Total price', align: 'center' },
-  { id: 'status', label: 'Status' },
-];
+import EarningsTableToolbar from 'src/sections/earning/earnings-table-toolbar';
+import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
 // ----------------------------------------------------------------------
 
 export default function EarningListView({ minimal, partnerId }) {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
-  const { data: partnerType } = useGetEncryptLocalData('partnerType');
-
   const confirm = useBoolean();
+
+  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const { data: partnerTypes } = useGetEncryptLocalData('partnerType');
 
   const { loading, earningList, ExcelData } = useSelector((state) => ({
     loading: state.earning.loading,
-    earningList: state.earning.earning,
+    earningList: state.earning.earningV3,
     ExcelData: state.excel.ExcelData,
   }));
-  const identifier = 'admin-earning';
 
+  const identifier = 'admin-earning';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
-  const [selectedPartner, setSelectedPartner] = useState();
-  const [selectedPartnerType, setSelectedPartnerType] = useState('');
-  const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('all');
-
+  const [partnerSerach, setPartnerSearchText] = useState();
+  const [type, setType] = useState();
+  const [partnerType, setPartnerType] = useState();
+  const [parnterCountry, setPartnerCountry] = useState();
+  const [partnerState, setPartnerState] = useState();
+  const [partnerDistrict, setPartnerDistrict] = useState();
+  const [partnerTaluk, setPartnerTaluk] = useState();
   const [tableData, setTableData] = useState([]);
   const totalPage = earningList?.total;
 
-  console.log(selectedPartnerType?.value);
-  console.log(partnerId);
+  const TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Date' },
+    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'commission', label: 'Commission ' },
+    { id: 'partner', label: 'Partner' },
+    { id: 'partner_type', label: 'Partner Type' },
+    { id: 'status', label: 'Status' },
+  ];
+
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType: partnerType?.value,
+        type,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
+      },
+    };
+
     const credentials = {
       page: table.page + 1,
-      sort,
       date: sortDate,
-      search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner_type: selectedPartnerType?.value,
-      partner: selectedPartner?.value || partnerId,
+      state: partnerFilterValue || {},
+
       dispatch,
     };
-    if (partnerType === 'country_head' && partnerId) {
+    if (partnerTypes === 'country_head' && partnerId) {
       dispatch(getSinglePartnerEarning(credentials));
     } else {
-      dispatch(getAllEarning(credentials));
+      dispatch(getAllEarningV3(credentials));
     }
   }, [
     dispatch,
+    parnterCountry,
+    partnerDistrict,
     partnerId,
+    partnerSerach,
+    partnerState,
+    partnerTaluk,
     partnerType,
-    searchText,
-    selectedPartner?.value,
-    selectedPartnerType?.value,
-    sort,
+    partnerTypes,
     sortDate,
     storedRowsPerPage,
     table.page,
     table.rowsPerPage,
+    type,
   ]);
 
   useEffect(() => {
     setTableData(earningList?.earnings);
   }, [earningList]);
 
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
   const dataInPage = [];
 
   const canReset = false;
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
-
-  const TABS = [
-    { value: 'all', label: 'All', color: 'default', count: earningList?.count?.allCount ?? 0 },
-    {
-      value: 'pending',
-      label: 'Pending',
-      color: 'info',
-      count: earningList?.count?.pending ?? 0,
-    },
-    {
-      value: 'approved',
-      label: 'Approved',
-      color: 'success',
-      count: earningList?.count?.approved ?? 0,
-    },
-    {
-      value: 'rejected',
-      label: 'Rejected',
-      color: 'error',
-      count: earningList?.count?.rejected ?? 0,
-    },
-  ];
 
   const handleDeleteRow = useCallback(
     (id) => {
@@ -187,25 +167,39 @@ export default function EarningListView({ minimal, partnerId }) {
     [router]
   );
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType: partnerType?.value,
+        type,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
+      },
+    };
     const credentials = {
       module_type: 'earning',
-      sort,
       date: sortDate,
-      search: '',
-      partner: selectedPartner?.value || partnerId,
-      partner_type: selectedPartnerType?.value,
-      lab_model: '',
-      status: '',
-      type: '',
-      country: '',
+      state: partnerFilterValue || {},
+
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, partnerId, selectedPartner?.value, selectedPartnerType?.value, sort, sortDate]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [
+    dispatch,
+    parnterCountry?.value,
+    partnerDistrict?.value,
+    partnerSerach,
+    partnerState?.value,
+    partnerTaluk?.value,
+    partnerType?.value,
+    sortDate,
+    type,
+  ]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
-
     { label: 'Commission Amount', key: 'commission_amount' },
     { label: 'Commission Percentage', key: 'commission_percentage' },
     { label: 'Status', key: 'status' },
@@ -224,6 +218,33 @@ export default function EarningListView({ minimal, partnerId }) {
     type: item?.sale?.type,
     partner: item?.partner?.name,
   }));
+
+  const handleSetPage = () => {
+    table.setPage(0);
+  };
+
+  const partnerFilters = {
+    setPartnerSearchText,
+    setType,
+    setPartnerType,
+    setPartnerCountry,
+    setPartnerState,
+    setPartnerDistrict,
+    setPartnerTaluk,
+    type,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    handleSetPage,
+  };
+
+  const earningFilters = {
+    earningList,
+    sortDate,
+    setSortDate,
+    handleSetPage,
+  };
+
   return (
     <>
       <MetaHelmet title="Earning" />
@@ -279,77 +300,9 @@ export default function EarningListView({ minimal, partnerId }) {
         )}
 
         <Card>
-          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
-            <Tabs
-              value={sort}
-              onChange={(e, newValue) => {
-                setSort(newValue);
-                table.setPage(0);
-              }}
-              sx={{
-                px: 2.5,
-                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-              }}
-            >
-              {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                  iconPosition="end"
-                  icon={
-                    <Label
-                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                      color={tab.color}
-                    >
-                      {tab.count}
-                    </Label>
-                  }
-                />
-              ))}
-            </Tabs>
+          <PartnerFilterToolbar partnerFilters={partnerFilters} />
+          <EarningsTableToolbar earningFilters={earningFilters} />
 
-            <Chip
-              color="success"
-              variant="filled"
-              size="small"
-              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount} `}
-            />
-          </Stack>
-
-          <EarningsTableToolbar
-            filters={sort}
-            isSearchAvailable
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ state: sortDate, setState: setSortDate }}
-            setSelectedPartnerType={setSelectedPartnerType}
-            setSelectedPartner={setSelectedPartner}
-            // add other filters dropdown
-          />
-          {/* {!table?.dense && (
-            <EarningTableFiltersResult
-              filters={[
-                {
-                  title: 'Status',
-                  value: sort,
-                },
-                {
-                  title: 'Date',
-                  value: sortDate,
-                },
-                {
-                  title: 'Search',
-                  value: searchText,
-                },
-              ]}
-              onFilters={handleFilters}
-              onResetFilters={handleFilters}
-              results={tableData?.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )} */}
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
               dense={table.dense}
@@ -464,29 +417,6 @@ export default function EarningListView({ minimal, partnerId }) {
           />
         </Card>
       </Container>
-
-      {/* <ConfirmDialog
-        open={confirm.value}
-        onClose={confirm.onFalse}
-        title="Delete"
-        content={
-          <>
-            Are you sure want to delete <strong> {table.selected.length} </strong> items?
-          </>
-        }
-        action={
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => {
-              handleDeleteRows();
-              confirm.onFalse();
-            }}
-          >
-            Delete
-          </Button>
-        }
-      /> */}
     </>
   );
 }
