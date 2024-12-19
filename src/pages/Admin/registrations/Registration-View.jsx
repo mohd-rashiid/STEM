@@ -45,8 +45,14 @@ export default function RegistrationView() {
     return <Typography>Loading...</Typography>;
   }
 
-  const { amount, is_paid, other_product, custom_field_data, payment_transaction_id } =
-    singleVeiwData;
+  const {
+    amount,
+    is_paid,
+    other_product,
+    custom_field_data,
+    payment_transaction_id,
+    is_payment_required,
+  } = singleVeiwData;
 
   const handleCustomField = (customField) => {
     const filterCustom = custom_field_data?.find((item) => item?.custom_field?._id === customField);
@@ -190,7 +196,7 @@ export default function RegistrationView() {
             <Grid item xs={12} md={5}>
               <Stack spacing={1}>
                 {/* Payment Details Card */}
-                {other_product?.is_payment_required && (
+                {is_payment_required && (
                   <Card
                     sx={{
                       px: 3,

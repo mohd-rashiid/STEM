@@ -51,7 +51,7 @@ export default function PartneredRegistrations() {
 
   const TABS = [];
 
-  if (partnerProfile?.type !== 'affiliate') {
+  if (partnerProfile?.type !== 'affiliate' || partnerProfile?.type !== 'franchise') {
     TABS.push(
       {
         value: 'direct',
@@ -65,18 +65,29 @@ export default function PartneredRegistrations() {
   }
 
   useEffect(() => {
-    const credentials = {
-      module_type: 'registration',
-      listType: sortTab === 'direct' ? 'DIRECT' : 'SUB_PARTNER',
-      search,
-      otherProductId: otherProduct,
-      partner,
-      date: dateValueDownload,
-      filterValue: payment,
-      dispatch,
-    };
-    dispatch(getExcelDetailsV2(credentials));
-  }, [dateValueDownload, dispatch, otherProduct, partner, search, sortTab, payment]);
+    if (partnerProfile?.type === 'country_head' || partnerProfile?.type === 'sub_head') {
+      const credentials = {
+        module_type: 'registration',
+        listType: sortTab === 'direct' ? 'DIRECT' : 'SUB_PARTNER',
+        search,
+        otherProductId: otherProduct,
+        partner,
+        date: dateValueDownload,
+        filterValue: payment,
+        dispatch,
+      };
+      dispatch(getExcelDetailsV2(credentials));
+    }
+  }, [
+    dateValueDownload,
+    dispatch,
+    otherProduct,
+    partner,
+    search,
+    sortTab,
+    payment,
+    partnerProfile?.type,
+  ]);
 
   const headers = [
     { label: 'Date', key: 'date' },
