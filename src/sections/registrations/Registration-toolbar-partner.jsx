@@ -42,7 +42,7 @@ export default function PartnerRegistrationTableToolbar({
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (type === 'country_head' && sortTab === 'subpartner') {
+    if ((type === 'country_head' || type === 'sub_head') && sortTab === 'subpartner') {
       const credentials = {
         page: 1,
         search: partnerSearchText,
@@ -160,7 +160,7 @@ export default function PartnerRegistrationTableToolbar({
           )}
         />
       </Grid>
-      {type === 'country_head' && sortTab === 'subpartner' && (
+      {(type === 'country_head' || type === 'sub_head') && sortTab === 'subpartner' && (
         <Grid item md={3} sm={6}>
           <Autocomplete
             id="partnerType-select-demo"
