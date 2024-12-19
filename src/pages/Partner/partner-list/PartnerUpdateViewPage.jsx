@@ -82,8 +82,6 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     value: '',
   });
 
-  console.log('selectedTaluk', selectedTaluk);
-
   const [partnerSearchText, setPartnerSearchText] = useState('');
 
   const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
@@ -446,9 +444,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       search: searchTextTaluk,
       dispatch,
       limit: 10,
+      district: selectedDistrictId?.value,
     };
     dispatch(getAllTaluk(credentials));
-  }, [dispatch, searchTextTaluk]);
+  }, [dispatch, searchTextTaluk, selectedDistrictId?.value]);
 
   const handleAutocompleteChangeTaluk = (_, newValue) => {
     setSelectedTaluk({
