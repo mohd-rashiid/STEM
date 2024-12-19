@@ -109,7 +109,7 @@ export default function SaleListView() {
       limit: storedRowsPerPage || table.rowsPerPage,
       type: sort,
       date: sortDate,
-      state: partnerFilterValue||{},
+      state: partnerFilterValue || {},
       dispatch,
     };
     dispatch(getAllSaleV3(credentials));
@@ -124,7 +124,7 @@ export default function SaleListView() {
     partnerType,
     type,
     parnterCountry,
-    partnerState, 
+    partnerState,
     partnerDistrict,
     partnerTaluk,
   ]);
