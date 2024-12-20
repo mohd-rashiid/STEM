@@ -369,18 +369,18 @@ export default function EarningListView() {
                 />
                 {loading ? (
                   <TableBody>
-                  <TableRow>
-                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                      <Paper
-                        sx={{
-                          textAlign: 'center',
-                        }}
-                      >
-                        <CircularProgress color="warning" />
-                      </Paper>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
                 ) : (
                   <TableBody>
                     {(tableData || []).map((row, index) => (

@@ -65,56 +65,56 @@ export default function SchoolTableRow({
 
   return (
     <>
-        <TableRow hover selected={selected}>
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+      <TableRow hover selected={selected}>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={fDate(createdAt)}
+            secondary={fTime(createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
 
-          <TableCell>
-            <ListItemText
-              primary={name}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
-          <TableCell align="start">{phoneNumber}</TableCell>
-          <TableCell align="start">{email}</TableCell>
-          <TableCell align="center">{lab_model?.title}</TableCell>
-          {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={name}
+            // secondary={total_price}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
+        <TableCell align="start">{phoneNumber}</TableCell>
+        <TableCell align="start">{email}</TableCell>
+        <TableCell align="center">{lab_model?.title}</TableCell>
+        {role === 'super_admin' && (
+          <>
+            <TableCell align="left">
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {partner?.name}
+              </Typography>
+            </TableCell>
 
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
-          )}
-        </TableRow>
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
+          </>
+        )}
+      </TableRow>
 
       <CustomPopover
         open={popover.open}
