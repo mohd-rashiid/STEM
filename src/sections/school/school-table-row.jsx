@@ -3,13 +3,13 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { LoadingButton } from '@mui/lab';
+import { Typography } from '@mui/material';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
 
 // import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -65,64 +65,56 @@ export default function SchoolTableRow({
 
   return (
     <>
-      {loading ? (
-        <TableRow>
-          <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size="16px" />
-          </TableCell>
-        </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+      <TableRow hover selected={selected}>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={fDate(createdAt)}
+            secondary={fTime(createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
 
-          <TableCell>
-            <ListItemText
-              primary={name}
-              // secondary={total_price}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
-          <TableCell align="start">{phoneNumber}</TableCell>
-          <TableCell align="start">{email}</TableCell>
-          <TableCell align="center">{lab_model?.title}</TableCell>
-          {role === 'super_admin' && (
-            <>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name}
-                </Typography>
-              </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={name}
+            // secondary={total_price}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
+        <TableCell align="start">{phoneNumber}</TableCell>
+        <TableCell align="start">{email}</TableCell>
+        <TableCell align="center">{lab_model?.title}</TableCell>
+        {role === 'super_admin' && (
+          <>
+            <TableCell align="left">
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {partner?.name}
+              </Typography>
+            </TableCell>
 
-              <TableCell align="right" sx={{ px: 1 }}>
-                <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                  <Iconify icon="eva:more-vertical-fill" />
-                </IconButton>
-              </TableCell>
-            </>
-          )}
-        </TableRow>
-      )}
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
+          </>
+        )}
+      </TableRow>
 
       <CustomPopover
         open={popover.open}

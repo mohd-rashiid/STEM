@@ -4,7 +4,9 @@ import appReducer from './app';
 import examReducer from './exam';
 import authReducer from './auth';
 import saleReducer from './sale';
+import talukReducer from './taluk';
 import ClassReducer from './class';
+import StateReducer from './state';
 import commonReducer from './common';
 import schoolReducer from './school';
 import CourseReducer from './courses';
@@ -16,6 +18,7 @@ import earningReducer from './earning';
 import addressReducer from './address';
 import contentReducer from './content';
 import lmsExamReducer from './lmsExam';
+import districtReducer from './district';
 import settingsReducer from './settings';
 import saleItemReducer from './saleItem';
 import labModelReducer from './labModel';
@@ -33,6 +36,7 @@ import otherProductReducer from './otherProduct';
 import registrationsReducer from './registrations';
 import schoolDivisionReducer from './schoolDivision';
 import supportMaterialReducer from './supportMaterial';
+import bulkCertificateReducer from './bulkCertificate';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
 import certificateTemplateReducer from './certificateTemplate';
@@ -45,6 +49,9 @@ export default configureStore({
     app: appReducer,
     dashboard: dashboardReducer,
     country: CountryReducer,
+    state: StateReducer,
+    district: districtReducer,
+    taluk: talukReducer,
     partner: partnerReducer,
     saleItem: saleItemReducer,
     Course: CourseReducer,
@@ -75,5 +82,6 @@ export default configureStore({
     otherProducts: otherProductReducer,
     registrations: registrationsReducer,
     customField: customFieldReducer,
+    bulkCertificate: bulkCertificateReducer,
   },
 });

@@ -1,18 +1,18 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+// import { useState, useEffect } from 'react';
+// import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 // import IconButton from '@mui/material/IconButton';
-import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
+// import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+// import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
-import { getAllPartner } from 'src/server/api/partner';
-import { getAllCountries } from 'src/server/api/country';
-import { getAllPartnerType } from 'src/server/api/partnerType';
+// import { getAllPartner } from 'src/server/api/partner';
+// import { getAllCountries } from 'src/server/api/country';
+// import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -34,18 +34,18 @@ export default function SalesTableToolbar({
   setPage,
 }) {
   const popover = usePopover();
-  const dispatch = useDispatch();
-  const { role } = useGetRoles();
-  const { data: currentPartnerType } = useGetEncryptLocalData('partnerType');
+  // const dispatch = useDispatch();
+  // const { role } = useGetRoles();
+  // const { data: currentPartnerType } = useGetEncryptLocalData('partnerType');
 
-  const { partnerType, partnersList, countryList } = useSelector((state) => ({
-    partnerType: state.partnerType.partnerType,
-    partnersList: state.partner.partner,
-    countryList: state.country.country,
-  }));
+  // const { partnerType, partnersList, countryList } = useSelector((state) => ({
+  //   partnerType: state.partnerType.partnerType,
+  //   partnersList: state.partner.partner,
+  //   countryList: state.country.country,
+  // }));
   const { state, setState } = dateFilter;
 
-  const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
+  // const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   // const handleFilterName = useCallback(
   //   (event) => {
@@ -54,106 +54,106 @@ export default function SalesTableToolbar({
   //   [onFilters]
   // );
 
-  const statusOptions = [
-    { label: 'All', value: '' },
-    { label: 'School', value: 'school' },
-    { label: 'Course', value: 'course' },
-    { label: 'Product', value: 'product' },
-    { label: 'Other', value: 'other' },
-  ];
-  const handleTypeChange = (event) => {
-    setType(event.target.value);
-    // setSaleTypeLabel(event?.target.value);
-  };
+  // const statusOptions = [
+  //   { label: 'All', value: '' },
+  //   { label: 'School', value: 'school' },
+  //   { label: 'Course', value: 'course' },
+  //   { label: 'Product', value: 'product' },
+  //   { label: 'Other', value: 'other' },
+  // ];
+  // const handleTypeChange = (event) => {
+  //   setType(event.target.value);
+  //   // setSaleTypeLabel(event?.target.value);
+  // };
 
-  const optionPartnerType = [
-    { label: 'All', value: '' },
-    ...(partnerType?.partnerTypes || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  // const optionPartnerType = [
+  //   { label: 'All', value: '' },
+  //   ...(partnerType?.partnerTypes || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType(newValue || '');
-    setPage(0);
-  };
+  // const handleAutocompleteChange = (e, newValue) => {
+  //   setSelectedPartnerType(newValue || '');
+  //   setPage(0);
+  // };
 
-  const handleTextFieldChange = (event) => {
-    setPartnerTypeSearchText(event.target.value);
-  };
-  useEffect(() => {
-    if (currentPartnerType === 'country_head') {
-      const credentials = {
-        page: 1,
-        search: partnerTypeSearchText,
-        limit: 10,
-      };
-      dispatch(getAllPartnerType(credentials));
-    }
-  }, [dispatch, currentPartnerType, partnerTypeSearchText]);
+  // const handleTextFieldChange = (event) => {
+  //   setPartnerTypeSearchText(event.target.value);
+  // };
+  // useEffect(() => {
+  //   if (currentPartnerType === 'country_head') {
+  //     const credentials = {
+  //       page: 1,
+  //       search: partnerTypeSearchText,
+  //       limit: 10,
+  //     };
+  //     dispatch(getAllPartnerType(credentials));
+  //   }
+  // }, [dispatch, currentPartnerType, partnerTypeSearchText]);
 
   // partner
-  const [partnerSearchText, setPartnerSearchText] = useState('');
-  const handlePartnerAutocompleteChange = (e, newValue) => {
-    setSelectedPartner(newValue || '');
-    setPage(0);
-  };
-  const optionPartner = [
-    { label: 'All', value: '' },
-    ...(partnersList?.partners || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const [partnerSearchText, setPartnerSearchText] = useState('');
+  // const handlePartnerAutocompleteChange = (e, newValue) => {
+  //   setSelectedPartner(newValue || '');
+  //   setPage(0);
+  // };
+  // const optionPartner = [
+  //   { label: 'All', value: '' },
+  //   ...(partnersList?.partners || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const [countrySearchText, setCountrySearchText] = useState('');
+  // const [countrySearchText, setCountrySearchText] = useState('');
 
-  const handleTextFieldChangeCountry = (event) => {
-    setCountrySearchText(event.target.value);
-  };
+  // const handleTextFieldChangeCountry = (event) => {
+  //   setCountrySearchText(event.target.value);
+  // };
 
-  const optionCountry = [
-    { label: 'All', value: '' },
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionCountry = [
+  //   { label: 'All', value: '' },
+  //   ...(countryList?.countries || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  const handleAutocompleteChangeCountry = (e, newValue) => {
-    setSelectedCountry(newValue || '');
-    setPage(0);
-  };
+  // const handleAutocompleteChangeCountry = (e, newValue) => {
+  //   setSelectedCountry(newValue || '');
+  //   setPage(0);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: countrySearchText,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllCountries(credentials));
-  }, [dispatch, countrySearchText]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: countrySearchText,
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllCountries(credentials));
+  // }, [dispatch, countrySearchText]);
 
-  const handleEntersPartner = (e) => {
-    setPartnerSearchText(e.target.value);
-  };
+  // const handleEntersPartner = (textEntered) => {
+  //   setPartnerSearchText(textEntered);
+  // };
 
-  useEffect(() => {
-    if (currentPartnerType === 'country_head' || role === 'super_admin') {
-      const credentials = {
-        page: '',
-        search: partnerSearchText,
-        dispatch,
-        limit: '',
-        type: '',
-        partner_type: '',
-        country: '',
-      };
-      dispatch(getAllPartner(credentials));
-    }
-  }, [currentPartnerType, role, dispatch, partnerSearchText]);
+  // useEffect(() => {
+  //   if (currentPartnerType === 'country_head' || role === 'super_admin') {
+  //     const credentials = {
+  //       page: '',
+  //       search: partnerSearchText,
+  //       dispatch,
+  //       limit: '',
+  //       type: '',
+  //       partner_type: '',
+  //       country: '',
+  //     };
+  //     dispatch(getAllPartner(credentials));
+  //   }
+  // }, [currentPartnerType, role, dispatch, partnerSearchText]);
 
   const handleDateFrom = (value) => {
     setState({
@@ -219,7 +219,7 @@ export default function SalesTableToolbar({
             onChange={(e) => handleDateTo(e.target.value)}
           />
         </Stack>
-        <Stack lg={3} sx={{ width: 250 }}>
+        {/* <Stack lg={3} sx={{ width: 250 }}>
           <FormControl size="small" className="small-select">
             <InputLabel sx={{ backgroundColor: 'white' }}>Sale Type</InputLabel>
             <Select value={type} onChange={handleTypeChange}>
@@ -230,9 +230,9 @@ export default function SalesTableToolbar({
               ))}
             </Select>
           </FormControl>
-        </Stack>
+        </Stack> */}
 
-        {currentPartnerType === 'country_head' ||
+        {/* {currentPartnerType === 'country_head' ||
           (role === 'super_admin' && (
             <Stack lg={3} sx={{ mr: 2 }}>
               <Autocomplete
@@ -323,7 +323,7 @@ export default function SalesTableToolbar({
               )}
             />
           </Stack>
-        )}
+        )} */}
 
         {/* {isSearchAvailable && (
           <Stack

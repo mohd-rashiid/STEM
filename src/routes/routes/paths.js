@@ -51,6 +51,7 @@ export const paths = {
     exams_view: (studentExam, exam) => `${ROOTS.LMS}/exams/${studentExam}/${exam}`,
     exams_over: (id) => `${ROOTS.LMS}/exams/${id}/over`,
     student_profile: `${ROOTS.LMS}/student-profile`,
+    verify_certificate: `${ROOTS.LMS}/verify-certificate`,
   },
   // DASHBOARD
   dashboard: {
@@ -59,8 +60,9 @@ export const paths = {
 
     profile: `${ROOTS.DASHBOARD}/profile`,
 
-    country: `${ROOTS.DASHBOARD}/country`,
+    region: `${ROOTS.DASHBOARD}/region`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
+    bulk_certificate: `${ROOTS.DASHBOARD}/bulk-certificate`,
     registrations: `${ROOTS.DASHBOARD}/registrations`,
     registration_view: (id) => `${ROOTS.DASHBOARD}/registration/${id}`,
 
