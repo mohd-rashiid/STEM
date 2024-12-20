@@ -3,13 +3,13 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { LoadingButton } from '@mui/lab';
+import { Typography } from '@mui/material';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
 
 // import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -65,13 +65,6 @@ export default function SchoolTableRow({
 
   return (
     <>
-      {loading ? (
-        <TableRow>
-          <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size="16px" />
-          </TableCell>
-        </TableRow>
-      ) : (
         <TableRow hover selected={selected}>
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
@@ -122,7 +115,6 @@ export default function SchoolTableRow({
             </>
           )}
         </TableRow>
-      )}
 
       <CustomPopover
         open={popover.open}

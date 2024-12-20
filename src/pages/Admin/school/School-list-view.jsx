@@ -10,10 +10,10 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { CircularProgress } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -117,12 +117,12 @@ export default function EarningListView() {
     dispatch(getAllSchoolV3(credentials));
   }, [
     dispatch,
-    parnterCountry,
-    partnerDistrict,
+    parnterCountry?.value,
+    partnerDistrict?.value,
     partnerSerach,
-    partnerState,
-    partnerTaluk,
-    partnerType,
+    partnerState?.value,
+    partnerTaluk?.value,
+    partnerType?.value,
     searchText,
     selectedCountry?.value,
     selectedDistrict?.value,
@@ -148,12 +148,12 @@ export default function EarningListView() {
     const partnerFilterValue = {
       partnerFilterValue: {
         search: partnerSerach,
-        partnerType,
+        partnerType: partnerType?.value,
         type,
-        country: parnterCountry,
-        state: partnerState,
-        district: partnerDistrict,
-        taluk: partnerTaluk,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
       },
     };
     const credentials = {
@@ -169,12 +169,12 @@ export default function EarningListView() {
     dispatch(getExcelDetailsV3(credentials));
   }, [
     dispatch,
-    parnterCountry,
-    partnerDistrict,
+    parnterCountry?.value,
+    partnerDistrict?.value,
     partnerSerach,
-    partnerState,
-    partnerTaluk,
-    partnerType,
+    partnerState?.value,
+    partnerTaluk?.value,
+    partnerType?.value,
     searchText,
     selectedCountry?.value,
     selectedDistrict?.value,
@@ -367,21 +367,36 @@ export default function EarningListView() {
                   //   )
                   // }
                 />
-
-                <TableBody>
-                  {(tableData || []).map((row, index) => (
-                    <SchoolTableRow
-                      key={row.id}
-                      row={row}
-                      index={index}
-                      page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      selected={table?.selected?.includes(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
+                {loading ? (
+                  <TableBody>
+                  <TableRow>
+                    <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                      <Paper
+                        sx={{
+                          textAlign: 'center',
+                        }}
+                      >
+                        <CircularProgress color="warning" />
+                      </Paper>
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
+                ) : (
+                  <TableBody>
+                    {(tableData || []).map((row, index) => (
+                      <SchoolTableRow
+                        key={row.id}
+                        row={row}
+                        index={index}
+                        page={table.page + 1}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        selected={table?.selected?.includes(row.id)}
+                        loading={loading}
+                        colSpan={TABLE_HEAD?.length}
+                      />
+                    ))}
+                  </TableBody>
+                )}
                 <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
