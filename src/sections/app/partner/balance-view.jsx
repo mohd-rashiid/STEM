@@ -114,7 +114,7 @@ export default function PartnerCheckInWidgets({
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  OtherProduct
+                  Other Product
                 </Typography>
                 <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                   {totalOtherProduct}

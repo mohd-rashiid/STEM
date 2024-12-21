@@ -115,7 +115,7 @@ export default function AdminCheckInWidgets({
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  OtherProduct
+                  Other Product
                 </Typography>
                 <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
                   {totalOtherProduct}
@@ -123,7 +123,7 @@ export default function AdminCheckInWidgets({
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
-                  PartnerShip
+                  Partnership
                 </Typography>
                 <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{partnership}</Typography>
               </Grid>
