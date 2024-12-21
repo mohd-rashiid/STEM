@@ -535,6 +535,6 @@ export default function CertificateCrud({
           </FormProvider>
         </DialogContent>
       </Dialog>
-      </div> 
-      ); 
-} 
+    </div>
+  );
+}

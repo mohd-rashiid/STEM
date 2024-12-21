@@ -134,7 +134,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
         <BalanceView
           percentageIncrement={dashboardData?.percentageIncrement}
           incrementBalance={dashboardData?.incrementBalance}
-          partnership={productSoldCounts?.dashboardCounts?.partneshipSalesCount  }
+          partnership={productSoldCounts?.dashboardCounts?.partneshipSalesCount}
           totalOtherProduct={productSoldCounts?.dashboardCounts?.otherProductSalesCount}
           totalCourse={productSoldCounts?.dashboardCounts?.schoolCourseSalesCount}
           totalSchool={productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount}
