@@ -61,6 +61,7 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 const TABLE_HEAD = [
   { _id: 'name', label: 'name', alignRight: false },
   { _id: 'contact', label: 'Contact', alignRight: false },
+  { _id: 'partner_type', label: 'Partner Type', alignRight: false },
 
   { _id: 'type', label: 'Type', alignRight: false },
   { _id: 'head_partner', label: 'Head Partner', alignRight: false },
@@ -89,18 +90,10 @@ export default function PartnerPage() {
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedTaluk, setSelectedTaluk] = useState('');
 
-  console.log('selectedTaluk', selectedTaluk);
-
-  console.log('selectedState', selectedState);
-
-  // const [countrySearchText, setCountrySearchText] = useState('');
-
   const [sortType, setType] = useState('');
 
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState();
-
-  console.log('selectedPartnerType', selectedPartnerType?.value);
 
   const [open, setOpen] = useState(null);
   const [openStaffId, setOpenStaffId] = useState({
@@ -127,6 +120,10 @@ export default function PartnerPage() {
   //   setSaleItemType(event.target.value);
   //   setPage(0);
   // };
+
+  if (sortType === 'sub_head') {
+    TABLE_HEAD.slice(3, 0, { _id: 'partner_type', label: 'Partner Type', alignRight: false });
+  }
 
   const notFound = !partnersList?.partners?.length;
 
@@ -249,28 +246,28 @@ export default function PartnerPage() {
       count: partnersList?.partnerTypeCounts?.AllPartnerCount,
     },
     {
-      label: 'Affiliate',
-      value: 'affiliate',
+      label: 'Partners',
+      value: 'country_head',
       color: 'warning',
-      count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
+      count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
     },
     {
-      label: 'Learning Center',
-      value: 'franchise',
-      color: 'warning',
-      count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
-    },
-    {
-      label: 'Sub Partner',
+      label: 'Sub Partners',
       value: 'sub_head',
       color: 'warning',
       count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
     },
     {
-      label: 'Partner',
-      value: 'country_head',
+      label: 'Affiliates',
+      value: 'affiliate',
       color: 'warning',
-      count: partnersList?.partnerTypeCounts?.countryHeadPartnerCount,
+      count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
+    },
+    {
+      label: 'Learning Centers',
+      value: 'franchise',
+      color: 'warning',
+      count: partnersList?.partnerTypeCounts?.franchisePartnerCount,
     },
   ];
 
@@ -555,7 +552,7 @@ export default function PartnerPage() {
                       head_partner,
                       phone,
                       email,
-                      // partner_type,
+                      partner_type,
                       country,
                       other_country,
                       country_code,
@@ -604,6 +601,9 @@ export default function PartnerPage() {
                           <Typography>{phoneNumber}</Typography>
                           <Typography sx={{ color: '#919EAB' }}>{email}</Typography>
                         </TableCell>{' '}
+                        {type === 'sub_head' && (
+                          <TableCell>{partner_type?.title || '------'}</TableCell>
+                        )}
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
                           {type === 'country_head' && (
                             <Chip label="Partner" color="warning" size="small" />

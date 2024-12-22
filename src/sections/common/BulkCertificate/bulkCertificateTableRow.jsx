@@ -95,7 +95,7 @@ export default function BulkCertificateTableRow({ row, selected }) {
             height: 22,
           }}
         >
-          Exam
+          {type}
         </Label>
       </TableCell>
 
