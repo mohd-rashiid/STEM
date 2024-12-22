@@ -58,18 +58,6 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 
 // ----------------------------------------------------------------------
 
-const TABLE_HEAD = [
-  { _id: 'name', label: 'name', alignRight: false },
-  { _id: 'contact', label: 'Contact', alignRight: false },
-  { _id: 'partner_type', label: 'Partner Type', alignRight: false },
-
-  { _id: 'type', label: 'Type', alignRight: false },
-  { _id: 'head_partner', label: 'Head Partner', alignRight: false },
-
-  { _id: 'country', label: 'country', alignRight: false },
-  { _id: '', label: 'Action', alignRight: false },
-];
-
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -121,8 +109,17 @@ export default function PartnerPage() {
   //   setPage(0);
   // };
 
+  const TABLE_HEAD = [
+    { _id: 'name', label: 'name', alignRight: false },
+    { _id: 'contact', label: 'Contact', alignRight: false },
+    { _id: 'type', label: 'Type', alignRight: false },
+    { _id: 'head_partner', label: 'Head Partner', alignRight: false },
+    { _id: 'country', label: 'country', alignRight: false },
+    { _id: '', label: 'Action', alignRight: false },
+  ];
+
   if (sortType === 'sub_head') {
-    TABLE_HEAD.slice(3, 0, { _id: 'partner_type', label: 'Partner Type', alignRight: false });
+    TABLE_HEAD.splice(2, 0, { _id: 'partner_type', label: 'Partner Type', alignRight: false });
   }
 
   const notFound = !partnersList?.partners?.length;
