@@ -104,13 +104,17 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Courses
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalCourse || 0}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
+                  {totalCourse || 0}
+                </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   School
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{totalSchool || 0}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
+                  {totalSchool || 0}
+                </Typography>
               </Grid>
               <Grid sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
@@ -124,7 +128,9 @@ export default function PartnerCheckInWidgets({
                 <Typography sx={{ color: '#637381', fontWeight: '400', fontSize: '14px' }}>
                   Partnership
                 </Typography>
-                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>{partnership || 0}</Typography>
+                <Typography sx={{ fontWeight: '400', fontSize: '14px' }}>
+                  {partnership || 0}
+                </Typography>
               </Grid>
             </Stack>
           </Stack>
