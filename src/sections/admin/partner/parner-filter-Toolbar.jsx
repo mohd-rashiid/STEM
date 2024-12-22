@@ -3,18 +3,8 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Autocomplete from '@mui/material/Autocomplete';
+import { Box, Stack, Button, TextField, InputAdornment } from '@mui/material';
 import { ExpandMore as ExpandMoreIcon, ExpandLess as ExpandLessIcon } from '@mui/icons-material';
-import {
-  Box,
-  Stack,
-  Button,
-  Select,
-  MenuItem,
-  TextField,
-  InputLabel,
-  FormControl,
-  InputAdornment,
-} from '@mui/material';
 
 import { getAllTaluk } from 'src/server/api/taluk';
 import { getAllCountry } from 'src/server/api/country';
@@ -223,8 +213,8 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
     },
   ];
 
-  const handleTypeChange = (event) => {
-    setType(event.target.value);
+  const handleAutocompleteChangeType = (newvalue) => {
+    setType(newvalue?.value);
     handleSetPage();
   };
 
@@ -284,16 +274,27 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
                 ),
               }}
             />
-            <FormControl fullWidth size="small">
-              <InputLabel id="demo-simple-select-label">Type</InputLabel>
-              <Select onChange={handleTypeChange} displayEmpty className="custom-select">
-                {typeOptions.map((option) => (
-                  <MenuItem key={option.value} title={option?.label} value={option.value}>
-                    {option.label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+            <Autocomplete
+              options={typeOptions}
+              size="small"
+              onChange={(e, v) => handleAutocompleteChangeType(v)}
+              getOptionLabel={(option) => option.label}
+              sx={{
+                flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
+                backgroundColor: 'white',
+                borderRadius: 1,
+              }}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Type"
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
             {type === 'sub_head' && (
               <Autocomplete
                 options={optionPartnerType}
@@ -345,7 +346,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="Country"
+                  label="Partner Country"
                   onChange={handleEntersCountry}
                   inputProps={{
                     ...params.inputProps,

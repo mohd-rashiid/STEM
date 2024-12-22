@@ -50,6 +50,11 @@ export default function SalesTableToolbar({ saleFilters }) {
       value: 'other',
       count: saleList?.saleCounts?.otherSalesCount ?? 0,
     },
+    {
+      label: 'Partnership',
+      value: 'partnership',
+      count: saleList?.saleCounts?.partnershipSalesCount ?? 0,
+    },
   ];
 
   return (

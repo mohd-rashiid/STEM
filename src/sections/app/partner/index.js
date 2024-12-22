@@ -46,7 +46,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
     setSelectedYear(newYear);
   };
   const totalSold =
-    (productSoldCounts?.dashboardCounts?.productSalesCount || 0) +
+    (productSoldCounts?.dashboardCounts?.partneshipSalesCount || 0) +
     (productSoldCounts?.dashboardCounts?.otherProductSalesCount || 0) +
     (productSoldCounts?.dashboardCounts?.schoolCourseSalesCount || 0) +
     (productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount || 0);
@@ -153,7 +153,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
           percentageIncrement={dashboardData?.percentageIncrement}
           incrementBalance={dashboardData?.incrementBalance}
           totalOtherProduct={productSoldCounts?.dashboardCounts?.otherProductSalesCount}
-          partnership={productSoldCounts?.dashboardCounts?.productSalesCount}
+          partnership={productSoldCounts?.dashboardCounts?.partneshipSalesCount}
           totalCourse={productSoldCounts?.dashboardCounts?.schoolCourseSalesCount}
           totalSchool={productSoldCounts?.dashboardCounts?.schoolSubscriptionSalesCount}
           totalSold={totalSold}
