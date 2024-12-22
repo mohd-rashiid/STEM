@@ -29,7 +29,7 @@ import {
   updateLmsExamCertificateDetails,
 } from 'src/server/api/lmsExamCertificate';
 
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSelect, RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 CertificateCrud.propTypes = {
   open: PropTypes.bool,
@@ -96,6 +96,7 @@ export default function CertificateCrud({
     name: Yup.string(),
     phone: Yup.string(),
     email: Yup.string().email(),
+    is_email_required: Yup.boolean(),
   });
 
   const defaultStudent = useMemo(
@@ -137,6 +138,7 @@ export default function CertificateCrud({
         email: isUpdate?.email || studentData?.email || '',
         exam: defaultExam || {},
         course: defaultCourse || {},
+        is_email_required: isUpdate?.is_email_required || false,
       };
     }
     return {
@@ -151,11 +153,10 @@ export default function CertificateCrud({
     isUpdate?.name,
     isUpdate?.phone,
     isUpdate?.email,
+    isUpdate?.is_email_required,
     studentData?.name,
     studentData?.phone,
     studentData?.email,
-    // courseData?.title,
-    // examData?.title,
     defaultStudent,
     defaultExam,
     defaultCourse,
@@ -215,6 +216,7 @@ export default function CertificateCrud({
       course: selectedCourse?.value || null,
       student: selectedStudent?.value || null,
     };
+
     const CreateCredentials = {
       state: modifiedData,
       dispatch,
@@ -232,6 +234,8 @@ export default function CertificateCrud({
     if (isUpdate?._id) {
       dispatch(updateLmsExamCertificateDetails(UpdateCredentials));
     } else {
+      // console.log('modifiedData', modifiedData);
+
       dispatch(createCertificate(CreateCredentials));
     }
   });
@@ -493,6 +497,9 @@ export default function CertificateCrud({
           required
           disabled={selectedStudent?.value}
         />
+      </Stack>
+      <Stack spacing={1.5}>
+        <RHFSwitch name="is_email_required" label="Send certificate to email" />
       </Stack>
 
       <Stack direction="row" justifyContent="end" alignItems="center" spacing={2} mb={2}>
