@@ -227,7 +227,7 @@ export const SaleItemCards = ({ handleScroll = () => {} }) => {
                 variant="caption"
                 color="#637381"
                 fontSize={13}
-                sx={{ mb: 1, height: 80 }}
+                sx={{ mb: 1, height: 93 }}
               >
                 {card.description}
               </Typography>
