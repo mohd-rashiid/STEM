@@ -39,8 +39,8 @@ import StateTableToolbar from 'src/sections/common/Region/State/State-Toolbar';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
+  { _id: 'name', label: 'Name ', alignRight: false },
   { _id: 'country', label: 'Country', alignRight: false },
-  { _id: 'state', label: 'State ', alignRight: false },
   { _id: '', label: 'Action', alignRight: false },
 ];
 

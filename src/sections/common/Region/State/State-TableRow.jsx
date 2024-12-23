@@ -31,12 +31,12 @@ export default function StateTableRow({ row, selected, onDelete }) {
   return (
     <>
       <TableRow hover selected={selected}>
-        <TableCell>
-          <Typography variant="body2">{country?.name}</Typography>
-        </TableCell>
         {/* Name */}
 
         <TableCell align="left">{name}</TableCell>
+        <TableCell>
+          <Typography variant="body2">{country?.name}</Typography>
+        </TableCell>
         <Stack direction="row">
           <IconButton size="large" color="inherit" onClick={() => setIsUpdate(true)}>
             <Iconify icon="eva:edit-fill" />
