@@ -195,6 +195,7 @@ export default function DistrictPage() {
             setSelectedcountry={setSelectedcountry}
             setSelectedState={setSelectedState}
             setType={setType}
+            setPage={setPage}
             type={Type}
             heading={{ title: 'Country list', subTitle: `Total ${districtList?.total} Country` }}
           />

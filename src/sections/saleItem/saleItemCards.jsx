@@ -193,7 +193,6 @@ export const SaleItemCards = ({ handleScroll = () => {} }) => {
         </Grid>
       ))}
 
-      {/* Other Cards */}
       {cards?.slice(1).map((card, index) => (
         <Grid key={index} item xs={12} sm={6} md={6}>
           <Card
@@ -227,7 +226,7 @@ export const SaleItemCards = ({ handleScroll = () => {} }) => {
                 variant="caption"
                 color="#637381"
                 fontSize={13}
-                sx={{ mb: 1, height: 80 }}
+                sx={{ mb: 1, height: 93 }}
               >
                 {card.description}
               </Typography>
