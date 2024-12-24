@@ -7,8 +7,11 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
 import Label from 'src/components/label/label';
+import { useSettingsContext } from 'src/components/settings';
 
 export default function BulkCertificateTableRow({ row, selected }) {
+  const settings = useSettingsContext();
+
   const { title, total_count, success_count, status, type, download_url } = row;
 
   const handleStatus = (value) => {
@@ -29,22 +32,22 @@ export default function BulkCertificateTableRow({ row, selected }) {
       case 'exam':
         return {
           color: 'secondary',
-          bg: '#C7A5FF',
+          bg: settings?.themeMode === 'dark' ? '#493669' : '#C7A5FF',
         };
       case 'course':
         return {
           color: 'info',
-          bg: '#9CD7FF',
+          bg: settings?.themeMode === 'dark' ? '#5f88a3' : '#9CD7FF',
         };
       case 'other':
         return {
           color: 'default',
-          bg: '#EBEBEB',
+          bg: settings?.themeMode === 'dark' ? '#ffffff' : '#EBEBEB',
         };
       default:
         return {
           color: 'default',
-          bg: '#EBEBEB',
+          bg: settings?.themeMode === 'dark' ? '#ffffff' : '#EBEBEB',
         };
     }
   };

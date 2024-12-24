@@ -12,8 +12,11 @@ import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
+import { useSettingsContext } from 'src/components/settings';
 
 export default function PartnerFilterToolbar({ partnerFilters }) {
+  const settings = useSettingsContext();
+
   const { talukList, countryList, districtList, stateList, partnerTypes } = useSelector(
     (state) => ({
       countryList: state.country.country,
@@ -247,7 +250,12 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
         <Stack
           spacing={2}
           p={2}
-          sx={{ backgroundColor: '#F4F6F8', borderRadius: '12px', width: '100%' }}
+          sx={{
+            backgroundColor: settings?.themeMode === 'dark' ? 'unset' : '#F4F6F8',
+            borderRadius: '12px',
+            width: '100%',
+            border: settings?.themeMode === 'dark' ? '1px solid #7a7a7a' : 'unset'
+          }}
         >
           <Box
             columnGap={1.7}
@@ -265,7 +273,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               size="small"
               onChange={handleFilterName}
               placeholder="Search Partner"
-              className="custom-search"
+              className={settings?.themeMode === 'dark' ? '' : 'custom-search'}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -281,7 +289,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               getOptionLabel={(option) => option.label}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
+                backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                 borderRadius: 1,
               }}
               renderInput={(params) => (
@@ -303,7 +311,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
                 getOptionLabel={(option) => option.label}
                 sx={{
                   flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                  backgroundColor: 'white',
+                  backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                   borderRadius: 1,
                 }}
                 renderInput={(params) => (
@@ -340,7 +348,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               onChange={handleAutocompleteChangeCountry}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
+                backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                 borderRadius: 1,
               }}
               renderInput={(params) => (
@@ -361,7 +369,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               onChange={(e, v) => handleAutocompleteChangeState(v)}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
+                backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                 borderRadius: 1,
               }}
               getOptionLabel={(option) => option.label}
@@ -379,7 +387,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               onChange={(e, v) => handleAutocompleteChangeDistrict(v)}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
+                backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                 borderRadius: 1,
               }}
               getOptionLabel={(option) => option.label}
@@ -397,7 +405,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
               onChange={(e, v) => handleAutocompleteChangeTaluk(v)}
               sx={{
                 flex: { xs: '1 1 100%', sm: '1 1 calc(25% - 16px)' },
-                backgroundColor: 'white',
+                backgroundColor: settings?.themeMode === 'dark' ? 'unset' : 'white',
                 borderRadius: 1,
               }}
               getOptionLabel={(option) => option.label}

@@ -148,12 +148,12 @@ export default function EarningListView() {
     const partnerFilterValue = {
       partnerFilterValue: {
         search: partnerSerach,
-        partnerType,
+        partnerType: partnerType?.value,
         type,
-        country: parnterCountry,
-        state: partnerState,
-        district: partnerDistrict,
-        taluk: partnerTaluk,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
       },
     };
     const credentials = {
@@ -169,12 +169,12 @@ export default function EarningListView() {
     dispatch(getExcelDetailsV3(credentials));
   }, [
     dispatch,
-    parnterCountry,
-    partnerDistrict,
+    parnterCountry?.value,
+    partnerDistrict?.value,
     partnerSerach,
-    partnerState,
-    partnerTaluk,
-    partnerType,
+    partnerState?.value,
+    partnerTaluk?.value,
+    partnerType?.value,
     searchText,
     selectedCountry?.value,
     selectedDistrict?.value,
