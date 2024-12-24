@@ -254,7 +254,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
             backgroundColor: settings?.themeMode === 'dark' ? 'unset' : '#F4F6F8',
             borderRadius: '12px',
             width: '100%',
-            border: settings?.themeMode === 'dark' ? '1px solid #7a7a7a' : 'unset'
+            border: settings?.themeMode === 'dark' ? '1px solid #7a7a7a' : 'unset',
           }}
         >
           <Box
