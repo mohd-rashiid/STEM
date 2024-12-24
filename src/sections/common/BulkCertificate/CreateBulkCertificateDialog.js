@@ -12,19 +12,12 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import DownloadIcon from '@mui/icons-material/Download';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import {
-  Box,
-  Stack,
-  Dialog,
-  Typography,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from '@mui/material';
+import { Box, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
 
 import { createBulkCertificate } from 'src/server/api/bulkCertificate';
 
 import Iconify from 'src/components/iconify';
+import { useSettingsContext } from 'src/components/settings';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 CreateBulkCertificateDialog.propTypes = {
@@ -33,6 +26,7 @@ CreateBulkCertificateDialog.propTypes = {
 };
 
 export default function CreateBulkCertificateDialog({ open, setOpen }) {
+  const settings = useSettingsContext();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
@@ -187,6 +181,7 @@ export default function CreateBulkCertificateDialog({ open, setOpen }) {
                     variant="body2"
                     display="flex"
                     alignItems="center"
+                    color={settings?.themeMode === 'dark' ? '#7b9ce6' : 'unset'}
                   >
                     <DownloadIcon fontSize="small" />
                     download sample
@@ -206,7 +201,7 @@ export default function CreateBulkCertificateDialog({ open, setOpen }) {
                 )}
               </Box>
 
-              <DialogActions>
+              <Stack direction="row" justifyContent="end" spacing={1} my={2}>
                 <LoadingButton
                   sx={{
                     backgroundColor: '#418E8C',
@@ -223,7 +218,7 @@ export default function CreateBulkCertificateDialog({ open, setOpen }) {
                 <Button autoFocus onClick={handleClose}>
                   Cancel
                 </Button>
-              </DialogActions>
+              </Stack>
             </Stack>
           </FormProvider>
         </DialogContent>
