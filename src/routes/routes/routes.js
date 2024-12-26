@@ -219,14 +219,6 @@ const lmsRoutes = [
         ),
       },
       {
-        path: 'verify-certificate',
-        element: (
-          <PublicGuard isProtected>
-            <CertificateVerificationPage />
-          </PublicGuard>
-        ),
-      },
-      {
         // remove incept option from this page
         path: 'exams/:id/over',
         element: (
@@ -236,6 +228,14 @@ const lmsRoutes = [
         ),
       },
     ],
+  },
+  {
+    path: 'verify-certificate',
+    element: (
+      <MainLayout fallback={<SplashScreen />}>
+        <CertificateVerificationPage />
+      </MainLayout>
+    ),
   },
 ];
 
