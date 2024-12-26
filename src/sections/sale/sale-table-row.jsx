@@ -72,6 +72,7 @@ export default function SaleTableRow({
   const getSaleItemDetails = () => {
     switch (type) {
       case 'other':
+      case 'partnership':
         return {
           title: other_product?.title,
           subtitle: 'Registration',

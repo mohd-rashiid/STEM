@@ -81,7 +81,7 @@ export default function AccountPopover({ changeTheme }) {
   if (role === 'student') {
     OPTIONS.push({
       label: 'Verify Certificate',
-      linkTo: paths.auth.verify_certificate,
+      linkTo: paths.public.verify_certificate,
     });
   }
 
