@@ -598,7 +598,7 @@ export default function PartnerPage() {
                           <Typography>{phoneNumber}</Typography>
                           <Typography sx={{ color: '#919EAB' }}>{email}</Typography>
                         </TableCell>{' '}
-                        {type === 'sub_head' && sortType!== '' && (
+                        {type === 'sub_head' && sortType !== '' && (
                           <TableCell>{partner_type?.title || '------'}</TableCell>
                         )}
                         <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
