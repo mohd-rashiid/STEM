@@ -595,7 +595,7 @@ export default function PartnerPage() {
                         </TableCell>
                         {/* <Typography></Typography> */}
                         <TableCell align="left">
-                          <Typography>{phoneNumber}</Typography>
+                          <Typography>{phone ? phoneNumber : '------'}</Typography>
                           <Typography sx={{ color: '#919EAB' }}>{email}</Typography>
                         </TableCell>{' '}
                         {type === 'sub_head' && sortType !== '' && (
