@@ -1,0 +1,183 @@
+import * as Yup from 'yup';
+import PropTypes from 'prop-types';
+import { useForm } from 'react-hook-form';
+import { useMemo, useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { LoadingButton } from '@mui/lab';
+import Button from '@mui/material/Button';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+// @mui
+import {
+  Box,
+  Stack,
+  Dialog,
+  TextField,
+  DialogTitle,
+  Autocomplete,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
+
+import { getAllState } from 'src/server/api/state';
+import { createDistrict, updateDistrictDetails } from 'src/server/api/district';
+
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
+
+CreateDistrictDialog.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  isUpdate: PropTypes.object,
+};
+
+export default function CreateDistrictDialog({ open, setOpen, isUpdate }) {
+  const theme = useTheme();
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+
+  const dispatch = useDispatch();
+  const { loading, stateList } = useSelector((state) => ({
+    loading: state.district.loading,
+    stateList: state.state.stateList,
+  }));
+
+  const isUpdateMode = Boolean(isUpdate?._id);
+  const [selectedState, setSelectedState] = useState(null);
+  const [stateSearchText, setCountrySearchText] = useState('');
+
+  // Prefill default values based on the isUpdate data
+  const defaultValues = useMemo(
+    () => ({
+      name: isUpdate?.name || '',
+    }),
+    [isUpdate]
+  );
+
+  const RegisterSchema = Yup.object().shape({
+    name: Yup.string().required('Name is required'),
+  });
+
+  const methods = useForm({
+    resolver: yupResolver(RegisterSchema),
+    defaultValues,
+  });
+
+  const { reset, handleSubmit } = methods;
+
+  const onSubmit = handleSubmit(async (formData) => {
+    if (isUpdateMode) {
+      dispatch(
+        updateDistrictDetails({
+          state: { ...formData, state: selectedState?.value },
+          districtId: isUpdate._id,
+          dispatch,
+          handleClose,
+        })
+      );
+    } else {
+      const credentials = {
+        ...formData,
+        state: selectedState?.value,
+      };
+      dispatch(createDistrict({ state: credentials, dispatch, handleClose }));
+    }
+  });
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: stateSearchText,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, stateSearchText]);
+
+  useEffect(() => {
+    if (isUpdate && isUpdate.state) {
+      const stateOption = {
+        label: isUpdate.state.name,
+        value: isUpdate.state._id,
+      };
+      setSelectedState(stateOption);
+    }
+  }, [isUpdate]);
+
+  const optionState = [
+    { label: 'All', value: '' },
+    ...(stateList.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleCountryAutocompleteChange = (e, newValue) => {
+    setSelectedState(newValue || null);
+  };
+
+  const handleCountryTextFieldChange = (event) => {
+    setCountrySearchText(event.target.value);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    reset(defaultValues);
+    setSelectedState(null);
+  };
+
+  return (
+    <Dialog
+      fullScreen={fullScreen}
+      open={open}
+      onClose={handleClose}
+      aria-labelledby="responsive-dialog-title"
+    >
+      <DialogTitle id="responsive-dialog-title">
+        {isUpdateMode ? 'Update District' : 'Create District'}
+      </DialogTitle>
+      <DialogContent sx={{ minWidth: '450px' }}>
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <Stack direction="column" spacing={2} mt={1}>
+            <RHFTextField required name="name" label="Name" fullWidth />
+            <Autocomplete
+              id="state-select"
+              options={optionState}
+              autoHighlight
+              getOptionLabel={(option) => option.label || ''}
+              onChange={handleCountryAutocompleteChange}
+              value={selectedState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  name="district"
+                  label="State"
+                  onChange={handleCountryTextFieldChange}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                  fullWidth
+                />
+              )}
+              fullWidth
+            />
+          </Stack>
+          <DialogActions sx={{ mt: 3 }}>
+            <Button onClick={handleClose} sx={{ color: 'black' }}>
+              Cancel
+            </Button>
+            <LoadingButton type="submit" variant="contained" color="success" loading={loading}>
+              {isUpdateMode ? 'Update' : 'Create'}
+            </LoadingButton>
+          </DialogActions>
+        </FormProvider>
+      </DialogContent>
+    </Dialog>
+  );
+}

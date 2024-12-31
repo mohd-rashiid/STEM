@@ -1,11 +1,8 @@
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
-import Tab from '@mui/material/Tab';
-import { Chip } from '@mui/material';
-import Tabs from '@mui/material/Tabs';
 import Card from '@mui/material/Card';
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
@@ -14,27 +11,22 @@ import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
-import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
-import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { fDate, isAfter } from 'src/utils/format-time';
+import { fDate } from 'src/utils/format-time';
 
-import { getAllSale } from 'src/server/api/sale';
+import { getAllSaleV3 } from 'src/server/api/sale';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { useSnackbar } from 'src/components/snackbar';
-import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
@@ -48,63 +40,45 @@ import {
 } from 'src/components/table';
 
 import SaleTableRow from 'src/sections/sale/sale-table-row';
-import SaleTableToolbar from 'src/sections/sale/sale-table-toolbar';
+import SalesTableToolbar from 'src/sections/sale/sales-table-toolbar';
 import SaleSingleViewDialogDialog from 'src/sections/sale/sale-single-view';
-
-// ----------------------------------------------------------------------
+import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolbar';
 
 // ----------------------------------------------------------------------
 
 export default function SaleListView() {
-  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const theme = useTheme();
   const settings = useSettingsContext();
-  const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
   const { loading, saleList, excelData } = useSelector((state) => ({
     loading: state.sale.loading,
-    saleList: state.sale.sale,
+    saleList: state.sale.saleV3,
     excelData: state.excel.ExcelData,
   }));
-  const [saleType, setSaleType] = useState('');
-  const [saleTypeLabel, setSaleTypeLabel] = useState();
-  console.log(saleTypeLabel);
-
-  const [selectedPartner, setSelectedPartner] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState('');
 
   const [saleSingleViewDialog, setSaleSingleViewDialog] = useState(false);
   const [saleId, setSaleId] = useState({});
-
-  const identifier = 'admin-sale';
-  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
-
-  // const [selectedServices, setSelectedServices] = useState([]);
-
-  // console.log(type);
-  // const handleServiceChange = (selected) => {
-  //   setSelectedServices(selected);
-  // };
-
-  // Pass the selected values to the SecondModel as a prop
-  // const propsForSecondModel = {
-  //   type,
-  //   selectedServices,
-  // };
-
-  const [searchText, setSearchText] = useState();
+  const [partnerSerach, setPartnerSearchText] = useState();
+  const [type, setType] = useState();
+  const [partnerType, setPartnerType] = useState();
+  const [parnterCountry, setPartnerCountry] = useState();
+  const [partnerState, setPartnerState] = useState();
+  const [partnerDistrict, setPartnerDistrict] = useState();
+  const [partnerTaluk, setPartnerTaluk] = useState();
+  const [sort, setSort] = useState('');
+  const [tableData, setTableData] = useState([]);
   const [sortDate, setSortDate] = useState({
     from: '',
     to: '',
   });
-  const [sort, setSort] = useState('');
 
-  const [tableData, setTableData] = useState([]);
+  const identifier = 'admin-sale';
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const totalPage = saleList?.total;
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
@@ -116,57 +90,55 @@ export default function SaleListView() {
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
+
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType: partnerType?.value,
+        type,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
+      },
+    };
+
     const credentials = {
       page: table.page + 1,
-      search: searchText || '',
-      // date: sortDate,
       limit: storedRowsPerPage || table.rowsPerPage,
-      partner: selectedPartner?.value,
-      status: sort,
-
-      type: saleType,
+      type: sort,
       date: sortDate,
-      // sort,.
+      state: partnerFilterValue || {},
       dispatch,
-      country: selectedCountry?.value,
     };
-    dispatch(getAllSale(credentials));
+    dispatch(getAllSaleV3(credentials));
   }, [
     dispatch,
-    searchText,
     sort,
     sortDate,
     table.page,
     table.rowsPerPage,
     storedRowsPerPage,
-    saleType,
-    selectedPartner?.value,
-    selectedCountry?.value,
+    partnerSerach,
+    partnerType,
+    type,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    partnerTaluk,
   ]);
 
   useEffect(() => {
     setTableData(saleList?.sales);
   }, [saleList]);
 
-  // useEffect(() => {
-  //   if (saleType || selectedCountry?.value || selectedPartner?.value) {
-  //     table.setPage(0);
-  //   }
-  // }, [saleType, selectedCountry, selectedPartner, table]);
-
   const handleEditClick = (row) => {
-    // console.log(row);
     if (row) {
       setSaleId(row);
     }
     setSaleSingleViewDialog(true);
   };
-  const dateError = isAfter(sortDate.from, sortDate.to);
-
-  // console.log(dateError);
-
-  const dataInPage = [];
 
   const denseHeight = table.dense ? 56 : 56 + 20;
 
@@ -174,101 +146,38 @@ export default function SaleListView() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  const TABS = [
-    { value: '', label: 'All', color: 'default', count: saleList?.count?.allCount ?? 0 },
-    {
-      value: 'processing',
-      label: 'Processing',
-      color: 'info',
-      count: saleList?.count?.processing ?? 0,
-    },
-    {
-      value: 'approved',
-      label: 'Approved',
-      color: 'success',
-      count: saleList?.count?.approved ?? 0,
-    },
-    {
-      value: 'rejected',
-      label: 'Rejected',
-      color: 'error',
-      count: saleList?.count?.rejected ?? 0,
-    },
-  ];
-
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData?.filter((row) => row.id !== id);
-
-      enqueueSnackbar('Delete success!');
-
-      setTableData(deleteRow);
-
-      table.onUpdatePageDeleteRow(dataInPage?.length);
-    },
-    [dataInPage?.length, enqueueSnackbar, table, tableData]
-  );
-
-  const handleDeleteRows = () => {};
-
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
-
-  const handleViewRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.details(id));
-    },
-    [router]
-  );
-  // const handleFilters = (type) => {
-  //   switch (type) {
-  //     case 'Date':
-  //       setSortDate();
-  //       break;
-  //     case 'Search':
-  //       setSearchText();
-  //       break;
-
-  //     case 'Sale Type':
-  //    setSaleType();
-  // setSaleTypeLabel();
-  //       break;
-  //     case 'Status':
-  //       setSort();
-  //       break;
-
-  //     case 'Reset':
-  // setSaleTypeLabel();
-  //       setSaleType();
-  //       setSearchText();
-  //       setSortDate();
-
-  //       break;
-
-  //     default:
-  //       break;
-  //   }
-  // };
   useEffect(() => {
+    const partnerFilterValue = {
+      partnerFilterValue: {
+        search: partnerSerach,
+        partnerType: partnerType?.value,
+        type,
+        country: parnterCountry?.value,
+        state: partnerState?.value,
+        district: partnerDistrict?.value,
+        taluk: partnerTaluk?.value,
+      },
+    };
     const credentials = {
       module_type: 'sale',
-      sort: '',
       date: sortDate,
-      search: '',
-      partner: selectedPartner?.value,
-      partner_type: '',
-      lab_model: '',
-      status: sort,
-      type: saleType,
-      country: selectedCountry?.value,
+      type: sort,
+      state: partnerFilterValue || {},
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, saleType, sort, sortDate, selectedPartner?.value, selectedCountry?.value]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [
+    dispatch,
+    parnterCountry?.value,
+    partnerDistrict?.value,
+    partnerSerach,
+    partnerState?.value,
+    partnerTaluk?.value,
+    partnerType?.value,
+    sort,
+    sortDate,
+    type,
+  ]);
 
   const getSaleItemDetails = (item) => {
     switch (item?.type) {
@@ -315,6 +224,39 @@ export default function SaleListView() {
     partner: item?.partner?.name ?? '',
     status: item?.status,
   }));
+
+  const handleSetPage = () => {
+    table.setPage(0);
+  };
+
+  const handleChangeTab = (value) => {
+    setSort(value);
+    handleSetPage();
+  };
+
+  const partnerFilters = {
+    setPartnerSearchText,
+    setType,
+    setPartnerType,
+    setPartnerCountry,
+    setPartnerState,
+    setPartnerDistrict,
+    setPartnerTaluk,
+    type,
+    parnterCountry,
+    partnerState,
+    partnerDistrict,
+    handleSetPage,
+  };
+
+  const saleFilters = {
+    saleList,
+    sort,
+    handleChangeTab,
+    sortDate,
+    setSortDate,
+    handleSetPage,
+  };
 
   return (
     <>
@@ -377,85 +319,8 @@ export default function SaleListView() {
         />
 
         <Card>
-          <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
-            <Tabs
-              value={sort}
-              onChange={(e, newValue) => {
-                setSort(newValue);
-                table.setPage(0);
-              }}
-              sx={{
-                px: 2.5,
-                boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-              }}
-            >
-              {TABS?.map((tab) => (
-                <Tab
-                  key={tab.value}
-                  value={tab.value}
-                  label={tab.label}
-                  iconPosition="end"
-                  icon={
-                    <Label
-                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
-                      color={tab.color}
-                    >
-                      {tab.count}
-                    </Label>
-                  }
-                />
-              ))}
-            </Tabs>
-
-            <Chip
-              color="success"
-              variant="filled"
-              size="small"
-              sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-              label={`Total ${sort} Sale Value: ₹ ${saleList?.totalSalesAmount}`}
-            />
-          </Stack>
-          <SaleTableToolbar
-            filters={sort}
-            isSearchAvailable
-            type={saleType}
-            setType={setSaleType}
-            setSaleTypeLabel={setSaleTypeLabel}
-            setSelectedPartner={setSelectedPartner}
-            setSelectedCountry={setSelectedCountry}
-            setPage={table?.setPage}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
-            dateError={dateError}
-            dateFilter={{ state: sortDate, setState: setSortDate }}
-            // add other filters dropdown
-          />
-          {/* {!table?.dense && (saleTypeLabel || sortDate || searchText) && (
-            <SaleTableFiltersResult
-              filters={[
-                {
-                  title: 'Sale Type',
-                  value: saleTypeLabel,
-                },
-                {
-                  title: 'Partner Type',
-                  value: selectedPartnerType?.label,
-                },
-                {
-                  title: 'Partner',
-                  value: selectedPartner?.label,
-                },
-
-                {
-                  title: 'Search',
-                  value: searchText,
-                },
-              ]}
-              onFilters={handleFilters}
-              onResetFilters={handleFilters}
-              results={tableData?.length}
-              sx={{ p: 2.5, pt: 0 }}
-            />
-          )} */}
+          <PartnerFilterToolbar partnerFilters={partnerFilters} />
+          <SalesTableToolbar saleFilters={saleFilters} />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
             <TableSelectedAction
@@ -525,9 +390,6 @@ export default function SaleListView() {
                       row={row}
                       selected={table?.selected?.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
                     />
@@ -555,29 +417,6 @@ export default function SaleListView() {
           />
         </Card>
       </Container>
-
-      <ConfirmDialog
-        open={confirm.value}
-        onClose={confirm.onFalse}
-        title="Delete"
-        content={
-          <>
-            Are you sure want to delete <strong> {table.selected.length} </strong> items?
-          </>
-        }
-        action={
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => {
-              handleDeleteRows();
-              confirm.onFalse();
-            }}
-          >
-            Delete
-          </Button>
-        }
-      />
     </>
   );
 }

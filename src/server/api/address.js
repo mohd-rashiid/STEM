@@ -8,11 +8,10 @@ export const getAllState = createAsyncThunk(
   async ({ page, search, limit, dispatch, countryId }) => {
     try {
       const response = await get(
-        `/state/all?country=${countryId && countryId}&page=${page && page}&search=${
-          search && search
-        }&limit=${limit && limit}`
+        `/state/all?country=${countryId || ''}&page=${page || 1}&search=${
+          search || ''
+        }&limit=${limit || 5}`
       );
-      console.log('state response', response);
       if (response) {
         return response;
       }
@@ -28,12 +27,13 @@ export const getAllDistrict = createAsyncThunk(
   'district/list',
   async ({ page, search, limit, dispatch, stateId }) => {
     try {
+      console.log('api for district');
+
       const response = await get(
-        `/district/all?state=${stateId && stateId}&page=${page && page}&search=${
-          search && search
-        }&limit=${limit && limit}`
+        `/district/all?state=${stateId || ''}&page=${page || 1}&search=${
+          search || ''
+        }&limit=${limit || 5}`
       );
-      console.log(response);
       if (response) {
         return response;
       }

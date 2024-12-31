@@ -78,6 +78,12 @@ export default function AccountPopover({ changeTheme }) {
         role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
     });
   }
+  // if (role === 'student') {
+  //   OPTIONS.push({
+  //     label: 'Verify Certificate',
+  //     linkTo: paths.public.verify_certificate,
+  //   });
+  // }
 
   // const signOff = async () => {
   //   popover.onClose();

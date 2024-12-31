@@ -385,7 +385,7 @@ export default function PartnerPage({ filterData }) {
                           {name}
                         </Stack>
                       </TableCell>
-                      <TableCell align="left">{phoneNumber}</TableCell>
+                      <TableCell align="left">{phone ? phoneNumber : '-----'}</TableCell>
                       <TableCell align="left">
                         <Chip
                           color="default"

@@ -46,12 +46,15 @@ export default function StudentCertificateTableRow({
     title,
     name,
     phone,
+    exam,
     email,
     student_exam,
     _id,
     image,
     country_code,
   } = row;
+
+  console.log('row of student certificate', row);
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -148,9 +151,9 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{email}</TableCell>
 
-          <TableCell>{student_exam?.exam?.title || '------'}</TableCell>
+          <TableCell sx={{ width: '100%' }}>{exam?.title || '------'}</TableCell>
 
-          <TableCell>{student_exam?.course?.title || '------'}</TableCell>
+          <TableCell>{exam?.course || '------'}</TableCell>
 
           <TableCell>
             <Button variant="outlined" onClick={handleDownloadPDF} disabled={!image?.url}>

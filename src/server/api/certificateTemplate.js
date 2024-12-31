@@ -103,3 +103,28 @@ export const deleteCertificateTemplate = createAsyncThunk(
     }
   }
 );
+
+export const verifyCertificate = createAsyncThunk(
+  'verify/certificate',
+  async ({ certificateNumber, dispatch, setIsVerify }) => {
+    try {
+      const response = await get(`/student-certificate/verify/${certificateNumber}`);
+      if (response) {
+        if (setIsVerify) {
+          setIsVerify(true);
+        }
+        // if (setCertificateLoading) {
+        //   setCertificateLoading(true);
+        //   setTimeout(() => {
+        //     setCertificateLoading(false);
+        //   }, 2000);
+        // }
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

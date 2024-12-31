@@ -30,10 +30,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function SaleTableRow({
   row,
   selected,
-  onSelectRow,
-  onViewRow,
-  onEditRow,
-  onDeleteRow,
   loading,
   colSpan,
   handleEditClick,
@@ -64,34 +60,19 @@ export default function SaleTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
-  console.log('tabvalue', tab);
-  // const currency = CurrencySwitch();
-  // console.log(partnerType === 'country_head');
 
-  // const handleDeleteConfirmClick = (_id) => {
-  //   const credentials = {
-  //     dispatch,
-  //     saleId: _id,
-  //   };
-  //   dispatch(deleteSale(credentials));
-  // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
       saleId: id,
-      // Add other necessary properties if needed
     };
-
     dispatch(deleteSale(credentials));
-
-    // Optionally, close the delete dialog if needed
-    // handleCloseDeleteDialog();
   };
-  // console.log(currency);
 
   const getSaleItemDetails = () => {
     switch (type) {
       case 'other':
+      case 'partnership':
         return {
           title: other_product?.title,
           subtitle: 'Registration',
@@ -124,9 +105,6 @@ export default function SaleTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
           <TableCell>
             <Typography
               sx={{ textTransform: 'capitalize', marginLeft: '5px', cursor: 'pointer' }}
@@ -326,10 +304,6 @@ export default function SaleTableRow({
 }
 
 SaleTableRow.propTypes = {
-  onDeleteRow: PropTypes.func,
-  onEditRow: PropTypes.func,
-  onSelectRow: PropTypes.func,
-  onViewRow: PropTypes.func,
   row: PropTypes.object,
   selected: PropTypes.bool,
   loading: PropTypes.bool,
