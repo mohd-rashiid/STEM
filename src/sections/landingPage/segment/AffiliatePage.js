@@ -92,7 +92,9 @@ function AffiliatePage({ featuresBoxes }) {
               <Grid item xs={12} md={6}>
                 {/* Add your inputs here */}
                 <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
-                  <Typography className="lab-experience-box-title">Company Promoter Marketing</Typography>
+                  <Typography className="lab-experience-box-title">
+                    Company Promoter Marketing
+                  </Typography>
                   <Stack>
                     <Typography
                       className="affiliate-box-title-description"
