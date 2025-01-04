@@ -92,7 +92,7 @@ function AffiliatePage({ featuresBoxes }) {
               <Grid item xs={12} md={6}>
                 {/* Add your inputs here */}
                 <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
-                  <Typography className="lab-experience-box-title">Affiliate Marketing</Typography>
+                  <Typography className="lab-experience-box-title">Company Promoter Marketing</Typography>
                   <Stack>
                     <Typography
                       className="affiliate-box-title-description"
@@ -102,7 +102,7 @@ function AffiliatePage({ featuresBoxes }) {
                       {`Elevate your income by showcasing STEM-Xpert products within your local community, network, or
                         on social media platforms. If you're a marketing enthusiast with influential skills, adept at
                         driving traffic, and skilled in building relationships with potential customers, seize the
-                        opportunity to collaborate with STEM-Xpert and thrive as a successful Affiliate Marketer.`}
+                        opportunity to collaborate with STEM-Xpert and thrive as a successful Company Promoter Marketer.`}
                     </Typography>
                     <Typography
                       className="affiliate-box-title-description"
@@ -113,7 +113,7 @@ function AffiliatePage({ featuresBoxes }) {
                       support, along with the necessary resources for your success. Each partner
                       will receive a personalized dashboard for tracking sales activity and
                       monitoring referral income. Join forces with STEM-Xpert and embark on a
-                      journey towards lucrative affiliate marketing success.
+                      journey towards lucrative Company Promoter marketing success.
                     </Typography>
                   </Stack>
                 </Stack>
@@ -130,7 +130,7 @@ function AffiliatePage({ featuresBoxes }) {
                       className="px-5"
                       sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Become an Affiliate Partner
+                      Become an Company Promoter Partner
                     </Button>
                   </Link>
                 </Stack>

@@ -255,7 +255,7 @@ export default function PartnerPage() {
       count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
     },
     {
-      label: 'Affiliates',
+      label: 'Company Promoter',
       value: 'affiliate',
       color: 'warning',
       count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
