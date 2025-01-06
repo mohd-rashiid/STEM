@@ -90,7 +90,7 @@ export default function CreateOtherProduct() {
     return {
       title: '',
       description: '',
-      base_price:0,
+      base_price: 0,
       price: 0,
       offer_price: 0,
       partner_commission_amount: 0,
@@ -170,9 +170,8 @@ export default function CreateOtherProduct() {
         updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
       );
     } else {
+      console.log('credentials', credentials);
 
-      console.log('credentials',credentials);
-      
       dispatch(createOtherProduct({ ...credentials, navigate }));
     }
   });
