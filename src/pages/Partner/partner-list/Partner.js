@@ -198,7 +198,7 @@ export default function PartnerPage({ filterData }) {
     { value: '', label: 'All', color: 'default', count: partnersList?.total },
     {
       value: 'affiliate',
-      label: 'Affiliate',
+      label: 'Company Promoter',
       color: 'info',
       count: partnersList?.count?.affiliate,
     },

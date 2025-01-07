@@ -500,7 +500,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       )}
       <Stack mb={2}>
         <RHFSelect name="type" label="Type">
-          <MenuItem value="affiliate">Affiliate</MenuItem>
+          <MenuItem value="affiliate">Company Promoter</MenuItem>
           <MenuItem value="franchise">Learning Center</MenuItem>
           {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
           <MenuItem value="sub_head">Sub Partner</MenuItem>
