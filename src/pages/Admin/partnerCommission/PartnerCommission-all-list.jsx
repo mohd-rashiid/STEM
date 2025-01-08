@@ -134,7 +134,7 @@ export default function PartneredCommission() {
     selectedCountry?.value,
     sort,
     storedRowsPerPage,
-    type
+    type,
   ]);
 
   useEffect(() => {
@@ -272,7 +272,7 @@ export default function PartneredCommission() {
 
   const handleClose = () => {
     setOpenCreatePartnerCommissionDialog(false);
-    dispatch(clearPartnerCommissionByPartnerType())
+    dispatch(clearPartnerCommissionByPartnerType());
     setOpenCountryId({});
     const credentials = {
       page: table.page + 1,
@@ -296,8 +296,8 @@ export default function PartneredCommission() {
   };
 
   const handleTypeChange = (value) => {
-    setType(value)
-  }
+    setType(value);
+  };
 
   return (
     <>
