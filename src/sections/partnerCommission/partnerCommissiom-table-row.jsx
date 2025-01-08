@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Stack, Typography } from '@mui/material';
+import { Chip, Stack, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -127,20 +127,28 @@ export default function PartnerCommissionTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-        <TableCell>{partner_type?.title}</TableCell>
+        <TableCell>{partner_type?.title || 'N/A'}</TableCell>
 
         <TableCell>
-          <Typography variant="caption">{direct_commission}</Typography>
+          <Typography variant="caption">{direct_commission} %</Typography>
         </TableCell>
         <TableCell>
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-            {hierarchy_commission}
+            {hierarchy_commission} %
           </Typography>
         </TableCell>
-        <TableCell align="left">
+        {/* <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-            {type}
+            {sale_item_type}
           </Typography>
+        </TableCell> */}
+        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+          {type === 'country_head' && <Chip label="Partner" color="warning" size="small" />}
+          {type === 'sub_head' && <Chip label="Sub Partner" color="warning" size="small" />}
+          {type === 'affiliate' && <Chip label="Company Promoter" color="warning" size="small" />}
+          {type !== 'country_head' && type !== 'sub_head' && type !== 'affiliate' && (
+            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+          )}
         </TableCell>
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">

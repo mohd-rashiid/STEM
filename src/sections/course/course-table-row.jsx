@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Switch, Typography } from '@mui/material';
+import { Stack, Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -46,7 +46,7 @@ export default function CourseTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, description, lab_model, images, _id, is_active } = row;
+  const { title, description, lab_model, images, _id, is_active, price, offer_price } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -136,6 +136,21 @@ export default function CourseTableRow({
         </TableCell>
         <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
           {title}
+        </TableCell>
+        <TableCell>
+          <Stack direction="row" alignItems="center" spacing={1}>
+            {offer_price > 0 && (
+              <Typography
+                variant="caption"
+                sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+              >
+                ₹{price}
+              </Typography>
+            )}
+            <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+              ₹{offer_price > 0 ? offer_price : price}
+            </Typography>
+          </Stack>
         </TableCell>
         {/* <TableCell>
             <Label

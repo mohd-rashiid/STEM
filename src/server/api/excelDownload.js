@@ -27,6 +27,7 @@ export const getExcelDetails = createAsyncThunk(
     listType,
     otherProductId,
     filterValue,
+    saleItemType,
   }) => {
     try {
       const response = await get(
@@ -38,7 +39,7 @@ export const getExcelDetails = createAsyncThunk(
           type || ''
         }&country=${country || ''}&state=${stateId || ''}&district=${districtId || ''}&taluk=${talukId || ''}&school=${school || ''}&class=${classID || ''}&student=${
           student || ''
-        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}`
+        }&student_exam=${student_exam || ''}&other_product=${otherProductId || ''}&filterValue=${filterValue || ''}&sale_item_type=${saleItemType || ''}`
       );
       if (response) {
         return response;
