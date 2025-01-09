@@ -139,18 +139,18 @@ export default function AccountPopover({ changeTheme }) {
     ? `+${handleProfileData()?.countryCode} ${handleProfileData()?.phone}`
     : handleProfileData()?.phone;
 
-    const handleLabel = (value) => {
-      switch (value) {
-        case 'country_head':
-          return 'Partner';
-        case 'sub_head':
-          return 'Sub Partner';
-        case 'affiliate':
-          return 'Company Promoter';
-        default:
-          return 'Franchise';
-      }
-    };
+  const handleLabel = (value) => {
+    switch (value) {
+      case 'country_head':
+        return 'Partner';
+      case 'sub_head':
+        return 'Sub Partner';
+      case 'affiliate':
+        return 'Company Promoter';
+      default:
+        return 'Franchise';
+    }
+  };
 
   return (
     <>
