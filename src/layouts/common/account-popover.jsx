@@ -139,6 +139,19 @@ export default function AccountPopover({ changeTheme }) {
     ? `+${handleProfileData()?.countryCode} ${handleProfileData()?.phone}`
     : handleProfileData()?.phone;
 
+    const handleLabel = (value) => {
+      switch (value) {
+        case 'country_head':
+          return 'Partner';
+        case 'sub_head':
+          return 'Sub Partner';
+        case 'affiliate':
+          return 'Company Promoter';
+        default:
+          return 'Franchise';
+      }
+    };
+
   return (
     <>
       <IconButton
@@ -213,14 +226,7 @@ export default function AccountPopover({ changeTheme }) {
           )}
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {
-                // eslint-disable-next-line no-nested-ternary
-                userType === 'country_head'
-                  ? 'Partner'
-                  : userType === 'sub_head'
-                    ? 'Sub Partner'
-                    : userType?.replace('_', ' ')
-              }
+              {handleLabel(userType)}
               {userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
             </Typography>
@@ -248,7 +254,7 @@ export default function AccountPopover({ changeTheme }) {
               <TextTruncate text={handleProfileData()?.name} width={97} />
               <Chip
                 sx={{ ml: 1 }}
-                label={role.replace('_', ' ')}
+                label={role?.replace('_', ' ')}
                 variant="outlined"
                 color="warning"
                 size="small"

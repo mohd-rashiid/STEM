@@ -13,7 +13,7 @@ import TableCell from '@mui/material/TableCell';
 import ShareIcon from '@mui/icons-material/Share';
 import ListItemText from '@mui/material/ListItemText';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { Button, IconButton, CircularProgress } from '@mui/material';
+import { Stack, Button, IconButton, Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -86,17 +86,19 @@ export default function SaleItemTableRow({
           </TableCell>
 
           <TableCell>
-            <ListItemText
-              primary={price || '---'}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            />
-          </TableCell>
-
-          <TableCell>
-            <ListItemText
-              primary={offer_price || '---'}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-            />
+            <Stack direction="row" alignItems="center" spacing={1}>
+              {offer_price > 0 && (
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                >
+                  ₹{price}
+                </Typography>
+              )}
+              <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+                ₹{offer_price > 0 ? offer_price : price}
+              </Typography>
+            </Stack>
           </TableCell>
 
           <TableCell>

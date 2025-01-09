@@ -206,11 +206,11 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   const selectedType = watch('type');
 
   useEffect(() => {
-    if (selectedType && selectedPartnerType) {
+    if (selectedType) {
       const credentials = {
         state: {
           type: selectedType,
-          partner_type: selectedPartnerType,
+          ...(selectedPartnerType && { partner_type: selectedPartnerType }),
         },
         dispatch,
       };
@@ -219,7 +219,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   }, [dispatch, selectedType, selectedPartnerType]);
 
   useEffect(() => {
-    if (selectedPartnerType) {
+    if (selectedType) {
       if (partnerCommissionByPartnerType?.length > 0) {
         setValue(
           'direct_commission_school',
@@ -274,7 +274,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       setValue('direct_commission_product', 0);
       setValue('hierarchy_commission_product', 0);
     }
-  }, [partnerCommissionByPartnerType, selectedPartnerType, setValue]);
+  }, [partnerCommissionByPartnerType, selectedPartnerType, setValue, selectedType]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -292,7 +292,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       dataArray.push({
         _id: schoolDirectCommision?._id || '',
         country: defaultCountry?.value,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id || null,
+        partner_type: selectedPartnerType || null,
         direct_commission: parseFloat(data?.direct_commission_school)?.toFixed(3),
         hierarchy_commission: parseFloat(data?.hierarchy_commission_school)?.toFixed(3),
         sale_item_type: 'school',
@@ -304,7 +304,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       dataArray.push({
         _id: courseDirectCommision?._id || '',
         country: defaultCountry?.value,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id || null,
+        partner_type: selectedPartnerType || null,
         direct_commission: parseFloat(data?.direct_commission_course)?.toFixed(3),
         hierarchy_commission: parseFloat(data?.hierarchy_commission_course)?.toFixed(3),
         sale_item_type: 'course',
@@ -316,7 +316,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       dataArray.push({
         _id: partnershipDirectCommision?._id || '',
         country: defaultCountry?.value,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id || null,
+        partner_type: selectedPartnerType || null,
         direct_commission: parseFloat(data?.direct_commission_partnership)?.toFixed(3),
         hierarchy_commission: parseFloat(data?.hierarchy_commission_partnership)?.toFixed(3),
         sale_item_type: 'partnership',
@@ -328,7 +328,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       dataArray.push({
         _id: otherProductDirectCommision?._id || '',
         country: defaultCountry?.value,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id || null,
+        partner_type: selectedPartnerType || null,
         direct_commission: parseFloat(data?.direct_commission_other_product)?.toFixed(3),
         hierarchy_commission: parseFloat(data?.hierarchy_commission_other_product)?.toFixed(3),
         sale_item_type: 'other',
@@ -340,7 +340,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       dataArray.push({
         _id: productDirectCommision?._id || '',
         country: defaultCountry?.value,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id || null,
+        partner_type: selectedPartnerType || null,
         direct_commission: parseFloat(data?.direct_commission_product)?.toFixed(3),
         hierarchy_commission: parseFloat(data?.hierarchy_commission_product)?.toFixed(3),
         sale_item_type: 'product',

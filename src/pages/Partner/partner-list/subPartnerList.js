@@ -225,6 +225,19 @@ export default function SubPartnerPage({ filterData }) {
     },
   ];
 
+  const handleLabel = (value) => {
+    switch (value) {
+      case 'country_head':
+        return 'Partner';
+      case 'sub_head':
+        return 'Sub Partner';
+      case 'affiliate':
+        return 'Company Promoter';
+      default:
+        return 'Franchise';
+    }
+  };
+
   return (
     <>
       <MetaHelmet title="Partners" />
@@ -396,17 +409,7 @@ export default function SubPartnerPage({ filterData }) {
                           color="default"
                           variant="outlined"
                           size="small"
-                          label={
-                            // eslint-disable-next-line no-nested-ternary
-                            type === 'country_head'
-                              ? 'Partner'
-                              : type === 'sub_head'
-                                ? 'Sub Partner'
-                                : type?.replace('_', ' ')
-                          }
-                          sx={{
-                            textTransform: 'capitalize',
-                          }}
+                          label={handleLabel(type)}
                         />
                       </TableCell>
                       <TableCell align="left">
