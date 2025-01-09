@@ -110,7 +110,6 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { id: 'images', label: '' },
     { id: 'title', label: 'Course' },
     { id: 'price', label: 'Price' },
-    { id: 'offer_price', label: 'Offer Price' },
     { id: 'view', label: '' },
     { id: 'share', label: '' },
   ];

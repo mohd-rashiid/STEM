@@ -6,12 +6,12 @@ import { useState, useEffect, useCallback } from 'react';
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
+import { Box, Select, InputLabel, FormControl, Autocomplete } from '@mui/material';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllCountries } from 'src/server/api/country';
+// import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 
 import Iconify from 'src/components/iconify';
@@ -25,22 +25,24 @@ export default function PartnerCommissionTableToolbar({
   //
   isSearchAvailable,
   setSelectedPartnerType,
+  handleChange,
+  type,
   setSelectedCountry,
 
   // dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  const [countrySearchText, setCountrySearchText] = useState('');
+  // const [countrySearchText, setCountrySearchText] = useState('');
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
   const dispatch = useDispatch();
 
   // const { sate, setSate } = dateFilter;
-  const { partnerType, countryList } = useSelector((state) => ({
+  const { partnerType } = useSelector((state) => ({
     partnerType: state.partnerType.partnerType,
-    countryList: state.country.country,
+    // countryList: state.country.country,
   }));
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -74,32 +76,55 @@ export default function PartnerCommissionTableToolbar({
     dispatch(getAllPartnerType(credentials));
   }, [dispatch, partnerTypeSearchText]);
 
-  const optionCountry = [
-    { label: 'All', value: '' },
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
+  // const optionCountry = [
+  //   { label: 'All', value: '' },
+  //   ...(countryList?.countries || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
+
+  // const handleAutocompleteChangeCountry = (e, newValue) => {
+  //   setSelectedCountry(newValue || '');
+  // };
+
+  // const handleTextFieldChangeCountry = (event) => {
+  //   setCountrySearchText(event.target.value);
+  // };
+
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: countrySearchText,
+
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllCountries(credentials));
+  // }, [dispatch, countrySearchText]);
+
+  const types = [
+    {
+      title: 'All',
+      value: '',
+    },
+    {
+      title: 'Partner',
+      value: 'country_head',
+    },
+    {
+      title: 'Sub Partner',
+      value: 'sub_head',
+    },
+    {
+      title: 'Company Promoter',
+      value: 'affiliate',
+    },
+    {
+      title: 'Learning Center',
+      value: 'franchise',
+    },
   ];
-
-  const handleAutocompleteChangeCountry = (e, newValue) => {
-    setSelectedCountry(newValue || '');
-  };
-
-  const handleTextFieldChangeCountry = (event) => {
-    setCountrySearchText(event.target.value);
-  };
-
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: countrySearchText,
-
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllCountries(credentials));
-  }, [dispatch, countrySearchText]);
   return (
     <>
       <Stack
@@ -115,7 +140,7 @@ export default function PartnerCommissionTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        {role === 'super_admin' && (
+        {/* {role === 'super_admin' && (
           <Stack lg={3}>
             <Autocomplete
               id="country-select-demo"
@@ -144,7 +169,24 @@ export default function PartnerCommissionTableToolbar({
               )}
             />
           </Stack>
-        )}
+        )} */}
+        <FormControl>
+          <InputLabel id="demo-simple-select-label">Type</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={type}
+            label="Type"
+            onChange={(e) => handleChange(e.target.value)}
+            sx={{ width: 200 }}
+          >
+            {types?.map((item, key) => (
+              <MenuItem key={key} value={item?.value}>
+                {item?.title}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
 
         <Stack lg={3}>
           <Autocomplete
@@ -152,8 +194,8 @@ export default function PartnerCommissionTableToolbar({
             sx={{ width: 300 }}
             options={optionPartnerType}
             autoHighlight
-            size="small"
-            className="small-select"
+            // size="small"
+            // className="small-select"
             getOptionLabel={(option) => option.label}
             onChange={handleAutocompleteChange}
             renderOption={(props, option) => (
@@ -319,4 +361,6 @@ PartnerCommissionTableToolbar.propTypes = {
   onFilters: PropTypes.func,
   setSelectedPartnerType: PropTypes.any,
   setSelectedCountry: PropTypes.any,
+  handleChange: PropTypes.any,
+  type: PropTypes.any,
 };

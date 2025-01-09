@@ -71,8 +71,6 @@ export default function LabModel() {
     ExcelData: state.excel.ExcelData,
   }));
 
-  console.log(ExcelData);
-
   const [labModelType, setLabModelType] = useState({
     tab: 0,
     label: 'courses',
@@ -393,7 +391,16 @@ export default function LabModel() {
                 />
                 <TableBody>
                   {labModelList?.labModels?.map((item, key) => {
-                    const { _id, lab_cost, description, title, createdAt, priority } = item;
+                    const {
+                      _id,
+                      // lab_cost,
+                      description,
+                      title,
+                      createdAt,
+                      priority,
+                      offer_price,
+                      price,
+                    } = item;
                     const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -430,7 +437,7 @@ export default function LabModel() {
                         </TableCell>
 
                         <TableCell align="left">
-                          <Stack
+                          {/* <Stack
                             direction="row"
                             alignItems="center"
                             spacing={2}
@@ -438,6 +445,22 @@ export default function LabModel() {
                             // onClick={() => handleEditClick(_id)}
                           >
                             ₹ {lab_cost}
+                          </Stack> */}
+                          <Stack direction="row" alignItems="center" spacing={1}>
+                            {offer_price > 0 && (
+                              <Typography
+                                variant="caption"
+                                sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                              >
+                                ₹{price}
+                              </Typography>
+                            )}
+                            <Typography
+                              variant="caption"
+                              sx={{ color: 'text.primary', fontWeight: 'bold' }}
+                            >
+                              ₹{offer_price > 0 ? offer_price : price}
+                            </Typography>
                           </Stack>
                         </TableCell>
 

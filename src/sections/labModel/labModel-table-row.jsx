@@ -44,7 +44,7 @@ export default function LabmodelTableRow({
   colSpan,
   sort,
 }) {
-  const { title, lab_cost, _id } = row;
+  const { title, offer_price, price, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -152,19 +152,18 @@ export default function LabmodelTableRow({
             />
           </TableCell>
           <TableCell>
-            <Stack direction="row" alignItems="center">
-              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹
+            <Stack direction="row" alignItems="center" spacing={1}>
+              {offer_price > 0 && (
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                >
+                  ₹{price}
+                </Typography>
+              )}
+              <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+                ₹{offer_price > 0 ? offer_price : price}
               </Typography>
-              <ListItemText
-                primary={lab_cost}
-                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-                secondaryTypographyProps={{
-                  mt: 0.5,
-                  component: 'span',
-                  typography: 'caption',
-                }}
-              />
             </Stack>
           </TableCell>
 

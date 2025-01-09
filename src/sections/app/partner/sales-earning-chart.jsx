@@ -52,6 +52,25 @@ export default function SalesEarningChart({
     xaxis: {
       categories,
     },
+    // yaxis: [
+    //   {
+    //     title: {
+    //       text: 'Total Sales',
+    //     },
+    //     labels: {
+    //       formatter: (value) => value.toLocaleString(),
+    //     },
+    //   },
+    //   {
+    //     opposite: true, // Place the secondary axis on the right
+    //     title: {
+    //       text: 'Total Earnings',
+    //     },
+    //     labels: {
+    //       formatter: (value) => value.toLocaleString(),
+    //     },
+    //   },
+    // ],
     ...options,
   });
 

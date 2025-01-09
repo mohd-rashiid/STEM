@@ -135,10 +135,12 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
                     {
                       name: 'Total Sales',
                       data: salesChart || [],
+                      // yaxis: 0,
                     },
                     {
                       name: 'Total Earnings',
                       data: earningsChartData || [],
+                      // yaxis: 1,
                     },
                   ],
                 },

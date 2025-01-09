@@ -490,7 +490,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 <TextField disabled name="type" label="Type" defaultValue="Partner" />
               ) : (
                 <RHFSelect name="type" label="Type">
-                  <MenuItem value="affiliate">Affiliate</MenuItem>
+                  <MenuItem value="affiliate">Company Promoter</MenuItem>
                   <MenuItem value="franchise">Learning Center</MenuItem>
                   {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
                   <MenuItem value="sub_head">Sub Partner</MenuItem>

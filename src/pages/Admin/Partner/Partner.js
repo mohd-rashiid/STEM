@@ -255,7 +255,7 @@ export default function PartnerPage() {
       count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
     },
     {
-      label: 'Affiliates',
+      label: 'Company Promoter',
       value: 'affiliate',
       color: 'warning',
       count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
@@ -608,9 +608,14 @@ export default function PartnerPage() {
                           {type === 'sub_head' && (
                             <Chip label="Sub Partner" color="warning" size="small" />
                           )}
-                          {type !== 'country_head' && type !== 'sub_head' && (
-                            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                          {type === 'affiliate' && (
+                            <Chip label="Company Promoter" color="warning" size="small" />
                           )}
+                          {type !== 'country_head' &&
+                            type !== 'sub_head' &&
+                            type !== 'affiliate' && (
+                              <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                            )}
                         </TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
                         <TableCell align="left">{country?.name || other_country}</TableCell>
