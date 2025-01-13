@@ -128,23 +128,23 @@ export const FileUploadCustom = ({
     });
   };
 
-      // const uploadingImage = (files) => {
+  // const uploadingImage = (files) => {
   //   files.forEach((file) => {
   //     const reader = new FileReader();
   //     reader.onload = async () => {
   //       if (reader.readyState === 2) {
   //         try {
   //           setUploadLoad(true);
-  
+
   //           const formData = new FormData();
   //           formData.append('file', file);
-  
+
   //           const res = await axios.post('http://192.168.1.90:7000/upload/form-data/resources/others', formData, {
   //             headers: {
   //               'Content-Type': 'multipart/form-data',
   //             },
   //           });
-  
+
   //           if (res.status === 200) {
   //             setImagesPreview([...imagesPreview, res.data]);
   //             dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
@@ -158,7 +158,7 @@ export const FileUploadCustom = ({
   //         }
   //       }
   //     };
-  
+
   //     reader.readAsDataURL(file);
   //   });
   // };
