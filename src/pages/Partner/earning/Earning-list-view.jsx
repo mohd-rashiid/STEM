@@ -275,7 +275,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   return (
     <>
-      <MetaHelmet title="Earning" />
+      <MetaHelmet title="Earnings" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (
