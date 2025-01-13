@@ -66,6 +66,7 @@ export default function CreateOtherProduct() {
     title: Yup.string().required('Title is required'),
     description: Yup.string(),
     category: Yup.string(),
+    base_price: Yup.number(),
     price: Yup.number(),
     offer_price: Yup.number(),
     partner_commission_amount: Yup.number(),
@@ -78,6 +79,7 @@ export default function CreateOtherProduct() {
       return {
         title: otherProductDetails?.title,
         description: otherProductDetails?.description,
+        base_price: otherProductDetails?.base_price,
         price: otherProductDetails?.price,
         offer_price: otherProductDetails?.offer_price,
         partner_commission_amount: otherProductDetails?.partner_commission_amount,
@@ -88,6 +90,7 @@ export default function CreateOtherProduct() {
     return {
       title: '',
       description: '',
+      base_price: 0,
       price: 0,
       offer_price: 0,
       partner_commission_amount: 0,
@@ -148,6 +151,7 @@ export default function CreateOtherProduct() {
     const credentials = {
       state: {
         ...data,
+        base_price: isPaymentRequired ? data?.base_price : 0,
         price: isPaymentRequired ? data?.price : 0,
         offer_price: isPaymentRequired ? data?.offer_price : 0,
         partner_commission_amount: isPaymentRequired ? data?.partner_commission_amount : 0,
@@ -166,6 +170,8 @@ export default function CreateOtherProduct() {
         updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
       );
     } else {
+      console.log('credentials', credentials);
+
       dispatch(createOtherProduct({ ...credentials, navigate }));
     }
   });

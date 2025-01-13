@@ -5,8 +5,10 @@ import {
   createPartnerCommission,
   getAllPartnerCommission,
   deletePartnerCommission,
+  createPartnerCommissionV4,
   getPartnerCommissionDetails,
   updatePartnerCommissionDetails,
+  getPartnerCommissionByPartnerType,
 } from '../api/partnerCommission';
 
 export const partnerCommissionSlice = createSlice({
@@ -18,10 +20,14 @@ export const partnerCommissionSlice = createSlice({
     partnerCommission: {},
     staffDropList: [],
     partnerCommissionDetails: {},
+    partnerCommissionByPartnerType: {},
   },
   reducers: {
     clearStaffError: (state) => {
       state.error = true;
+    },
+    clearPartnerCommissionByPartnerType: (state) => {
+      state.partnerCommissionByPartnerType = {};
     },
   },
   extraReducers: {
@@ -47,6 +53,31 @@ export const partnerCommissionSlice = createSlice({
       state.error = {};
     },
     [createPartnerCommission.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [createPartnerCommissionV4.pending]: (state) => {
+      state.loading = true;
+    },
+    [createPartnerCommissionV4.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.partnerCommission;
+
+      // const oldPartnerCommission = jsonState?.partnerCommissions;
+
+      const modifiedPartnerCommissionList = {
+        ...jsonState,
+        // partnerCommissions: Array.isArray(oldPartnerCommission)
+        //   ? [action.payload, ...oldPartnerCommission]
+        //   : [action.payload],
+        partnerCommissions: action.payload,
+      };
+      state.loading = false;
+      state.partnerCommissionDetails = action.payload;
+      state.partnerCommission = modifiedPartnerCommissionList;
+      state.error = {};
+    },
+    [createPartnerCommissionV4.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -156,8 +187,22 @@ export const partnerCommissionSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    [getPartnerCommissionByPartnerType.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPartnerCommissionByPartnerType.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommissionByPartnerType = action.payload;
+      state.error = {};
+    },
+    [getPartnerCommissionByPartnerType.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
-export const { clearStaffError } = partnerCommissionSlice.actions;
+export const { clearStaffError, clearPartnerCommissionByPartnerType } =
+  partnerCommissionSlice.actions;
 
 export default partnerCommissionSlice.reducer;

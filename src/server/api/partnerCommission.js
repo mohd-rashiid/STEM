@@ -32,14 +32,43 @@ export const createPartnerCommission = createAsyncThunk(
   }
 );
 
+export const createPartnerCommissionV4 = createAsyncThunk(
+  'partner-commission/create/v4',
+  async ({ state, dispatch, handleClose, handleClear }) => {
+    try {
+      const URL = `/partner-commission/v4/admin/new/bulk`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        handleClear();
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_partnerCommission`),
+          type: 'school',
+          dispatch,
+        };
+        dispatch(getAllPartnerCommission(cred));
+        dispatch(
+          activeSnack({ type: 'success', message: 'partner commission created successfully' })
+        );
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAllPartnerCommission = createAsyncThunk(
   'partner-commission/list',
-  async ({ page, type, limit, partnerType, country, dispatch }) => {
+  async ({ page, type, limit, partnerType, country, typeValue, dispatch }) => {
     try {
       const response = await get(
-        `/partner-commission/admin/all?page=${page && page}&limit=${limit || 5}&type=${
-          type && type
-        }&partner_type=${partnerType || ''}&country=${country || ''}`
+        `/partner-commission/admin/all?page=${page && page}&limit=${limit || 5}&sale_item_type=${
+          type || ''
+        }&partner_type=${partnerType || ''}&country=${country || ''}&type=${typeValue || ''}`
       );
       // console.log(response);
       if (response) {
@@ -128,6 +157,22 @@ export const deletePartnerCommission = createAsyncThunk(
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getPartnerCommissionByPartnerType = createAsyncThunk(
+  'partner-commission/partnerType',
+  async ({ state, dispatch }) => {
+    try {
+      const response = await post(`/partner-commission/v4/admin/partnertype`, state);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'warning', message: response?.message }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'warning', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }
   }

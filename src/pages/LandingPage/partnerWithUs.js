@@ -447,7 +447,7 @@ function PartnerWithUs() {
               sx={{ fontSize: isMobile ? 10 : 14 }}
             >
               {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
-              Affiliate Marketing
+              Company Promoter Marketing
               {/* </a> */}
             </ToggleButton>
             {/* <Link to={'#'}> */}
