@@ -206,14 +206,19 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   const selectedType = watch('type');
 
   useEffect(() => {
-    if (selectedType) {
-      const credentials = {
-        state: {
-          type: selectedType,
-          ...(selectedPartnerType && { partner_type: selectedPartnerType }),
-        },
-        dispatch,
-      };
+    const credentials = {
+      state: {
+        type: selectedType,
+        ...(selectedPartnerType && { partner_type: selectedPartnerType }),
+      },
+      dispatch,
+    };
+    if (selectedType === 'country_head' || selectedType === 'affiliate') {
+      dispatch(getPartnerCommissionByPartnerType(credentials));
+    } else if (
+      (selectedType === 'sub_head' || selectedType === 'franchise') &&
+      selectedPartnerType
+    ) {
       dispatch(getPartnerCommissionByPartnerType(credentials));
     }
   }, [dispatch, selectedType, selectedPartnerType]);
