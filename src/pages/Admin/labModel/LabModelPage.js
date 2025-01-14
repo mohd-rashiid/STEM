@@ -53,6 +53,8 @@ const TABLE_HEAD = [
   { _id: 'title', label: 'Title', alignRight: false },
   { _id: 'priority', label: 'Priority', alignRight: false },
   { _id: 'description', label: 'Description ', alignRight: false },
+  { _id: 'price', label: 'Price', alignRight: false },
+
   { _id: 'lab_cost', label: 'Cost', alignRight: false },
   { _id: 'equipment_list', label: 'Equipment', alignRight: false },
   // { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },
@@ -393,7 +395,7 @@ export default function LabModel() {
                   {labModelList?.labModels?.map((item, key) => {
                     const {
                       _id,
-                      // lab_cost,
+                      lab_cost,
                       description,
                       title,
                       createdAt,
@@ -462,6 +464,12 @@ export default function LabModel() {
                               ₹{offer_price > 0 ? offer_price : price}
                             </Typography>
                           </Stack>
+                        </TableCell>
+                        <TableCell
+                          variant="caption"
+                          align="left"
+                        >
+                          {lab_cost ? `₹${lab_cost}` : '₹0'}
                         </TableCell>
 
                         <TableCell align="left">
