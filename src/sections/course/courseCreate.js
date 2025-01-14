@@ -200,7 +200,6 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     if (isUpdate?._id) {
       dispatch(updateCourseDetails(updateCredentials));
     } else {
-      
       dispatch(createCourse(createCredentials));
     }
   });

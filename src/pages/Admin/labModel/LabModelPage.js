@@ -53,9 +53,11 @@ const TABLE_HEAD = [
   { _id: 'title', label: 'Title', alignRight: false },
   { _id: 'priority', label: 'Priority', alignRight: false },
   { _id: 'description', label: 'Description ', alignRight: false },
+  { _id: 'lab_cost', label: 'Cost', alignRight: false },
+  { _id: 'base_price', label: 'Base Price', alignRight: false },
+
   { _id: 'price', label: 'Price', alignRight: false },
 
-  { _id: 'lab_cost', label: 'Cost', alignRight: false },
   { _id: 'equipment_list', label: 'Equipment', alignRight: false },
   // { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
@@ -402,6 +404,7 @@ export default function LabModel() {
                       priority,
                       offer_price,
                       price,
+                      base_price,
                     } = item;
                     const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                     return (
@@ -438,6 +441,14 @@ export default function LabModel() {
                           </TextMaxLine>
                         </TableCell>
 
+                        <TableCell variant="caption" align="left">
+                          {lab_cost ? `₹${lab_cost}` : '₹0'}
+                        </TableCell>
+
+                        <TableCell variant="caption" align="left">
+                          ₹{base_price}
+                        </TableCell>
+
                         <TableCell align="left">
                           {/* <Stack
                             direction="row"
@@ -464,12 +475,6 @@ export default function LabModel() {
                               ₹{offer_price > 0 ? offer_price : price}
                             </Typography>
                           </Stack>
-                        </TableCell>
-                        <TableCell
-                          variant="caption"
-                          align="left"
-                        >
-                          {lab_cost ? `₹${lab_cost}` : '₹0'}
                         </TableCell>
 
                         <TableCell align="left">

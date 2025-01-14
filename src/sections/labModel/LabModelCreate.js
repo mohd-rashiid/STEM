@@ -205,7 +205,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         handleClose,
       };
       dispatch(updateLabModelDetails(credentialsUpdate));
-    } else {      
+    } else {
       dispatch(createLabModel(credentialsCreate));
     }
   };
