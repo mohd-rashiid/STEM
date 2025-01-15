@@ -73,9 +73,7 @@ export default function EarningTableRow({
           />
         </TableCell>
 
-        <TableCell>
-          {sale_item_type}
-        </TableCell>
+        <TableCell>{sale_item_type}</TableCell>
 
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
@@ -107,7 +105,10 @@ export default function EarningTableRow({
                 {partner?.name || '---'}
               </Typography>
             </Link>
-            <Typography sx={{ textTransform: 'capitalize', mt: 0.5 ,fontWeight:'bold', fontSize:'13px'}} variant="caption" >
+            <Typography
+              sx={{ textTransform: 'capitalize', mt: 0.5, fontWeight: 'bold', fontSize: '13px' }}
+              variant="caption"
+            >
               {partner?.partner_type?.title || partner?.type || '---'}
             </Typography>
           </TableCell>
