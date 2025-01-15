@@ -56,7 +56,7 @@ export default function EarningsTableToolbar({ earningFilters }) {
           textTransform: 'capitalize',
           backgroundColor: '#00A76F',
         }}
-      >{`Total Amount Of All Earnings: ₹ ${earningList?.totalEarningsAmount || 0}`}</Label>
+      >{`Total Amount Of All Earnings: ₹ ${earningList?.totalEarningsAmount?.toFixed(2) || 0}`}</Label>
     </Stack>
   );
 }
