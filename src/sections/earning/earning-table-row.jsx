@@ -31,12 +31,12 @@ export default function EarningTableRow({
 }) {
   const {
     commission_percentage,
-    partner_type,
     total_price,
     createdAt,
     status,
     commission_amount,
     partner,
+    sale_item_type,
   } = row;
   const currency = CurrencySwitch();
   const { role } = useGetRoles();
@@ -73,6 +73,10 @@ export default function EarningTableRow({
           />
         </TableCell>
 
+        <TableCell>
+          {sale_item_type}
+        </TableCell>
+
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
             {currency} {total_price}
@@ -97,20 +101,16 @@ export default function EarningTableRow({
           />
         </TableCell>
         {(partnerType === 'country_head' || role === 'super_admin') && (
-          <>
-            <TableCell align="left">
-              <Link to={paths.dashboard.partner_view(partner?._id)}>
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name || '---'}
-                </Typography>
-              </Link>
-            </TableCell>
-            <TableCell align="left">
+          <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Link to={paths.dashboard.partner_view(partner?._id)}>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner_type || '---'}
+                {partner?.name || '---'}
               </Typography>
-            </TableCell>
-          </>
+            </Link>
+            <Typography sx={{ textTransform: 'capitalize', mt: 0.5 ,fontWeight:'bold', fontSize:'13px'}} variant="caption" >
+              {partner?.partner_type?.title || partner?.type || '---'}
+            </Typography>
+          </TableCell>
         )}
 
         {/* {role === 'super_admin' && (

@@ -357,3 +357,22 @@ export const getPartnerSchoolDetails = createAsyncThunk(
     }
   }
 );
+
+
+export const getAllPartnerCommisionV5 = createAsyncThunk(
+  'Partner/commisionsV5',
+  async ({  dispatch }) => {
+    try {
+      console.log('api call');
+      
+      const response = await get(`/partner-commission/me`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
