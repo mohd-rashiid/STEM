@@ -103,13 +103,13 @@ export default function BasicDetailsSection({
           <Grid container spacing={2}>
             {/* First row */}
             <Grid item md={4}>
-              <RHFTextField name="base_price" type="number" label="Base Price" />
+              <RHFTextField name="base_price" type="number" label="Country Partner Base Price" />
             </Grid>
             <Grid item md={4}>
-              <RHFTextField name="price" type="number" label="Price" />
+              <RHFTextField name="price" type="number" label="MRP for User" />
             </Grid>
             <Grid item md={4}>
-              <RHFTextField name="offer_price" type="number" label="Offer Price" />
+              <RHFTextField name="offer_price" type="number" label="Offer Price for User" />
             </Grid>
 
             {/* Second row */}

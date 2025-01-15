@@ -24,6 +24,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
+import { isNaN } from 'lodash';
+
 import { deleteSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -43,8 +45,17 @@ export default function LabmodelTableRow({
   loading,
   colSpan,
   sort,
+  school,
 }) {
-  const { title, offer_price, price, _id } = row;
+  const { title, offer_price, price, _id, base_price } = row;
+
+  const directCommission = school?.direct_commission;
+  const hierarchyCommission = school?.hierarchy_commission;
+
+  const priceValue = offer_price || price;
+  const valuePrice = priceValue - base_price;
+  const directCommissionValue = (valuePrice * directCommission) / 100;
+  const hierarchyCommissionValue = (valuePrice * hierarchyCommission) / 100;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -139,7 +150,6 @@ export default function LabmodelTableRow({
               }}
             />
           </TableCell> */}
-
           <TableCell>
             <ListItemText
               primary={title}
@@ -166,7 +176,12 @@ export default function LabmodelTableRow({
               </Typography>
             </Stack>
           </TableCell>
-
+          <TableCell>
+            {isNaN(directCommissionValue) ? 'N/A' : `₹${directCommissionValue.toFixed(2)}`}
+          </TableCell>{' '}
+          <TableCell>
+            {isNaN(hierarchyCommissionValue) ? 'N/A' : `₹${hierarchyCommissionValue.toFixed(2)}`}
+          </TableCell>
           <TableCell align="left">
             <Stack direction="row" spacing={1}>
               {/* View Button */}
@@ -212,7 +227,6 @@ export default function LabmodelTableRow({
               </Label>
             </Stack>
           </TableCell>
-
           {/* <TableCell>
             <ListItemText
               primary={fDate(startedDate)}
@@ -320,4 +334,5 @@ LabmodelTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   sort: PropTypes.any,
+  school: PropTypes.any,
 };

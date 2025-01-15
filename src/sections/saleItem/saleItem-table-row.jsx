@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router';
 import { enqueueSnackbar } from 'notistack';
 // import CopyToClipboard from 'react-copy-to-clipboard';
 
+import { isNaN } from 'lodash';
 import CopyToClipboard from 'react-copy-to-clipboard';
 
 import TableRow from '@mui/material/TableRow';
@@ -32,9 +33,19 @@ export default function SaleItemTableRow({
   loading,
   colSpan,
   partner_code,
+  course,
 }) {
   const navigate = useNavigate();
-  const { title, images, price, offer_price, _id } = row;
+  const { title, images, price, offer_price, _id, base_price } = row;
+
+  const directCommission = course?.direct_commission;
+  const hierarchyCommission = course?.hierarchy_commission;
+
+  const priceValue = offer_price || price;
+  const value = priceValue - base_price;
+  const directCommissionValue = (value * directCommission) / 100;
+
+  const hierarchyCommissionValue = (value * hierarchyCommission) / 100;
 
   // const { profile } = useSelector((state) => ({
   //   profile: state.partner.profile,
@@ -72,7 +83,6 @@ export default function SaleItemTableRow({
               />
             )}
           </TableCell>
-
           <TableCell>
             <ListItemText
               primary={title}
@@ -84,7 +94,6 @@ export default function SaleItemTableRow({
               }}
             />
           </TableCell>
-
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
               {offer_price > 0 && (
@@ -100,7 +109,12 @@ export default function SaleItemTableRow({
               </Typography>
             </Stack>
           </TableCell>
-
+          <TableCell>
+            {isNaN(directCommissionValue) ? 'N/A' : `₹${directCommissionValue.toFixed(2)}`}
+          </TableCell>{' '}
+          <TableCell>
+            {isNaN(hierarchyCommissionValue) ? 'N/A' : `₹${hierarchyCommissionValue.toFixed(2)}`}
+          </TableCell>
           <TableCell>
             <IconButton onClick={() => handleEditClick(_id)}>
               <VisibilityIcon />
@@ -139,4 +153,5 @@ SaleItemTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   partner_code: PropTypes.any,
+  course: PropTypes.any,
 };
