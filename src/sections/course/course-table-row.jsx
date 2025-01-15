@@ -46,7 +46,8 @@ export default function CourseTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, description, lab_model, images, _id, is_active, price, offer_price } = row;
+  const { title, description, lab_model, images, _id, is_active, price, offer_price, base_price } =
+    row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -137,6 +138,8 @@ export default function CourseTableRow({
         <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
           {title}
         </TableCell>
+
+        <TableCell>₹{base_price}</TableCell>
         <TableCell>
           <Stack direction="row" alignItems="center" spacing={1}>
             {offer_price > 0 && (

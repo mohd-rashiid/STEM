@@ -69,6 +69,8 @@ export default function OtherProducts() {
   const TABLE_HEAD = [
     { id: 'title', label: 'Title' },
     { id: 'category', label: 'Category' },
+    { id: 'base_rice', label: 'Base Price' },
+
     { id: 'price', label: 'Price' },
     { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },

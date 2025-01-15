@@ -15,6 +15,7 @@ import {
   updatePartnerProfile,
   getAllSubPartnerSchool,
   getPartnerSchoolDetails,
+  getAllPartnerCommisionV5,
 } from '../api/partner';
 
 export const partnerSlice = createSlice({
@@ -32,6 +33,7 @@ export const partnerSlice = createSlice({
     subPartnerSchool: {},
     partnerSchoolDetails: {},
     userData: {},
+    partnerCommissions: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -49,6 +51,20 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getPartnerProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partner commissions
+    [getAllPartnerCommisionV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerCommisionV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommissions = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerCommisionV5.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

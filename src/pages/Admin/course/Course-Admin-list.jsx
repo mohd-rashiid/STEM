@@ -110,6 +110,7 @@ export default function Course() {
     // { id: 'createDate', label: 'Created at' },
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
+    { id: 'base_price', label: 'Base Price' },
     { id: 'price', label: 'Price' },
     { id: 'description', label: 'Description' },
     // { id: 'class', label: 'Class' },

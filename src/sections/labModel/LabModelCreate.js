@@ -83,7 +83,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     offer_price: Yup.number(),
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
-    // lab_cost: Yup.string().nullable().required('Lab Cost is required'),
+    lab_cost: Yup.string().nullable().required('Lab Cost is required'),
     equipment_list: Yup.lazy(() =>
       Yup.array().of(
         Yup.object({
@@ -154,7 +154,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       reset({
         description: isUpdate?.description,
         curriculum_data: isUpdate?.curriculum_data,
-        // lab_cost: isUpdate?.lab_cost,
+        lab_cost: isUpdate?.lab_cost,
         base_price: isUpdate?.base_price,
         price: isUpdate?.price,
         offer_price: isUpdate?.offer_price,
@@ -342,13 +342,13 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                       type="number"
                       InputLabelProps={{ shrink: true }}
                     />
-                    {/* <RHFTextField
+                    <RHFTextField
                       required
                       size="small"
                       name="lab_cost"
                       label="Lab Cost"
                       InputLabelProps={{ shrink: true }}
-                    /> */}
+                    />
 
                     <Stack spacing={1.5}>
                       <Autocomplete
@@ -418,7 +418,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     size="small"
                     name="base_price"
                     type="Number"
-                    label="Base Price"
+                    label="Country Partner Base Price"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
                   />
@@ -426,7 +426,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   <RHFTextField
                     size="small"
                     name="price"
-                    label="Price"
+                    label="MRP for User"
                     type="Number"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
@@ -434,7 +434,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   <RHFTextField
                     size="small"
                     name="offer_price"
-                    label="Offer Price"
+                    label="Offer Price for User"
                     type="Number"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
