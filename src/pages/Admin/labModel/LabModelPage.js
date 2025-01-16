@@ -56,7 +56,7 @@ const TABLE_HEAD = [
   { _id: 'base_price', label: 'Base Price', alignRight: false },
 
   { _id: 'price', label: 'Price', alignRight: false },
-  { _id: 'added_on', label: 'Addeded On', alignRight: false },
+  { _id: 'added_on', label: 'Added On', alignRight: false },
 
   // { _id: 'equipment_list', label: 'Equipment', alignRight: false },
   // { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },

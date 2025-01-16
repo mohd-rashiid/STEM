@@ -11,12 +11,12 @@ import TablePagination from '@mui/material/TablePagination';
 export default function TablePaginationCustom({
   dense,
   onChangeDense,
-  rowsPerPageOptions = [1, 5, 10, 25],
+  rowsPerPageOptions = [1, 5, 10, 25, 50],
   sx,
   identifier, // Unique identifier for this table
   ...other
 }) {
-  const [rowsPerPage, setRowsPerPage] = useState(5);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   useEffect(() => {
     // Check if rows per page count is stored in session storage for this identifier
     const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
