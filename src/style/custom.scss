@@ -2,6 +2,27 @@
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     width: 60%;
     max-width: none !important;
+
+    @media screen and (max-width: 1200px) {
+      width: 90% !important;
+    }
+
+    @media screen and (min-width: 1200px) and (max-width: 1440px) {
+      width: 70% !important;
+    }
+  }
+
+  .css-1ft8eua {
+    width: 60%;
+    max-width: none !important;
+
+    @media screen and (max-width: 1200px) {
+      width: 90% !important;
+    }
+
+    @media screen and (min-width: 1200px) and (max-width: 1440px) {
+      width: 70% !important;
+    }
   }
 }
 
@@ -629,7 +650,7 @@ input {
   }
 
   .css-1ft8eua {
-    width: 60%;
+    width: 60% !important;
     max-width: none !important;
 
     @media screen and (max-width: 1200px) {

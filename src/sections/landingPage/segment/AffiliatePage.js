@@ -132,7 +132,7 @@ function AffiliatePage({ featuresBoxes }) {
                       className="px-5"
                       sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Become an Company Promoter Partner
+                      Become a Company Promoter
                     </Button>
                   </Link>
                 </Stack>
