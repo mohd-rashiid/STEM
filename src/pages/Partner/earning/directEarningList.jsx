@@ -69,7 +69,7 @@ export default function DirectEarningList({ filterData }) {
     { id: 'status', label: 'Status' },
   ];
 
-  if ( role === 'super_admin') {
+  if (role === 'super_admin') {
     TABLE_HEAD.splice(
       4,
       0,
@@ -319,7 +319,6 @@ export default function DirectEarningList({ filterData }) {
                     loading={loading}
                     colSpan={TABLE_HEAD?.length}
                     filterData={filterData}
-
                   />
                 ))}
               </TableBody>
