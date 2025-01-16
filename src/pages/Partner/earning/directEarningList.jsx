@@ -69,7 +69,7 @@ export default function DirectEarningList({ filterData }) {
     { id: 'status', label: 'Status' },
   ];
 
-  if (partnerType === 'country_head' || role === 'super_admin') {
+  if (role === 'super_admin') {
     TABLE_HEAD.splice(
       4,
       0,
@@ -318,6 +318,7 @@ export default function DirectEarningList({ filterData }) {
                     onDeleteRow={() => handleDeleteRow(row.id)}
                     loading={loading}
                     colSpan={TABLE_HEAD?.length}
+                    filterData={filterData}
                   />
                 ))}
               </TableBody>

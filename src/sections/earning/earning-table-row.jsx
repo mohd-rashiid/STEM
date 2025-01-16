@@ -9,7 +9,7 @@ import ListItemText from '@mui/material/ListItemText';
 import { paths } from 'src/routes/routes/paths';
 
 import { CurrencySwitch } from 'src/hooks/use-currency';
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -28,6 +28,7 @@ export default function EarningTableRow({
   index,
   page,
   rowsPerPage,
+  filterData,
 }) {
   const {
     commission_percentage,
@@ -40,7 +41,7 @@ export default function EarningTableRow({
   } = row;
   const currency = CurrencySwitch();
   const { role } = useGetRoles();
-  const { data: partnerType } = useGetEncryptLocalData('partnerType');
+  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   return (
     <>
@@ -98,7 +99,7 @@ export default function EarningTableRow({
             // }}
           />
         </TableCell>
-        {(partnerType === 'country_head' || role === 'super_admin') && (
+        {(filterData?.sortTab !== 'direct' || role === 'super_admin') && (
           <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
             <Link to={paths.dashboard.partner_view(partner?._id)}>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
@@ -219,4 +220,5 @@ EarningTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  filterData: PropTypes.any,
 };
