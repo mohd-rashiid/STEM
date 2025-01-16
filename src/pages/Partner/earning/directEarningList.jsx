@@ -62,7 +62,9 @@ export default function DirectEarningList({ filterData }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Item' },
+    { id: 'sale_value', label: 'Sale Value' },
+
     { id: 'commission', label: 'Commission' },
     { id: 'status', label: 'Status' },
   ];
