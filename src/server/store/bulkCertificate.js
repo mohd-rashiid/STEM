@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { createBulkCertificate, getAllBulkCertificates } from '../api/bulkCertificate';
+import { createBulkCertificate,getAllBulkCertificates, createBulkCertificateV5 } from '../api/bulkCertificate';
 
 export const bulkCertificateSlice = createSlice({
   name: 'bulkCertificate',
@@ -27,6 +27,22 @@ export const bulkCertificateSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // create bulk certificate v5
+
+    [createBulkCertificateV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [createBulkCertificateV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.bulkCertificates = action.payload;
+    },
+    [createBulkCertificateV5.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
 
     [getAllBulkCertificates.pending]: (state) => {
       state.loading = true;

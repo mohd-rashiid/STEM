@@ -9,6 +9,7 @@ import {
   getStudentExamDetails,
   getAllStudentExamList,
   submitStudentExamInput,
+  submitStudentExamInputV5,
   updateStudentExamDetails,
   getAllAttendedStudentExam,
 } from '../api/studentExam';
@@ -44,6 +45,23 @@ export const studentExamSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // studentV5
+
+    [submitStudentExamInputV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [submitStudentExamInputV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentExamsInput = action.payload;
+    },
+    [submitStudentExamInputV5.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
     [registerStudentExam.pending]: (state) => {
       state.loading = true;
     },

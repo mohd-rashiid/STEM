@@ -31,6 +31,35 @@ export const createBulkCertificate = createAsyncThunk(
     }
   }
 );
+export const createBulkCertificateV5 = createAsyncThunk(
+  'bulk-certificate/createV5',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/bulk-certificate/v5/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(
+          activeSnack({
+            type: 'warning',
+            duration: 10000,
+            message:
+              `${response?.message} Refresh list after some times` ||
+              'Certificate Created successfully!!',
+          })
+        );
+        return response;
+      }
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 
 export const getAllBulkCertificates = createAsyncThunk(
   'bulk-certificate/list',
