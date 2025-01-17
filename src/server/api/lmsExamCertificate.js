@@ -162,7 +162,6 @@ export const createCertificateV5 = createAsyncThunk(
   }
 );
 
-
 export const bulkUploadCertificate = createAsyncThunk(
   'certificate/bulk',
   async ({ state, dispatch, handleClose }) => {

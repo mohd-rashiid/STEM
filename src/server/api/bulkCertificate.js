@@ -60,7 +60,6 @@ export const createBulkCertificateV5 = createAsyncThunk(
   }
 );
 
-
 export const getAllBulkCertificates = createAsyncThunk(
   'bulk-certificate/list',
   async ({ page, search, limit, type, status, dispatch }) => {

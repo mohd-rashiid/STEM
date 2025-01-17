@@ -26,7 +26,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
-import { bulkUploadCertificateV5, getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
+import {
+  bulkUploadCertificateV5,
+  getAllLmsExamCertificate,
+} from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';

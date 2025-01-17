@@ -61,7 +61,6 @@ export const studentExamSlice = createSlice({
       state.error = action.error;
     },
 
-
     [registerStudentExam.pending]: (state) => {
       state.loading = true;
     },
