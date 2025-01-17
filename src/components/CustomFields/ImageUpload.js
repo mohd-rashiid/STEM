@@ -46,8 +46,10 @@ export const FileUploadCustom = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/file/admin/upload`;
-  const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
+  // const uploadBaseUrl = `/file/admin/upload`;
+  // const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
+  const uploadBaseUrl = `/file/v5/admin/upload/folder`;
+  const deleteDefaultUrl = deleteUrl || '/file/v5/admin/delete';
   const imageSize = isResource ? 500 : 2;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');

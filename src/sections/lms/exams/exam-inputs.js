@@ -21,7 +21,7 @@ import { Box, Button, Container, Typography, CircularProgress } from '@mui/mater
 import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
 
 import { colors } from 'src/theme/colors';
-import { submitStudentExamInput } from 'src/server/api/studentExam';
+import { submitStudentExamInputV5 } from 'src/server/api/studentExam';
 
 import EmptyContent from 'src/components/empty-content/empty-content';
 import FormProvider, { RHFRadioGroup } from 'src/components/hook-form';
@@ -191,7 +191,7 @@ export default function ExamInputSteppers({ timeOver, resetExam, page, setPage, 
       navigate,
       resetExam,
     };
-    dispatch(submitStudentExamInput(credentials));
+    dispatch(submitStudentExamInputV5(credentials));
   }, [userInputs, params?.studentExam, enqueueSnackbar, navigate, resetExam, dispatch]);
 
   useEffect(() => {
