@@ -182,6 +182,28 @@ export const submitStudentExamInput = createAsyncThunk(
   }
 );
 
+export const submitStudentExamInputV5 = createAsyncThunk(
+  'student-exam/input/submitV5',
+  async ({ enqueueSnackbar, state, navigate, resetExam }) => {
+    try {
+      const URL = `student-exam-input/v5/student/new`;
+      const response = await post(URL, state);
+
+      if (response) {
+        navigate(paths?.auth.exams_over(response?.[0]?.student_exam));
+        enqueueSnackbar('Exam Submitted successfully!');
+        resetExam(false);
+        return response;
+      }
+      return '';
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAllAttendedStudentExam = createAsyncThunk(
   'student-exam/attended',
   async ({ page, search, limit, dispatch }) => {

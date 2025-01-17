@@ -3,7 +3,9 @@ import { createSlice } from '@reduxjs/toolkit';
 import { covertToJSON } from '../../utils/stateToJson';
 import {
   createCertificate,
+  createCertificateV5,
   bulkUploadCertificate,
+  bulkUploadCertificateV5,
   createLmsExamCertificate,
   deleteLmsExamCertificate,
   getAllLmsExamCertificate,
@@ -124,6 +126,30 @@ export const lmsExamSlice = createSlice({
       state.error = action.error;
     },
 
+    // create certificate v5
+
+    [createCertificateV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCertificateV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      const jsonState = covertToJSON(state)?.certificates;
+      const newCertificateList = jsonState?.studentCertificates;
+
+      const modifiedCertificateList = {
+        ...jsonState,
+        studentCertificates: Array.isArray(newCertificateList)
+          ? [action.payload, ...newCertificateList]
+          : [action.payload],
+      };
+      state.certificates = modifiedCertificateList;
+      state.error = {};
+    },
+    [createCertificateV5.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     [bulkUploadCertificate.pending]: (state) => {
       state.loading = true;
     },
@@ -133,6 +159,21 @@ export const lmsExamSlice = createSlice({
       state.error = {};
     },
     [bulkUploadCertificate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // bulkuploadcertificateV5
+
+    [bulkUploadCertificateV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [bulkUploadCertificateV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.certificates = action.payload;
+      state.error = {};
+    },
+    [bulkUploadCertificateV5.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
