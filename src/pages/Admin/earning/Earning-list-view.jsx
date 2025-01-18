@@ -51,7 +51,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const router = useRouter();
   const confirm = useBoolean();
 
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const { data: partnerTypes } = useGetEncryptLocalData('partnerType');
 
   const { loading, earningList, ExcelData } = useSelector((state) => ({

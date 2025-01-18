@@ -102,12 +102,12 @@ export default function EarningTableRow({
         {(filterData?.sortTab !== 'direct' || role === 'super_admin') && (
           <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
             <Link to={paths.dashboard.partner_view(partner?._id)}>
-              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              <Typography sx={{ textTransform: 'capitalize',fontWeight: 'bold', fontSize: '13px' }} variant="caption">
                 {partner?.name || '---'}
               </Typography>
             </Link>
             <Typography
-              sx={{ textTransform: 'capitalize', mt: 0.5, fontWeight: 'bold', fontSize: '13px' }}
+              sx={{ textTransform: 'capitalize', mt: 0.5,  }}
               variant="caption"
             >
               {partner?.partner_type?.title || partner?.type || '---'}
