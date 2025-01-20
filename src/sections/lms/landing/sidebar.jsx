@@ -62,7 +62,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                     mb: 1,
                   }}
                 >
-                {course?.icon || '📚'}
+                  {course?.icon || '📚'}
                 </Box>
                 <Typography variant="body2" sx={{ color: '#1A447B', fontWeight: 500 }}>
                   {course?.title}
