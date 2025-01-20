@@ -51,19 +51,19 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                   flexDirection: 'column',
                   justifyContent: 'center',
                   alignItems: 'center',
-                  p: 1,
+                  p: 2,
                 }}
               >
                 {/* Replace with actual icons if available */}
-                {/* <Box
+                <Box
                   sx={{
-                    fontSize: 30,
+                    fontSize: 20,
                     color: '#1A447B',
                     mb: 1,
                   }}
                 >
-                 Icon
-                </Box> */}
+                {course?.icon || '📚'}
+                </Box>
                 <Typography variant="body2" sx={{ color: '#1A447B', fontWeight: 500 }}>
                   {course?.title}
                 </Typography>
