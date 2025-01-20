@@ -27,8 +27,8 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                 cursor: 'pointer',
                 textAlign: 'center',
                 backgroundColor: '#FFFFFF',
-                borderRadius:0,
-                height:70,
+                borderRadius: 0,
+                height: 70,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -64,10 +64,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                 >
                  Icon
                 </Box> */}
-                <Typography
-                  variant="body2"
-                  sx={{ color: '#1A447B', fontWeight: 500 }}
-                >
+                <Typography variant="body2" sx={{ color: '#1A447B', fontWeight: 500 }}>
                   {course?.title}
                 </Typography>
               </CardContent>

@@ -224,24 +224,24 @@ export default function AcademyCourseSingleView({ minimal }) {
                     </Stack>
 
                     <Button
-                        variant="contained"
-                        href={paths.public.course_checkout(courseDetails?._id)}
-                        sx={{
-                          mt: 1,
-                          backgroundColor: '#1B3A61',
-                          color: 'white',
-                          borderRadius: '5px',
-                          textTransform: 'none',
-                          padding: '6px 16px',
-                          width:'100%',
-                          fontWeight: 'bold',
-                          '&:hover': {
-                            backgroundColor: '#1A3360',
-                          },
-                        }}
-                      >
-                        Enroll now
-                      </Button>
+                      variant="contained"
+                      href={paths.public.course_checkout(courseDetails?._id)}
+                      sx={{
+                        mt: 1,
+                        backgroundColor: '#1B3A61',
+                        color: 'white',
+                        borderRadius: '5px',
+                        textTransform: 'none',
+                        padding: '6px 16px',
+                        width: '100%',
+                        fontWeight: 'bold',
+                        '&:hover': {
+                          backgroundColor: '#1A3360',
+                        },
+                      }}
+                    >
+                      Enroll now
+                    </Button>
                     <Stack spacing={2}>
                       <Box
                         sx={{
@@ -287,7 +287,6 @@ export default function AcademyCourseSingleView({ minimal }) {
                           </Typography>
                         </Stack>
                       </Box>
-                     
 
                       <Stack spacing={2}>
                         <Box
