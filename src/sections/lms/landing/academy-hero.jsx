@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Container, Typography, CardContent } from '@mui/material';
+import { Box, Stack, Radio, Container, Typography, CardContent } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -26,14 +26,14 @@ export default function AcademyHero() {
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
+            direction:'row',
             justifyContent: 'space-between',
             height: '100%',
             flexDirection: mobile ? 'column' : 'row',
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box>
+          <Box py={5}>
             <Stack
               spacing={1.5}
               display="inline-flex"
@@ -129,8 +129,6 @@ export default function AcademyHero() {
                 padding: '16px 8px',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
                 height: '100%', // Ensure it takes full height of the card
               }}
             >
@@ -141,8 +139,9 @@ export default function AcademyHero() {
                 spacing={1}
                 sx={{ display: 'flex' }}
               >
-                <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '}
-                {/* Adjust font size as needed */}
+                {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
+                <Radio defaultChecked  color='error'>k</Radio>
+               
                 <Typography variant="h6" sx={{ color: 'white' }}>
                   Live class
                 </Typography>
