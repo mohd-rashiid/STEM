@@ -82,7 +82,7 @@ export default function CreateOtherProduct() {
         base_price: otherProductDetails?.base_price,
         price: otherProductDetails?.price,
         offer_price: otherProductDetails?.offer_price,
-        
+
         is_payment_required: otherProductDetails?.is_payment_required,
       };
     }

@@ -49,7 +49,7 @@ import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolb
 export default function SaleListView() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
-  const table = useTable({ defaultOrderBy: 'createdAt',defaultRowsPerPage:10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
