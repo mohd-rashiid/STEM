@@ -72,7 +72,7 @@ export default function OtherProducts() {
     { id: 'base_rice', label: 'Base Price' },
 
     { id: 'price', label: 'Price' },
-    { id: 'commission', label: 'Commission' },
+    // { id: 'commission', label: 'Commission' },
     { id: 'created_on', label: 'Created On' },
     { id: 'status', label: 'Status' },
 

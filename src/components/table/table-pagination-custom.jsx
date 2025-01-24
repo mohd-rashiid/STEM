@@ -11,7 +11,7 @@ import TablePagination from '@mui/material/TablePagination';
 export default function TablePaginationCustom({
   dense,
   onChangeDense,
-  rowsPerPageOptions = [1, 5, 10, 25, 50],
+  rowsPerPageOptions = [1, 5, 10, 25, 50, 100],
   sx,
   identifier, // Unique identifier for this table
   ...other
