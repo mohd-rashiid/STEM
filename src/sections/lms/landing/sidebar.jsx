@@ -66,5 +66,3 @@ Sidebar.propTypes = {
   courseCategoriesList: PropTypes.any,
   setSelectedCourseCategory: PropTypes.any,
 };
-
-

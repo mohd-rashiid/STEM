@@ -26,7 +26,7 @@ export default function AcademyHero() {
         <Box
           sx={{
             display: 'flex',
-            direction:'row',
+            direction: 'row',
             justifyContent: 'space-between',
             height: '100%',
             flexDirection: mobile ? 'column' : 'row',
@@ -140,8 +140,10 @@ export default function AcademyHero() {
                 sx={{ display: 'flex' }}
               >
                 {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
-                <Radio defaultChecked  color='error'>k</Radio>
-               
+                <Radio defaultChecked color="error">
+                  k
+                </Radio>
+
                 <Typography variant="h6" sx={{ color: 'white' }}>
                   Live class
                 </Typography>

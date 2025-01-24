@@ -80,7 +80,7 @@ export default function CourseItem({ course }) {
                 fontWeight: 'bold',
                 display: '-webkit-box',
                 WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: 2, 
+                WebkitLineClamp: 2,
                 overflow: 'hidden',
               }}
             >
