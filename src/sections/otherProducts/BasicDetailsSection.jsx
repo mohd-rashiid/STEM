@@ -113,7 +113,7 @@ export default function BasicDetailsSection({
             </Grid>
 
             {/* Second row */}
-            <Grid item md={4}>
+            {/* <Grid item md={4}>
               <RHFTextField
                 name="partner_commission_percentage"
                 type="number"
@@ -126,7 +126,7 @@ export default function BasicDetailsSection({
                 type="number"
                 label="Partner Commission Amount"
               />
-            </Grid>
+            </Grid> */}
           </Grid>
         </Stack>
       )}
