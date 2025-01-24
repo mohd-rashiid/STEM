@@ -42,8 +42,8 @@ export default function OtherProductsTableRow({
     offer_price,
     price,
     base_price,
-    partner_commission_amount,
-    partner_commission_percentage,
+    // partner_commission_amount,
+    // partner_commission_percentage,
     _id,
     createdAt,
     is_active,
@@ -118,14 +118,14 @@ export default function OtherProductsTableRow({
       <TableCell align="start">₹{base_price}</TableCell>
       <TableCell align="start">{priceDisplay}</TableCell>
 
-      <TableCell align="left">
+      {/* <TableCell align="left">
         <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
           ₹{partner_commission_amount}{' '}
           <Typography component="span" variant="caption">
             ({partner_commission_percentage?.toFixed(2)}%)
           </Typography>
         </Typography>
-      </TableCell>
+      </TableCell> */}
 
       <TableCell align="left">
         <Typography variant="caption" sx={{ color: 'text.secondary' }}>
