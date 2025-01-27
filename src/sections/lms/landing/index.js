@@ -23,10 +23,8 @@ export default function AcademyLandingView() {
     labModelList: state.labModel.labModel,
     courseCategoriesList: state.Course.courseCategories,
     classList: state.class.classes,
-    searchCourse:state.Course.searchCourse,
-
+    searchCourse: state.Course.searchCourse,
   }));
-
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
@@ -62,8 +60,6 @@ export default function AcademyLandingView() {
     dispatch(getAllCoursesCategories(credentials));
   }, [dispatch]);
 
-  
-  
   return (
     <Box component="main" sx={{ display: 'flex', width: '100%' }}>
       {/* Sidebar will only render on small screens */}

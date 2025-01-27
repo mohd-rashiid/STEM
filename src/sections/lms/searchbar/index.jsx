@@ -22,8 +22,6 @@ import Iconify from 'src/components/iconify';
 function CourseSearchBar() {
   const dispatch = useDispatch();
 
-
-
   // const [searchQuery, setSearchQuery] = useState('');
 
   // Function to handle input changes
@@ -34,7 +32,6 @@ function CourseSearchBar() {
   const handleSearch = (value) => {
     dispatch(searchCourseState({ search: value }));
   };
-
 
   // useEffect(() => {
   //   const fetchCourses = async () => {
@@ -82,7 +79,7 @@ function CourseSearchBar() {
           fullWidth
           placeholder="Search a Course"
           // value={searchQuery}
-          onChange={(e) => handleSearch (e.target.value)}
+          onChange={(e) => handleSearch(e.target.value)}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">

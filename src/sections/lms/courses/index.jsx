@@ -68,7 +68,6 @@ export default function CourseListView({
 
   // ];
 
-
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
       {/* <LabModels
@@ -85,7 +84,7 @@ export default function CourseListView({
       <Box sx={{ mb: 3, color: 'gray' }}>
         <Typography sx={{ fontWeight: 'bold' }}>
           {selectedCourseCategory?.description
-            ?selectedCourseCategory?.description 
+            ? selectedCourseCategory?.description
             : 'Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive, skill-centric learning. Tailored for K-12 students, graduates, educators, and professionals alike.'}
         </Typography>
       </Box>

@@ -14,7 +14,7 @@ import {
   getAllCoursesCategories,
 } from '../api/courses';
 
-const defaultCourseSearch= {
+const defaultCourseSearch = {
   search: '',
   // other filters and sorts
 };
@@ -211,6 +211,6 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError,searchCourseState } = coursesSlice.actions;
+export const { clearStaffError, searchCourseState } = coursesSlice.actions;
 
 export default coursesSlice.reducer;

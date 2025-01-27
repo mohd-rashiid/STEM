@@ -12,15 +12,14 @@ export default function CourseList({ course, page, setPage, total }) {
   const totalPages = Math.ceil(total / 8);
   return (
     <>
-  
       {course?.length > 0 && (
-        <Stack sx={{display:'flex',justifyContent:'flex',alignItems:'center',mt:5,mb:4}}>
-        <Pagination
-          count={totalPages}
-          page={page}
-          onChange={(e, value) => setPage(value)}
-          className="custom-pagination"
-        />
+        <Stack sx={{ display: 'flex', justifyContent: 'flex', alignItems: 'center', mt: 5, mb: 4 }}>
+          <Pagination
+            count={totalPages}
+            page={page}
+            onChange={(e, value) => setPage(value)}
+            className="custom-pagination"
+          />
         </Stack>
       )}
       <Box

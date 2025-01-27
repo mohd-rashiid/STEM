@@ -49,8 +49,8 @@ function CourseCategories({
     rows.push(modifiedList.slice(i, i + itemsPerRow * 2));
   }
 
-  console.log('row',rows);
-  
+  console.log('row', rows);
+
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
       {!isWeb && (
@@ -65,9 +65,7 @@ function CourseCategories({
             <Stack direction="row" spacing={1} justifyContent="center">
               {row.slice(0, itemsPerRow).map((item) => (
                 <CourseCategoryItem
-                  onClick={() =>
-                    setSelectedCourseCategory(item)
-                  }
+                  onClick={() => setSelectedCourseCategory(item)}
                   selectedLabModel={selectedCourseCategory}
                   key={item._id}
                   item={item}
@@ -77,9 +75,7 @@ function CourseCategories({
             <Stack direction="row" spacing={1} justifyContent="center" mt={1}>
               {row.slice(itemsPerRow, itemsPerRow * 2).map((item) => (
                 <CourseCategoryItem
-                  onClick={() =>
-                    setSelectedCourseCategory(item)
-                  }
+                  onClick={() => setSelectedCourseCategory(item)}
                   selectedLabModel={selectedCourseCategory}
                   key={item._id}
                   item={item}
