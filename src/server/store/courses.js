@@ -14,6 +14,10 @@ import {
   getAllCoursesCategories,
 } from '../api/courses';
 
+const defaultCourseSearch= {
+  search: '',
+  // other filters and sorts
+};
 export const coursesSlice = createSlice({
   name: 'Course',
   initialState: {
@@ -21,6 +25,7 @@ export const coursesSlice = createSlice({
     error: {},
     // partner
     courses: {},
+    searchCourse: defaultCourseSearch,
     courseCategories: {},
     course: {},
     publicCourseDetails: {},
@@ -30,6 +35,9 @@ export const coursesSlice = createSlice({
   reducers: {
     clearStaffError: (state) => {
       state.error = true;
+    },
+    searchCourseState: (state, action) => {
+      state.searchCourse = action.payload;
     },
   },
   extraReducers: {
@@ -203,6 +211,6 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError } = coursesSlice.actions;
+export const { clearStaffError,searchCourseState } = coursesSlice.actions;
 
 export default coursesSlice.reducer;

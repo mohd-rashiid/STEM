@@ -42,13 +42,15 @@ function CourseCategories({
     ...list,
   ];
 
-  const itemsPerRow = isSmallScreen ? 2 : 4;
+  const itemsPerRow = isSmallScreen ? 2 : 5;
 
   const rows = [];
   for (let i = 0; i < modifiedList.length; i += itemsPerRow * 2) {
     rows.push(modifiedList.slice(i, i + itemsPerRow * 2));
   }
 
+  console.log('row',rows);
+  
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
       {!isWeb && (
@@ -64,10 +66,7 @@ function CourseCategories({
               {row.slice(0, itemsPerRow).map((item) => (
                 <CourseCategoryItem
                   onClick={() =>
-                    setSelectedCourseCategory({
-                      title: item?.title,
-                      _id: item?._id,
-                    })
+                    setSelectedCourseCategory(item)
                   }
                   selectedLabModel={selectedCourseCategory}
                   key={item._id}
@@ -79,10 +78,7 @@ function CourseCategories({
               {row.slice(itemsPerRow, itemsPerRow * 2).map((item) => (
                 <CourseCategoryItem
                   onClick={() =>
-                    setSelectedCourseCategory({
-                      title: item?.title,
-                      _id: item?._id,
-                    })
+                    setSelectedCourseCategory(item)
                   }
                   selectedLabModel={selectedCourseCategory}
                   key={item._id}
@@ -158,7 +154,6 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
   return (
     <Paper
       sx={{
-        width: 200, // Adjust the width as needed
         mr: 2,
         position: 'relative',
       }}

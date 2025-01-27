@@ -17,13 +17,16 @@ export default function AcademyLandingView() {
   // const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
 
   const dispatch = useDispatch();
-  const { courseList, loading, courseCategoriesList } = useSelector((state) => ({
+  const { courseList, loading, courseCategoriesList, searchCourse } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
     labModelList: state.labModel.labModel,
     courseCategoriesList: state.Course.courseCategories,
     classList: state.class.classes,
+    searchCourse:state.Course.searchCourse,
+
   }));
+
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
@@ -36,7 +39,7 @@ export default function AcademyLandingView() {
     const credentials = {
       page: coursePage,
       limit: 8,
-      search: '',
+      search: searchCourse?.search,
       dispatch,
       filterValue: 'ACADEMY',
       labModel: '',
@@ -44,7 +47,7 @@ export default function AcademyLandingView() {
     };
 
     dispatch(getAllPublicCourses(credentials));
-  }, [coursePage, dispatch, selectedCourseCategory?._id]);
+  }, [coursePage, dispatch, searchCourse?.search, selectedCourseCategory?._id]);
 
   useEffect(() => {
     const credentials = {
@@ -59,6 +62,8 @@ export default function AcademyLandingView() {
     dispatch(getAllCoursesCategories(credentials));
   }, [dispatch]);
 
+  
+  
   return (
     <Box component="main" sx={{ display: 'flex', width: '100%' }}>
       {/* Sidebar will only render on small screens */}

@@ -501,3 +501,9 @@ input {
     max-width: none !important;
   }
 }
+.custom-pagination {
+  .css-vxb02d-MuiPagination-root,
+  .MuiPaginationItem-root.Mui-selected {
+    background-color: #1A447B !important;
+ }
+}

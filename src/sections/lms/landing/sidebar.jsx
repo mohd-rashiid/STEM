@@ -45,10 +45,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                   }}
                   primary={course.title}
                   onClick={() =>
-                    setSelectedCourseCategory({
-                      title: course?.title,
-                      _id: course?._id,
-                    })
+                    setSelectedCourseCategory(course)
                   }
                 />
               </ListItem>
