@@ -215,3 +215,17 @@ export const getPublicCourseDetails = createAsyncThunk(
     }
   }
 );
+
+
+export const getAllPreivewContents = createAsyncThunk(
+  'Course/PreveiwContents',
+  async ({ courseId, dispatch }) => {
+    try {
+      const response = await get(`/content/preview/all?course=${courseId}`);
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

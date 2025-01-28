@@ -10,6 +10,7 @@ import {
   getAllCoursesList,
   updateCourseDetails,
   getAllPublicCourses,
+  getAllPreivewContents,
   getPublicCourseDetails,
   getAllCoursesCategories,
 } from '../api/courses';
@@ -27,6 +28,7 @@ export const coursesSlice = createSlice({
     courses: {},
     searchCourse: defaultCourseSearch,
     courseCategories: {},
+    previewContents:{},
     course: {},
     publicCourseDetails: {},
     staffDropList: [],
@@ -69,6 +71,21 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+      // get all preview contents
+
+      [getAllPreivewContents.pending]: (state) => {
+        state.loading = true;
+      },
+      [getAllPreivewContents.fulfilled]: (state, action) => {
+        state.loading = false;
+        state.previewContents = action.payload;
+        state.error = {};
+      },
+      [getAllPreivewContents.rejected]: (state, action) => {
+        state.loading = false;
+        state.error = action.error;
+      },
 
     // // get all courses public details
     [getPublicCourseDetails.pending]: (state) => {

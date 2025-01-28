@@ -204,8 +204,8 @@
     &.active {
       left: 0;
     }
-    &.inactive {
-    }
+    // &.inactive {
+    // }
   }
 }
 #responsive-dialog-title {
@@ -507,3 +507,29 @@ input {
     background-color: #1a447b !important;
   }
 }
+.react-player-custom{
+  iframe {
+    border-radius: 12px;
+    @media screen and (max-width: 2560px) {
+      width: 500px;
+      height: 350px;
+    }
+    @media screen and (max-width: 1800px) {
+      width: 450px;
+      height: 250px;
+    }
+    @media screen and (max-width: 1440px) {
+      width: 450px;
+      height: 250px;
+    }
+    @media screen and (max-width: 1024px) {
+      width: 250px;
+      height: 150px;
+    }
+    @media screen and (max-width: 768px) {
+      width: 200px;
+      height: 150px;
+    }
+  } 
+}
+
