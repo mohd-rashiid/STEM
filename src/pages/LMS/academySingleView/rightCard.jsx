@@ -7,13 +7,11 @@ import { paths } from 'src/routes/routes/paths';
 
 import PreviewModal from './PreviewModal';
 
-
-
 export default function RightCard({ courseDetails, discountPrice, previewContents }) {
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-  console.log('previewContents',previewContents);
+  console.log('previewContents', previewContents);
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -22,7 +20,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
 
   const handleCloseModal = () => {
     console.log('fdfdfdfdf');
-    
+
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
@@ -43,51 +41,51 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
         {/* Video Player for the First Content in previewContents */}
         {previewContents?.contents && previewContents?.contents?.length > 0 && (
           <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
-          <Box
-            variant="contained"
-            onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
-            sx={{
-              width: '100%',
-              height: '100%',
-              cursor: 'pointer',
-              backgroundColor:'#1A3360',
-              boarderradius: 0,
-              color: 'white',
-              padding: '6px 16px',
-              fontWeight: 'bold',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              '&:hover': {
-                backgroundColor: '#1A3360',
-              },
-            }}
-          >
             <Box
-              component="span"
+              variant="contained"
+              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
               sx={{
-                width: '40px',
-                height: '40px',
-                border: '2px solid white',
-                borderRadius: '50%',
+                width: '100%',
+                height: '100%',
+                cursor: 'pointer',
+                backgroundColor: '#1A3360',
+                boarderradius: 0,
+                color: 'white',
+                padding: '6px 16px',
+                fontWeight: 'bold',
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
+                '&:hover': {
+                  backgroundColor: '#1A3360',
+                },
               }}
             >
               <Box
                 component="span"
                 sx={{
-                  width: '0',
-                  height: '0',
-                  borderLeft: '10px solid white',
-                  borderTop: '6px solid transparent',
-                  borderBottom: '6px solid transparent',
+                  width: '40px',
+                  height: '40px',
+                  border: '2px solid white',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
-              />
+              >
+                <Box
+                  component="span"
+                  sx={{
+                    width: '0',
+                    height: '0',
+                    borderLeft: '10px solid white',
+                    borderTop: '6px solid transparent',
+                    borderBottom: '6px solid transparent',
+                  }}
+                />
+              </Box>
             </Box>
           </Box>
-        </Box>
         )}
 
         {/* Display Course Details */}
@@ -237,8 +235,8 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 2, color: 'gray' }} fontWeight={500}>
                       Get instant, personalized doubt clearing and in-depth topic insights by
-                      directly interacting with our trainer. sessions, then affordable paid
-                      classes for further inquiry.
+                      directly interacting with our trainer. sessions, then affordable paid classes
+                      for further inquiry.
                     </Typography>
                   </Stack>
                 </Box>

@@ -216,7 +216,6 @@ export const getPublicCourseDetails = createAsyncThunk(
   }
 );
 
-
 export const getAllPreivewContents = createAsyncThunk(
   'Course/PreveiwContents',
   async ({ courseId, dispatch }) => {

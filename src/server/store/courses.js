@@ -28,7 +28,7 @@ export const coursesSlice = createSlice({
     courses: {},
     searchCourse: defaultCourseSearch,
     courseCategories: {},
-    previewContents:{},
+    previewContents: {},
     course: {},
     publicCourseDetails: {},
     staffDropList: [],
@@ -72,20 +72,20 @@ export const coursesSlice = createSlice({
       state.error = action.error;
     },
 
-      // get all preview contents
+    // get all preview contents
 
-      [getAllPreivewContents.pending]: (state) => {
-        state.loading = true;
-      },
-      [getAllPreivewContents.fulfilled]: (state, action) => {
-        state.loading = false;
-        state.previewContents = action.payload;
-        state.error = {};
-      },
-      [getAllPreivewContents.rejected]: (state, action) => {
-        state.loading = false;
-        state.error = action.error;
-      },
+    [getAllPreivewContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPreivewContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.previewContents = action.payload;
+      state.error = {};
+    },
+    [getAllPreivewContents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
     // // get all courses public details
     [getPublicCourseDetails.pending]: (state) => {

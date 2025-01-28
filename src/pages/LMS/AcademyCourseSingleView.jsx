@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, Paper, Stack, Button , CardMedia, Typography } from '@mui/material';
+import { Box, Grid, Paper, Stack, Button, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -37,8 +37,7 @@ export default function AcademyCourseSingleView({ minimal }) {
     contents: state.content.contents,
     loading: state.content.loading,
     studentExams: state.exam.studentExams,
-    previewContents: state.Course.previewContents
-    
+    previewContents: state.Course.previewContents,
   }));
 
   console.log('previewContents', previewContents);
@@ -81,7 +80,7 @@ export default function AcademyCourseSingleView({ minimal }) {
   useEffect(() => {
     const credentials = {
       courseId: params?.id,
-      dispatch
+      dispatch,
     };
     dispatch(getAllPreivewContents(credentials));
   }, [dispatch, params?.id]);
@@ -93,15 +92,15 @@ export default function AcademyCourseSingleView({ minimal }) {
       ) : (
         <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
           {isWeb ? (
-            <Grid container sx={{position:'relative'}}>
+            <Grid container sx={{ position: 'relative' }}>
               {/* Full-width blue box */}
               <Grid item xs={12}>
                 <MainSection courseDetails={courseDetails} />
               </Grid>
 
               {/* Course content - Left Section */}
-              <Grid item xs={12} sm={4} lg={7} sx={{mx:8}} >
-                <Box mt={2} >
+              <Grid item xs={12} sm={4} lg={7} sx={{ mx: 8 }}>
+                <Box mt={2}>
                   <CourseOverView
                     highlights={courseDetails?.highlights}
                     learningOutcomes={courseDetails?.learning_outcomes}
@@ -119,7 +118,11 @@ export default function AcademyCourseSingleView({ minimal }) {
 
               {/* Sidebar - Right Section */}
               <Grid item xs={12} sm={4}>
-                <RightCard courseDetails={courseDetails} discountPrice={discountPrice} previewContents={previewContents} />
+                <RightCard
+                  courseDetails={courseDetails}
+                  discountPrice={discountPrice}
+                  previewContents={previewContents}
+                />
               </Grid>
             </Grid>
           ) : (

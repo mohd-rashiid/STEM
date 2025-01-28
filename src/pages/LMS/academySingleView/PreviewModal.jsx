@@ -74,7 +74,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
             scrollbarWidth: 'thin',
             '&::-webkit-scrollbar': {
               width: '6px',
-              height:'30px'
+              height: '30px',
             },
             '&::-webkit-scrollbar-thumb': {
               backgroundColor: '#B0B0B0', // Style the scrollbar thumb

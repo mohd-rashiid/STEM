@@ -8,7 +8,7 @@ import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
 
 export default function MainSection({ courseDetails }) {
   return (
-    <Box sx={{ backgroundColor: '#1A447B', width:'100%', height: 300 ,  px: 10, py: 7 }}>
+    <Box sx={{ backgroundColor: '#1A447B', width: '100%', height: 300, px: 10, py: 7 }}>
       <Stack direction="row" alignItems="center" spacing={1}>
         {/* Title */}
         <Typography fontSize={24} fontWeight={700} color="white">
@@ -29,7 +29,13 @@ export default function MainSection({ courseDetails }) {
       </Stack>
 
       {/* Description directly under the title, no extra space */}
-      <Typography fontSize={15} fontWeight={400} color="white"  textAlign="justify" sx={{ mt: '10px' }}>
+      <Typography
+        fontSize={15}
+        fontWeight={400}
+        color="white"
+        textAlign="justify"
+        sx={{ mt: '10px' }}
+      >
         {courseDetails?.description}
       </Typography>
     </Box>

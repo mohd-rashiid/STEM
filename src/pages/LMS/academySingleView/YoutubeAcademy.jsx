@@ -27,11 +27,7 @@ export default function YoutubeAcademy({ link }) {
   return (
     <div>
       <StyledRoot sx={{ marginBottom: 0 }}>
-        <Box
-          className=""
-          maxWidth="lg"
-          
-        >
+        <Box className="" maxWidth="lg">
           <Grid container direction="row" className="bg-color">
             <Grid className="react-player">
               <YouTube
