@@ -2,7 +2,7 @@ import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mu
 
 // import { paths } from 'src/routes/routes/paths';
 
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import MetaHead from 'src/utils/metaHead';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -14,7 +14,40 @@ export default function FacilitatorPage() {
   const isMobile = isMobiles?.isMobile;
   return (
     <>
-      <MetaHelmet title="STEM Facilitator" />
+      <MetaHead
+        title="Robotics Trainer Course: Job-Oriented Training After Graduation"
+        description="Become a Robotics Trainer with our career-focused courses for engineers and graduates. Learn robotics, AI, and cutting-edge skills for top careers in India."
+        keywords=" 
+        Robotics Trainer 
+        Robotics Courses 
+        Job-Oriented Courses After Graduation 
+        Short Term Courses After Graduation 
+        Best Course After Graduation 
+        Courses for Engineers 
+        Job-Oriented Courses After Degree 
+        Robotics Training Courses 
+        Career in Robotics in India 
+        Robotics Jobs in India "
+        h1="Robotics Trainer and Career-Focused Courses for Graduates"
+        h2="Build a Career in Robotics with Expert Training Courses"
+        openGraph={{
+          title: 'Robotics Trainer Courses: Career-Focused Training for Engineers & Graduates',
+          description:
+            'Join our Robotics Trainer courses designed for engineers and graduates in India. Gain expertise in robotics, AI, and advanced technologies with hands-on, career-focused training. Build a rewarding career in robotics and explore opportunities in cutting-edge industries with our specialized courses.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+            alt: 'Robotics trainer teaching advanced skills to students Career-focused robotics training courses for engineers Graduates learning robotics and AI through hands-on training Professional robotics trainer guiding students in India Engineers exploring robotics and AI in specialized courses',
+          },
+        }}
+        twitter={{
+          title: 'Become a Robotics Trainer with Expert Courses for Engineers and Graduates',
+          description:
+            'Learn robotics and AI with expert courses for engineers and graduates. Build hands-on skills, explore career opportunities, and become a certified robotics trainer for a rewarding future in India.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
+        }}
+      />
 
       {isMobile === true ? (
         <Container className="landgmainsection" maxWidth="" sx={{ pt: 2 }}>
