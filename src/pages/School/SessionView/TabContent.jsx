@@ -15,8 +15,8 @@ import EmptyContent from 'src/components/empty-content/empty-content';
 import Youtube from 'src/sections/common/youtube';
 
 export default function TabContent({ activeTab }) {
-  const { contentDetails } = useSelector((state) => ({
-    contentDetails: state.content.contentDetails,
+  const { academycontentDetails } = useSelector((state) => ({
+    academycontentDetails: state.content.academycontentDetails,
   }));
 
   const [numPages, setNumPages] = useState(null);
@@ -26,17 +26,17 @@ export default function TabContent({ activeTab }) {
     setNumPages(Pages);
   };
 
-  const pdfUrl = contentDetails?.pdf_url?.length > 0 && contentDetails?.pdf_url[0]?.url;
+  const pdfUrl = academycontentDetails?.content?.pdf_url?.length > 0 && academycontentDetails?.content?.pdf_url[0]?.url;
   const trainingPdfUrl =
-    contentDetails?.training_pdf_url?.length > 0 && contentDetails?.training_pdf_url[0]?.url;
+  academycontentDetails?.content?.training_pdf_url?.length > 0 && academycontentDetails?.content?.training_pdf_url[0]?.url;
 
   return (
     <Container maxWidth="xl">
-      {!pdfUrl && !contentDetails?.video_url && !trainingPdfUrl && (
+      {!pdfUrl && !academycontentDetails?.content?.video_url && !trainingPdfUrl && (
         <EmptyContent filled title="No Data" sx={{ py: 10 }} />
       )}
       <Stack container mt="30px">
-        {activeTab === 'video' && <Youtube link={contentDetails?.video_url} />}
+        {activeTab === 'video' && <Youtube link={academycontentDetails?.content?.video_url} />}
         {activeTab === 'document' && pdfUrl && (
           <Scrollbar sx={{ maxHeight: 600 }}>
             <Worker

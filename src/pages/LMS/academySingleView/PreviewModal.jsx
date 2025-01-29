@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { Close as CloseIcon } from '@mui/icons-material';
 import { Box, Stack, Dialog, IconButton, Typography } from '@mui/material';
 
+import Scrollbar from 'src/components/scrollbar';
+
 import YoutubeAcademy from './YoutubeAcademy';
 
 export default function PreviewModal({ open, onClose, videoUrl, previewContents, title }) {
@@ -25,7 +27,6 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
         alignItems: 'center',
         '& .MuiDialog-paper': {
           overflow: 'hidden',
-          maxHeight: '90vh',
         },
       }}
     >
@@ -69,68 +70,56 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
         <Box
           sx={{
             px: 2,
-            height: '300px',
-            overflowY: 'auto',
-            scrollbarWidth: 'thin',
-            '&::-webkit-scrollbar': {
-              width: '6px',
-              height: '30px',
-            },
-            '&::-webkit-scrollbar-thumb': {
-              backgroundColor: '#B0B0B0', // Style the scrollbar thumb
-              borderRadius: '10px',
-            },
-            '&::-webkit-scrollbar-thumb:hover': {
-              backgroundColor: '#909090', // Change thumb color on hover
-            },
           }}
         >
-          <Typography variant="h6" fontWeight={600} sx={{ mb: 2 }}>
+          <Typography variant="h6" fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Stack spacing={1}>
-            {previewContents?.contents?.length > 0 &&
-              previewContents.contents.map((content, index) => (
-                <Box
-                  key={index}
-                  onClick={() => setCurrentVideo(content.video_url)}
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    textTransform: 'none',
-                    justifyContent: 'flex-start',
-                    padding: 1,
-                    width: '100%',
-                    '&:hover': { backgroundColor: '#F0F0F0' },
-                  }}
-                >
-                  {/* Video Thumbnail */}
+          <Scrollbar sx={{ height: 200 }}>
+            <Stack spacing={1}>
+              {previewContents?.contents?.length > 0 &&
+                previewContents.contents.map((content, index) => (
                   <Box
-                    component="img"
-                    src={`https://img.youtube.com/vi/${content.video_url.split('v=')[1]}/mqdefault.jpg`}
-                    alt={content.title}
+                    key={index}
+                    onClick={() => setCurrentVideo(content.video_url)}
                     sx={{
-                      width: 90,
-                      height: 50,
-                      marginRight: 2,
-                      flexShrink: 0,
-                    }}
-                  />
-                  {/* Video Title */}
-                  <Typography
-                    variant="body1"
-                    fontWeight={500}
-                    sx={{
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
+                      display: 'flex',
+                      alignItems: 'center',
+                      textTransform: 'none',
+                      justifyContent: 'flex-start',
+                      padding: 1,
+                      width: '100%',
+                      '&:hover': { backgroundColor: '#F0F0F0' },
                     }}
                   >
-                    {content.title}
-                  </Typography>
-                </Box>
-              ))}
-          </Stack>
+                    {/* Video Thumbnail */}
+                    <Box
+                      component="img"
+                      src={`https://img.youtube.com/vi/${content.video_url.split('v=')[1]}/mqdefault.jpg`}
+                      alt={content.title}
+                      sx={{
+                        width: 90,
+                        height: 50,
+                        marginRight: 2,
+                        flexShrink: 0,
+                      }}
+                    />
+                    {/* Video Title */}
+                    <Typography
+                      variant="body2"
+                      fontWeight={500}
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {content.title}
+                    </Typography>
+                  </Box>
+                ))}
+            </Stack>
+          </Scrollbar>
         </Box>
       </Box>
     </Dialog>

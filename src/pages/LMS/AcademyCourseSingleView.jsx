@@ -11,7 +11,7 @@ import useResponsive from 'src/hooks/useResponsive';
 
 import { getAllStudentExams } from 'src/server/api/exam';
 import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
-import { getAcademyContentsByCourse } from 'src/server/api/content';
+import { getAcademyContentsByCourse, getAcademyCourseContents } from 'src/server/api/content';
 import { getAllPreivewContents, getPublicCourseDetails } from 'src/server/api/courses';
 
 import Image from 'src/components/image';
@@ -32,18 +32,18 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { contents, loading, courseDetails, previewContents } = useSelector((state) => ({
+  const { loading, courseDetails, previewContents, AcademyContents } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
-    contents: state.content.contents,
+    AcademyContents: state.content.AcademyContents,
     loading: state.content.loading,
     studentExams: state.exam.studentExams,
     previewContents: state.Course.previewContents,
   }));
 
-  console.log('previewContents', previewContents);
+  console.log('AcademyContents', AcademyContents);
 
   const [pageContent, setPageContent] = useState(1);
-  const totalContent = contents?.total;
+  const totalContent = AcademyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
   const discountPrice =
     courseDetails?.price && courseDetails?.offer_price
@@ -58,7 +58,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       courseId: params?.id,
       dispatch,
     };
-    dispatch(getAcademyContentsByCourse(credentials));
+    dispatch(getAcademyCourseContents(credentials));
   }, [dispatch, pageContent, params?.id]);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                   />
                   <ContentList
                     isStudent
-                    sessionData={contents}
+                    sessionData={AcademyContents}
                     schoolCourseData={courseDetails}
                     page={pageContent}
                     setPage={setPageContent}
@@ -150,7 +150,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                   />
                   <ContentList
                     isStudent
-                    sessionData={contents}
+                    sessionData={AcademyContents}
                     schoolCourseData={courseDetails}
                     page={pageContent}
                     setPage={setPageContent}
