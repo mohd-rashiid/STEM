@@ -27,7 +27,6 @@ export const paths = {
     other_product_view: (title) => `/products/${title}`,
     course_checkout: (id) => `${ROOTS.LMS}/course/checkout/${id}`,
     quick_register: `${ROOTS.LMS}/quick_register`,
-
   },
   // AUTH
   auth: {

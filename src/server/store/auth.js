@@ -13,13 +13,13 @@ import {
   confirmPassword,
   loginPartnerApi,
   otpVerification,
+  quickRegisterApi,
   getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
   emailVerifyAcademy,
   studentRegisterApi,
   updateStudentProfile,
-  quickRegisterApi,
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -31,7 +31,7 @@ export const authSlice = createSlice({
     partner: {},
     loginLoading: false,
     otpLoading: false,
-    quickRegisterData:{},
+    quickRegisterData: {},
     error: {},
     user: {
       email: '',
@@ -113,7 +113,6 @@ export const authSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     [loginSchoolApi.pending]: (state) => {
       state.loginLoading = true;

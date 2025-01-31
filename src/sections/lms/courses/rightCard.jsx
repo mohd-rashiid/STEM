@@ -15,18 +15,17 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-
   const { token } = useGetToken(TOKEN_PREFIX);
-  
-    // const check = useCallback(() => {
-    //   if (isProtected) {
-    //     if (!token) {
-    //       router.replace(paths.public.academy_landing);
-    //     } else {
-    //       setChecked(true);
-    //     }
-    //   }
-    // }, [isProtected, router, token]);
+
+  // const check = useCallback(() => {
+  //   if (isProtected) {
+  //     if (!token) {
+  //       router.replace(paths.public.academy_landing);
+  //     } else {
+  //       setChecked(true);
+  //     }
+  //   }
+  // }, [isProtected, router, token]);
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -186,7 +185,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
 
             <Button
               variant="contained"
-              href={`${token?paths.public.course_checkout(courseDetails?._id):paths.public.quick_register}`}
+              href={`${token ? paths.public.course_checkout(courseDetails?._id) : paths.public.quick_register}`}
               sx={{
                 mt: 1,
 

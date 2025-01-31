@@ -390,13 +390,11 @@ export const otpVerification = createAsyncThunk(
   }
 );
 
-
 export const quickRegisterApi = createAsyncThunk(
   'auth/quick/register',
   async ({ state, dispatch }) => {
-
     console.log('state in api', state);
-    
+
     try {
       const response = await post('/student/v2/register', state);
       dispatch(activeSnack({ type: 'success', message: response.message }));
