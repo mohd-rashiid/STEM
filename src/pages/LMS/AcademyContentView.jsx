@@ -1,64 +1,61 @@
 import PropType from 'prop-types';
-import parse from 'html-react-parser';
+// import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
-import { useTheme } from '@emotion/react';
+// import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import HomeIcon from '@mui/icons-material/Home';
+
+// import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+// import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import {
   Box,
   Tab,
   Grid,
-  Card,
   Tabs,
   Stack,
-  alpha,
   Container,
-  Typography,
-  Pagination,
-  IconButton,
   CardMedia,
+  Typography,
+  IconButton,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import {
-  getAcademyContentDetails,
-  getAcademyContentsByCourse,
-  getAcademyCourseContentDetails,
-  getAcademyCourseContents,
-} from 'src/server/api/content';
+import { getAcademyCourseContents, getAcademyCourseContentDetails } from 'src/server/api/content';
 
-import Scrollbar from 'src/components/scrollbar';
-import { useSettingsContext } from 'src/components/settings';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+// import Scrollbar from 'src/components/scrollbar';
+// import { useSettingsContext } from 'src/components/settings';
+// import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
+
+import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
 
 import TabContent from '../School/SessionView/TabContent';
 
 export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
-  const theme = useTheme();
-  const settings = useSettingsContext();
+  const navigate = useNavigate();
+  // const theme = useTheme();
+  // const settings = useSettingsContext();
 
-  const { academycontentDetails, loading, AcademyContents } = useSelector((state) => ({
+  const { academycontentDetails, loading, academyContents } = useSelector((state) => ({
     academycontentDetails: state.content.academycontentDetails,
-    AcademyContents: state.content.AcademyContents,
+    academyContents: state.content.academyContents,
     loading: state.content.loading,
   }));
 
   const courseDetails = academycontentDetails?.content?.course;
   const [pageContent, setPageContent] = useState(1);
-  const totalContent = AcademyContents?.total;                    
+  const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
-  const [expanded, setExpanded] = useState({});
+  // const [expanded, setExpanded] = useState({});
 
   console.log('academycontentDetails', academycontentDetails);
 
@@ -91,18 +88,17 @@ export default function AcademyContentView({ minimal }) {
 
   const TABS = [];
   if (academycontentDetails?.content?.video_url) TABS.push({ value: 'video', label: 'Video' });
-  if (academycontentDetails?.content?.pdf_url) TABS.push({ value: 'document', label: 'Document' });
-  if (academycontentDetails?.content?.training_pdf_url)
-    TABS.push({ value: 'training', label: 'Training Material' });
+  if (academycontentDetails?.content?.pdf_url)
+    TABS.push({ value: 'document', label: 'Support Materials' });
+  // if (academycontentDetails?.content?.training_pdf_url)
+  //   TABS.push({ value: 'training', label: 'Training Material' });
 
-  const toggleDescription = (key) => {
-    setExpanded((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
-  };
-
-  console.log('AcademyContents', AcademyContents?.contents);
+  // const toggleDescription = (key) => {
+  //   setExpanded((prev) => ({
+  //     ...prev,
+  //     [key]: !prev[key],
+  //   }));
+  // };
 
   return (
     <>
@@ -111,18 +107,18 @@ export default function AcademyContentView({ minimal }) {
       ) : (
         <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
           <MetaHelmet title="Content" />
-          
+
           <Grid container spacing={3}>
             <Grid item md={3}>
-              <Box>
+              {/* <Box>
                 <Typography variant="subtitle1" mb={2} fontSize={20}>
                   {courseDetails?.title}
                 </Typography>
                 <Typography fontWeight="bold" sx={{ color: '#989898' }}>
                   Contents ({AcademyContents?.total})
                 </Typography>
-              </Box>
-              <Scrollbar sx={{ maxHeight: '700px' }}>
+              </Box> */}
+              {/* <Scrollbar sx={{ maxHeight: '700px' }}>
                 {AcademyContents?.contents?.map((item, key) => (
                   <Box key={key}>
                     <Card sx={{ borderRadius: 0, p: 2, cursor: 'pointer' }}>
@@ -163,8 +159,8 @@ export default function AcademyContentView({ minimal }) {
                     </Card>
                   </Box>
                 ))}
-              </Scrollbar>
-              {AcademyContents?.total > 10 && (
+              </Scrollbar> */}
+              {/* {AcademyContents?.total > 10 && (
                 <Stack>
                   <Pagination
                     onChange={(e, value) => setPageContent(value)}
@@ -173,37 +169,80 @@ export default function AcademyContentView({ minimal }) {
                     sx={{ mt: 2, [`& .MuiPagination-ul`]: { justifyContent: 'center' } }}
                   />
                 </Stack>
-              )}
+              )} */}
+              <CourseContentsCard
+                setPageContent={setPageContent}
+                count={totalClassCount}
+                page={pageContent}
+                courseDetails={courseDetails}
+                academyContents={academyContents}
+                paths={paths}
+              />
             </Grid>
 
             <Grid item md={9}>
+              <Stack direction="row" alignItems="center" spacing={1} mb={2}>
+                <IconButton onClick={() => navigate(paths.public.academy_landing)}>
+                  <HomeIcon fontSize="small" sx={{ color: '#989898' }} />
+                </IconButton>
+                <Link
+                  to={paths.auth.academy_courses}
+                  style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
+                >
+                  <Typography variant="subtitle2" color="text.secondary">
+                    <Typography component="span" variant="subtitle2" color="text.secondary" pr={1}>
+                      /
+                    </Typography>{' '}
+                    My Learning
+                  </Typography>
+                </Link>
+                <Link
+                  to={paths.public.course_view(courseDetails?._id)}
+                  style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
+                >
+                  <Typography variant="subtitle2" color="text.secondary">
+                    <Typography component="span" variant="subtitle2" color="text.secondary" pr={1}>
+                      /
+                    </Typography>{' '}
+                    Course Details
+                  </Typography>
+                </Link>
+              </Stack>
               <Box display="flex" flexDirection="column" mb={2}>
                 {/* Image and Subcontent in a Row */}
                 <Typography fontSize={24} fontWeight={700} mt={1}>
-                  {academycontentDetails?.content?.main_content?.title}
-                </Typography>                              
-                <Box display="flex" alignItems="center" gap={1}>
-                  <CardMedia
-                    component="img"
-                    image={BookImage}
-                    alt="Book Image"
-                    sx={{ width: 25, height: 25 }} // Adjust size as needed
-                  />
-                <Typography fontSize={24} mt={2}fontWeight={400}>
-                    Subcontent : {academycontentDetails?.content?.title}
-                  </Typography>
-                </Box>
+                  {academycontentDetails?.content?.main_content
+                    ? academycontentDetails?.content?.main_content?.title
+                    : academycontentDetails?.content?.title}
+                </Typography>
+                {academycontentDetails?.content?.is_sub_content && (
+                  <Box display="flex" alignItems="center" mt={1} gap={1}>
+                    <CardMedia
+                      component="img"
+                      image={BookImage}
+                      alt="Book Image"
+                      sx={{ width: 20, height: 20, mt: '15px' }} // Adjust size as needed
+                    />
+                    <Typography fontSize={15} mt={2} fontWeight="bold">
+                      Subcontent : {academycontentDetails?.content?.title}
+                    </Typography>
+                  </Box>
+                )}
 
                 {/* Main Content Title Below */}
-                
               </Box>
-              <Stack mt={2} mr={2}>
+              <Stack mt={2} mr={2} display="flex" flexDirection="column">
                 <Tabs value={activeTab} onChange={(e, newValue) => setActiveTab(newValue)}>
                   {TABS.map((tab) => (
                     <Tab key={tab.value} value={tab.value} label={tab.label} />
                   ))}
                 </Tabs>
                 <TabContent activeTab={activeTab} />
+                <Box pl={5} py={3}>
+                  <Typography alignItems="start" sx={{ color: '#637381' }}>
+                    {academycontentDetails?.content?.description}
+                  </Typography>
+                </Box>
               </Stack>
             </Grid>
           </Grid>

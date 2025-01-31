@@ -389,3 +389,25 @@ export const otpVerification = createAsyncThunk(
     }
   }
 );
+
+
+export const quickRegisterApi = createAsyncThunk(
+  'auth/quick/register',
+  async ({ state, dispatch }) => {
+
+    console.log('state in api', state);
+    
+    try {
+      const response = await post('/student/v2/register', state);
+      dispatch(activeSnack({ type: 'success', message: response.message }));
+      if (response) {
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

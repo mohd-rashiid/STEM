@@ -41,6 +41,15 @@ export default function CourseItem({ course }) {
             />
 
             {is_exclusive && (
+              // <CardMedia
+              // component='img'
+              //   alt="exclusive badge"
+              //   src={exclusiveimage}
+              //   sx={{
+              //     width: '50px', // Adjust size as needed
+              //     height: 'auto',
+              //   }}
+              // />
               <Image
                 alt="exclusive badge"
                 src={exclusiveimage}
@@ -48,7 +57,6 @@ export default function CourseItem({ course }) {
                   position: 'absolute',
                   top: 145,
                   right: 16,
-
                   color: 'white',
                 }}
               />

@@ -26,9 +26,12 @@ export default function TabContent({ activeTab }) {
     setNumPages(Pages);
   };
 
-  const pdfUrl = academycontentDetails?.content?.pdf_url?.length > 0 && academycontentDetails?.content?.pdf_url[0]?.url;
+  const pdfUrl =
+    academycontentDetails?.content?.pdf_url?.length > 0 &&
+    academycontentDetails?.content?.pdf_url[0]?.url;
   const trainingPdfUrl =
-  academycontentDetails?.content?.training_pdf_url?.length > 0 && academycontentDetails?.content?.training_pdf_url[0]?.url;
+    academycontentDetails?.content?.training_pdf_url?.length > 0 &&
+    academycontentDetails?.content?.training_pdf_url[0]?.url;
 
   return (
     <Container maxWidth="xl">

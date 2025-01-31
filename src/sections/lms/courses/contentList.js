@@ -27,19 +27,41 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import EmptyContent from 'src/components/empty-content';
 
-import CoursePreviewModal from './CoursePreviewModal';
+import PreviewModal from './PreviewModal';
 
-const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, total }) => {
+const ContentList = ({
+  sessionData,
+  schoolCourseData,
+  isStudent,
+  page,
+  setPage,
+  total,
+  courseDetails,
+  previewContents,
+}) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
 
   const [showAll, setShowAll] = useState(false);
-  const [openPreview, setOpenPreview] = useState(false);
+  // const [openPreview, setOpenPreview] = useState(false);
 
-  const handleOpenPreview = () => setOpenPreview(true);
-  const handleClosePreview = () => setOpenPreview(false);
+  // const handleOpenPreview = () => setOpenPreview(true);
+  // const handleClosePreview = () => setOpenPreview(false);
+
+  const [openModal, setOpenModal] = useState(false);
+  const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
+
+  const handleVideoClick = (videoUrl) => {
+    setCurrentVideoUrl(videoUrl);
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+    setCurrentVideoUrl(null);
+  };
 
   const checkUserLogged = () => {
     if (!token && role !== 'student') {
@@ -70,10 +92,10 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
 
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
-      <Stack sx={{ borderRadius: '12px', backgroundColor: '#F5F5F5', p: 3, mt: '32px' }}>
+      <Stack sx={{ borderRadius: '12px', backgroundColor: '#EBF1FA', p: 3, mb: 2, mt: '32px' }}>
         <Grid container spacing={1}>
           {contentToShow?.map((item, key) => (
-            <Grid key={key} md={12}>
+            <Grid key={key} md={12} mb={2}>
               <Card sx={{ borderRadius: '0', minHeight: '92px', width: '100%' }}>
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
@@ -98,10 +120,12 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
                     >
                       <Stack direction="row" spacing={0.5} alignItems="center">
                         {((item?.mainContent?.pdf_url && item?.mainContent?.pdf_url?.length > 0) ||
-                          (item?.mainContent?.training_pdf_url && item?.mainContent?.training_pdf_url > 0)) && (
+                          (item?.mainContent?.training_pdf_url &&
+                            item?.mainContent?.training_pdf_url > 0)) && (
                           <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
                         )}
-                        {(item?.mainContent?.video_url || item?.mainContent?.video_url?.length > 0) && (
+                        {(item?.mainContent?.video_url ||
+                          item?.mainContent?.video_url?.length > 0) && (
                           <PlayCircleIcon
                             fontSize="small"
                             sx={{ color: '#00008B', marginLeft: '10px' }}
@@ -120,19 +144,26 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
         </Grid>
 
         {sessionData?.contents?.length > 3 && !showAll && (
-          <Button fullWidth variant="outlined" sx={{ mt: 2 }} onClick={() => setShowAll(true)}>
+          <Button
+            fullWidth
+            variant="outlined"
+            sx={{ mt: '5px', p: 1 }}
+            onClick={() => setShowAll(true)}
+          >
             View All
           </Button>
         )}
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 1 }}>
-          <Link
-            variant="body-2"
-            sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
-            onClick={handleOpenPreview}
-          >
-            Preview Course
-          </Link>
-        </Box>
+        {previewContents?.contents?.length > 0 && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
+            <Link
+              variant="body-2"
+              sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+            >
+              Preview Course
+            </Link>
+          </Box>
+        )}
       </Stack>
 
       {sessionData?.total > 10 && (
@@ -148,11 +179,19 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           }}
         />
       )}
-      <CoursePreviewModal
+
+      <PreviewModal
+        title={courseDetails?.title}
+        open={openModal}
+        videoUrl={currentVideoUrl}
+        onClose={handleCloseModal}
+        previewContents={previewContents}
+      />
+      {/* <CoursePreviewModal
         open={openPreview}
         handleClose={handleClosePreview}
         // previews={sessionData?.contents.map(item => item.title)||[]}
-      />
+      /> */}
     </>
   );
 };
@@ -166,4 +205,6 @@ ContentList.propTypes = {
   page: PropType.any,
   setPage: PropType.any,
   total: PropType.any,
+  courseDetails: PropType.any,
+  previewContents: PropType.any,
 };

@@ -19,6 +19,7 @@ import {
   emailVerifyAcademy,
   studentRegisterApi,
   updateStudentProfile,
+  quickRegisterApi,
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -30,6 +31,7 @@ export const authSlice = createSlice({
     partner: {},
     loginLoading: false,
     otpLoading: false,
+    quickRegisterData:{},
     error: {},
     user: {
       email: '',
@@ -96,6 +98,23 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
+
+    // quick register email api
+
+    [quickRegisterApi.pending]: (state) => {
+      state.loading = true;
+    },
+    [quickRegisterApi.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.quickRegisterData = action.payload;
+      state.error = {};
+    },
+    [quickRegisterApi.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+
     [loginSchoolApi.pending]: (state) => {
       state.loginLoading = true;
     },

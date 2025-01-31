@@ -11,17 +11,16 @@ import useResponsive from 'src/hooks/useResponsive';
 
 import { getAllStudentExams } from 'src/server/api/exam';
 import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
-import { getAcademyContentsByCourse, getAcademyCourseContents } from 'src/server/api/content';
+import { getAcademyCourseContents } from 'src/server/api/content';
 import { getAllPreivewContents, getPublicCourseDetails } from 'src/server/api/courses';
 
 import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
+import RightCard from 'src/sections/lms/courses/rightCard';
 import ContentList from 'src/sections/lms/courses/contentList';
+import MainSection from 'src/sections/lms/courses/MainSection';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
-
-import RightCard from './academySingleView/rightCard';
-import MainSection from './academySingleView/MainSection';
 
 // ----------------------------------------------------------------------
 
@@ -32,18 +31,18 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { loading, courseDetails, previewContents, AcademyContents } = useSelector((state) => ({
+  const { loading, courseDetails, previewContents, academyContents } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
-    AcademyContents: state.content.AcademyContents,
+    academyContents: state.content.academyContents,
     loading: state.content.loading,
     studentExams: state.exam.studentExams,
     previewContents: state.Course.previewContents,
   }));
 
-  console.log('AcademyContents', AcademyContents);
+  console.log('AcademyContents', academyContents);
 
   const [pageContent, setPageContent] = useState(1);
-  const totalContent = AcademyContents?.total;
+  const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
   const discountPrice =
     courseDetails?.price && courseDetails?.offer_price
@@ -99,7 +98,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Grid>
 
               {/* Course content - Left Section */}
-              <Grid item xs={12} sm={4} lg={7} sx={{ mx: 8 }}>
+              <Grid item xs={12} sm={4} lg={7} md={5} sx={{ mx: 8 }}>
                 <Box mt={2}>
                   <CourseOverView
                     highlights={courseDetails?.highlights}
@@ -107,8 +106,10 @@ export default function AcademyCourseSingleView({ minimal }) {
                   />
                   <ContentList
                     isStudent
-                    sessionData={AcademyContents}
-                    schoolCourseData={courseDetails}
+                    sessionData={academyContents}
+                    // schoolCourseData={courseDetails}
+                    courseDetails={courseDetails}
+                    previewContents={previewContents}
                     page={pageContent}
                     setPage={setPageContent}
                     total={totalClassCount}
@@ -150,7 +151,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                   />
                   <ContentList
                     isStudent
-                    sessionData={AcademyContents}
+                    sessionData={academyContents}
                     schoolCourseData={courseDetails}
                     page={pageContent}
                     setPage={setPageContent}

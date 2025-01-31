@@ -23,7 +23,7 @@ export const contentSlice = createSlice({
     contents: {},
     AcademyContents: {},
     contentDetails: {},
-    academycontentDetails: {}
+    academycontentDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -76,7 +76,7 @@ export const contentSlice = createSlice({
     },
     [getAcademyCourseContents.fulfilled]: (state, action) => {
       state.loading = false;
-      state.AcademyContents = action.payload;
+      state.academyContents = action.payload;
       state.error = {};
     },
     [getAcademyCourseContents.rejected]: (state, action) => {
