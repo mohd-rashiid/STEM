@@ -13,6 +13,7 @@ import { createCrm } from 'src/server/api/crm';
 import { RHFTextField } from 'src/components/hook-form';
 import FormProvider from 'src/components/hook-form/form-provider';
 
+import Bitrix24Form from './BitrixForm';
 import SubmitSuccessDialog from './submitModal';
 import { useDevice } from '../hooks/useResponsive';
 
@@ -268,7 +269,6 @@ function EnquiryForm() {
               {/* Inputs - col-6 */}
               <Grid item xs={12} md={6}>
                 <CardContent className="text-inputs-home">
-                  {/* Add your inputs here */}
                   <FormProvider methods={methods} onSubmit={onSubmit}>
                     <Grid padding={1}>
                       <InputLabel>Name</InputLabel>
@@ -306,12 +306,10 @@ function EnquiryForm() {
                         id=""
                         multiline
                         rows={5}
-                        // variant="filled"
                         className="enquiry-form-input-comment"
                       />
                     </Grid>
 
-                    {/* Submit Button */}
                     <Stack
                       display="flex"
                       alignItems="center"
@@ -329,6 +327,7 @@ function EnquiryForm() {
                       </LoadingButton>
                     </Stack>
                   </FormProvider>
+                  <Bitrix24Form />
                 </CardContent>
               </Grid>
             </Grid>
