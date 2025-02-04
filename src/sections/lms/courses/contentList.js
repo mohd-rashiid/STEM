@@ -33,6 +33,7 @@ const ContentList = ({
   sessionData,
   schoolCourseData,
   isStudent,
+  isEnrolled,
   page,
   setPage,
   total,
@@ -53,7 +54,16 @@ const ContentList = ({
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
+
+  
   const handleVideoClick = (videoUrl) => {
+    if (!isEnrolled) {
+      enqueueSnackbar('You need to enroll in the course to access this content.', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return;
+    }
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };
@@ -76,8 +86,15 @@ const ContentList = ({
 
   const handleContentViewClick = (id) => {
     console.log('id', id);
+    if (!isEnrolled) {
+      enqueueSnackbar('You need to enroll in the course to access this content.', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return;
+    }
     const logged = checkUserLogged();
-    if (logged) {
+    if (logged || isEnrolled) {
       navigate(paths.auth.course_content_view(id));
     }
   };
@@ -207,4 +224,5 @@ ContentList.propTypes = {
   total: PropType.any,
   courseDetails: PropType.any,
   previewContents: PropType.any,
+  isEnrolled: PropType.any,
 };

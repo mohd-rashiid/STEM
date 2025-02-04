@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import { Box, Stack, Button, Divider, Typography } from '@mui/material';
 
@@ -11,10 +12,17 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 
 import PreviewModal from './PreviewModal';
 
-export default function RightCard({ courseDetails, discountPrice, previewContents }) {
+export default function RightCard({
+  courseDetails,
+  discountPrice,
+  previewContents,
+  isEnrolled,
+  academyContents,
+}) {
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
+  const navigate = useNavigate();
   const { token } = useGetToken(TOKEN_PREFIX);
 
   // const check = useCallback(() => {
@@ -27,6 +35,23 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
   //   }
   // }, [isProtected, router, token]);
 
+  const courseId = courseDetails?._id
+
+  const CourseEnroll = () => {
+    if (isEnrolled) {
+      navigate(
+        academyContents?.contents.length > 0
+          ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
+          : paths.public.course_view(courseId)
+      );
+    } else {
+      // eslint-disable-next-line no-unused-expressions
+      token 
+        ? navigate(paths.public.course_checkout(courseDetails?._id)) 
+        : navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`); 
+    }
+  };
+
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
@@ -36,6 +61,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
+  console.log('previewContentsfdfdf', previewContents);
 
   return (
     <Box
@@ -51,7 +77,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
     >
       <Stack sx={{ position: 'relative' }}>
         {/* Video Player for the First Content in previewContents */}
-        {previewContents?.contents && previewContents?.contents?.length > 0 && (
+        {previewContents?.contents && (
           <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
             <Box
               variant="contained"
@@ -185,10 +211,16 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
 
             <Button
               variant="contained"
-              href={`${token ? paths.public.course_checkout(courseDetails?._id) : paths.public.quick_register}`}
+              // href={`${token ? paths.public.course_checkout(courseDetails?._id) : `${paths.public.quick_register}?param=${courseDetails?._id}`}`}
+              onClick={() => {
+                if (token) {
+                  CourseEnroll();
+                } else {
+                  navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                }
+              }}
               sx={{
                 mt: 1,
-
                 backgroundColor: '#1B3A61',
                 color: 'white',
                 borderRadius: '5px',
@@ -201,7 +233,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
                 },
               }}
             >
-              Enroll now
+              {isEnrolled ? 'Go to course' : 'Enroll now'}
             </Button>
 
             <Stack spacing={2}>
@@ -278,13 +310,15 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
       </Stack>
 
       {/* Video Modal */}
-      <PreviewModal
-        title={courseDetails?.title}
-        open={openModal}
-        videoUrl={currentVideoUrl}
-        onClose={handleCloseModal}
-        previewContents={previewContents}
-      />
+      {previewContents?.contents?.length > 0 && (
+        <PreviewModal
+          title={courseDetails?.title}
+          open={openModal}
+          videoUrl={currentVideoUrl}
+          onClose={handleCloseModal}
+          previewContents={previewContents}
+        />
+      )}
     </Box>
   );
 }
@@ -292,5 +326,7 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
 RightCard.propTypes = {
   courseDetails: PropTypes.any,
   discountPrice: PropTypes.any,
-  previewContents: PropTypes.array, // expect an array of content with video_url field
+  previewContents: PropTypes.any,
+  isEnrolled: PropTypes.any,
+  academyContents: PropTypes.any,
 };

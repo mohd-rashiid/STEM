@@ -6,7 +6,10 @@ import {
   deleteStudent,
   getAllStudents,
   getStudentDetails,
-  updateStudentDetails,
+  getStudentCourses,
+  getAllGradesPublic,
+  createStudentCourse,
+  updateStudentDetails
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -16,7 +19,10 @@ export const studentSlice = createSlice({
     error: {},
     // students
     students: {},
+    grades: {},
     studentDetails: {},
+    studentCourses: {},
+    studentCoursesDetails: {}
   },
   reducers: {
     clearStaffError: (state) => {
@@ -59,6 +65,20 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+  // create student course
+  
+    [createStudentCourse.pending]: (state) => {
+      state.loading = true;
+    },
+    [createStudentCourse.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentCoursesDetails = action.payload;
+    },
+    [createStudentCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // get all students
     [getAllStudents.pending]: (state) => {
       state.loading = true;
@@ -69,6 +89,33 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [getAllStudents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+     // get all grades
+     [getAllGradesPublic.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllGradesPublic.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.grades = action.payload;
+      state.error = {};
+    },
+    [getAllGradesPublic.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+     // get all student courses
+     [getStudentCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCourses = action.payload;
+      state.error = {};
+    },
+    [getStudentCourses.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

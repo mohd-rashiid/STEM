@@ -41,7 +41,11 @@ export const authSlice = createSlice({
     otpData: {},
     userData: {},
   },
-  reducers: {},
+  reducers: {
+    clearAuthDatas: (state) => {
+      state.quickRegisterData = {};
+    },
+  },
   extraReducers: {
     // get single student profile
     [getStudentProfile.pending]: (state) => {
@@ -296,4 +300,5 @@ export const authSlice = createSlice({
 });
 // export const {} = authSlice.actions;
 
+export const { clearAuthDatas } = authSlice.actions;
 export default authSlice.reducer;

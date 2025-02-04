@@ -89,6 +89,8 @@ const AcademyRegistrationView = lazy(
   () => import('src/sections/auth/academyRegistration/academy-register-view')
 );
 
+const StudentCoursesPage = lazy(()=> import('src/pages/LMS/StudentCourses'));
+
 const AcademyQuickRegister = lazy(() => import('src/sections/lms/courses/academyQuickRegister'));
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
@@ -180,13 +182,22 @@ const lmsRoutes = [
         ),
       },
       {
-        path: 'quick_register',
+        path: 'quick-register',
         element: (
           <PublicGuard>
             <AcademyQuickRegister />
           </PublicGuard>
         ),
       },
+      {
+        path: 'courses',
+        element: (
+          <PublicGuard isProtected>
+            <StudentCoursesPage />
+          </PublicGuard>
+        ),
+      },
+
       {
         path: 'course/content/:id',
         element: (

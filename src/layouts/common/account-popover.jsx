@@ -42,6 +42,7 @@ export default function AccountPopover({ changeTheme }) {
   }));
 
   const { role } = useGetRoles();
+  
   const popover = usePopover();
   const OPTIONS = [
     {
@@ -71,13 +72,13 @@ export default function AccountPopover({ changeTheme }) {
     // },
   ];
 
-  if (role !== 'super_admin') {
-    OPTIONS.push({
-      label: 'Profile',
-      linkTo:
-        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
-    });
-  }
+  // if (role !== 'super_admin') {
+  //   OPTIONS.push({
+  //     label: 'Profile',
+  //     linkTo:
+  //       role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+  //   });
+  // }
 
   // const signOff = async () => {
   //   popover.onClose();
@@ -159,7 +160,7 @@ export default function AccountPopover({ changeTheme }) {
       </IconButton>
 
       {mdUp && (
-        <Stack onClick={popover.onOpen} alignItems="center" px={2}>
+        <Stack onClick={popover.onOpen} alignItems="center" px={2} >
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
             {partnerProfile?.name || schoolUserProfile?.name}
           </Typography>

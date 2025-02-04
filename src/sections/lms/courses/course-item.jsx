@@ -12,9 +12,6 @@ import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
 
 import Image from 'src/components/image';
 import Label from 'src/components/label';
-// import TextMaxLine from 'src/components/text-max-line';
-
-// ----------------------------------------------------------------------
 
 export default function CourseItem({ course }) {
   const { title, images, _id, offer_price, price, grades, is_exclusive } = course;
@@ -41,15 +38,6 @@ export default function CourseItem({ course }) {
             />
 
             {is_exclusive && (
-              // <CardMedia
-              // component='img'
-              //   alt="exclusive badge"
-              //   src={exclusiveimage}
-              //   sx={{
-              //     width: '50px', // Adjust size as needed
-              //     height: 'auto',
-              //   }}
-              // />
               <Image
                 alt="exclusive badge"
                 src={exclusiveimage}
@@ -57,31 +45,30 @@ export default function CourseItem({ course }) {
                   position: 'absolute',
                   top: 145,
                   right: 16,
-                  color: 'white',
+                  width: 50,
+                  height: 'auto',
                 }}
               />
             )}
           </Box>
         </Link>
 
-        <Stack direction="row" spacing={1} sx={{ mt: 2, ml: 2 }}>
-          {grades?.map((grade, index) => (
-            <Label key={index} variant="soft" sx={{ backgroundColor: '#F1ECCB' }}>
-              {grade.title}
-            </Label>
-          ))}
-        </Stack>
+        <Box sx={{ display: 'flex', flexDirection: 'column', height: 120 }}>
+        <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+            {grades && grades.length > 0 && (
+              <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
+                {grades.map((grade, index) => (
+                  <Box key={index} sx={{ minWidth: 50 }}>
+                    <Label variant="soft" sx={{ backgroundColor: '#FFF6E5', borderRadius: 2, fontWeight: 'normal', fontSize: 12, padding: '2px 6px' }}>
+                      {grade.title}
+                    </Label>
+                  </Box>
+                ))}
+              </Stack>
+            )}
+          </Box>
 
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            height: 120,
-            pb: 2,
-          }}
-        >
-          <Box sx={{ p: 2 }}>
+          <Box sx={{ px: 2, flexGrow: 1 }}>
             <Typography
               variant="subtitle1"
               sx={{
@@ -96,13 +83,13 @@ export default function CourseItem({ course }) {
             </Typography>
           </Box>
 
-          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 2 }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 2,mb:1 }}>
             <Stack direction="row" alignItems="center" spacing={1}>
               {price && (
                 <Typography
                   variant="body2"
                   sx={{
-                    color: offer_price ? 'text.disabled' : 'white',
+                    color: offer_price ? 'text.disabled' : 'black',
                     textDecoration: offer_price ? 'line-through' : 'none',
                     fontWeight: offer_price ? 'normal' : 'bold',
                   }}
@@ -110,7 +97,6 @@ export default function CourseItem({ course }) {
                   ₹{price}
                 </Typography>
               )}
-
               {offer_price && (
                 <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                   ₹{offer_price.toFixed(0)}

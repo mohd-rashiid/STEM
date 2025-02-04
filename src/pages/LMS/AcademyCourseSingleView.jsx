@@ -11,8 +11,8 @@ import useResponsive from 'src/hooks/useResponsive';
 
 import { getAllStudentExams } from 'src/server/api/exam';
 import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
-import { getAcademyCourseContents } from 'src/server/api/content';
 import { getAllPreivewContents, getPublicCourseDetails } from 'src/server/api/courses';
+import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
 
 import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -21,6 +21,7 @@ import RightCard from 'src/sections/lms/courses/rightCard';
 import ContentList from 'src/sections/lms/courses/contentList';
 import MainSection from 'src/sections/lms/courses/MainSection';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
+import FreeCourseRightCard from 'src/sections/lms/courses/freeCourseRightcard';
 
 // ----------------------------------------------------------------------
 
@@ -31,15 +32,20 @@ export default function AcademyCourseSingleView({ minimal }) {
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
 
-  const { loading, courseDetails, previewContents, academyContents } = useSelector((state) => ({
-    courseDetails: state.Course.publicCourseDetails,
-    academyContents: state.content.academyContents,
-    loading: state.content.loading,
-    studentExams: state.exam.studentExams,
-    previewContents: state.Course.previewContents,
-  }));
+  const { loading, courseDetails, previewContents, academyContents, enrollCheck } = useSelector(
+    (state) => ({
+      courseDetails: state.Course.publicCourseDetails,
+      academyContents: state.content.academyContents,
+      loading: state.content.loading,
+      studentExams: state.exam.studentExams,
+      previewContents: state.Course.previewContents,
+      enrollCheck: state.content.enrollCheck,
+    })
+  );
 
-  console.log('AcademyContents', academyContents);
+  const isEnrolled = enrollCheck?.is_enrolled;
+
+  console.log('isEnrolled', isEnrolled);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = academyContents?.total;
@@ -48,6 +54,14 @@ export default function AcademyCourseSingleView({ minimal }) {
     courseDetails?.price && courseDetails?.offer_price
       ? courseDetails.price - courseDetails.offer_price
       : null;
+
+  useEffect(() => {
+    const credentials = {
+      courseId: params?.id,
+      dispatch,
+    };
+    dispatch(getCheckCourseEnroll(credentials));
+  }, [dispatch, params?.id]);
 
   useEffect(() => {
     const credentials = {
@@ -98,13 +112,14 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Grid>
 
               {/* Course content - Left Section */}
-              <Grid item xs={12} sm={4} lg={7} md={5} sx={{ mx: 8 }}>
+              <Grid item xs={12} sm={4} lg={6} md={5} sx={{ mx: 9 }}>
                 <Box mt={2}>
                   <CourseOverView
                     highlights={courseDetails?.highlights}
                     learningOutcomes={courseDetails?.learning_outcomes}
                   />
                   <ContentList
+                    isEnrolled={isEnrolled}
                     isStudent
                     sessionData={academyContents}
                     // schoolCourseData={courseDetails}
@@ -119,11 +134,22 @@ export default function AcademyCourseSingleView({ minimal }) {
 
               {/* Sidebar - Right Section */}
               <Grid item xs={12} sm={4}>
-                <RightCard
-                  courseDetails={courseDetails}
-                  discountPrice={discountPrice}
-                  previewContents={previewContents}
-                />
+                {courseDetails?.course_type === 'FREE' ? (
+                  <FreeCourseRightCard
+                    isEnrolled={isEnrolled}
+                    academyContents={academyContents}
+                    courseDetails={courseDetails}
+                    previewContents={previewContents}
+                  />
+                ) : (
+                  <RightCard
+                    isEnrolled={isEnrolled}
+                    academyContents={academyContents}
+                    courseDetails={courseDetails}
+                    discountPrice={discountPrice}
+                    previewContents={previewContents}
+                  />
+                )}
               </Grid>
             </Grid>
           ) : (
@@ -150,6 +176,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                     learningOutcomes={courseDetails?.learning_outcomes}
                   />
                   <ContentList
+                    isEnrolled={isEnrolled}
                     isStudent
                     sessionData={academyContents}
                     schoolCourseData={courseDetails}

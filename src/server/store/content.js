@@ -8,6 +8,7 @@ import {
   getAllContents,
   getContentDetails,
   updateContentDetails,
+  getCheckCourseEnroll,
   getAcademyContentDetails,
   getAcademyCourseContents,
   getAcademyContentsByCourse,
@@ -21,7 +22,8 @@ export const contentSlice = createSlice({
     loading: false,
     error: {},
     contents: {},
-    AcademyContents: {},
+    enrollCheck:{},
+    academyContents: {},
     contentDetails: {},
     academycontentDetails: {},
   },
@@ -69,6 +71,22 @@ export const contentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    
+    // get enroll check
+    [getCheckCourseEnroll.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCheckCourseEnroll.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.enrollCheck = action.payload;
+      state.error = {};
+    },
+    [getCheckCourseEnroll.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
 
     // get all academy contents
     [getAcademyCourseContents.pending]: (state) => {

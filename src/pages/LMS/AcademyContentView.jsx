@@ -186,7 +186,7 @@ export default function AcademyContentView({ minimal }) {
                   <HomeIcon fontSize="small" sx={{ color: '#989898' }} />
                 </IconButton>
                 <Link
-                  to={paths.auth.academy_courses}
+                  to={paths.public.student_courses}
                   style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
                 >
                   <Typography variant="subtitle2" color="text.secondary">

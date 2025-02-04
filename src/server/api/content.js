@@ -151,6 +151,25 @@ export const getAcademyContentsByCourse = createAsyncThunk(
   }
 );
 
+
+export const getCheckCourseEnroll = createAsyncThunk(
+  'enroll/check',
+  async ({  courseId, dispatch }) => {
+    try {
+      const response = await get(
+        `/student-course/check/${courseId}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAcademyCourseContents = createAsyncThunk(
   'academy/content/course',
   async ({ page, search, limit, courseId, dispatch }) => {
