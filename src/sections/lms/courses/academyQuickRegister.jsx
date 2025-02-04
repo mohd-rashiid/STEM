@@ -1,8 +1,8 @@
 import * as yup from 'yup';
-import { useForm } from 'react-hook-form'; 
+import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
-import { useMemo, useState,useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -43,23 +43,21 @@ export default function AcademyQuickRegister() {
     loading: state.auth.loading,
   }));
 
-  
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const courseId = queryParams.get('param');
 
   const [showEmailSection, setShowEmailSection] = useState(true); // State to manage email section visibility
 
- const courseType = courseDetails?.course_type
+  const courseType = courseDetails?.course_type;
 
- 
-    useEffect(() => {
-      const credentials = {
-        courseId,
-        dispatch,
-      };
-      dispatch(getPublicCourseDetails(credentials));
-    }, [courseId, dispatch]);
+  useEffect(() => {
+    const credentials = {
+      courseId,
+      dispatch,
+    };
+    dispatch(getPublicCourseDetails(credentials));
+  }, [courseId, dispatch]);
 
   const defaultValues = useMemo(
     () => ({
@@ -86,7 +84,7 @@ export default function AcademyQuickRegister() {
   const otp = watch('otp');
 
   const handleRegister = async (data) => {
-    dispatch(quickRegisterApi({ state: { email: data.email }, dispatch ,setShowEmailSection }));
+    dispatch(quickRegisterApi({ state: { email: data.email }, dispatch, setShowEmailSection }));
   };
 
   const verifyOtp = async () => {
@@ -114,11 +112,11 @@ export default function AcademyQuickRegister() {
 
   const changeEmail = () => {
     dispatch(clearAuthDatas());
-    setShowEmailSection(true); 
+    setShowEmailSection(true);
   };
 
   const resendOtp = () => {
-    dispatch(quickRegisterApi({ state: { email }, dispatch, setShowEmailSection})); 
+    dispatch(quickRegisterApi({ state: { email }, dispatch, setShowEmailSection }));
   };
 
   return (
@@ -219,10 +217,23 @@ export default function AcademyQuickRegister() {
                         Please enter the 4-digit verification code sent to
                       </Typography>
                       <Box sx={{ display: 'flex' }}>
-                        <Typography component="span" sx={{ color: '#515F73', border: '1px solid grey', borderRadius: 5, px: 1 }}>
+                        <Typography
+                          component="span"
+                          sx={{
+                            color: '#515F73',
+                            border: '1px solid grey',
+                            borderRadius: 5,
+                            px: 1,
+                          }}
+                        >
                           {email}
                         </Typography>
-                        <Typography onClick={changeEmail} ml={1} mt={1} sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}>
+                        <Typography
+                          onClick={changeEmail}
+                          ml={1}
+                          mt={1}
+                          sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}
+                        >
                           Change
                         </Typography>
                       </Box>

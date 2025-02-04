@@ -151,14 +151,11 @@ export const getAcademyContentsByCourse = createAsyncThunk(
   }
 );
 
-
 export const getCheckCourseEnroll = createAsyncThunk(
   'enroll/check',
-  async ({  courseId, dispatch }) => {
+  async ({ courseId, dispatch }) => {
     try {
-      const response = await get(
-        `/student-course/check/${courseId}`
-      );
+      const response = await get(`/student-course/check/${courseId}`);
       if (response) {
         return response;
       }

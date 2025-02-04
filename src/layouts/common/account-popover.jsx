@@ -42,7 +42,7 @@ export default function AccountPopover({ changeTheme }) {
   }));
 
   const { role } = useGetRoles();
-  
+
   const popover = usePopover();
   const OPTIONS = [
     {
@@ -160,7 +160,7 @@ export default function AccountPopover({ changeTheme }) {
       </IconButton>
 
       {mdUp && (
-        <Stack onClick={popover.onOpen} alignItems="center" px={2} >
+        <Stack onClick={popover.onOpen} alignItems="center" px={2}>
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
             {partnerProfile?.name || schoolUserProfile?.name}
           </Typography>

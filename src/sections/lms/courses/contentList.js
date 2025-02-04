@@ -54,8 +54,6 @@ const ContentList = ({
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-
-  
   const handleVideoClick = (videoUrl) => {
     if (!isEnrolled) {
       enqueueSnackbar('You need to enroll in the course to access this content.', {

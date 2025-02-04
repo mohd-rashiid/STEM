@@ -153,10 +153,11 @@ export const deleteStudent = createAsyncThunk('student/delete', async ({ Student
 
 export const getStudentCourses = createAsyncThunk(
   'student/courses',
-  async ({ StudentId, dispatch , search, page, limit }) => {
-    
+  async ({ StudentId, dispatch, search, page, limit }) => {
     try {
-      const response = await post( `/student-course/student/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`);
+      const response = await post(
+        `/student-course/student/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
+      );
       if (response) {
         return response;
       }

@@ -35,7 +35,7 @@ export default function FreeCourseRightCard({
     setOpenModal(true);
   };
 
-  const courseId = courseDetails?._id
+  const courseId = courseDetails?._id;
 
   const handleCloseModal = () => {
     setOpenModal(false);

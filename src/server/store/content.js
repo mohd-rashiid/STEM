@@ -22,7 +22,7 @@ export const contentSlice = createSlice({
     loading: false,
     error: {},
     contents: {},
-    enrollCheck:{},
+    enrollCheck: {},
     academyContents: {},
     contentDetails: {},
     academycontentDetails: {},
@@ -72,7 +72,6 @@ export const contentSlice = createSlice({
       state.error = action.error;
     },
 
-    
     // get enroll check
     [getCheckCourseEnroll.pending]: (state) => {
       state.loading = true;
@@ -86,7 +85,6 @@ export const contentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     // get all academy contents
     [getAcademyCourseContents.pending]: (state) => {

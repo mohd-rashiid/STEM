@@ -62,7 +62,7 @@ export default function StudentCourses() {
   };
 
   const handleGoBack = () => {
-    navigate(-1); 
+    navigate(-1);
   };
   const total = studentCourses?.total || 0;
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
@@ -86,7 +86,7 @@ export default function StudentCourses() {
         </Typography>
         <Typography
           variant="body1"
-          sx={{ cursor: 'pointer', color: '#1A447B', fontWeight:500, fontSize:'14px' }}
+          sx={{ cursor: 'pointer', color: '#1A447B', fontWeight: 500, fontSize: '14px' }}
           onClick={handleGoBack}
         >
           Go back
@@ -167,7 +167,7 @@ export default function StudentCourses() {
                         key={index} // Add key to prevent React warnings
                         variant="soft"
                         sx={{
-                          mt:1,
+                          mt: 1,
                           position: 'absolute',
                           top: -1,
                           left: 13,
@@ -181,7 +181,13 @@ export default function StudentCourses() {
                       </Label>
                     ))}
 
-                  <Typography fontSize={14} fontWeight={600} mt={1.5} mb={1} sx={{color:'#1A447B'}}>
+                  <Typography
+                    fontSize={14}
+                    fontWeight={600}
+                    mt={1.5}
+                    mb={1}
+                    sx={{ color: '#1A447B' }}
+                  >
                     {course.title}
                   </Typography>
 

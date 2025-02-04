@@ -54,12 +54,21 @@ export default function CourseItem({ course }) {
         </Link>
 
         <Box sx={{ display: 'flex', flexDirection: 'column', height: 120 }}>
-        <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+          <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
             {grades && grades.length > 0 && (
               <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
                 {grades.map((grade, index) => (
                   <Box key={index} sx={{ minWidth: 50 }}>
-                    <Label variant="soft" sx={{ backgroundColor: '#FFF6E5', borderRadius: 2, fontWeight: 'normal', fontSize: 12, padding: '2px 6px' }}>
+                    <Label
+                      variant="soft"
+                      sx={{
+                        backgroundColor: '#FFF6E5',
+                        borderRadius: 2,
+                        fontWeight: 'normal',
+                        fontSize: 12,
+                        padding: '2px 6px',
+                      }}
+                    >
                       {grade.title}
                     </Label>
                   </Box>
@@ -83,7 +92,12 @@ export default function CourseItem({ course }) {
             </Typography>
           </Box>
 
-          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 2,mb:1 }}>
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+            sx={{ px: 2, mb: 1 }}
+          >
             <Stack direction="row" alignItems="center" spacing={1}>
               {price && (
                 <Typography

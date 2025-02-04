@@ -89,7 +89,7 @@ const AcademyRegistrationView = lazy(
   () => import('src/sections/auth/academyRegistration/academy-register-view')
 );
 
-const StudentCoursesPage = lazy(()=> import('src/pages/LMS/StudentCourses'));
+const StudentCoursesPage = lazy(() => import('src/pages/LMS/StudentCourses'));
 
 const AcademyQuickRegister = lazy(() => import('src/sections/lms/courses/academyQuickRegister'));
 

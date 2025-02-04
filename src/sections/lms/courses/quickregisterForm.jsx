@@ -41,7 +41,7 @@ const defaultValues = {
   confirmPassword: '',
 };
 
-export default function QuickRegisterForm({ email, courseId , courseType }) {
+export default function QuickRegisterForm({ email, courseId, courseType }) {
   const { grades, loading } = useSelector((state) => ({
     grades: state.student.grades,
     loading: state.student.loading,
@@ -119,12 +119,14 @@ export default function QuickRegisterForm({ email, courseId , courseType }) {
     <FormProvider {...methods}>
       <Stack spacing={3} width="100%" maxWidth={400}>
         <Box>
-        <Typography variant="h6" fontWeight="bold" mb={1}>
-          Sign Up
-        </Typography>
-        <Typography variant="body2" sx={{color:'#637381'}}>Only a few steps left</Typography>
+          <Typography variant="h6" fontWeight="bold" mb={1}>
+            Sign Up
+          </Typography>
+          <Typography variant="body2" sx={{ color: '#637381' }}>
+            Only a few steps left
+          </Typography>
         </Box>
-        
+
         <Stack component="form" spacing={2} onSubmit={handleSubmit(onSubmit)}>
           {/* Full Name Field */}
           <Controller
@@ -216,7 +218,7 @@ export default function QuickRegisterForm({ email, courseId , courseType }) {
             variant="contained"
             sx={{ bgcolor: '#1A447B', color: 'white', py: 1, borderRadius: 0.5 }}
             loading={isSubmitting || loading}
-            >
+          >
             Continue
           </LoadingButton>
         </Stack>

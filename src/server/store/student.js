@@ -9,7 +9,7 @@ import {
   getStudentCourses,
   getAllGradesPublic,
   createStudentCourse,
-  updateStudentDetails
+  updateStudentDetails,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -22,7 +22,7 @@ export const studentSlice = createSlice({
     grades: {},
     studentDetails: {},
     studentCourses: {},
-    studentCoursesDetails: {}
+    studentCoursesDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -65,8 +65,8 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-  // create student course
-  
+    // create student course
+
     [createStudentCourse.pending]: (state) => {
       state.loading = true;
     },
@@ -92,8 +92,8 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-     // get all grades
-     [getAllGradesPublic.pending]: (state) => {
+    // get all grades
+    [getAllGradesPublic.pending]: (state) => {
       state.loading = true;
     },
     [getAllGradesPublic.fulfilled]: (state, action) => {
@@ -106,8 +106,8 @@ export const studentSlice = createSlice({
       state.error = action.error;
     },
 
-     // get all student courses
-     [getStudentCourses.pending]: (state) => {
+    // get all student courses
+    [getStudentCourses.pending]: (state) => {
       state.loading = true;
     },
     [getStudentCourses.fulfilled]: (state, action) => {

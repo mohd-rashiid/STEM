@@ -187,7 +187,7 @@ export default function MainHeader() {
                   variant="outlined"
                   sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
                 >
-                   Account
+                  Account
                 </Button>
               )}
               {token && mdUp && (

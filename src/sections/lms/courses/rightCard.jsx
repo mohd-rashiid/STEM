@@ -35,7 +35,7 @@ export default function RightCard({
   //   }
   // }, [isProtected, router, token]);
 
-  const courseId = courseDetails?._id
+  const courseId = courseDetails?._id;
 
   const CourseEnroll = () => {
     if (isEnrolled) {
@@ -46,9 +46,9 @@ export default function RightCard({
       );
     } else {
       // eslint-disable-next-line no-unused-expressions
-      token 
-        ? navigate(paths.public.course_checkout(courseDetails?._id)) 
-        : navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`); 
+      token
+        ? navigate(paths.public.course_checkout(courseDetails?._id))
+        : navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
     }
   };
 

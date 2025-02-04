@@ -28,7 +28,6 @@ export const paths = {
     course_checkout: (id) => `${ROOTS.LMS}/course/checkout/${id}`,
     quick_register: `${ROOTS.LMS}/quick-register`,
     student_courses: `${ROOTS.LMS}/courses`,
-
   },
   // AUTH
   auth: {
