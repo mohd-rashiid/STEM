@@ -13,7 +13,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
-import {useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';

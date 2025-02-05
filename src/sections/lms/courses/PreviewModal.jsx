@@ -23,8 +23,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
     setCurrentVideo(newVideoUrl);
   };
 
-  console.log('previewContents',previewContents);
-  
+  console.log('previewContents', previewContents);
 
   return (
     <Dialog
@@ -75,7 +74,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           <Typography variant="h6" fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ height: 200,pb:9 }}>
+          <Scrollbar sx={{ height: 200, pb: 9 }}>
             <Stack spacing={1}>
               {previewContents?.contents?.length > 0 &&
                 previewContents.contents.map((content, index) => {

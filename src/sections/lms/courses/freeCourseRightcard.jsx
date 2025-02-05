@@ -75,7 +75,7 @@ export default function FreeCourseRightCard({
       }}
     >
       <Stack sx={{ position: 'relative' }}>
-      {previewContents?.contents && (
+        {previewContents?.contents && (
           <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
             <Box
               variant="contained"
