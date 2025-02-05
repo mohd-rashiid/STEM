@@ -22,11 +22,12 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { registerAcademyV2 } from 'src/server/api/auth';
 import { getAllCountries } from 'src/server/api/country';
 import { CheckPartnerCode } from 'src/server/api/school';
+import { getAllGradesPublic } from 'src/server/api/student';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
 import Iconify from 'src/components/iconify';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
-import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
@@ -42,10 +43,11 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   const partnerCode = location?.search?.split('?ref_id=')[1];
 
-  const { loading, countryList, stateList, districtList } = useSelector((state) => ({
+  const { loading, countryList, stateList, grades, districtList } = useSelector((state) => ({
     countryList: state.country.country,
     stateList: state.address.state,
     districtList: state.address.district,
+    grades: state.student.grades,
   }));
 
   const [selectedCode, setSelectedCode] = useState('91');
@@ -69,6 +71,9 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     value: '',
   });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const [gradeSearchValue, setGradeSearchValue] = useState('');
+  const [selectedGrade, setSelectedGrade] = useState('');
 
   const [activeTab, setActiveTab] = useState(1);
 
@@ -147,6 +152,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
         other_country: selectedCountry?.value ? '' : data?.address?.other_country,
         other_state: selectedCountry?.value ? '' : data?.address?.other_state,
         other_district: selectedCountry?.value ? '' : data?.address?.other_district,
+         grade: selectedGrade?.value || null,
       },
     };
 
@@ -268,64 +274,30 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       value: results?._id,
     })),
   ];
-  const Grades = [
-    {
-      label: 'Select..',
-      value: '',
-    },
-    {
-      label: 'Grade 1',
-      value: 'GRADE_1',
-    },
-    {
-      label: 'Grade 2',
-      value: 'GRADE_2',
-    },
-    {
-      label: 'Grade 3',
-      value: 'GRADE_3',
-    },
-    {
-      label: 'Grade 4',
-      value: 'GRADE_4',
-    },
-    {
-      label: 'Grade 5',
-      value: 'GRADE_5',
-    },
-    {
-      label: 'Grade 6',
-      value: 'GRADE_6',
-    },
-    {
-      label: 'Grade 7',
-      value: 'GRADE_7',
-    },
-    {
-      label: 'Grade 8',
-      value: 'GRADE_8',
-    },
-    {
-      label: 'Grade 9',
-      value: 'GRADE_9',
-    },
-    {
-      label: 'Grade 10',
-      value: 'GRADE_10',
-    },
-    {
-      label: 'Grade 11',
-      value: 'GRADE_11',
-    },
-    {
-      label: 'Grade 12',
-      value: 'GRADE_12',
-    },
-    {
-      label: 'Graduate',
-      value: 'GRADUATE',
-    },
+
+  useEffect(() => {
+    const credentials = {
+      search: gradeSearchValue,
+      dispatch,
+    };
+    dispatch(getAllGradesPublic(credentials));
+  }, [dispatch, gradeSearchValue]);
+
+  const optionGrades = [
+    ...(grades?.grades || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
   ];
+
+  const handleAutocompleteChangeGrade = (newValue) => {
+    setSelectedGrade(newValue || '');
+    methods.setValue('grade', newValue?.value || '');
+  };
+
+  const handleTextFieldChangeGrade = (event) => {
+    setGradeSearchValue(event.target.value);
+  };
 
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
@@ -339,13 +311,33 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           <RHFTextField required name="name" placeholder="Name" label="Name" />
         </Stack>
         <Stack spacing={2} direction="row" mt="30px" mb="24px">
-          <RHFSelect native name="grade" label="Grade" InputLabelProps={{ shrink: true }}>
-            {Grades?.map((option) => (
-              <option key={option.value} value={option.value}>
+          <Autocomplete
+            id="grade-select"
+            sx={{ width: '100%' }}
+            options={optionGrades}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            onChange={(event, newValue) => handleAutocompleteChangeGrade(newValue)}
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
                 {option.label}
-              </option>
-            ))}
-          </RHFSelect>
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Grades"
+                name="grade"
+                onChange={handleTextFieldChangeGrade}
+                error={!!errors.grade}
+                helperText={errors.grade?.message}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
         </Stack>
 
         <Stack sx={{ flexDirection: 'row', gap: '5px' }}>

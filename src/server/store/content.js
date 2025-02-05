@@ -8,8 +8,11 @@ import {
   getAllContents,
   getContentDetails,
   updateContentDetails,
+  getCheckCourseEnroll,
   getAcademyContentDetails,
+  getAcademyCourseContents,
   getAcademyContentsByCourse,
+  getAcademyCourseContentDetails,
 } from '../api/content';
 // import { covertToJSON } from '../../utils/stateToJson';
 
@@ -19,7 +22,10 @@ export const contentSlice = createSlice({
     loading: false,
     error: {},
     contents: {},
+    enrollCheck: {},
+    academyContents: {},
     contentDetails: {},
+    academycontentDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -62,6 +68,34 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getAcademyContentsByCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get enroll check
+    [getCheckCourseEnroll.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCheckCourseEnroll.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.enrollCheck = action.payload;
+      state.error = {};
+    },
+    [getCheckCourseEnroll.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all academy contents
+    [getAcademyCourseContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAcademyCourseContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.academyContents = action.payload;
+      state.error = {};
+    },
+    [getAcademyCourseContents.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -147,6 +181,20 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getAcademyContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // public academy
+    [getAcademyCourseContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAcademyCourseContentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.academycontentDetails = action.payload;
+      state.error = {};
+    },
+    [getAcademyCourseContentDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

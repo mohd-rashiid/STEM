@@ -42,6 +42,7 @@ export default function AccountPopover({ changeTheme }) {
   }));
 
   const { role } = useGetRoles();
+
   const popover = usePopover();
   const OPTIONS = [
     {
@@ -82,6 +83,7 @@ export default function AccountPopover({ changeTheme }) {
   //   OPTIONS.push({
   //     label: 'Verify Certificate',
   //     linkTo: paths.public.verify_certificate,
+
   //   });
   // }
 

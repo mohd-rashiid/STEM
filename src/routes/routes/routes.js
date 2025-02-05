@@ -29,6 +29,8 @@ import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
 import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
+
+import CheckoutPage from 'src/sections/lms/courses/courseCheckout';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
 import LabPage from 'src/pages/LandingPage/Lab';
@@ -96,6 +98,10 @@ const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'))
 // const AcademyRegistrationView = lazy(
 //   () => import('src/sections/auth/academyRegistration/academy-register-view')
 // );
+
+const StudentCoursesPage = lazy(() => import('src/pages/LMS/StudentCourses'));
+
+const AcademyQuickRegister = lazy(() => import('src/sections/lms/courses/academyQuickRegister'));
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
@@ -187,6 +193,23 @@ const lmsRoutes = [
         ),
       },
       {
+        path: 'quick-register',
+        element: (
+          <PublicGuard>
+            <AcademyQuickRegister />
+          </PublicGuard>
+        ),
+      },
+      {
+        path: 'courses',
+        element: (
+          <PublicGuard isProtected>
+            <StudentCoursesPage />
+          </PublicGuard>
+        ),
+      },
+
+      {
         path: 'course/content/:id',
         element: (
           <PublicGuard isProtected>
@@ -224,6 +247,15 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExamsOver />
+          </PublicGuard>
+        ),
+      },
+      {
+        // remove incept option from this page
+        path: 'course/checkout/:id',
+        element: (
+          <PublicGuard isProtected>
+            <CheckoutPage />
           </PublicGuard>
         ),
       },

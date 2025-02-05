@@ -1,66 +1,156 @@
+/* eslint-disable no-nested-ternary */
 import PropTypes from 'prop-types';
 
-import { Box } from '@mui/material';
 import Link from '@mui/material/Link';
 import Card from '@mui/material/Card';
-import Stack from '@mui/material/Stack';
-import ListItemText from '@mui/material/ListItemText';
+import { Box, Stack, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import Image from 'src/components/image';
-import TextMaxLine from 'src/components/text-max-line';
+import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
 
-// ----------------------------------------------------------------------
+import Image from 'src/components/image';
+import Label from 'src/components/label';
 
 export default function CourseItem({ course }) {
-  // const popover = usePopover();
-  // const mobile = useResponsive('down', 'md');
+  const { title, images, _id, offer_price, price, grades, is_exclusive } = course;
 
-  const { title, description, images, _id } = course;
+  const discountPercentage =
+    price && offer_price ? Math.round(((price - offer_price) / price) * 100) : null;
 
   return (
-    <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
-      <Card>
-        <Stack sx={{ p: 0, pb: 2 }}>
+    <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
+      <Stack sx={{ p: 0 }}>
+        <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
           <Box
             sx={{
               width: '100%',
-              height: 250,
+              height: 170,
               position: 'relative',
               flexShrink: 0,
-              padding: 0,
             }}
           >
             <Image
-              alt="home"
+              alt="course"
               src={images?.[0]?.url || '/assets/images/lms/academy_bg.png'}
-              sx={{ height: 1, borderRadius: 0, width: 1 }}
+              sx={{ height: 1, borderRadius: 0, width: 1, objectFit: 'cover' }}
             />
+
+            {is_exclusive && (
+              <Image
+                alt="exclusive badge"
+                src={exclusiveimage}
+                sx={{
+                  position: 'absolute',
+                  top: 145,
+                  right: 16,
+                  width: 50,
+                  height: 'auto',
+                }}
+              />
+            )}
+          </Box>
+        </Link>
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', height: 120 }}>
+          <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+            {grades && grades.length > 0 && (
+              <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
+                {grades.map((grade, index) => (
+                  <Box key={index} sx={{ minWidth: 50 }}>
+                    <Label
+                      variant="soft"
+                      sx={{
+                        backgroundColor: '#FFF6E5',
+                        borderRadius: 2,
+                        fontWeight: 'normal',
+                        fontSize: 12,
+                        padding: '2px 6px',
+                      }}
+                    >
+                      {grade.title}
+                    </Label>
+                  </Box>
+                ))}
+              </Stack>
+            )}
           </Box>
 
-          <ListItemText
-            sx={{ p: 2 }}
-            primary={title}
-            secondary={
-              <TextMaxLine variant="body2" line={3}>
-                {description}
-              </TextMaxLine>
-            }
-            primaryTypographyProps={{
-              typography: 'subtitle1',
-            }}
-            secondaryTypographyProps={{
-              mt: 1,
-              component: 'span',
-              typography: 'caption',
-              color: 'text.disabled',
-            }}
-          />
-        </Stack>
-      </Card>
-    </Link>
+          <Box sx={{ px: 2, flexGrow: 1 }}>
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: 'bold',
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                WebkitLineClamp: 2,
+                overflow: 'hidden',
+              }}
+            >
+              {title}
+            </Typography>
+          </Box>
+
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="center"
+            sx={{ px: 2, mb: 1 }}
+          >
+            <Stack direction="row" alignItems="center" spacing={1}>
+              {price && (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: offer_price ? 'text.disabled' : 'black',
+                    textDecoration: offer_price ? 'line-through' : 'none',
+                    fontWeight: offer_price ? 'normal' : 'bold',
+                  }}
+                >
+                  ₹{price}
+                </Typography>
+              )}
+              {offer_price && (
+                <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                  ₹{offer_price.toFixed(0)}
+                </Typography>
+              )}
+            </Stack>
+
+            {discountPercentage !== null ? (
+              offer_price ? (
+                <Label
+                  variant="soft"
+                  color="success"
+                  sx={{
+                    px: 1,
+                    borderRadius: 1,
+                    backgroundColor: '#00A76F',
+                    color: 'white',
+                  }}
+                >
+                  {discountPercentage}% off
+                </Label>
+              ) : null
+            ) : (
+              <Label
+                variant="soft"
+                sx={{
+                  backgroundColor: '#00A76F',
+                  color: 'white',
+                  px: 1,
+                  fontWeight: 200,
+                  borderRadius: 1,
+                }}
+              >
+                FREE
+              </Label>
+            )}
+          </Stack>
+        </Box>
+      </Stack>
+    </Card>
   );
 }
 

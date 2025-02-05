@@ -275,8 +275,6 @@
       left: 0;
     }
 
-    &.inactive {
-    }
   }
 }
 
@@ -675,6 +673,36 @@ input {
     }
   }
 }
+.custom-pagination {
+  .css-vxb02d-MuiPagination-root,
+  .MuiPaginationItem-root.Mui-selected {
+    background-color: #1a447b !important;
+  }
+}
+.react-player-custom {
+  iframe {
+    @media screen and (max-width: 2560px) {
+      width: 500px;
+      height: 350px;
+    }
+    @media screen and (max-width: 1800px) {
+      width: 450px;
+      height: 250px;
+    }
+    @media screen and (max-width: 1440px) {
+      width: 450px;
+      height: 250px;
+    }
+    @media screen and (max-width: 1024px) {
+      width: 250px;
+      height: 150px;
+    }
+    @media screen and (max-width: 768px) {
+      width: 200px;
+      height: 150px;
+    }
+  }
+}
 
 .custom-search {
   .css-1qv85oo-MuiInputBase-root-MuiOutlinedInput-root {
@@ -689,17 +717,4 @@ input {
   background-color: white;
 }
 
-// .width-full-modal-school div:nth-child(3) {
-//   div {
-//     width: 60%;
-//     max-width: none !important;
 
-//     @media screen and (max-width: 1200px) {
-//       width: 90% !important;
-//     }
-
-//     @media screen and (min-width: 1200px) and (max-width: 1440px) {
-//       width: 70% !important;
-//     }
-//   }
-// }

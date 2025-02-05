@@ -98,11 +98,28 @@ export const deleteContent = createAsyncThunk('content/delete', async ({ Content
   }
 });
 // public
+
 export const getAcademyContentDetails = createAsyncThunk(
   'academy/content/single',
   async ({ contentId, dispatch }) => {
     try {
       const response = await get(`/content/${contentId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAcademyCourseContentDetails = createAsyncThunk(
+  'academy/course/content/single',
+  async ({ contentId, dispatch }) => {
+    try {
+      const response = await get(`/content/student/${contentId}`);
       if (response) {
         return response;
       }
@@ -120,6 +137,42 @@ export const getAcademyContentsByCourse = createAsyncThunk(
     try {
       const response = await get(
         `/content/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&course=${
+          courseId || ''
+        }`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getCheckCourseEnroll = createAsyncThunk(
+  'enroll/check',
+  async ({ courseId, dispatch }) => {
+    try {
+      const response = await get(`/student-course/check/${courseId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAcademyCourseContents = createAsyncThunk(
+  'academy/content/course',
+  async ({ page, search, limit, courseId, dispatch }) => {
+    try {
+      const response = await get(
+        `/content/public/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&course=${
           courseId || ''
         }`
       );

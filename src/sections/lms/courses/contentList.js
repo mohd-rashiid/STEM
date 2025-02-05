@@ -1,21 +1,17 @@
-import React from 'react';
 import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import parse from 'html-react-parser';
+import React, { useState } from 'react';
 import { useSnackbar } from 'notistack';
-// import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-// import { Check } from '@mui/icons-material';
-// import LockIcon from '@mui/icons-material/Lock';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-// import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-// import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import {
   Box,
   Card,
   Grid,
+  Link,
   Stack,
   Button,
   Typography,
@@ -28,18 +24,52 @@ import { paths } from 'src/routes/routes/paths';
 import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
-// import { createCompletedContent } from 'src/server/api/schoolCourse';
 
 import EmptyContent from 'src/components/empty-content';
 
-const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, total }) => {
-  // const dispatch = useDispatch();
+import PreviewModal from './PreviewModal';
+
+const ContentList = ({
+  sessionData,
+  schoolCourseData,
+  isStudent,
+  isEnrolled,
+  page,
+  setPage,
+  total,
+  courseDetails,
+  previewContents,
+}) => {
   const navigate = useNavigate();
   const { enqueueSnackbar } = useSnackbar();
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
 
-  // const [isDescription, setIsDescription] = useState({});
+  const [showAll, setShowAll] = useState(false);
+  // const [openPreview, setOpenPreview] = useState(false);
+
+  // const handleOpenPreview = () => setOpenPreview(true);
+  // const handleClosePreview = () => setOpenPreview(false);
+
+  const [openModal, setOpenModal] = useState(false);
+  const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
+
+  const handleVideoClick = (videoUrl) => {
+    if (!isEnrolled) {
+      enqueueSnackbar('You need to enroll in the course to access this content.', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return;
+    }
+    setCurrentVideoUrl(videoUrl);
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+    setCurrentVideoUrl(null);
+  };
 
   const checkUserLogged = () => {
     if (!token && role !== 'student') {
@@ -52,146 +82,105 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
     return true;
   };
 
-  // const handleCompletedContent = (contentId) => {
-  //   const credentials = {
-  //     schoolCourseId: schoolCourseData?._id,
-  //     state: {
-  //       content: contentId,
-  //     },
-  //     dispatch,
-  //   };
-
-  //   const logged = checkUserLogged();
-  //   if (logged) {
-  //     dispatch(createCompletedContent(credentials));
-  //   }
-  // };
-
-  // const handleCompletedStatus = (id) => {
-  //   const isCompleted = schoolCourseData?.completed_contents?.some((item) => item?.content === id);
-  //   return isCompleted;
-  // };
-
   const handleContentViewClick = (id) => {
+    console.log('id', id);
+    if (!isEnrolled) {
+      enqueueSnackbar('You need to enroll in the course to access this content.', {
+        variant: 'info',
+        autoHideDuration: 5000,
+      });
+      return;
+    }
     const logged = checkUserLogged();
-    if (logged) {
+    if (logged || isEnrolled) {
       navigate(paths.auth.course_content_view(id));
     }
   };
 
+  const contentToShow = showAll ? sessionData?.contents : sessionData?.contents?.slice(0, 3);
+
   return (
     <>
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
-        Sessions
+        Course content
       </Typography>
+
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
-      <Grid container spacing={1} mt="32px">
-        {sessionData?.contents?.map((item, key) => (
-          <Grid key={key} md={12}>
-            {/* {!item?.is_locked && ( */}
-            <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px', width: '75%' }}>
-              <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                {/* <Box
-                    onClick={() => handleContentViewClick(item?._id)}
-                    style={{
-                      textDecoration: 'none',
-                      color: '#212B36',
-                      width: '70%',
-                      cursor: 'pointer',
-                    }}
-                  > */}
-                <Stack>
-                  <Typography fontWeight={600} fontSize={16} display="flex" flexDirection="column">
-                    {item?.title}
-                  </Typography>
-                </Stack>
-                <Stack direction="row" alignItems="center" spacing={1}>
-                  <Button
-                    onClick={() => handleContentViewClick(item?._id)}
-                    state={{ schoolCourseId: schoolCourseData?._id }}
-                    variant="outlined"
-                    size="medium"
-                    sx={{
-                      border: '1px solid #919EAB52',
-                      px: 1,
-                      py: 0.5,
-                      '&:hover': {
-                        border: 'none',
-                      },
-                    }}
-                  >
-                    <Stack direction="row" spacing={0.5} alignItems="center">
-                      {((item?.pdf_url && item?.pdf_url?.length > 0) ||
-                        (item?.training_pdf_url && item?.training_pdf_url > 0)) && (
-                        <TextSnippetIcon fontSize="small" sx={{ color: '#795192' }} />
-                      )}
-                      {(item?.video_url || item?.video_url?.length > 0) && (
-                        <PlayCircleIcon fontSize="small" sx={{ color: '#795192' }} />
-                      )}
-                      Go to lesson
-                    </Stack>
-                  </Button>
-                </Stack>
-                {/* </Box> */}
-                {/* {handleCompletedStatus(item?._id) && (
+
+      <Stack sx={{ borderRadius: '12px', backgroundColor: '#EBF1FA', p: 3, mb: 2, mt: '32px' }}>
+        <Grid container spacing={1}>
+          {contentToShow?.map((item, key) => (
+            <Grid key={key} md={12} mb={2}>
+              <Card sx={{ borderRadius: '0', minHeight: '92px', width: '100%' }}>
+                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                  <Stack>
                     <Typography
-                      fontWeight={700}
-                      fontSize={13}
-                      color="#22C55E"
+                      fontWeight={600}
+                      fontSize={16}
                       display="flex"
-                      alignItems="center"
+                      flexDirection="column"
                     >
-                      <Check sx={{ color: '#22C55E', mr: '8px', width: '18px', height: '18px' }} />
-                      Completed
-                      {isDescription[key] ? (
-                        <Button
-                          size="small"
-                          onClick={() => setIsDescription({ ...isDescription, [key]: false })}
-                        >
-                          <ExpandLessIcon fontSize="large" color="disabled" />
-                        </Button>
-                      ) : (
-                        <Button
-                          size="small"
-                          onClick={() => setIsDescription({ ...isDescription, [key]: true })}
-                        >
-                          <NavigateNextIcon fontSize="large" color="disabled" />
-                        </Button>
-                      )}
+                      {item?.mainContent?.title}
                     </Typography>
-                  )}
-                  {!handleCompletedStatus(item?._id) && (
-                    <Box display="flex" alignItems="center">
-                      {!isStudent && (
-                        <Button
-                          size="small"
-                          onClick={() => handleCompletedContent(item?._id)}
-                          sx={{
-                            border: '1px solid #919EAB52',
-                            px: '8px',
-                            py: '4px',
-                            fontWeight: 500,
-                            fontSize: '13px',
-                            '&:hover': {
-                              backgroundColor: '#00A76F29',
-                              color: '#00A76F',
-                              border: 'none',
-                            },
-                          }}
-                        >
-                          Mark as completed
-                        </Button>
-                      )}
-                    </Box>
-                  )} */}
-              </Box>
-              <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
-                {parse(item?.description)}
-              </Typography>
-            </Card>
-          </Grid>
-        ))}
-      </Grid>
+                  </Stack>
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    <Button
+                      onClick={() => handleContentViewClick(item?.mainContent?._id)}
+                      state={{ schoolCourseId: schoolCourseData?._id }}
+                      size="medium"
+                      sx={{
+                        px: 1,
+                        py: 0.5,
+                      }}
+                    >
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        {((item?.mainContent?.pdf_url && item?.mainContent?.pdf_url?.length > 0) ||
+                          (item?.mainContent?.training_pdf_url &&
+                            item?.mainContent?.training_pdf_url > 0)) && (
+                          <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
+                        )}
+                        {(item?.mainContent?.video_url ||
+                          item?.mainContent?.video_url?.length > 0) && (
+                          <PlayCircleIcon
+                            fontSize="small"
+                            sx={{ color: '#00008B', marginLeft: '10px' }}
+                          />
+                        )}
+                      </Stack>
+                    </Button>
+                  </Stack>
+                </Box>
+                <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
+                  {parse(item?.mainContent?.description)}
+                </Typography>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+
+        {sessionData?.contents?.length > 3 && !showAll && (
+          <Button
+            fullWidth
+            variant="outlined"
+            sx={{ mt: '5px', p: 1 }}
+            onClick={() => setShowAll(true)}
+          >
+            View All
+          </Button>
+        )}
+        {previewContents?.contents?.length > 0 && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
+            <Link
+              variant="body-2"
+              sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+            >
+              Preview Course
+            </Link>
+          </Box>
+        )}
+      </Stack>
+
       {sessionData?.total > 10 && (
         <Pagination
           onChange={(e, value) => setPage(value)}
@@ -205,6 +194,19 @@ const ContentList = ({ sessionData, schoolCourseData, isStudent, page, setPage, 
           }}
         />
       )}
+
+      <PreviewModal
+        title={courseDetails?.title}
+        open={openModal}
+        videoUrl={currentVideoUrl}
+        onClose={handleCloseModal}
+        previewContents={previewContents}
+      />
+      {/* <CoursePreviewModal
+        open={openPreview}
+        handleClose={handleClosePreview}
+        // previews={sessionData?.contents.map(item => item.title)||[]}
+      /> */}
     </>
   );
 };
@@ -218,4 +220,7 @@ ContentList.propTypes = {
   page: PropType.any,
   setPage: PropType.any,
   total: PropType.any,
+  courseDetails: PropType.any,
+  previewContents: PropType.any,
+  isEnrolled: PropType.any,
 };
