@@ -65,12 +65,8 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       partnerCommissionByPartnerType: state.partnerCommission.partnerCommissionByPartnerType,
     }));
   const partnerCommisions = partnerCommissionList?.partnerCommissions;
-  // country
-  // const [selectedCountry, setSelectedCountry] = useState('');
-  // const [searchValue, setSearchValue] = useState('');
-  // partner type
-  const [selectedPartnerType, setSelectedPartnerType] = useState('');
-  const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
+
+  console.log('partnerCommissionList =>', partnerCommissionList);
 
   const defaultPartnertype = useMemo(
     () => ({
@@ -79,16 +75,6 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     }),
     [isUpdate]
   );
-
-  // const defaultCountry = useMemo(() => {
-  //   if (countryList?.countries?.length > 0) {
-  //     return {
-  //       label: countryList.countries[2]?.name || '',
-  //       value: countryList.countries[2]?._id || '',
-  //     };
-  //   }
-  //   return { label: '', value: '' };
-  // }, [countryList?.countries]);
 
   const PartnerIncomeSchema = Yup.object().shape({
     // country: Yup.object(),
@@ -100,30 +86,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     priority: Yup.number(),
     type: Yup.string(),
   });
-
   const defaultCountry = { name: 'India', value: '65793b3996de9e6cb2a1d969' };
-
-  // const defaultCommission = ExcelData?.partnerCommissions?.filter(
-  //   (item) => item?.partner_type?._id === selectedPartnerType
-  // );
-
-  // console.log('defaultCommission', defaultCommission);
-
-  const schoolDirectCommision = partnerCommisions?.find(
-    (item) => item?.sale_item_type === 'school'
-  );
-  const courseDirectCommision = partnerCommisions?.find(
-    (item) => item?.sale_item_type === 'course'
-  );
-  const partnershipDirectCommision = partnerCommisions?.find(
-    (item) => item?.sale_item_type === 'partnership'
-  );
-  const otherProductDirectCommision = partnerCommisions?.find(
-    (item) => item?.sale_item_type === 'other'
-  );
-  const productDirectCommision = partnerCommisions?.find(
-    (item) => item?.sale_item_type === 'product'
-  );
 
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
@@ -163,6 +126,70 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     };
   }, [isUpdate?._id, isUpdate?.type, isUpdate?.priority, defaultCountry?.name, defaultPartnertype]);
 
+  const methods = useForm({
+    resolver: yupResolver(PartnerIncomeSchema),
+    defaultValues,
+  });
+
+  const {
+    reset,
+    handleSubmit,
+    formState: { isSubmitting },
+    setValue,
+    watch,
+  } = methods;
+  const selectedType = watch('type');
+
+  // country
+  // const [selectedCountry, setSelectedCountry] = useState('');
+  // const [searchValue, setSearchValue] = useState('');
+  // partner type
+  const [selectedPartnerType, setSelectedPartnerType] = useState('');
+  const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
+
+  console.log('selectedPartnerType =>', selectedPartnerType);
+
+  console.log(isUpdate?.direct_commission);
+  console.log(isUpdate?.hierarchy_commission);
+
+  // const defaultCountry = useMemo(() => {
+  //   if (countryList?.countries?.length > 0) {
+  //     return {
+  //       label: countryList.countries[2]?.name || '',
+  //       value: countryList.countries[2]?._id || '',
+  //     };
+  //   }
+  //   return { label: '', value: '' };
+  // }, [countryList?.countries]);
+
+  // const defaultCommission = ExcelData?.partnerCommissions?.filter(
+  //   (item) => item?.partner_type?._id === selectedPartnerType
+  // );
+
+  // console.log('defaultCommission', defaultCommission);
+
+  const schoolDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'school' && item?.type === selectedType
+  );
+  const courseDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'course' && item?.type === selectedType
+  );
+  const partnershipDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'partnership' && item?.type === selectedType
+  );
+  const otherProductDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'other' && item?.type === selectedType
+  );
+  const productDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'product' && item?.type === selectedType
+  );
+
+  console.log('schoolDirectCommision =>', schoolDirectCommision);
+
+  console.log('partnerCommisions =>', partnerCommisions);
+
+  console.log('partnerCommissionByPartnerType =>', partnerCommissionByPartnerType);
+
   useEffect(() => {
     if (isUpdate?._id) {
       setSelectedPartnerType(isUpdate?.partner_type?._id || '');
@@ -181,7 +208,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     if (isUpdate?._id) {
       const credentials = {
         page: 1,
-        limit: 10,
+        limit: 100,
         partnerType: isUpdate?.partner_type?._id,
         type: '',
         dispatch,
@@ -190,20 +217,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     }
   }, [dispatch, isUpdate?._id, isUpdate?.partner_type?._id]);
 
-  const methods = useForm({
-    resolver: yupResolver(PartnerIncomeSchema),
-    defaultValues,
-  });
-
-  const {
-    reset,
-    handleSubmit,
-    formState: { isSubmitting },
-    setValue,
-    watch,
-  } = methods;
-
-  const selectedType = watch('type');
+  console.log(selectedType);
 
   useEffect(() => {
     const credentials = {
@@ -225,61 +239,52 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   useEffect(() => {
     if (selectedType) {
-      if (partnerCommissionByPartnerType?.length > 0) {
-        setValue(
-          'direct_commission_school',
-          partnerCommissionByPartnerType[0]?.direct_commission || 0
+      if (
+        Array.isArray(partnerCommissionByPartnerType) &&
+        partnerCommissionByPartnerType.length > 0
+      ) {
+        const schoolCommission = partnerCommissionByPartnerType?.find(
+          (i) => i?.sale_item_type === 'school'
         );
-        setValue(
-          'hierarchy_commission_school',
-          partnerCommissionByPartnerType[0]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_course',
-          partnerCommissionByPartnerType[1]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_course',
-          partnerCommissionByPartnerType[1]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_partnership',
-          partnerCommissionByPartnerType[2]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_partnership',
-          partnerCommissionByPartnerType[2]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_other_product',
-          partnerCommissionByPartnerType[3]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_other_product',
-          partnerCommissionByPartnerType[3]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_product',
-          partnerCommissionByPartnerType[4]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_product',
-          partnerCommissionByPartnerType[4]?.hierarchy_commission || 0
-        );
+
+        setValue('direct_commission_school', schoolCommission?.direct_commission || 0);
+        setValue('hierarchy_commission_school', schoolCommission?.hierarchy_commission || 0);
       }
-    } else {
-      setValue('direct_commission_school', 0);
-      setValue('hierarchy_commission_school', 0);
-      setValue('direct_commission_course', 0);
-      setValue('hierarchy_commission_course', 0);
-      setValue('direct_commission_partnership', 0);
-      setValue('hierarchy_commission_partnership', 0);
-      setValue('direct_commission_other_product', 0);
-      setValue('hierarchy_commission_other_product', 0);
-      setValue('direct_commission_product', 0);
-      setValue('hierarchy_commission_product', 0);
+      const courseCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'course')
+        : undefined;
+
+      setValue('direct_commission_course', courseCommission?.direct_commission || 0);
+      setValue('hierarchy_commission_course', courseCommission?.hierarchy_commission || 0);
+
+      const partnershipCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'partnership')
+        : undefined;
+
+      setValue('direct_commission_partnership', partnershipCommission?.direct_commission || 0);
+      setValue(
+        'hierarchy_commission_partnership',
+        partnershipCommission?.hierarchy_commission || 0
+      );
+
+      const productCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'product')
+        : undefined;
+
+      setValue('direct_commission_product', productCommission?.direct_commission || 0);
+      setValue('hierarchy_commission_product', productCommission?.hierarchy_commission || 0);
+
+      const otherProductCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'other')
+        : undefined;
+
+      setValue('direct_commission_other_product', otherProductCommission?.direct_commission || 0);
+      setValue(
+        'hierarchy_commission_other_product',
+        otherProductCommission?.hierarchy_commission || 0
+      );
     }
-  }, [partnerCommissionByPartnerType, selectedPartnerType, setValue, selectedType]);
+  }, [partnerCommissionByPartnerType, selectedType, setValue]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -290,8 +295,11 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
   const handleClear = () => {
     reset(defaultValues);
   };
+  console.log(isUpdate);
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log('data =>', data);
+
     const dataArray = [];
     if (data?.direct_commission_school || data?.hierarchy_commission_school) {
       dataArray.push({
@@ -353,6 +361,8 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         priority: data?.priority || 0,
       });
     }
+
+    console.log('dataArray =>', dataArray);
 
     const CreateCredentials = {
       state: {
@@ -455,10 +465,11 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     },
   ];
 
-  const handleType = (value) => {
-    setValue('type', value);
-    setSelectedPartnerType('');
-  };
+  // const handleType = (value) => {
+  //   console.log('value =>', value);
+  //   setValue('type', value);
+  //   setSelectedPartnerType('');
+  // };
 
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
@@ -494,7 +505,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
           // />
           <RHFTextField name="country" label="Country" disabled />
         )}
-        <RHFSelect name="type" label="Type" required onChange={(e) => handleType(e.target.value)}>
+        <RHFSelect name="type" label="Type" required>
           {types?.map((item, key) => (
             <MenuItem key={key} value={item?.value}>
               {item?.title}
