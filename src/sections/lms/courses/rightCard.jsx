@@ -2,13 +2,14 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { Box, Stack, Button, Divider, Typography } from '@mui/material';
+import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
+import PlayCircle from 'src/assets/other/play_circle.svg';
 
 import PreviewModal from './PreviewModal';
 
@@ -61,8 +62,7 @@ export default function RightCard({
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
-  console.log('previewContentsfdfdf', previewContents);
-
+  console.log('previev video..............>>', previewContents?.contents);
   return (
     <Box
       sx={{
@@ -86,7 +86,9 @@ export default function RightCard({
                 width: '100%',
                 height: '100%',
                 cursor: 'pointer',
-                backgroundColor: '#1A3360',
+                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/hqdefault.jpg)`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
                 borderRadius: 0,
                 color: 'white',
                 padding: '6px 16px',
@@ -95,37 +97,22 @@ export default function RightCard({
                 justifyContent: 'center',
                 alignItems: 'center',
                 position: 'relative',
-                '&:hover': {
-                  backgroundColor: '#1A3360',
-                },
               }}
             >
               {/* Play Button - Centered */}
-              <Box
-                component="span"
+              <CardMedia
+                component="img"
+                alt="exclusive badge"
+                src={PlayCircle}
                 sx={{
-                  width: '50px',
-                  height: '50px',
-                  backgroundColor: 'white', // Black background for the play button
-                  borderRadius: '50%',
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'center',
+                  width: '64px',
+                  height: '64px',
+                  cursor: 'pointer',
                 }}
-              >
-                <Box
-                  component="span"
-                  sx={{
-                    borderRadius: '2px',
-                    width: 0,
-                    height: 0,
-                    borderLeft: '14px solid black', // White triangle
-                    borderTop: '9px solid transparent',
-                    borderBottom: '9px solid transparent',
-                  }}
-                />
-              </Box>
-              {/* "Preview this course" text - Positioned at the bottom */}
+              />
               <Typography
                 fontWeight="bold"
                 color="white"

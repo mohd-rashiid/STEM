@@ -3,13 +3,14 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Box, Stack, Button, Divider, Typography } from '@mui/material';
+import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
+import PlayCircle from 'src/assets/other/play_circle.svg';
 import { createStudentCourse } from 'src/server/api/student';
 
 import PreviewModal from './PreviewModal';
@@ -74,7 +75,7 @@ export default function FreeCourseRightCard({
       }}
     >
       <Stack sx={{ position: 'relative' }}>
-        {previewContents?.contents && (
+      {previewContents?.contents && (
           <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
             <Box
               variant="contained"
@@ -83,7 +84,9 @@ export default function FreeCourseRightCard({
                 width: '100%',
                 height: '100%',
                 cursor: 'pointer',
-                backgroundColor: '#1A3360',
+                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/hqdefault.jpg)`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
                 borderRadius: 1,
                 color: 'white',
                 padding: '6px 16px',
@@ -92,43 +95,32 @@ export default function FreeCourseRightCard({
                 justifyContent: 'center',
                 alignItems: 'center',
                 position: 'relative',
-                '&:hover': {
-                  backgroundColor: '#1A3360',
-                },
               }}
             >
-              <Box
-                component="span"
+              {/* Play Button - Centered */}
+              <CardMedia
+                component="img"
+                alt="exclusive badge"
+                src={PlayCircle}
                 sx={{
-                  width: '50px',
-                  height: '50px',
-                  backgroundColor: 'white',
-                  borderRadius: '50%',
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'center',
+                  width: '64px',
+                  height: '64px',
+                  cursor: 'pointer',
                 }}
-              >
-                <Box
-                  component="span"
-                  sx={{
-                    borderRadius: '2px',
-                    width: 0,
-                    height: 0,
-                    borderLeft: '14px solid black',
-                    borderTop: '9px solid transparent',
-                    borderBottom: '9px solid transparent',
-                  }}
-                />
-              </Box>
+              />
+
+              {/* "Preview this course" text - Positioned at the bottom */}
               <Typography
                 fontWeight="bold"
                 color="white"
                 sx={{
                   position: 'absolute',
-                  bottom: '16px',
+                  bottom: '16px', // Fixed to the bottom with some spacing
                   left: '50%',
-                  transform: 'translateX(-50%)',
+                  transform: 'translateX(-50%)', // Centers it horizontally
                   whiteSpace: 'nowrap',
                 }}
               >

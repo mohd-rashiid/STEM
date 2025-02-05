@@ -217,7 +217,7 @@ export const getPublicCourseDetails = createAsyncThunk(
 );
 
 export const getAllPreivewContents = createAsyncThunk(
-  'Course/PreveiwContents',
+  'Course/preveiw-Contents',
   async ({ courseId, dispatch }) => {
     try {
       const response = await get(`/content/preview/all?course=${courseId}`);

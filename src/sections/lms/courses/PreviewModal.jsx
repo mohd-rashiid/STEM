@@ -18,6 +18,14 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
     }
   }, [open, videoUrl]);
 
+  const handleVideoChange = (newVideoUrl) => {
+    console.log('Video Changed:', newVideoUrl);
+    setCurrentVideo(newVideoUrl);
+  };
+
+  console.log('previewContents',previewContents);
+  
+
   return (
     <Dialog
       open={open}
@@ -59,83 +67,79 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
             {title}
           </Typography>
         </Box>
-        <Box
-          sx={{
-            overflow: 'hidden',
-            px: 2,
-          }}
-        >
-          <YoutubeAcademy link={currentVideo} autoplay />
+        <Box sx={{ overflow: 'hidden', px: 2 }}>
+          <YoutubeAcademy key={currentVideo} link={currentVideo} autoplay />
         </Box>
         {/* Video List Below */}
-        <Box
-          sx={{
-            px: 2,
-          }}
-        >
+        <Box sx={{ px: 2 }}>
           <Typography variant="h6" fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ height: 200 }}>
+          <Scrollbar sx={{ height: 200,pb:9 }}>
             <Stack spacing={1}>
               {previewContents?.contents?.length > 0 &&
-                previewContents.contents.map((content, index) => (
-                  <Box
-                    key={index}
-                    onClick={() => setCurrentVideo(content.video_url)}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      textTransform: 'none',
-                      justifyContent: 'flex-start',
-                      padding: 1,
-                      width: '100%',
-                      position: 'relative',
-                      '&:hover': { backgroundColor: '#F0F0F0' },
-                      '&:hover .play-icon': { opacity: 1 }, // Show Play Circle only when this box is hovered
-                    }}
-                  >
-                    {/* Video Thumbnail */}
-                    <Box
-                      component="img"
-                      src={`https://img.youtube.com/vi/${content.video_url.split('v=')[1]}/mqdefault.jpg`}
-                      alt={content.title}
-                      sx={{
-                        width: 90,
-                        height: 50,
-                        marginRight: 2,
-                        flexShrink: 0,
-                      }}
-                    />
+                previewContents.contents.map((content, index) => {
+                  const videoId = content.video_url.includes('youtube.com/watch?v=')
+                    ? content.video_url.split('v=')[1].split('&')[0]
+                    : content.video_url;
 
-                    {/* Video Title */}
-                    <Typography
-                      variant="body2"
-                      fontWeight={500}
+                  return (
+                    <Box
+                      key={index}
+                      onClick={() => handleVideoChange(content.video_url)}
                       sx={{
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        flexGrow: 1, // Allows text to take available space
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'flex-start',
+                        padding: 1,
+                        width: '100%',
+                        cursor: 'pointer',
+                        '&:hover': { backgroundColor: '#F0F0F0' },
+                        '&:hover .play-icon': { opacity: 1 }, // Show Play Circle only when this box is hovered
                       }}
                     >
-                      {content.title}
-                    </Typography>
+                      {/* Video Thumbnail */}
+                      <Box
+                        component="img"
+                        src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
+                        alt={content.title}
+                        sx={{
+                          width: 90,
+                          height: 50,
+                          marginRight: 2,
+                          flexShrink: 0,
+                        }}
+                      />
 
-                    {/* Play Circle Icon (Hidden by default, shown only on hover) */}
-                    <PlayCircleIcon
-                      fontSize="small"
-                      className="play-icon"
-                      sx={{
-                        mr: 1,
-                        color: '#212B36',
-                        marginLeft: 'auto',
-                        opacity: 0, // Hidden by default
-                        transition: 'opacity 0.3s ease-in-out',
-                      }}
-                    />
-                  </Box>
-                ))}
+                      {/* Video Title */}
+                      <Typography
+                        variant="body2"
+                        fontWeight={500}
+                        sx={{
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          flexGrow: 1,
+                        }}
+                      >
+                        {content.title}
+                      </Typography>
+
+                      {/* Play Circle Icon (Hidden by default, shown only on hover) */}
+                      <PlayCircleIcon
+                        fontSize="small"
+                        className="play-icon"
+                        sx={{
+                          mr: 1,
+                          color: '#212B36',
+                          marginLeft: 'auto',
+                          opacity: 0,
+                          transition: 'opacity 0.3s ease-in-out',
+                        }}
+                      />
+                    </Box>
+                  );
+                })}
             </Stack>
           </Scrollbar>
         </Box>
@@ -145,9 +149,16 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
 }
 
 PreviewModal.propTypes = {
-  open: PropTypes.any,
-  onClose: PropTypes.any,
-  videoUrl: PropTypes.any,
-  previewContents: PropTypes.any,
-  title: PropTypes.any,
+  open: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  videoUrl: PropTypes.string,
+  previewContents: PropTypes.shape({
+    contents: PropTypes.arrayOf(
+      PropTypes.shape({
+        video_url: PropTypes.string.isRequired,
+        title: PropTypes.string.isRequired,
+      })
+    ),
+  }),
+  title: PropTypes.string.isRequired,
 };
