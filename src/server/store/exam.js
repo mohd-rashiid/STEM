@@ -9,6 +9,7 @@ import {
   createExamContent,
   deleteExamContent,
   updateExamDetails,
+  getAllStudentExams,
   getAllExamContents,
   getExamContentDetails,
   updateExamContentDetails,
@@ -23,6 +24,7 @@ export const examSlice = createSlice({
     examDetails: {},
     examContents: {},
     examContentDetails: {},
+    studentExams: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -44,6 +46,20 @@ export const examSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // get student exams
+    [getAllStudentExams.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentExams.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentExams = action.payload;
+      state.error = {};
+    },
+    [getAllStudentExams.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     [createExam.pending]: (state) => {
       state.loading = true;
     },

@@ -254,7 +254,6 @@ export default function EarningListView() {
               name: 'Dashboard',
               href: paths.dashboard.root,
             },
-
             {
               name: 'School',
             },

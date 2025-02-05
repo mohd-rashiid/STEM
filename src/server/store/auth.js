@@ -13,6 +13,7 @@ import {
   confirmPassword,
   loginPartnerApi,
   otpVerification,
+  quickRegisterApi,
   getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
@@ -30,6 +31,7 @@ export const authSlice = createSlice({
     partner: {},
     loginLoading: false,
     otpLoading: false,
+    quickRegisterData: {},
     error: {},
     user: {
       email: '',
@@ -39,7 +41,11 @@ export const authSlice = createSlice({
     otpData: {},
     userData: {},
   },
-  reducers: {},
+  reducers: {
+    clearAuthDatas: (state) => {
+      state.quickRegisterData = {};
+    },
+  },
   extraReducers: {
     // get single student profile
     [getStudentProfile.pending]: (state) => {
@@ -96,6 +102,22 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
+
+    // quick register email api
+
+    [quickRegisterApi.pending]: (state) => {
+      state.loading = true;
+    },
+    [quickRegisterApi.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.quickRegisterData = action.payload;
+      state.error = {};
+    },
+    [quickRegisterApi.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     [loginSchoolApi.pending]: (state) => {
       state.loginLoading = true;
     },
@@ -278,4 +300,5 @@ export const authSlice = createSlice({
 });
 // export const {} = authSlice.actions;
 
+export const { clearAuthDatas } = authSlice.actions;
 export default authSlice.reducer;
