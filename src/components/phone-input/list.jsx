@@ -16,14 +16,14 @@ import { countries } from 'src/assets/data/countries';
 
 import Iconify from '../iconify';
 // import { FlagIcon } from './flag-icon';
-import { usePopover } from '../custom-popover';
 import { getCountry, applyFilter } from './utils';
 import SearchNotFound from '../search-not-found/search-not-found';
+import useCountryCodePopover from '../custom-popover/use-country-code-popover';
 
 // ----------------------------------------------------------------------
 
-export function CountryListPopover({ countryCode, onClickCountry }) {
-  const popover = usePopover();
+export function CountryListPopover({ countryCode, onClickCountry, disabled }) {
+  const popover = useCountryCodePopover();
 
   const [searchCountry, setSearchCountry] = useState('');
 
@@ -41,7 +41,7 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
   const notFound = !dataFiltered.length && !!setSearchCountry;
 
   const renderButton = (
-    <ButtonBase disableRipple onClick={popover.onOpen}>
+    <ButtonBase disableRipple onClick={popover.onOpen} disabled={disabled}>
       {/* <FlagIcon code={selectedCountry?.code} sx={{ width: 22, height: 22, borderRadius: '50%' }} /> */}
       <Typography>{selectedCountry?.phone}</Typography>
 
@@ -96,9 +96,10 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
           popover.onClose();
           setSearchCountry('');
         }}
-        anchorOrigin={{ vertical: 'center', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'center', horizontal: 'right' }}
+        // anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        // transformOrigin={{ vertical: 'center', horizontal: 'right' }}
         className="country_code_popover"
+        // sx={{ top: positionValues?.top, left: positionValues?.left }}
         slotProps={{
           paper: {
             sx: {
@@ -139,4 +140,5 @@ export function CountryListPopover({ countryCode, onClickCountry }) {
 CountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
+  disabled: PropTypes.any,
 };

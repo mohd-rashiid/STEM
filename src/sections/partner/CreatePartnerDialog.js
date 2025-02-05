@@ -1,8 +1,11 @@
+import * as Yup from 'yup';
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
+import { useMemo, useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
@@ -17,16 +20,13 @@ import {
   Stack,
   Alert,
   Dialog,
-  Select,
   Switch,
   Stepper,
   MenuItem,
   TextField,
   Typography,
-  InputLabel,
   StepButton,
   DialogTitle,
-  FormControl,
   Autocomplete,
   DialogContent,
 } from '@mui/material';
@@ -35,11 +35,16 @@ import {
 import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { colors } from 'src/theme/colors';
+import { getAllTaluk } from 'src/server/api/taluk';
 // components
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 import { createPartner, getAllPartner } from 'src/server/api/partner';
+
+import FormProvider from 'src/components/hook-form/form-provider';
+import { RHFSelect, RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
@@ -65,6 +70,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     partnerDetails,
     stateList,
     districtList,
+    talukList,
   } = useSelector((state) => ({
     loading: state.partner.loading,
     error: state.partner.error,
@@ -75,7 +81,10 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     stateList: state.address.state,
     districtList: state.address.district,
     partnerType: state.partnerType.partnerType,
+    talukList: state.taluk.taluk,
   }));
+
+  console.log('partnerdiltes', partnerDetails);
 
   // country
   const [selectedCountry, setSelectedCountry] = useState();
@@ -90,6 +99,13 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
+  const [selectedTaluk, setSelectedTaluk] = useState({
+    label: '',
+    value: '',
+  });
+
+  const [searchTextTaluk, setSearchvalueTaluk] = useState('');
+
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState({
     label: '',
@@ -102,6 +118,40 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const [partnerSearchText, setPartnerSearchText] = useState('');
 
   const [isHeadPartner, setIsHeadPartner] = useState('');
+  const [selectedCode, setSelectedCode] = useState('91');
+
+  const PartnerSchema = Yup.object().shape({
+    name: Yup.string().required('Name is required'),
+    phone: Yup.string(),
+    country_code: Yup.string(),
+    email: Yup.string().email(),
+    qualification: Yup.string(),
+    type: Yup.string(),
+    country: Yup.object().shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    }),
+    other_country: Yup.string(),
+    address: Yup.object().shape({
+      address_line1: Yup.string().required('address is required'),
+      address_line2: Yup.string(),
+      pincode: Yup.number().required('Pincode is required'),
+      state: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
+      district: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
+      taluk: Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      }),
+      other_state: Yup.string(),
+      other_district: Yup.string(),
+    }),
+  });
 
   const handleChangeHeadPartner = (e) => {
     if (e.target.checked === true) {
@@ -143,6 +193,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   };
 
   const optionCountry = [
+    { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -159,16 +210,47 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     dispatch(getAllCountry(credentials));
   }, [searchCountryText, dispatch]);
 
+  const defaultValues = useMemo(
+    () => ({
+      name: '',
+      phone: '',
+      email: '',
+      qualification: '',
+      type: '',
+      country: {},
+      other_country: '',
+      address: {
+        address_line1: '',
+        address_line2: '',
+        pincode: '',
+        state: {},
+        district: {},
+        taluk: {},
+        other_state: '',
+        other_district: '',
+      },
+    }),
+    []
+  );
+
+  useEffect(() => {
+    setSelectedCountry({
+      label: partnerDetails?.findPartner?.country?.name || '',
+      value: partnerDetails?.findPartner?.country?._id || '',
+    });
+  }, [partnerDetails]);
+
+  const methods = useForm({
+    resolver: yupResolver(PartnerSchema),
+    defaultValues,
+  });
+
   const {
-    register,
-    handleSubmit,
-    control,
-    formState: { errors },
     reset,
     watch,
-  } = useForm({
-    defaultValues: {},
-  });
+    handleSubmit,
+    formState: { errors },
+  } = methods;
 
   const { type } = watch();
 
@@ -178,19 +260,34 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     reset();
   };
 
-  const onSubmit = async (formData, e) => {
-    e?.preventDefault();
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
+  const onSubmit = handleSubmit(async (formData) => {
     const credentials = {
       state: {
         ...formData,
+        phone: parsePhoneNumberFromString(formData?.phone)?.nationalNumber,
+        country_code: selectedCode,
         head_partner: selectedPartner?.value || isHeadPartner || null,
         partner_type: selectedPartnerType?.value || null,
-        country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
+        // country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id || null,
+        country:
+          selectedCountry?.label === 'Other'
+            ? null
+            : selectedCountry?.value || partnerDetails?.findPartner?.country?._id || null,
+        other_country: selectedCountry?.value ? '' : formData?.other_country,
         address: {
           ...formData?.address,
           pincode: parseInt(formData?.address?.pincode, 10),
-          state: selectedState,
-          district: selectedDistrict || null,
+          state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
+          district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+          taluk: selectedCountry?.label === 'Other' ? null : selectedTaluk?.value || null,
+          other_state: selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_state,
+          other_district:
+            selectedCountry?.label !== 'Other' ? '' : formData?.address?.other_district,
         },
       },
       dispatch,
@@ -198,9 +295,12 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       handleClear,
       identifier,
     };
+
+    console.log('form datas', credentials);
+
     // console.log('credentials', credentials);
     dispatch(createPartner(credentials));
-  };
+  });
 
   // state1
   useEffect(() => {
@@ -216,7 +316,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   }, [dispatch, partnerDetails?.findPartner?.country?._id, searchValueState, selectedCountry]);
 
   const handleAutocompleteChangeState = (_, newValue) => {
-    setSelectedState(newValue?.value || '');
+    setSelectedState(newValue || '');
   };
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
@@ -235,14 +335,14 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         search: searchValueDistrict,
         limit: 10,
         dispatch,
-        stateId: selectedState,
+        stateId: selectedState?.value,
       };
       dispatch(getAllDistrict(credentials));
     }
-  }, [UAE_COUNTRY_ID, dispatch, searchValueDistrict, selectedState]);
+  }, [UAE_COUNTRY_ID, dispatch, searchValueDistrict, selectedState?.value]);
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
-    setSelectedDistrict(newValue?.value || '');
+    setSelectedDistrict(newValue || '');
   };
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
@@ -325,6 +425,323 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     // typeValue,
   ]);
 
+  const otherCountry = watch('other_country');
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchTextTaluk,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllTaluk(credentials));
+  }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);
+
+  const handleAutocompleteChangeTaluk = (_, newValue) => {
+    setSelectedTaluk({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeTaluk = (event) => {
+    setSearchvalueTaluk(event.target.value);
+  };
+
+  const optionTaluk = [
+    ...(talukList?.taluks || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  const renderPartner = (
+    <Stack>
+      {role === 'super_admin' && (
+        <>
+          <Stack mb={2}>
+            <Autocomplete
+              id="partner-select-demo"
+              sx={{ width: '100%' }}
+              options={optionCountry}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              isOptionEqualToValue={(option, value) => option.value === value.value}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              onChange={(e, values) => setSelectedCountry(values)}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Country"
+                  // name="head_partner_type"
+                  required={!otherCountry}
+                  onChange={(e) => setSearchCountryText(e.target.value)}
+                  inputProps={{
+                    ...params.inputProps,
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          {selectedCountry?.label === 'Other' && (
+            <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
+              <RHFTextField
+                label="Other Country"
+                required={!selectedCountry?.value}
+                name="other_country"
+                type="text"
+                placeholder="Other Country"
+              />
+            </Stack>
+          )}
+        </>
+      )}
+      <Stack mb={2}>
+        <RHFSelect name="type" label="Type">
+          <MenuItem value="affiliate">Company Promoter</MenuItem>
+          <MenuItem value="franchise">Learning Center</MenuItem>
+          {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
+          <MenuItem value="sub_head">Sub Partner</MenuItem>
+        </RHFSelect>
+      </Stack>
+      {role === 'partner' && (
+        <Stack mb={2} direction="row" alignItems="center">
+          <Typography variant="subtitle1">Directly under me</Typography>
+          <Switch
+            value={partnerDetails?.findPartner?._id}
+            onChange={(e) => handleChangeHeadPartner(e)}
+          />
+        </Stack>
+      )}
+      {(type === 'sub_head' || type === 'country_head') && (
+        <Stack mb={2}>
+          <Autocomplete
+            id="partnerType-select-demo"
+            options={optionPartnerType}
+            autoHighlight
+            // className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Partner Type"
+                onChange={handleTextFieldChange}
+                size="medium"
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
+      )}
+      {(type === 'sub_head' || type === 'affiliate') &&
+        (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) &&
+        !isHeadPartner && (
+          <Stack mb={2}>
+            <Autocomplete
+              id="partner-select-demo"
+              options={optionPartner}
+              autoHighlight
+              // className="small-select"
+              getOptionLabel={(option) => option.label}
+              onChange={handlePartnerAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option?.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Head Partner"
+                  onChange={(e) => setPartnerSearchText(e.target.value)}
+                  size="medium"
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        )}
+    </Stack>
+  );
+
+  const renderProfile = (
+    <Stack spacing={2}>
+      <RHFTextField label="Name" required name="name" type="text" placeholder="Name" />
+      <RHFPhoneInput
+        name="phone"
+        label="Phone"
+        placeholder="Enter Phone"
+        setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+      />
+      <RHFTextField label="Email" required name="email" type="email" placeholder="Email" />
+      <RHFTextField
+        label="Qualification"
+        name="qualification"
+        type="text"
+        placeholder="Qualification"
+      />
+    </Stack>
+  );
+
+  const renderAddress = (
+    <Stack spacing={2}>
+      <RHFTextField
+        label="Address Line 1"
+        required
+        name="address.address_line1"
+        type="text"
+        placeholder="Address Line 1"
+        multiline
+        rows={4}
+      />
+      <RHFTextField
+        label="Address Line 2"
+        name="address.address_line2"
+        type="text"
+        placeholder="Address Line 2"
+        multiline
+        rows={1}
+      />
+      <RHFTextField
+        label="Pincode"
+        required
+        name="address.pincode"
+        type="text"
+        placeholder="Pincode"
+      />
+      {partnerDetails?.country?.name && (
+        <RHFTextField
+          label="Country"
+          required
+          name="country"
+          type="text"
+          placeholder="Country"
+          disabled
+        />
+      )}
+      {selectedCountry?.value && (
+        <Stack spacing={2} direction="row">
+          <Autocomplete
+            id="state-select-demo"
+            sx={{ width: '100%' }}
+            options={optionState}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChangeState}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="State/Emirates/Province"
+                required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                onChange={handleTextFieldChangeState}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+
+          {!UAE_COUNTRY_ID && selectedState?.value && (
+            <Autocomplete
+              id="district-select-demo"
+              sx={{ width: '100%' }}
+              options={optionDistrict}
+              autoHighlight
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeDistrict}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                  label="District"
+                  onChange={handleTextFieldChangeDistrict}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          )}
+        </Stack>
+      )}
+
+      {selectedDistrict?.value && (
+        <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
+          <Autocomplete
+            id="taluk-select-demo"
+            sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+            options={optionTaluk}
+            autoHighlight
+            value={selectedTaluk}
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChangeTaluk}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Taluk"
+                required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                name="address.taluk"
+                onChange={handleTextFieldChangeTaluk}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        </Stack>
+      )}
+
+      {selectedCountry?.label === 'Other' && (
+        <Stack spacing={2} direction="row">
+          <RHFTextField
+            label="Other State/Emirates/Province"
+            name="address.other_state"
+            type="text"
+            placeholder="Other State/Emirates/Province"
+          />
+          <RHFTextField
+            label="Other District"
+            name="address.other_district"
+            type="text"
+            placeholder="Other District"
+          />
+        </Stack>
+      )}
+    </Stack>
+  );
+
   return (
     <div>
       <Dialog
@@ -351,7 +768,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           </IconButton>
         </DialogTitle>
         <DialogContent sx={{ minWidth: '500px' }}>
-          <form onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
+          <FormProvider methods={methods} onSubmit={onSubmit}>
             {Object.keys(errors).length > 0 && (
               <Alert severity="error" sx={{ mb: 3 }}>
                 <Typography variant="caption">
@@ -384,397 +801,15 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
               <div className="step-wrapper">
                 <Stack className={`step ${activeStep === 0 ? 'active' : 'inactive'}`}>
-                  {role === 'super_admin' && (
-                    <Stack direction="row" sx={{ marginBottom: '10px', flexDirection: 'column' }}>
-                      <Autocomplete
-                        id="partner-select-demo"
-                        sx={{ width: '100%' }}
-                        options={optionCountry}
-                        autoHighlight
-                        getOptionLabel={(option) => option.label}
-                        isOptionEqualToValue={(option, value) => option.value === value.value}
-                        renderOption={(props, option) => (
-                          <Box
-                            component="li"
-                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                            {...props}
-                          >
-                            {option?.label}
-                          </Box>
-                        )}
-                        onChange={(e, values) => setSelectedCountry(values)}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label="Country"
-                            // name="head_partner_type"
-                            onChange={(e) => setSearchCountryText(e.target.value)}
-                            inputProps={{
-                              ...params.inputProps,
-                            }}
-                            size="medium"
-                          />
-                        )}
-                      />
-                    </Stack>
-                  )}
-                  <Stack direction="row" sx={{ marginBottom: role === 'partner' ? 0 : 1 }}>
-                    <FormControl fullWidth className="custom-select-ui">
-                      <InputLabel sx={{ fontSize: '13px' }}>Type</InputLabel>
-                      <Controller
-                        name="type"
-                        control={control}
-                        defaultValue=""
-                        rules={{ required: 'Type is required' }}
-                        render={({ field }) => (
-                          <Select
-                            {...field}
-                            label="Type"
-                            error={!!errors.type}
-                            helperText={errors?.type?.message}
-                            sx={{ width: '100%', mb: 2 }}
-                            defaultValue="affiliate"
-                            className="custom-select-ui-child"
-                            size="medium"
-                          >
-                            <MenuItem value="affiliate">Affiliate</MenuItem>
-                            <MenuItem value="franchise">Learning Center</MenuItem>
-                            {role === 'super_admin' && (
-                              <MenuItem value="country_head">Partner</MenuItem>
-                            )}
-                            <MenuItem value="sub_head">Sub Partner</MenuItem>
-                          </Select>
-                        )}
-                      />
-                    </FormControl>
-                  </Stack>
-                  {role === 'partner' && (
-                    <Stack mb={1} direction="row" alignItems="center">
-                      <Typography variant="subtitle1">Directly under me</Typography>
-                      <Switch
-                        value={partnerDetails?.findPartner?._id}
-                        onChange={(e) => handleChangeHeadPartner(e)}
-                      />
-                    </Stack>
-                  )}
-                  {(type === 'sub_head' || type === 'country_head') && (
-                    <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
-                      <Autocomplete
-                        id="partnerType-select-demo"
-                        options={optionPartnerType}
-                        autoHighlight
-                        // className="small-select"
-                        getOptionLabel={(option) => option.label}
-                        onChange={handleAutocompleteChange}
-                        renderOption={(props, option) => (
-                          <Box
-                            component="li"
-                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                            {...props}
-                          >
-                            {option.label}
-                          </Box>
-                        )}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            label="Partner Type"
-                            onChange={handleTextFieldChange}
-                            size="medium"
-                            inputProps={{
-                              ...params.inputProps,
-                              autoComplete: 'new-password',
-                            }}
-                          />
-                        )}
-                      />
-                    </Stack>
-                  )}
-                  {(type === 'sub_head' || type === 'affiliate') &&
-                    (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) &&
-                    !isHeadPartner && (
-                      <Stack direction="row" sx={{ marginBottom: 3, flexDirection: 'column' }}>
-                        <Autocomplete
-                          id="partner-select-demo"
-                          options={optionPartner}
-                          autoHighlight
-                          // className="small-select"
-                          getOptionLabel={(option) => option.label}
-                          onChange={handlePartnerAutocompleteChange}
-                          renderOption={(props, option) => (
-                            <Box
-                              component="li"
-                              sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                              {...props}
-                            >
-                              {option?.label}
-                            </Box>
-                          )}
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              label="Head Partner"
-                              onChange={(e) => setPartnerSearchText(e.target.value)}
-                              size="medium"
-                              inputProps={{
-                                ...params.inputProps,
-                                autoComplete: 'new-password',
-                              }}
-                            />
-                          )}
-                        />
-                      </Stack>
-                    )}
-                  {/* <Stack spacing={2} direction="row" sx={{ marginTop: '10px' }}>
-                    <TextField
-                      name="partner_code"
-                      label="Partner Code"
-                      {...register('partner_code', {
-                        required: {
-                          value: false,
-                          message: 'Partner Code head is required',
-                        },
-                      })}
-                      sx={{ width: '100%', mb: 2 }}
-                      error={!!errors?.partner_code}
-                      helperText={errors?.partner_code?.message}
-                      size="small"
-                      type="text "
-                    />
-                  </Stack> */}
+                  {renderPartner}
                 </Stack>
 
                 <Stack className={`step ${activeStep === 1 ? 'active' : 'inactive'}`}>
-                  <Stack direction="row">
-                    <TextField
-                      name="name"
-                      required
-                      label="Name"
-                      {...register('name', {
-                        required: {
-                          value: true,
-                          message: 'name is required',
-                        },
-                      })}
-                      error={!!errors.name}
-                      helperText={errors?.name?.message}
-                      sx={{ width: '100%', mb: 0.5 }}
-                      size="small"
-                      type="text"
-                    />
-                  </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                    <TextField
-                      name="phone"
-                      label="Phone"
-                      required
-                      {...register('phone', {
-                        required: { value: true, message: 'Phone is required' },
-                        maxLength: { value: 15, message: 'Phone number must be 15 characters' },
-                        minLength: { value: 9, message: 'Phone number must be 9 characters' },
-                      })}
-                      error={!!errors.phone}
-                      helperText={errors?.phone?.message}
-                      sx={{ width: '100%', mb: 0.5 }}
-                      size="small"
-                      type="number"
-                    />
-                    <TextField
-                      name="email"
-                      label="Email"
-                      required
-                      {...register('email', {
-                        required: {
-                          value: false,
-                          message: 'email head is required',
-                        },
-                      })}
-                      sx={{ width: '100%', mb: 0.5 }}
-                      error={!!errors?.email}
-                      helperText={errors?.email?.message}
-                      size="small"
-                      type="email"
-                    />
-                  </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                    <TextField
-                      name="qualification"
-                      label="Qualification "
-                      {...register('qualification', {
-                        required: {
-                          value: false,
-                          message: 'qualification is required',
-                        },
-                      })}
-                      error={!!errors.qualification}
-                      helperText={errors?.qualification?.message}
-                      sx={{ width: '100%', mb: 0.5 }}
-                      size="small"
-                      type="text"
-                    />
-                  </Stack>
+                  {renderProfile}
                 </Stack>
 
                 <Stack className={`step ${activeStep === 2 ? 'active' : 'inactive'}`}>
-                  <Stack spacing={2} direction="row">
-                    <TextField
-                      name="address.address_line1"
-                      required
-                      label="Address Line1"
-                      {...register('address.address_line1', {
-                        required: {
-                          value: false,
-                          message: 'Address Line1 is required',
-                        },
-                      })}
-                      sx={{
-                        width: '100%',
-                        mb: 0.5,
-                        '& .MuiInputBase-root': {
-                          minHeight: '100px', // Adjust this value as needed
-                          display: 'flex',
-                          alignItems: 'flex-start', // Align the text to the top
-                          flexWrap: 'wrap',
-                        },
-                        '& .MuiInputBase-input': {
-                          fontSize: '12px', // Remove padding
-                        },
-                      }}
-                      error={!!errors?.address_line1}
-                      helperText={errors?.address_line1?.message}
-                      size="small"
-                      type="text"
-                      multiline
-                    />
-                    <TextField
-                      name="address.address_line2"
-                      label="Address Line2 "
-                      {...register('address.address_line2', {
-                        required: {
-                          value: false,
-                          message: 'Address Line2 is required',
-                        },
-                        // required: { value: false, message: 'Phone is required' },
-                        // maxLength: { value: 15, message: 'Phone number must be 15 characters' },
-                        // minLength: { value: 9, message: 'Phone number must be 9 characters' },
-                      })}
-                      error={!!errors.address_line2}
-                      helperText={errors?.address_line2?.message}
-                      sx={{
-                        width: '100%',
-                        mb: 0.5,
-                        '& .MuiInputBase-root': {
-                          minHeight: '100px',
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          flexWrap: 'wrap',
-                        },
-                        '& .MuiInputBase-input': {
-                          fontSize: '12px',
-                        },
-                      }}
-                      size="small"
-                      multiline
-                      type="text"
-                    />
-                  </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                    <TextField
-                      name="address.pincode"
-                      label="Pincode"
-                      required
-                      {...register('address.pincode', {
-                        required: {
-                          value: false,
-                          message: 'pin-code head is required',
-                        },
-                      })}
-                      sx={{ width: '100%' }}
-                      error={!!errors?.pincode}
-                      helperText={errors?.pincode?.message}
-                      size="small"
-                      type="number"
-                    />
-
-                    {partnerDetails?.country?.name && (
-                      <TextField
-                        name="country"
-                        required
-                        label="Country"
-                        error={!!errors.country}
-                        helperText={errors?.country?.message}
-                        sx={{ width: '100%' }}
-                        size="small"
-                        value={partnerDetails?.country?.name}
-                        type="text"
-                        disabled
-                        InputLabelProps={{
-                          shrink: true,
-                        }}
-                      />
-                    )}
-                  </Stack>
-                  <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-                    <Autocomplete
-                      id="state-select-demo"
-                      sx={{ width: '100%' }}
-                      options={optionState}
-                      autoHighlight
-                      getOptionLabel={(option) => option.label}
-                      onChange={handleAutocompleteChangeState}
-                      renderOption={(props, option) => (
-                        <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                          {option.label}
-                        </Box>
-                      )}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          label="State/Emirates/Province"
-                          required
-                          onChange={handleTextFieldChangeState}
-                          inputProps={{
-                            ...params.inputProps,
-                            autoComplete: 'new-password',
-                          }}
-                          size="small"
-                        />
-                      )}
-                    />
-
-                    {!UAE_COUNTRY_ID && (
-                      <Autocomplete
-                        id="district-select-demo"
-                        sx={{ width: '100%' }}
-                        options={optionDistrict}
-                        autoHighlight
-                        getOptionLabel={(option) => option.label}
-                        onChange={handleAutocompleteChangeDistrict}
-                        renderOption={(props, option) => (
-                          <Box
-                            component="li"
-                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
-                            {...props}
-                          >
-                            {option.label}
-                          </Box>
-                        )}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            required={!UAE_COUNTRY_ID}
-                            label="District"
-                            onChange={handleTextFieldChangeDistrict}
-                            inputProps={{
-                              ...params.inputProps,
-                              autoComplete: 'new-password', // disable autocomplete and autofill
-                            }}
-                            size="small"
-                          />
-                        )}
-                      />
-                    )}
-                  </Stack>
+                  {renderAddress}
                 </Stack>
                 <Box
                   sx={{ display: 'flex', flexDirection: 'row', pt: 2 }}
@@ -834,7 +869,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                 </Box>
               </div>
             </Box>
-          </form>
+          </FormProvider>
         </DialogContent>
       </Dialog>
     </div>

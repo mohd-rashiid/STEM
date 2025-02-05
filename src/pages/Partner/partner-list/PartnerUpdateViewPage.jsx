@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
@@ -18,11 +19,13 @@ import { useRouter } from 'src/routes/hooks';
 import { useResponsive } from 'src/hooks/use-responsive';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { getAllTaluk } from 'src/server/api/taluk';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 import { getAllPartner, updatePartnerDetails } from 'src/server/api/partner';
 
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -42,6 +45,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     districtList,
     partnersList,
     partnerData,
+    talukList,
   } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
     loading: state.partner.loading,
@@ -51,6 +55,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     districtList: state.address.district,
     partnersList: state.partner.partner,
     partnerData: state.partner.profile?.findPartner,
+    talukList: state.taluk.taluk,
   }));
 
   const [searchCountryText] = useState('');
@@ -65,10 +70,18 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     label: '',
     value: '',
   });
+
+  const [selectedTaluk, setSelectedTaluk] = useState({
+    label: '',
+    value: '',
+  });
+  const [searchTextTaluk, setSearchvalueTaluk] = useState('');
+
   const [selectedPartner, setSelectedPartner] = useState({
     label: '',
     value: '',
   });
+
   const [partnerSearchText, setPartnerSearchText] = useState('');
 
   const UAE_COUNTRY_ID = partnerDetails?.country?._id === '660f7c95ca0f7e05752a3820';
@@ -87,6 +100,13 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     label: '',
     value: '',
   });
+
+  const [selectedCode, setSelectedCode] = useState('91');
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
 
   const headPartnerType = partnerTypesList?.partnerTypes?.find(
     (item) => item?._id === selectedPartnerType?.value
@@ -124,34 +144,48 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     });
   };
 
-  // partner type end
-
-  const defaultCountry = useMemo(
-    () => ({
-      label: partnerDetails?.country?.name,
-      value: partnerDetails?.country?._id,
-    }),
-    [partnerDetails]
-  );
+  const defaultCountry = useMemo(() => {
+    if (!partnerDetails?.other_country) {
+      return {
+        label: partnerDetails?.country?.name || '',
+        value: partnerDetails?.country?._id || '',
+      };
+    }
+    return {
+      label: 'Other',
+      value: '',
+    };
+  }, [partnerDetails]);
 
   const defaultState = useMemo(
     () => ({
-      label: partnerDetails?.address?.state?.name,
-      value: partnerDetails?.address?.state?._id,
+      label: partnerDetails?.address?.state?.name || '',
+      value: partnerDetails?.address?.state?._id || '',
     }),
     [partnerDetails]
   );
 
   const defaultDistrict = useMemo(
     () => ({
-      label: partnerDetails?.address?.district?.name,
-      value: partnerDetails?.address?.district?._id,
+      label: partnerDetails?.address?.district?.name || '',
+      value: partnerDetails?.address?.district?._id || '',
+    }),
+    [partnerDetails]
+  );
+
+  const defaultTaluk = useMemo(
+    () => ({
+      label: partnerDetails?.address?.taluk?.name || '',
+      value: partnerDetails?.address?.taluk?._id || '',
     }),
     [partnerDetails]
   );
 
   useEffect(() => {
-    setSelectedCountryId(partnerDetails?.country?._id);
+    setSelectedCountryId({
+      label: partnerDetails?.country?.name || '',
+      value: partnerDetails?.country?._id || '',
+    });
     setSelectedStateId({
       label: partnerDetails?.address?.state?.name || '',
       value: partnerDetails?.address?.state?._id || '',
@@ -159,6 +193,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     setSelectedDistrictId({
       label: partnerDetails?.address?.district?.name || '',
       value: partnerDetails?.address?.district?._id || '',
+    });
+    setSelectedTaluk({
+      label: partnerDetails?.address?.taluk?.name || '',
+      value: partnerDetails?.address?.taluk?._id || '',
     });
     setSelectedPartner({
       label: partnerDetails?.head_partner?.name || '',
@@ -196,7 +234,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       search: searchValueState,
       limit: 10,
       dispatch,
-      countryId: selectedCountryId,
+      countryId: selectedCountryId?.value,
     };
     dispatch(getAllState(credentials));
   }, [dispatch, searchValueState, selectedCountryId]);
@@ -215,22 +253,26 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.number().required('Phone required'),
+    phone: Yup.string().required('Phone required'),
     qualification: Yup.string(),
+    partner_type: Yup.object(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
       pincode: Yup.number().required('Pincode is required'),
       state: Yup.object(),
       district: Yup.object(),
+      taluk: Yup.object(),
     }),
-    partner_type: Yup.object(),
   });
+
+  const countryCode = partnerDetails?.countryCode || '91';
+  const phone = `+${countryCode}${partnerDetails?.phone?.replace(/\s+/g, '')}` || '';
 
   const defaultValues = useMemo(
     () => ({
       name: partnerDetails?.name || '',
-      phone: partnerDetails?.phone || '',
+      phone,
       qualification: partnerDetails?.qualification || '',
       address: {
         address_line1: partnerDetails?.address?.address_line1,
@@ -238,6 +280,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
         pincode: partnerDetails?.address?.pincode,
         state: defaultState || null,
         district: defaultDistrict || null,
+        taluk: defaultTaluk || null,
       },
       partner_type: partnerDetails?.partner_type !== null ? selectedPartnerType : {},
       // type: partnerDetails?.type === 'country_head' ? 'Partner' : partnerDetails?.type || '',
@@ -246,15 +289,16 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     }),
     [
       partnerDetails?.name,
-      partnerDetails?.phone,
       partnerDetails?.qualification,
       partnerDetails?.address?.address_line1,
       partnerDetails?.address?.address_line2,
       partnerDetails?.address?.pincode,
       partnerDetails?.partner_type,
       partnerDetails?.type,
+      phone,
       defaultState,
       defaultDistrict,
+      defaultTaluk,
       selectedPartnerType,
       defaultCountry,
     ]
@@ -287,11 +331,16 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       ...data,
       address: {
         ...data.address,
-        district: selectedDistrictId?.value || null,
-        state: selectedStateId?.value || null,
+        state: selectedCountryId?.label === 'Other' ? null : selectedStateId?.value || null,
+        district: selectedCountryId?.label === 'Other' ? null : selectedDistrictId?.value || null,
+        taluk: selectedCountryId?.label === 'Other' ? null : selectedTaluk?.value || null,
+        other_state: selectedCountryId?.label !== 'Other' ? '' : data?.address?.other_state,
+        other_district: selectedCountryId?.label !== 'Other' ? '' : data?.address?.other_district,
       },
-      phone: data?.phone?.toString(),
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      country_code: selectedCode,
       country: data?.country?.value,
+      other_country: selectedCountryId?.value ? '' : data?.other_country,
       head_partner: selectedPartner?.value || null,
       partner_type: (type !== 'affiliate' && selectedPartnerType?.value) || null,
       type:
@@ -307,6 +356,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       router,
       tabChange: setCurrentTab('profile'),
     };
+    // console.log("credentials", credentials);
+
+    console.log('formDats', modifiedData);
+
     dispatch(updatePartnerDetails(credentials));
   });
 
@@ -385,6 +438,34 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     typeValue,
   ]);
 
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchTextTaluk,
+      dispatch,
+      limit: 10,
+      district: selectedDistrictId?.value,
+    };
+    dispatch(getAllTaluk(credentials));
+  }, [dispatch, searchTextTaluk, selectedDistrictId?.value]);
+
+  const handleAutocompleteChangeTaluk = (_, newValue) => {
+    setSelectedTaluk({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeTaluk = (event) => {
+    setSearchvalueTaluk(event.target.value);
+  };
+
+  const optionTaluk = [
+    ...(talukList?.taluks || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
   const basicDetails = (
     <>
       {mdUp && (
@@ -409,7 +490,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 <TextField disabled name="type" label="Type" defaultValue="Partner" />
               ) : (
                 <RHFSelect name="type" label="Type">
-                  <MenuItem value="affiliate">Affiliate</MenuItem>
+                  <MenuItem value="affiliate">Company Promoter</MenuItem>
                   <MenuItem value="franchise">Learning Center</MenuItem>
                   {role === 'super_admin' && <MenuItem value="country_head">Partner</MenuItem>}
                   <MenuItem value="sub_head">Sub Partner</MenuItem>
@@ -491,7 +572,14 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               )}
             </Stack>
             <Stack direction="row" spacing={2}>
-              <RHFTextField name="phone" required label="Phone" />
+              {/* <RHFTextField name="phone" required label="Phone" /> */}
+              <RHFPhoneInput
+                name="phone"
+                label="Phone"
+                placeholder="Enter Phone"
+                setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+                required
+              />
               <RHFTextField name="qualification" label="Qualification" />
             </Stack>
           </Stack>
@@ -548,70 +636,122 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
               <TextField
                 name="country"
                 label="Country"
-                value={partnerDetails?.country?.name || ''}
+                value={partnerDetails?.country?.name || partnerDetails?.other_country || ''}
                 sx={{ width: '50%' }}
                 disabled
               />
             </Stack>
-            <Stack direction="row" spacing={2}>
-              <Autocomplete
-                id="state-select-demo"
-                sx={{ width: '100%' }}
-                options={optionState}
-                autoHighlight
-                onChange={handleAutocompleteChangeState}
-                getOptionLabel={(option) => option.label}
-                isOptionEqualToValue={(option, value) => option.value === value.value}
-                value={selectedStateId}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option?.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="State/Emirates/Province"
-                    required
-                    name="state"
-                    onChange={(e) => setSearchValueSate(e.target.value)}
-                    inputProps={{
-                      ...params.inputProps,
-                    }}
+            <Stack spacing={2}>
+              <Stack direction="row" spacing={2}>
+                {selectedCountryId?.value && (
+                  <Autocomplete
+                    id="state-select-demo"
+                    sx={{ width: '34%' }}
+                    options={optionState}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeState}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedStateId}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="State/Emirates/Province"
+                        required={selectedCountryId?.value && !UAE_COUNTRY_ID}
+                        name="state"
+                        onChange={(e) => setSearchValueSate(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
                   />
                 )}
-              />
-              {!UAE_COUNTRY_ID && (
-                <Autocomplete
-                  id="district-select-demo"
-                  sx={{ width: '100%' }}
-                  options={optionDistrict}
-                  autoHighlight
-                  onChange={handleAutocompleteChangeDistrict}
-                  getOptionLabel={(option) => option.label}
-                  // defaultValue={defaultDistrict}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  value={selectedDistrictId}
-                  renderOption={(props, option) => (
-                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                      {option?.label}
-                    </Box>
-                  )}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="District"
-                      required
-                      name="district"
-                      onChange={(e) => setSearchValueDistrict(e.target.value)}
-                      inputProps={{
-                        ...params.inputProps,
-                      }}
-                    />
-                  )}
+                {!UAE_COUNTRY_ID && selectedStateId?.value && (
+                  <Autocomplete
+                    id="district-select-demo"
+                    sx={{ width: '33%' }}
+                    options={optionDistrict}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeDistrict}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedDistrictId}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="District"
+                        required={selectedCountryId?.value && !UAE_COUNTRY_ID}
+                        name="district"
+                        onChange={(e) => setSearchValueDistrict(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+
+                {selectedDistrictId?.value && (
+                  <Autocomplete
+                    id="taluk-select-demo"
+                    sx={{ width: '33%' }}
+                    options={optionTaluk}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeTaluk}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedTaluk}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Taluk"
+                        required={selectedCountryId?.value && !UAE_COUNTRY_ID}
+                        name="taluk"
+                        onChange={(e) => handleTextFieldChangeTaluk(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              </Stack>
+
+              {!selectedCountryId?.label === 'Other' && (
+                <RHFTextField
+                  name="address.other_state"
+                  label="Other State/Emirates/Province"
+                  type="text"
                 />
               )}
+              {!selectedCountryId?.label === 'Other' && (
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              )}
             </Stack>
+            {/* <Stack direction="row" spacing={2}>
+              {selectedStateId?.label === 'Other' && (
+                <RHFTextField name="address.other_state" label="Other State" type="text" />
+              )}
+              {(selectedStateId?.label === 'Other' || selectedDistrictId?.label === 'Other') && (
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              )}
+            </Stack> */}
           </Stack>
         </Card>
       </Grid>

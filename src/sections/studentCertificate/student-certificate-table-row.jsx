@@ -40,12 +40,27 @@ export default function StudentCertificateTableRow({
   handleDownloadPDF,
 }) {
   // const certificateRef = useRef(null);
-  const { certificate_number, createdAt, title, name, phone, email, student_exam, _id, image } =
-    row;
+  const {
+    certificate_number,
+    createdAt,
+    title,
+    name,
+    phone,
+    exam,
+    email,
+    student_exam,
+    _id,
+    image,
+    country_code,
+  } = row;
+
+  console.log('row of student certificate', row);
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
+
+  const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -132,13 +147,13 @@ export default function StudentCertificateTableRow({
 
           <TableCell>{name}</TableCell>
 
-          <TableCell>{phone}</TableCell>
+          <TableCell>{phoneNumber}</TableCell>
 
           <TableCell>{email}</TableCell>
 
-          <TableCell>{student_exam?.exam?.title || '------'}</TableCell>
+          <TableCell sx={{ width: '100%' }}>{exam?.title || '------'}</TableCell>
 
-          <TableCell>{student_exam?.course?.title || '------'}</TableCell>
+          <TableCell>{exam?.course || '------'}</TableCell>
 
           <TableCell>
             <Button variant="outlined" onClick={handleDownloadPDF} disabled={!image?.url}>

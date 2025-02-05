@@ -23,6 +23,10 @@ export default function ProfileHome({ info, posts }) {
     partnerDetails: state.partner.partnerDetails,
   }));
 
+  const phoneNumber = partnerDetails?.country_code
+    ? `+${partnerDetails?.country_code} ${partnerDetails?.phone}`
+    : partnerDetails?.phone;
+
   const renderFollows = (
     <Card sx={{ py: 3, textAlign: 'center', typography: 'h4' }}>
       <Stack
@@ -73,20 +77,22 @@ export default function ProfileHome({ info, posts }) {
           <Box sx={{ typography: 'body2' }}>
             {`Live at `}
             <Link variant="subtitle2" color="inherit">
-              {partnerDetails?.country?.name}
+              {partnerDetails?.country?._id
+                ? partnerDetails?.country?.name
+                : partnerDetails?.other_country}
             </Link>
           </Box>
         </Stack>
 
         <Stack direction="row" alignItems="center" sx={{ typography: 'body2' }}>
           <Iconify icon="fluent:phone-24-filled" width={24} sx={{ mr: 2 }} />
-          {partnerDetails.phone}
+          {phoneNumber}
         </Stack>
 
         <Stack direction="row" alignItems="center" spacing={2}>
           <Iconify icon="ic:round-business-center" width={24} />
           <Tooltip title="Qualification">
-            <Box sx={{ typography: 'body2' }}>{partnerDetails.qualification}</Box>
+            <Box sx={{ typography: 'body2' }}>{partnerDetails?.qualification}</Box>
           </Tooltip>
         </Stack>
 
@@ -110,9 +116,16 @@ export default function ProfileHome({ info, posts }) {
           <Typography variant="body2">{address?.address_line2}</Typography>
           <Typography variant="body2">{address?.pincode}</Typography>
           <Typography variant="body2">
-            {address?.state?.name},{address?.district?.name}
+            {address?.taluk?.name}
+            {address?.taluk?._id ? ',' : ''}
+            {address?.district?._id ? address?.district?.name : address?.other_district},
+            {address?.state?._id ? address?.state?.name : address?.other_state},
           </Typography>
-          <Typography variant="body2">{partnerDetails?.country?.name}</Typography>
+          <Typography variant="body2">
+            {partnerDetails?.country?._id
+              ? partnerDetails?.country?.name
+              : partnerDetails?.other_country}
+          </Typography>
         </Stack>
         {/* <Stack spacing={2} direction="row" sx={{ wordBreak: 'break-all', typography: 'body2' }}>
           <LocationOnIcon />

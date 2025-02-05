@@ -5,14 +5,13 @@ import { activeSnack } from '../store/common';
 
 export const createCountry = createAsyncThunk(
   'country/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/country/admin/new`;
       const response = await post(URL, state);
       if (response) {
         handleClose();
-        handleClear();
-        dispatch(activeSnack({ type: 'success', message: 'country created successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Country created successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -28,9 +27,8 @@ export const getAllCountry = createAsyncThunk(
   async ({ page, search, dispatch, limit }) => {
     try {
       const response = await get(
-        `/country/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+        `country/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}`
       );
-      console.log(response);
       if (response) {
         return response;
       }
@@ -61,7 +59,7 @@ export const getCountryDetails = createAsyncThunk(
 
 export const updateCountryDetails = createAsyncThunk(
   'country/update',
-  async ({ state, countryId, dispatch, handleClose, handleClear }) => {
+  async ({ state, countryId, dispatch, handleClose }) => {
     try {
       const URL = `/country/admin/${countryId}`;
 
@@ -83,11 +81,13 @@ export const updateCountryDetails = createAsyncThunk(
 
 export const deleteCountry = createAsyncThunk(
   'country/delete',
-  async ({ countryId, dispatch, handleCloseDeleteDialog }) => {
+  async ({ countryId, dispatch, handleClose }) => {
     try {
       const response = await del(`/country/admin/${countryId}/`);
       if (response) {
-        handleCloseDeleteDialog();
+        if (handleClose) {
+          handleClose();
+        }
         dispatch(activeSnack({ type: 'success', message: 'country deleted Successfully' }));
         return response?._id;
       }

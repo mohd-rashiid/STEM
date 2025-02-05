@@ -6,6 +6,7 @@ import {
   deleteSubscriptionList,
   getAllSubscriptionList,
   updateSubscriptionListDetails,
+  updateSubscriptionPaymentStatus,
 } from '../api/subscription';
 
 export const subscriptionSlice = createSlice({
@@ -101,6 +102,25 @@ export const subscriptionSlice = createSlice({
       state.error = {};
     },
     [deleteSubscriptionList.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    [updateSubscriptionPaymentStatus.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateSubscriptionPaymentStatus.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.subscriptions;
+      const modifiedSubscriptionList = {
+        ...jsonState,
+        subscriptions: jsonState.subscriptions?.filter(
+          (subscription) => subscription._id !== action.payload
+        ),
+      };
+      state.loading = false;
+      state.subscriptions = modifiedSubscriptionList;
+      state.error = {};
+    },
+    [updateSubscriptionPaymentStatus.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

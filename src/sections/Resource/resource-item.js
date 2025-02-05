@@ -18,8 +18,8 @@ import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-import { UseDownloadPdf } from 'src/hooks/use-download-pdf';
-import { UseDownloadImage } from 'src/hooks/use-download-image';
+// import { UseDownloadPdf } from 'src/hooks/use-download-pdf';
+// import { UseDownloadImage } from 'src/hooks/use-download-image';
 
 // import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -47,15 +47,15 @@ export default function ResourceItem({
 
   const { role } = useGetRoles();
 
-  const handleDownload = (fileUrl, fileType, fileName) => {
-    popover.onClose();
-    if (fileType === 'pdf') {
-      UseDownloadPdf(fileUrl, fileName);
-    }
-    if (fileType === 'image') {
-      UseDownloadImage(fileUrl, fileName);
-    }
-  };
+  // const handleDownload = (fileUrl, fileType, fileName) => {
+  //   popover.onClose();
+  //   if (fileType === 'pdf') {
+  //     UseDownloadPdf(fileUrl, fileName);
+  //   }
+  //   if (fileType === 'image') {
+  //     UseDownloadImage(fileUrl, fileName);
+  //   }
+  // };
 
   const renderAction = (
     <Stack
@@ -99,14 +99,21 @@ export default function ResourceItem({
               <LaunchIcon fontSize="medium" sx={{ color: 'black', mr: 1, mt: 1 }} />{' '}
             </a>
           ) : (
-            <IconButton
-              color="inherit"
-              onClick={() =>
-                handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)
-              }
+            <a
+              href={folder?.file_url?.url}
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: 'none', color: 'black' }}
             >
-              <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
-            </IconButton>
+              <IconButton
+                color="inherit"
+                // onClick={() =>
+                //   handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)
+                // }
+              >
+                <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
+              </IconButton>
+            </a>
           )}
         </Tooltip>
       )}
@@ -127,11 +134,13 @@ export default function ResourceItem({
     // );
     <>
       {folder?.file_type === 'video' && (
-        <Box
-          component="img"
-          src="/assets/icons/files/ic_video.svg"
-          sx={{ width: 36, height: 36 }}
-        />
+        <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
+          <Box
+            component="img"
+            src="/assets/icons/files/ic_video.svg"
+            sx={{ width: 36, height: 36 }}
+          />
+        </a>
       )}
       {folder?.file_type === 'pdf' && (
         <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
@@ -143,14 +152,31 @@ export default function ResourceItem({
         </a>
       )}
       {folder?.file_type === 'image' && (
-        <Box component="img" src="/assets/icons/files/ic_img.svg" sx={{ width: 36, height: 36 }} />
+        <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
+          <Box
+            component="img"
+            src="/assets/icons/files/ic_img.svg"
+            sx={{ width: 36, height: 36 }}
+          />
+        </a>
       )}
       {folder?.file_type === 'audio' && (
-        <Box
-          component="img"
-          src="/assets/icons/files/ic_audio.svg"
-          sx={{ width: 36, height: 36 }}
-        />
+        <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
+          <Box
+            component="img"
+            src="/assets/icons/files/ic_audio.svg"
+            sx={{ width: 36, height: 36 }}
+          />
+        </a>
+      )}
+      {folder?.file_type === 'general' && (
+        <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
+          <Box
+            component="img"
+            src="/assets/icons/files/ic_document.svg"
+            sx={{ width: 36, height: 36 }}
+          />
+        </a>
       )}
       {!folder?.file_type && (
         <Tooltip title={folder?.external_url}>
@@ -285,13 +311,19 @@ export default function ResourceItem({
         sx={{ width: 160 }}
       >
         {!folder?.is_external_url && (
-          <MenuItem
-            onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)}
+          <a
+            href={folder?.file_url?.url}
+            target="_blank"
+            rel="noreferrer"
+            style={{ textDecoration: 'none', color: 'black' }}
           >
-            {/* <Iconify icon="material-symbols-light--download-sharp" /> */}
-            <DownloadIcon />
-            Download
-          </MenuItem>
+            <MenuItem
+            // onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)}
+            >
+              <DownloadIcon />
+              Download
+            </MenuItem>
+          </a>
         )}
 
         <MenuItem

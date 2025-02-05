@@ -30,10 +30,6 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function SaleTableRow({
   row,
   selected,
-  onSelectRow,
-  onViewRow,
-  onEditRow,
-  onDeleteRow,
   loading,
   colSpan,
   handleEditClick,
@@ -41,6 +37,7 @@ export default function SaleTableRow({
   page,
   rowsPerPage,
   minimal,
+  tab,
 }) {
   const {
     createdAt,
@@ -63,33 +60,19 @@ export default function SaleTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
-  // const currency = CurrencySwitch();
-  // console.log(partnerType === 'country_head');
 
-  // const handleDeleteConfirmClick = (_id) => {
-  //   const credentials = {
-  //     dispatch,
-  //     saleId: _id,
-  //   };
-  //   dispatch(deleteSale(credentials));
-  // };
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
       saleId: id,
-      // Add other necessary properties if needed
     };
-
     dispatch(deleteSale(credentials));
-
-    // Optionally, close the delete dialog if needed
-    // handleCloseDeleteDialog();
   };
-  // console.log(currency);
 
   const getSaleItemDetails = () => {
     switch (type) {
       case 'other':
+      case 'partnership':
         return {
           title: other_product?.title,
           subtitle: 'Registration',
@@ -122,9 +105,6 @@ export default function SaleTableRow({
         </TableRow>
       ) : (
         <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
           <TableCell>
             <Typography
               sx={{ textTransform: 'capitalize', marginLeft: '5px', cursor: 'pointer' }}
@@ -146,7 +126,7 @@ export default function SaleTableRow({
               }}
             />
           </TableCell>
-          {partnerType === 'country_head' && (
+          {partnerType === 'country_head' && (tab === 'subpartner' || !tab) && (
             <>
               <TableCell align="left">
                 <Link to={paths.dashboard.partner_view(partner?._id)}>
@@ -201,20 +181,20 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
-          {other_product && (
-            <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
-              <ListItemText
-                primary={getSaleItemDetails()?.title}
-                secondary={getSaleItemDetails()?.subtitle ?? ''}
-                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-                secondaryTypographyProps={{
-                  mt: 0.5,
-                  component: 'span',
-                  typography: 'caption',
-                }}
-              />
-            </TableCell>
-          )}
+          {/* {other_product && ( */}
+          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+            <ListItemText
+              primary={getSaleItemDetails()?.title || ''}
+              secondary={getSaleItemDetails()?.subtitle ?? ''}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
+          {/* // )} */}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
             {type === 'other' ? 'Other Product' : type}
@@ -324,10 +304,6 @@ export default function SaleTableRow({
 }
 
 SaleTableRow.propTypes = {
-  onDeleteRow: PropTypes.func,
-  onEditRow: PropTypes.func,
-  onSelectRow: PropTypes.func,
-  onViewRow: PropTypes.func,
   row: PropTypes.object,
   selected: PropTypes.bool,
   loading: PropTypes.bool,
@@ -337,4 +313,5 @@ SaleTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   minimal: PropTypes.any,
+  tab: PropTypes.any,
 };

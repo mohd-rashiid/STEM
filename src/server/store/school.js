@@ -6,6 +6,7 @@ import {
   getAllSchool,
   deleteSchool,
   registerSchool,
+  getAllSchoolV3,
   registerSchoolV2,
   getSchoolDetails,
   CheckPartnerCode,
@@ -20,6 +21,7 @@ export const schoolSlice = createSlice({
     error: {},
     // sale
     school: {},
+    schoolV3: {},
     checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
@@ -121,6 +123,20 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
+    // getAllSchoolV3
+    [getAllSchoolV3.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllSchoolV3.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolV3 = action.payload;
+      state.error = {};
+    },
+    [getAllSchoolV3.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get single school details
     [getSchoolDetails.pending]: (state) => {
       state.loading = true;
@@ -152,15 +168,11 @@ export const schoolSlice = createSlice({
       state.loading = true;
     },
     [deleteSchool.fulfilled]: (state, action) => {
-      console.log('Action Payload:', action.payload);
-      const jsonState = covertToJSON(state)?.schools;
-      console.log('JSON State :', jsonState);
-
+      const jsonState = covertToJSON(state)?.school;
       const modifiedSchoolList = {
         ...jsonState,
         schools: jsonState.schools?.filter((schools) => schools._id !== action.payload),
       };
-
       state.loading = false;
       state.school = modifiedSchoolList;
       state.error = {};

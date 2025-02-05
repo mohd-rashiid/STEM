@@ -31,7 +31,7 @@ import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
 import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';
@@ -50,8 +50,6 @@ import {
 
 import EarningTableRow from 'src/sections/earning/earning-table-row';
 import EarningsTableToolbar from 'src/sections/earning/earning-table-toolbar';
-
-// ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
 
@@ -232,6 +230,7 @@ export default function EarningListView({ minimal, partnerId }) {
     if (partnerProfile?.type !== 'affiliate') {
       const credentials = {
         module_type: 'earning',
+        listType: 'SUB_PARTNER',
         sort,
         date: sortDate,
         search: '',
@@ -242,7 +241,7 @@ export default function EarningListView({ minimal, partnerId }) {
         type: '',
         dispatch,
       };
-      dispatch(getExcelDetails(credentials));
+      dispatch(getExcelDetailsV2(credentials));
     }
   }, [
     dispatch,
@@ -276,7 +275,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   return (
     <>
-      <MetaHelmet title="Earning" />
+      <MetaHelmet title="Earnings" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (

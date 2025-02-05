@@ -110,6 +110,8 @@ export default function Course() {
     // { id: 'createDate', label: 'Created at' },
     { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
+    { id: 'base_price', label: 'Base Price' },
+    { id: 'price', label: 'Price' },
     { id: 'description', label: 'Description' },
     // { id: 'class', label: 'Class' },
     { id: 'lab_model', label: 'Lab Model' },
@@ -266,6 +268,10 @@ export default function Course() {
     description: item?.description,
   }));
 
+  const setPage = () => {
+    table.setPage(0);
+  };
+
   return (
     <>
       <MetaHelmet title="Course" />
@@ -376,6 +382,7 @@ export default function Course() {
             isSearchAvailable
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedLabModel={setSelectedLabModel}
+            setPage={setPage}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult

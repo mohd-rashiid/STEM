@@ -13,7 +13,7 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
+import { Alert, Button, TextField, IconButton, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 
@@ -52,8 +52,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   const [selectedCode, setSelectedCode] = useState('91');
 
-  const [partnerCodeCheck, setPartnerCodeCheck] = useState('');
-
   // country
   const [selectedCountry, setSelectedCountry] = useState({
     label: '',
@@ -90,7 +88,6 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     // .min(10, 'Phone must be at least 10 characters')
     // .max(10, 'Phone must not exceed 10 characters'),
     partner_code: Yup.string(),
-
     email: Yup.string().email().required('Email is required'),
     address: Yup.object().shape({
       address_line1: Yup.string(),
@@ -111,6 +108,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
       phone: '',
       email,
       password: '',
+      partner_code: '',
       address: {
         state: '',
         district: '',
@@ -132,28 +130,29 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     reset,
     watch,
     handleSubmit,
+    setValue,
     formState: { isSubmitting, errors },
   } = methods;
 
-  console.log(errors);
+  const otherCountry = watch('address.other_country');
+  const partnerCodeValue = watch('partner_code');
 
-  const otherCountry = watch('other_country');
-  const otherState = watch('address.other_state');
-  const otherDistrict = watch('address.other_district');
+  const isValidateCountry = selectedCountry?.value || otherCountry;
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('submit fucmtions', data);
-
     const registerData = {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
       country_code: selectedCode,
       address: {
         ...data?.address,
-        country: selectedCountry?.value || null,
-        state: selectedState?.value || null,
-        district: selectedDistrict?.value || null,
-        grade: selectedGrade?.value || null,
+        country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
+        state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
+        district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+        other_country: selectedCountry?.value ? '' : data?.address?.other_country,
+        other_state: selectedCountry?.value ? '' : data?.address?.other_state,
+        other_district: selectedCountry?.value ? '' : data?.address?.other_district,
+         grade: selectedGrade?.value || null,
       },
     };
 
@@ -182,15 +181,15 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   useEffect(() => {
     if (partnerCode) {
-      setPartnerCodeCheck(partnerCode);
+      setValue('partner_code', partnerCode);
     }
-  }, [partnerCode]);
+  }, [partnerCode, setValue]);
 
   useEffect(() => {
-    if (partnerCodeCheck) {
-      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeCheck } }));
+    if (partnerCodeValue?.length >= 6) {
+      dispatch(CheckPartnerCode({ state: { partner_code: partnerCodeValue } }));
     }
-  }, [dispatch, partnerCodeCheck]);
+  }, [dispatch, partnerCodeValue]);
 
   const optionCountry = [
     { label: 'Other', value: '' },
@@ -242,8 +241,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    { label: 'Other', value: '' },
-    ...((searchValueState && stateList?.states) || []).map((results) => ({
+    ...(stateList?.states || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
@@ -271,66 +269,11 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   };
 
   const optionDistrict = [
-    { label: 'Other', value: '' },
-    ...((searchValueDistrict && districtList?.districts) || []).map((results) => ({
+    ...(districtList?.districts || []).map((results) => ({
       label: results?.name,
       value: results?._id,
     })),
   ];
-  // const Grades = [
-  //   {
-  //     label: 'Grade 1',
-  //     value: 'GRADE_1',
-  //   },
-  //   {
-  //     label: 'Grade 2',
-  //     value: 'GRADE_2',
-  //   },
-  //   {
-  //     label: 'Grade 3',
-  //     value: 'GRADE_3',
-  //   },
-  //   {
-  //     label: 'Grade 4',
-  //     value: 'GRADE_4',
-  //   },
-  //   {
-  //     label: 'Grade 5',
-  //     value: 'GRADE_5',
-  //   },
-  //   {
-  //     label: 'Grade 6',
-  //     value: 'GRADE_6',
-  //   },
-  //   {
-  //     label: 'Grade 7',
-  //     value: 'GRADE_7',
-  //   },
-  //   {
-  //     label: 'Grade 8',
-  //     value: 'GRADE_8',
-  //   },
-  //   {
-  //     label: 'Grade 9',
-  //     value: 'GRADE_9',
-  //   },
-  //   {
-  //     label: 'Grade 10',
-  //     value: 'GRADE_10',
-  //   },
-  //   {
-  //     label: 'Grade 11',
-  //     value: 'GRADE_11',
-  //   },
-  //   {
-  //     label: 'Grade 12',
-  //     value: 'GRADE_12',
-  //   },
-  //   {
-  //     label: 'Graduate',
-  //     value: 'GRADUATE',
-  //   },
-  // ];
 
   useEffect(() => {
     const credentials = {
@@ -358,14 +301,14 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
 
   const renderProfile = (
     <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
-      <Stack spacing={3} sx={{ p: 3 }}>
-        <Stack>
+      <Stack sx={{ p: 3 }}>
+        <Stack mb={3}>
           <Typography variant="subtitle1" fontWeight={900}>
             Add your details
           </Typography>
         </Stack>
         <Stack container>
-          <RHFTextField required name="name" placeholder="School Name" label="School Name" />
+          <RHFTextField required name="name" placeholder="Name" label="Name" />
         </Stack>
         <Stack spacing={2} direction="row" mt="30px" mb="24px">
           <Autocomplete
@@ -428,36 +371,34 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           />
         </Stack>
         {selectedCountry?.value && (
-          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-            {selectedCountry?.value && (
-              <Autocomplete
-                id="state-select-demo"
-                sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
-                options={optionState}
-                autoHighlight
-                value={selectedState}
-                getOptionLabel={(option) => option.label}
-                onChange={handleAutocompleteChangeState}
-                renderOption={(props, option) => (
-                  <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="State/Emirates/Province"
-                    required={!otherState}
-                    name="address.state"
-                    onChange={handleTextFieldChangeState}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password', // disable autocomplete and autofill
-                    }}
-                  />
-                )}
-              />
-            )}
+          <Stack mt={3} sx={{ flexDirection: 'row', gap: '5px' }}>
+            <Autocomplete
+              id="state-select-demo"
+              sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+              options={optionState}
+              autoHighlight
+              value={selectedState}
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeState}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="State/Emirates/Province"
+                  required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                  name="address.state"
+                  onChange={handleTextFieldChangeState}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
 
             {!UAE_COUNTRY_ID && selectedState?.value && (
               <Autocomplete
@@ -477,7 +418,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
                   <TextField
                     {...params}
                     label="District"
-                    required={!UAE_COUNTRY_ID && !otherDistrict}
+                    required={selectedCountry?.value && !UAE_COUNTRY_ID}
                     name="address.district"
                     onChange={handleTextFieldChangeDistrict}
                     inputProps={{
@@ -488,55 +429,36 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
                 )}
               />
             )}
-            {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
-              <RHFTextField
-                label="Other State"
-                required={!selectedState?.value}
-                name="address.other_state"
-                type="text"
-                placeholder="Other State"
-                sx={{ width: '50%' }}
-              />
-            )}
           </Stack>
         )}
         {selectedCountry?.label === 'Other' && (
-          <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-            {selectedCountry?.label === 'Other' && (
-              <RHFTextField
-                label="Other Country"
-                required={!selectedCountry?.value}
-                name="address.other_country"
-                type="text"
-                placeholder="Other Country"
-              />
-            )}
-            {(selectedCountry?.label === 'Other' || selectedState?.label === 'Other') && (
-              <RHFTextField
-                label="Other State"
-                required={!selectedState?.value}
-                name="address.other_state"
-                type="text"
-                placeholder="Other State"
-              />
-            )}
+          <Stack mt={3} sx={{ flexDirection: 'row', gap: '5px' }}>
+            <RHFTextField
+              label="Other Country"
+              required={!selectedCountry?.value}
+              name="address.other_country"
+              type="text"
+              placeholder="Other Country"
+            />
+            <RHFTextField
+              label="Other State/Emirates/Province"
+              name="address.other_state"
+              type="text"
+              placeholder="Other State/Emirates/Province"
+            />
           </Stack>
         )}
-        {!UAE_COUNTRY_ID &&
-          (selectedCountry?.label === 'Other' ||
-            selectedState?.label === 'Other' ||
-            selectedDistrict?.label === 'Other') && (
-            <Stack sx={{ flexDirection: 'row', gap: '5px' }}>
-              <RHFTextField
-                label="Other District"
-                required={!selectedDistrict?.value}
-                name="address.other_district"
-                type="text"
-                placeholder="Other District"
-              />
-            </Stack>
-          )}
-        <Typography variant="caption" display="flex" alignItems="center">
+        {!UAE_COUNTRY_ID && selectedCountry?.label === 'Other' && (
+          <Stack mt={3} sx={{ flexDirection: 'row', gap: '5px' }}>
+            <RHFTextField
+              label="Other District"
+              name="address.other_district"
+              type="text"
+              placeholder="Other District"
+            />
+          </Stack>
+        )}
+        <Typography pt={3} pb={1} variant="caption" display="flex" alignItems="center">
           <Typography color="red" pr={0.5}>
             *
           </Typography>
@@ -554,6 +476,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
             '&:hover': { backgroundColor: '#1A447B', color: 'white' },
           }}
           onClick={() => setActiveTab(2)}
+          disabled={!isValidateCountry}
         >
           Continue
         </Button>
@@ -562,18 +485,32 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
   );
 
   const renderSecurity = (
-    <Card sx={{ mb: 5, minWidth: 450 }}>
+    <Card sx={{ mb: 5, minWidth: isMobile ? 400 : 450 }}>
       <Stack spacing={3} sx={{ p: 3 }}>
         <Stack>
           <Typography variant="subtitle1" fontWeight={900}>
             Finish your registration
           </Typography>
         </Stack>
+        {Object.keys(errors).length > 0 && (
+          <Alert severity="error" sx={{ mb: 3 }}>
+            <Typography variant="caption">
+              Fill following required felids before submitting
+            </Typography>
+            <Stack direction="row">
+              {Object.keys(errors).map((fieldName) => (
+                <Typography variant="caption" style={{ marginRight: 5 }} key={fieldName}>
+                  {fieldName},
+                </Typography>
+              ))}
+            </Stack>
+          </Alert>
+        )}
         <RHFTextField label="Email" name="email" type="text" placeholder="Email" disabled />
         <RHFPhoneInput
           name="phone"
-          label="Phone Number"
-          placeholder="Enter Phone Number"
+          label="Phone"
+          placeholder="Enter Phone"
           required
           setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
         />
@@ -632,7 +569,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
           >
             Complete Registration
           </LoadingButton>
-          <Button sx={{ marginTop: 2 }} onClick={() => setActiveTab(1)}>
+          <Button sx={{ mt: 2 }} onClick={() => setActiveTab(1)}>
             Back
           </Button>
           <Typography

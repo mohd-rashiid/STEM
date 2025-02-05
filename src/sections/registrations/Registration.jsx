@@ -10,33 +10,52 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
+import { fDate } from 'src/utils/format-time';
+
 import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
-export default function RegistrationsTableRow({ row, selected, type }) {
-  const { name, email, phone, is_paid, _id, createdAt, partner } = row;
-  const { title, offer_price, price, is_payment_required } = row.other_product;
+export default function RegistrationsTableRow({ row, selected, type, tab }) {
+  const {
+    name,
+    email,
+    phone,
+    is_paid,
+    _id,
+    createdAt,
+    partner,
+    country_code,
+    paid_at,
+    is_payment_required,
+    amount,
+    offer_amount,
+    title,
+  } = row;
 
   const { role } = useGetRoles();
 
+  const formattedCountryCode = country_code?.startsWith('+')
+    ? country_code?.slice(1)
+    : `${country_code}`;
+  const phoneNumber = country_code ? `+${formattedCountryCode} ${phone}` : phone;
+
   const formattedDate = createdAt ? format(new Date(createdAt), 'dd MMM yyyy') : '';
 
-  const priceDisplay =
-    price === 0 ? (
-      <Typography sx={{ color: 'green', fontWeight: 'bold' }}>Free</Typography>
-    ) : (
-      <Stack direction="row" alignItems="center" spacing={1}>
-        {offer_price > 0 && (
-          <Typography variant="caption" sx={{ color: 'black', textDecoration: 'line-through' }}>
-            ₹{price}
-          </Typography>
-        )}
-        <Typography variant="caption" sx={{ color: 'black', fontWeight: 'bold' }}>
-          ₹{offer_price > 0 ? offer_price : price}
+  const priceDisplay = !is_payment_required ? (
+    <Typography sx={{ color: 'green', fontWeight: 'bold' }}>Free</Typography>
+  ) : (
+    <Stack direction="row" alignItems="center" spacing={1}>
+      {offer_amount > 0 && (
+        <Typography variant="caption" sx={{ textDecoration: 'line-through' }}>
+          ₹{offer_amount + amount}
         </Typography>
-      </Stack>
-    );
+      )}
+      <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
+        ₹{amount}
+      </Typography>
+    </Stack>
+  );
 
   const ispaid = is_paid ? 'Paid' : 'Unpaid';
 
@@ -56,26 +75,34 @@ export default function RegistrationsTableRow({ row, selected, type }) {
 
       <TableCell>
         <Stack direction="column" spacing={0.5}>
-          <Typography sx={{ color: 'black' }}>{email}</Typography>
-          <Typography>{phone}</Typography>
+          <Typography>{email}</Typography>
+          <Typography>{phoneNumber}</Typography>
         </Stack>
       </TableCell>
 
-      <TableCell>{title}</TableCell>
+      <TableCell>{title || row?.other_product?.title}</TableCell>
 
-      {(role === 'super_admin' || type === 'country_head') && (
-        <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
-      )}
+      {(role === 'super_admin' || type === 'country_head' || type === 'sub_head') &&
+        (tab === 'subpartner' || !tab) && (
+          <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
+        )}
 
       {is_payment_required ? (
         <TableCell>
-          <Label variant="soft" color={ispaid === 'Paid' ? 'success' : 'error'}>
-            {ispaid}
-          </Label>
+          <Stack display="flex" flexDirection="column" alignItems="start" gap={0.5}>
+            <Label
+              variant="soft"
+              color={ispaid === 'Paid' ? 'success' : 'error'}
+              sx={{ borderRadius: '2px' }}
+            >
+              {ispaid}
+            </Label>
+            <Typography variant="caption">{fDate(paid_at)}</Typography>
+          </Stack>
         </TableCell>
       ) : (
         <TableCell>
-          <Label variant="soft" color="default">
+          <Label variant="soft" color="default" sx={{ borderRadius: '2px' }}>
             N/A
           </Label>
         </TableCell>
@@ -115,4 +142,5 @@ RegistrationsTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
   type: PropTypes.any,
+  tab: PropTypes.any,
 };

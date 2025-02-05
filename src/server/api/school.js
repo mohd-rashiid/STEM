@@ -38,7 +38,7 @@ export const registerSchoolV2 = createAsyncThunk(
         if (router) {
           router.push(paths.public.school_login);
         }
-        dispatch(activeSnack({ type: 'success', message: 'Partner Registered Successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'School Registered Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: response?.message }));
@@ -97,11 +97,8 @@ export const createSchool = createAsyncThunk(
         dispatch(
           getAllSchool({
             page: 1,
-            search: '',
             dispatch,
-            limit: 10,
-            partner: '',
-            lab_model: '',
+            limit: sessionStorage.getItem(`rowsPerPage_school`),
           })
         );
         dispatch(activeSnack({ type: 'success', message: 'School Item created successfully' }));
@@ -118,15 +115,44 @@ export const createSchool = createAsyncThunk(
 export const getAllSchool = createAsyncThunk(
   'school/list',
   async ({ page, search, limit, partner, lab_model, dispatch, countryId, stateId, districtId }) => {
-    console.log('inside api', countryId, stateId, districtId);
-
     try {
       const response = await get(
-        `/school/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&partner=${
+        `/school/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&partner=${
           partner || ''
         }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`
       );
-      console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllSchoolV3 = createAsyncThunk(
+  'school/list/v3',
+  async ({
+    page,
+    search,
+    limit,
+    partner,
+    lab_model,
+    dispatch,
+    countryId,
+    stateId,
+    districtId,
+    state,
+  }) => {
+    try {
+      const response = await post(
+        `/school/v3/admin/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&partner=${
+          partner || ''
+        }&lab_model=${lab_model || ''}&country=${countryId || ''}&state=${stateId || ''}&district=${districtId || ''}`,
+        state
+      );
       if (response) {
         return response;
       }

@@ -1,13 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getExcelDetails } from '../api/excelDownload';
+import { getExcelDetails, getExcelDetailsV2, getExcelDetailsV3 } from '../api/excelDownload';
 
 export const countrySlice = createSlice({
   name: 'country',
   initialState: {
     loading: false,
     error: {},
-
     ExcelData: {},
   },
   reducers: {
@@ -26,6 +25,32 @@ export const countrySlice = createSlice({
       state.error = {};
     },
     [getExcelDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getExcelDetailsV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [getExcelDetailsV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.ExcelData = action.payload;
+      state.error = {};
+    },
+    [getExcelDetailsV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getExcelDetailsV3.pending]: (state) => {
+      state.loading = true;
+    },
+    [getExcelDetailsV3.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.ExcelData = action.payload;
+      state.error = {};
+    },
+    [getExcelDetailsV3.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

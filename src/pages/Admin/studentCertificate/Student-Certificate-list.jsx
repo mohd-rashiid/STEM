@@ -26,7 +26,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
-import { bulkUploadCertificate, getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
+import {
+  bulkUploadCertificateV5,
+  getAllLmsExamCertificate,
+} from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -120,6 +123,8 @@ export default function StudentCertificateList({ studentId }) {
     studentId,
     selectedCourse?.value,
   ]);
+
+  console.log('studentCertificates', studentCertificates);
 
   useEffect(() => {
     if (studentCertificates) {
@@ -265,7 +270,7 @@ export default function StudentCertificateList({ studentId }) {
         },
         dispatch,
       };
-      dispatch(bulkUploadCertificate(credentials));
+      dispatch(bulkUploadCertificateV5(credentials));
     }
   }, [dispatch, uploadedExcelDataAsJson]);
 

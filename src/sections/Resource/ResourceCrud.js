@@ -30,8 +30,11 @@ import { createResource, updateResourceDetails } from 'src/server/api/resource';
 // import Iconify from 'src/components/iconify';
 // components
 import FormProvider from 'src/components/hook-form/form-provider';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+// import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
+import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
+// import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 import { RHFSelect, RHFTextField, OspSelectAutocomplete } from 'src/components/hook-form';
+// import { ResourceFileUpload } from 'src/components/CustomFields/resourceFileUpload';
 
 ResourceCrud.propTypes = {
   open: PropTypes.bool,
@@ -211,6 +214,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     reset,
     watch,
     control,
+    setValue,
   } = methods;
 
   const handleClear = () => {
@@ -270,6 +274,12 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     },
   ];
 
+  useEffect(() => {
+    if (!isExternalUrl) {
+      setValue('external_url', '');
+    }
+  }, [isExternalUrl, setValue]);
+
   // const handleRemoveFile = () => {
   //   setFilePreview([]);
   // };
@@ -290,6 +300,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           name="category"
           label="Category"
           size="small"
+          required
           InputLabelProps={{ shrink: true }}
         >
           {types?.map((type) => (
@@ -307,6 +318,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionLabModel}
             defaultValue={defaultLabModel || []}
             multiple
+            // required
             label="Lab Models"
             handleTextFieldChange={handleTextFieldChangeLabModel}
             size="small"
@@ -321,6 +333,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             options={optionCourse}
             defaultValue={defaultCourses || []}
             multiple
+            // required={category === 'course'}
             label="Courses"
             handleTextFieldChange={handleTextFieldChangeCourse}
             size="small"
@@ -377,6 +390,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           name="media_type"
           label="File Type"
           size="small"
+          required
           InputLabelProps={{ shrink: true }}
         >
           {fileType?.map((type) => (
@@ -389,19 +403,30 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
       {!isExternalUrl && (
         <Stack my={1}>
-          <FileUploadCustom
+          {/* <FileUploadCustom
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
             title="Upload File"
-            // isMultiple
             imageSize={4}
             isResource
-            // isNoPreview
-            // isLogo={true}
-            // onChangeUpdate={updateProductWhenImageChange}
-            // isUpdate={isUpdateData}
+          /> */}
+          <ResourceFileUpload
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
           />
+          {/* <ResourceFileUpload
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
+          /> */}
         </Stack>
       )}
       {/* <Stack flexDirection="row">

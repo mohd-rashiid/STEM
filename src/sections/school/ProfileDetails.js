@@ -49,9 +49,11 @@ export default function ProfileDetails({ formData }) {
     setLabModelDetails(item);
   };
 
+  const phoneNumber = data?.country_code ? `+${data?.country_code} ${data?.phone}` : data?.phone;
+
   const contactDetails = [
     {
-      name: data?.phone,
+      name: phoneNumber,
       icon: 'eva:phone-fill',
     },
     {
@@ -63,8 +65,8 @@ export default function ProfileDetails({ formData }) {
   const addressDetails = [
     address?.address_line1,
     address?.address_line2,
-    address?.district?.name,
-    address?.state?.name,
+    address?.district?._id ? address?.district?.name : address?.other_district,
+    address?.state?._id ? address?.state?.name : address?.other_state,
     address?.pincode,
   ];
 
@@ -101,7 +103,7 @@ export default function ProfileDetails({ formData }) {
             ? data?.lab_model?.images[0]?.url
             : labModel1
         }
-        alt="green iguana"
+        alt=""
       />
       <CardContent>
         <Typography fontSize={15} fontWeight={600} component="div">

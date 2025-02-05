@@ -34,7 +34,7 @@ import SchoolCourseTableRow from './school-course-table-row';
 import SchoolCourseTableToolbar from './school-course-table-toolbar';
 
 export default function SchoolCourseList({ Id }) {
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
 
   // const [courseOptions, setCourseOptions] = useState([]);
   // const [classOptions, setClassOptions] = useState([]);

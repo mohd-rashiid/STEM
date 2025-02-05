@@ -10,6 +10,7 @@ import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { getAllPartner } from 'src/server/api/partner';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
@@ -18,41 +19,65 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 // ----------------------------------------------------------------------
 
 export default function PartnerSchoolTableToolbar({
-  filters,
   onFilters,
   //
   isSearchAvailable,
   dateFilter,
   setSelectedLabModel,
+  setSelectedPartner,
+  filterData,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
 
-  const { sate, setSate } = dateFilter;
-  const { labModelList } = useSelector((state) => ({
-    loading: state.partner.loading,
+  const { date, setDate } = dateFilter;
+
+  const { setSearch, setDateValueDownload, setLabModel, dateValueDownload, sortTab, setPartner } =
+    filterData;
+
+  const { labModelList, partnersList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
+    partnersList: state.partner.partner,
   }));
   // LabModel
   const [searchValue, setSearchValue] = useState('');
+  const [searchValuePartner, setSearchValuePartner] = useState('');
 
   const handleAutocompleteChange = (e, newValue) => {
     setSelectedLabModel(newValue || '');
+    setLabModel(newValue?.value || '');
   };
   const handleTextFieldChange = (event) => {
     setSearchValue(event.target.value);
   };
+
+  const handleAutocompleteChangePartner = (e, newValue) => {
+    setSelectedPartner(newValue || '');
+    setPartner(newValue?.value || '');
+  };
+  const handleTextFieldChangePartner = (event) => {
+    setSearchValuePartner(event.target.value);
+  };
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
+      setSearch(event.target.value);
     },
-    [onFilters]
+    [onFilters, setSearch]
   );
 
   const optionLabModel = [
     { label: 'All', value: '' },
     ...(labModelList?.labModels || []).map((results) => ({
       label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const optionPartner = [
+    { label: 'All', value: '' },
+    ...(partnersList?.partners || []).map((results) => ({
+      label: results?.name,
       value: results?._id,
     })),
   ];
@@ -68,64 +93,95 @@ export default function PartnerSchoolTableToolbar({
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValue]);
 
+  useEffect(() => {
+    if (sortTab === 'subpartner') {
+      const credentials = {
+        page: 1,
+        search: searchValuePartner,
+        dispatch,
+      };
+      dispatch(getAllPartner(credentials));
+    }
+  }, [dispatch, searchValuePartner, sortTab]);
+
+  const handleDateFrom = (value) => {
+    setDate({
+      ...date,
+      from: value,
+    });
+    setDateValueDownload({
+      ...dateValueDownload,
+      from: value,
+    });
+  };
+
+  const handleDateTo = (value) => {
+    setDate({
+      ...date,
+      to: value,
+    });
+    setDateValueDownload({
+      ...dateValueDownload,
+      to: value,
+    });
+  };
+
   return (
     <>
-      <Stack
-        spacing={2}
-        alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
-        direction={{
-          xs: 'column',
-          md: 'row',
-        }}
-        sx={{
-          p: 2.5,
-          pr: { xs: 2.5, md: 1 },
-        }}
-      >
-        <Stack flexDirection="row" lg={6}>
+      <Stack direction="row" spacing={2} px={2} py={2}>
+        {isSearchAvailable && (
           <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="filled"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="filled"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack>
-
-        <Stack lg={3}>
-          <Autocomplete
-            id="country-select-demo"
-            sx={{ width: 300 }}
-            options={optionLabModel}
-            autoHighlight
+            fullWidth
             size="small"
             className="small-select"
+            // value={filters.name}
+            onChange={handleFilterName}
+            placeholder="Search School"
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
+                </InputAdornment>
+              ),
+            }}
+          />
+        )}
+        <Autocomplete
+          id="country-select-demo"
+          options={optionLabModel}
+          autoHighlight
+          size="small"
+          sx={{ width: '40%' }}
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handleAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Lab Model"
+              onChange={handleTextFieldChange}
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
+        {sortTab === 'subpartner' && (
+          <Autocomplete
+            id="country-select-demo"
+            options={optionPartner}
+            autoHighlight
+            size="small"
+            sx={{ width: '40%' }}
+            className="small-select"
             getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
+            onChange={handleAutocompleteChangePartner}
             renderOption={(props, option) => (
               <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                 {option.label}
@@ -134,8 +190,8 @@ export default function PartnerSchoolTableToolbar({
             renderInput={(params) => (
               <TextField
                 {...params}
-                label="Lab Model"
-                onChange={handleTextFieldChange}
+                label="Partner"
+                onChange={handleTextFieldChangePartner}
                 inputProps={{
                   ...params.inputProps,
                   autoComplete: 'new-password',
@@ -143,38 +199,27 @@ export default function PartnerSchoolTableToolbar({
               />
             )}
           />
-        </Stack>
-
-        {isSearchAvailable && (
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={3}
-          >
-            <TextField
-              fullWidth
-              size="small"
-              className="small-select"
-              value={filters.name}
-              onChange={handleFilterName}
-              placeholder="Search School"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-
-            {/* <IconButton onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton> */}
-          </Stack>
         )}
+        <Stack direction="row" justifyContent="end" spacing={2}>
+          <TextField
+            name="date"
+            label="From Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) => handleDateFrom(e.target.value)}
+          />
+          <TextField
+            name="date"
+            label="To Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) => handleDateTo(e.target.value)}
+          />
+        </Stack>
       </Stack>
 
       <CustomPopover
@@ -220,4 +265,6 @@ PartnerSchoolTableToolbar.propTypes = {
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
   setSelectedLabModel: PropTypes.any,
+  setSelectedPartner: PropTypes.any,
+  filterData: PropTypes.any,
 };

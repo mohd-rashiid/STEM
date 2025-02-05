@@ -35,11 +35,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllContents, getContentDetails } from 'src/server/api/content';
-import {
-  createCompletedContent,
-  getSchoolCourseDetails,
-  createUnCompletedContent,
-} from 'src/server/api/schoolCourse';
+import { createCompletedContent, getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
@@ -145,15 +141,15 @@ export default function SessionView({ minimal }) {
     dispatch(createCompletedContent(credentials));
   };
 
-  const handleUnCompletedContent = (id) => {
-    const finalId = schoolCourseDetails?.completed_contents?.find((item) => item?.content === id);
-    const credentials = {
-      contentId: finalId?._id,
-      schoolCourseId: schoolCourseDetails?._id,
-      dispatch,
-    };
-    dispatch(createUnCompletedContent(credentials));
-  };
+  // const handleUnCompletedContent = (id) => {
+  //   const finalId = schoolCourseDetails?.completed_contents?.find((item) => item?.content === id);
+  //   const credentials = {
+  //     contentId: finalId?._id,
+  //     schoolCourseId: schoolCourseDetails?._id,
+  //     dispatch,
+  //   };
+  //   dispatch(createUnCompletedContent(credentials));
+  // };
 
   const handleCompletedStatus = () => {
     const isCompleted = schoolCourseDetails?.completed_contents?.some(
@@ -237,7 +233,7 @@ export default function SessionView({ minimal }) {
               {handleCompletedStatus() ? (
                 <Button
                   size="medium"
-                  onClick={() => handleUnCompletedContent(contentDetails?._id)}
+                  // onClick={() => handleUnCompletedContent(contentDetails?._id)}
                   sx={{
                     border: 'none',
                     px: '8px',

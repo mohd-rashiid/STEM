@@ -1,5 +1,3 @@
-import { map } from 'lodash';
-import { CSVLink } from 'react-csv';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -7,7 +5,6 @@ import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
-import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -42,9 +39,8 @@ export default function ResourceView() {
   const confirm = useBoolean();
   const [selectedCourse, setSelectedCourse] = useState('');
 
-  const { loading, ExcelData, resources } = useSelector((state) => ({
+  const { loading, resources } = useSelector((state) => ({
     loading: state.resource.loading,
-    ExcelData: state.excel.ExcelData,
     resources: state.resource.resources,
   }));
   const identifier = 'resource';
@@ -153,28 +149,6 @@ export default function ResourceView() {
     };
     dispatch(deleteResource(credentials));
   };
-
-  const headers = [
-    { label: 'sl', key: 'sl' },
-
-    { label: 'Name', key: 'name' },
-    { label: 'Partner Code', key: 'partner_code' },
-    { label: 'Phone', key: 'phone' },
-    { label: 'Email', key: 'email' },
-    { label: 'Lab Model', key: 'lab_model' },
-    { label: 'Partner', key: 'partner' },
-  ];
-
-  const excelDownloadData = map(ExcelData?.schools, (item, key) => ({
-    ...item,
-    sl: key,
-    name: item.name,
-    partner_code: item?.partner_code,
-    phone: item.phone,
-    email: item.email,
-    lab_model: item?.lab_model?.title,
-    partner: item?.partner?.name,
-  }));
   return (
     <>
       <MetaHelmet title="Resource" />
@@ -210,33 +184,6 @@ export default function ResourceView() {
           ]}
           action={
             <Stack flexDirection="row" spacing={2} alignItems="center">
-              {ExcelData && ExcelData?.schools && ExcelData?.schools?.length > 0 && (
-                <Button
-                  sx={{
-                    borderRadius: '8px',
-                    padding: '6px 16px',
-                    fontSize: '14px',
-
-                    backgroundColor: '#fda92d',
-                    ':hover': { backgroundColor: '#B66816' },
-                  }}
-                >
-                  <CSVLink
-                    data={excelDownloadData}
-                    headers={headers}
-                    filename="School-List.csv"
-                    style={{
-                      textDecoration: 'none',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                    {ExcelData?.schools.length})
-                  </CSVLink>
-                </Button>
-              )}
               <Button
                 onClick={() => setOpenResourceDialog(true)}
                 variant="contained"
@@ -259,12 +206,16 @@ export default function ResourceView() {
             selectedLabModel={selectedLabModel}
             setSelectedLabModel={setSelectedLabModel}
             setSelectedCourse={setSelectedCourse}
-            onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
+            onFilters={(e, searchTextValue) => {
+              setSearchText(searchTextValue);
+              setPageResource(1);
+            }}
             dateError={dateError}
             dateFilter={{ sate: sortDate, setSate: setSortDate }}
             category={category}
             setCategory={setCategory}
             setSlectedFiletype={setSlectedFiletype}
+            setPageResource={setPageResource}
           />
         </Card>
         {loading ? (

@@ -1,5 +1,5 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React, { useEffect } from 'react';
 
 import { Box, Grid, Stack, Button, Typography } from '@mui/material';
 
@@ -9,13 +9,36 @@ BasicDetailsSection.propTypes = {
   isPaymentRequired: PropTypes.any,
   selectedCategory: PropTypes.any,
   setSelectedCategory: PropTypes.any,
+  watch: PropTypes.any,
+  setValue: PropTypes.any,
 };
 
 export default function BasicDetailsSection({
   isPaymentRequired,
   selectedCategory,
   setSelectedCategory,
+  watch,
+  setValue,
 }) {
+  const price = watch('price');
+  const offerPrice = watch('offer_price');
+  const percentage = watch('partner_commission_percentage');
+  const percentageAmountValue = watch('partner_commission_amount');
+
+  useEffect(() => {
+    const percentageAmount = offerPrice
+      ? (percentage / 100) * offerPrice
+      : (percentage / 100) * price;
+    setValue('partner_commission_amount', percentageAmount || 0);
+  }, [offerPrice, percentage, price, setValue]);
+
+  useEffect(() => {
+    const commisionPercentage = offerPrice
+      ? (percentageAmountValue / offerPrice) * 100
+      : (percentageAmountValue / price) * 100;
+    setValue('partner_commission_percentage', commisionPercentage || 0);
+  }, [offerPrice, percentageAmountValue, price, setValue]);
+
   return (
     <Box>
       <Stack mb={3}>
@@ -76,21 +99,34 @@ export default function BasicDetailsSection({
       </Stack>
 
       {isPaymentRequired && (
-        <Stack>
-          <Grid item container spacing={2}>
-            <Grid item md={3}>
-              <RHFTextField name="price" type="number" label="Price" />
+        <Stack spacing={2}>
+          <Grid container spacing={2}>
+            {/* First row */}
+            <Grid item md={4}>
+              <RHFTextField name="base_price" type="number" label="Country Partner Base Price" />
             </Grid>
-            <Grid item md={3}>
-              <RHFTextField name="offer_price" type="number" label="Offer Price" />
+            <Grid item md={4}>
+              <RHFTextField name="price" type="number" label="MRP for User" />
             </Grid>
-            <Grid item md={3}>
+            <Grid item md={4}>
+              <RHFTextField name="offer_price" type="number" label="Offer Price for User" />
+            </Grid>
+
+            {/* Second row */}
+            {/* <Grid item md={4}>
+              <RHFTextField
+                name="partner_commission_percentage"
+                type="number"
+                label="Partner Commission Percentage"
+              />
+            </Grid>
+            <Grid item md={4}>
               <RHFTextField
                 name="partner_commission_amount"
                 type="number"
-                label="Partner Commission"
+                label="Partner Commission Amount"
               />
-            </Grid>
+            </Grid> */}
           </Grid>
         </Stack>
       )}

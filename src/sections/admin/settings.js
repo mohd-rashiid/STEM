@@ -131,22 +131,18 @@ export default function SettingsForm() {
   });
 
   const [myCombination, setMyCombination] = useState('');
+  const [showField, setShowField] = useState(false);
 
   const onKeyPress = (event) => {
-    setMyCombination(myCombination + event.key);
+    setMyCombination((prev) => prev + event.key);
   };
 
   useKeyPress(['Control', 'Shift', 'o', 's', 'p', 'e', 'r', 'b'], onKeyPress);
 
   useEffect(() => {
     if (myCombination === 'ControlShiftosperb') {
-      setMyCombination('');
-    }
-  }, [myCombination]);
-
-  useEffect(() => {
-    if (myCombination === 'ControlShift') {
-      setMyCombination('');
+      setShowField(true);
+      setMyCombination(''); // Clear the combination to allow re-triggering
     }
   }, [myCombination]);
 
@@ -264,7 +260,7 @@ export default function SettingsForm() {
                 label="Telegram"
               />
             </Stack>
-            {myCombination === 'osperb' && (
+            {showField && (
               <Stack spacing={1.5}>
                 <RHFTextField
                   InputLabelProps={{ shrink: true }}

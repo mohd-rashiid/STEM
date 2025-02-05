@@ -83,6 +83,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string(),
     description: Yup.string(),
+    base_price: Yup.number(),
+    price: Yup.number(),
+    offer_price: Yup.number(),
   });
 
   const defaultValues = useMemo(() => {
@@ -91,6 +94,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
         class: isUpdate?.class?._id,
+        base_price: isUpdate?.base_price,
+        price: isUpdate?.price,
+        offer_price: isUpdate?.offer_price,
         //  {
         //   value: isUpdate?.class?._id,
         //   title: isUpdate?.class?.title,
@@ -328,6 +334,33 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
               }}
             />
           )}
+        />
+      </Stack>
+      <Stack direction={{ xs: 'row' }} spacing={2} sx={{ width: 1, mt: 2, mb: 2 }}>
+        <RHFTextField
+          size="small"
+          name="base_price"
+          type="Number"
+          label="Country Partner Base Price"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
+        />
+
+        <RHFTextField
+          size="small"
+          name="price"
+          label="MRP for User"
+          type="Number"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
+        />
+        <RHFTextField
+          size="small"
+          name="offer_price"
+          label="Offer Price for User"
+          type="Number"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
         />
       </Stack>
       <Stack spacing={1.5}>

@@ -1,5 +1,4 @@
 import * as Yup from 'yup';
-import { parseInt } from 'lodash';
 import PropTypes from 'prop-types';
 import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
@@ -15,27 +14,30 @@ import {
   Stack,
   Dialog,
   Button,
+  MenuItem,
   // Checkbox,
   TextField,
   Typography,
   DialogTitle,
   Autocomplete,
   DialogContent,
+  DialogActions,
 } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { activeSnack } from 'src/server/store/common';
 // components
-import { getAllCountries } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
+import { getExcelDetails } from 'src/server/api/excelDownload';
 import {
-  createPartnerCommission,
   getAllPartnerCommission,
+  createPartnerCommissionV4,
   updatePartnerCommissionDetails,
+  getPartnerCommissionByPartnerType,
 } from 'src/server/api/partnerCommission';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 
 CreatePartnerCommissionDialog.propTypes = {
   open: PropTypes.bool,
@@ -52,22 +54,20 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   // console.log('handleClose', handleClose);
   // const { enqueueSnackbar } = useSnackbar();
-  const { loading, countryList, partnerTypesList, partnerCommissionList } = useSelector(
-    (state) => ({
+  const { loading, partnerTypesList, partnerCommissionList, partnerCommissionByPartnerType } =
+    useSelector((state) => ({
       loading: state.partnerCommission.loading,
-      countryList: state.country.country,
+      // countryList: state.country.country,
       error: state.country.error,
       stateList: state.address.state,
       partnerTypesList: state.partnerType.partnerType,
       partnerCommissionList: state.partnerCommission.partnerCommission,
-    })
-  );
-  console.log(partnerCommissionList);
-
-  const partnerCommisions = partnerCommissionList?.response?.partnerCommissions;
+      partnerCommissionByPartnerType: state.partnerCommission.partnerCommissionByPartnerType,
+    }));
+  const partnerCommisions = partnerCommissionList?.partnerCommissions;
   // country
-  const [selectedCountry, setSelectedCountry] = useState('');
-  const [searchValue, setSearchValue] = useState('');
+  // const [selectedCountry, setSelectedCountry] = useState('');
+  // const [searchValue, setSearchValue] = useState('');
   // partner type
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [searchValuePartnerType, setSearchValuePartnerType] = useState('');
@@ -80,75 +80,102 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     [isUpdate]
   );
 
-  const defaultCountry = useMemo(
-    () => ({
-      label: isUpdate?.country?.name || '',
-      value: isUpdate?.country?._id || '',
-    }),
-    [isUpdate]
-  );
+  // const defaultCountry = useMemo(() => {
+  //   if (countryList?.countries?.length > 0) {
+  //     return {
+  //       label: countryList.countries[2]?.name || '',
+  //       value: countryList.countries[2]?._id || '',
+  //     };
+  //   }
+  //   return { label: '', value: '' };
+  // }, [countryList?.countries]);
 
   const PartnerIncomeSchema = Yup.object().shape({
-    country: Yup.object(),
+    // country: Yup.object(),
+    country: Yup.string(),
     partner_type: Yup.object(),
     direct_commission: Yup.string(),
     hierarchy_commission: Yup.string(),
-    type: Yup.string(),
+    sale_item_type: Yup.string(),
     priority: Yup.number(),
+    type: Yup.string(),
   });
 
-  const schoolDirectCommision = partnerCommisions?.find((item) => item?.type === 'school');
-  const courseDirectCommision = partnerCommisions?.find((item) => item?.type === 'course');
-  const productDirectCommision = partnerCommisions?.find((item) => item?.type === 'product');
+  const defaultCountry = { name: 'India', value: '65793b3996de9e6cb2a1d969' };
+
+  // const defaultCommission = ExcelData?.partnerCommissions?.filter(
+  //   (item) => item?.partner_type?._id === selectedPartnerType
+  // );
+
+  // console.log('defaultCommission', defaultCommission);
+
+  const schoolDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'school'
+  );
+  const courseDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'course'
+  );
+  const partnershipDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'partnership'
+  );
+  const otherProductDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'other'
+  );
+  const productDirectCommision = partnerCommisions?.find(
+    (item) => item?.sale_item_type === 'product'
+  );
 
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
-        direct_commission_school: schoolDirectCommision?.direct_commission || 0,
-        hierarchy_commission_school: schoolDirectCommision?.hierarchy_commission || 0,
-        direct_commission_course: courseDirectCommision?.direct_commission || 0,
-        hierarchy_commission_course: courseDirectCommision?.hierarchy_commission || 0,
-        direct_commission_product: productDirectCommision?.direct_commission || 0,
-        hierarchy_commission_product: productDirectCommision?.hierarchy_commission || 0,
+        direct_commission_school: 0,
+        hierarchy_commission_school: 0,
+        direct_commission_course: 0,
+        hierarchy_commission_course: 0,
+        direct_commission_partnership: 0,
+        hierarchy_commission_partnership: 0,
+        direct_commission_other_product: 0,
+        hierarchy_commission_other_product: 0,
+        direct_commission_product: 0,
+        hierarchy_commission_product: 0,
         partner_type: defaultPartnertype || {},
-        country: defaultCountry || {},
+        type: isUpdate?.type || '',
+        country: defaultCountry?.name || '',
         priority: isUpdate?.priority || 0,
       };
     }
     return {
       partner_type: {},
-      country: {},
+      country: defaultCountry?.name,
       direct_commission_school: 0,
       hierarchy_commission_school: 0,
       direct_commission_course: 0,
       hierarchy_commission_course: 0,
+      direct_commission_partnership: 0,
+      hierarchy_commission_partnership: 0,
+      direct_commission_other_product: 0,
+      hierarchy_commission_other_product: 0,
       direct_commission_product: 0,
       hierarchy_commission_product: 0,
       type: '',
+      sale_item_type: '',
       priority: 0,
     };
-  }, [
-    defaultCountry,
-    defaultPartnertype,
-    courseDirectCommision?.direct_commission,
-    courseDirectCommision?.hierarchy_commission,
-    productDirectCommision?.direct_commission,
-    productDirectCommision?.hierarchy_commission,
-    schoolDirectCommision?.direct_commission,
-    schoolDirectCommision?.hierarchy_commission,
-    isUpdate?._id,
-    isUpdate?.priority,
-  ]);
+  }, [isUpdate?._id, isUpdate?.type, isUpdate?.priority, defaultCountry?.name, defaultPartnertype]);
 
   useEffect(() => {
-    if (isUpdate) {
-      setSelectedCountry(isUpdate?.country?._id);
-      setSelectedPartnerType(isUpdate?.district?._id);
-    } else {
-      setSelectedCountry('');
-      setSelectedPartnerType('');
+    if (isUpdate?._id) {
+      setSelectedPartnerType(isUpdate?.partner_type?._id || '');
     }
   }, [isUpdate]);
+
+  useEffect(() => {
+    const credentials = {
+      module_type: 'partner_commission',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -172,7 +199,87 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     reset,
     handleSubmit,
     formState: { isSubmitting },
+    setValue,
+    watch,
   } = methods;
+
+  const selectedType = watch('type');
+
+  useEffect(() => {
+    const credentials = {
+      state: {
+        type: selectedType,
+        ...(selectedPartnerType && { partner_type: selectedPartnerType }),
+      },
+      dispatch,
+    };
+    if (selectedType === 'country_head' || selectedType === 'affiliate') {
+      dispatch(getPartnerCommissionByPartnerType(credentials));
+    } else if (
+      (selectedType === 'sub_head' || selectedType === 'franchise') &&
+      selectedPartnerType
+    ) {
+      dispatch(getPartnerCommissionByPartnerType(credentials));
+    }
+  }, [dispatch, selectedType, selectedPartnerType]);
+
+  useEffect(() => {
+    if (selectedType) {
+      if (partnerCommissionByPartnerType?.length > 0) {
+        setValue(
+          'direct_commission_school',
+          partnerCommissionByPartnerType[0]?.direct_commission || 0
+        );
+        setValue(
+          'hierarchy_commission_school',
+          partnerCommissionByPartnerType[0]?.hierarchy_commission || 0
+        );
+        setValue(
+          'direct_commission_course',
+          partnerCommissionByPartnerType[1]?.direct_commission || 0
+        );
+        setValue(
+          'hierarchy_commission_course',
+          partnerCommissionByPartnerType[1]?.hierarchy_commission || 0
+        );
+        setValue(
+          'direct_commission_partnership',
+          partnerCommissionByPartnerType[2]?.direct_commission || 0
+        );
+        setValue(
+          'hierarchy_commission_partnership',
+          partnerCommissionByPartnerType[2]?.hierarchy_commission || 0
+        );
+        setValue(
+          'direct_commission_other_product',
+          partnerCommissionByPartnerType[3]?.direct_commission || 0
+        );
+        setValue(
+          'hierarchy_commission_other_product',
+          partnerCommissionByPartnerType[3]?.hierarchy_commission || 0
+        );
+        setValue(
+          'direct_commission_product',
+          partnerCommissionByPartnerType[4]?.direct_commission || 0
+        );
+        setValue(
+          'hierarchy_commission_product',
+          partnerCommissionByPartnerType[4]?.hierarchy_commission || 0
+        );
+      }
+    } else {
+      setValue('direct_commission_school', 0);
+      setValue('hierarchy_commission_school', 0);
+      setValue('direct_commission_course', 0);
+      setValue('hierarchy_commission_course', 0);
+      setValue('direct_commission_partnership', 0);
+      setValue('hierarchy_commission_partnership', 0);
+      setValue('direct_commission_other_product', 0);
+      setValue('hierarchy_commission_other_product', 0);
+      setValue('direct_commission_product', 0);
+      setValue('hierarchy_commission_product', 0);
+    }
+  }, [partnerCommissionByPartnerType, selectedPartnerType, setValue, selectedType]);
 
   useEffect(() => {
     if (isUpdate?._id) {
@@ -188,34 +295,61 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     const dataArray = [];
     if (data?.direct_commission_school || data?.hierarchy_commission_school) {
       dataArray.push({
-        _id: schoolDirectCommision?._id,
-        country: selectedCountry || isUpdate?.country?._id,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
-        direct_commission: parseInt(data?.direct_commission_school),
-        hierarchy_commission: parseInt(data?.hierarchy_commission_school),
-        type: 'school',
+        _id: schoolDirectCommision?._id || '',
+        country: defaultCountry?.value,
+        partner_type: selectedPartnerType || null,
+        direct_commission: parseFloat(data?.direct_commission_school)?.toFixed(3),
+        hierarchy_commission: parseFloat(data?.hierarchy_commission_school)?.toFixed(3),
+        sale_item_type: 'school',
+        type: data?.type,
         priority: data?.priority || 0,
       });
     }
     if (data?.direct_commission_course || data?.hierarchy_commission_course) {
       dataArray.push({
-        _id: courseDirectCommision?._id,
-        country: selectedCountry || isUpdate?.country?._id,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
-        direct_commission: parseInt(data?.direct_commission_course),
-        hierarchy_commission: parseInt(data?.hierarchy_commission_course),
-        type: 'course',
+        _id: courseDirectCommision?._id || '',
+        country: defaultCountry?.value,
+        partner_type: selectedPartnerType || null,
+        direct_commission: parseFloat(data?.direct_commission_course)?.toFixed(3),
+        hierarchy_commission: parseFloat(data?.hierarchy_commission_course)?.toFixed(3),
+        sale_item_type: 'course',
+        type: data?.type,
+        priority: data?.priority || 0,
+      });
+    }
+    if (data?.direct_commission_partnership || data?.hierarchy_commission_partnership) {
+      dataArray.push({
+        _id: partnershipDirectCommision?._id || '',
+        country: defaultCountry?.value,
+        partner_type: selectedPartnerType || null,
+        direct_commission: parseFloat(data?.direct_commission_partnership)?.toFixed(3),
+        hierarchy_commission: parseFloat(data?.hierarchy_commission_partnership)?.toFixed(3),
+        sale_item_type: 'partnership',
+        type: data?.type,
+        priority: data?.priority || 0,
+      });
+    }
+    if (data?.direct_commission_other_product || data?.hierarchy_commission_other_product) {
+      dataArray.push({
+        _id: otherProductDirectCommision?._id || '',
+        country: defaultCountry?.value,
+        partner_type: selectedPartnerType || null,
+        direct_commission: parseFloat(data?.direct_commission_other_product)?.toFixed(3),
+        hierarchy_commission: parseFloat(data?.hierarchy_commission_other_product)?.toFixed(3),
+        sale_item_type: 'other',
+        type: data?.type,
         priority: data?.priority || 0,
       });
     }
     if (data?.direct_commission_product || data?.hierarchy_commission_product) {
       dataArray.push({
-        _id: productDirectCommision?._id,
-        country: selectedCountry || isUpdate?.country?._id,
-        partner_type: selectedPartnerType || isUpdate?.partner_type?._id,
-        direct_commission: parseInt(data?.direct_commission_product),
-        hierarchy_commission: parseInt(data?.hierarchy_commission_product),
-        type: 'product',
+        _id: productDirectCommision?._id || '',
+        country: defaultCountry?.value,
+        partner_type: selectedPartnerType || null,
+        direct_commission: parseFloat(data?.direct_commission_product)?.toFixed(3),
+        hierarchy_commission: parseFloat(data?.hierarchy_commission_product)?.toFixed(3),
+        sale_item_type: 'product',
+        type: data?.type,
         priority: data?.priority || 0,
       });
     }
@@ -239,10 +373,9 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     };
 
     if (isUpdate?._id) {
-      // console.log('UpdateCredentials', UpdateCredentials);
       dispatch(updatePartnerCommissionDetails(UpdateCredentials));
     } else if (dataArray?.length > 0) {
-      dispatch(createPartnerCommission(CreateCredentials));
+      dispatch(createPartnerCommissionV4(CreateCredentials));
     }
     if (dataArray?.length <= 0) {
       dispatch(
@@ -254,29 +387,29 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     }
   });
 
-  const optionCountry = [
-    ...(countryList?.countries || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
-  ];
+  // const optionCountry = [
+  //   ...(countryList?.countries || []).map((results) => ({
+  //     label: results?.name,
+  //     value: results?._id,
+  //   })),
+  // ];
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValue,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllCountries(credentials));
-  }, [dispatch, searchValue]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchValue,
+  //     dispatch,
+  //     limit: 10,
+  //   };
+  //   dispatch(getAllCountries(credentials));
+  // }, [dispatch, searchValue]);
 
-  const handleAutocompleteChange = (_, newValue) => {
-    setSelectedCountry(newValue?.value || '');
-  };
-  const handleTextFieldChange = (event) => {
-    setSearchValue(event.target.value);
-  };
+  // const handleAutocompleteChange = (_, newValue) => {
+  //   setSelectedCountry(newValue?.value || '');
+  // };
+  // const handleTextFieldChange = (event) => {
+  //   setSearchValue(event.target.value);
+  // };
 
   // state
   useEffect(() => {
@@ -284,11 +417,11 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
       page: 1,
       search: searchValuePartnerType,
       limit: 10,
-      country: selectedCountry,
+      country: defaultCountry?.value,
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, searchValuePartnerType, selectedCountry]);
+  }, [dispatch, searchValuePartnerType, defaultCountry?.value]);
 
   const handleAutocompleteChangePartnerType = (_, newValue) => {
     setSelectedPartnerType(newValue?.value || '');
@@ -303,51 +436,72 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
     })),
   ];
 
+  const types = [
+    {
+      title: 'Partner',
+      value: 'country_head',
+    },
+    {
+      title: 'Sub Partner',
+      value: 'sub_head',
+    },
+    {
+      title: 'Company Promoter',
+      value: 'affiliate',
+    },
+    {
+      title: 'Learning Center',
+      value: 'franchise',
+    },
+  ];
+
+  const handleType = (value) => {
+    setValue('type', value);
+    setSelectedPartnerType('');
+  };
+
   const renderCommissionForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      {role === 'super_admin' && (
-        <Stack>
-          {isUpdate?._id ? (
-            <TextField name="country" label="Country" value={isUpdate?.country?.name} />
-          ) : (
-            <Autocomplete
-              id="country-select-demo"
-              sx={{ width: '100%' }}
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              defaultValue={defaultCountry}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              onChange={handleAutocompleteChange}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  required
-                  onChange={handleTextFieldChange}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          )}
-        </Stack>
-      )}
-      <Stack>
-        {isUpdate?._id ? (
-          <TextField
-            name="partner_type"
-            label="Partner Type"
-            value={isUpdate?.partner_type?.title}
-          />
-        ) : (
+      <Stack direction="row" spacing={2}>
+        {role === 'super_admin' && (
+          // <Autocomplete
+          //   id="country-select-demo"
+          //   sx={{ width: '100%' }}
+          //   options={optionCountry}
+          //   autoHighlight
+          //   getOptionLabel={(option) => option.label}
+          //   defaultValue={defaultCountry}
+          //   isOptionEqualToValue={(option, value) => option.value === value.value}
+          //   onChange={handleAutocompleteChange}
+          //   renderOption={(props, option) => (
+          //     <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+          //       {option.label}
+          //     </Box>
+          //   )}
+          //   disabled
+          //   renderInput={(params) => (
+          //     <TextField
+          //       {...params}
+          //       label="Country"
+          //       required
+          //       onChange={handleTextFieldChange}
+          //       inputProps={{
+          //         ...params.inputProps,
+          //         autoComplete: 'new-password',
+          //       }}
+          //     />
+          //   )}
+          // />
+          <RHFTextField name="country" label="Country" disabled />
+        )}
+        <RHFSelect name="type" label="Type" required onChange={(e) => handleType(e.target.value)}>
+          {types?.map((item, key) => (
+            <MenuItem key={key} value={item?.value}>
+              {item?.title}
+            </MenuItem>
+          ))}
+        </RHFSelect>
+        {(selectedType === 'sub_head' || selectedType === 'franchise') && (
           <Autocomplete
             id="country-select-demo"
             sx={{ width: '100%' }}
@@ -362,11 +516,12 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
                 {option.label}
               </Box>
             )}
+            // disabled={isUpdate?._id}
             renderInput={(params) => (
               <TextField
                 {...params}
                 label="Partner Type"
-                required
+                required={selectedType === 'sub_head' || selectedType === 'franchise'}
                 onChange={handleTextFieldChangePartnerType}
                 inputProps={{
                   ...params.inputProps,
@@ -376,85 +531,98 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
             )}
           />
         )}
-      </Stack>
-
-      <Stack direction="row" spacing={1.5}>
         <RHFTextField name="priority" label="Priority" type="number" placeholder="Priority" />
       </Stack>
 
-      <Typography display="flex" alignItems="center">
-        School
-      </Typography>
-      <Stack direction="row" spacing={1.5}>
-        <RHFTextField
-          name="direct_commission_school"
-          label="Direct Income"
-          type="number"
-          placeholder="Direct Income"
-        />
-        <RHFTextField
-          name="hierarchy_commission_school"
-          type="number"
-          placeholder="Hierarchy Income"
-          label="Hierarchy Income"
-        />
+      <Stack direction="row" spacing={2}>
+        <Box width="50%">
+          <Typography pb={1}>School</Typography>
+          <Stack direction="row" spacing={1.5}>
+            <RHFTextField
+              name="direct_commission_school"
+              label="Direct Income"
+              type="number"
+              placeholder="Direct Income (%)"
+            />
+            <RHFTextField
+              name="hierarchy_commission_school"
+              type="number"
+              placeholder="Hierarchy Income (%)"
+              label="Hierarchy Income"
+            />
+          </Stack>
+        </Box>
+        <Box width="50%">
+          <Typography pb={1}>Course</Typography>
+          <Stack direction="row" spacing={1.5}>
+            <RHFTextField
+              name="direct_commission_course"
+              label="Direct Income"
+              type="number"
+              placeholder="Direct Income (%)"
+            />
+            <RHFTextField
+              name="hierarchy_commission_course"
+              type="number"
+              placeholder="Hierarchy Income (%)"
+              label="Hierarchy Income"
+            />
+          </Stack>
+        </Box>
       </Stack>
-      <Typography display="flex" alignItems="center">
-        Course
-      </Typography>
-      <Stack direction="row" spacing={1.5}>
-        <RHFTextField
-          name="direct_commission_course"
-          label="Direct Income"
-          type="number"
-          placeholder="Direct Income"
-        />
-        <RHFTextField
-          name="hierarchy_commission_course"
-          type="number"
-          placeholder="Hierarchy Income"
-          label="Hierarchy Income"
-        />
+      <Stack direction="row" spacing={2}>
+        <Box width="50%">
+          <Typography pb={1}>Partnership</Typography>
+          <Stack direction="row" spacing={1.5}>
+            <RHFTextField
+              name="direct_commission_partnership"
+              label="Direct Income"
+              type="number"
+              placeholder="Direct Income (%)"
+            />
+            <RHFTextField
+              name="hierarchy_commission_partnership"
+              type="number"
+              placeholder="Hierarchy Income (%)"
+              label="Hierarchy Income"
+            />
+          </Stack>
+        </Box>
+        <Box width="50%">
+          <Typography pb={1}>Other Product</Typography>
+          <Stack direction="row" spacing={1.5}>
+            <RHFTextField
+              name="direct_commission_other_product"
+              label="Direct Income"
+              type="number"
+              placeholder="Direct Income (%)"
+            />
+            <RHFTextField
+              name="hierarchy_commission_other_product"
+              type="number"
+              placeholder="Hierarchy Income (%)"
+              label="Hierarchy Income"
+            />
+          </Stack>
+        </Box>
       </Stack>
-      <Typography display="flex" alignItems="center">
-        Product
-      </Typography>
-      <Stack direction="row" spacing={1.5}>
-        <RHFTextField
-          name="direct_commission_product"
-          label="Direct Income"
-          type="number"
-          placeholder="Direct Income"
-        />
-        <RHFTextField
-          name="hierarchy_commission_product"
-          type="number"
-          placeholder="Hierarchy Income"
-          label="Hierarchy Income"
-        />
-      </Stack>
-      <Stack
-        sx={{ marginBottom: '1rem' }}
-        direction="row"
-        alignItems="center"
-        justifyContent="flex-end"
-        spacing={1}
-        // width="100%"
-      >
-        <Button variant="outlined" size="medium" onClick={handleClose}>
-          Close
-        </Button>
-        <LoadingButton
-          type="submit"
-          variant="contained"
-          size="medium"
-          loading={isSubmitting || loading}
-          sx={{ color: 'white' }}
-          color="warning"
-        >
-          Submit Form
-        </LoadingButton>
-      </Stack>
+      <Box width="50%">
+        <Typography pb={1}>Product</Typography>
+        <Stack direction="row" spacing={1.5}>
+          <RHFTextField
+            name="direct_commission_product"
+            label="Direct Income"
+            type="number"
+            placeholder="Direct Income (%)"
+          />
+          <RHFTextField
+            name="hierarchy_commission_product"
+            type="number"
+            placeholder="Hierarchy Income (%)"
+            label="Hierarchy Income"
+          />
+        </Stack>
+      </Box>
     </Stack>
   );
   return (
@@ -464,15 +632,29 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         open={open}
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
+        className="width-full-modal-school"
       >
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Partner Income' : 'Create Partner Income'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
-          <FormProvider methods={methods} onSubmit={onSubmit}>
-            {renderCommissionForm}
-          </FormProvider>
-        </DialogContent>
+        <FormProvider methods={methods} onSubmit={onSubmit}>
+          <DialogContent sx={{ minWidth: '450px' }}>{renderCommissionForm}</DialogContent>
+          <DialogActions>
+            <Button variant="outlined" size="medium" onClick={handleClose}>
+              Close
+            </Button>
+            <LoadingButton
+              type="submit"
+              variant="contained"
+              size="medium"
+              loading={isSubmitting || loading}
+              sx={{ color: 'white' }}
+              color="warning"
+            >
+              Submit Form
+            </LoadingButton>
+          </DialogActions>
+        </FormProvider>
       </Dialog>
     </div>
   );

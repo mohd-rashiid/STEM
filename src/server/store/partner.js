@@ -10,10 +10,12 @@ import {
   registerPartnerV2,
   emailVerifyPartner,
   getAllPartnerSchool,
+  getAllDirectPartner,
   updatePartnerDetails,
   updatePartnerProfile,
   getAllSubPartnerSchool,
   getPartnerSchoolDetails,
+  getAllPartnerCommisionV5,
 } from '../api/partner';
 
 export const partnerSlice = createSlice({
@@ -23,6 +25,7 @@ export const partnerSlice = createSlice({
     error: {},
     // partner
     partner: {},
+    directPartner: {},
     staffDropList: [],
     partnerDetails: {},
     profile: {},
@@ -30,6 +33,7 @@ export const partnerSlice = createSlice({
     subPartnerSchool: {},
     partnerSchoolDetails: {},
     userData: {},
+    partnerCommissions: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -47,6 +51,20 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getPartnerProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partner commissions
+    [getAllPartnerCommisionV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerCommisionV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommissions = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerCommisionV5.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -124,6 +142,19 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getAllPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getAllDirectPartner.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllDirectPartner.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.directPartner = action.payload;
+      state.error = {};
+    },
+    [getAllDirectPartner.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

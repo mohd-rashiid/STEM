@@ -6,13 +6,14 @@ import { useNavigate } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid from '@mui/material/Unstable_Grid2';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { DateRangeIcon } from '@mui/x-date-pickers';
-import { Box, TextField, Autocomplete, InputAdornment } from '@mui/material';
+import { Box, TextField, Typography, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -22,7 +23,8 @@ import { getAllLabModel } from 'src/server/api/labModel';
 import { updateSchoolDetails } from 'src/server/api/school';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
 
-import FormProvider from 'src/components/hook-form';
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 // ----------------------------------------------------------------------
 
@@ -59,6 +61,13 @@ export default function UpdateSchoolProfile({ schoolData }) {
   const [selectedDistrict, setSelectedDistrict] = useState();
   const [searchDistrictText, setSearchDistrictText] = useState('');
 
+  // const [selectedCode, setSelectedCode] = useState('91');
+
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
+
   const optionPartner = [
     ...(partnersList?.partners || []).map((results) => ({
       label: results?.name,
@@ -74,6 +83,7 @@ export default function UpdateSchoolProfile({ schoolData }) {
   ];
 
   const optionCountry = [
+    { label: 'Other', value: '' },
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
       value: results?._id,
@@ -149,8 +159,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultPartner = useMemo(
     () => ({
-      label: schoolData?.partner?.name,
-      value: schoolData?.partner?._id,
+      label: schoolData?.partner?.name || '',
+      value: schoolData?.partner?._id || '',
     }),
     [schoolData]
   );
@@ -161,8 +171,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultLabModel = useMemo(
     () => ({
-      label: schoolData?.lab_model?.title,
-      value: schoolData?.lab_model?._id,
+      label: schoolData?.lab_model?.title || '',
+      value: schoolData?.lab_model?._id || '',
     }),
     [schoolData]
   );
@@ -171,13 +181,18 @@ export default function UpdateSchoolProfile({ schoolData }) {
     setSelectedLabModel(defaultLabModel);
   }, [defaultLabModel]);
 
-  const defaultCountry = useMemo(
-    () => ({
-      label: schoolData?.address?.country?.name,
-      value: schoolData?.address?.country?._id,
-    }),
-    [schoolData]
-  );
+  const defaultCountry = useMemo(() => {
+    if (!schoolData?.address?.other_country) {
+      return {
+        label: schoolData?.address?.country?.name || '',
+        value: schoolData?.address?.country?._id || '',
+      };
+    }
+    return {
+      label: 'Other',
+      value: '',
+    };
+  }, [schoolData]);
 
   useEffect(() => {
     setSelectedCountry(defaultCountry);
@@ -185,8 +200,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultState = useMemo(
     () => ({
-      label: schoolData?.address?.state?.name,
-      value: schoolData?.address?.state?._id,
+      label: schoolData?.address?.state?.name || '',
+      value: schoolData?.address?.state?._id || '',
     }),
     [schoolData]
   );
@@ -197,8 +212,8 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const defaultDistrict = useMemo(
     () => ({
-      label: schoolData?.address?.district?.name,
-      value: schoolData?.address?.district?._id,
+      label: schoolData?.address?.district?.name || '',
+      value: schoolData?.address?.district?._id || '',
     }),
     [schoolData]
   );
@@ -209,40 +224,49 @@ export default function UpdateSchoolProfile({ schoolData }) {
 
   const NewJobSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
-    phone: Yup.number().required('Phone required'),
+    phone: Yup.string().required('Phone required'),
     email: Yup.string().email(),
-    installation_date: Yup.date(),
+    partner: Yup.object(),
+    lab_model: Yup.object(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
-      pincode: Yup.number().required('Pincode is required'),
+      pincode: Yup.number(),
+      other_country: Yup.string(),
+      other_state: Yup.string(),
+      other_district: Yup.string(),
+      country: Yup.object(),
       state: Yup.object(),
       district: Yup.object(),
     }),
-    partner: Yup.object(),
-    lab_model: Yup.object(),
   });
 
   const formattedInstallationDate = schoolData?.installation_date
     ? moment(schoolData?.installation_date).format('YYYY-MM-DD')
     : '';
 
+  const countryCode = schoolData?.countryCode || '91';
+  const phone = `+${countryCode}${schoolData?.phone?.replace(/\s+/g, '')}` || '';
+
   const defaultValues = useMemo(
     () => ({
       name: schoolData?.name || '',
       installation_date: formattedInstallationDate || '',
-      // email:schoolData?.email || '',
-      // phone:schoolData?.phone || '',
+      email: schoolData?.email || '',
+      phone,
+      lab_model: defaultLabModel || {},
+      partner: defaultPartner || {},
       address: {
-        address_line1: schoolData?.address?.address_line1,
-        address_line2: schoolData?.address?.address_line2,
-        pincode: schoolData?.address?.pincode,
+        address_line1: schoolData?.address?.address_line1 || '',
+        address_line2: schoolData?.address?.address_line2 || '',
+        pincode: schoolData?.address?.pincode || 0,
+        other_country: schoolData?.address?.other_country || '',
+        other_state: schoolData?.address?.other_state || '',
+        other_district: schoolData?.address?.other_district || '',
         country: defaultCountry || {},
         state: defaultState || {},
         district: defaultDistrict || {},
       },
-      lab_model: defaultLabModel || {},
-      partner: defaultPartner || {},
     }),
     [
       defaultCountry,
@@ -254,7 +278,12 @@ export default function UpdateSchoolProfile({ schoolData }) {
       schoolData?.address?.address_line1,
       schoolData?.address?.address_line2,
       schoolData?.address?.pincode,
+      schoolData?.address?.other_country,
+      schoolData?.address?.other_state,
+      schoolData?.address?.other_district,
+      schoolData?.email,
       schoolData?.name,
+      phone,
     ]
   );
 
@@ -264,33 +293,43 @@ export default function UpdateSchoolProfile({ schoolData }) {
   });
 
   const {
+    watch,
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm({
-    defaultValues,
-  });
+  } = methods;
 
-  // useEffect(() => {
-  //   if (schoolData) {
-  //     reset(defaultValues);
-  //   }
-  // }, [partnerDetails, defaultValues, reset, setValue, selectedPartnerType]);
+  const otherCountry = watch('address.other_country');
+
+  useEffect(() => {
+    if (schoolData?._id) {
+      reset(defaultValues);
+    }
+  }, [defaultValues, reset, schoolData]);
 
   const onSubmit = handleSubmit(async (data) => {
     const schoolId = schoolData?._id;
     const modifiedData = {
       ...data,
+      partner: selectedPartner?.value || null,
+      lab_model: selectedLabModel?.value || null,
+      // phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      // country_code: selectedCode,
       address: {
-        ...data.address,
-        pincode: parseInt(data?.address?.pincode, 10),
-        country: selectedCountry?.value,
-        state: selectedState?.value,
-        district: selectedDistrict?.value || null,
+        ...data?.address,
+        pincode: data?.address?.pincode || null,
+        country: selectedCountry?.label === 'Other' ? null : selectedCountry?.value || null,
+        state: selectedCountry?.label === 'Other' ? null : selectedState?.value || null,
+        district: selectedCountry?.label === 'Other' ? null : selectedDistrict?.value || null,
+        other_country: selectedCountry?.value ? '' : data?.address?.other_country,
+        other_state: selectedCountry?.value ? '' : data?.address?.other_state,
+        other_district: selectedCountry?.value ? '' : data?.address?.other_district,
       },
-      partner: selectedPartner?.value,
-      lab_model: selectedLabModel?.value,
     };
+    ['phone', 'email']?.forEach((key) => {
+      delete modifiedData[key];
+    });
 
     const credentials = {
       state: modifiedData,
@@ -298,213 +337,9 @@ export default function UpdateSchoolProfile({ schoolData }) {
       dispatch,
       navigate,
     };
+    // console.log('credentials', credentials);
     dispatch(updateSchoolDetails(credentials));
   });
-  //     <>
-  //       {mdUp && (
-  //         <Grid md={4}>
-  //           <Typography variant="h6" sx={{ mb: 0.5 }}>
-  //             Partner Details
-  //           </Typography>
-  //           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-  //             Modify the details of the partner in this section
-  //           </Typography>
-  //         </Grid>
-  //       )}
-
-  //       <Grid xs={12} md={8}>
-  //         <Card>
-  //           {!mdUp && <CardHeader title="Details" />}
-
-  //           <Stack spacing={3} sx={{ p: 3 }}>
-  //             <Stack>
-  //               <Autocomplete
-  //                 id="partner-select-demo"
-  //                 sx={{ width: '100%' }}
-  //                 options={optionPartnerType}
-  //                 autoHighlight
-  //                 getOptionLabel={(option) => option.label}
-  //                 isOptionEqualToValue={(option, value) => option.value === value.value}
-  //                 renderOption={(props, option) => (
-  //                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-  //                     {option?.label}
-  //                   </Box>
-  //                 )}
-  //                 onChange={(e, values) => setSelectedPartnerType(values)}
-  //                 defaultValue={
-  //                   selectedPartnerType?.value
-  //                     ? selectedPartnerType
-  //                     : {
-  //                         label: 'select partner type...',
-  //                         value: '',
-  //                       }
-  //                 }
-  //                 renderInput={(params) => (
-  //                   <TextField
-  //                     {...params}
-  //                     label="Partner Type"
-  //                     name="partner_type"
-  //                     onChange={(e) => setSearchPartnerTypeText(e.target.value)}
-  //                     inputProps={{
-  //                       ...params.inputProps,
-  //                     }}
-  //                   />
-  //                 )}
-  //               />
-  //             </Stack>
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField name="name" required label="Name" />
-  //             </Stack>
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField name="phone" required label="Phone" />
-  //             </Stack>
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField name="qualification" label="Qualification" />
-  //             </Stack>
-  //           </Stack>
-  //         </Card>
-  //       </Grid>
-  //     </>
-  //   );
-
-  //   const addressDetails = (
-  //     <>
-  //       {mdUp && (
-  //         <Grid md={4}>
-  //           <Typography variant="h6" sx={{ mb: 0.5 }}>
-  //             Address
-  //           </Typography>
-  //           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-  //             Modify the address information if necessary.
-  //           </Typography>
-  //         </Grid>
-  //       )}
-
-  //       <Grid xs={12} md={8}>
-  //         <Card>
-  //           {!mdUp && <CardHeader title="Details" />}
-
-  //           <Stack spacing={3} sx={{ p: 3 }}>
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField
-  //                 name="address.address_line1"
-  //                 placeholder="Address Line 1"
-  //                 type="textarea"
-  //                 required
-  //                 label="Address Line 1"
-  //               />
-  //             </Stack>
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField
-  //                 name="address.address_line2"
-  //                 type="textarea"
-  //                 placeholder="Address Line 2"
-  //                 label="Address Line 2"
-  //               />
-  //             </Stack>
-
-  //             <Stack spacing={1.5}>
-  //               <RHFTextField
-  //                 required
-  //                 name="address.pincode"
-  //                 label="Pincode"
-  //                 type="number"
-  //                 placeholder="Pincode"
-  //               />
-  //             </Stack>
-
-  //             {/* <Stack>
-  //               <Autocomplete
-  //                 id="country-select-demo"
-  //                 sx={{ width: '100%' }}
-  //                 options={optionCountry}
-  //                 autoHighlight
-  //                 onChange={(e, v) => setSelectedCountryId(v?.value)}
-  //                 getOptionLabel={(option) => option.label}
-  //                 defaultValue={defaultCountry}
-  //                 isOptionEqualToValue={(option, value) => option.value === value.value}
-  //                 renderOption={(props, option) => (
-  //                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-  //                     {option?.label}
-  //                   </Box>
-  //                 )}
-  //                 renderInput={(params) => (
-  //                   <TextField
-  //                     {...params}
-  //                     label="Country"
-  //                     name="country"
-  //                     onChange={(e) => setSearchCountryText(e.target.value)}
-  //                     inputProps={{
-  //                       ...params.inputProps,
-  //                     }}
-  //                   />
-  //                 )}
-  //               />
-  //             </Stack> */}
-
-  //             <Stack>
-  //               <Autocomplete
-  //                 id="state-select-demo"
-  //                 sx={{ width: '100%' }}
-  //                 options={optionState}
-  //                 autoHighlight
-  //                 onChange={(e, v) => setSelectedStateId(v?.value)}
-  //                 getOptionLabel={(option) => option.label}
-  //                 defaultValue={defaultState}
-  //                 isOptionEqualToValue={(option, value) => option.value === value.value}
-  //                 renderOption={(props, option) => (
-  //                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-  //                     {option?.label}
-  //                   </Box>
-  //                 )}
-  //                 renderInput={(params) => (
-  //                   <TextField
-  //                     {...params}
-  //                     label="State"
-  //                     required
-  //                     name="state"
-  //                     onChange={(e) => setSearchValueSate(e.target.value)}
-  //                     inputProps={{
-  //                       ...params.inputProps,
-  //                     }}
-  //                   />
-  //                 )}
-  //               />
-  //             </Stack>
-
-  //             <Stack>
-  //               <Autocomplete
-  //                 id="district-select-demo"
-  //                 sx={{ width: '100%' }}
-  //                 options={optionDistrict}
-  //                 autoHighlight
-  //                 getOptionLabel={(option) => option.label}
-  //                 defaultValue={defaultDistrict}
-  //                 isOptionEqualToValue={(option, value) => option.value === value.value}
-  //                 renderOption={(props, option) => (
-  //                   <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-  //                     {option?.label}
-  //                   </Box>
-  //                 )}
-  //                 renderInput={(params) => (
-  //                   <TextField
-  //                     {...params}
-  //                     label="District"
-  //                     required
-  //                     name="district"
-  //                     onChange={(e) => setSearchValueDistrict(e.target.value)}
-  //                     inputProps={{
-  //                       ...params.inputProps,
-  //                     }}
-  //                   />
-  //                 )}
-  //               />
-  //             </Stack>
-  //           </Stack>
-  //         </Card>
-  //       </Grid>
-  //     </>
-  //   );
 
   const renderActions = (
     <>
@@ -528,11 +363,10 @@ export default function UpdateSchoolProfile({ schoolData }) {
   return (
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Card sx={{ padding: 4 }}>
-        <Stack direction="column" spacing={2}>
-          {/* <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
-                {error.message && <Alert severity="error">{error?.message}</Alert>}
-              </Stack> */}
-          <Stack spacing={2} direction="row">
+        <Stack direction="row" spacing={2}>
+          <Stack width="50%" spacing={2.5}>
+            <Typography variant="subtitle1">Basic Details</Typography>
+            <RHFTextField name="name" label="School Name" type="text" required />
             <Autocomplete
               id="partner-select-demo"
               sx={{ width: '100%' }}
@@ -557,7 +391,6 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   inputProps={{
                     ...params.inputProps,
                   }}
-                  size="small"
                 />
               )}
             />
@@ -580,71 +413,12 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 <TextField
                   {...params}
                   label="Lab Model"
-                  // name="head_partner_type"
                   onChange={(e) => setSearchLabModelText(e.target.value)}
                   inputProps={{
                     ...params.inputProps,
                   }}
-                  size="small"
                 />
               )}
-            />
-          </Stack>
-          <Stack spacing={2} direction="row">
-            <TextField
-              name="name"
-              label="Name"
-              {...register('name', {
-                required: {
-                  value: true,
-                  message: 'Name is required',
-                },
-              })}
-              sx={{ width: '100%', mb: 2 }}
-              error={!!errors?.name}
-              helperText={errors?.name?.message}
-              size="small"
-              type="text"
-            />
-            <TextField
-              name="phone"
-              label="Phone "
-              defaultValue={schoolData?.phone}
-              disabled
-              {...register('phone', {
-                // required: {
-                //   value: false,
-                //   message: 'Phone is required',
-                // },
-                required: { value: false, message: 'Phone is required' },
-                maxLength: { value: 15, message: 'Phone number must be 15 characters' },
-                minLength: { value: 9, message: 'Phone number must be 9 characters' },
-              })}
-              error={!!errors.phone}
-              helperText={errors?.phone?.message}
-              sx={{ width: '100%', mb: 2 }}
-              size="small"
-              type="number"
-            />
-          </Stack>
-
-          <Stack spacing={2} direction="row">
-            <TextField
-              name="email"
-              label="Email"
-              disabled
-              defaultValue={schoolData?.email}
-              {...register('email', {
-                required: {
-                  value: false,
-                  message: 'Email  is required',
-                },
-              })}
-              sx={{ width: '100%', mb: 2 }}
-              error={!!errors?.email}
-              helperText={errors?.email?.message}
-              size="small"
-              type="email"
             />
             <TextField
               name="installation_date"
@@ -656,10 +430,9 @@ export default function UpdateSchoolProfile({ schoolData }) {
                   message: 'Installation Date is required',
                 },
               })}
-              sx={{ width: '100%', mb: 2 }}
+              sx={{ width: '50%' }}
               error={!!errors?.installation_date}
               helperText={errors?.installation_date?.message}
-              size="small"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -668,147 +441,36 @@ export default function UpdateSchoolProfile({ schoolData }) {
                 ),
               }}
             />
+            <Typography variant="subtitle1">School Admin</Typography>
+            <RHFPhoneInput
+              name="phone"
+              label="Phone"
+              placeholder="Enter Phone"
+              // setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+              disabled
+            />
+            <RHFTextField name="email" label="Email" type="email" disabled />
           </Stack>
-          <Stack spacing={2} direction="row">
-            <TextField
+          <Stack width="50%" spacing={2.5}>
+            <Typography variant="subtitle1">School Address</Typography>
+            <RHFTextField
               name="address.address_line1"
-              label="Address Line1"
-              {...register('address.address_line1', {
-                required: {
-                  value: false,
-                  message: 'Address Line1 is required',
-                },
-              })}
-              sx={{
-                width: '100%',
-                mb: 2,
-                '& .MuiInputBase-root': {
-                  minHeight: '100px', // Adjust this value as needed
-                  display: 'flex',
-                  alignItems: 'flex-start', // Align the text to the top
-                  flexWrap: 'wrap',
-                },
-                '& .MuiInputBase-input': {
-                  fontSize: '12px', // Remove padding
-                },
-              }}
-              error={!!errors?.address_line1}
-              helperText={errors?.address_line1?.message}
-              size="small"
+              label="Address Line 1"
               type="text"
-              multiline
+              required
             />
-            <TextField
-              name="address.address_line2"
-              label="Address Line2 "
-              {...register('address.address_line2', {
-                required: {
-                  value: false,
-                  message: 'Address Line2 is required',
-                },
-                // required: { value: false, message: 'Phone is required' },
-                // maxLength: { value: 15, message: 'Phone number must be 15 characters' },
-                // minLength: { value: 9, message: 'Phone number must be 9 characters' },
-              })}
-              error={!!errors.address_line2}
-              helperText={errors?.address_line2?.message}
-              sx={{
-                width: '100%',
-                mb: 2,
-                '& .MuiInputBase-root': {
-                  minHeight: '100px', // Adjust this value as needed
-                  display: 'flex',
-                  alignItems: 'flex-start', // Align the text to the top
-                  flexWrap: 'wrap',
-                },
-                '& .MuiInputBase-input': {
-                  fontSize: '12px', // Remove padding
-                },
-              }}
-              size="small"
-              multiline
-              type="text"
-            />
-          </Stack>
-          <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-            <TextField
-              name="address.pincode"
-              label="Pin-code"
-              {...register('address.pincode', {
-                required: {
-                  value: false,
-                  message: 'pin-code head is required',
-                },
-              })}
-              sx={{ width: '100%', mb: 2 }}
-              error={!!errors?.pincode}
-              helperText={errors?.pincode?.message}
-              size="small"
-              type="number"
-            />
-            <Autocomplete
-              id="partner-select-demo"
-              sx={{ width: '100%' }}
-              options={optionCountry}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              value={defaultCountry}
-              defaultValue={defaultCountry}
-              onChange={(e, values) => setSelectedCountry(values)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Country"
-                  // name="head_partner_type"
-                  onChange={(e) => setSearchCountryText(e.target.value)}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                  size="small"
-                />
-              )}
-            />
-          </Stack>
-          <Stack spacing={2} direction="row" sx={{ marginTop: '1rem' }}>
-            <Autocomplete
-              id="partner-select-demo"
-              sx={{ width: '100%' }}
-              options={optionState}
-              autoHighlight
-              getOptionLabel={(option) => option.label}
-              isOptionEqualToValue={(option, value) => option.value === value.value}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option?.label}
-                </Box>
-              )}
-              value={defaultDistrict}
-              defaultValue={defaultDistrict}
-              onChange={(e, values) => setSelectedState(values)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="State/Emirates/Province"
-                  // name="head_partner_type"
-                  onChange={(e) => setSearchStateText(e.target.value)}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
-                  size="small"
-                />
-              )}
-            />
-            {!UAE_COUNTRY_ID && (
+            <RHFTextField name="address.address_line2" label="Address Line 2" type="text" />
+            <Stack spacing={2} direction="row">
+              <RHFTextField
+                name="address.pincode"
+                label="Pincode"
+                type="number"
+                // required
+              />
               <Autocomplete
                 id="partner-select-demo"
                 sx={{ width: '100%' }}
-                options={optionDistrict}
+                options={optionCountry}
                 autoHighlight
                 getOptionLabel={(option) => option.label}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -817,22 +479,104 @@ export default function UpdateSchoolProfile({ schoolData }) {
                     {option?.label}
                   </Box>
                 )}
-                value={defaultDistrict}
-                defaultValue={defaultDistrict}
-                onChange={(e, values) => setSelectedDistrict(values)}
+                // value={defaultCountry}
+                defaultValue={defaultCountry}
+                onChange={(e, values) => setSelectedCountry(values)}
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="District"
+                    label="Country"
+                    required={!otherCountry}
                     // name="head_partner_type"
-                    onChange={(e) => setSearchDistrictText(e.target.value)}
+                    onChange={(e) => setSearchCountryText(e.target.value)}
                     inputProps={{
                       ...params.inputProps,
                     }}
-                    size="small"
                   />
                 )}
               />
+            </Stack>
+            {selectedCountry?.value && (
+              <Stack spacing={2} direction="row">
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '50%' }}
+                  options={optionState}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  // value={defaultState}
+                  defaultValue={defaultState}
+                  onChange={(e, values) => setSelectedState(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="State/Emirates/Province"
+                      required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                      // name="head_partner_type"
+                      onChange={(e) => setSearchStateText(e.target.value)}
+                      inputProps={{
+                        ...params.inputProps,
+                      }}
+                    />
+                  )}
+                />
+                {!UAE_COUNTRY_ID && selectedState?.value && (
+                  <Autocomplete
+                    id="partner-select-demo"
+                    sx={{ width: '50%' }}
+                    options={optionDistrict}
+                    autoHighlight
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    // value={defaultDistrict}
+                    defaultValue={defaultDistrict}
+                    onChange={(e, values) => setSelectedDistrict(values)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="District"
+                        required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                        // name="head_partner_type"
+                        onChange={(e) => setSearchDistrictText(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              </Stack>
+            )}
+            {selectedCountry?.label === 'Other' && (
+              <Stack spacing={2} direction="row">
+                <RHFTextField
+                  name="address.other_country"
+                  label="Other Country"
+                  type="text"
+                  required={!selectedCountry?.value}
+                />
+                <RHFTextField
+                  name="address.other_state"
+                  label="Other State/Emirates/Province"
+                  type="text"
+                />
+              </Stack>
+            )}
+            {selectedCountry?.label === 'Other' && (
+              <Stack width="50%">
+                <RHFTextField name="address.other_district" label="Other District" type="text" />
+              </Stack>
             )}
           </Stack>
         </Stack>

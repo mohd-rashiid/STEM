@@ -72,11 +72,18 @@ export default function AccountPopover({ changeTheme }) {
     // },
   ];
 
-  // if (role !== 'super_admin') {
+  if (role !== 'super_admin') {
+    OPTIONS.push({
+      label: 'Profile',
+      linkTo:
+        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+    });
+  }
+  // if (role === 'student') {
   //   OPTIONS.push({
-  //     label: 'Profile',
-  //     linkTo:
-  //       role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+  //     label: 'Verify Certificate',
+  //     linkTo: paths.public.verify_certificate,
+
   //   });
   // }
 
@@ -112,7 +119,41 @@ export default function AccountPopover({ changeTheme }) {
     popover.onClose();
     router.push(path);
   };
-  // console.log(account);
+
+  const handleProfileData = () => {
+    if (role === 'partner') {
+      return {
+        name: partnerProfile?.name,
+        email: partnerProfile?.email,
+        phone: partnerProfile?.phone,
+        countryCode: partnerProfile?.country_code,
+      };
+    }
+    return {
+      name: schoolUserProfile?.name,
+      email: schoolUserProfile?.email,
+      phone: schoolUserProfile?.phone,
+      countryCode: schoolUserProfile?.country_code,
+    };
+  };
+
+  const phoneNumber = handleProfileData()?.countryCode
+    ? `+${handleProfileData()?.countryCode} ${handleProfileData()?.phone}`
+    : handleProfileData()?.phone;
+
+  const handleLabel = (value) => {
+    switch (value) {
+      case 'country_head':
+        return 'Partner';
+      case 'sub_head':
+        return 'Sub Partner';
+      case 'affiliate':
+        return 'Company Promoter';
+      default:
+        return 'Franchise';
+    }
+  };
+
   return (
     <>
       <IconButton
@@ -136,15 +177,14 @@ export default function AccountPopover({ changeTheme }) {
           //   account?.image && account.image.length > 0 ? account.image[0].url : 'default-image-url'
           // }
           src="default-image-url"
-          alt={partnerProfile?.name || schoolUserProfile?.name}
+          alt={handleProfileData()?.name}
           sx={{
             width: 36,
             height: 36,
             border: (theme) => `solid 2px ${theme.palette.background.default}`,
           }}
         >
-          {partnerProfile?.name?.charAt(0).toUpperCase() ||
-            schoolUserProfile?.name?.charAt(0).toUpperCase()}
+          {handleProfileData()?.name?.charAt(0).toUpperCase() || ''}
         </Avatar>
         {/* <Avatar
           src={account?.photoURL}
@@ -162,7 +202,7 @@ export default function AccountPopover({ changeTheme }) {
       {mdUp && (
         <Stack onClick={popover.onOpen} alignItems="center" px={2}>
           <Typography variant="subtitle2" noWrap sx={{ textTransform: 'capitalize' }}>
-            {partnerProfile?.name || schoolUserProfile?.name}
+            {handleProfileData()?.name}
           </Typography>
 
           {role === 'school_user' && (
@@ -188,14 +228,7 @@ export default function AccountPopover({ changeTheme }) {
           )}
           {role === 'partner' && (
             <Typography color={orange[500]} variant="caption" sx={{ textTransform: 'capitalize' }}>
-              {
-                // eslint-disable-next-line no-nested-ternary
-                userType === 'country_head'
-                  ? 'Partner'
-                  : userType === 'sub_head'
-                    ? 'Sub Partner'
-                    : userType?.replace('_', ' ')
-              }
+              {handleLabel(userType)}
               {userType === 'country_head' && ' , '}{' '}
               {userType === 'country_head' ? partnerProfile?.country?.name : ''}
             </Typography>
@@ -220,10 +253,10 @@ export default function AccountPopover({ changeTheme }) {
               noWrap
               sx={{ textTransform: 'capitalize', display: 'flex', alignItems: 'center', mb: 1 }}
             >
-              <TextTruncate text={partnerProfile?.name || schoolUserProfile?.name} width={97} />
+              <TextTruncate text={handleProfileData()?.name} width={97} />
               <Chip
                 sx={{ ml: 1 }}
-                label={role.replace('_', ' ')}
+                label={role?.replace('_', ' ')}
                 variant="outlined"
                 color="warning"
                 size="small"
@@ -231,10 +264,10 @@ export default function AccountPopover({ changeTheme }) {
             </Typography>
 
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {partnerProfile?.email || schoolUserProfile?.email}
+              {handleProfileData()?.email}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-              {partnerProfile?.phone || schoolUserProfile?.phone}
+              {phoneNumber}
             </Typography>
           </Box>
           {account?.is_guest && (

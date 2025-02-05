@@ -25,6 +25,8 @@ import { isAfter } from 'src/utils/format-time';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 // import { getExcelDetails } from 'src/server/api/excelDownload';
 
+import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+
 import { deleteSubscriptionList, getAllSubscriptionList } from 'src/server/api/subscription';
 
 import Iconify from 'src/components/iconify';
@@ -428,24 +430,41 @@ export default function SubscriptionView() {
                   //   )
                   // }
                 />
-                <TableBody>
-                  {(tableData || []).map((row, index) => (
-                    <SubscriptionTableRow
-                      key={row.id}
-                      row={row}
-                      index={index}
-                      page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row)}
-                      onDeleteRow={() => handleDeleteRow(row)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
+                {loading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {(tableData || []).map((row, index) => (
+                      <SubscriptionTableRow
+                        key={row.id}
+                        row={row}
+                        index={index}
+                        page={table.page + 1}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        selected={table?.selected?.includes(row.id)}
+                        onSelectRow={() => table.onSelectRow(row.id)}
+                        onViewRow={() => handleViewRow(row.id)}
+                        onEditRow={() => handleEditRow(row)}
+                        onDeleteRow={() => handleDeleteRow(row)}
+                        loading={loading}
+                        colSpan={TABLE_HEAD?.length}
+                        subscriptionPage={table.page + 1}
+                      />
+                    ))}
+                  </TableBody>
+                )}
               </Table>
             </Scrollbar>
             {totalPage <= 0 && (

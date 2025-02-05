@@ -9,7 +9,7 @@ import ListItemText from '@mui/material/ListItemText';
 import { paths } from 'src/routes/routes/paths';
 
 import { CurrencySwitch } from 'src/hooks/use-currency';
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -28,21 +28,20 @@ export default function EarningTableRow({
   index,
   page,
   rowsPerPage,
+  filterData,
 }) {
   const {
     commission_percentage,
-    partner_type,
     total_price,
     createdAt,
     status,
     commission_amount,
     partner,
+    sale_item_type,
   } = row;
   const currency = CurrencySwitch();
   const { role } = useGetRoles();
-  const { data: partnerType } = useGetEncryptLocalData('partnerType');
-  console.log((page - 1) * rowsPerPage + index + 1);
-  console.log(partnerType);
+  // const { data: partnerType } = useGetEncryptLocalData('partnerType');
 
   return (
     <>
@@ -75,6 +74,8 @@ export default function EarningTableRow({
           />
         </TableCell>
 
+        <TableCell>{sale_item_type}</TableCell>
+
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
             {currency} {total_price}
@@ -98,21 +99,20 @@ export default function EarningTableRow({
             // }}
           />
         </TableCell>
-        {(partnerType === 'country_head' || role === 'super_admin') && (
-          <>
-            <TableCell align="left">
-              <Link to={paths.dashboard.partner_view(partner?._id)}>
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner?.name || '---'}
-                </Typography>
-              </Link>
-            </TableCell>
-            <TableCell align="left">
-              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner_type || '---'}
+        {(filterData?.sortTab !== 'direct' || role === 'super_admin') && (
+          <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Link to={paths.dashboard.partner_view(partner?._id)}>
+              <Typography
+                sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
+                variant="caption"
+              >
+                {partner?.name || '---'}
               </Typography>
-            </TableCell>
-          </>
+            </Link>
+            <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
+              {partner?.partner_type?.title || partner?.type || '---'}
+            </Typography>
+          </TableCell>
         )}
 
         {/* {role === 'super_admin' && (
@@ -220,4 +220,5 @@ EarningTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  filterData: PropTypes.any,
 };

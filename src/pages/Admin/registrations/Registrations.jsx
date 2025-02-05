@@ -1,6 +1,7 @@
 import moment from 'moment';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -11,7 +12,7 @@ import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 // import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -19,8 +20,13 @@ import { paths } from 'src/routes/routes/paths';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllRegistrations, downloadRegistrations } from 'src/server/api/registrations';
+import {
+  getAllRegistrations,
+  downloadRegistrations,
+  getRegistrationPaymentCount,
+} from 'src/server/api/registrations';
 
+import Label from 'src/components/label';
 import Scrollbar from 'src/components/scrollbar';
 // import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -42,6 +48,7 @@ export default function Registrations() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   // const router = useRouter();
   const confirm = useBoolean();
+  const theme = useTheme();
 
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -49,11 +56,15 @@ export default function Registrations() {
   const [dateRange, setDateRange] = useState({ from: '', to: '' });
   const [selctedParner, setSelectedPartner] = useState('');
   const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
+  const [payment, setPayment] = useState('');
 
-  const { allRegistrations, loading, downloadData } = useSelector((state) => ({
+  console.log('payment', payment);
+
+  const { allRegistrations, loading, downloadData, paymentCount } = useSelector((state) => ({
     loading: state.registrations.loading,
     allRegistrations: state.registrations.allRegistrations,
     downloadData: state.registrations.downloadRegistrations,
+    paymentCount: state.registrations.paymentCount?.counts,
   }));
 
   const totalPage = allRegistrations?.total;
@@ -74,7 +85,7 @@ export default function Registrations() {
       partner: selctedParner.value,
       dateFrom: dateRange.from,
       dateTo: dateRange.to,
-
+      filterValue: payment,
       dispatch,
     };
     dispatch(getAllRegistrations(credentials));
@@ -88,6 +99,7 @@ export default function Registrations() {
     storedRowsPerPage,
     searchText,
     selctedParner,
+    payment,
   ]);
 
   useEffect(() => {
@@ -114,6 +126,7 @@ export default function Registrations() {
       partner: selctedParner.value,
       dateFrom: dateRange?.from,
       dateTo: dateRange?.to,
+      filterValue: payment,
       dispatch,
     };
     dispatch(downloadRegistrations(credentials));
@@ -124,6 +137,26 @@ export default function Registrations() {
     searchText,
     selctedParner.value,
     selectedOtherProduct.value,
+    payment,
+  ]);
+
+  useEffect(() => {
+    const credentials = {
+      search: searchText || '',
+      otherproductId: selectedOtherProduct.value,
+      dateFrom: dateRange.from,
+      dateTo: dateRange.to,
+      partner: selctedParner.value,
+      dispatch,
+    };
+    dispatch(getRegistrationPaymentCount(credentials));
+  }, [
+    dateRange.from,
+    dateRange.to,
+    dispatch,
+    searchText,
+    selectedOtherProduct.value,
+    selctedParner.value,
   ]);
 
   const headers = [
@@ -153,6 +186,27 @@ export default function Registrations() {
     offer: item?.other_product?.offer_price,
     transaction_id: item?.payment_transaction_id,
   }));
+
+  const PaymentTabs = [
+    {
+      label: 'All',
+      value: '',
+      color: 'default',
+      count: paymentCount?.allRegistrations,
+    },
+    {
+      label: 'Paid',
+      value: 'PAID',
+      color: 'success',
+      count: paymentCount?.paidRegistrations,
+    },
+    {
+      label: 'Unpaid',
+      value: 'UNPAID',
+      color: 'error',
+      count: paymentCount?.unPaidRegistrations,
+    },
+  ];
 
   return (
     <>
@@ -194,9 +248,39 @@ export default function Registrations() {
                 )}
             </>
           }
+          sx={{ mb: { xs: 3, md: 5 } }}
         />
 
         <Card>
+          <Tabs
+            value={payment}
+            onChange={(e, newValue) => {
+              setPayment(newValue);
+              table.setPage(0);
+            }}
+            sx={{
+              pt: 2,
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {PaymentTabs?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === payment) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
+            ))}
+          </Tabs>
           <RegistrationTableToolbar
             searchValue={searchText}
             onSearch={setSearchText}

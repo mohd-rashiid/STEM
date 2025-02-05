@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useState, useEffect, useCallback } from 'react';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import { Box, Grid, Stack, TextField, Typography, Autocomplete } from '@mui/material';
@@ -20,6 +21,7 @@ import {
 } from 'src/server/api/otherProduct';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 import OtherProductModal from './OtherproductModal';
 
@@ -45,6 +47,8 @@ export default function OtherProductForm({
   const [otherCountry, setShowOtherCountryField] = useState(false);
   const [otherState, setShowOtherStateField] = useState(false);
   const [otherDistrict, setShowOtherDistrict] = useState(false);
+
+  const [selectedCode, setSelectedCode] = useState('91');
 
   const dispatch = useDispatch();
 
@@ -189,6 +193,8 @@ export default function OtherProductForm({
       reset,
       state: {
         ...lowerCaseData,
+        phone: data?.phone ? parsePhoneNumberFromString(data?.phone)?.nationalNumber : '',
+        country_code: data?.phone ? selectedCode : '',
         other_product: productId,
         custom_field_data: customFieldsArray,
         country: selectedCountry?.value || null,
@@ -196,10 +202,10 @@ export default function OtherProductForm({
         district: selectedDistrict?.value || null,
         referral_id: refId || null,
       },
+      handlemModal,
     };
-
+    // console.log('credentials', credentials);
     dispatch(registerOtherProduct(credentials));
-    handlemModal();
   };
 
   console.log('title =>');
@@ -434,11 +440,15 @@ export default function OtherProductForm({
     setSearchValueDistrict(event.target.value);
   };
 
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
   const handleFields = (fieldData) => {
     switch (fieldData?.default_field) {
       case 'NAME':
       case 'EMAIL':
-      case 'PHONE':
       case 'GRADE':
         return (
           <RHFTextField
@@ -456,12 +466,9 @@ export default function OtherProductForm({
               // eslint-disable-next-line no-nested-ternary
               fieldData?.default_field === 'EMAIL'
                 ? 'email'
-                : // eslint-disable-next-line no-nested-ternary
-                  fieldData?.default_field === 'PHONE'
-                  ? 'number'
-                  : fieldData.is_default_field
-                    ? fieldData.field_type
-                    : fieldData.custom_field?.type
+                : fieldData.is_default_field
+                  ? fieldData.field_type
+                  : fieldData.custom_field?.type
             }
             required={
               fieldData?.is_default_field
@@ -471,14 +478,24 @@ export default function OtherProductForm({
             fullWidth
           />
         );
+      case 'PHONE':
+        return (
+          <Stack position="relative">
+            <RHFPhoneInput
+              name="phone"
+              label="Phone Number"
+              placeholder="Enter Phone Number"
+              required={fieldData?.is_required}
+              setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+            />
+          </Stack>
+        );
       default:
         return '';
     }
   };
 
   const isAddressRequired = formData?.find((item) => item?.default_field === 'ADDRESS_FIELDS');
-  console.log('isAddressRequired', isAddressRequired);
-
   const addressFields = (
     <>
       <Grid item xs={12} sm={6} md={6}>
@@ -638,8 +655,8 @@ export default function OtherProductForm({
                       <RHFTextField
                         name={field.custom_field?.title || ''}
                         label={capitalizeFirstLetter(field.custom_field?.title)}
-                        type={field.custom_field?.type}
-                        required={field.custom_field?.required}
+                        type={field.custom_field?.custom_field_type}
+                        required={field?.is_required}
                         fullWidth
                       />
                     )}

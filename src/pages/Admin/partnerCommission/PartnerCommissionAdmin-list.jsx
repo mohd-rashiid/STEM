@@ -82,7 +82,7 @@ export default function PartnerCommissionAdmin() {
   const [sort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = partnerCommissionList?.response?.total;
+  const totalPage = partnerCommissionList?.total;
   // console.log(totalPage);
   const TABLE_HEAD = [
     { id: '', label: 'Index' },
@@ -111,7 +111,7 @@ export default function PartnerCommissionAdmin() {
   }, [dispatch, searchText, sort, sortDate, table.page, table.rowsPerPage]);
 
   useEffect(() => {
-    setTableData(partnerCommissionList?.response?.partnerCommissions);
+    setTableData(partnerCommissionList?.partnerCommissions);
   }, [partnerCommissionList]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
