@@ -17,7 +17,7 @@ export const LOC_BASE_URL = 'http://192.168.1.37:8000/';
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 
 const axios = axiosApi.create({
-  baseURL: env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL,
+  baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
 });
 
 axios.interceptors.request.use(
