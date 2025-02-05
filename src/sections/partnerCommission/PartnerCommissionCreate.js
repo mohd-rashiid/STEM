@@ -188,7 +188,6 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   console.log('partnerCommisions =>', partnerCommisions);
 
-  console.log('partnerCommissionByPartnerType =>', partnerCommissionByPartnerType);
 
   useEffect(() => {
     if (isUpdate?._id) {
