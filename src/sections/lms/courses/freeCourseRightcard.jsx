@@ -299,7 +299,7 @@ export default function FreeCourseRightCard({
           </Box>
         )}
       </Stack>
-      {courseDetails&& token && (
+      {courseDetails && token && (
         <EnrolledModal
           academyContents={academyContents}
           courseId={courseId}

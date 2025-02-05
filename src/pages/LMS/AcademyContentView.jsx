@@ -58,7 +58,6 @@ export default function AcademyContentView({ minimal }) {
   const [activeTab, setActiveTab] = useState('video');
   // const [expanded, setExpanded] = useState({});
 
-
   useEffect(() => {
     dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
   }, [dispatch, params?.id]);

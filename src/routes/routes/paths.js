@@ -30,7 +30,6 @@ export const paths = {
     student_courses: `${ROOTS.LMS}/courses`,
     other_product_view: (title) => `/page/${title}`,
     verify_certificate: `/verify-certificate`,
-
   },
   // AUTH
   auth: {

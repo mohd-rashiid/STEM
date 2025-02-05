@@ -22,8 +22,12 @@ export default function CourseItem({ course }) {
   return (
     <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
       <Stack sx={{ p: 0 }}>
-      <Link component={RouterLink} href={paths.public.course_view(title.replace(/\s+/g, '-'))} color="inherit">
-      <Box
+        <Link
+          component={RouterLink}
+          href={paths.public.course_view(title.replace(/\s+/g, '-'))}
+          color="inherit"
+        >
+          <Box
             sx={{
               width: '100%',
               height: 170,

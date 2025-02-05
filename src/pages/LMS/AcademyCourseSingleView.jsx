@@ -64,48 +64,46 @@ export default function AcademyCourseSingleView({ minimal }) {
   }, [dispatch, courseTitle]);
 
   useEffect(() => {
-    if(courseDetails?._id){
+    if (courseDetails?._id) {
       const credentials = {
         courseId: courseDetails?._id,
         dispatch,
       };
       dispatch(getCheckCourseEnroll(credentials));
     }
-   
   }, [courseDetails?._id, dispatch, params?.id]);
 
   useEffect(() => {
-    if(courseDetails?._id){
-    const credentials = {
-      page: pageContent,
-      search: '',
-      limit: 10,
-      courseId: courseDetails?._id,
-      dispatch,
-    };
-    dispatch(getAcademyCourseContents(credentials));
-  }
+    if (courseDetails?._id) {
+      const credentials = {
+        page: pageContent,
+        search: '',
+        limit: 10,
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAcademyCourseContents(credentials));
+    }
   }, [courseDetails?._id, dispatch, pageContent]);
 
   useEffect(() => {
-    if(courseDetails?._id){
-    const credentials = {
-      courseId: courseDetails?._id,
-      dispatch,
-    };
-    dispatch(getAllStudentExams(credentials));
-  }
+    if (courseDetails?._id) {
+      const credentials = {
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAllStudentExams(credentials));
+    }
   }, [dispatch, courseDetails?._id]);
 
   useEffect(() => {
-    if(courseDetails?._id){
-
-    const credentials = {
-      courseId: courseDetails?._id,
-      dispatch,
-    };
-    dispatch(getAllPreivewContents(credentials));
-  }
+    if (courseDetails?._id) {
+      const credentials = {
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAllPreivewContents(credentials));
+    }
   }, [dispatch, courseDetails?._id]);
 
   return (

@@ -8,7 +8,6 @@ import { Box, Dialog, Button, Typography, DialogContent } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 export default function EnrolledModal({ open, onClose, title, academyContents, courseId }) {
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogContent sx={{ textAlign: 'center', p: 4 }}>
