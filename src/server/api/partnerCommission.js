@@ -102,6 +102,8 @@ export const getPartnerCommissionDetails = createAsyncThunk(
 export const updatePartnerCommissionDetails = createAsyncThunk(
   'partner-commission/update',
   async ({ state, partnerCommissionId, dispatch, handleClose, handleClear }) => {
+    console.log('state =>', state);
+
     try {
       // const URL = `/partner-commission/admin/${partnerCommissionId}`;
       const BULK_URL = `/partner-commission/admin/update/bulk`;
