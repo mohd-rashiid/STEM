@@ -51,13 +51,13 @@ export default function AcademyContentView({ minimal }) {
   }));
 
   const courseDetails = academycontentDetails?.content?.course;
+  const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   const [pageContent, setPageContent] = useState(1);
   const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
   // const [expanded, setExpanded] = useState({});
 
-  console.log('academycontentDetails', academycontentDetails);
 
   useEffect(() => {
     dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
@@ -197,7 +197,7 @@ export default function AcademyContentView({ minimal }) {
                   </Typography>
                 </Link>
                 <Link
-                  to={paths.public.course_view(courseDetails?._id)}
+                  to={paths.public.course_view(courseTitle)}
                   style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
                 >
                   <Typography variant="subtitle2" color="text.secondary">

@@ -36,14 +36,14 @@ export default function RightCard({
   //   }
   // }, [isProtected, router, token]);
 
-  const courseId = courseDetails?._id;
+  const courseTitle = courseDetails?.title;
 
   const CourseEnroll = () => {
     if (isEnrolled) {
       navigate(
-        academyContents?.contents.length > 0
+        academyContents?.contents?.length > 0
           ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
-          : paths.public.course_view(courseId)
+          : paths.public.course_view(courseTitle)
       );
     } else {
       // eslint-disable-next-line no-unused-expressions
@@ -62,7 +62,6 @@ export default function RightCard({
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
-  console.log('previev video..............>>', previewContents?.contents);
   return (
     <Box
       sx={{

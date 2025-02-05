@@ -23,8 +23,6 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
     setCurrentVideo(newVideoUrl);
   };
 
-  console.log('previewContents', previewContents);
-
   return (
     <Dialog
       open={open}
@@ -148,16 +146,16 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
 }
 
 PreviewModal.propTypes = {
-  open: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
-  videoUrl: PropTypes.string,
+  open: PropTypes.any,
+  onClose: PropTypes.any,
+  videoUrl: PropTypes.any,
   previewContents: PropTypes.shape({
     contents: PropTypes.arrayOf(
       PropTypes.shape({
-        video_url: PropTypes.string.isRequired,
-        title: PropTypes.string.isRequired,
+        video_url: PropTypes.any,
+        title: PropTypes.any,
       })
     ),
   }),
-  title: PropTypes.string.isRequired,
+  title: PropTypes.any,
 };

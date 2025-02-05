@@ -12,6 +12,7 @@ import {
   getAllPublicCourses,
   getAllPreivewContents,
   getPublicCourseDetails,
+  getPublicCourseDetailsbyTitle,
   getAllCoursesCategories,
 } from '../api/courses';
 
@@ -100,6 +101,21 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // // get all courses public details by title
+    [getPublicCourseDetailsbyTitle.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPublicCourseDetailsbyTitle.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.publicCourseDetails = action.payload;
+      state.error = {};
+    },
+    [getPublicCourseDetailsbyTitle.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // // get all courses
     [getAllCourses.pending]: (state) => {
       state.loading = true;

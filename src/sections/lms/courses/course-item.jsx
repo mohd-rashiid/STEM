@@ -14,7 +14,7 @@ import Image from 'src/components/image';
 import Label from 'src/components/label';
 
 export default function CourseItem({ course }) {
-  const { title, images, _id, offer_price, price, grades, is_exclusive } = course;
+  const { title, images, offer_price, price, grades, is_exclusive } = course;
 
   const discountPercentage =
     price && offer_price ? Math.round(((price - offer_price) / price) * 100) : null;
@@ -22,8 +22,8 @@ export default function CourseItem({ course }) {
   return (
     <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
       <Stack sx={{ p: 0 }}>
-        <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
-          <Box
+      <Link component={RouterLink} href={paths.public.course_view(title.replace(/\s+/g, '-'))} color="inherit">
+      <Box
             sx={{
               width: '100%',
               height: 170,
