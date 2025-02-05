@@ -188,6 +188,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   console.log('partnerCommisions =>', partnerCommisions);
 
+
   useEffect(() => {
     if (isUpdate?._id) {
       setSelectedPartnerType(isUpdate?.partner_type?._id || '');
@@ -237,61 +238,52 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
   useEffect(() => {
     if (selectedType) {
-      if (partnerCommissionByPartnerType?.length > 0) {
-        setValue(
-          'direct_commission_school',
-          partnerCommissionByPartnerType[0]?.direct_commission || 0
+      if (
+        Array.isArray(partnerCommissionByPartnerType) &&
+        partnerCommissionByPartnerType.length > 0
+      ) {
+        const schoolCommission = partnerCommissionByPartnerType?.find(
+          (i) => i?.sale_item_type === 'school'
         );
-        setValue(
-          'hierarchy_commission_school',
-          partnerCommissionByPartnerType[0]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_course',
-          partnerCommissionByPartnerType[1]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_course',
-          partnerCommissionByPartnerType[1]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_partnership',
-          partnerCommissionByPartnerType[2]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_partnership',
-          partnerCommissionByPartnerType[2]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_other_product',
-          partnerCommissionByPartnerType[3]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_other_product',
-          partnerCommissionByPartnerType[3]?.hierarchy_commission || 0
-        );
-        setValue(
-          'direct_commission_product',
-          partnerCommissionByPartnerType[4]?.direct_commission || 0
-        );
-        setValue(
-          'hierarchy_commission_product',
-          partnerCommissionByPartnerType[4]?.hierarchy_commission || 0
-        );
+
+        setValue('direct_commission_school', schoolCommission?.direct_commission || 0);
+        setValue('hierarchy_commission_school', schoolCommission?.hierarchy_commission || 0);
       }
-    } else {
-      setValue('direct_commission_school', 0);
-      setValue('hierarchy_commission_school', 0);
-      setValue('direct_commission_course', 0);
-      setValue('hierarchy_commission_course', 0);
-      setValue('direct_commission_partnership', 0);
-      setValue('hierarchy_commission_partnership', 0);
-      setValue('direct_commission_other_product', 0);
-      setValue('hierarchy_commission_other_product', 0);
-      setValue('direct_commission_product', 0);
-      setValue('hierarchy_commission_product', 0);
+      const courseCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'course')
+        : undefined;
+
+      setValue('direct_commission_course', courseCommission?.direct_commission || 0);
+      setValue('hierarchy_commission_course', courseCommission?.hierarchy_commission || 0);
+
+      const partnershipCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'partnership')
+        : undefined;
+
+      setValue('direct_commission_partnership', partnershipCommission?.direct_commission || 0);
+      setValue(
+        'hierarchy_commission_partnership',
+        partnershipCommission?.hierarchy_commission || 0
+      );
+
+      const productCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'product')
+        : undefined;
+
+      setValue('direct_commission_product', productCommission?.direct_commission || 0);
+      setValue('hierarchy_commission_product', productCommission?.hierarchy_commission || 0);
+
+      const otherProductCommission = Array.isArray(partnerCommissionByPartnerType)
+        ? partnerCommissionByPartnerType.find((i) => i?.sale_item_type === 'other')
+        : undefined;
+
+      setValue('direct_commission_other_product', otherProductCommission?.direct_commission || 0);
+      setValue(
+        'hierarchy_commission_other_product',
+        otherProductCommission?.hierarchy_commission || 0
+      );
     }
-  }, [partnerCommissionByPartnerType, selectedPartnerType, setValue, selectedType]);
+  }, [partnerCommissionByPartnerType, selectedType, setValue]);
 
   useEffect(() => {
     if (isUpdate?._id) {
