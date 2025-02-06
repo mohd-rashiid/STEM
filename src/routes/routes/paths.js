@@ -20,7 +20,7 @@ export const paths = {
     partner_regstration: '/partner/registration',
     school_regstration: '/school-registration',
     academy_regstration: '/academy-registration',
-    home:  `${ROOTS.LMS}/home`,
+    home: `${ROOTS.LMS}/home`,
     resource: `${ROOTS.LMS}/resource`,
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,

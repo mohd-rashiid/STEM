@@ -11,9 +11,9 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
       sx={{
         py: { xs: 10, md: 0 },
         overflow: 'hidden',
-        position: 'sticky', 
-        top: 120,      
-        zIndex: 1, 
+        position: 'sticky',
+        top: 120,
+        zIndex: 1,
       }}
     >
       <Stack

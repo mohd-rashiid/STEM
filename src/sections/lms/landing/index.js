@@ -12,7 +12,7 @@ import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
 
 export default function AcademyLandingView() {
-  const isWeb = useResponsive('up', 'sm'); 
+  const isWeb = useResponsive('up', 'sm');
   // const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
 
   const dispatch = useDispatch();
@@ -47,7 +47,7 @@ export default function AcademyLandingView() {
   useEffect(() => {
     const credentials = {
       page: '',
-      limit: courseCategoriesList?.total|| '',
+      limit: courseCategoriesList?.total || '',
       search: '',
       dispatch,
       filterValue: '',
@@ -58,7 +58,7 @@ export default function AcademyLandingView() {
   }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <Box component="main" sx={{ display: 'flex', width: '100%',height:'100%' }}>
+    <Box component="main" sx={{ display: 'flex', width: '100%', height: '100%' }}>
       {/* Sidebar will only render on small screens */}
       {isWeb && (
         <Box sx={{ width: '20%' }}>

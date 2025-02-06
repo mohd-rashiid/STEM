@@ -37,7 +37,7 @@ export default function CourseListView({
             : 'Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive, skill-centric learning. Tailored for K-12 students, graduates, educators, and professionals alike.'}
         </Typography>
       </Box>
-    
+
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       {loading ? (
         <DashboardLoading />

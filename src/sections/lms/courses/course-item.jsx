@@ -63,7 +63,7 @@ export default function CourseItem({ course }) {
                 borderRadius: 0,
                 width: 1,
                 objectFit: 'cover',
-                transition: 'opacity 0.9s ease-in-out', 
+                transition: 'opacity 0.9s ease-in-out',
                 opacity: isHovered && images?.length > 1 ? 1 : 0.9, // Slight fade effect for smooth change
               }}
             />
