@@ -1,20 +1,12 @@
 import PropTypes from 'prop-types';
 
-// import { TabList, TabContext } from '@mui/lab';
 import Container from '@mui/material/Container';
-// import { Box, Tab, Typography } from '@mui/material';
-
 import { Box, Typography } from '@mui/material';
-
-// import { colors } from 'src/theme/colors';
-// import { getAllClasses } from 'src/server/api/class';
-// import { getLabModelList } from 'src/server/api/labModel';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
-// import LabModels from './lab-models';
 import CourseList from './course-list';
 import CourseCategories from './course-categories';
 
@@ -29,53 +21,10 @@ export default function CourseListView({
 }) {
   const settings = useSettingsContext();
 
-  // const handleChange = (event, newValue) => {
-  //   console.log('data :', newValue);
-  //   setCurrentClass(newValue);
-  // };
-
   const notFound = courseList?.total <= 0;
-
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     limit: 10,
-  //     search: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getLabModelList(credentials));
-  // }, [dispatch]);
-
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     limit: 10,
-  //     search: '',
-  //     dispatch,
-  //     labModel: '',
-  //   };
-  //   dispatch(getAllClasses(credentials));
-  // }, [dispatch]);
-
-  // const classes = classList?.classes || [];
-
-  // const modifiedClassList = [
-  //   {
-  //     title: 'All',
-  //     _id: 1,
-  //   },
-  //   ...classes,
-
-  // ];
 
   return (
     <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
-      {/* <LabModels
-        list={labModelList?.labModels || []}
-        selectedLabModel={selectedLabModel}
-        setSelectedLabModel={setSelectedLabModel}
-      /> */}
-
       <CourseCategories
         list={courseCategoriesList.courseCategories || []}
         selectedCourseCategory={selectedCourseCategory}
@@ -88,20 +37,7 @@ export default function CourseListView({
             : 'Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive, skill-centric learning. Tailored for K-12 students, graduates, educators, and professionals alike.'}
         </Typography>
       </Box>
-      {/* <TabContext value={currentClass}>
-        <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
-          <TabList onChange={handleChange} aria-label="lab API tabs example">
-            {modifiedClassList?.map((item, key) => (
-              <Tab label={item?.title} value={item?._id} key={key} />
-   
-              ))}
-          </TabList>
-        </Box>
-      </TabContext> */}
-      {/* <Typography variant="h5" color={colors.stem_blue} my={2}>
-        All
-      </Typography> */}
-
+    
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
       {loading ? (
         <DashboardLoading />

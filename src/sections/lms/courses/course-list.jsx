@@ -24,6 +24,7 @@ export default function CourseList({ course, page, setPage, total }) {
       )}
       <Box
         gap={3}
+        sx={{mb:7}} 
         display="grid"
         gridTemplateColumns={{
           xs: 'repeat(1, 1fr)',

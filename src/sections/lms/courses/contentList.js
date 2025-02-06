@@ -45,6 +45,8 @@ const ContentList = ({
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
 
+  console.log('academyContents', sessionData);
+
   const [showAll, setShowAll] = useState(false);
   // const [openPreview, setOpenPreview] = useState(false);
 
@@ -120,12 +122,12 @@ const ContentList = ({
                       display="flex"
                       flexDirection="column"
                     >
-                      {item?.mainContent?.title}
+                      {item?.title}
                     </Typography>
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <Button
-                      onClick={() => handleContentViewClick(item?.mainContent?._id)}
+                      onClick={() => handleContentViewClick(item?._id)}
                       state={{ schoolCourseId: schoolCourseData?._id }}
                       size="medium"
                       sx={{
@@ -134,13 +136,10 @@ const ContentList = ({
                       }}
                     >
                       <Stack direction="row" spacing={0.5} alignItems="center">
-                        {((item?.mainContent?.pdf_url && item?.mainContent?.pdf_url?.length > 0) ||
-                          (item?.mainContent?.training_pdf_url &&
-                            item?.mainContent?.training_pdf_url > 0)) && (
+                        {item?.is_pdf && (
                           <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
                         )}
-                        {(item?.mainContent?.video_url ||
-                          item?.mainContent?.video_url?.length > 0) && (
+                        {item?.is_youtube && (
                           <PlayCircleIcon
                             fontSize="small"
                             sx={{ color: '#00008B', marginLeft: '10px' }}
@@ -151,7 +150,7 @@ const ContentList = ({
                   </Stack>
                 </Box>
                 <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
-                  {parse(item?.mainContent?.description)}
+                  {parse(item?.description)}
                 </Typography>
               </Card>
             </Grid>

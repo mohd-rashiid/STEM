@@ -4,16 +4,16 @@ import { Box, List, Stack, ListItem, Typography, ListItemText } from '@mui/mater
 
 const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   const categoryList = courseCategoriesList?.courseCategories || [];
-
   const courses = [...categoryList];
 
   return (
     <Box
       sx={{
-        height: { md: 560 },
         py: { xs: 10, md: 0 },
         overflow: 'hidden',
-        position: 'relative',
+        position: 'sticky', 
+        top: 120,      
+        zIndex: 1, 
       }}
     >
       <Stack
