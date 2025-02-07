@@ -80,7 +80,7 @@ export default function OverviewBookingView({ setSelectedYear, selectedYear }) {
               {
                 img: kit,
                 label: 'Total Sale Value',
-                total: `${currency} ${dashboardData?.totalSalesValue}`,
+                total: `${currency} ${dashboardData?.totalSalesValue?.toFixed(3)}`,
                 background: '#fdecde',
                 // 'linear-gradient(135deg, rgba(255, 214, 102, 0.8) 0%, rgba(255, 171, 0, 0.16) 100%)',
               },
