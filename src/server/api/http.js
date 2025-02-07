@@ -5,7 +5,7 @@ import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
 
 export const TOKEN_PREFIX = 'token';
 
-const env = 'prod'; // dev prod
+const env = 'dev'; // dev prod
 
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';

@@ -13,6 +13,8 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 import { createStudentCourse } from 'src/server/api/student';
 
+import Label from 'src/components/label';
+
 import PreviewModal from './PreviewModal';
 import EnrolledModal from './EnrolledModal';
 
@@ -61,6 +63,9 @@ export default function FreeCourseRightCard({
     }
   };
 
+  // eslint-disable-next-line no-unsafe-optional-chaining
+  const lastTopicCovered = courseDetails?.topics_covered?.[courseDetails?.topics_covered?.length - 1];
+  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
   return (
     <Box
       sx={{
@@ -131,44 +136,88 @@ export default function FreeCourseRightCard({
         )}
 
         {courseDetails && (
-          <Box mt={2}>
-            <Stack spacing={2}>
-              <Stack direction="row" justifyContent="space-between">
-                <Typography variant="body2" fontWeight={600}>
-                  Duration
-                </Typography>
-                <Typography variant="body2" fontWeight={500}>
-                  {courseDetails?.duration}
-                </Typography>
+          <Box mt={1.5} p={2}>
+            {isEnrolled && (
+              <Stack spacing={2}>
+                <Button
+                  variant="contained"
+                  onClick={() => {
+                    if (token) {
+                      freeCourseEnroll();
+                    } else {
+                      navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                    }
+                  }}
+                  sx={{
+                    mb: 2,
+                    backgroundColor: '#1A447B',
+                    color: 'white',
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    padding: '10px 18px',
+                    width: '100%',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                      backgroundColor: '#1A3360',
+                    },
+                  }}
+                >
+                  Go to course
+                </Button>
               </Stack>
-
-              <Stack direction="row" justifyContent="space-between">
-                <Typography variant="body2" fontWeight={600}>
-                  Topics Covered
-                </Typography>
-                <Typography variant="body2" fontWeight={600}>
-                  {courseDetails?.topicsCovered}
-                </Typography>
-              </Stack>
-
-              <Stack direction="row" justifyContent="space-between">
-                <Typography variant="body2" fontWeight={600}>
-                  Grade
-                </Typography>
-                <Typography variant="body2" fontWeight={600}>
-                  {courseDetails?.grade}
-                </Typography>
-              </Stack>
-
-              <Stack direction="row" justifyContent="space-between">
-                <Typography variant="body2" fontWeight={600}>
-                  Language
-                </Typography>
-                <Typography variant="body2" fontWeight={600}>
-                  {courseDetails?.video_language}
-                </Typography>
-              </Stack>
-            </Stack>
+            )}
+          <Stack spacing={2}>
+                        {/* Duration */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                            Duration
+                          </Typography>
+                          <Typography variant="body2" sx={{color:'#637381'}} fontWeight={400}>
+                            {courseDetails?.duration}
+                          </Typography>
+                        </Stack>
+          
+                        {/* Topics Covered */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                            Topics Covered
+                          </Typography>
+                          <Typography variant="body2"sx={{color:'#637381'}} fontWeight={400}>
+                            {lastTopicCovered}
+                          </Typography>
+                        </Stack>
+          
+                        {/* Grade */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                            Grades
+                          </Typography>
+                          <Typography variant="body2"  sx={{color:'#637381'}} fontWeight={400}>
+                            {gradeTitles}
+                          </Typography>
+                        </Stack>
+          
+                        {/* Language */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                            Language
+                          </Typography>
+                          <Typography variant="body2" fontWeight={600}>
+                            {courseDetails?.video_language}
+                          </Typography>
+                        </Stack>
+                      {courseDetails?.is_kit_required&&(
+                        
+                          <Stack direction="row" justifyContent="space-between">
+                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                          Require kit
+                          </Typography>
+                          <Label variant="soft"  sx={{backgroundColor:'#FFF6D5', color:'#1A447B', border: '1px solid #E5C5A1',p:1}}>
+                              Yes click here
+                          </Label>
+                        </Stack>
+                      )}
+                      </Stack>
 
             <Stack spacing={2}>
               <Box
@@ -191,111 +240,113 @@ export default function FreeCourseRightCard({
               </Box>
             </Stack>
 
-            <Stack spacing={2}>
-              <Box
-                sx={{
-                  borderRadius: '8px',
-                  padding: '16px',
-                  mt: 2,
-                  border: '1px solid #12121226',
-                }}
-              >
-                <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
-                    {courseDetails?.title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                    ₹{courseDetails?.price}
-                  </Typography>
-                </Stack>
-
-                <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
-                    Marker Kit
-                  </Typography>
-                  <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                    ₹0
-                  </Typography>
-                </Stack>
-
-                <Stack direction="row" justifyContent="space-between">
-                  <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
-                    Discount
-                  </Typography>
-                  <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                    ₹{discountPrice}
-                  </Typography>
-                </Stack>
-
-                <Divider sx={{ mt: 2, mb: 1, backgroundColor: '#E0E0E0' }} />
-
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Typography variant="body1" fontWeight={600}>
-                    Total
-                  </Typography>
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <Typography
-                      variant="body1"
-                      fontWeight={600}
-                      sx={{ textDecoration: 'line-through', color: 'gray' }}
-                    >
-                      ₹{Number(courseDetails?.original_price || 0).toLocaleString('en-IN')}
-                    </Typography>
-                    <Typography variant="body1" fontWeight={400} sx={{ color: '#00A76F' }}>
-                      Free
-                    </Typography>
-                  </Stack>
-                </Stack>
-              </Box>
-              <Button
-                variant="contained"
-                onClick={() => {
-                  if (token) {
-                    freeCourseEnroll();
-                  } else {
-                    navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
-                  }
-                }}
-                sx={{
-                  mt: 1,
-                  backgroundColor: '#1B3A61',
-                  color: 'white',
-                  borderRadius: '5px',
-                  textTransform: 'none',
-                  padding: '10px 18px',
-                  width: '100%',
-                  fontWeight: 'bold',
-                  '&:hover': {
-                    backgroundColor: '#1A3360',
-                  },
-                }}
-              >
-                {isEnrolled ? 'Go to course' : 'Enroll for free'}
-              </Button>
-
+            {!isEnrolled && (
               <Stack spacing={2}>
                 <Box
                   sx={{
-                    backgroundColor: '#f5f5f5',
                     borderRadius: '8px',
                     padding: '16px',
                     mt: 2,
-                    mb: 2,
+                    border: '1px solid #12121226',
                   }}
                 >
-                  <Stack>
-                    <Typography variant="body2" fontWeight={500}>
-                      Doubt clearance/Support Class
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      {courseDetails?.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 2, color: 'gray' }} fontWeight={500}>
-                      Get instant, personalized doubt clearing and in-depth topic insights by
-                      directly interacting with our trainer. sessions, then affordable paid classes
-                      for further inquiry.
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹{courseDetails?.price}
                     </Typography>
                   </Stack>
+
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      Marker Kit
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹0
+                    </Typography>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      Discount
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹{discountPrice}
+                    </Typography>
+                  </Stack>
+
+                  <Divider sx={{ mt: 2, mb: 1, backgroundColor: '#E0E0E0' }} />
+
+                  <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Typography variant="body1" fontWeight={600}>
+                      Total
+                    </Typography>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Typography
+                        variant="body1"
+                        fontWeight={600}
+                        sx={{ textDecoration: 'line-through', color: 'gray' }}
+                      >
+                        ₹{Number(courseDetails?.original_price || 0).toLocaleString('en-IN')}
+                      </Typography>
+                      <Typography variant="body1" fontWeight={400} sx={{ color: '#00A76F' }}>
+                        Free
+                      </Typography>
+                    </Stack>
+                  </Stack>
                 </Box>
+                <Button
+                  variant="contained"
+                  onClick={() => {
+                    if (token) {
+                      freeCourseEnroll();
+                    } else {
+                      navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                    }
+                  }}
+                  sx={{
+                    mt: 1,
+                    backgroundColor: '#1B3A61',
+                    color: 'white',
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    padding: '10px 18px',
+                    width: '100%',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                      backgroundColor: '#1A3360',
+                    },
+                  }}
+                >
+                  Enroll for free
+                </Button>
+                {!isEnrolled && (
+                  <Stack spacing={2}>
+                    <Box
+                      sx={{
+                        backgroundColor: '#FAFAFA',
+                        borderRadius: '6px',
+                        padding: '10px',
+                        mt: 2,
+                      }}
+                    >
+                      <Stack>
+                        <Typography variant="body2" fontWeight={500}>
+                          Doubt clearance/Support Class
+                        </Typography>
+                        <Typography variant="body2" sx={{ mt: 2, color: 'gray' }} fontWeight={500}>
+                          Get instant, personalized doubt clearing and in-depth topic insights by
+                          directly interacting with our trainer. sessions, then affordable paid
+                          classes for further inquiry.
+                        </Typography>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                )}
               </Stack>
-            </Stack>
+            )}
           </Box>
         )}
       </Stack>
@@ -303,6 +354,7 @@ export default function FreeCourseRightCard({
         <EnrolledModal
           academyContents={academyContents}
           courseId={courseId}
+          title={courseDetails?.title}
           courseDetails={courseDetails}
           open={enrolledModalOpen}
           onClose={() => setEnrolledModalOpen(false)}
