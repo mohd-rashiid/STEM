@@ -152,7 +152,7 @@ export default function AcademyRegistrationForm({ email, isNewUser }) {
         other_country: selectedCountry?.value ? '' : data?.address?.other_country,
         other_state: selectedCountry?.value ? '' : data?.address?.other_state,
         other_district: selectedCountry?.value ? '' : data?.address?.other_district,
-         grade: selectedGrade?.value || null,
+        grade: selectedGrade?.value || null,
       },
     };
 

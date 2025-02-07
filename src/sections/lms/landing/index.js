@@ -10,19 +10,16 @@ import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/cou
 import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
-// import AcademyBanner from './academy-banner';
 
 export default function AcademyLandingView() {
-  const isWeb = useResponsive('up', 'sm'); // Detects if it's larger than small screens
+  const isWeb = useResponsive('up', 'sm');
   // const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
 
   const dispatch = useDispatch();
   const { courseList, loading, courseCategoriesList, searchCourse } = useSelector((state) => ({
     loading: state.Course.loading,
     courseList: state.Course.course,
-    labModelList: state.labModel.labModel,
     courseCategoriesList: state.Course.courseCategories,
-    classList: state.class.classes,
     searchCourse: state.Course.searchCourse,
   }));
 
@@ -50,7 +47,7 @@ export default function AcademyLandingView() {
   useEffect(() => {
     const credentials = {
       page: '',
-      limit: '',
+      limit: courseCategoriesList?.total || '',
       search: '',
       dispatch,
       filterValue: '',
@@ -58,10 +55,10 @@ export default function AcademyLandingView() {
     };
 
     dispatch(getAllCoursesCategories(credentials));
-  }, [dispatch]);
+  }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <Box component="main" sx={{ display: 'flex', width: '100%' }}>
+    <Box component="main" sx={{ display: 'flex', width: '100%', height: '100%' }}>
       {/* Sidebar will only render on small screens */}
       {isWeb && (
         <Box sx={{ width: '20%' }}>

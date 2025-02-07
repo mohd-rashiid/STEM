@@ -46,6 +46,7 @@ export default function AcademyQuickRegister() {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const courseId = queryParams.get('param');
+  const title = courseDetails?.title;
 
   const [showEmailSection, setShowEmailSection] = useState(true); // State to manage email section visibility
 
@@ -102,6 +103,7 @@ export default function AcademyQuickRegister() {
       studentLoginApi({
         state: { email: data.email, password: data.password },
         courseId,
+        title,
         courseType,
         navigate,
         is_quick_register: true,

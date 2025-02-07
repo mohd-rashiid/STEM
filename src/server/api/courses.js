@@ -215,6 +215,18 @@ export const getPublicCourseDetails = createAsyncThunk(
     }
   }
 );
+export const getPublicCourseDetailsbyTitle = createAsyncThunk(
+  'Courses/view-title',
+  async ({ title, dispatch }) => {
+    try {
+      const response = await get(`/course/title/${title}`);
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 export const getAllPreivewContents = createAsyncThunk(
   'Course/preveiw-Contents',

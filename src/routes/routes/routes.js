@@ -185,7 +185,7 @@ const lmsRoutes = [
         ),
       },
       {
-        path: 'course/:id',
+        path: 'course/:title',
         element: (
           <PublicGuard>
             <AcademyCourseSingleView />

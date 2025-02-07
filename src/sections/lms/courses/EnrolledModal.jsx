@@ -8,8 +8,6 @@ import { Box, Dialog, Button, Typography, DialogContent } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 
 export default function EnrolledModal({ open, onClose, title, academyContents, courseId }) {
-  console.log('academyContents', academyContents);
-
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogContent sx={{ textAlign: 'center', p: 4 }}>
@@ -25,9 +23,9 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
         </Box>
         <Button
           href={
-            academyContents?.contents.length > 0
-              ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
-              : paths.public.course_view(courseId)
+            academyContents?.contents?.length > 0
+              ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+              : paths.public.course_view(title)
           }
           variant="contained"
           sx={{ mt: 3, backgroundColor: '#1A447B', width: '250px' }}

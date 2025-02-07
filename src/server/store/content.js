@@ -12,6 +12,7 @@ import {
   getAcademyContentDetails,
   getAcademyCourseContents,
   getAcademyContentsByCourse,
+  getallContentsWithsubcontents,
   getAcademyCourseContentDetails,
 } from '../api/content';
 // import { covertToJSON } from '../../utils/stateToJson';
@@ -24,6 +25,7 @@ export const contentSlice = createSlice({
     contents: {},
     enrollCheck: {},
     academyContents: {},
+    academyContentsAll: {},
     contentDetails: {},
     academycontentDetails: {},
   },
@@ -68,6 +70,20 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getAcademyContentsByCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all contents with sub contetns
+    [getallContentsWithsubcontents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getallContentsWithsubcontents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.academyContentsAll = action.payload;
+      state.error = {};
+    },
+    [getallContentsWithsubcontents.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
