@@ -64,7 +64,8 @@ export default function FreeCourseRightCard({
   };
 
   // eslint-disable-next-line no-unsafe-optional-chaining
-  const lastTopicCovered = courseDetails?.topics_covered?.[courseDetails?.topics_covered?.length - 1];
+  const lastElement = courseDetails?.topics_covered?.length - 1
+  const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
   const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
   return (
     <Box
@@ -166,58 +167,65 @@ export default function FreeCourseRightCard({
                 </Button>
               </Stack>
             )}
-          <Stack spacing={2}>
-                        {/* Duration */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                            Duration
-                          </Typography>
-                          <Typography variant="body2" sx={{color:'#637381'}} fontWeight={400}>
-                            {courseDetails?.duration}
-                          </Typography>
-                        </Stack>
-          
-                        {/* Topics Covered */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                            Topics Covered
-                          </Typography>
-                          <Typography variant="body2"sx={{color:'#637381'}} fontWeight={400}>
-                            {lastTopicCovered}
-                          </Typography>
-                        </Stack>
-          
-                        {/* Grade */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                            Grades
-                          </Typography>
-                          <Typography variant="body2"  sx={{color:'#637381'}} fontWeight={400}>
-                            {gradeTitles}
-                          </Typography>
-                        </Stack>
-          
-                        {/* Language */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                            Language
-                          </Typography>
-                          <Typography variant="body2" fontWeight={600}>
-                            {courseDetails?.video_language}
-                          </Typography>
-                        </Stack>
-                      {courseDetails?.is_kit_required&&(
-                        
-                          <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                          Require kit
-                          </Typography>
-                          <Label variant="soft"  sx={{backgroundColor:'#FFF6D5', color:'#1A447B', border: '1px solid #E5C5A1',p:1}}>
-                              Yes click here
-                          </Label>
-                        </Stack>
-                      )}
-                      </Stack>
+            <Stack spacing={2}>
+              {/* Duration */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Duration
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {courseDetails?.duration}
+                </Typography>
+              </Stack>
+
+              {/* Topics Covered */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Topics Covered
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {lastTopicCovered}
+                </Typography>
+              </Stack>
+
+              {/* Grade */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Grades
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {gradeTitles}
+                </Typography>
+              </Stack>
+
+              {/* Language */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Language
+                </Typography>
+                <Typography variant="body2" fontWeight={600}>
+                  {courseDetails?.video_language}
+                </Typography>
+              </Stack>
+              {courseDetails?.is_kit_required && (
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                    Require kit
+                  </Typography>
+                  <Label
+                    variant="soft"
+                    sx={{
+                      backgroundColor: '#FFF6D5',
+                      color: '#1A447B',
+                      border: '1px solid #E5C5A1',
+                      p: 1,
+                    }}
+                  >
+                    Yes click here
+                  </Label>
+                </Stack>
+              )}
+            </Stack>
 
             <Stack spacing={2}>
               <Box
