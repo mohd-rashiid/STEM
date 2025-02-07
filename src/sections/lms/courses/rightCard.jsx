@@ -60,7 +60,6 @@ export default function RightCard({
   const lastTopicCovered = courseDetails?.topics_covered?.length - 1;
   const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
 
-
   return (
     <Box
       sx={{
