@@ -57,8 +57,9 @@ export default function RightCard({
 
   // Get the last element of the topicsCovered array
   // eslint-disable-next-line no-unsafe-optional-chaining
-  const lastTopicCovered = courseDetails?.topics_covered?.length - 1;
+  const lastTopicCovered =courseDetails?.topics_covered?.[courseDetails?.topics_covered?.length - 1];
   const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
+
 
   return (
     <Box
