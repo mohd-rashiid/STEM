@@ -25,9 +25,9 @@ const Bitrix24Form = () => {
     document.body.appendChild(script);
   };
 
-  const closeForm = () => {
-    isFormVisible.onFalse();
-  };
+  // const closeForm = () => {
+  //   isFormVisible.onFalse();
+  // };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -85,17 +85,32 @@ const Bitrix24Form = () => {
         .b24-form .b24-form-wrapper {
           position: fixed;
           top: 50%;
-          left: 0%;
+          left: 50%;
           width: 500px;
-          margin: auto;
-          right: 0;
-          transform: translateY(-50%);
+          transform: translate(-50%, -50%);
           display: ${isFormVisible.value ? '' : 'none'};
+          background: white;
+          padding: 20px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          border-radius: 10px;
         }
       `}</style>
 
       {/* Button to load the form */}
-      <Button variant="contained" color="success" onClick={loadBitrix24Form} disabled={isLoading}>
+      <Button
+        variant="contained"
+        color="success"
+        onClick={loadBitrix24Form}
+        disabled={isLoading}
+        size="large"
+        sx={{
+          px: 5,
+          '&:hover': {
+            backgroundColor: (theme) => theme.palette.success.main,
+            boxShadow: 'none',
+          },
+        }}
+      >
         {isLoading ? 'Loading...' : 'Contact Us'}
       </Button>
     </div>
