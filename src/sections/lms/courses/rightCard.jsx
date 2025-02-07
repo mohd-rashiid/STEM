@@ -15,7 +15,6 @@ import Label from 'src/components/label';
 
 import PreviewModal from './PreviewModal';
 
-
 export default function RightCard({
   courseDetails,
   discountPrice,
@@ -58,14 +57,13 @@ export default function RightCard({
 
   // Get the last element of the topicsCovered array
   // eslint-disable-next-line no-unsafe-optional-chaining
-  const lastTopicCovered = courseDetails?.topics_covered?.[courseDetails?.topics_covered?.length - 1];
+  const lastTopicCovered =
+    courseDetails?.topics_covered?.[courseDetails?.topics_covered?.length - 1];
   const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
 
-  console.log('lastTopicCovered',lastTopicCovered);
-  console.log('gradeTitles',gradeTitles);
+  console.log('lastTopicCovered', lastTopicCovered);
+  console.log('gradeTitles', gradeTitles);
 
-
-  
   return (
     <Box
       sx={{
@@ -168,58 +166,62 @@ export default function RightCard({
             <Stack spacing={2}>
               {/* Duration */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
                   Duration
                 </Typography>
-                <Typography variant="body2" sx={{color:'#637381'}} fontWeight={400}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
                   {courseDetails?.duration}
                 </Typography>
               </Stack>
 
               {/* Topics Covered */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
                   Topics Covered
                 </Typography>
-                <Typography variant="body2"sx={{color:'#637381'}} fontWeight={400}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
                   {lastTopicCovered}
                 </Typography>
               </Stack>
 
               {/* Grade */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
                   Grades
                 </Typography>
-                <Typography variant="body2"  sx={{color:'#637381'}} fontWeight={400}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
                   {gradeTitles}
                 </Typography>
               </Stack>
 
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
                   Language
                 </Typography>
                 <Typography variant="body2" fontWeight={600}>
                   {courseDetails?.video_language}
                 </Typography>
               </Stack>
-            {courseDetails?.is_kit_required&&(
-              
+              {courseDetails?.is_kit_required && (
                 <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{fontSize:'14px',color:'#212B36'}} fontWeight={500}>
-                Require kit
-                </Typography>
-                <Label variant="soft"  sx={{backgroundColor:'#FFF6D5', color:'#1A447B', border: '1px solid #E5C5A1',p:1}}>
+                  <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                    Require kit
+                  </Typography>
+                  <Label
+                    variant="soft"
+                    sx={{
+                      backgroundColor: '#FFF6D5',
+                      color: '#1A447B',
+                      border: '1px solid #E5C5A1',
+                      p: 1,
+                    }}
+                  >
                     Yes click here
-                </Label>
-              </Stack>
-            )}
+                  </Label>
+                </Stack>
+              )}
             </Stack>
-           
-            
-           
 
             <Stack spacing={2}>
               <Box
