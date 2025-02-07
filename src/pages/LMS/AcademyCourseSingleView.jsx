@@ -35,7 +35,6 @@ export default function AcademyCourseSingleView({ minimal }) {
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
 
-
   const { loading, courseDetails, previewContents, academyContents, enrollCheck } = useSelector(
     (state) => ({
       courseDetails: state.Course.publicCourseDetails,
@@ -78,7 +77,7 @@ export default function AcademyCourseSingleView({ minimal }) {
   }, [courseDetails?._id, dispatch, params.id, token]);
 
   useEffect(() => {
-    if (courseDetails?._id ) {
+    if (courseDetails?._id) {
       const credentials = {
         page: pageContent,
         search: '',
@@ -101,7 +100,7 @@ export default function AcademyCourseSingleView({ minimal }) {
   // }, [dispatch, courseDetails?._id, token]);
 
   useEffect(() => {
-    if (courseDetails?._id ) {
+    if (courseDetails?._id) {
       const credentials = {
         courseId: courseDetails?._id,
         dispatch,

@@ -187,15 +187,11 @@ export const getAcademyCourseContents = createAsyncThunk(
   }
 );
 
-
-
 export const getallContentsWithsubcontents = createAsyncThunk(
   'academy/contents/course',
   async ({ dispatch }) => {
     try {
-      const response = await get(
-        `/content/student/sub-content/all`
-      );
+      const response = await get(`/content/student/sub-content/all`);
       if (response) {
         return response;
       }

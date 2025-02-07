@@ -42,10 +42,10 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
             ml={1}
             width="95%"
             textAlign="justify"
-            component="div" 
+            component="div"
             sx={{
               '& p': {
-                margin: '4px 0', 
+                margin: '4px 0',
               },
             }}
           >

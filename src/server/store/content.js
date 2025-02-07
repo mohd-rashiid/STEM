@@ -25,7 +25,7 @@ export const contentSlice = createSlice({
     contents: {},
     enrollCheck: {},
     academyContents: {},
-    academyContentsAll:{},
+    academyContentsAll: {},
     contentDetails: {},
     academycontentDetails: {},
   },
@@ -74,8 +74,8 @@ export const contentSlice = createSlice({
       state.error = action.error;
     },
 
-     // get all contents with sub contetns
-     [getallContentsWithsubcontents.pending]: (state) => {
+    // get all contents with sub contetns
+    [getallContentsWithsubcontents.pending]: (state) => {
       state.loading = true;
     },
     [getallContentsWithsubcontents.fulfilled]: (state, action) => {

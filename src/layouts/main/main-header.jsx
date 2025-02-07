@@ -157,13 +157,12 @@ export default function MainHeader() {
               }}
             />
           </Stack> */}
-          {mdUp && (
-            location.pathname === `${paths.public.academy_landing}/home` ? (
+          {mdUp &&
+            (location.pathname === `${paths.public.academy_landing}/home` ? (
               <CourseSearchBar />
             ) : (
               <CourseSearchDropdown />
-            )
-          )}
+            ))}
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
           <Box sx={{ display: 'flex', alignItems: 'center' }}>

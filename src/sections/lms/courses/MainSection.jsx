@@ -30,12 +30,12 @@ export default function MainSection({ courseDetails }) {
       </Stack>
 
       {/* Description directly under the title, no extra space */}
-      <Box sx={{width:'60%'}}>
+      <Box sx={{ width: '60%' }}>
         <Typography
           fontSize={15}
           fontWeight={400}
           textAlign="justify"
-          sx={{ mt: '10px',color:'#FFFFFF' }}
+          sx={{ mt: '10px', color: '#FFFFFF' }}
         >
           {courseDetails?.description}
         </Typography>
