@@ -86,7 +86,7 @@ export default function EarningTableRow({
           <ListItemText
             primary={
               <>
-                {commission_amount}&nbsp;
+                {commission_amount.toFixed(2)}&nbsp;
                 <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
               </>
             }
