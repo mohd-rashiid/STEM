@@ -30,9 +30,11 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
       sx={{
         display: 'flex',
         justifyContent: 'center',
-        alignItems: 'center',
+        paddingBottom:'5px',
+        alignItems: 'center', 
         '& .MuiDialog-paper': {
           overflow: 'hidden',
+          paddingBottom: 2, 
         },
       }}
     >
@@ -41,6 +43,8 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           backgroundColor: 'white',
           position: 'relative',
           width: '100%',
+          pt:1, 
+         
         }}
       >
         {/* Close Button */}
@@ -56,11 +60,11 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           <CloseIcon />
         </IconButton>
         {/* Main Video Player */}
-        <Box sx={{ mb: 2, px: 2, pt: 2 }}>
-          <Typography variant="body1" sx={{ fontWeight: 500 }}>
+        <Box sx={{ mb: 2, px: 2,py:1 }}>
+          <Typography  sx={{ fontWeight:500, fontSize:12,color:'#212B36' }}>
             Course Preview
           </Typography>
-          <Typography variant="h6" fontWeight="bold">
+          <Typography variant="body2" fontWeight="bold">
             {title}
           </Typography>
         </Box>
@@ -68,12 +72,12 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           <YoutubeAcademy key={currentVideo} link={currentVideo} autoplay />
         </Box>
         {/* Video List Below */}
-        <Box sx={{ px: 2 }}>
-          <Typography variant="h6" fontWeight={600} mb={1}>
+        <Box sx={{ pb:3,mb:3 }}>
+          <Typography variant="body2  "px={2} fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ height: 200, pb: 9 }}>
-            <Stack spacing={1}>
+          <Scrollbar sx={{ height: 190, pb: 5 }}>
+            <Stack spacing={1} >
               {previewContents?.contents?.length > 0 &&
                 previewContents.contents.map((content, index) => {
                   const videoId = content.video_url.includes('youtube.com/watch?v=')
@@ -88,7 +92,8 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'flex-start',
-                        padding: 1,
+                        py: 1,
+                        px:2,
                         width: '100%',
                         cursor: 'pointer',
                         '&:hover': { backgroundColor: '#F0F0F0' },

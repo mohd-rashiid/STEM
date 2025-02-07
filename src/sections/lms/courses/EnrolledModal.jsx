@@ -24,7 +24,7 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
         <Button
           href={
             academyContents?.contents?.length > 0
-              ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
+              ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
               : paths.public.course_view(title)
           }
           variant="contained"

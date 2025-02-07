@@ -23,6 +23,7 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
+import CourseSearchDropdown from 'src/sections/lms/searchbar/CourseSearhDropdown';
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';
@@ -156,7 +157,13 @@ export default function MainHeader() {
               }}
             />
           </Stack> */}
-          {mdUp && <CourseSearchBar />}
+          {mdUp && (
+            location.pathname === `${paths.public.academy_landing}/home` ? (
+              <CourseSearchBar />
+            ) : (
+              <CourseSearchDropdown />
+            )
+          )}
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
           <Box sx={{ display: 'flex', alignItems: 'center' }}>

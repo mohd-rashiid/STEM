@@ -12,8 +12,8 @@ import {
   getAllPublicCourses,
   getAllPreivewContents,
   getPublicCourseDetails,
-  getPublicCourseDetailsbyTitle,
   getAllCoursesCategories,
+  getPublicCourseDetailsbyTitle,
 } from '../api/courses';
 
 const defaultCourseSearch = {

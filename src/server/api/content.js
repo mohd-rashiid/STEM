@@ -186,3 +186,23 @@ export const getAcademyCourseContents = createAsyncThunk(
     }
   }
 );
+
+
+
+export const getallContentsWithsubcontents = createAsyncThunk(
+  'academy/contents/course',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(
+        `/content/student/sub-content/all`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

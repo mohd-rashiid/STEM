@@ -26,7 +26,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAcademyCourseContents, getAcademyCourseContentDetails } from 'src/server/api/content';
+import { getAcademyCourseContents, getallContentsWithsubcontents, getAcademyCourseContentDetails } from 'src/server/api/content';
 
 // import Scrollbar from 'src/components/scrollbar';
 // import { useSettingsContext } from 'src/components/settings';
@@ -44,12 +44,15 @@ export default function AcademyContentView({ minimal }) {
   // const theme = useTheme();
   // const settings = useSettingsContext();
 
-  const { academycontentDetails, loading, academyContents } = useSelector((state) => ({
+  const { academycontentDetails, loading, academyContents, academyContentsAll} = useSelector((state) => ({
     academycontentDetails: state.content.academycontentDetails,
     academyContents: state.content.academyContents,
+    academyContentsAll:state.content.academyContentsAll,
     loading: state.content.loading,
   }));
 
+  console.log('academyContentsAll', academyContentsAll);
+  
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   const [pageContent, setPageContent] = useState(1);
@@ -61,6 +64,10 @@ export default function AcademyContentView({ minimal }) {
   useEffect(() => {
     dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
   }, [dispatch, params?.id]);
+
+  useEffect(()=>{
+    dispatch(getallContentsWithsubcontents({dispatch}))
+  },[dispatch])
 
   useEffect(() => {
     if (academycontentDetails?.content?.video_url) setActiveTab('video');
@@ -174,7 +181,7 @@ export default function AcademyContentView({ minimal }) {
                 count={totalClassCount}
                 page={pageContent}
                 courseDetails={courseDetails}
-                academyContents={academyContents}
+                academyContents={academyContentsAll}
                 paths={paths}
               />
             </Grid>

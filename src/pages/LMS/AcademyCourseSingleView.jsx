@@ -8,8 +8,10 @@ import { Box, Grid, Paper, Stack, Button, CardMedia, Typography } from '@mui/mat
 import { paths } from 'src/routes/routes/paths';
 
 import useResponsive from 'src/hooks/useResponsive';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { getAllStudentExams } from 'src/server/api/exam';
+import { TOKEN_PREFIX } from 'src/server/api/http';
+// import { getAllStudentExams } from 'src/server/api/exam';
 import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
 import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
 import { getAllPreivewContents, getPublicCourseDetailsbyTitle } from 'src/server/api/courses';
@@ -31,6 +33,8 @@ export default function AcademyCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
+  const { token } = useGetToken(TOKEN_PREFIX);
+
 
   const { loading, courseDetails, previewContents, academyContents, enrollCheck } = useSelector(
     (state) => ({
@@ -64,17 +68,17 @@ export default function AcademyCourseSingleView({ minimal }) {
   }, [dispatch, courseTitle]);
 
   useEffect(() => {
-    if (courseDetails?._id) {
+    if (courseDetails?._id && token) {
       const credentials = {
         courseId: courseDetails?._id,
         dispatch,
       };
       dispatch(getCheckCourseEnroll(credentials));
     }
-  }, [courseDetails?._id, dispatch, params?.id]);
+  }, [courseDetails?._id, dispatch, params.id, token]);
 
   useEffect(() => {
-    if (courseDetails?._id) {
+    if (courseDetails?._id ) {
       const credentials = {
         page: pageContent,
         search: '',
@@ -84,27 +88,27 @@ export default function AcademyCourseSingleView({ minimal }) {
       };
       dispatch(getAcademyCourseContents(credentials));
     }
-  }, [courseDetails?._id, dispatch, pageContent]);
+  }, [courseDetails?._id, dispatch, pageContent, token]);
+
+  // useEffect(() => {
+  //   if (courseDetails?._id && token) {
+  //     const credentials = {
+  //       courseId: courseDetails?._id,
+  //       dispatch,
+  //     };
+  //     dispatch(getAllStudentExams(credentials));
+  //   }
+  // }, [dispatch, courseDetails?._id, token]);
 
   useEffect(() => {
-    if (courseDetails?._id) {
-      const credentials = {
-        courseId: courseDetails?._id,
-        dispatch,
-      };
-      dispatch(getAllStudentExams(credentials));
-    }
-  }, [dispatch, courseDetails?._id]);
-
-  useEffect(() => {
-    if (courseDetails?._id) {
+    if (courseDetails?._id ) {
       const credentials = {
         courseId: courseDetails?._id,
         dispatch,
       };
       dispatch(getAllPreivewContents(credentials));
     }
-  }, [dispatch, courseDetails?._id]);
+  }, [dispatch, courseDetails?._id, token]);
 
   return (
     <>
