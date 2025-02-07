@@ -20,17 +20,16 @@ export const paths = {
     partner_regstration: '/partner/registration',
     school_regstration: '/school-registration',
     academy_regstration: '/academy-registration',
-    home: '/home',
+    home: `${ROOTS.LMS}/home`,
     resource: `${ROOTS.LMS}/resource`,
     academy_landing: ROOTS.LMS,
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
-    other_product_view: (title) => `/products/${title}`,
-    course_checkout: (id) => `${ROOTS.LMS}/course/checkout/${id}`,
+    // other_product_view: (title) => `/products/${title}`,
+    course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
     quick_register: `${ROOTS.LMS}/quick-register`,
     student_courses: `${ROOTS.LMS}/courses`,
     other_product_view: (title) => `/page/${title}`,
     verify_certificate: `/verify-certificate`,
-
   },
   // AUTH
   auth: {

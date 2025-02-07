@@ -1,4 +1,5 @@
 /* eslint-disable no-nested-ternary */
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
@@ -14,46 +15,75 @@ import Image from 'src/components/image';
 import Label from 'src/components/label';
 
 export default function CourseItem({ course }) {
-  const { title, images, _id, offer_price, price, grades, is_exclusive } = course;
+  const { title, images, offer_price, price, grades, is_exclusive, course_type } = course;
+
+  const [isHovered, setIsHovered] = useState(false);
 
   const discountPercentage =
     price && offer_price ? Math.round(((price - offer_price) / price) * 100) : null;
 
   return (
-    <Card sx={{ borderRadius: 2, boxShadow: 2, position: 'relative' }}>
-      <Stack sx={{ p: 0 }}>
-        <Link component={RouterLink} href={paths.public.course_view(_id)} color="inherit">
+    <Card
+      sx={{
+        borderRadius: 2,
+        boxShadow: 2,
+        pb: 2,
+        position: 'relative',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <Stack sx={{ p: 0, flexGrow: 1 }}>
+        <Link
+          component={RouterLink}
+          href={paths.public.course_view(title.replace(/\s+/g, '-'))}
+          color="inherit"
+        >
           <Box
             sx={{
               width: '100%',
               height: 170,
               position: 'relative',
               flexShrink: 0,
+              overflow: 'hidden', // Prevents flickering during the transition
             }}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
           >
             <Image
               alt="course"
-              src={images?.[0]?.url || '/assets/images/lms/academy_bg.png'}
-              sx={{ height: 1, borderRadius: 0, width: 1, objectFit: 'cover' }}
+              src={
+                isHovered && images?.length > 1
+                  ? images?.[1]?.url
+                  : images?.[0]?.url || '/assets/images/lms/academy_bg.png'
+              }
+              sx={{
+                height: 1,
+                borderRadius: 0,
+                width: 1,
+                objectFit: 'cover',
+                transition: 'opacity 0.9s ease-in-out',
+                opacity: isHovered && images?.length > 1 ? 1 : 0.9, // Slight fade effect for smooth change
+              }}
             />
-
-            {is_exclusive && (
-              <Image
-                alt="exclusive badge"
-                src={exclusiveimage}
-                sx={{
-                  position: 'absolute',
-                  top: 145,
-                  right: 16,
-                  width: 50,
-                  height: 'auto',
-                }}
-              />
-            )}
           </Box>
+          {is_exclusive && (
+            <Image
+              alt="exclusive badge"
+              src={exclusiveimage}
+              sx={{
+                position: 'absolute',
+                top: 145,
+                right: 16,
+                width: 50,
+                height: 'auto',
+              }}
+            />
+          )}
         </Link>
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', height: 120 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
           <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
             {grades && grades.length > 0 && (
               <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
@@ -77,7 +107,7 @@ export default function CourseItem({ course }) {
             )}
           </Box>
 
-          <Box sx={{ px: 2, flexGrow: 1 }}>
+          <Box sx={{ px: 2, mb: 1, flexGrow: 1 }}>
             <Typography
               variant="subtitle1"
               sx={{
@@ -86,20 +116,36 @@ export default function CourseItem({ course }) {
                 WebkitBoxOrient: 'vertical',
                 WebkitLineClamp: 2,
                 overflow: 'hidden',
+                minHeight: '3em', // Ensure two lines of text
               }}
             >
               {title}
             </Typography>
           </Box>
+        </Box>
+      </Stack>
 
-          <Stack
-            direction="row"
-            justifyContent="space-between"
-            alignItems="center"
-            sx={{ px: 2, mb: 1 }}
-          >
-            <Stack direction="row" alignItems="center" spacing={1}>
-              {price && (
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="center"
+        sx={{ px: 2, mb: 1 }}
+      >
+        <Stack direction="row" alignItems="center" spacing={1}>
+          {price && (
+            <>
+              {course_type === 'FREE' ? (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.disabled',
+                    textDecoration: 'line-through',
+                    fontWeight: 'normal',
+                  }}
+                >
+                  ₹{price}
+                </Typography>
+              ) : (
                 <Typography
                   variant="body2"
                   sx={{
@@ -111,44 +157,43 @@ export default function CourseItem({ course }) {
                   ₹{price}
                 </Typography>
               )}
-              {offer_price && (
-                <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                  ₹{offer_price.toFixed(0)}
-                </Typography>
-              )}
-            </Stack>
+            </>
+          )}
+          {offer_price !== 0 && (
+            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+              ₹{offer_price.toFixed(0)}
+            </Typography>
+          )}
+        </Stack>
 
-            {discountPercentage !== null ? (
-              offer_price ? (
-                <Label
-                  variant="soft"
-                  color="success"
-                  sx={{
-                    px: 1,
-                    borderRadius: 1,
-                    backgroundColor: '#00A76F',
-                    color: 'white',
-                  }}
-                >
-                  {discountPercentage}% off
-                </Label>
-              ) : null
-            ) : (
-              <Label
-                variant="soft"
-                sx={{
-                  backgroundColor: '#00A76F',
-                  color: 'white',
-                  px: 1,
-                  fontWeight: 200,
-                  borderRadius: 1,
-                }}
-              >
-                FREE
-              </Label>
-            )}
-          </Stack>
-        </Box>
+        {discountPercentage !== null ? (
+          offer_price ? (
+            <Label
+              variant="soft"
+              sx={{
+                px: 1,
+                borderRadius: 1,
+                backgroundColor: '#D7FAF2',
+                color: '#00895D',
+              }}
+            >
+              {discountPercentage}% off
+            </Label>
+          ) : null
+        ) : (
+          <Label
+            variant="soft"
+            sx={{
+              backgroundColor: '#00A76F',
+              color: 'white',
+              px: 1,
+              fontWeight: 200,
+              borderRadius: 1,
+            }}
+          >
+            FREE
+          </Label>
+        )}
       </Stack>
     </Card>
   );

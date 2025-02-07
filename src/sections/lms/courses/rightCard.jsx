@@ -36,14 +36,14 @@ export default function RightCard({
   //   }
   // }, [isProtected, router, token]);
 
-  const courseId = courseDetails?._id;
+  const courseTitle = courseDetails?.title;
 
   const CourseEnroll = () => {
     if (isEnrolled) {
       navigate(
-        academyContents?.contents.length > 0
-          ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
-          : paths.public.course_view(courseId)
+        academyContents?.contents?.length > 0
+          ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+          : paths.public.course_view(courseTitle)
       );
     } else {
       // eslint-disable-next-line no-unused-expressions
@@ -62,7 +62,6 @@ export default function RightCard({
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
-  console.log('previev video..............>>', previewContents?.contents);
   return (
     <Box
       sx={{
@@ -132,7 +131,7 @@ export default function RightCard({
 
         {/* Display Course Details */}
         {courseDetails && (
-          <Box mt={2}>
+          <Box mt={2} p={2}>
             <Stack spacing={2}>
               {/* Duration */}
               <Stack direction="row" justifyContent="space-between">
@@ -184,7 +183,7 @@ export default function RightCard({
                   mt: 2,
                 }}
               >
-                <Typography fontWeight={600} sx={{ mb: 1 }}>
+                <Typography fontWeight={400} sx={{ mb: 1 }}>
                   Projects
                 </Typography>
 
@@ -227,7 +226,7 @@ export default function RightCard({
               <Box
                 sx={{
                   borderRadius: '8px',
-                  padding: '16px',
+                  padding: '12px',
                   mt: 2,
                 }}
               >
@@ -254,7 +253,7 @@ export default function RightCard({
                     Discount
                   </Typography>
                   <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                    ₹{discountPrice}
+                    ₹{discountPrice?.toFixed(2)}
                   </Typography>
                 </Stack>
 
@@ -273,9 +272,9 @@ export default function RightCard({
               <Stack spacing={2}>
                 <Box
                   sx={{
-                    backgroundColor: '#f5f5f5',
-                    borderRadius: '8px',
-                    padding: '16px',
+                    backgroundColor: '#FAFAFA',
+                    borderRadius: '6px',
+                    padding: '10px',
                     mt: 2,
                   }}
                 >
@@ -283,7 +282,7 @@ export default function RightCard({
                     <Typography variant="body2" fontWeight={500}>
                       Doubt clearance/Support Class
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 2, color: 'gray' }} fontWeight={500}>
+                    <Typography variant="body2" sx={{ mt: 1.5, color: 'gray' }} fontWeight={500}>
                       Get instant, personalized doubt clearing and in-depth topic insights by
                       directly interacting with our trainer. sessions, then affordable paid classes
                       for further inquiry.

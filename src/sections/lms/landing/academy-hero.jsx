@@ -1,13 +1,15 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Radio, Container, Typography, CardContent } from '@mui/material';
+import { Box, Stack, Container, Typography, CardContent } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
+import Icon from 'src/assets/other/radioIcon.png';
 import liveClassBg from 'src/assets/other/liveClassbg.png';
 
+import Image from 'src/components/image';
 import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyHero() {
@@ -91,18 +93,21 @@ export default function AcademyHero() {
               </m.div>
             </Stack>
             <m.div variants={varFade().inRight}>
-              <Typography
-                variant="body1"
-                sx={{
-                  mt: 3,
-                  color: colors.secondary_1,
-                  fontWeight: 'fontWeightSemiBold',
-                }}
-              >
-                Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive,
-                skill-centric learning. Tailored for K-12 students, graduates, educators, and
-                professionals alike.
-              </Typography>
+              <Box pr={2} sx={{ width: '80%' }}>
+                <Typography
+                  variant="body1"
+                  sx={{
+                    mt: 3,
+                    color: '#989898',
+                    fontWeight: 600,
+                    lineHeight: '1.8',
+                  }}
+                >
+                  Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in
+                  interactive, skill-centric learning. Tailored for K-12 students, graduates,
+                  educators, and professionals alike.
+                </Typography>
+              </Box>
             </m.div>
           </Box>
 
@@ -140,9 +145,14 @@ export default function AcademyHero() {
                 sx={{ display: 'flex' }}
               >
                 {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
-                <Radio defaultChecked color="error">
-                  k
-                </Radio>
+                <Image
+                  alt="exclusive badge"
+                  src={Icon}
+                  sx={{
+                    width: '13px',
+                    mb: 1.5,
+                  }}
+                />
 
                 <Typography variant="h6" sx={{ color: 'white' }}>
                   Live class

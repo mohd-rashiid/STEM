@@ -46,9 +46,9 @@ export default function FreeCourseRightCard({
   const freeCourseEnroll = () => {
     if (isEnrolled) {
       navigate(
-        academyContents?.contents.length > 0
-          ? paths.auth.course_content_view(academyContents?.contents[0]?.mainContent?._id)
-          : paths.public.course_view(courseId)
+        academyContents?.contents?.length > 0
+          ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+          : paths.public.course_view(courseDetails?.title.replace(/\s+/g, '-'))
       );
     } else {
       const course = courseDetails?._id;
@@ -299,17 +299,17 @@ export default function FreeCourseRightCard({
           </Box>
         )}
       </Stack>
-      {token && (
+      {courseDetails && token && (
         <EnrolledModal
           academyContents={academyContents}
           courseId={courseId}
-          title={courseDetails?.title}
+          courseDetails={courseDetails}
           open={enrolledModalOpen}
           onClose={() => setEnrolledModalOpen(false)}
         />
       )}
 
-      {previewContents?.contents?.length > 0 && (
+      {courseDetails && previewContents?.contents?.length > 0 && (
         <PreviewModal
           title={courseDetails?.title}
           open={openModal}

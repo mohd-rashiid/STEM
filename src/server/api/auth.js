@@ -243,7 +243,7 @@ export const updateUserProfile = createAsyncThunk(
 
 export const studentLoginApi = createAsyncThunk(
   'auth/student/login',
-  async ({ state, dispatch, navigate, isExam, courseId, is_quick_register, courseType }) => {
+  async ({ state, dispatch, navigate, isExam, courseId, title, is_quick_register, courseType }) => {
     try {
       const response = await post('student/login', state);
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
@@ -254,7 +254,7 @@ export const studentLoginApi = createAsyncThunk(
           navigate(paths.auth.exams);
         } else if (is_quick_register) {
           if (courseType === 'FREE') {
-            navigate(paths.public.course_view(courseId), { replace: true });
+            navigate(paths.public.course_view(title.replace(/\s+/g, '-')), { replace: true });
           } else {
             navigate(paths.public.course_checkout(courseId), { replace: true });
           }
