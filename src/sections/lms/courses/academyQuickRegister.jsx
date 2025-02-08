@@ -171,7 +171,6 @@ export default function AcademyQuickRegister() {
                       sx={{ bgcolor: '#1A447B', color: 'white', py: 1, borderRadius: 0.5 }}
                       size="medium"
                       loading={isSubmitting || loading}
-
                     >
                       Continue
                     </LoadingButton>
