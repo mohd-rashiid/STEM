@@ -81,6 +81,7 @@ export default function AcademyQuickRegister() {
     watch,
     formState: { isSubmitting },
   } = methods;
+
   const email = watch('email');
   const otp = watch('otp');
 
@@ -120,6 +121,8 @@ export default function AcademyQuickRegister() {
   const resendOtp = () => {
     dispatch(quickRegisterApi({ state: { email }, dispatch, setShowEmailSection }));
   };
+
+  console.log(otpData);
 
   return (
     <Box>
@@ -168,6 +171,7 @@ export default function AcademyQuickRegister() {
                       sx={{ bgcolor: '#1A447B', color: 'white', py: 1, borderRadius: 0.5 }}
                       size="medium"
                       loading={isSubmitting || loading}
+
                     >
                       Continue
                     </LoadingButton>
