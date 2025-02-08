@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 
@@ -6,7 +7,7 @@ import { Box, Card, Grid, Stack, Typography, CardContent } from '@mui/material';
 import Bitrix24Form from './BitrixForm';
 import { useDevice } from '../hooks/useResponsive';
 
-function EnquiryForm() {
+function EnquiryForm({ isFormVisible }) {
   const { isMobile } = useDevice();
   const location = useLocation();
   // const dispatch = useDispatch();
@@ -251,8 +252,13 @@ function EnquiryForm() {
                       respond in a few hours!
                     </Typography>
                   </Stack>
-                  <Stack pt={2}>
-                    <Bitrix24Form />
+                  <Stack
+                    pt={2}
+                    sx={{
+                      zIndex: isFormVisible && 9,
+                    }}
+                  >
+                    <Bitrix24Form isFormVisible={isFormVisible} />
                   </Stack>{' '}
                 </CardContent>
               </Grid>
@@ -329,3 +335,7 @@ function EnquiryForm() {
 }
 
 export default EnquiryForm;
+
+EnquiryForm.propTypes = {
+  isFormVisible: PropTypes.any,
+};

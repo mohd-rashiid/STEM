@@ -1,12 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 import { Button } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
-
-const Bitrix24Form = () => {
+const Bitrix24Form = ({ isFormVisible }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const isFormVisible = useBoolean(false);
 
   const loadBitrix24Form = () => {
     setIsLoading(true);
@@ -24,60 +22,6 @@ const Bitrix24Form = () => {
 
     document.body.appendChild(script);
   };
-
-  // const closeForm = () => {
-  //   isFormVisible.onFalse();
-  // };
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      const formElement = document.querySelector('.b24-form');
-      if (formElement) {
-        formElement.style.display = 'none';
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const addCloseButton = () => {
-      const formElement = document.querySelector('.b24-form');
-      if (formElement && !formElement.querySelector('.custom-close-btn')) {
-        const closeButton = document.createElement('button');
-        closeButton.innerText = 'X';
-        closeButton.classList.add('custom-close-btn');
-        closeButton.style.position = 'absolute';
-        closeButton.style.top = '10px';
-        closeButton.style.right = '10px';
-        // closeButton.style.background = 'red';
-        closeButton.style.color = 'red';
-        closeButton.style.border = 'none';
-        closeButton.style.cursor = 'pointer';
-        closeButton.style.zIndex = '1000';
-        closeButton.style.padding = '5px 10px';
-        closeButton.style.fontSize = '16px';
-        closeButton.style.borderRadius = '5px';
-
-        // closeButton.onclick = closeForm;
-
-        formElement.appendChild(closeButton);
-      }
-    };
-
-    // Observe for form injection
-    const observer = new MutationObserver(() => {
-      addCloseButton();
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFormVisible.value]);
 
   return (
     <div>
@@ -157,3 +101,7 @@ export default Bitrix24Form;
 // };
 
 // export default Bitrix24Form;
+
+Bitrix24Form.propTypes = {
+  isFormVisible: PropTypes.any,
+};
