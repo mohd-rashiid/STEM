@@ -188,7 +188,7 @@ export default function MainHeader() {
                 </Button>
               )} */}
               {token && mdUp && (
-                <Button
+              <Button
                   onClick={handleProfileViewClick}
                   variant="outlined"
                   sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}

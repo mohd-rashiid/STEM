@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
 
+import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
@@ -27,6 +28,8 @@ export default function FreeCourseRightCard({
 }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const router = useRouter();
+
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
   const [enrolledModalOpen, setEnrolledModalOpen] = useState(false);
@@ -311,7 +314,7 @@ export default function FreeCourseRightCard({
                     if (token) {
                       freeCourseEnroll();
                     } else {
-                      navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                      router.push(`${paths.public.quick_register}?param=${courseDetails?._id}`);
                     }
                   }}
                   sx={{

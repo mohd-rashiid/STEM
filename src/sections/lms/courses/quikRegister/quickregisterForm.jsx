@@ -1,5 +1,6 @@
 import * as yup from 'yup';
 import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router';
 import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -41,12 +42,12 @@ const defaultValues = {
   confirmPassword: '',
 };
 
-export default function QuickRegisterForm({ email, courseId, courseType }) {
+export default function QuickRegisterForm({ email, courseId, courseType, title}) {
   const { grades, loading } = useSelector((state) => ({
     grades: state.student.grades,
     loading: state.student.loading,
   }));
-
+  
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues,
@@ -54,6 +55,7 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
 
   const router = useRouter();
   const dispatch = useDispatch();
+  const navigate = useNavigate()
 
   const [selectedCode, setSelectedCode] = useState('91');
   const [gradeSearchValue, setGradeSearchValue] = useState('');
@@ -86,7 +88,9 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
       state: registerData,
       reset,
       router,
+      navigate,
       courseId,
+      title,
       courseType,
       is_quick_register: true,
       dispatch,
@@ -137,6 +141,7 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
                 {...field}
                 label="Enter your full name"
                 fullWidth
+                required
                 error={!!errors.name}
                 helperText={errors.name?.message}
               />
@@ -169,6 +174,7 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
               <TextField
                 {...params}
                 label="Grades"
+                required
                 onChange={handleTextFieldChange}
                 error={!!errors.grade}
                 helperText={errors.grade?.message}
@@ -189,6 +195,7 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
                 {...field}
                 label="Enter password"
                 type="password"
+                required
                 fullWidth
                 error={!!errors.password}
                 helperText={errors.password?.message}
@@ -205,6 +212,7 @@ export default function QuickRegisterForm({ email, courseId, courseType }) {
                 {...field}
                 label="Confirm password"
                 type="password"
+                required
                 fullWidth
                 error={!!errors.confirmPassword}
                 helperText={errors.confirmPassword?.message}
@@ -231,4 +239,5 @@ QuickRegisterForm.propTypes = {
   email: PropTypes.any,
   courseId: PropTypes.any,
   courseType: PropTypes.any,
+  title: PropTypes.any,
 };
