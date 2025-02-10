@@ -19,7 +19,7 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import { getStudentCourses } from 'src/server/api/student';
-import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
+import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
 import Label from 'src/components/label';
 import Image from 'src/components/image';
