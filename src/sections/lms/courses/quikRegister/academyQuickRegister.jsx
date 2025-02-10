@@ -27,7 +27,7 @@ const schema = yup.object().shape({
     is: true,
     then: yup.string().required('Password is required'),
   }),
-  otp: yup.string().when('isOtpRequired', { 
+  otp: yup.string().when('isOtpRequired', {
     is: true,
     then: yup.string().length(4, 'OTP must be 4 digits').required('OTP is required'),
   }),
@@ -48,14 +48,12 @@ export default function AcademyQuickRegister() {
   const queryParams = new URLSearchParams(location.search);
   const courseId = queryParams.get('param');
   const courseType = courseDetails?.course_type;
-  const title = courseDetails?.title
+  const title = courseDetails?.title;
 
   const [step, setStep] = useState('email');
 
-  console.log('step',step);
-  console.log('quickRegisterData',quickRegisterData);
-  
-  
+  console.log('step', step);
+  console.log('quickRegisterData', quickRegisterData);
 
   useEffect(() => {
     // Reset to email step and clear auth data on component mount
@@ -288,8 +286,13 @@ export default function AcademyQuickRegister() {
                 </Stack>
               )}
             </FormProvider>
-            {step === 'register'&& (
-              <QuickRegisterForm courseType={courseType} title={title} email={email} courseId={courseId} />
+            {step === 'register' && (
+              <QuickRegisterForm
+                courseType={courseType}
+                title={title}
+                email={email}
+                courseId={courseId}
+              />
             )}
           </Stack>
         </Stack>

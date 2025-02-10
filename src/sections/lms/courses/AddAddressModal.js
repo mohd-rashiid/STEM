@@ -317,7 +317,9 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
               >
                 Add this Address
               </LoadingButton>
-              <Button onClick={handleClose} sx={{ml:1,border:'1px solid #919EAB'}}>cancel</Button>
+              <Button onClick={handleClose} sx={{ ml: 1, border: '1px solid #919EAB' }}>
+                cancel
+              </Button>
             </Box>
           </Box>
         </FormProvider>

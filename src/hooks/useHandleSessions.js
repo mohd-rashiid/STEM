@@ -15,7 +15,7 @@ export const useGetOtpToken = (key) => {
 };
 
 export const useSetToken = (token) => {
-  const otpToken = sessionStorage.getItem('otpToken');  
+  const otpToken = sessionStorage.getItem('otpToken');
   const encryptedToken = useEncryptData(token?.split(`_${TOKEN_PREFIX}_`)[0]);
   sessionStorage.setItem(TOKEN_PREFIX, encryptedToken);
   if (otpToken) {

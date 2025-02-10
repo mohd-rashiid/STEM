@@ -273,7 +273,7 @@ const CheckoutPage = () => {
         sx={{ mt: 1, mb: 5, px: { xs: '1rem', sm: '2rem', md: '4rem', lg: '6rem' } }}
       >
         <Grid item xs={12}>
-          <Typography  sx={{ fontWeight: 800, fontSize: '28px' }}>Checkout</Typography>
+          <Typography sx={{ fontWeight: 800, fontSize: '28px' }}>Checkout</Typography>
         </Grid>
         <Grid item xs={12} md={6}>
           {addresses.length > 0 ? (

@@ -27,7 +27,7 @@
 //     is: true,
 //     then: yup.string().required('Password is required'),
 //   }),
-//   otp: yup.string().when('isOtpRequired', { 
+//   otp: yup.string().when('isOtpRequired', {
 //     is: true,
 //     then: yup.string().length(4, 'OTP must be 4 digits').required('OTP is required'),
 //   }),
@@ -54,8 +54,6 @@
 
 //   console.log('step',step);
 //   console.log('quickRegisterData',quickRegisterData);
-  
-  
 
 //   useEffect(() => {
 //     // Reset to email step and clear auth data on component mount

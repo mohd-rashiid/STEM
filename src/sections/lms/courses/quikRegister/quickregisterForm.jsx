@@ -42,12 +42,12 @@ const defaultValues = {
   confirmPassword: '',
 };
 
-export default function QuickRegisterForm({ email, courseId, courseType, title}) {
+export default function QuickRegisterForm({ email, courseId, courseType, title }) {
   const { grades, loading } = useSelector((state) => ({
     grades: state.student.grades,
     loading: state.student.loading,
   }));
-  
+
   const methods = useForm({
     resolver: yupResolver(schema),
     defaultValues,
@@ -55,7 +55,7 @@ export default function QuickRegisterForm({ email, courseId, courseType, title})
 
   const router = useRouter();
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const [selectedCode, setSelectedCode] = useState('91');
   const [gradeSearchValue, setGradeSearchValue] = useState('');

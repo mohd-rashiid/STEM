@@ -253,8 +253,8 @@ export const studentLoginApi = createAsyncThunk(
       const response = await post('student/login', state);
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
-        console.log('repsonsefdf',response);
-        
+        console.log('repsonsefdf', response);
+
         useSetToken(response?.token);
         useSetRole(response?.role);
         if (isExam === 'isExam') {
@@ -329,7 +329,7 @@ export const emailVerifyAcademy = createAsyncThunk(
 
 export const registerAcademyV2 = createAsyncThunk(
   'student/register/v2',
-  async ({ state, reset, dispatch,title, router, courseId, is_quick_register, courseType }) => {
+  async ({ state, reset, dispatch, title, router, courseId, is_quick_register, courseType }) => {
     try {
       const URL = '/student/v2/profile/new';
       const response = await post(URL, state);
@@ -358,7 +358,7 @@ export const registerAcademyV2 = createAsyncThunk(
       throw error?.response?.data?.message;
     }
   }
-)
+);
 
 export const updateStudentProfile = createAsyncThunk(
   'student/profile/update',

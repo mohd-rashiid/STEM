@@ -25,12 +25,11 @@ const axios = axiosApi.create({
 axios.interceptors.request.use(
   (config) => {
     const { token } = useGetToken(TOKEN_PREFIX);
-    const { token:otpToken } = useGetOtpToken(OTPTOKEN_PREFIX);
+    const { token: otpToken } = useGetOtpToken(OTPTOKEN_PREFIX);
 
-    
     const { role } = useGetRoles();
 
-    if (token||otpToken) {
+    if (token || otpToken) {
       config.headers.authorization = otpToken ? `Bearer ${otpToken}` : `Bearer ${token}`;
     }
 
