@@ -212,7 +212,7 @@ export default function SubPartnerEarningList({ filterData }) {
             variant="filled"
             size="small"
             sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0} `}
+            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount?.toFixed(2) || 0} `}
           />
         </Stack>
 
