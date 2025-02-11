@@ -125,12 +125,20 @@ function EnquiryForm({ isFormVisible }) {
                         }}
                       />
                     </Stack>
-                    <Typography className="enquiry-box-description" textAlign="justify">
+                    <Typography className="enquiry-box-description-mob" textAlign="justify">
                       {`Send our team a quick message with your question, project ideas and we’ll get
                       back to you as soon as possible.We’re pretty responsive and will try to
                       respond in a few hours!`}
                     </Typography>
                   </Stack>
+                  <Stack
+                    pt={2}
+                    sx={{
+                      zIndex: isFormVisible && 9,
+                    }}
+                  >
+                    <Bitrix24Form isFormVisible={isFormVisible} isMobile={isMobile} />
+                  </Stack>{' '}
                 </CardContent>
               </Grid>
 

@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 import { Button } from '@mui/material';
 
-const Bitrix24Form = ({ isFormVisible }) => {
+const Bitrix24Form = ({ isFormVisible, isMobile }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const loadBitrix24Form = () => {
@@ -26,19 +26,19 @@ const Bitrix24Form = ({ isFormVisible }) => {
   return (
     <div>
       <style>{`
-        .b24-form .b24-form-wrapper {
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          width: 500px;
-          transform: translate(-50%, -50%);
-          display: ${isFormVisible.value ? '' : 'none'};
-          background: white;
-          padding: 20px;
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-          border-radius: 10px;
-        }
-      `}</style>
+  .b24-form .b24-form-wrapper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: ${isMobile ? '300px' : '500px'};
+    transform: translate(-50%, -50%);
+    display: ${isFormVisible.value ? 'block' : 'none'};
+    background: white;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+  }
+`}</style>
 
       {/* Button to load the form */}
       <Button
@@ -104,4 +104,5 @@ export default Bitrix24Form;
 
 Bitrix24Form.propTypes = {
   isFormVisible: PropTypes.any,
+  isMobile: PropTypes.any,
 };
