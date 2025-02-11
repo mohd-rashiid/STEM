@@ -9,7 +9,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
+import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
 import Image from 'src/components/image';
 import Label from 'src/components/label';

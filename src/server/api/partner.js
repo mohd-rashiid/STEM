@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
@@ -34,6 +34,8 @@ export const registerPartnerV2 = createAsyncThunk(
       const URL = '/partner/v2/profile/new';
       const response = await post(URL, state);
       if (response) {
+        useSetToken(response?.token);
+
         if (reset) {
           reset();
         }

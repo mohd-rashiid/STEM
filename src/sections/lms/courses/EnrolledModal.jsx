@@ -25,7 +25,7 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
           href={
             academyContents?.contents?.length > 0
               ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
-              : paths.public.course_view(title)
+              : paths.public.course_view(title.replace(/\s+/g, '-'))
           }
           variant="contained"
           sx={{ mt: 3, backgroundColor: '#1A447B', width: '250px' }}
