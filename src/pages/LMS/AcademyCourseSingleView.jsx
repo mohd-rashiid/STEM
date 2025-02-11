@@ -48,7 +48,7 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
-  console.log('params title', courseTitle);
+  console.log('isEnrolled', isEnrolled);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = academyContents?.total;
@@ -87,7 +87,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       };
       dispatch(getAcademyCourseContents(credentials));
     }
-  }, [courseDetails?._id, dispatch, pageContent, token]);
+  }, [courseDetails?._id, dispatch, pageContent]);
 
   // useEffect(() => {
   //   if (courseDetails?._id && token) {
