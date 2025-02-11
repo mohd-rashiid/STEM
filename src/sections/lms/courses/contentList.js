@@ -57,13 +57,13 @@ const ContentList = ({
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
   const handleVideoClick = (videoUrl) => {
-    if (!isEnrolled) {
-      enqueueSnackbar('You need to enroll in the course to access this content.', {
-        variant: 'info',
-        autoHideDuration: 5000,
-      });
-      return;
-    }
+    // if (!isEnrolled) {
+    //   enqueueSnackbar('You need to enroll in the course to access this content.', {
+    //     variant: 'info',
+    //     autoHideDuration: 5000,
+    //   });
+    //   return;
+    // }
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };

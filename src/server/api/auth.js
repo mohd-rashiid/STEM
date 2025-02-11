@@ -2,7 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetRole, useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import {
+  useSetRole,
+  useSetToken,
+  useSetOtpToken,
+  useSetEncryptLocalData,
+} from 'src/hooks/useHandleSessions';
 
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
@@ -248,6 +253,8 @@ export const studentLoginApi = createAsyncThunk(
       const response = await post('student/login', state);
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
+        console.log('repsonsefdf', response);
+
         useSetToken(response?.token);
         useSetRole(response?.role);
         if (isExam === 'isExam') {
@@ -322,7 +329,7 @@ export const emailVerifyAcademy = createAsyncThunk(
 
 export const registerAcademyV2 = createAsyncThunk(
   'student/register/v2',
-  async ({ state, reset, dispatch, router, courseId, is_quick_register, courseType }) => {
+  async ({ state, reset, dispatch, title, router, courseId, is_quick_register, courseType }) => {
     try {
       const URL = '/student/v2/profile/new';
       const response = await post(URL, state);
@@ -332,8 +339,9 @@ export const registerAcademyV2 = createAsyncThunk(
         }
         if (is_quick_register) {
           useSetRole(response?.role);
+          useSetToken(response?.token);
           if (courseType === 'FREE') {
-            router.push(paths.public.course_view(courseId));
+            router.push(paths.public.course_view(title.replace(/\s+/g, '-')));
           } else {
             router.push(paths.public.course_checkout(courseId));
           }
@@ -390,7 +398,8 @@ export const otpVerification = createAsyncThunk(
       const response = await post('/verify_otp', state);
       dispatch(activeSnack({ type: 'success', message: response?.message }));
       if (response) {
-        useSetToken(response?.token);
+        useSetOtpToken(response?.token);
+
         return {
           response,
           email,
@@ -406,15 +415,13 @@ export const otpVerification = createAsyncThunk(
 
 export const quickRegisterApi = createAsyncThunk(
   'auth/quick/register',
-  async ({ state, dispatch, setShowEmailSection }) => {
+  async ({ state, dispatch, setAllsteps }) => {
     try {
       const response = await post('/student/v2/register', state);
 
-      console.log('response in quickregister', response);
-
       // dispatch(activeSnack({ type: 'success', message: response.message }));
       if (response) {
-        setShowEmailSection(false);
+        // setAllsteps();
         return response;
       }
 

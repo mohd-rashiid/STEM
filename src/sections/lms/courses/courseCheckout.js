@@ -1,7 +1,23 @@
-import React, { useState } from 'react';
+import * as Yup from 'yup';
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
+import React, { useMemo, useState, useEffect } from 'react';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
+import { LoadingButton } from '@mui/lab';
 import AddIcon from '@mui/icons-material/Add';
-import { Box, Grid, Paper, Stack, Button, Divider, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Paper,
+  Stack,
+  Button,
+  Divider,
+  TextField,
+  Typography,
+  Autocomplete,
+} from '@mui/material';
 
 import Paytm from 'src/assets/other/Paytm.svg';
 import Upilogo from 'src/assets/other/UPI_logo.svg';
@@ -9,12 +25,187 @@ import Googlepay from 'src/assets/other/Googlepay.svg';
 import MasterCard from 'src/assets/other/Mastercard.svg';
 import RazorPayLogo from 'src/assets/other/Razorpay.svg';
 import CardVisaLogo from 'src/assets/other/CardVisa.svg';
+import { getAllCountries } from 'src/server/api/country';
+import { getAllState, getAllDistrict } from 'src/server/api/address';
+
+import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
+  const dispatch = useDispatch();
+  const { loading, countryList, stateList, districtList } = useSelector((state) => ({
+    countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
+  }));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addresses, setAddresses] = useState([]);
+  const [selectedCode, setSelectedCode] = useState('91');
+  const [selectedCountry, setSelectedCountry] = useState({
+    label: '',
+    value: '',
+  });
+  const [searchValue, setSearchValue] = useState('');
+  // state
+  const [selectedState, setSelectedState] = useState({
+    label: '',
+    value: '',
+  });
+  const [searchValueState, setSearchValueSate] = useState('');
+
+  // district
+  const [selectedDistrict, setSelectedDistrict] = useState({
+    label: '',
+    value: '',
+  });
+  const [searchValueDistrict, setSearchValueDistrict] = useState('');
+
+  const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
+
+  const RegisterAcademySchema = Yup.object().shape({
+    name: Yup.string().required('Title is required'),
+    // phone: Yup.required(),
+    // .min(10, 'Phone must be at least 10 characters')
+    // .max(10, 'Phone must not exceed 10 characters'),
+    partner_code: Yup.string(),
+    email: Yup.string().email().required('Email is required'),
+    address: Yup.string().required('address is required'),
+    state: Yup.string().required('State is required'),
+    district: Yup.string().required('Distsrict is required'),
+    country: Yup.string().required('Country is required'),
+  });
+  const defaultValues = useMemo(
+    () => ({
+      name: '',
+      phone: '',
+      email: '',
+      password: '',
+      partner_code: '',
+      address: '',
+      state: '',
+      district: '',
+      country: '',
+    }),
+    []
+  );
+
+  const methods = useForm({
+    resolver: yupResolver(RegisterAcademySchema),
+    defaultValues,
+  });
+
+  const {
+    // reset,
+    // watch,
+    handleSubmit,
+    // setValue,
+    formState: { isSubmitting },
+  } = methods;
+
+  const onSubmit = handleSubmit(async (data) => {
+    const registerData = {
+      ...data,
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      country_code: selectedCode,
+      country: selectedCountry?.value || null,
+      state: selectedState?.value || null,
+      district: selectedDistrict?.value || null,
+    };
+
+    console.log('registerData', registerData);
+  });
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchValue]);
+  const optionCountry = [
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedCountry({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+  };
+
+  console.log('selectedcuntrly', selectedCountry?.value);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueState,
+      limit: 10,
+      dispatch,
+      countryId: selectedCountry?.value,
+    };
+    dispatch(getAllState(credentials));
+  }, [dispatch, searchValueState, selectedCountry?.value]);
+
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedState({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeState = (event) => {
+    setSearchValueSate(event.target.value);
+  };
+  const optionState = [
+    ...(stateList?.states || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  // district
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValueDistrict,
+      limit: 10,
+      dispatch,
+      stateId: selectedState?.value,
+    };
+    dispatch(getAllDistrict(credentials));
+  }, [dispatch, searchValueDistrict, selectedState?.value]);
+
+  const handleAutocompleteChangeDistrict = (_, newValue) => {
+    setSelectedDistrict({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+  const handleTextFieldChangeDistrict = (event) => {
+    setSearchValueDistrict(event.target.value);
+  };
+
+  const optionDistrict = [
+    ...(districtList?.districts || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
   const summary = {
     course: 'Mastering the Fundamentals of AI',
     makerKit: 'Maker Kit',
@@ -45,6 +236,34 @@ const CheckoutPage = () => {
   const handleAddAddress = () => {
     setIsModalOpen(true);
   };
+  useEffect(() => {
+    const demoAddresses = [
+      {
+        name: 'John Doe',
+        phone: '+91 1234567890',
+        email: 'john.doe@example.com',
+        address1: '123 Main Street',
+        address2: 'Apt 4B',
+        city: 'New York',
+        postalCode: '10001',
+        state: 'New York',
+        country: 'USA',
+      },
+      {
+        name: 'Jane Smith',
+        phone: '+91 9876543210',
+        email: 'jane.smith@example.com',
+        address1: '456 Elm Street',
+        address2: 'Suite 8A',
+        city: 'Los Angeles',
+        postalCode: '90001',
+        state: 'California',
+        country: 'USA',
+      },
+    ];
+
+    setAddresses(demoAddresses);
+  }, []);
 
   return (
     <>
@@ -73,9 +292,9 @@ const CheckoutPage = () => {
                     color: '#1A447B',
                   }}
                 >
-                  <AddIcon fontSize="large" />
-                  <Typography sx={{ fontWeight: 'bold', color: '#1A447B' }}>
-                    Add new address
+                  <AddIcon />
+                  <Typography sx={{ fontWeight: 800, fontSize: '14px', color: '#1A447B' }}>
+                    New address
                   </Typography>
                 </Button>
               )}
@@ -91,137 +310,258 @@ const CheckoutPage = () => {
               <>
                 {addresses.map((address, index) => (
                   <Grid item xs={12} sm={6} md={6} key={index} sx={{ mt: 2 }}>
-                    <Paper
-                      elevation={3}
+                    <Box
                       sx={{
-                        padding: '1.5rem',
-                        borderRadius: '10px',
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
+                        position: 'relative',
+                        width: '100%',
+                        paddingTop: '90%', // Adjusted for a slightly shorter square
                       }}
                     >
-                      <Box>
-                        <Typography variant="subtitle1">{address.name}</Typography>
-                        <Typography>{address.phone}</Typography>
-                        <Typography fontWeight="bold" color="gray">
-                          {address.address1}, {address.address2}
-                        </Typography>
-                        <Typography>
-                          {address.city}, {address.postalCode}
-                        </Typography>
-                        <Typography>{address.email}</Typography>
-                      </Box>
-                      <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-                        <Button
-                          variant="text"
-                          color="error"
-                          onClick={() => handleDelete(index)}
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                        >
-                          Delete
-                        </Button>
-                        <Button
-                          variant="outlined"
-                          onClick={() => handleEdit(index)}
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                        >
-                          Edit
-                        </Button>
-                      </Box>
-                    </Paper>
+                      <Paper
+                        elevation={3}
+                        sx={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          width: '100%',
+                          height: '100%',
+                          padding: '1.5rem',
+                          borderRadius: '10px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          alignItems: 'flex-start',
+                        }}
+                      >
+                        <Box>
+                          <Typography variant="subtitle1">{address.name}</Typography>
+                          <Typography>{address.phone}</Typography>
+                          <Typography fontWeight="bold" color="gray">
+                            {address.address1}, {address.address2}
+                          </Typography>
+                          <Typography>
+                            {address.city}, {address.postalCode}
+                          </Typography>
+                          <Typography>{address.email}</Typography>
+                        </Box>
+                        <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                          <Button
+                            variant="text"
+                            color="error"
+                            onClick={() => handleDelete(index)}
+                            sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                          >
+                            Delete
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            onClick={() => handleEdit(index)}
+                            sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                          >
+                            Edit
+                          </Button>
+                        </Box>
+                      </Paper>
+                    </Box>
                   </Grid>
                 ))}
 
                 {/* Add New Address Button */}
                 {addresses.length === 1 && (
                   <Grid item xs={12} sm={6} md={6} sx={{ mt: 2 }}>
-                    <Paper
-                      elevation={3}
+                    <Box
                       sx={{
-                        padding: '1.5rem',
-                        borderRadius: '10px',
-                        height: '200px',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
+                        position: 'relative',
+                        width: '100%',
+                        paddingTop: '90%', // Matches address card height
                       }}
                     >
-                      <Button
-                        onClick={handleAddAddress}
+                      <Paper
+                        elevation={3}
                         sx={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
                           width: '100%',
                           height: '100%',
+                          borderRadius: '10px',
                           display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
                           justifyContent: 'center',
-                          color: '#1A447B',
+                          alignItems: 'center',
                         }}
                       >
-                        <AddIcon fontSize="large" sx={{ mb: 1 }} />
-                        <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
-                          Add new address
-                        </Typography>
-                      </Button>
-                    </Paper>
+                        <Button
+                          onClick={handleAddAddress}
+                          sx={{
+                            width: '100%',
+                            height: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            color: '#1A447B',
+                          }}
+                        >
+                          <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                          <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                            Add new address
+                          </Typography>
+                        </Button>
+                      </Paper>
+                    </Box>
                   </Grid>
                 )}
               </>
             ) : (
-              <Box
-                sx={{
-                  width: 600,
-                  padding: 2,
-                }}
-              >
-                <Grid container spacing={2}>
-                  <Grid item xs={12}>
-                    <TextField fullWidth label="Email" />
+              <FormProvider methods={methods} onSubmit={onSubmit}>
+                <Box
+                  sx={{
+                    width: 600,
+                    padding: 2,
+                  }}
+                >
+                  <Grid container spacing={2}>
+                    <Grid item xs={12}>
+                      <RHFTextField label="Email" name="email" type="text" />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <RHFTextField label="Full Name" required name="name" type="text" />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <RHFPhoneInput
+                        name="phone"
+                        label="Phone"
+                        placeholder="Enter Phone"
+                        required
+                        setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <RHFTextField label="Address Line  " required name="address" />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Autocomplete
+                        id="country-select-demo"
+                        sx={{ width: '100%' }}
+                        options={optionCountry}
+                        autoHighlight
+                        value={selectedCountry}
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChange}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="Country"
+                            name="country"
+                            required
+                            value={selectedCountry}
+                            onChange={handleTextFieldChange}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password', // disable autocomplete and autofill
+                            }}
+                          />
+                        )}
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Autocomplete
+                        id="state-select-demo"
+                        // sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
+                        options={optionState}
+                        required
+                        autoHighlight
+                        value={selectedState}
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChangeState}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="State/Emirates/Province"
+                            required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                            name="address.state"
+                            onChange={handleTextFieldChangeState}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password', // disable autocomplete and autofill
+                            }}
+                          />
+                        )}
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Autocomplete
+                        id="district-select-demo"
+                        options={optionDistrict}
+                        required
+                        autoHighlight
+                        value={selectedDistrict}
+                        getOptionLabel={(option) => option.label}
+                        onChange={handleAutocompleteChangeDistrict}
+                        renderOption={(props, option) => (
+                          <Box
+                            component="li"
+                            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+                            {...props}
+                          >
+                            {option.label}
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <TextField
+                            {...params}
+                            label="District"
+                            required={selectedCountry?.value && !UAE_COUNTRY_ID}
+                            name="address.district"
+                            onChange={handleTextFieldChangeDistrict}
+                            inputProps={{
+                              ...params.inputProps,
+                              autoComplete: 'new-password', // disable autocomplete and autofill
+                            }}
+                          />
+                        )}
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <RHFTextField label="Pin code" name="pincode" />
+                    </Grid>
                   </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="Full Name" />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="Phone Number" />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <TextField fullWidth label="Address Line 1" />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <TextField fullWidth label="Address Line 2" />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="City" />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="State" />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="District" />
-                  </Grid>
-                  <Grid item xs={12} sm={6}>
-                    <TextField fullWidth label="Postal Code" />
-                  </Grid>
-                </Grid>
-                <Box display="flex" justifyContent="flex-end" mt={3}>
-                  <Button
-                    sx={{
-                      backgroundColor: '#1A447B',
-                      color: 'white',
-                      px: 2,
-                      '&:hover': {
-                        backgroundColor: '#336699',
-                      },
-                    }}
-                    onClick={handleAddNewAddress}
-                  >
-                    Add Address
-                  </Button>
+                  <Box display="flex" justifyContent="flex-end" mt={3}>
+                    <LoadingButton
+                      type="submit"
+                      variant="contained"
+                      size="large"
+                      fullWidth
+                      loading={isSubmitting || loading}
+                      sx={{
+                        backgroundColor: '#1A447B',
+                        color: 'white',
+                        '&:hover': { backgroundColor: '#1A447B', color: 'white' },
+                      }}
+                    >
+                      Add Address
+                    </LoadingButton>
+                  </Box>
                 </Box>
-              </Box>
+              </FormProvider>
             )}
           </Grid>
         </Grid>

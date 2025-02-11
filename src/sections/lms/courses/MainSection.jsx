@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 // import { Image } from '@mui/icons-material';
 import { Box, Stack, CardMedia, Typography } from '@mui/material';
 
-import exclusiveimage from 'src/assets/other/exclusive_badge_new.png';
+import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
 export default function MainSection({ courseDetails }) {
   return (

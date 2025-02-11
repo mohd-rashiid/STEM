@@ -1,11 +1,26 @@
 // eslint-disable-next-line import/no-cycle
-import { TOKEN_PREFIX } from 'src/server/api/http';
+import { TOKEN_PREFIX, OTPTOKEN_PREFIX } from 'src/server/api/http';
 
 import { useDecryptData, useEncryptData } from './useDecryptEncrypt';
 
+export const useSetOtpToken = (otpToken) => {
+  const encryptedToken = useEncryptData(otpToken?.split(`_${OTPTOKEN_PREFIX}_`)[0]);
+  sessionStorage.setItem(OTPTOKEN_PREFIX, encryptedToken);
+};
+export const useGetOtpToken = (key) => {
+  const encryptedToken = sessionStorage.getItem(key);
+
+  const decryptData = useDecryptData(encryptedToken);
+  return decryptData;
+};
+
 export const useSetToken = (token) => {
+  const otpToken = sessionStorage.getItem('otpToken');
   const encryptedToken = useEncryptData(token?.split(`_${TOKEN_PREFIX}_`)[0]);
   sessionStorage.setItem(TOKEN_PREFIX, encryptedToken);
+  if (otpToken) {
+    sessionStorage.removeItem('otpToken');
+  }
 };
 
 export const useGetToken = (key) => {

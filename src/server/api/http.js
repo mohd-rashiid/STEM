@@ -1,9 +1,10 @@
 import axiosApi from 'axios';
 
 // eslint-disable-next-line import/no-cycle
-import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetToken, useGetOtpToken } from 'src/hooks/useHandleSessions';
 
 export const TOKEN_PREFIX = 'token';
+export const OTPTOKEN_PREFIX = 'otpToken';
 
 const env = 'dev'; // dev prod
 
@@ -24,10 +25,12 @@ const axios = axiosApi.create({
 axios.interceptors.request.use(
   (config) => {
     const { token } = useGetToken(TOKEN_PREFIX);
+    const { token: otpToken } = useGetOtpToken(OTPTOKEN_PREFIX);
+
     const { role } = useGetRoles();
 
-    if (token) {
-      config.headers.authorization = `Bearer ${token}`;
+    if (token || otpToken) {
+      config.headers.authorization = otpToken ? `Bearer ${otpToken}` : `Bearer ${token}`;
     }
 
     const handleDashboardApp = () => {

@@ -25,9 +25,9 @@ const Bitrix24Form = () => {
     document.body.appendChild(script);
   };
 
-  const closeForm = () => {
-    isFormVisible.onFalse();
-  };
+  // const closeForm = () => {
+  //   isFormVisible.onFalse();
+  // };
 
   useEffect(() => {
     const handleClickOutside = (event) => {

@@ -101,7 +101,9 @@ const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'))
 
 const StudentCoursesPage = lazy(() => import('src/pages/LMS/StudentCourses'));
 
-const AcademyQuickRegister = lazy(() => import('src/sections/lms/courses/academyQuickRegister'));
+const AcademyQuickRegister = lazy(
+  () => import('src/sections/lms/courses/quikRegister/academyQuickRegister')
+);
 
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
