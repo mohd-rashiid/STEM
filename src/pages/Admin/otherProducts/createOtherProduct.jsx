@@ -66,10 +66,11 @@ export default function CreateOtherProduct() {
     title: Yup.string().required('Title is required'),
     description: Yup.string(),
     category: Yup.string(),
+    base_price: Yup.number(),
     price: Yup.number(),
     offer_price: Yup.number(),
-    partner_commission_amount: Yup.number(),
-    partner_commission_percentage: Yup.number(),
+    // partner_commission_amount: Yup.number(),
+    // partner_commission_percentage: Yup.number(),
     is_payment_required: Yup.boolean(),
   });
 
@@ -78,20 +79,21 @@ export default function CreateOtherProduct() {
       return {
         title: otherProductDetails?.title,
         description: otherProductDetails?.description,
+        base_price: otherProductDetails?.base_price,
         price: otherProductDetails?.price,
         offer_price: otherProductDetails?.offer_price,
-        partner_commission_amount: otherProductDetails?.partner_commission_amount,
-        partner_commission_percentage: otherProductDetails?.partner_commission_percentage,
+
         is_payment_required: otherProductDetails?.is_payment_required,
       };
     }
     return {
       title: '',
       description: '',
+      base_price: 0,
       price: 0,
       offer_price: 0,
-      partner_commission_amount: 0,
-      partner_commission_percentage: 0,
+      // partner_commission_amount: 0,
+      // partner_commission_percentage: 0,
       is_payment_required: false,
     };
   }, [otherProductDetails]);
@@ -148,10 +150,9 @@ export default function CreateOtherProduct() {
     const credentials = {
       state: {
         ...data,
+        base_price: isPaymentRequired ? data?.base_price : 0,
         price: isPaymentRequired ? data?.price : 0,
         offer_price: isPaymentRequired ? data?.offer_price : 0,
-        partner_commission_amount: isPaymentRequired ? data?.partner_commission_amount : 0,
-        partner_commission_percentage: isPaymentRequired ? data?.partner_commission_percentage : 0,
         category: selectedCategory,
         app_banner_images: appBannerPreview,
         web_banner_images: webBannerPreview,
@@ -166,6 +167,8 @@ export default function CreateOtherProduct() {
         updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
       );
     } else {
+      console.log('credentials', credentials);
+
       dispatch(createOtherProduct({ ...credentials, navigate }));
     }
   });

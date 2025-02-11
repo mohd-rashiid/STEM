@@ -239,7 +239,7 @@ const MainFooter = () => {
                   <a
                     href="https://www.facebook.com/StemXpert"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     <FacebookIcon sx={{ marginRight: 1 }} />
@@ -247,7 +247,7 @@ const MainFooter = () => {
                   <a
                     href="https://twitter.com/STEMXpert"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     {' '}
@@ -256,7 +256,7 @@ const MainFooter = () => {
                   <a
                     href="https://www.linkedin.com/company/techgeniusinnovations/"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     <LinkedInIcon sx={{ marginRight: 1 }} />
@@ -264,7 +264,7 @@ const MainFooter = () => {
                   <a
                     href="https://api.whatsapp.com/send?phone=9400451133"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     <WhatsAppIcon sx={{ marginRight: 1 }} />

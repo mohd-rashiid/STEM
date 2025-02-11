@@ -3,16 +3,28 @@ import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Container, CardMedia, Typography } from '@mui/material';
+import { Box, Grid, Paper, Stack, Button, CardMedia, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
 
 import useResponsive from 'src/hooks/useResponsive';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { getPublicCourseDetails } from 'src/server/api/courses';
-import { getAcademyContentsByCourse } from 'src/server/api/content';
+import { TOKEN_PREFIX } from 'src/server/api/http';
+// import { getAllStudentExams } from 'src/server/api/exam';
+import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
+import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
+import { getAllPreivewContents, getPublicCourseDetailsbyTitle } from 'src/server/api/courses';
 
+import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
+import RightCard from 'src/sections/lms/courses/rightCard';
 import ContentList from 'src/sections/lms/courses/contentList';
+import MainSection from 'src/sections/lms/courses/MainSection';
+import CourseOverView from 'src/sections/lms/courses/courseOverView';
+import FreeCourseRightCard from 'src/sections/lms/courses/freeCourseRightcard';
+
 // ----------------------------------------------------------------------
 
 // ----------------------------------------------------------------------
@@ -21,146 +33,359 @@ export default function AcademyCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const isWeb = useResponsive('up', 'sm');
+  const { token } = useGetToken(TOKEN_PREFIX);
 
-  const { contents, loading, courseDetails } = useSelector((state) => ({
-    courseDetails: state.Course.publicCourseDetails,
-    contents: state.content.contents,
-    loading: state.content.loading,
-  }));
+  const { loading, courseDetails, previewContents, academyContents, enrollCheck } = useSelector(
+    (state) => ({
+      courseDetails: state.Course.publicCourseDetails,
+      academyContents: state.content.academyContents,
+      loading: state.content.loading,
+      studentExams: state.exam.studentExams,
+      previewContents: state.Course.previewContents,
+      enrollCheck: state.content.enrollCheck,
+    })
+  );
+
+  const isEnrolled = enrollCheck?.is_enrolled;
+  const courseTitle = params?.title?.replace(/-/g, ' ');
+  console.log('isEnrolled', isEnrolled);
 
   const [pageContent, setPageContent] = useState(1);
-  const totalContent = contents?.total;
+  const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
+  const discountPrice =
+    courseDetails?.price && courseDetails?.offer_price
+      ? courseDetails.price - courseDetails.offer_price
+      : null;
 
   useEffect(() => {
     const credentials = {
-      page: pageContent,
-      search: '',
-      limit: 10,
-      courseId: params?.id,
+      title: courseTitle,
       dispatch,
     };
-    dispatch(getAcademyContentsByCourse(credentials));
-  }, [dispatch, pageContent, params?.id]);
+    dispatch(getPublicCourseDetailsbyTitle(credentials));
+  }, [dispatch, courseTitle]);
 
   useEffect(() => {
-    const credentials = {
-      courseId: params?.id,
-      dispatch,
-    };
-    dispatch(getPublicCourseDetails(credentials));
-  }, [dispatch, params?.id]);
+    if (courseDetails?._id && token) {
+      const credentials = {
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getCheckCourseEnroll(credentials));
+    }
+  }, [courseDetails?._id, dispatch, params.id, token]);
+
+  useEffect(() => {
+    if (courseDetails?._id) {
+      const credentials = {
+        page: pageContent,
+        search: '',
+        limit: 10,
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAcademyCourseContents(credentials));
+    }
+  }, [courseDetails?._id, dispatch, pageContent]);
+
+  // useEffect(() => {
+  //   if (courseDetails?._id && token) {
+  //     const credentials = {
+  //       courseId: courseDetails?._id,
+  //       dispatch,
+  //     };
+  //     dispatch(getAllStudentExams(credentials));
+  //   }
+  // }, [dispatch, courseDetails?._id, token]);
+
+  useEffect(() => {
+    if (courseDetails?._id) {
+      const credentials = {
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getAllPreivewContents(credentials));
+    }
+  }, [dispatch, courseDetails?._id, token]);
 
   return (
     <>
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
-          {/* {!minimal && (
-          <CustomBreadcrumbs
-            heading="Course Details"
-            links={[
-              {
-                name: 'Dashboard',
-                href: paths.dashboard.root,
-              },
-
-              {
-                name: 'Courses',
-                href: paths.dashboard.course,
-              },
-              {
-                name: 'Course View',
-              },
-            ]}
-            action=""
-            sx={{
-              mb: { xs: 3, md: 5 },
-            }}
-          />
-        )} */}
+        <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
           {isWeb ? (
-            <Box display="flex" justifyContent="space-between" mt="14px">
-              <Box>
-                <Typography fontSize={24} fontWeight={700}>
-                  {courseDetails?.title}
-                </Typography>
-                {/* <Label variant="soft" color="success">
-                  {courseDetails?.completion_percentage}% Completed
-                </Label> */}
-                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                  {contents?.total} Sessions{' '}
-                </Typography>
-                <Typography
-                  fontSize={15}
-                  fontWeight={400}
-                  color="#637381"
-                  pt="8px"
-                  width="95%"
-                  textAlign="justify"
-                >
-                  {courseDetails?.description}
-                </Typography>
-              </Box>
+            <Grid container sx={{ position: 'relative' }}>
+              {/* Full-width blue box */}
+              <Grid item xs={12}>
+                <MainSection courseDetails={courseDetails} />
+              </Grid>
 
-              <CardMedia
-                component="img"
-                src={
-                  (courseDetails &&
-                    courseDetails?.images?.length > 0 &&
-                    courseDetails?.images[0]?.url) ||
-                  '/assets/images/lms/academy_bg.png'
-                }
-                sx={{ height: '180px', width: '200px', borderRadius: '8px' }}
-              />
-            </Box>
+              {/* Course content - Left Section */}
+              <Grid item xs={12} sm={4} lg={6} md={5} sx={{ mx: 9 }}>
+                <Box mt={2}>
+                  <CourseOverView
+                    highlights={courseDetails?.highlights}
+                    learningOutcomes={courseDetails?.learning_outcomes}
+                  />
+                  <ContentList
+                    isEnrolled={isEnrolled}
+                    isStudent
+                    sessionData={academyContents}
+                    // schoolCourseData={courseDetails}
+                    courseDetails={courseDetails}
+                    previewContents={previewContents}
+                    page={pageContent}
+                    setPage={setPageContent}
+                    total={totalClassCount}
+                  />
+                </Box>
+              </Grid>
+
+              {/* Sidebar - Right Section */}
+              <Grid item xs={12} sm={4}>
+                {courseDetails?.course_type === 'FREE' ? (
+                  <FreeCourseRightCard
+                    isEnrolled={isEnrolled}
+                    academyContents={academyContents}
+                    courseDetails={courseDetails}
+                    previewContents={previewContents}
+                  />
+                ) : (
+                  <RightCard
+                    isEnrolled={isEnrolled}
+                    academyContents={academyContents}
+                    courseDetails={courseDetails}
+                    discountPrice={discountPrice}
+                    previewContents={previewContents}
+                  />
+                )}
+              </Grid>
+            </Grid>
           ) : (
             <Box mt="14px">
-              <Box>
-                <CardMedia
-                  component="img"
-                  src={
-                    (courseDetails &&
-                      courseDetails?.images?.length > 0 &&
-                      courseDetails?.images[0]?.url) ||
-                    '/assets/images/lms/academy_bg.png'
-                  }
-                  sx={{ height: '220px', width: '100%', borderRadius: '8px' }}
-                />
-              </Box>
               <Box mt={2}>
                 <Typography fontSize={24} fontWeight={700}>
                   {courseDetails?.title}
                 </Typography>
-                {/* <Label variant="soft" color="success">
-                  {courseDetails?.completion_percentage}% Completed
-                </Label> */}
-                <Typography fontSize={16} fontWeight={500} color="#5119B7" pt="8px">
-                  {contents?.total} Sessions{' '}
-                </Typography>
+
                 <Typography
                   fontSize={15}
                   fontWeight={400}
                   color="#637381"
                   pt="8px"
-                  width="95%"
                   textAlign="justify"
                 >
                   {courseDetails?.description}
                 </Typography>
+
+                {/* Ensure proper spacing from the button */}
+                <Box mt={4}>
+                  <CourseOverView
+                    highlights={courseDetails?.highlights}
+                    learningOutcomes={courseDetails?.learning_outcomes}
+                  />
+                  <ContentList
+                    isEnrolled={isEnrolled}
+                    isStudent
+                    sessionData={academyContents}
+                    schoolCourseData={courseDetails}
+                    page={pageContent}
+                    setPage={setPageContent}
+                    total={totalClassCount}
+                  />
+                </Box>
               </Box>
+              <Grid item xs={12} sm={4}>
+                <Paper elevation={2} sx={{ p: 2 }}>
+                  <Stack sx={{ position: 'relative' }}>
+                    <CardMedia
+                      component="img"
+                      image={
+                        (courseDetails &&
+                          courseDetails?.images?.length > 0 &&
+                          courseDetails?.images[0]?.url) ||
+                        '/assets/images/lms/academy_bg.png'
+                      }
+                      sx={{
+                        height: { xs: '180px', sm: '220px', md: '230px' },
+                        width: '100%',
+                        objectFit: 'cover',
+                      }}
+                    />
+
+                    {courseDetails?.is_exclusive && (
+                      <Image
+                        alt="exclusive badge"
+                        src={exclusiveimage}
+                        sx={{
+                          width: '80px',
+                          mt: -5,
+                          alignSelf: 'flex-end',
+                        }}
+                      />
+                    )}
+                  </Stack>
+                  <Box mt={2}>
+                    <Stack spacing={2}>
+                      {/* Duration */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Duration
+                        </Typography>
+                        <Typography variant="body2" fontWeight={500}>
+                          {courseDetails?.duration}
+                        </Typography>
+                      </Stack>
+
+                      {/* Topics Covered */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Topics Covered
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.topicsCovered}
+                        </Typography>
+                      </Stack>
+
+                      {/* Grade */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Grade
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.grade}
+                        </Typography>
+                      </Stack>
+
+                      {/* Language */}
+                      <Stack direction="row" justifyContent="space-between">
+                        <Typography variant="body2" fontWeight={600}>
+                          Language
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                          {courseDetails?.video_language}
+                        </Typography>
+                      </Stack>
+                    </Stack>
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#f5f5f5',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Typography fontWeight={600} sx={{ mb: 1 }}>
+                          Projects
+                        </Typography>
+
+                        {courseDetails?.projects?.map((project, index) => (
+                          <Typography key={index} sx={{ color: '#616161', fontSize: '14px' }}>
+                            • {project}
+                          </Typography>
+                        ))}
+                      </Box>
+                    </Stack>
+
+                    <Stack spacing={2}>
+                      <Box
+                        sx={{
+                          backgroundColor: '#EBF1FA',
+                          borderRadius: '8px',
+                          padding: '16px',
+                          mt: 2,
+                        }}
+                      >
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={500}>
+                            {courseDetails?.title}
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.price}
+                          </Typography>
+                        </Stack>
+
+                        {/* Topics Covered */}
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Marker Kit
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            0
+                          </Typography>
+                        </Stack>
+
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Discount
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {discountPrice}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" justifyContent="space-between">
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            Total
+                          </Typography>
+                          <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                            {courseDetails?.offer_price}
+                          </Typography>
+                        </Stack>
+                      </Box>
+                      <Button
+                        variant="contained"
+                        href={paths.public.course_checkout(courseDetails?._id)}
+                        sx={{
+                          mt: 1,
+                          backgroundColor: '#1B3A61',
+                          color: 'white',
+                          borderRadius: '5px',
+                          textTransform: 'none',
+                          padding: '6px 16px',
+                          fontWeight: 'bold',
+                          '&:hover': {
+                            backgroundColor: '#1A3360',
+                          },
+                        }}
+                      >
+                        Enroll now
+                      </Button>
+
+                      <Stack spacing={2}>
+                        <Box
+                          sx={{
+                            backgroundColor: '#f5f5f5',
+                            borderRadius: '8px',
+                            padding: '16px',
+                            mt: 2,
+                          }}
+                        >
+                          <Stack>
+                            <Typography variant="body2" fontWeight={600}>
+                              Doubt clearance/Support Class
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ mt: 2, color: 'gray' }}
+                              fontWeight={500}
+                            >
+                              Get instant, personalized doubt clearing and in-depth topic insights
+                              by directly interacting with our trainer. sessions, then affordable
+                              paid classes for further inquiry
+                            </Typography>
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Stack>
+                  </Box>
+                </Paper>
+              </Grid>
             </Box>
           )}
-          <ContentList
-            isStudent
-            sessionData={contents}
-            schoolCourseData={courseDetails}
-            page={pageContent}
-            setPage={setPageContent}
-            total={totalClassCount}
-          />
-        </Container>
+        </Box>
       )}
     </>
   );

@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
@@ -34,6 +34,8 @@ export const registerPartnerV2 = createAsyncThunk(
       const URL = '/partner/v2/profile/new';
       const response = await post(URL, state);
       if (response) {
+        useSetToken(response?.token);
+
         if (reset) {
           reset();
         }
@@ -347,6 +349,24 @@ export const getPartnerSchoolDetails = createAsyncThunk(
   async ({ partnerSchoolId, dispatch }) => {
     try {
       const response = await get(`/school/partner/${partnerSchoolId}/`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getAllPartnerCommisionV5 = createAsyncThunk(
+  'Partner/commisionsV5',
+  async ({ dispatch }) => {
+    try {
+      console.log('api call');
+
+      const response = await get(`/partner-commission/me`);
       if (response) {
         return response;
       }

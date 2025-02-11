@@ -1,0 +1,243 @@
+import * as yup from 'yup';
+import PropTypes from 'prop-types';
+import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from 'react-redux';
+import { useForm, Controller, FormProvider } from 'react-hook-form';
+import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
+
+import { LoadingButton } from '@mui/lab';
+import { Box, Stack, TextField, Typography, Autocomplete } from '@mui/material';
+
+import { useRouter } from 'src/routes/hooks';
+
+import { registerAcademyV2 } from 'src/server/api/auth';
+import { getAllGradesPublic } from 'src/server/api/student';
+
+import { RHFTextField } from 'src/components/hook-form';
+import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+
+// Define the schema for form validation
+const schema = yup.object().shape({
+  name: yup.string().required('Full name is required'),
+  phone: yup.string().required('Phone number is required'),
+  grade: yup.string().required('Grade is required'),
+  password: yup
+    .string()
+    .required('Password is required')
+    .min(8, 'Password must be at least 8 characters'),
+  confirmPassword: yup
+    .string()
+    .required('Confirm password is required')
+    .oneOf([yup.ref('password'), null], 'Passwords must match'),
+});
+
+// Default values for the form
+const defaultValues = {
+  name: '',
+  phone: '',
+  grade: '',
+  password: '',
+  confirmPassword: '',
+};
+
+export default function QuickRegisterForm({ email, courseId, courseType, title }) {
+  const { grades, loading } = useSelector((state) => ({
+    grades: state.student.grades,
+    loading: state.student.loading,
+  }));
+
+  const methods = useForm({
+    resolver: yupResolver(schema),
+    defaultValues,
+  });
+
+  const router = useRouter();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const [selectedCode, setSelectedCode] = useState('91');
+  const [gradeSearchValue, setGradeSearchValue] = useState('');
+  const [selectedGrade, setSelectedGrade] = useState('');
+
+  const {
+    reset,
+    handleSubmit,
+    formState: { isSubmitting, errors },
+  } = methods;
+
+  useEffect(() => {
+    const credentials = {
+      search: gradeSearchValue,
+      dispatch,
+    };
+    dispatch(getAllGradesPublic(credentials));
+  }, [dispatch, gradeSearchValue]);
+
+  const onSubmit = (data) => {
+    console.log('Form data submitted:', data);
+    const registerData = {
+      ...data,
+      country_code: selectedCode,
+      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      grade: selectedGrade?.value,
+      email,
+    };
+    const credentials = {
+      state: registerData,
+      reset,
+      router,
+      navigate,
+      courseId,
+      title,
+      courseType,
+      is_quick_register: true,
+      dispatch,
+    };
+    dispatch(registerAcademyV2(credentials));
+  };
+
+  const handlePhoneInputChange = (value, inputName) => {
+    const country_code = getCountryCallingCode(value);
+    setSelectedCode(country_code);
+  };
+
+  const optionGrades = [
+    ...(grades?.grades || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChange = (newValue) => {
+    setSelectedGrade(newValue || '');
+    methods.setValue('grade', newValue?.value || '');
+  };
+
+  const handleTextFieldChange = (event) => {
+    setGradeSearchValue(event.target.value);
+  };
+
+  return (
+    <FormProvider {...methods}>
+      <Stack spacing={3} width="100%" maxWidth={400}>
+        <Box>
+          <Typography variant="h6" fontWeight="bold" mb={1}>
+            Sign Up
+          </Typography>
+          <Typography variant="body2" sx={{ color: '#637381' }}>
+            Only a few steps left
+          </Typography>
+        </Box>
+
+        <Stack component="form" spacing={2} onSubmit={handleSubmit(onSubmit)}>
+          {/* Full Name Field */}
+          <Controller
+            name="name"
+            control={methods.control}
+            render={({ field }) => (
+              <RHFTextField
+                {...field}
+                label="Enter your full name"
+                fullWidth
+                required
+                error={!!errors.name}
+                helperText={errors.name?.message}
+              />
+            )}
+          />
+
+          {/* Phone Number Field */}
+          <RHFPhoneInput
+            name="phone"
+            label="Phone Number"
+            placeholder="Enter Phone Number"
+            required
+            setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+          />
+
+          {/* Grade Field */}
+          <Autocomplete
+            id="grade-select"
+            sx={{ width: '100%' }}
+            options={optionGrades}
+            autoHighlight
+            getOptionLabel={(option) => option.label}
+            onChange={(event, newValue) => handleAutocompleteChange(newValue)}
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Grades"
+                required
+                onChange={handleTextFieldChange}
+                error={!!errors.grade}
+                helperText={errors.grade?.message}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+
+          {/* Password Field */}
+          <Controller
+            name="password"
+            control={methods.control}
+            render={({ field }) => (
+              <RHFTextField
+                {...field}
+                label="Enter password"
+                type="password"
+                required
+                fullWidth
+                error={!!errors.password}
+                helperText={errors.password?.message}
+              />
+            )}
+          />
+
+          {/* Confirm Password Field */}
+          <Controller
+            name="confirmPassword"
+            control={methods.control}
+            render={({ field }) => (
+              <RHFTextField
+                {...field}
+                label="Confirm password"
+                type="password"
+                required
+                fullWidth
+                error={!!errors.confirmPassword}
+                helperText={errors.confirmPassword?.message}
+              />
+            )}
+          />
+
+          {/* Continue Button */}
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            sx={{ bgcolor: '#1A447B', color: 'white', py: 1, borderRadius: 0.5 }}
+            loading={isSubmitting || loading}
+          >
+            Continue
+          </LoadingButton>
+        </Stack>
+      </Stack>
+    </FormProvider>
+  );
+}
+
+QuickRegisterForm.propTypes = {
+  email: PropTypes.any,
+  courseId: PropTypes.any,
+  courseType: PropTypes.any,
+  title: PropTypes.any,
+};

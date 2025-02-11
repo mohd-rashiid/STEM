@@ -34,6 +34,7 @@ import { getAllOtherProducts } from 'src/server/api/otherProduct';
 // import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 
 import { getAllLabModel } from 'src/server/api/labModel';
+import { getAllPartnerCommisionV5 } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -70,15 +71,25 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   // lab model
   const [selectedSchool, setSelectedSchool] = useState('');
 
-  const { loading, courses, otherProducts, labModelList, otherProductLoading, labModelLoading } =
-    useSelector((state) => ({
-      loading: state.Course.loading,
-      courses: state.Course.course,
-      otherProducts: state.otherProducts.allOtherProducts,
-      labModelList: state.labModel.labModel,
-      otherProductLoading: state.otherProducts.loading,
-      labModelLoading: state.labModel.loading,
-    }));
+  const {
+    loading,
+    courses,
+    otherProducts,
+    labModelList,
+    otherProductLoading,
+    labModelLoading,
+    partnerCommission,
+  } = useSelector((state) => ({
+    loading: state.Course.loading,
+    courses: state.Course.course,
+    otherProducts: state.otherProducts.allOtherProducts,
+    labModelList: state.labModel.labModel,
+    otherProductLoading: state.otherProducts.loading,
+    labModelLoading: state.labModel.loading,
+    partnerCommission: state.partner.partnerCommissions,
+  }));
+
+  console.log('partnerCommission', partnerCommission);
 
   console.log('labModelList', labModelList);
 
@@ -110,10 +121,16 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { id: 'images', label: '' },
     { id: 'title', label: 'Course' },
     { id: 'price', label: 'Price' },
-    { id: 'offer_price', label: 'Offer Price' },
+    { id: 'direct_commission', label: 'Direct Commission' },
+    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
+
     { id: 'view', label: '' },
     { id: 'share', label: '' },
   ];
+
+  useEffect(() => {
+    dispatch(getAllPartnerCommisionV5({ dispatch }));
+  }, [dispatch]);
 
   useEffect(() => {
     const courseCredentials = {
@@ -136,7 +153,9 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const OTHER_PRODUCTS_TABLE_HEAD = [
     { id: 'title', label: 'Title' },
     { id: 'price', label: 'Price' },
-    { id: 'commission', label: 'Commission' },
+    // { id: 'commission', label: 'Commission' },
+    { id: 'direct_commission', label: 'Direct Commission' },
+    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
     { id: 'created_on', label: 'Created On' },
     // { id: 'active', label: 'Active' },
     { id: 'action', label: 'Action' },
@@ -145,6 +164,8 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const LAB_MODELS_TABLE_HEAD = [
     { id: 'title', label: 'Title' },
     { id: 'price', label: 'Price' },
+    { id: 'direct_commission', label: 'Direct Commission' },
+    { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
     // { id: 'active', label: 'Active' },
     { id: 'action', label: 'Action' },
   ];
@@ -179,6 +200,10 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       setOtherProductsTableData(otherProducts.otherProducts);
     }
   }, [otherProducts]);
+
+  // useEffect(()=>{
+  //   dispatch(getAllLabPartnerCommision(credentials));
+  // },[dispatch])
 
   useEffect(() => {
     const credentials = {
@@ -247,6 +272,17 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     { value: 'partnership', label: 'Partnership' },
     { value: 'lab_meodels', label: 'Lab Models' },
   ];
+
+  const partnerCommissions = partnerCommission?.partnerCommissions || [];
+  const course = partnerCommissions.find((item) => item?.sale_item_type === 'course');
+  const otherProduct = partnerCommissions.find((item) => item?.sale_item_type === 'other');
+  const partnership = partnerCommissions.find((item) => item?.sale_item_type === 'partnership');
+  const school = partnerCommissions.find((item) => item?.sale_item_type === 'school');
+
+  const otherProductValue = activeTab === 'otherproduct' ? otherProduct : partnership;
+
+  console.log('otherProduct', otherProduct);
+
   return (
     <Card>
       <Tabs
@@ -328,6 +364,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                 <TableBody className="course-table" sx={{ minHeight: '500px' }}>
                   {(tableData || []).map((row) => (
                     <SaleItemTableRow
+                      course={course}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}
@@ -395,6 +432,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                   <TableBody>
                     {otherProductsTableData?.map((row) => (
                       <OtherProductsTableRowSaleItem
+                        otherProduct={otherProductValue}
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}
@@ -456,6 +494,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                   <TableBody>
                     {otherProductsTableData?.map((row) => (
                       <OtherProductsTableRowSaleItem
+                        otherProduct={otherProductValue}
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}
@@ -518,6 +557,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                   <TableBody>
                     {labModelsTableData?.map((row) => (
                       <LabmodelTableRow
+                        school={school}
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}

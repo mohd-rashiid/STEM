@@ -21,6 +21,9 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
+import MetaHead from 'src/utils/metaHead';
+
+
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import EnquiryForm from 'src/sections/landingPage/segment/enquiryForm';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
@@ -125,6 +128,50 @@ export default function CollagePage() {
                   backgroundColor: 'white',
                 },
               }}
+
+      <MetaHead
+        title="Learn AI and Machine Learning: Top Online Courses for College Students"
+        description="Explore AI, Machine Learning, Robotics, and Coding courses online for college students in India. Gain hands-on skills in emerging technologies and start your tech journey!"
+        keywords=" 
+        Artificial Intelligence Courses Online 
+        Machine Learning Online Course 
+        Artificial Intelligence Courses in India 
+        Emerging Technology
+        Machine Learning Courses Online 
+        Professional Courses in India 
+        Basics of Machine Learning 
+        AI Learning Courses 
+        Best AI and ML Courses in India 
+        Machine Learning Courses for Beginners"
+        h1="AI, Robotics, and Coding Courses for College Students"
+        h2="Explore AI, Robotics, and Coding: Courses for College Students"
+        openGraph={{
+          title: 'AI, Robotics, Machine Learning, and Coding Courses for College Students',
+          description:
+            'Explore Artificial Intelligence, Machine Learning, Robotics, and Coding courses for college students in India. Our professional courses cover AI technology, basics of machine learning, and emerging technologies. Gain hands-on skills to excel in the best AI and ML courses for beginners and beyond.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+            alt: 'College students learning AI and Robotics online Hands-on Coding and Machine Learning courses for college students Emerging technology courses for college students in India AI and Robotics classes designed for college learners College students exploring AI, Robotics, and Coding skills',
+          },
+        }}
+        twitter={{
+          title: 'AI, Robotics, Machine Learning, and Coding Courses for College Students',
+          description:
+            'Join AI, Robotics, Machine Learning, and Coding courses for college students in India. Learn emerging technologies, gain hands-on skills, and build your career with professional online and offline courses.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
+        }}
+      />
+
+      <StyledRoot>
+        {isMobile === true ? (
+          <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
+            <Grid
+              container
+              spacing={2}
+              className="image-container"
+              sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 2 }}
             >
               <CloseIcon
                 sx={{

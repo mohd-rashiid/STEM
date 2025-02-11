@@ -1,0 +1,367 @@
+import PropTypes from 'prop-types';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
+
+import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
+
+import { paths } from 'src/routes/routes/paths';
+
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
+import { TOKEN_PREFIX } from 'src/server/api/http';
+import PlayCircle from 'src/assets/other/play_circle.svg';
+
+import Label from 'src/components/label';
+
+import PreviewModal from './PreviewModal';
+
+export default function RightCard({
+  courseDetails,
+  discountPrice,
+  previewContents,
+  isEnrolled,
+  academyContents,
+}) {
+  const [openModal, setOpenModal] = useState(false);
+  const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
+
+  const navigate = useNavigate();
+  const { token } = useGetToken(TOKEN_PREFIX);
+
+  const courseTitle = courseDetails?.title;
+
+  const CourseEnroll = () => {
+    if (isEnrolled) {
+      navigate(
+        academyContents?.contents?.length > 0
+          ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+          : paths.public.course_view(courseTitle)
+      );
+    } else {
+      // eslint-disable-next-line no-unused-expressions
+      token
+        ? navigate(paths.public.course_checkout(courseDetails?._id))
+        : navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+    }
+  };
+
+  const handleVideoClick = (videoUrl) => {
+    setCurrentVideoUrl(videoUrl);
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+    setCurrentVideoUrl(null);
+  };
+
+  // Get the last element of the topicsCovered array
+  // eslint-disable-next-line no-unsafe-optional-chaining
+  const lastElement = courseDetails?.topics_covered?.length - 1;
+  const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
+  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
+
+  return (
+    <Box
+      sx={{
+        p: 1,
+        position: 'absolute',
+        top: '22px',
+        right: '100px',
+        width: 350,
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+        backgroundColor: 'white',
+      }}
+    >
+      <Stack sx={{ position: 'relative' }}>
+        {/* Video Player for the First Content in previewContents */}
+        {previewContents?.contents && (
+          <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
+            <Box
+              variant="contained"
+              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+              sx={{
+                width: '100%',
+                height: '100%',
+                cursor: 'pointer',
+                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/hqdefault.jpg)`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
+                borderRadius: 0,
+                color: 'white',
+                padding: '6px 16px',
+                fontWeight: 'bold',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                position: 'relative',
+              }}
+            >
+              {/* Play Button - Centered */}
+              <CardMedia
+                component="img"
+                alt="exclusive badge"
+                src={PlayCircle}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '64px',
+                  height: '64px',
+                  cursor: 'pointer',
+                }}
+              />
+              <Typography
+                fontWeight="bold"
+                color="white"
+                sx={{
+                  position: 'absolute',
+                  bottom: '16px', // Fixed to the bottom with some spacing
+                  left: '50%',
+                  transform: 'translateX(-50%)', // Centers it horizontally
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Preview this course
+              </Typography>
+            </Box>
+          </Box>
+        )}
+
+        {/* Display Course Details */}
+        {courseDetails && (
+          <Box mt={1.5} p={2}>
+            {isEnrolled && (
+              <Stack spacing={2}>
+                <Button
+                  variant="contained"
+                  onClick={() => {
+                    if (token) {
+                      CourseEnroll();
+                    } else {
+                      navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                    }
+                  }}
+                  sx={{
+                    mb: 2,
+                    backgroundColor: '#1A447B',
+                    color: 'white',
+                    borderRadius: '5px',
+                    textTransform: 'none',
+                    padding: '10px 18px',
+                    width: '100%',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                      backgroundColor: '#1A3360',
+                    },
+                  }}
+                >
+                  Go to course
+                </Button>
+              </Stack>
+            )}
+            <Stack spacing={2}>
+              {/* Duration */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Duration
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {courseDetails?.duration}
+                </Typography>
+              </Stack>
+
+              {/* Topics Covered */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Topics Covered
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {lastTopicCovered}
+                </Typography>
+              </Stack>
+
+              {/* Grade */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Grades
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                  {gradeTitles}
+                </Typography>
+              </Stack>
+
+              {/* Language */}
+              <Stack direction="row" justifyContent="space-between">
+                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                  Language
+                </Typography>
+                <Typography variant="body2" fontWeight={600}>
+                  {courseDetails?.video_language}
+                </Typography>
+              </Stack>
+              {courseDetails?.is_kit_required && (
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                    Require kit
+                  </Typography>
+                  <Label
+                    variant="soft"
+                    sx={{
+                      backgroundColor: '#FFF6D5',
+                      color: '#1A447B',
+                      border: '1px solid #E5C5A1',
+                      p: 1,
+                    }}
+                  >
+                    Yes click here
+                  </Label>
+                </Stack>
+              )}
+            </Stack>
+
+            <Stack spacing={2}>
+              <Box
+                sx={{
+                  backgroundColor: '#FAFAFA',
+                  borderRadius: '8px',
+                  padding: '16px',
+                  mt: 2,
+                }}
+              >
+                <Typography fontWeight={400} sx={{ mb: 1 }}>
+                  Projects
+                </Typography>
+
+                {courseDetails?.projects?.map((project, index) => (
+                  <Typography key={index} sx={{ color: '#616161', fontSize: '14px' }}>
+                    • {project}
+                  </Typography>
+                ))}
+              </Box>
+            </Stack>
+            {!isEnrolled && (
+              <Button
+                variant="contained"
+                // href={`${token ? paths.public.course_checkout(courseDetails?._id) : `${paths.public.quick_register}?param=${courseDetails?._id}`}`}
+                onClick={() => {
+                  if (token) {
+                    CourseEnroll();
+                  } else {
+                    navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                  }
+                }}
+                sx={{
+                  mt: 1,
+                  backgroundColor: '#1B3A61',
+                  color: 'white',
+                  borderRadius: '5px',
+                  textTransform: 'none',
+                  padding: '10px 18px',
+                  width: '100%',
+                  fontWeight: 'bold',
+                  '&:hover': {
+                    backgroundColor: '#1A3360',
+                  },
+                }}
+              >
+                Enroll now
+              </Button>
+            )}
+
+            {!isEnrolled && (
+              <Stack spacing={2}>
+                <Box
+                  sx={{
+                    borderRadius: '8px',
+                    padding: '12px',
+                    mt: 2,
+                  }}
+                >
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      {courseDetails?.title}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹{courseDetails?.price}
+                    </Typography>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      Marker Kit
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹0
+                    </Typography>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
+                      Discount
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                      ₹{discountPrice?.toFixed(2)}
+                    </Typography>
+                  </Stack>
+
+                  <Divider sx={{ mt: 2, mb: 1, backgroundColor: '#E0E0E0' }} />
+
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography variant="body2" sx={{ mt: 2 }} fontWeight={600}>
+                      Total
+                    </Typography>
+                    <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
+                      ₹{courseDetails?.offer_price}
+                    </Typography>
+                  </Stack>
+                </Box>
+
+                <Stack spacing={2}>
+                  <Box
+                    sx={{
+                      backgroundColor: '#FAFAFA',
+                      borderRadius: '6px',
+                      padding: '10px',
+                      mt: 2,
+                    }}
+                  >
+                    <Stack>
+                      <Typography variant="body2" fontWeight={500}>
+                        Doubt clearance/Support Class
+                      </Typography>
+                      <Typography variant="body2" sx={{ mt: 1.5, color: 'gray' }} fontWeight={500}>
+                        Get instant, personalized doubt clearing and in-depth topic insights by
+                        directly interacting with our trainer. sessions, then affordable paid
+                        classes for further inquiry.
+                      </Typography>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Stack>
+            )}
+          </Box>
+        )}
+      </Stack>
+
+      {/* Video Modal */}
+      {previewContents?.contents?.length > 0 && (
+        <PreviewModal
+          title={courseDetails?.title}
+          open={openModal}
+          videoUrl={currentVideoUrl}
+          onClose={handleCloseModal}
+          previewContents={previewContents}
+        />
+      )}
+    </Box>
+  );
+}
+
+RightCard.propTypes = {
+  courseDetails: PropTypes.any,
+  discountPrice: PropTypes.any,
+  previewContents: PropTypes.any,
+  isEnrolled: PropTypes.any,
+  academyContents: PropTypes.any,
+};

@@ -47,8 +47,11 @@ CreateLabModelDialog.propTypes = {
 const initial = {
   description: '',
   curriculum_data: '',
-  lab_cost: '',
+  // lab_cost: '',
   name: '',
+  base_price: '',
+  price: '',
+  offer_price: '',
   equipment_list: [
     {
       name: '',
@@ -75,6 +78,9 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
     priority: Yup.number(),
+    base_price: Yup.number(),
+    price: Yup.number(),
+    offer_price: Yup.number(),
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
@@ -118,8 +124,10 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     reset,
     control,
     handleSubmit,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
+
+  console.log('errors', errors);
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -147,6 +155,9 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
         description: isUpdate?.description,
         curriculum_data: isUpdate?.curriculum_data,
         lab_cost: isUpdate?.lab_cost,
+        base_price: isUpdate?.base_price,
+        price: isUpdate?.price,
+        offer_price: isUpdate?.offer_price,
         title: isUpdate?.title,
         priority: isUpdate?.priority,
         equipment_list: isUpdate?.equipment_list,
@@ -171,6 +182,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
 
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
+
     const credentialsCreate = {
       state: {
         ...formData,
@@ -395,6 +407,38 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                       // isUpdate={isUpdateData}
                     />
                   </Stack>
+                </Stack>
+
+                <Stack
+                  direction={{ xs: 'column', md: 'row' }}
+                  spacing={2}
+                  sx={{ width: 1, mt: 2, mb: 2 }}
+                >
+                  <RHFTextField
+                    size="small"
+                    name="base_price"
+                    type="Number"
+                    label="Country Partner Base Price"
+                    InputLabelProps={{ shrink: true }}
+                    sx={{ width: '30%' }}
+                  />
+
+                  <RHFTextField
+                    size="small"
+                    name="price"
+                    label="MRP for User"
+                    type="Number"
+                    InputLabelProps={{ shrink: true }}
+                    sx={{ width: '30%' }}
+                  />
+                  <RHFTextField
+                    size="small"
+                    name="offer_price"
+                    label="Offer Price for User"
+                    type="Number"
+                    InputLabelProps={{ shrink: true }}
+                    sx={{ width: '30%' }}
+                  />
                 </Stack>
 
                 <Stack spacing={1.5} mb={2}>

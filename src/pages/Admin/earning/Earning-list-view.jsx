@@ -51,7 +51,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const router = useRouter();
   const confirm = useBoolean();
 
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const { data: partnerTypes } = useGetEncryptLocalData('partnerType');
 
   const { loading, earningList, ExcelData } = useSelector((state) => ({
@@ -80,10 +80,12 @@ export default function EarningListView({ minimal, partnerId }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
+    { id: 'sale_item', label: 'Sale Item' },
+
     { id: 'sale_type', label: 'Sale Value' },
     { id: 'commission', label: 'Commission ' },
     { id: 'partner', label: 'Partner' },
-    { id: 'partner_type', label: 'Partner Type' },
+    // { id: 'partner_type', label: 'Partner Type' },
     { id: 'status', label: 'Status' },
   ];
 

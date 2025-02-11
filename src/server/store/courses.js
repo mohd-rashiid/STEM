@@ -10,9 +10,16 @@ import {
   getAllCoursesList,
   updateCourseDetails,
   getAllPublicCourses,
+  getAllPreivewContents,
   getPublicCourseDetails,
+  getAllCoursesCategories,
+  getPublicCourseDetailsbyTitle,
 } from '../api/courses';
 
+const defaultCourseSearch = {
+  search: '',
+  // other filters and sorts
+};
 export const coursesSlice = createSlice({
   name: 'Course',
   initialState: {
@@ -20,6 +27,9 @@ export const coursesSlice = createSlice({
     error: {},
     // partner
     courses: {},
+    searchCourse: defaultCourseSearch,
+    courseCategories: {},
+    previewContents: {},
     course: {},
     publicCourseDetails: {},
     staffDropList: [],
@@ -28,6 +38,9 @@ export const coursesSlice = createSlice({
   reducers: {
     clearStaffError: (state) => {
       state.error = true;
+    },
+    searchCourseState: (state, action) => {
+      state.searchCourse = action.payload;
     },
   },
   extraReducers: {
@@ -44,6 +57,37 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // get all course cateories
+
+    [getAllCoursesCategories.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllCoursesCategories.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.courseCategories = action.payload;
+      state.error = {};
+    },
+    [getAllCoursesCategories.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all preview contents
+
+    [getAllPreivewContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPreivewContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.previewContents = action.payload;
+      state.error = {};
+    },
+    [getAllPreivewContents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // // get all courses public details
     [getPublicCourseDetails.pending]: (state) => {
       state.loading = true;
@@ -57,6 +101,21 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // // get all courses public details by title
+    [getPublicCourseDetailsbyTitle.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPublicCourseDetailsbyTitle.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.publicCourseDetails = action.payload;
+      state.error = {};
+    },
+    [getPublicCourseDetailsbyTitle.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // // get all courses
     [getAllCourses.pending]: (state) => {
       state.loading = true;
@@ -185,6 +244,6 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError } = coursesSlice.actions;
+export const { clearStaffError, searchCourseState } = coursesSlice.actions;
 
 export default coursesSlice.reducer;

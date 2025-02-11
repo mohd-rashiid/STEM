@@ -59,11 +59,15 @@ export default function SubPartnerEarningList({ filterData }) {
     earningList: state.earning.subPartnerEarning,
   }));
 
+  console.log('earningList', earningList);
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
+    { id: 'sale_item', label: 'Sale Item' },
     { id: 'sale_type', label: 'Sale Value' },
     { id: 'commission', label: 'Commission' },
+    { id: 'partner', label: 'Partner' },
     { id: 'status', label: 'Status' },
   ];
 

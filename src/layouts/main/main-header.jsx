@@ -1,4 +1,4 @@
-import { useSnackbar } from 'notistack';
+// import { useSnackbar } from 'notistack';
 import { useLocation } from 'react-router';
 
 import Stack from '@mui/material/Stack';
@@ -13,7 +13,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';
@@ -23,6 +23,7 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
+import CourseSearchDropdown from 'src/sections/lms/searchbar/CourseSearhDropdown';
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';
@@ -42,26 +43,34 @@ export default function MainHeader() {
   const mobile = useResponsive('down', 'md');
   const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
 
-  const { enqueueSnackbar } = useSnackbar();
-  const { role } = useGetRoles();
+  // const { enqueueSnackbar } = useSnackbar();
+  // const { role } = useGetRoles();
   const { token } = useGetToken(TOKEN_PREFIX);
 
-  const checkUserLogged = () => {
-    if (!token && role !== 'student') {
-      enqueueSnackbar('To access the exam material, kindly log in', {
-        variant: 'info',
-        autoHideDuration: 5000,
-      });
-      return false;
-    }
-    return true;
+  // const checkUserLogged = () => {
+  //   if (!token && role !== 'student') {
+  //     enqueueSnackbar('To access the exam material, kindly log in', {
+  //       variant: 'info',
+  //       autoHideDuration: 5000,
+  //     });
+  //     return false;
+  //   }
+  //   return true;
+  // };
+
+  // const handleExamViewClick = () => {
+  //   const logged = checkUserLogged();
+  //   if (logged) {
+  //     router.push(paths.auth.exams);
+  //   }
+  // };
+
+  const handleCoursesViewClick = () => {
+    router.push(paths.public.student_courses);
   };
 
-  const handleExamViewClick = () => {
-    const logged = checkUserLogged();
-    if (logged) {
-      router.push(paths.auth.exams);
-    }
+  const handleProfileViewClick = () => {
+    router.push(paths.auth.student_profile);
   };
 
   // const handleResourceViewClick = () => {
@@ -82,7 +91,7 @@ export default function MainHeader() {
         alignItems="center"
         justifyContent="center"
         padding={1}
-        sx={{ backgroundColor: colors.stem_blue }}
+        sx={{ backgroundColor: '#B20000' }}
       >
         <Typography
           variant={mobile ? 'caption' : 'body2'}
@@ -148,7 +157,12 @@ export default function MainHeader() {
               }}
             />
           </Stack> */}
-          {mdUp && <CourseSearchBar />}
+          {mdUp &&
+            (location.pathname === `${paths.public.academy_landing}/home` ? (
+              <CourseSearchBar />
+            ) : (
+              <CourseSearchDropdown />
+            ))}
           {/* <Box sx={{ flexGrow: 1 }} /> */}
 
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -164,13 +178,31 @@ export default function MainHeader() {
               {!token && mdUp && (
                 <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />
               )}
-              {mdUp && (
+              {/* {mdUp && (
                 <Button
                   onClick={handleExamViewClick}
                   variant="outlined"
                   sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
                 >
                   My Exams
+                </Button>
+              )} */}
+              {token && mdUp && (
+                <Button
+                  onClick={handleProfileViewClick}
+                  variant="outlined"
+                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                >
+                  Account
+                </Button>
+              )}
+              {token && mdUp && (
+                <Button
+                  onClick={handleCoursesViewClick}
+                  variant="outlined"
+                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                >
+                  My Learning
                 </Button>
               )}
               {/* {mdUp &&
