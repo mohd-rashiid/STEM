@@ -62,8 +62,8 @@ const CheckoutPage = () => {
   }));
 
   console.log('courseDetails', courseDetails);
-  const {price, offer_price, title } = courseDetails
-  const discountPrice = price - offer_price
+  const { price, offer_price, title } = courseDetails;
+  const discountPrice = price - offer_price;
   useEffect(() => {
     const credentials = {
       courseId: param?.id,
@@ -616,8 +616,8 @@ const CheckoutPage = () => {
               <Typography variant="body1" fontWeight={400} color="gray">
                 Discount
               </Typography>
-              <Typography variant="body2" sx={{color:'#00A76F'}}>
-              ₹ {discountPrice?.toFixed(2)}
+              <Typography variant="body2" sx={{ color: '#00A76F' }}>
+                ₹ {discountPrice?.toFixed(2)}
               </Typography>
             </Box>
             <Box display="flex" justifyContent="space-between">
@@ -625,7 +625,7 @@ const CheckoutPage = () => {
                 Total
               </Typography>
               <Typography variant="body2" fontWeight="bold">
-              ₹ {offer_price}
+                ₹ {offer_price}
               </Typography>
             </Box>
           </Paper>

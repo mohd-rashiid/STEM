@@ -247,7 +247,6 @@ export default function AcademyContentView({ minimal }) {
                   ))}
                 </Tabs>
                 <TabContent activeTab={activeTab} />
-                
               </Stack>
             </Grid>
           </Grid>

@@ -1,4 +1,3 @@
-
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 
@@ -101,5 +100,3 @@ CustomCountryListPopover.propTypes = {
   countryCode: PropTypes.any,
   onClickCountry: PropTypes.any,
 };
-
-

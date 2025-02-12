@@ -25,8 +25,8 @@ function CourseSearchBar() {
     if (!hasScrolled.current) {
       const scrollAmount = window.innerHeight * 0.97;
       window.scrollBy({
-        top: scrollAmount, 
-        behavior: 'smooth', 
+        top: scrollAmount,
+        behavior: 'smooth',
       });
       hasScrolled.current = true;
     }
