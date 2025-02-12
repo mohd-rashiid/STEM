@@ -57,8 +57,6 @@ export default function AcademyContentView({ minimal }) {
     })
   );
 
-  console.log('academyContentsAll', academyContentsAll);
-
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   const [pageContent, setPageContent] = useState(1);
@@ -104,7 +102,6 @@ export default function AcademyContentView({ minimal }) {
     TABS.push({ value: 'document', label: 'Support Materials' });
   // if (academycontentDetails?.content?.training_pdf_url)
   //   TABS.push({ value: 'training', label: 'Training Material' });
-
   // const toggleDescription = (key) => {
   //   setExpanded((prev) => ({
   //     ...prev,
@@ -250,11 +247,7 @@ export default function AcademyContentView({ minimal }) {
                   ))}
                 </Tabs>
                 <TabContent activeTab={activeTab} />
-                <Box pl={5} py={3}>
-                  <Typography alignItems="start" sx={{ color: '#637381' }}>
-                    {academycontentDetails?.content?.description}
-                  </Typography>
-                </Box>
+                
               </Stack>
             </Grid>
           </Grid>

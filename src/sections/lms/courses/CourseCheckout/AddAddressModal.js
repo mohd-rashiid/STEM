@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useMemo, useState, useEffect } from 'react';
-import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import { Box, Grid, Modal, Button, TextField, Typography, Autocomplete } from '@mui/material';
@@ -14,7 +14,8 @@ import { getAllState, getAllDistrict } from 'src/server/api/address';
 import { createBillingAddress, updateBillingAddress } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import RHFPhoneField from 'src/components/hook-form/phone-input-custom-new';
 
 const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate }) => {
   const dispatch = useDispatch();
@@ -188,15 +189,15 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
     })),
   ];
 
-  const handlePhoneInputChange = (value, inputName) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedCode(country_code);
-  };
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
 
   const onSubmit = handleSubmit(async (data) => {
     const registerData = {
       ...data,
-      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
+      phone: data?.phone,
       country_code: selectedCode,
       country: selectedCountry?.value || null,
       state: selectedState?.value || null,
@@ -219,7 +220,6 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
     } else {
       dispatch(createBillingAddress(credentials));
     }
-    console.log('registerData', registerData);
   });
 
   return (
@@ -253,14 +253,22 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
                 <RHFTextField label="Full Name" required name="full_name" type="text" />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <RHFPhoneInput
+                <RHFPhoneField
+                  name="phone"
+                  label="Phone"
+                  // required={input?.is_required}
+                  countryCode={selectedCode}
+                  setCountryCode={setSelectedCode}
+                />
+
+                {/* <RHFPhoneInput
                   name="phone"
                   label="Phone"
                   placeholder="Enter Phone"
                   required
                   value={addressForEdit?._id ? addressForEdit?.phone : ''}
                   setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-                />
+                /> */}
               </Grid>
               <Grid item xs={12}>
                 <RHFTextField label="Address Line" required name="address" />

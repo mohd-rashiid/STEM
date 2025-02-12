@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import { useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -31,6 +32,7 @@ import {
   getAllbillingAddress,
   createBillingAddress,
   deleteBlillingAddress,
+  getPublicCourseDetails,
 } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -40,14 +42,35 @@ import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
   const dispatch = useDispatch();
-  const { loading, countryList, stateList, districtList, billingAddresses, studentProfile } =
-    useSelector((state) => ({
-      countryList: state.country.country,
-      stateList: state.address.state,
-      districtList: state.address.district,
-      billingAddresses: state.Course.billingAddresses,
-      studentProfile: state.auth.profile,
-    }));
+  const param = useParams();
+
+  const {
+    loading,
+    countryList,
+    stateList,
+    districtList,
+    billingAddresses,
+    studentProfile,
+    courseDetails,
+  } = useSelector((state) => ({
+    countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
+    billingAddresses: state.Course.billingAddresses,
+    studentProfile: state.auth.profile,
+    courseDetails: state.Course.publicCourseDetails,
+  }));
+
+  console.log('courseDetails', courseDetails);
+  const {price, offer_price, title } = courseDetails
+  const discountPrice = price - offer_price
+  useEffect(() => {
+    const credentials = {
+      courseId: param?.id,
+      dispatch,
+    };
+    dispatch(getPublicCourseDetails(credentials));
+  }, [dispatch, param?.id]);
 
   useEffect(() => {
     if (billingAddresses?.billingAddresses) {
@@ -344,11 +367,11 @@ const CheckoutPage = () => {
                           </Typography>
                           <Typography color="gray">
                             {address?.state?.name},{address?.district?.name}
+                            {address?.pincode}
                           </Typography>
-                          <Typography color="gray">{address?.pincode}</Typography>
                           <Typography color="gray">{address?.email}</Typography>
                         </Box>
-                        <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                        <Box sx={{ display: 'flex', gap: 1, mt: 2, mb: 2 }}>
                           <Button
                             variant="text"
                             color="error"
@@ -572,29 +595,29 @@ const CheckoutPage = () => {
 
             <Box display="flex" justifyContent="space-between" sx={{ mt: 3 }}>
               <Typography variant="body1" color="gray">
-                {summary.course}
+                {title}
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2"> ₹{price}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1" color="gray">
                 {summary.makerKit}
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2">0</Typography>
             </Box>
             <Divider sx={{ marginBottom: '1rem', mt: 2 }} />
             <Box display="flex" justifyContent="space-between">
               <Typography variant="body1" color="gray">
                 Sub total
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2"> ₹ {price}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1" fontWeight={400} color="gray">
                 Discount
               </Typography>
-              <Typography variant="body2" color="green">
-                {summary.discount}
+              <Typography variant="body2" sx={{color:'#00A76F'}}>
+              ₹ {discountPrice?.toFixed(2)}
               </Typography>
             </Box>
             <Box display="flex" justifyContent="space-between">
@@ -602,7 +625,7 @@ const CheckoutPage = () => {
                 Total
               </Typography>
               <Typography variant="body2" fontWeight="bold">
-                {summary.total}
+              ₹ {offer_price}
               </Typography>
             </Box>
           </Paper>
@@ -619,7 +642,7 @@ const CheckoutPage = () => {
                   color: '#fff',
                 }}
               >
-                Pay {summary.total}
+                Pay {offer_price}
               </Button>
             </Stack>
             <Stack direction="row" spacing={3} mt={2} mb={1} justifyContent="center">

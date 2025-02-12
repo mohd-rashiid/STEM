@@ -43,9 +43,6 @@ function CourseSearchDropdown() {
     loading: state.Course.loading,
     courseList: state.Course.course,
   }));
-
-  console.log(courseList);
-
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleClose = useCallback(() => {

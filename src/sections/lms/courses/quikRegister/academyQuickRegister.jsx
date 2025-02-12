@@ -52,8 +52,6 @@ export default function AcademyQuickRegister() {
 
   const [step, setStep] = useState('email');
 
-  console.log('step', step);
-  console.log('quickRegisterData', quickRegisterData);
 
   useEffect(() => {
     // Reset to email step and clear auth data on component mount

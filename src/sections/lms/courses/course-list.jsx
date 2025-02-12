@@ -9,7 +9,7 @@ import CourseItem from './course-item';
 // ----------------------------------------------------------------------
 
 export default function CourseList({ course, page, setPage, total }) {
-  const totalPages = Math.ceil(total / 8);
+  const totalPages = Math.ceil(total / 12);
   return (
     <>
       {course?.length > 0 && (

@@ -48,7 +48,6 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
-  console.log('isEnrolled', isEnrolled);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = academyContents?.total;

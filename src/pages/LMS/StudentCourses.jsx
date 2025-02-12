@@ -23,6 +23,7 @@ import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
 import Label from 'src/components/label';
 import Image from 'src/components/image';
+import EmptyContent from 'src/components/empty-content';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -38,8 +39,10 @@ export default function StudentCourses() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
 
-  console.log('search', search);
-
+  console.log(studentCourses);
+  
+  console.log();
+  
   useEffect(() => {
     // const filterData = {
     //   search,
@@ -117,100 +120,106 @@ export default function StudentCourses() {
           onChange={handleSearch}
         />
 
-        <Grid container spacing={2} mt={2}>
-          {displayedCourses.map((course) => (
-            <Grid item xs={12} sm={6} md={3} key={course.id}>
-              <Card
+<Grid container spacing={2} mt={2}>
+  {total === 0 ? (
+    <Grid item xs={12}>
+      <EmptyContent filled title="No enrolled courses" sx={{ py: 10 }} />
+    </Grid>
+  ) : (
+    displayedCourses.map((course) => (
+      <Grid item xs={12} sm={6} md={3} key={course.id}>
+        <Card
+          sx={{
+            borderRadius: 2,
+            boxShadow: 1,
+            overflow: 'hidden',
+            transition: '0.3s',
+            '&:hover': { boxShadow: 4 },
+          }}
+        >
+          <Link
+            to={paths.public.course_view(course?.course?.title.replace(/\s+/g, '-'))}
+            style={{ textDecoration: 'unset' }}
+          >
+            <CardMedia
+              component="img"
+              height="180"
+              image={course.image || '/assets/images/lms/academy_bg.png'}
+              alt={course.title}
+            />
+            {course?.course?.is_exclusive && (
+              <Image
+                alt="exclusive badge"
+                src={exclusiveimage}
                 sx={{
-                  borderRadius: 2,
-                  boxShadow: 1,
-                  overflow: 'hidden',
-                  transition: '0.3s',
-                  '&:hover': { boxShadow: 4 },
+                  position: 'absolute',
+                  top: 157,
+                  right: 18,
+                  width: 50,
+                  height: 'auto',
+                }}
+              />
+            )}
+            <CardContent sx={{ position: 'relative' }}>
+              {course?.course?.grades.length > 0 &&
+                course?.course?.grades.map((grade, index) => (
+                  <Label
+                    key={index}
+                    variant="soft"
+                    sx={{
+                      mt: 1,
+                      position: 'absolute',
+                      top: -1,
+                      left: 13,
+                      ml: 1,
+                      background: '#FFF6E5',
+                      color: '#66625C',
+                      borderRadius: 2,
+                    }}
+                  >
+                    {grade?.title}
+                  </Label>
+                ))}
+
+              <Typography
+                fontSize={14}
+                fontWeight={600}
+                mt={1.5}
+                mb={1}
+                sx={{ color: '#1A447B' }}
+              >
+                {course.title}
+              </Typography>
+
+              <LinearProgress
+                variant="determinate"
+                value={course.completion_percentage}
+                sx={{
+                  height: 5,
+                  borderRadius: 1,
+                  backgroundColor: '#e0e0e0',
+                  '& .MuiLinearProgress-bar': {
+                    backgroundColor: '#1A447B',
+                  },
+                }}
+              />
+              <Typography
+                sx={{
+                  color: 'black',
+                  fontSize: 12,
+                  fontWeight: 500,
+                  marginTop: 0.5,
                 }}
               >
-                <Link to={paths.public.course_view(course?.course?._id)}>
-                  {' '}
-                  <CardMedia
-                    component="img"
-                    height="180"
-                    image={course.image || '/assets/images/lms/academy_bg.png'}
-                    alt={course.title}
-                  />
-                </Link>
-                {course?.course?.is_exclusive && (
-                  // <CardMedia
-                  // component='img'
-                  //   alt="exclusive badge"
-                  //   src={exclusiveimage}
-                  //   sx={{
-                  //     width: '50px', // Adjust size as needed
-                  //     height: 'auto',
-                  //   }}
-                  // />
-                  <Image
-                    alt="exclusive badge"
-                    src={exclusiveimage}
-                    sx={{
-                      position: 'absolute',
-                      top: 147,
-                      right: 16,
-                      color: 'white',
-                    }}
-                  />
-                )}
-
-                <CardContent sx={{ position: 'relative' }}>
-                  {course?.course?.grades.length > 0 &&
-                    course?.course?.grades.map((grade, index) => (
-                      <Label
-                        key={index} // Add key to prevent React warnings
-                        variant="soft"
-                        sx={{
-                          mt: 1,
-                          position: 'absolute',
-                          top: -1,
-                          left: 13,
-                          ml: 1,
-                          background: '#FFF6E5',
-                          color: '#66625C',
-                          borderRadius: 2,
-                        }}
-                      >
-                        {grade?.title}
-                      </Label>
-                    ))}
-
-                  <Typography
-                    fontSize={14}
-                    fontWeight={600}
-                    mt={1.5}
-                    mb={1}
-                    sx={{ color: '#1A447B' }}
-                  >
-                    {course.title}
-                  </Typography>
-
-                  <LinearProgress
-                    variant="determinate"
-                    value={course.completion_percentage}
-                    sx={{
-                      height: 5,
-                      borderRadius: 1,
-                      backgroundColor: '#e0e0e0',
-                      '& .MuiLinearProgress-bar': {
-                        backgroundColor: '#1A447B', // Progress color
-                      },
-                    }}
-                  />
-                  <Typography fontSize={12} fontWeight={500} mt={0.5}>
-                    {course.completion_percentage}% completed
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
+                {course.completion_percentage}% completed
+              </Typography>
+            </CardContent>
+          </Link>
+        </Card>
+      </Grid>
+    ))
+  )}
+</Grid>
       </Box>
 
       <Stack sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 5, mb: 4 }}>

@@ -159,7 +159,7 @@ export default function MainHeader() {
           </Stack> */}
           {mdUp &&
             (location.pathname === `${paths.public.academy_landing}/home` ? (
-              <CourseSearchBar />
+              <CourseSearchBar   />
             ) : (
               <CourseSearchDropdown />
             ))}

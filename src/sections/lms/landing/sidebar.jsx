@@ -1,10 +1,41 @@
 import PropTypes from 'prop-types';
+import { useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { Box, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
 
 const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   const categoryList = courseCategoriesList?.courseCategories || [];
   const courses = [...categoryList];
+
+  const location = useLocation();
+  const hasScrolled = useRef(false);
+
+  const handleScroll = () => {
+    if (!hasScrolled.current) {
+      const scrollAmount = window.innerHeight * 0.97;
+      window.scrollBy({
+        top: scrollAmount,
+        behavior: 'smooth',
+      });
+      hasScrolled.current = true;
+    }
+  };
+
+  useEffect(() => {
+    if (location?.state) {
+      setTimeout(() => {
+        handleScroll();
+      }, 500);
+    }
+  }, [location?.state]);
+
+  const handleSelectCategories = (course) => {
+    setSelectedCourseCategory(course);
+    setTimeout(() => {
+      handleScroll();
+    }, 500);
+  };
 
   return (
     <Box
@@ -17,15 +48,9 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
       }}
     >
       <Stack
-        variant="permanent"
-        anchor="left"
         sx={{
           width: 240,
           flexShrink: 0,
-          '& .MuiDrawer-paper': {
-            width: 240,
-            boxSizing: 'border-box',
-          },
         }}
       >
         <Box>
@@ -34,8 +59,9 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
           </Typography>
           <List>
             {courses.map((course, index) => (
-              <ListItem key={index}>
+              <ListItem key={index} onClick={() => handleSelectCategories(course)}>
                 <ListItemText
+                  primary={course.title}
                   sx={{
                     color: '#1A447B',
                     cursor: 'pointer',
@@ -43,8 +69,6 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
                       color: '#0F305D',
                     },
                   }}
-                  primary={course.title}
-                  onClick={() => setSelectedCourseCategory(course)}
                 />
               </ListItem>
             ))}
@@ -55,9 +79,15 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   );
 };
 
-export default Sidebar;
-
 Sidebar.propTypes = {
-  courseCategoriesList: PropTypes.any,
-  setSelectedCourseCategory: PropTypes.any,
+  courseCategoriesList: PropTypes.shape({
+    courseCategories: PropTypes.arrayOf(
+      PropTypes.shape({
+        title: PropTypes.string.isRequired,
+      })
+    ),
+  }),
+  setSelectedCourseCategory: PropTypes.func.isRequired,
 };
+
+export default Sidebar;
