@@ -24,7 +24,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
     stateList: state.address.state,
     districtList: state.address.district,
   }));
-  
+
   const [selectedCode, setSelectedCode] = useState('91');
   const [selectedCountry, setSelectedCountry] = useState({ label: '', value: '' });
   const [searchValue, setSearchValue] = useState('');
@@ -47,15 +47,15 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
 
   const defaultValues = useMemo(
     () => ({
-      full_name:  addressForEdit?._id  ? addressForEdit?.full_name : '',
-      phone:  addressForEdit?._id  ? addressForEdit?.phone : '',
+      full_name: addressForEdit?._id ? addressForEdit?.full_name : '',
+      phone: addressForEdit?._id ? addressForEdit?.phone : '',
       email: email || '',
-      partner_code:  addressForEdit?._id  ? addressForEdit?.partner_code : '',
-      address:  addressForEdit?._id  ? addressForEdit?.address : '',
+      partner_code: addressForEdit?._id ? addressForEdit?.partner_code : '',
+      address: addressForEdit?._id ? addressForEdit?.address : '',
       state: addressForEdit?._id ? addressForEdit?.state?.name : '',
-      district:  addressForEdit?._id  ? addressForEdit?.district?.name : '',
-      country:  addressForEdit?._id  ? addressForEdit?.country?.name : '',
-      pincode:  addressForEdit?._id  ? addressForEdit?.pincode : '',
+      district: addressForEdit?._id ? addressForEdit?.district?.name : '',
+      country: addressForEdit?._id ? addressForEdit?.country?.name : '',
+      pincode: addressForEdit?._id ? addressForEdit?.pincode : '',
     }),
     [addressForEdit, email]
   );
@@ -71,7 +71,6 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
     reset,
   } = methods;
 
-  
   useEffect(() => {
     if (isUpdate && addressForEdit?._id) {
       reset(defaultValues);
@@ -90,8 +89,6 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
       setSelectedCode(addressForEdit?.country_code || '91');
     }
   }, [addressForEdit, isUpdate, reset, defaultValues]);
-
-
 
   const handleModalClose = () => {
     // Reset all fields except email
@@ -207,22 +204,20 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
     };
 
     const credentials = {
-      state:registerData,
+      state: registerData,
       dispatch,
-      handleModalClose
-    }
+      handleModalClose,
+    };
     const credentialsUpdate = {
-      state:registerData,
-      addressId:addressForEdit?._id,
+      state: registerData,
+      addressId: addressForEdit?._id,
       dispatch,
-      handleModalClose
-    }
-    if(isUpdate){
-      dispatch(updateBillingAddress(credentialsUpdate))
-
-    }else{
-      dispatch(createBillingAddress(credentials))
-
+      handleModalClose,
+    };
+    if (isUpdate) {
+      dispatch(updateBillingAddress(credentialsUpdate));
+    } else {
+      dispatch(createBillingAddress(credentials));
     }
     console.log('registerData', registerData);
   });
@@ -241,7 +236,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
         }}
       >
         <Typography variant="h6" ml={2} mb={1}>
-          { addressForEdit?._id  ? 'Edit Address' : 'New Address'}
+          {addressForEdit?._id ? 'Edit Address' : 'New Address'}
         </Typography>
         <FormProvider methods={methods} onSubmit={onSubmit}>
           <Box
@@ -263,7 +258,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
                   label="Phone"
                   placeholder="Enter Phone"
                   required
-                  value={ addressForEdit?._id  ? addressForEdit?.phone : ''}
+                  value={addressForEdit?._id ? addressForEdit?.phone : ''}
                   setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
                 />
               </Grid>
@@ -371,7 +366,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
                   '&:hover': { backgroundColor: '#1A447B', color: 'white' },
                 }}
               >
-                { addressForEdit?._id  ? 'Update Address' : 'Add this Address'}
+                {addressForEdit?._id ? 'Update Address' : 'Add this Address'}
               </LoadingButton>
               <Button onClick={handleModalClose} sx={{ ml: 1, border: '1px solid #919EAB' }}>
                 Cancel

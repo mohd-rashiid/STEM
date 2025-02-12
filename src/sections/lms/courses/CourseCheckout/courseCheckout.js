@@ -84,14 +84,14 @@ const CheckoutPage = () => {
   const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
 
   const RegisterAcademySchema = Yup.object().shape({
-      full_name: Yup.string(),
-      email: Yup.string().email().required('Email is required'),
-      address: Yup.string(),
-      state: Yup.string(),
-      district: Yup.string(),
-      country: Yup.string(), 
-      pincode: Yup.string(),
-    });
+    full_name: Yup.string(),
+    email: Yup.string().email().required('Email is required'),
+    address: Yup.string(),
+    state: Yup.string(),
+    district: Yup.string(),
+    country: Yup.string(),
+    pincode: Yup.string(),
+  });
 
   const defaultValues = useMemo(
     () => ({
@@ -119,7 +119,6 @@ const CheckoutPage = () => {
     formState: { isSubmitting },
   } = methods;
 
-  
   useEffect(() => {
     reset({
       ...defaultValues,
@@ -128,7 +127,6 @@ const CheckoutPage = () => {
   }, [reset, defaultValues, studentProfile?.email]);
 
   const onSubmit = handleSubmit(async (data) => {
-
     const registerData = {
       ...data,
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
@@ -142,7 +140,7 @@ const CheckoutPage = () => {
       dispatch,
     };
     dispatch(createBillingAddress(credentials));
-    reset()
+    reset();
   });
 
   useEffect(() => {
@@ -338,8 +336,12 @@ const CheckoutPage = () => {
                       >
                         <Box>
                           <Typography variant="subtitle1">{address?.full_name}</Typography>
-                          <Typography color="gray" mt={2}>+{address?.country_code} {address?.phone}</Typography>
-                          <Typography color="gray" mt={1.5}>{address?.address}</Typography>
+                          <Typography color="gray" mt={2}>
+                            +{address?.country_code} {address?.phone}
+                          </Typography>
+                          <Typography color="gray" mt={1.5}>
+                            {address?.address}
+                          </Typography>
                           <Typography color="gray">
                             {address?.state?.name},{address?.district?.name}
                           </Typography>
@@ -439,7 +441,7 @@ const CheckoutPage = () => {
                       />
                     </Grid>
                     <Grid item xs={12}>
-                      <RHFTextField label="Address Line  "  name="address" />
+                      <RHFTextField label="Address Line  " name="address" />
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Autocomplete
@@ -478,7 +480,6 @@ const CheckoutPage = () => {
                       <Autocomplete
                         id="state-select-demo"
                         options={optionState}
-                        
                         autoHighlight
                         value={selectedState}
                         getOptionLabel={(option) => option.label}
@@ -555,7 +556,7 @@ const CheckoutPage = () => {
                         '&:hover': { backgroundColor: '#1A447B', color: 'white' },
                       }}
                     >
-                       Add this Address
+                      Add this Address
                     </LoadingButton>
                   </Box>
                 </Box>

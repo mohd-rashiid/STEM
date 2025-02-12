@@ -74,31 +74,31 @@ export const coursesSlice = createSlice({
       state.error = action.error;
     },
 
-  // update billing address
-     [updateBillingAddress.pending]: (state) => {
-       state.loading = true;
-     },
- 
-     [updateBillingAddress.fulfilled]: (state, action) => {
-       const jsonState = covertToJSON(state)?.billingAddresses;
-       const modifiedAddressList = {
-         ...jsonState,
-         billingAddresses: jsonState.billingAddresses?.map((i) =>
-           i._id === action.payload._id ? action?.payload : i
-         ),
-       };
- 
-       state.loading = false;
-       // state.contents = modifiedContentList;
+    // update billing address
+    [updateBillingAddress.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [updateBillingAddress.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.billingAddresses;
+      const modifiedAddressList = {
+        ...jsonState,
+        billingAddresses: jsonState.billingAddresses?.map((i) =>
+          i._id === action.payload._id ? action?.payload : i
+        ),
+      };
+
+      state.loading = false;
+      // state.contents = modifiedContentList;
       //  state.contentDetails = action.payload;
-       state.billingAddresses = modifiedAddressList;
-       state.error = {};
-     },
-     [updateBillingAddress.rejected]: (state, action) => {
-       state.loading = false;
-       state.error = action.error;
-     },
-  // delete billing address
+      state.billingAddresses = modifiedAddressList;
+      state.error = {};
+    },
+    [updateBillingAddress.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // delete billing address
     [deleteBlillingAddress.pending]: (state) => {
       state.loading = true;
     },
@@ -107,7 +107,9 @@ export const coursesSlice = createSlice({
       const jsonState = covertToJSON(state)?.billingAddresses;
       const modifiedAddressList = {
         ...jsonState,
-        billingAddresses: jsonState.billingAddresses?.filter((addresses) => addresses._id !== action.payload),
+        billingAddresses: jsonState.billingAddresses?.filter(
+          (addresses) => addresses._id !== action.payload
+        ),
       };
       state.loading = false;
       state.billingAddresses = modifiedAddressList;
@@ -118,7 +120,6 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     // // get all courses public
     [getAllPublicCourses.pending]: (state) => {
