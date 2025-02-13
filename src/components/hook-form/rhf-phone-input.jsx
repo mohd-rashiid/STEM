@@ -6,24 +6,21 @@ import { PhoneInput } from '../phone-input/phone-input';
 // ----------------------------------------------------------------------
 
 export function RHFPhoneInput({ name, helperText, setSelectedCode, ...other }) {
-  const { control, setValue, watch } = useFormContext();
-  const phoneValue = watch(name); // Get the current value from form state
+  const { control, setValue } = useFormContext();
 
   return (
     <Controller
       name={name}
       control={control}
-      render={({ field }) => (
+      render={({ field, fieldState: { error } }) => (
         <PhoneInput
           {...field}
-          value={phoneValue}
-          onChange={(value) => {
-            setValue(name, value);
-            if (setSelectedCode) {
-              setSelectedCode(value);
-            }
-          }}
-          helperText={helperText}
+          fullWidth
+          value={field.value}
+          onChange={(newValue) => setValue(name, newValue, { shouldValidate: true })}
+          error={!!error}
+          setSelectedCode={setSelectedCode}
+          helperText={error ? error?.message : helperText}
           {...other}
         />
       )}
