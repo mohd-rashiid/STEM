@@ -52,8 +52,8 @@ export default function AcademyQuickRegister() {
   const [step, setStep] = useState('email');
 
   const handleChangeStep = (key) => {
-    setStep(key)
-  }
+    setStep(key);
+  };
 
   console.log(quickRegisterData);
 
