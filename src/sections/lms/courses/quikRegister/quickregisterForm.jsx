@@ -15,8 +15,8 @@ import { useRouter } from 'src/routes/hooks';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { registerAcademyV2 } from 'src/server/api/auth';
 import { getAllGradesPublic } from 'src/server/api/student';
+import { quickRegisterAcademyV2 } from 'src/server/api/auth';
 
 import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
@@ -101,10 +101,9 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
       courseId,
       title,
       courseType,
-      is_quick_register: true,
       dispatch,
     };
-    dispatch(registerAcademyV2(credentials));
+    dispatch(quickRegisterAcademyV2(credentials));
   };
 
   const handlePhoneInputChange = (value) => {

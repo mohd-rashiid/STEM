@@ -20,6 +20,7 @@ import {
   emailVerifyAcademy,
   studentRegisterApi,
   updateStudentProfile,
+  quickRegisterAcademyV2,
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -157,7 +158,19 @@ export const authSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
+    // quick register school details
+    [quickRegisterAcademyV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [quickRegisterAcademyV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [quickRegisterAcademyV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     /// admin login
     [adminLoginApi.pending]: (state) => {
       state.loginLoading = true;

@@ -89,10 +89,6 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     partnerCommission: state.partner.partnerCommissions,
   }));
 
-  console.log('partnerCommission', partnerCommission);
-
-  console.log('labModelList', labModelList);
-
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
     from: '',
