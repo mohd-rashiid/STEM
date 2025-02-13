@@ -24,7 +24,7 @@ export default function CourseListView({
   const notFound = courseList?.total <= 0;
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 5 }}>
+    <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 1 }}>
       <CourseCategories
         list={courseCategoriesList.courseCategories || []}
         selectedCourseCategory={selectedCourseCategory}

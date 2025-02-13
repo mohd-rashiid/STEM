@@ -42,7 +42,7 @@ function CourseCategories({
     ...list,
   ];
 
-  const itemsPerRow = isSmallScreen ? 2 : 5;
+  const itemsPerRow = isSmallScreen ? 2 : 6;
 
   const rows = [];
   for (let i = 0; i < modifiedList.length; i += itemsPerRow * 2) {
@@ -88,8 +88,9 @@ function CourseCategories({
             sx={{
               cursor: 'pointer',
               position: 'absolute',
-              top: 30,
-              left: -35,
+              top: '50%',
+              left: -20,
+              transform: 'translateY(-50%)',
               fontSize: 35,
               borderRadius: '50%',
               boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
@@ -107,8 +108,9 @@ function CourseCategories({
             sx={{
               cursor: 'pointer',
               position: 'absolute',
-              top: 30,
-              right: -13,
+              top: '50%',
+              right: -20,
+              transform: 'translateY(-50%)',
               fontSize: 35,
               borderRadius: '50%',
               boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.1)',
@@ -147,7 +149,7 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
   return (
     <Paper
       sx={{
-        mr: 2,
+        mr: 1,
         position: 'relative',
       }}
     >
@@ -158,15 +160,18 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
         color={check ? 'info' : 'inherit'}
         sx={{
           px: mobile ? 0 : '',
-
-          height: 50, // Height adjustment for two lines of text
+          height: 60, // Adjusted height for two lines of text
           backgroundColor: check ? colors.stem_blue : colors.white,
           color: check ? colors.white : colors.stem_blue,
-          fontWeight: 'bold', // Set the text to bold
+          fontWeight: 'bold',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
         }}
         onClick={onClick}
       >
-        <TextMaxLine variant="body2" line={1}>
+        <TextMaxLine variant="body2" line={2}>
           <Typography sx={{ fontWeight: 'bold' }}>{item?.title}</Typography>
         </TextMaxLine>
       </Button>
