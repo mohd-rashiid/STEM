@@ -18,8 +18,8 @@ export default function AcademyHero() {
   return (
     <Box
       sx={{
-        height: { md: 560 },
-        py: { xs: 10, md: 0 },
+        height: { md: 490 },
+        py: { xs: 7, md: 0 },
         overflow: 'hidden',
         position: 'relative',
       }}
@@ -35,7 +35,7 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box py={5}>
+          <Box py={7}>
             <Stack
               spacing={1.5}
               display="inline-flex"
@@ -115,7 +115,7 @@ export default function AcademyHero() {
           <Box
             sx={{
               width: '220px',
-              height: '80%',
+              height: '90%',
               margin: 3,
               position: 'relative',
               flexShrink: 0,
