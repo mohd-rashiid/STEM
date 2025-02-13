@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import { useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,6 +28,12 @@ import RazorPayLogo from 'src/assets/other/Razorpay.svg';
 import CardVisaLogo from 'src/assets/other/CardVisa.svg';
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import {
+  getAllbillingAddress,
+  createBillingAddress,
+  deleteBlillingAddress,
+  getPublicCourseDetails,
+} from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
@@ -35,52 +42,85 @@ import AddAddressModal from './AddAddressModal';
 
 const CheckoutPage = () => {
   const dispatch = useDispatch();
-  const { loading, countryList, stateList, districtList } = useSelector((state) => ({
+  const param = useParams();
+
+  const {
+    loading,
+    countryList,
+    stateList,
+    districtList,
+    billingAddresses,
+    studentProfile,
+    courseDetails,
+  } = useSelector((state) => ({
     countryList: state.country.country,
     stateList: state.address.state,
     districtList: state.address.district,
+    billingAddresses: state.Course.billingAddresses,
+    studentProfile: state.auth.profile,
+    courseDetails: state.Course.publicCourseDetails,
   }));
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  console.log('courseDetails', courseDetails);
+  const { price, offer_price, title } = courseDetails;
+  const discountPrice = price - offer_price;
+  useEffect(() => {
+    const credentials = {
+      courseId: param?.id,
+      dispatch,
+    };
+    dispatch(getPublicCourseDetails(credentials));
+  }, [dispatch, param?.id]);
+
+  useEffect(() => {
+    if (billingAddresses?.billingAddresses) {
+      setAddresses(billingAddresses?.billingAddresses);
+    }
+  }, [billingAddresses?.billingAddresses]);
+
   const [addresses, setAddresses] = useState([]);
+  const [addressForEdit, setAddressEdit] = useState({});
+  const [isUpdate, setIsUpdate] = useState(false);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState('91');
   const [selectedCountry, setSelectedCountry] = useState({
     label: '',
     value: '',
   });
   const [searchValue, setSearchValue] = useState('');
-  // state
   const [selectedState, setSelectedState] = useState({
     label: '',
     value: '',
   });
   const [searchValueState, setSearchValueSate] = useState('');
-
-  // district
   const [selectedDistrict, setSelectedDistrict] = useState({
     label: '',
     value: '',
   });
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
+  useEffect(() => {
+    dispatch(getAllbillingAddress({ dispatch }));
+  }, [dispatch, isModalOpen]);
+
   const UAE_COUNTRY_ID = selectedCountry === '660f7c95ca0f7e05752a3820';
 
   const RegisterAcademySchema = Yup.object().shape({
-    name: Yup.string().required('Title is required'),
-    // phone: Yup.required(),
-    // .min(10, 'Phone must be at least 10 characters')
-    // .max(10, 'Phone must not exceed 10 characters'),
-    partner_code: Yup.string(),
+    full_name: Yup.string(),
     email: Yup.string().email().required('Email is required'),
-    address: Yup.string().required('address is required'),
-    state: Yup.string().required('State is required'),
-    district: Yup.string().required('Distsrict is required'),
-    country: Yup.string().required('Country is required'),
+    address: Yup.string(),
+    state: Yup.string(),
+    district: Yup.string(),
+    country: Yup.string(),
+    pincode: Yup.string(),
   });
+
   const defaultValues = useMemo(
     () => ({
-      name: '',
+      full_name: '',
       phone: '',
-      email: '',
+      email: studentProfile?.email || '',
       password: '',
       partner_code: '',
       address: '',
@@ -88,7 +128,7 @@ const CheckoutPage = () => {
       district: '',
       country: '',
     }),
-    []
+    [studentProfile?.email]
   );
 
   const methods = useForm({
@@ -97,12 +137,17 @@ const CheckoutPage = () => {
   });
 
   const {
-    // reset,
-    // watch,
     handleSubmit,
-    // setValue,
+    reset,
     formState: { isSubmitting },
   } = methods;
+
+  useEffect(() => {
+    reset({
+      ...defaultValues,
+      email: studentProfile?.email,
+    });
+  }, [reset, defaultValues, studentProfile?.email]);
 
   const onSubmit = handleSubmit(async (data) => {
     const registerData = {
@@ -113,8 +158,12 @@ const CheckoutPage = () => {
       state: selectedState?.value || null,
       district: selectedDistrict?.value || null,
     };
-
-    console.log('registerData', registerData);
+    const credentials = {
+      state: registerData,
+      dispatch,
+    };
+    dispatch(createBillingAddress(credentials));
+    reset();
   });
 
   useEffect(() => {
@@ -126,6 +175,7 @@ const CheckoutPage = () => {
     };
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
+
   const optionCountry = [
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
@@ -139,11 +189,10 @@ const CheckoutPage = () => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChange = (event) => {
     setSearchValue(event.target.value);
   };
-
-  console.log('selectedcuntrly', selectedCountry?.value);
 
   useEffect(() => {
     const credentials = {
@@ -162,9 +211,11 @@ const CheckoutPage = () => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChangeState = (event) => {
     setSearchValueSate(event.target.value);
   };
+
   const optionState = [
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
@@ -172,7 +223,6 @@ const CheckoutPage = () => {
     })),
   ];
 
-  // district
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -190,6 +240,7 @@ const CheckoutPage = () => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
@@ -214,18 +265,19 @@ const CheckoutPage = () => {
     total: '₹62.02',
   };
 
-  const handleDelete = (index) => {
-    const updatedAddresses = addresses.filter((_, i) => i !== index);
-    setAddresses(updatedAddresses);
+  const handleDelete = (Id) => {
+    const credentials = {
+      addressId: Id,
+      dispatch,
+    };
+    dispatch(deleteBlillingAddress(credentials));
   };
 
   const handleEdit = (index) => {
-    const newAddress = prompt('Enter new address details:');
-    const updatedAddresses = [...addresses];
-    if (newAddress) {
-      updatedAddresses[index].address1 = newAddress;
-    }
-    setAddresses(updatedAddresses);
+    setIsModalOpen(true);
+    const addressEdit = addresses[index];
+    setAddressEdit(addressEdit);
+    setIsUpdate(true);
   };
 
   const handleAddNewAddress = (newAddress) => {
@@ -235,36 +287,8 @@ const CheckoutPage = () => {
 
   const handleAddAddress = () => {
     setIsModalOpen(true);
+    setAddressEdit({});
   };
-  useEffect(() => {
-    const demoAddresses = [
-      {
-        name: 'John Doe',
-        phone: '+91 1234567890',
-        email: 'john.doe@example.com',
-        address1: '123 Main Street',
-        address2: 'Apt 4B',
-        city: 'New York',
-        postalCode: '10001',
-        state: 'New York',
-        country: 'USA',
-      },
-      {
-        name: 'Jane Smith',
-        phone: '+91 9876543210',
-        email: 'jane.smith@example.com',
-        address1: '456 Elm Street',
-        address2: 'Suite 8A',
-        city: 'Los Angeles',
-        postalCode: '90001',
-        state: 'California',
-        country: 'USA',
-      },
-    ];
-
-    setAddresses(demoAddresses);
-  }, []);
-
   return (
     <>
       <Grid
@@ -306,7 +330,7 @@ const CheckoutPage = () => {
           )}
 
           <Grid container spacing={2}>
-            {addresses.length > 0 ? (
+            {addresses?.length > 0 ? (
               <>
                 {addresses.map((address, index) => (
                   <Grid item xs={12} sm={6} md={6} key={index} sx={{ mt: 2 }}>
@@ -314,7 +338,7 @@ const CheckoutPage = () => {
                       sx={{
                         position: 'relative',
                         width: '100%',
-                        paddingTop: '90%', // Adjusted for a slightly shorter square
+                        paddingTop: '90%',
                       }}
                     >
                       <Paper
@@ -334,21 +358,24 @@ const CheckoutPage = () => {
                         }}
                       >
                         <Box>
-                          <Typography variant="subtitle1">{address.name}</Typography>
-                          <Typography>{address.phone}</Typography>
-                          <Typography fontWeight="bold" color="gray">
-                            {address.address1}, {address.address2}
+                          <Typography variant="subtitle1">{address?.full_name}</Typography>
+                          <Typography color="gray" mt={2}>
+                            +{address?.country_code} {address?.phone}
                           </Typography>
-                          <Typography>
-                            {address.city}, {address.postalCode}
+                          <Typography color="gray" mt={1.5}>
+                            {address?.address}
                           </Typography>
-                          <Typography>{address.email}</Typography>
+                          <Typography color="gray">
+                            {address?.state?.name},{address?.district?.name}
+                            {address?.pincode}
+                          </Typography>
+                          <Typography color="gray">{address?.email}</Typography>
                         </Box>
-                        <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                        <Box sx={{ display: 'flex', gap: 1, mt: 2, mb: 2 }}>
                           <Button
                             variant="text"
                             color="error"
-                            onClick={() => handleDelete(index)}
+                            onClick={() => handleDelete(address?._id)}
                             sx={{ textTransform: 'none', fontWeight: 'bold' }}
                           >
                             Delete
@@ -422,10 +449,10 @@ const CheckoutPage = () => {
                 >
                   <Grid container spacing={2}>
                     <Grid item xs={12}>
-                      <RHFTextField label="Email" name="email" type="text" />
+                      <RHFTextField label="Email" name="email" type="text" disabled />
                     </Grid>
                     <Grid item xs={12} sm={6}>
-                      <RHFTextField label="Full Name" required name="name" type="text" />
+                      <RHFTextField label="Full Name" required name="full_name" type="text" />
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <RHFPhoneInput
@@ -437,7 +464,7 @@ const CheckoutPage = () => {
                       />
                     </Grid>
                     <Grid item xs={12}>
-                      <RHFTextField label="Address Line  " required name="address" />
+                      <RHFTextField label="Address Line  " name="address" />
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Autocomplete
@@ -462,7 +489,6 @@ const CheckoutPage = () => {
                             {...params}
                             label="Country"
                             name="country"
-                            required
                             value={selectedCountry}
                             onChange={handleTextFieldChange}
                             inputProps={{
@@ -476,9 +502,7 @@ const CheckoutPage = () => {
                     <Grid item xs={12} sm={6}>
                       <Autocomplete
                         id="state-select-demo"
-                        // sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
                         options={optionState}
-                        required
                         autoHighlight
                         value={selectedState}
                         getOptionLabel={(option) => option.label}
@@ -511,7 +535,7 @@ const CheckoutPage = () => {
                       <Autocomplete
                         id="district-select-demo"
                         options={optionDistrict}
-                        required
+                        // required
                         autoHighlight
                         value={selectedDistrict}
                         getOptionLabel={(option) => option.label}
@@ -548,8 +572,6 @@ const CheckoutPage = () => {
                     <LoadingButton
                       type="submit"
                       variant="contained"
-                      size="large"
-                      fullWidth
                       loading={isSubmitting || loading}
                       sx={{
                         backgroundColor: '#1A447B',
@@ -557,7 +579,7 @@ const CheckoutPage = () => {
                         '&:hover': { backgroundColor: '#1A447B', color: 'white' },
                       }}
                     >
-                      Add Address
+                      Add this Address
                     </LoadingButton>
                   </Box>
                 </Box>
@@ -573,29 +595,29 @@ const CheckoutPage = () => {
 
             <Box display="flex" justifyContent="space-between" sx={{ mt: 3 }}>
               <Typography variant="body1" color="gray">
-                {summary.course}
+                {title}
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2"> ₹{price}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1" color="gray">
                 {summary.makerKit}
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2">0</Typography>
             </Box>
             <Divider sx={{ marginBottom: '1rem', mt: 2 }} />
             <Box display="flex" justifyContent="space-between">
               <Typography variant="body1" color="gray">
                 Sub total
               </Typography>
-              <Typography variant="body2">{summary.subtotal}</Typography>
+              <Typography variant="body2"> ₹ {price}</Typography>
             </Box>
             <Box display="flex" justifyContent="space-between" sx={{ mt: 2 }}>
               <Typography variant="body1" fontWeight={400} color="gray">
                 Discount
               </Typography>
-              <Typography variant="body2" color="green">
-                {summary.discount}
+              <Typography variant="body2" sx={{ color: '#00A76F' }}>
+                ₹ {discountPrice?.toFixed(2)}
               </Typography>
             </Box>
             <Box display="flex" justifyContent="space-between">
@@ -603,7 +625,7 @@ const CheckoutPage = () => {
                 Total
               </Typography>
               <Typography variant="body2" fontWeight="bold">
-                {summary.total}
+                ₹ {offer_price}
               </Typography>
             </Box>
           </Paper>
@@ -620,7 +642,7 @@ const CheckoutPage = () => {
                   color: '#fff',
                 }}
               >
-                Pay {summary.total}
+                Pay {offer_price}
               </Button>
             </Stack>
             <Stack direction="row" spacing={3} mt={2} mb={1} justifyContent="center">
@@ -654,6 +676,9 @@ const CheckoutPage = () => {
 
       <AddAddressModal
         open={isModalOpen}
+        isUpdate={isUpdate}
+        email={studentProfile?.email}
+        addressForEdit={addressForEdit}
         handleClose={() => setIsModalOpen(false)}
         handleAddNewAddress={handleAddNewAddress}
       />

@@ -33,7 +33,7 @@ export default function AcademyLandingView() {
   useEffect(() => {
     const credentials = {
       page: coursePage,
-      limit: 8,
+      limit: 12,
       search: searchCourse?.search,
       dispatch,
       filterValue: 'ACADEMY',

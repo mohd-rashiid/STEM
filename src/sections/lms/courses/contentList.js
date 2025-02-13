@@ -45,8 +45,6 @@ const ContentList = ({
   const { token } = useGetToken(TOKEN_PREFIX);
   const { role } = useGetRoles();
 
-  console.log('academyContents', sessionData);
-
   const [showAll, setShowAll] = useState(false);
   // const [openPreview, setOpenPreview] = useState(false);
 

@@ -34,12 +34,13 @@ export default function CourseItem({ course }) {
         flexDirection: 'column',
       }}
     >
-      <Stack sx={{ p: 0, flexGrow: 1 }}>
-        <Link
-          component={RouterLink}
-          href={paths.public.course_view(title.replace(/\s+/g, '-'))}
-          color="inherit"
-        >
+      <Link
+        component={RouterLink}
+        href={paths.public.course_view(title.replace(/\s+/g, '-'))}
+        color="inherit"
+        style={{ textDecoration: 'unset' }}
+      >
+        <Stack sx={{ p: 0, flexGrow: 1 }}>
           <Box
             sx={{
               width: '100%',
@@ -81,120 +82,121 @@ export default function CourseItem({ course }) {
               }}
             />
           )}
-        </Link>
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-          <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-            {grades && grades.length > 0 && (
-              <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
-                {grades.map((grade, index) => (
-                  <Box key={index} sx={{ minWidth: 50 }}>
-                    <Label
-                      variant="soft"
-                      sx={{
-                        backgroundColor: '#FFF6E5',
-                        borderRadius: 2,
-                        fontWeight: 'normal',
-                        fontSize: 12,
-                        padding: '2px 6px',
-                      }}
-                    >
-                      {grade.title}
-                    </Label>
-                  </Box>
-                ))}
-              </Stack>
-            )}
-          </Box>
-
-          <Box sx={{ px: 2, mb: 1, flexGrow: 1 }}>
-            <Typography
-              variant="subtitle1"
-              sx={{
-                fontWeight: 'bold',
-                display: '-webkit-box',
-                WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: 2,
-                overflow: 'hidden',
-                minHeight: '3em', // Ensure two lines of text
-              }}
-            >
-              {title}
-            </Typography>
-          </Box>
-        </Box>
-      </Stack>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ px: 2, mb: 1 }}
-      >
-        <Stack direction="row" alignItems="center" spacing={1}>
-          {price && (
-            <>
-              {course_type === 'FREE' ? (
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: 'text.disabled',
-                    textDecoration: 'line-through',
-                    fontWeight: 'normal',
-                  }}
-                >
-                  ₹{price}
-                </Typography>
-              ) : (
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: offer_price ? 'text.disabled' : 'black',
-                    textDecoration: offer_price ? 'line-through' : 'none',
-                    fontWeight: offer_price ? 'normal' : 'bold',
-                  }}
-                >
-                  ₹{price}
-                </Typography>
+          <Box sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+            <Box sx={{ mt: 2, ml: 2, minHeight: 32, display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+              {grades && grades.length > 0 && (
+                <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
+                  {grades.map((grade, index) => (
+                    <Box key={index} sx={{ minWidth: 50 }}>
+                      <Label
+                        variant="soft"
+                        sx={{
+                          backgroundColor: '#FFF6E5',
+                          borderRadius: 2,
+                          fontWeight: 'normal',
+                          fontSize: 12,
+                          padding: '2px 6px',
+                        }}
+                      >
+                        {grade.title}
+                      </Label>
+                    </Box>
+                  ))}
+                </Stack>
               )}
-            </>
-          )}
-          {offer_price !== 0 && (
-            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-              ₹{offer_price.toFixed(0)}
-            </Typography>
-          )}
+            </Box>
+
+            <Box sx={{ px: 2, mb: 1, flexGrow: 1 }}>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 'bold',
+                  display: '-webkit-box',
+                  WebkitBoxOrient: 'vertical',
+                  WebkitLineClamp: 2,
+                  overflow: 'hidden',
+                  minHeight: '3em',
+                  color: '#1A447B',
+                }}
+              >
+                {title}
+              </Typography>
+            </Box>
+          </Box>
         </Stack>
 
-        {discountPercentage !== null ? (
-          offer_price ? (
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          sx={{ px: 2, mb: 1 }}
+        >
+          <Stack direction="row" alignItems="center" spacing={1}>
+            {price && (
+              <>
+                {course_type === 'FREE' ? (
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.disabled',
+                      textDecoration: 'line-through',
+                      fontWeight: 'normal',
+                    }}
+                  >
+                    ₹{price}
+                  </Typography>
+                ) : (
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: offer_price ? 'text.disabled' : 'black',
+                      textDecoration: offer_price ? 'line-through' : 'none',
+                      fontWeight: offer_price ? 'normal' : 'bold',
+                    }}
+                  >
+                    ₹{price}
+                  </Typography>
+                )}
+              </>
+            )}
+            {offer_price !== 0 && (
+              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                ₹{offer_price.toFixed(0)}
+              </Typography>
+            )}
+          </Stack>
+
+          {discountPercentage !== null ? (
+            offer_price ? (
+              <Label
+                variant="soft"
+                sx={{
+                  px: 1,
+                  borderRadius: 1,
+                  backgroundColor: '#D7FAF2',
+                  color: '#00895D',
+                }}
+              >
+                {discountPercentage}% off
+              </Label>
+            ) : null
+          ) : (
             <Label
               variant="soft"
               sx={{
+                backgroundColor: '#00A76F',
+                color: 'white',
                 px: 1,
+                fontWeight: 200,
                 borderRadius: 1,
-                backgroundColor: '#D7FAF2',
-                color: '#00895D',
               }}
             >
-              {discountPercentage}% off
+              FREE
             </Label>
-          ) : null
-        ) : (
-          <Label
-            variant="soft"
-            sx={{
-              backgroundColor: '#00A76F',
-              color: 'white',
-              px: 1,
-              fontWeight: 200,
-              borderRadius: 1,
-            }}
-          >
-            FREE
-          </Label>
-        )}
-      </Stack>
+          )}
+        </Stack>
+      </Link>
     </Card>
   );
 }

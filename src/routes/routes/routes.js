@@ -30,7 +30,7 @@ import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 
-import CheckoutPage from 'src/sections/lms/courses/courseCheckout';
+import CheckoutPage from 'src/sections/lms/courses/CourseCheckout/courseCheckout';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
 import LabPage from 'src/pages/LandingPage/Lab';

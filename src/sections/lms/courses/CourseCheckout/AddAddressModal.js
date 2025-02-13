@@ -4,18 +4,20 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useMemo, useState, useEffect } from 'react';
-import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
+// import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
 import { Box, Grid, Modal, Button, TextField, Typography, Autocomplete } from '@mui/material';
 
 import { getAllCountries } from 'src/server/api/country';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
+import { createBillingAddress, updateBillingAddress } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
-import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+// import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import RHFPhoneField from 'src/components/hook-form/phone-input-custom-new';
 
-const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
+const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate }) => {
   const dispatch = useDispatch();
 
   const { loading, countryList, stateList, districtList } = useSelector((state) => ({
@@ -35,26 +37,28 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
   const UAE_COUNTRY_ID = selectedCountry.value === '660f7c95ca0f7e05752a3820';
 
   const RegisterAcademySchema = Yup.object().shape({
-    name: Yup.string().required('Title is required'),
+    full_name: Yup.string().required('Title is required'),
     email: Yup.string().email().required('Email is required'),
-    address: Yup.string().required('Address is required'),
-    state: Yup.string().required('State is required'),
-    district: Yup.string().required('District is required'),
-    country: Yup.string().required('Country is required'),
+    address: Yup.string(),
+    state: Yup.string(),
+    district: Yup.string(),
+    country: Yup.string(),
+    pincode: Yup.string(),
   });
 
   const defaultValues = useMemo(
     () => ({
-      name: '',
-      phone: '',
-      email: '',
-      partner_code: '',
-      address: '',
-      state: '',
-      district: '',
-      country: '',
+      full_name: addressForEdit?._id ? addressForEdit?.full_name : '',
+      phone: addressForEdit?._id ? addressForEdit?.phone : '',
+      email: email || '',
+      partner_code: addressForEdit?._id ? addressForEdit?.partner_code : '',
+      address: addressForEdit?._id ? addressForEdit?.address : '',
+      state: addressForEdit?._id ? addressForEdit?.state?.name : '',
+      district: addressForEdit?._id ? addressForEdit?.district?.name : '',
+      country: addressForEdit?._id ? addressForEdit?.country?.name : '',
+      pincode: addressForEdit?._id ? addressForEdit?.pincode : '',
     }),
-    []
+    [addressForEdit, email]
   );
 
   const methods = useForm({
@@ -65,20 +69,39 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
   const {
     handleSubmit,
     formState: { isSubmitting },
+    reset,
   } = methods;
 
-  const onSubmit = handleSubmit(async (data) => {
-    const registerData = {
-      ...data,
-      phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
-      country_code: selectedCode,
-      country: selectedCountry?.value || null,
-      state: selectedState?.value || null,
-      district: selectedDistrict?.value || null,
-    };
+  useEffect(() => {
+    if (isUpdate && addressForEdit?._id) {
+      reset(defaultValues);
+      setSelectedCountry({
+        label: addressForEdit?.country?.name || '',
+        value: addressForEdit?.country?._id || '',
+      });
+      setSelectedState({
+        label: addressForEdit?.state?.name || '',
+        value: addressForEdit?.state?._id || '',
+      });
+      setSelectedDistrict({
+        label: addressForEdit?.district?.name || '',
+        value: addressForEdit?.district?._id || '',
+      });
+      setSelectedCode(addressForEdit?.country_code || '91');
+    }
+  }, [addressForEdit, isUpdate, reset, defaultValues]);
 
-    console.log('registerData', registerData);
-  });
+  const handleModalClose = () => {
+    // Reset all fields except email
+    reset({
+      email: email || '',
+    });
+    setSelectedCountry({ label: '', value: '' });
+    setSelectedState({ label: '', value: '' });
+    setSelectedDistrict({ label: '', value: '' });
+    setSelectedCode('91');
+    handleClose();
+  };
 
   useEffect(() => {
     const credentials = {
@@ -89,6 +112,7 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
     };
     dispatch(getAllCountries(credentials));
   }, [dispatch, searchValue]);
+
   const optionCountry = [
     ...(countryList?.countries || []).map((results) => ({
       label: results?.name,
@@ -102,11 +126,10 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChange = (event) => {
     setSearchValue(event.target.value);
   };
-
-  console.log('selectedcuntrly', selectedCountry?.value);
 
   useEffect(() => {
     const credentials = {
@@ -125,9 +148,11 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChangeState = (event) => {
     setSearchValueState(event.target.value);
   };
+
   const optionState = [
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
@@ -135,7 +160,6 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
     })),
   ];
 
-  // district
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -153,6 +177,7 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
       value: newValue?.value || '',
     });
   };
+
   const handleTextFieldChangeDistrict = (event) => {
     setSearchValueDistrict(event.target.value);
   };
@@ -164,13 +189,41 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
     })),
   ];
 
-  const handlePhoneInputChange = (value, inputName) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedCode(country_code);
-  };
+  // const handlePhoneInputChange = (value, inputName) => {
+  //   const country_code = getCountryCallingCode(value);
+  //   setSelectedCode(country_code);
+  // };
+
+  const onSubmit = handleSubmit(async (data) => {
+    const registerData = {
+      ...data,
+      phone: data?.phone,
+      country_code: selectedCode,
+      country: selectedCountry?.value || null,
+      state: selectedState?.value || null,
+      district: selectedDistrict?.value || null,
+    };
+
+    const credentials = {
+      state: registerData,
+      dispatch,
+      handleModalClose,
+    };
+    const credentialsUpdate = {
+      state: registerData,
+      addressId: addressForEdit?._id,
+      dispatch,
+      handleModalClose,
+    };
+    if (isUpdate) {
+      dispatch(updateBillingAddress(credentialsUpdate));
+    } else {
+      dispatch(createBillingAddress(credentials));
+    }
+  });
 
   return (
-    <Modal open={open} onClose={handleClose} aria-labelledby="add-address-modal">
+    <Modal open={open} onClose={handleModalClose} aria-labelledby="add-address-modal">
       <Box
         sx={{
           width: 630,
@@ -183,7 +236,7 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
         }}
       >
         <Typography variant="h6" ml={2} mb={1}>
-          New Address
+          {addressForEdit?._id ? 'Edit Address' : 'New Address'}
         </Typography>
         <FormProvider methods={methods} onSubmit={onSubmit}>
           <Box
@@ -194,22 +247,31 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
           >
             <Grid container spacing={2}>
               <Grid item xs={12}>
-                <RHFTextField label="Email" name="email" type="text" />
+                <RHFTextField label="Email" name="email" type="text" disabled />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <RHFTextField label="Full Name" required name="name" type="text" />
+                <RHFTextField label="Full Name" required name="full_name" type="text" />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <RHFPhoneInput
+                <RHFPhoneField
+                  name="phone"
+                  label="Phone"
+                  // required={input?.is_required}
+                  countryCode={selectedCode}
+                  setCountryCode={setSelectedCode}
+                />
+
+                {/* <RHFPhoneInput
                   name="phone"
                   label="Phone"
                   placeholder="Enter Phone"
                   required
+                  value={addressForEdit?._id ? addressForEdit?.phone : ''}
                   setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-                />
+                /> */}
               </Grid>
               <Grid item xs={12}>
-                <RHFTextField label="Address Line  " required name="address" />
+                <RHFTextField label="Address Line" required name="address" />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <Autocomplete
@@ -230,7 +292,6 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
                       {...params}
                       label="Country"
                       name="country"
-                      required
                       value={selectedCountry}
                       onChange={handleTextFieldChange}
                       inputProps={{
@@ -244,7 +305,6 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
               <Grid item xs={12} sm={6}>
                 <Autocomplete
                   id="state-select-demo"
-                  // sx={{ width: !UAE_COUNTRY_ID ? '50%' : '100%' }}
                   options={optionState}
                   required
                   autoHighlight
@@ -275,7 +335,6 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
                 <Autocomplete
                   id="district-select-demo"
                   options={optionDistrict}
-                  required
                   autoHighlight
                   value={selectedDistrict}
                   getOptionLabel={(option) => option.label}
@@ -315,10 +374,10 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
                   '&:hover': { backgroundColor: '#1A447B', color: 'white' },
                 }}
               >
-                Add this Address
+                {addressForEdit?._id ? 'Update Address' : 'Add this Address'}
               </LoadingButton>
-              <Button onClick={handleClose} sx={{ ml: 1, border: '1px solid #919EAB' }}>
-                cancel
+              <Button onClick={handleModalClose} sx={{ ml: 1, border: '1px solid #919EAB' }}>
+                Cancel
               </Button>
             </Box>
           </Box>
@@ -329,9 +388,12 @@ const AddAddressModal = ({ open, handleClose, handleAddNewAddress }) => {
 };
 
 AddAddressModal.propTypes = {
-  open: PropTypes.bool.isRequired,
-  handleClose: PropTypes.func.isRequired,
-  handleAddNewAddress: PropTypes.func.isRequired,
+  open: PropTypes.any,
+  handleClose: PropTypes.any,
+  handleAddNewAddress: PropTypes.any,
+  addressForEdit: PropTypes.any,
+  email: PropTypes.any,
+  isUpdate: PropTypes.any,
 };
 
 export default AddAddressModal;
