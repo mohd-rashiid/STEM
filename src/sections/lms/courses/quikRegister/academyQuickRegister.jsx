@@ -285,7 +285,7 @@ export default function AcademyQuickRegister() {
                 </Stack>
               )}
             </FormProvider>
-            {step === 'register' && otpData &&(
+            {step === 'register' && otpData && (
               <QuickRegisterForm
                 courseType={courseType}
                 title={title}
