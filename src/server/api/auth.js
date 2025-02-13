@@ -245,26 +245,17 @@ export const updateUserProfile = createAsyncThunk(
 );
 
 // student login
-
 export const studentLoginApi = createAsyncThunk(
   'auth/student/login',
-  async ({ state, dispatch, navigate, isExam, courseId, title, is_quick_register, courseType }) => {
+  async ({ state, dispatch, navigate, isExam }) => {
     try {
       const response = await post('student/login', state);
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
-        console.log('repsonsefdf', response);
-
         useSetToken(response?.token);
         useSetRole(response?.role);
         if (isExam === 'isExam') {
           navigate(paths.auth.exams);
-        } else if (is_quick_register) {
-          if (courseType === 'FREE') {
-            navigate(paths.public.course_view(title.replace(/\s+/g, '-')), { replace: true });
-          } else {
-            navigate(paths.public.course_checkout(courseId), { replace: true });
-          }
         } else {
           navigate(paths.public.academy_landing, { replace: true });
         }
@@ -275,6 +266,40 @@ export const studentLoginApi = createAsyncThunk(
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const quickRegistration = createAsyncThunk(
+  'auth/quick-registration',
+  async ({ state, dispatch, navigate, courseId, title, courseType }) => {
+    try {
+      const response = await post('/student/login', state);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+
+      console.log(response);
+
+      if (response) {
+        // useSetToken(response?.token);
+        // useSetRole(response?.role);
+        console.log('response');
+        // if (courseType === 'FREE') {
+        //   console.log('response1');
+
+        //   navigate(paths.public.course_view(title?.replace(/\s+/g, '-')), { replace: true });
+        // } else {
+        //   console.log('response2');
+
+        //   navigate(paths.public.course_checkout(courseId), { replace: true });
+        // }
+        return response;
+      }
+
+      dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      return null;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      return error?.response?.data?.message;
     }
   }
 );
@@ -415,23 +440,23 @@ export const otpVerification = createAsyncThunk(
 
 export const quickRegisterApi = createAsyncThunk(
   'auth/quick/register',
-  async ({ state, dispatch, setStep }) => {
+  async ({ state, dispatch, handleChangeStep }) => {
     try {
       const response = await post('/student/v2/register', state);
       if (response) {
         if (response?.is_registered) {
-          setStep('password');
+          handleChangeStep('password');
         }
         if (response?.user) {
-          setStep('otp');
+          handleChangeStep('otp');
         }
-
-        console.log(response);
 
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
+      console.log(error);
+
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }

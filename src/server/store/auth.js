@@ -17,6 +17,7 @@ import {
   getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
+  quickRegistration,
   emailVerifyAcademy,
   studentRegisterApi,
   updateStudentProfile,
@@ -73,6 +74,20 @@ export const authSlice = createSlice({
     },
     [updateStudentProfile.rejected]: (state, action) => {
       state.loading = false;
+      state.error = action.error;
+    },
+
+    // quick login
+    [quickRegistration.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [quickRegistration.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [quickRegistration.rejected]: (state, action) => {
+      state.loginLoading = false;
       state.error = action.error;
     },
 

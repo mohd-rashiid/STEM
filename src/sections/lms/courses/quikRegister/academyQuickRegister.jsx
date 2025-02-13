@@ -1,7 +1,6 @@
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -15,7 +14,7 @@ import { paths } from 'src/routes/routes/paths';
 import { clearAuthDatas } from 'src/server/store/auth';
 import Image from 'src/assets/other/quick_register.png';
 // import { getPublicCourseDetails } from 'src/server/api/courses';
-import { studentLoginApi, otpVerification, quickRegisterApi } from 'src/server/api/auth';
+import { otpVerification, quickRegisterApi, quickRegistration } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
@@ -35,7 +34,7 @@ const schema = yup.object().shape({
 
 export default function AcademyQuickRegister() {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { quickRegisterData, error, loading, courseDetails } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     quickRegisterData: state.auth.quickRegisterData,
@@ -51,6 +50,10 @@ export default function AcademyQuickRegister() {
   const title = courseDetails?.title;
 
   const [step, setStep] = useState('email');
+
+  const handleChangeStep = (key) => {
+    setStep(key)
+  }
 
   console.log(quickRegisterData);
 
@@ -82,7 +85,7 @@ export default function AcademyQuickRegister() {
 
   const changeEmail = () => {
     dispatch(clearAuthDatas());
-    setStep('email');
+    handleChangeStep('email');
   };
 
   const resendOtp = () => {
@@ -98,19 +101,19 @@ export default function AcademyQuickRegister() {
         quickRegisterApi({
           state: { email: data.email },
           dispatch,
-          setStep,
+          handleChangeStep,
         })
       );
     } else if (step === 'password') {
       dispatch(
-        studentLoginApi({
+        quickRegistration({
           state: { email: data.email, password: data.password },
-          courseId,
-          title: courseDetails?.title,
-          courseType: courseDetails?.course_type,
-          navigate,
-          is_quick_register: true,
           dispatch,
+          // courseId,
+          // title: courseDetails?.title,
+          // courseType: courseDetails?.course_type,
+          // navigate,
+          // is_quick_register: true,
         })
       );
     } else if (step === 'otp') {
@@ -121,7 +124,7 @@ export default function AcademyQuickRegister() {
           dispatch,
         })
       );
-      setStep('register');
+      handleChangeStep('register');
     }
   });
 
