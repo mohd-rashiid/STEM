@@ -8,13 +8,13 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Link from '@mui/material/Link';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, Stack, Alert, CardMedia, Typography } from '@mui/material';
+import { Box, Stack, Alert, Button, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 import { clearAuthDatas } from 'src/server/store/auth';
 import Image from 'src/assets/other/quick_register.png';
-import { getPublicCourseDetails } from 'src/server/api/courses';
+// import { getPublicCourseDetails } from 'src/server/api/courses';
 import { studentLoginApi, otpVerification, quickRegisterApi } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
@@ -52,17 +52,20 @@ export default function AcademyQuickRegister() {
 
   const [step, setStep] = useState('email');
 
-  useEffect(() => {
-    // Reset to email step and clear auth data on component mount
-    dispatch(clearAuthDatas());
-    setStep('email');
 
-    const credentials = {
-      courseId,
-      dispatch,
-    };
-    dispatch(getPublicCourseDetails(credentials));
-  }, [courseId, dispatch]);
+  // useEffect(() => {
+  //   // Reset to email step and clear auth data on component mount
+  //   dispatch(clearAuthDatas());
+  //   setStep('email');
+
+  //   const credentials = {
+  //     courseId,
+  //     dispatch,
+  //   };
+  //   dispatch(getPublicCourseDetails(credentials));
+  // }, [courseId, dispatch]);
+
+  console.log(quickRegisterData);
 
   useEffect(() => {
     if (quickRegisterData?.is_registered) {
@@ -212,16 +215,16 @@ export default function AcademyQuickRegister() {
                     </Link>
                   </Stack>
 
-                  <LoadingButton
+                  <Button
                     sx={{ bgcolor: '#1A447B', color: 'white' }}
                     fullWidth
                     size="large"
-                    type="submit"
+                    type="reset"
                     variant="contained"
                     loading={isSubmitting || loading}
                   >
                     Continue
-                  </LoadingButton>
+                  </Button>
                 </Stack>
               )}
 
