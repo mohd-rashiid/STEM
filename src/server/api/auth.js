@@ -415,16 +415,21 @@ export const otpVerification = createAsyncThunk(
 
 export const quickRegisterApi = createAsyncThunk(
   'auth/quick/register',
-  async ({ state, dispatch, setAllsteps }) => {
+  async ({ state, dispatch, setStep }) => {
     try {
       const response = await post('/student/v2/register', state);
-
-      // dispatch(activeSnack({ type: 'success', message: response.message }));
       if (response) {
-        // setAllsteps();
+        if (response?.is_registered) {
+          setStep('password');
+        }
+        if (response?.user) {
+          setStep('otp');
+        }
+
+        console.log(response);
+
         return response;
       }
-
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
