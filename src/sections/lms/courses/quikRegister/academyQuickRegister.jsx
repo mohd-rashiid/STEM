@@ -78,7 +78,7 @@ export default function AcademyQuickRegister() {
 
   const email = watch('email');
 
-  console.log("data :", errors)
+  console.log('data :', errors);
 
   const changeEmail = () => {
     dispatch(clearAuthDatas());
@@ -90,15 +90,15 @@ export default function AcademyQuickRegister() {
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log("title =>")
-    console.log("data :", data)
+    console.log('title =>');
+    console.log('data :', data);
 
     if (step === 'email') {
       dispatch(
         quickRegisterApi({
           state: { email: data.email },
           dispatch,
-          setStep
+          setStep,
         })
       );
     } else if (step === 'password') {
