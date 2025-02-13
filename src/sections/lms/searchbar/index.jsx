@@ -29,7 +29,7 @@ function CourseSearchBar() {
     }
 
     if (isAtTop.current && !hasScrolled.current) {
-      const scrollAmount = window.innerHeight * 0.80;
+      const scrollAmount = window.innerHeight * 0.8;
       window.scrollBy({
         top: scrollAmount,
         behavior: 'smooth',
@@ -52,7 +52,7 @@ function CourseSearchBar() {
 
     setTimeout(() => {
       handleScroll();
-    }, 500); 
+    }, 500);
   };
 
   return (

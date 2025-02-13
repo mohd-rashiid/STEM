@@ -103,19 +103,18 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
       sx={{
         mr: 1,
         position: 'relative',
-        display: 'inline-block', 
-        width: 'auto', 
+        display: 'inline-block',
+        width: 'auto',
       }}
     >
       <Button
         fullWidth
         variant={check ? 'contained' : 'outlined'}
-        
         size="medium"
         color={check ? 'info' : 'inherit'}
         sx={{
-          px: mobile ? 0 : 2, 
-          height: 50, 
+          px: mobile ? 0 : 2,
+          height: 50,
           backgroundColor: check ? colors.stem_blue : colors.white,
           color: check ? colors.white : colors.stem_blue,
           fontWeight: 'bold',

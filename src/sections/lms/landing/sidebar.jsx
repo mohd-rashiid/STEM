@@ -23,7 +23,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
 
     // Scroll only if the window is at the top
     if (isAtTop.current) {
-      const scrollAmount = window.innerHeight * 0.80;
+      const scrollAmount = window.innerHeight * 0.8;
       window.scrollBy({
         top: scrollAmount,
         behavior: 'smooth',
@@ -50,7 +50,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
     <Box
       sx={{
         py: { xs: 10, md: 0 },
-        px:1,
+        px: 1,
         overflow: 'hidden',
         position: 'sticky',
         top: 120,
