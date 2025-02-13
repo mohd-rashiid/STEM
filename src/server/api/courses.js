@@ -240,3 +240,75 @@ export const getAllPreivewContents = createAsyncThunk(
     }
   }
 );
+
+export const getAllbillingAddress = createAsyncThunk(
+  'Course/billing-addresses',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`/billing-address/me`);
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createBillingAddress = createAsyncThunk(
+  'billing-address/create',
+  async ({ state, dispatch, handleModalClose }) => {
+    try {
+      const URL = `/billing-address/user/new`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleModalClose) {
+          handleModalClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Address created successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateBillingAddress = createAsyncThunk(
+  'billingAddress/update',
+  async ({ state, dispatch, handleModalClose, addressId }) => {
+    try {
+      const URL = `/billing-address/user/${addressId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        handleModalClose();
+        dispatch(activeSnack({ type: 'success', message: 'Billing address updated successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteBlillingAddress = createAsyncThunk(
+  'address/delete',
+  async ({ addressId, dispatch }) => {
+    try {
+      const response = await del(`/billing-address/user/${addressId}/`);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Address deleted successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

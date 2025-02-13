@@ -48,9 +48,6 @@ function CourseCategories({
   for (let i = 0; i < modifiedList.length; i += itemsPerRow * 2) {
     rows.push(modifiedList.slice(i, i + itemsPerRow * 2));
   }
-
-  console.log('row', rows);
-
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
       {!isWeb && (

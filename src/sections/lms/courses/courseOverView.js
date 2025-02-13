@@ -6,7 +6,6 @@ import parse from 'html-react-parser';
 import { Box, Typography } from '@mui/material';
 
 export default function CourseOverView({ highlights, learningOutcomes }) {
-  console.log(learningOutcomes);
   return (
     <>
       <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">

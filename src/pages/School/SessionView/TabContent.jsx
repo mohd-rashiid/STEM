@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import PropType from 'prop-types';
 import { pdfjs } from 'react-pdf';
+import parse from 'html-react-parser';
 import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import '@react-pdf-viewer/core/lib/styles/index.css';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Worker, Viewer, SpecialZoomLevel } from '@react-pdf-viewer/core';
 
-import { Stack, Container } from '@mui/material';
+import { Box, Stack, Container, Typography } from '@mui/material';
 
 import Scrollbar from 'src/components/scrollbar';
 import EmptyContent from 'src/components/empty-content/empty-content';
@@ -39,7 +40,19 @@ export default function TabContent({ activeTab }) {
         <EmptyContent filled title="No Data" sx={{ py: 10 }} />
       )}
       <Stack container mt="30px">
-        {activeTab === 'video' && <Youtube link={academycontentDetails?.content?.video_url} />}
+        {activeTab === 'video' && (
+          <>
+            <Youtube link={academycontentDetails?.content?.video_url} />
+            <Box pl={5} py={3}>
+              {academycontentDetails?.content?.description && (
+                <Typography alignItems="start" sx={{ color: '#637381' }}>
+                  {parse(academycontentDetails?.content?.description)}
+                </Typography>
+              )}
+            </Box>
+          </>
+        )}
+
         {activeTab === 'document' && pdfUrl && (
           <Scrollbar sx={{ maxHeight: 600 }}>
             <Worker

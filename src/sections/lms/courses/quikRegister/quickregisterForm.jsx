@@ -21,7 +21,11 @@ import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 // Define the schema for form validation
 const schema = yup.object().shape({
   name: yup.string().required('Full name is required'),
-  phone: yup.string().required('Phone number is required'),
+  phone: yup
+    .string()
+    .required('Phone number is required')
+    .matches(/^\+?[0-9\s\-()]{7,15}$/, 'Invalid phone number format'),
+
   grade: yup.string().required('Grade is required'),
   password: yup
     .string()
@@ -76,7 +80,6 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
   }, [dispatch, gradeSearchValue]);
 
   const onSubmit = (data) => {
-    console.log('Form data submitted:', data);
     const registerData = {
       ...data,
       country_code: selectedCode,
@@ -98,9 +101,16 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
     dispatch(registerAcademyV2(credentials));
   };
 
-  const handlePhoneInputChange = (value, inputName) => {
-    const country_code = getCountryCallingCode(value);
-    setSelectedCode(country_code);
+  const handlePhoneInputChange = (value) => {
+    if (typeof value === 'string' && value.trim() !== '') {
+      const parsedPhoneNumber = parsePhoneNumberFromString(value);
+      if (parsedPhoneNumber?.country) {
+        setSelectedCode(getCountryCallingCode(parsedPhoneNumber.country));
+      }
+    } else {
+      console.warn('Invalid phone input:', value);
+      setSelectedCode('91');
+    }
   };
 
   const optionGrades = [
@@ -154,9 +164,8 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
             label="Phone Number"
             placeholder="Enter Phone Number"
             required
-            setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+            setSelectedCode={(value) => handlePhoneInputChange(value || '')} // Ensure empty strings are handled
           />
-
           {/* Grade Field */}
           <Autocomplete
             id="grade-select"

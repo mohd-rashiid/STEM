@@ -9,6 +9,7 @@ const ROOTS = {
 };
 
 // ----------------------------------------------------------------------
+// TODO : add academy, school, partner under public object
 
 export const paths = {
   public: {
@@ -31,6 +32,7 @@ export const paths = {
     other_product_view: (title) => `/page/${title}`,
     verify_certificate: `/verify-certificate`,
   },
+
   // AUTH
   auth: {
     // login: `${ROOTS.AUTH}/login/admin`,

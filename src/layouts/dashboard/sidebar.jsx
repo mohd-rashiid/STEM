@@ -150,7 +150,7 @@ export function useNavData() {
           //   title: 'Support Material',
           //   path: paths.dashboard.supportMaterial,
           //   icon: icon('ic_booking'),
-          //   info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
+          //   info: <Label color="warning">{counts?.totalSupportMaterialCouroutnt}</Label>,
           // },
           {
             title: 'Course',
