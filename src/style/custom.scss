@@ -7,6 +7,10 @@
 //   transform: translateY(-50%);
 //   z-index: 8;
 // }
+.new-stack{
+  display: flex !important;
+  flex-direction: row !important; 
+}
 .width-full-modal {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     width: 60%;

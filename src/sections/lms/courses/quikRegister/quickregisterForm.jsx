@@ -4,17 +4,21 @@ import { useNavigate } from 'react-router';
 import { useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
-import { useForm, Controller, FormProvider } from 'react-hook-form';
+import { useForm, FormProvider } from 'react-hook-form';
 import parsePhoneNumberFromString, { getCountryCallingCode } from 'libphonenumber-js';
 
 import { LoadingButton } from '@mui/lab';
-import { Box, Stack, TextField, Typography, Autocomplete } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import { Box, Stack, TextField, Typography, Autocomplete, InputAdornment } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
+
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import { registerAcademyV2 } from 'src/server/api/auth';
 import { getAllGradesPublic } from 'src/server/api/student';
 
+import Iconify from 'src/components/iconify';
 import { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
@@ -51,6 +55,8 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
     grades: state.student.grades,
     loading: state.student.loading,
   }));
+
+  const password = useBoolean();
 
   const methods = useForm({
     resolver: yupResolver(schema),
@@ -143,19 +149,13 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
 
         <Stack component="form" spacing={2} onSubmit={handleSubmit(onSubmit)}>
           {/* Full Name Field */}
-          <Controller
+          <RHFTextField
             name="name"
-            control={methods.control}
-            render={({ field }) => (
-              <RHFTextField
-                {...field}
-                label="Enter your full name"
-                fullWidth
-                required
-                error={!!errors.name}
-                helperText={errors.name?.message}
-              />
-            )}
+            label="Enter your full name"
+            fullWidth
+            required
+            error={!!errors.name}
+            helperText={errors.name?.message}
           />
 
           {/* Phone Number Field */}
@@ -166,6 +166,7 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
             required
             setSelectedCode={(value) => handlePhoneInputChange(value || '')} // Ensure empty strings are handled
           />
+
           {/* Grade Field */}
           <Autocomplete
             id="grade-select"
@@ -196,37 +197,34 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
           />
 
           {/* Password Field */}
-          <Controller
+          <RHFTextField
             name="password"
-            control={methods.control}
-            render={({ field }) => (
-              <RHFTextField
-                {...field}
-                label="Enter password"
-                type="password"
-                required
-                fullWidth
-                error={!!errors.password}
-                helperText={errors.password?.message}
-              />
-            )}
+            label="Enter password"
+            type={password.value ? 'text' : 'password'} // Dynamically update the type
+            required
+            fullWidth
+            error={!!errors.password}
+            helperText={errors.password?.message}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  <IconButton onClick={password.onToggle} edge="end">
+                    <Iconify icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'} />
+                  </IconButton>
+                </InputAdornment>
+              ),
+            }}
           />
 
           {/* Confirm Password Field */}
-          <Controller
+          <RHFTextField
             name="confirmPassword"
-            control={methods.control}
-            render={({ field }) => (
-              <RHFTextField
-                {...field}
-                label="Confirm password"
-                type="password"
-                required
-                fullWidth
-                error={!!errors.confirmPassword}
-                helperText={errors.confirmPassword?.message}
-              />
-            )}
+            label="Confirm password"
+            type={password.value ? 'text' : 'password'} // Dynamically update the type
+            required
+            fullWidth
+            error={!!errors.confirmPassword}
+            helperText={errors.confirmPassword?.message}
           />
 
           {/* Continue Button */}
