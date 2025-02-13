@@ -358,11 +358,11 @@ export const quickRegisterAcademyV2 = createAsyncThunk(
   async ({ state, reset, dispatch, title, router, courseId, courseType }) => {
     try {
       const URL = '/student/v2/profile/new';
-      const response = await post(URL, state); 
+      const response = await post(URL, state);
 
       if (response) {
         if (reset) {
-          reset(); 
+          reset();
         }
 
         useSetToken(response?.token);
@@ -375,14 +375,20 @@ export const quickRegisterAcademyV2 = createAsyncThunk(
         }
 
         dispatch(activeSnack({ type: 'success', message: 'Student Registered Successfully' }));
-        return response; 
-      } 
-        dispatch(activeSnack({ type: 'error', message: response?.message || 'No response received' }));
-        return null; 
-      
+        return response;
+      }
+      dispatch(
+        activeSnack({ type: 'error', message: response?.message || 'No response received' })
+      );
+      return null;
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message || 'An error occurred' }));
-      throw error?.response?.data?.message || error; 
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'An error occurred',
+        })
+      );
+      throw error?.response?.data?.message || error;
     }
   }
 );
