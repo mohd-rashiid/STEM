@@ -1,8 +1,8 @@
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router-dom';
-import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -52,20 +52,6 @@ export default function AcademyQuickRegister() {
 
   const [step, setStep] = useState('email');
 
-  // useEffect(() => {
-  //   // Reset to email step and clear auth data on component mount
-  //   dispatch(clearAuthDatas());
-  //   setStep('email');
-
-  //   const credentials = {
-  //     courseId,
-  //     dispatch,
-  //   };
-  //   dispatch(getPublicCourseDetails(credentials));
-  // }, [courseId, dispatch]);
-
-  console.log(quickRegisterData);
-
   useEffect(() => {
     if (quickRegisterData?.is_registered) {
       setStep('password');
@@ -73,6 +59,7 @@ export default function AcademyQuickRegister() {
       setStep('otp');
     }
   }, [quickRegisterData]);
+
 
   const defaultValues = useMemo(
     () => ({
@@ -93,9 +80,12 @@ export default function AcademyQuickRegister() {
   const {
     handleSubmit,
     watch,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
+
   const email = watch('email');
+
+  console.log('data :', errors);
 
   const changeEmail = () => {
     dispatch(clearAuthDatas());
@@ -107,11 +97,15 @@ export default function AcademyQuickRegister() {
   };
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log('title =>');
+    console.log('data :', data);
+
     if (step === 'email') {
       dispatch(
         quickRegisterApi({
           state: { email: data.email },
           dispatch,
+          setStep,
         })
       );
     } else if (step === 'password') {
