@@ -27,7 +27,7 @@ export const paths = {
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     // other_product_view: (title) => `/products/${title}`,
     course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
-    quick_register: `${ROOTS.LMS}/quick-register`,
+    quick_register: '/academy-quick-register',
     student_courses: `${ROOTS.LMS}/courses`,
     other_product_view: (title) => `/page/${title}`,
     verify_certificate: `/verify-certificate`,

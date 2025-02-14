@@ -41,7 +41,7 @@ export default function RightCard({
       // eslint-disable-next-line no-unused-expressions
       token
         ? navigate(paths.public.course_checkout(courseDetails?._id))
-        : navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+        : navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
     }
   };
 
@@ -139,7 +139,7 @@ export default function RightCard({
                     if (token) {
                       CourseEnroll();
                     } else {
-                      navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                      navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
                     }
                   }}
                   sx={{
@@ -248,7 +248,7 @@ export default function RightCard({
                   if (token) {
                     CourseEnroll();
                   } else {
-                    navigate(`${paths.public.quick_register}?param=${courseDetails?._id}`);
+                    navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
                   }
                 }}
                 sx={{

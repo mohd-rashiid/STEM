@@ -194,14 +194,7 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
-      {
-        path: 'quick-register',
-        element: (
-          <PublicGuard>
-            <AcademyQuickRegister />
-          </PublicGuard>
-        ),
-      },
+
       {
         path: 'courses',
         element: (
@@ -381,6 +374,11 @@ const publicRoutes = [
       </AuthClassicLayoutFull>
     ),
   },
+  {
+    path: 'academy-quick-register',
+    element: <AcademyQuickRegister />,
+  },
+
   {
     path: 'partner/registration',
     element: (
