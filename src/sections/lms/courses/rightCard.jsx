@@ -41,7 +41,7 @@ export default function RightCard({
       // eslint-disable-next-line no-unused-expressions
       token
         ? navigate(paths.public.course_checkout(courseDetails?._id))
-        : navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
+        : navigate(paths.public.quick_register(courseDetails?._id));
     }
   };
 
@@ -71,6 +71,7 @@ export default function RightCard({
         width: 350,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         backgroundColor: 'white',
+        borderRadius:'5px'
       }}
     >
       <Stack sx={{ position: 'relative' }}>
@@ -139,7 +140,7 @@ export default function RightCard({
                     if (token) {
                       CourseEnroll();
                     } else {
-                      navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
+                      navigate(paths.public.quick_register(courseDetails?._id));
                     }
                   }}
                   sx={{
@@ -194,9 +195,9 @@ export default function RightCard({
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
                 <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
-                  Language
+                Video language
                 </Typography>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
                   {courseDetails?.video_language}
                 </Typography>
               </Stack>
@@ -248,7 +249,7 @@ export default function RightCard({
                   if (token) {
                     CourseEnroll();
                   } else {
-                    navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
+                    navigate(paths.public.quick_register(courseDetails?._id));
                   }
                 }}
                 sx={{

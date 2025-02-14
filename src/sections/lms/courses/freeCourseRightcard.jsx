@@ -149,7 +149,7 @@ export default function FreeCourseRightCard({
                     if (token) {
                       freeCourseEnroll();
                     } else {
-                      navigate(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
+                      navigate(paths.public.quick_register(courseDetails?._id));
                     }
                   }}
                   sx={{
@@ -314,7 +314,7 @@ export default function FreeCourseRightCard({
                     if (token) {
                       freeCourseEnroll();
                     } else {
-                      router.push(`${paths.public.quick_register}?courseId=${courseDetails?._id}`);
+                      router.push(paths.public.quick_register(courseDetails?._id));
                     }
                   }}
                   sx={{
