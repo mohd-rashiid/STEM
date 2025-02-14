@@ -3,7 +3,15 @@ import PropTypes from 'prop-types';
 
 import CloseIcon from '@mui/icons-material/Close';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { Box, Dialog, Button, Typography, IconButton, DialogTitle, DialogContent } from '@mui/material';
+import {
+  Box,
+  Dialog,
+  Button,
+  Typography,
+  IconButton,
+  DialogTitle,
+  DialogContent,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -21,10 +29,10 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
             position: 'absolute',
             right: 8,
             top: 8,
-            color: (theme) => theme.palette.grey[500], 
+            color: (theme) => theme.palette.grey[500],
           }}
         >
-          <CloseIcon sx={{ fontSize: 24, fontWeight: 'light' }} /> 
+          <CloseIcon sx={{ fontSize: 24, fontWeight: 'light' }} />
         </IconButton>
       </DialogTitle>
       <DialogContent sx={{ textAlign: 'center', p: 4 }}>

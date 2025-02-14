@@ -6,7 +6,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Card, Typography, IconButton,} from '@mui/material';
+import { Box, Card, Typography, IconButton } from '@mui/material';
 
 const CourseContentsCard = ({
   courseDetails,

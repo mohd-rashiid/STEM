@@ -36,16 +36,14 @@ const schema = yup.object().shape({
 export default function AcademyQuickRegister() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { quickRegisterData, error, loading, courseDetails, otpData } = useSelector(
-    (state) => ({
-      courseDetails: state.Course.publicCourseDetails,
-      quickRegisterData: state.auth.quickRegisterData,
-      otpData: state.auth.otpData,
-      otpLoading: state.auth.otpData?.response,
-      error: state.auth.error,
-      loading: state.auth.loading,
-    })
-  ) 
+  const { quickRegisterData, error, loading, courseDetails, otpData } = useSelector((state) => ({
+    courseDetails: state.Course.publicCourseDetails,
+    quickRegisterData: state.auth.quickRegisterData,
+    otpData: state.auth.otpData,
+    otpLoading: state.auth.otpData?.response,
+    error: state.auth.error,
+    loading: state.auth.loading,
+  }));
   const params = useParams();
   const courseId = params?.id;
   const courseType = courseDetails?.course_type;
@@ -118,7 +116,6 @@ export default function AcademyQuickRegister() {
   };
 
   const onSubmit = handleSubmit(async (data) => {
-
     if (step === 'email') {
       dispatch(
         quickRegisterApi({
@@ -128,7 +125,6 @@ export default function AcademyQuickRegister() {
         })
       );
     } else if (step === 'password') {
-      
       dispatch(
         quickRegistration({
           state: { email: data.email, password: data.password },

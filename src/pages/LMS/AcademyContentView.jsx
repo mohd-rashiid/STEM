@@ -115,7 +115,7 @@ export default function AcademyContentView({ minimal }) {
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container maxWidth="xl" sx={{ mb:3, borderTop: '1px solid  #D3D3D3' }}>
+        <Container maxWidth="xl" sx={{ mb: 3, borderTop: '1px solid  #D3D3D3' }}>
           <MetaHelmet title="Content" />
 
           <Grid container spacing={3} pt={3}>
@@ -233,9 +233,9 @@ export default function AcademyContentView({ minimal }) {
                   value={activeTab}
                   onChange={(e, newValue) => setActiveTab(newValue)}
                   sx={{
-                    px:2,
-                    display: 'inline-block', 
-                    // backgroundColor: '#F9FAFB', 
+                    px: 2,
+                    display: 'inline-block',
+                    // backgroundColor: '#F9FAFB',
                     '& .MuiTabs-indicator': {
                       backgroundColor: '#1A447B',
                     },
@@ -248,7 +248,7 @@ export default function AcademyContentView({ minimal }) {
                       label={tab.label}
                       sx={{
                         '&.Mui-selected': {
-                          color: '#1A447B', 
+                          color: '#1A447B',
                         },
                       }}
                     />

@@ -45,8 +45,8 @@ export const authSlice = createSlice({
   },
   reducers: {
     clearAuthDatas: (state) => {
-      state.quickRegisterData = {}
-      state.otpData = {}
+      state.quickRegisterData = {};
+      state.otpData = {};
     },
   },
   extraReducers: {
@@ -321,7 +321,7 @@ export const authSlice = createSlice({
       state.otpData = action.payload;
       state.error = {};
     },
-    [otpVerification.rejected]: (state, action) => {      
+    [otpVerification.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

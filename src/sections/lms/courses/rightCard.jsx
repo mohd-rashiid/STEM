@@ -71,7 +71,7 @@ export default function RightCard({
         width: 350,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
         backgroundColor: 'white',
-        borderRadius:'5px'
+        borderRadius: '5px',
       }}
     >
       <Stack sx={{ position: 'relative' }}>
@@ -195,7 +195,7 @@ export default function RightCard({
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
                 <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
-                Video language
+                  Video language
                 </Typography>
                 <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
                   {courseDetails?.video_language}
