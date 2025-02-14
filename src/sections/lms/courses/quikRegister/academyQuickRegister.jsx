@@ -36,10 +36,10 @@ const schema = yup.object().shape({
 export default function AcademyQuickRegister() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { quickRegisterData, error, loading, courseDetails } = useSelector((state) => ({
+  const { quickRegisterData, error, loading, courseDetails, otpData } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     quickRegisterData: state.auth.quickRegisterData,
-    // otpData: state.auth.otpData?.response,
+    otpData: state.auth.otpData?.response,
     error: state.auth.error,
     loading: state.auth.loading,
   }));
@@ -52,7 +52,14 @@ export default function AcademyQuickRegister() {
 
   const [step, setStep] = useState('email');
 
-  console.log(quickRegisterData);
+  useEffect(() => {
+    if (quickRegisterData?.is_registered) {
+      setStep('password');
+    } else if (quickRegisterData?.user) {
+      setStep('otp');
+    }
+  }, [quickRegisterData]);
+
 
   const defaultValues = useMemo(
     () => ({
@@ -205,7 +212,7 @@ export default function AcademyQuickRegister() {
                     sx={{ bgcolor: '#1A447B', color: 'white' }}
                     fullWidth
                     size="large"
-                    type="submit"
+                    type="reset"
                     variant="contained"
                     loading={isSubmitting || loading}
                   >
@@ -272,7 +279,7 @@ export default function AcademyQuickRegister() {
                 </Stack>
               )}
             </FormProvider>
-            {step === 'register' && (
+            {step === 'register' && otpData && (
               <QuickRegisterForm
                 courseType={courseType}
                 title={title}

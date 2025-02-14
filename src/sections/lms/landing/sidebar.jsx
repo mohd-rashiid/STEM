@@ -9,16 +9,25 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   const courses = [...categoryList];
 
   const location = useLocation();
-  const hasScrolled = useRef(false);
+  const isAtTop = useRef(true);
 
   const handleScroll = () => {
-    if (!hasScrolled.current) {
-      const scrollAmount = window.innerHeight * 0.97;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    // Check if the window is at the top
+    if (scrollY === 0) {
+      isAtTop.current = true;
+    } else {
+      isAtTop.current = false;
+    }
+
+    // Scroll only if the window is at the top
+    if (isAtTop.current) {
+      const scrollAmount = window.innerHeight * 0.8;
       window.scrollBy({
         top: scrollAmount,
         behavior: 'smooth',
       });
-      hasScrolled.current = true;
     }
   };
 
@@ -41,6 +50,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
     <Box
       sx={{
         py: { xs: 10, md: 0 },
+        px: 1,
         overflow: 'hidden',
         position: 'sticky',
         top: 120,
@@ -54,7 +64,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ padding: '16px', color: 'gray' }}>
+          <Typography variant="h6" sx={{ paddingLeft: '13px', color: 'gray' }}>
             Select your courses
           </Typography>
           <List>

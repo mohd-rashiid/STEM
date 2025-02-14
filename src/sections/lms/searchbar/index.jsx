@@ -17,13 +17,19 @@ function CourseSearchBar() {
   const location = useLocation();
   const tableSection = useRef(null);
   const hasScrolled = useRef(false);
-  // const { searchCourse } = useSelector((state) => ({
-  //   searchCourse: state.Course.searchCourse,
-  // }));
+  const isAtTop = useRef(true);
 
   const handleScroll = () => {
-    if (!hasScrolled.current) {
-      const scrollAmount = window.innerHeight * 0.97;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    if (scrollY === 0) {
+      isAtTop.current = true;
+    } else {
+      isAtTop.current = false;
+    }
+
+    if (isAtTop.current && !hasScrolled.current) {
+      const scrollAmount = window.innerHeight * 0.8;
       window.scrollBy({
         top: scrollAmount,
         behavior: 'smooth',
@@ -31,6 +37,7 @@ function CourseSearchBar() {
       hasScrolled.current = true;
     }
   };
+
   useEffect(() => {
     if (location?.state) {
       setTimeout(() => {
@@ -41,10 +48,11 @@ function CourseSearchBar() {
 
   const handleSearch = (value) => {
     dispatch(searchCourseState({ search: value }));
-    // Trigger scroll after search state is updated
+    hasScrolled.current = false;
+
     setTimeout(() => {
       handleScroll();
-    }, 5000); // Adjust the delay as needed
+    }, 500);
   };
 
   return (

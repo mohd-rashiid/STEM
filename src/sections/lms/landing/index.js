@@ -5,6 +5,7 @@ import { Box, Stack } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
+import { clearSearchCourse } from 'src/server/store/courses';
 import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/courses';
 
 import Sidebar from './sidebar';
@@ -29,6 +30,10 @@ export default function AcademyLandingView() {
   });
 
   const [coursePage, setCoursePage] = useState(1);
+
+  useEffect(() => {
+    dispatch(clearSearchCourse());
+  }, [dispatch]);
 
   useEffect(() => {
     const credentials = {
