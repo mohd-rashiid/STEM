@@ -354,7 +354,7 @@ export const emailVerifyAcademy = createAsyncThunk(
 
 export const registerAcademyV2 = createAsyncThunk(
   'student/register/v2',
-  async ({ state, reset, dispatch, title, router, courseId, is_quick_register, courseType }) => {
+  async ({ state, reset, dispatch, router }) => {
     try {
       const URL = '/student/v2/profile/new';
       const response = await post(URL, state);
@@ -362,18 +362,11 @@ export const registerAcademyV2 = createAsyncThunk(
         if (reset) {
           reset();
         }
-        if (is_quick_register) {
-          useSetRole(response?.role);
-          useSetToken(response?.token);
-          if (courseType === 'FREE') {
-            router.push(paths.public.course_view(title.replace(/\s+/g, '-')));
-          } else {
-            router.push(paths.public.course_checkout(courseId));
-          }
-        } else {
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+        if (router) {
           router.push(paths.public.academy_login);
         }
-
         dispatch(activeSnack({ type: 'success', message: 'Student Registered Successfully' }));
         return response;
       }
@@ -381,6 +374,46 @@ export const registerAcademyV2 = createAsyncThunk(
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const quickRegisterAcademyV2 = createAsyncThunk(
+  'student/quick/register/v2',
+  async ({ state, reset, dispatch, title, router, courseId, courseType }) => {
+    try {
+      const URL = '/student/v2/profile/new';
+      const response = await post(URL, state);
+
+      if (response) {
+        if (reset) {
+          reset();
+        }
+
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+
+        if (courseType === 'FREE') {
+          router.push(paths.public.course_view(title.replace(/\s+/g, '-')));
+        } else {
+          router.push(paths.public.course_checkout(courseId));
+        }
+
+        dispatch(activeSnack({ type: 'success', message: 'Student Registered Successfully' }));
+        return response;
+      }
+      dispatch(
+        activeSnack({ type: 'error', message: response?.message || 'No response received' })
+      );
+      return null;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'An error occurred',
+        })
+      );
+      throw error?.response?.data?.message || error;
     }
   }
 );

@@ -18,7 +18,7 @@ export default function AcademyHero() {
   return (
     <Box
       sx={{
-        height: { md: 490 },
+        height: { md: 510 },
         py: { xs: 7, md: 0 },
         overflow: 'hidden',
         position: 'relative',

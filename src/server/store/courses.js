@@ -47,6 +47,9 @@ export const coursesSlice = createSlice({
     searchCourseState: (state, action) => {
       state.searchCourse = action.payload;
     },
+    clearSearchCourse: (state) => {
+      state.searchCourse.search = '';
+    },
   },
   extraReducers: {
     // create billing address
@@ -334,6 +337,6 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError, searchCourseState } = coursesSlice.actions;
+export const { clearStaffError, searchCourseState, clearSearchCourse } = coursesSlice.actions;
 
 export default coursesSlice.reducer;
