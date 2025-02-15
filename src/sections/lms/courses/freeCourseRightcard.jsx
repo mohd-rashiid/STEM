@@ -203,10 +203,10 @@ export default function FreeCourseRightCard({
 
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px' }} fontWeight={500}>
                   Language
                 </Typography>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
                   {courseDetails?.video_language}
                 </Typography>
               </Stack>
@@ -283,8 +283,8 @@ export default function FreeCourseRightCard({
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
                       Discount
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                      ₹{discountPrice}
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black', fontWeight: 500 }}>
+                      {discountPrice ? `₹${discountPrice}` : '₹0'}
                     </Typography>
                   </Stack>
 
@@ -300,7 +300,7 @@ export default function FreeCourseRightCard({
                         fontWeight={600}
                         sx={{ textDecoration: 'line-through', color: 'gray' }}
                       >
-                        ₹{Number(courseDetails?.original_price || 0).toLocaleString('en-IN')}
+                        ₹{Number(courseDetails?.price || 0).toLocaleString('en-IN')}
                       </Typography>
                       <Typography variant="body1" fontWeight={400} sx={{ color: '#00A76F' }}>
                         Free

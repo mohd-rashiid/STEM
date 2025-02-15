@@ -34,6 +34,8 @@ import {
 
 // import Scrollbar from 'src/components/scrollbar';
 // import { useSettingsContext } from 'src/components/settings';
+import { getStudentCourses } from 'src/server/api/student';
+
 // import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
@@ -48,14 +50,15 @@ export default function AcademyContentView({ minimal }) {
   // const theme = useTheme();
   // const settings = useSettingsContext();
 
-  const { academycontentDetails, loading, academyContents, academyContentsAll } = useSelector(
-    (state) => ({
+  const { academycontentDetails, loading, academyContents, academyContentsAll, studentCourses } =
+    useSelector((state) => ({
       academycontentDetails: state.content.academycontentDetails,
       academyContents: state.content.academyContents,
       academyContentsAll: state.content.academyContentsAll,
       loading: state.content.loading,
-    })
-  );
+      studentCourses: state.student.studentCourses,
+    }));
+  console.log('studentCourses', studentCourses);
 
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
@@ -66,12 +69,30 @@ export default function AcademyContentView({ minimal }) {
   // const [expanded, setExpanded] = useState({});
 
   useEffect(() => {
+    // const filterData = {
+    //   search,
+    // };
+    const credentials = {
+      search: '',
+      page: '',
+      limit: '',
+    };
+    dispatch(getStudentCourses(credentials));
+  }, [dispatch]);
+
+  useEffect(() => {
     dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
   }, [dispatch, params?.id]);
 
   useEffect(() => {
-    dispatch(getallContentsWithsubcontents({ dispatch }));
-  }, [dispatch]);
+    if (courseDetails?._id) {
+      const credentials = {
+        courseId: courseDetails?._id,
+        dispatch,
+      };
+      dispatch(getallContentsWithsubcontents(credentials));
+    }
+  }, [courseDetails?._id, dispatch]);
 
   useEffect(() => {
     if (academycontentDetails?.content?.video_url) setActiveTab('video');
@@ -181,6 +202,7 @@ export default function AcademyContentView({ minimal }) {
                 </Stack>
               )} */}
               <CourseContentsCard
+                studentCourses={studentCourses}
                 setPageContent={setPageContent}
                 count={totalClassCount}
                 page={pageContent}

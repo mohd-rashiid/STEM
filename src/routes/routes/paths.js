@@ -17,20 +17,27 @@ export const paths = {
     admin_login: '/admin-login',
     partner_login: '/partner-login',
     school_login: '/school-login',
-    academy_login: '/academy-login',
     partner_regstration: '/partner/registration',
     school_regstration: '/school-registration',
-    academy_regstration: '/academy-registration',
     home: `/home`,
     resource: `${ROOTS.LMS}/resource`,
-    academy_landing: ROOTS.LMS,
-    course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     // other_product_view: (title) => `/products/${title}`,
-    course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
-    quick_register: (id) => `/academy-quick-register/${id}`,
-    student_courses: `${ROOTS.LMS}/courses`,
     other_product_view: (title) => `/page/${title}`,
     verify_certificate: `/verify-certificate`,
+
+    academy_landing: ROOTS.LMS,
+    academy_login: '/academy-login',
+    academy_regstration: '/academy-registration',
+    course_view: (id) => `${ROOTS.LMS}/course/${id}`,
+    quick_register: (id) => `/academy-quick-register/${id}`,
+    course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
+    student_courses: `${ROOTS.LMS}/courses`,
+
+
+
+
+
+
   },
 
   // AUTH

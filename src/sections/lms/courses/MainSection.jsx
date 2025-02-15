@@ -1,41 +1,48 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-// import { Image } from '@mui/icons-material';
 import { Box, Stack, CardMedia, Typography } from '@mui/material';
 
 import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
 export default function MainSection({ courseDetails }) {
   return (
-    <Box sx={{ backgroundColor: '#1A447B', width: '100%', height: 300, px: 10, py: 7 }}>
-      <Stack direction="row" alignItems="center" spacing={1}>
-        {/* Title */}
-        <Typography fontSize={24} fontWeight={700} color="white">
-          {courseDetails?.title}
-        </Typography>
+    <Box sx={{ backgroundColor: '#1A447B', width: '100%', height: 304, px: 10, py: 7,  }}>
+      <Stack direction="row" alignItems="center" spacing={1} sx={{ width: '60%' }}>
+        {/* Title and Badge in the same Box */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            width: '100%',
+          }}
+        >
+          <Typography fontSize={24} fontWeight={700} color="white" sx={{ mt: 1.5 }}>
+            {courseDetails?.title}
+          </Typography>
 
-        {/* Exclusive Badge (Close to Title) */}
-        {courseDetails?.is_exclusive && (
-          <CardMedia
-            component="img"
-            alt="exclusive badge"
-            src={exclusiveimage}
-            sx={{
-              width: '55px', // Adjust size as needed
-              height: 'auto',
-            }}
-          />
-        )}
+          {courseDetails?.is_exclusive && (
+            <CardMedia
+              component="img"
+              alt="exclusive badge"
+              src={exclusiveimage}
+              sx={{
+                width: '55px',
+                height: 'auto',
+                ml: 2, 
+              }}
+            />
+          )}
+        </Box>
       </Stack>
 
       {/* Description directly under the title, no extra space */}
-      <Box sx={{ width: '60%' }}>
+      <Box sx={{ width: '60%',mb:2 }}>
         <Typography
           fontSize={15}
           fontWeight={400}
           textAlign="justify"
-          sx={{ mt: '10px', color: '#FFFFFF' }}
+          sx={{ mt: '30px', color: '#FFFFFF' }}
         >
           {courseDetails?.description}
         </Typography>

@@ -11,6 +11,7 @@ import { Box, Card, Typography, IconButton } from '@mui/material';
 const CourseContentsCard = ({
   courseDetails,
   academyContents,
+  studentCourses,
   setPageContent,
   count,
   page,
@@ -110,4 +111,5 @@ CourseContentsCard.propTypes = {
   setPageContent: PropTypes.any,
   count: PropTypes.any,
   page: PropTypes.any,
+  studentCourses: PropTypes.any,
 };

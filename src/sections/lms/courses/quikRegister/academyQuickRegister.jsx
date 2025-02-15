@@ -6,17 +6,21 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Link from '@mui/material/Link';
+import IconButton from '@mui/material/IconButton';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { Box, Stack, Alert, Button, CardMedia, Typography } from '@mui/material';
+import { Box, Stack, Alert, Button, CardMedia, Typography, InputAdornment } from '@mui/material';
 
 import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
+
+import { useBoolean } from 'src/hooks/use-boolean';
 
 import { clearAuthDatas } from 'src/server/store/auth';
 import Image from 'src/assets/other/quick_register.png';
 import { getPublicCourseDetails } from 'src/server/api/courses';
 import { otpVerification, quickRegisterApi, quickRegistration } from 'src/server/api/auth';
 
+import Iconify from 'src/components/iconify';
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
 
 import QuickRegisterForm from './quickregisterForm';
@@ -36,6 +40,7 @@ const schema = yup.object().shape({
 export default function AcademyQuickRegister() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const { quickRegisterData, error, loading, courseDetails, otpData } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     quickRegisterData: state.auth.quickRegisterData,
@@ -44,6 +49,8 @@ export default function AcademyQuickRegister() {
     error: state.auth.error,
     loading: state.auth.loading,
   }));
+  const password = useBoolean();
+
   const params = useParams();
   const courseId = params?.id;
   const courseType = courseDetails?.course_type;
@@ -207,7 +214,15 @@ export default function AcademyQuickRegister() {
                     <Typography variant="h6" mb={1} fontWeight="bold">
                       Hi {email.split('@')[0]}
                     </Typography>
-                    <Typography variant="body2">Please enter your password</Typography>
+                    <Box sx={{display:'flex', justifyContent:'space-between'}}> <Typography variant="body2">Please enter your password</Typography>
+                    <Typography
+                      onClick={changeEmail}
+                      ml={1}
+                      sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}
+                    >
+                      Change mail
+                    </Typography></Box>
+                   
                   </Box>
                   {error?.message && (
                     <Alert severity="error" sx={{ mb: 3 }}>
@@ -215,7 +230,23 @@ export default function AcademyQuickRegister() {
                     </Alert>
                   )}
 
-                  <RHFTextField name="password" label="Enter password" type="password" fullWidth />
+                  <RHFTextField
+                    name="password"
+                    label="Enter password"
+                    type={password?.value ? 'text' : 'password'}
+                    fullWidth
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton onClick={password.onToggle} edge="end">
+                            <Iconify
+                              icon={password.value ? 'solar:eye-bold' : 'solar:eye-closed-bold'}
+                            />
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
                   <Stack direction="row" justifyContent="flex-end">
                     <Link
                       href={`${paths.auth.forgot_password}?param=Student`}
