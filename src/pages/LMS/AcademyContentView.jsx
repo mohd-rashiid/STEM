@@ -108,17 +108,18 @@ export default function AcademyContentView({ minimal }) {
   //     [key]: !prev[key],
   //   }));
   // };
+  TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
 
   return (
     <>
       {loading ? (
         <DashboardLoading />
       ) : (
-        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
+        <Container maxWidth="xl" sx={{ mb: 3, borderTop: '1px solid  #D3D3D3' }}>
           <MetaHelmet title="Content" />
 
-          <Grid container spacing={3}>
-            <Grid item md={3}>
+          <Grid container spacing={3} pt={3}>
+            <Grid item md={3} sx={{ borderRight: '1px solid  #D3D3D3' }}>
               {/* <Box>
                 <Typography variant="subtitle1" mb={2} fontSize={20}>
                   {courseDetails?.title}
@@ -224,6 +225,36 @@ export default function AcademyContentView({ minimal }) {
                     ? academycontentDetails?.content?.main_content?.title
                     : academycontentDetails?.content?.title}
                 </Typography>
+
+                {/* Main Content Title Below */}
+              </Box>
+              <Stack mt={2} mr={2} display="flex" flexDirection="column">
+                <Tabs
+                  value={activeTab}
+                  onChange={(e, newValue) => setActiveTab(newValue)}
+                  sx={{
+                    px: 2,
+                    display: 'inline-block',
+                    // backgroundColor: '#F9FAFB',
+                    '& .MuiTabs-indicator': {
+                      backgroundColor: '#1A447B',
+                    },
+                  }}
+                >
+                  {TABS.map((tab) => (
+                    <Tab
+                      key={tab.value}
+                      value={tab.value}
+                      label={tab.label}
+                      sx={{
+                        '&.Mui-selected': {
+                          color: '#1A447B',
+                        },
+                      }}
+                    />
+                  ))}
+                </Tabs>
+
                 {academycontentDetails?.content?.is_sub_content && (
                   <Box display="flex" alignItems="center" mt={1} gap={1}>
                     <CardMedia
@@ -237,15 +268,6 @@ export default function AcademyContentView({ minimal }) {
                     </Typography>
                   </Box>
                 )}
-
-                {/* Main Content Title Below */}
-              </Box>
-              <Stack mt={2} mr={2} display="flex" flexDirection="column">
-                <Tabs value={activeTab} onChange={(e, newValue) => setActiveTab(newValue)}>
-                  {TABS.map((tab) => (
-                    <Tab key={tab.value} value={tab.value} label={tab.label} />
-                  ))}
-                </Tabs>
                 <TabContent activeTab={activeTab} />
               </Stack>
             </Grid>

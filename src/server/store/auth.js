@@ -46,6 +46,7 @@ export const authSlice = createSlice({
   reducers: {
     clearAuthDatas: (state) => {
       state.quickRegisterData = {};
+      state.otpData = {};
     },
   },
   extraReducers: {

@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
-import { useMemo, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -9,11 +9,12 @@ import Link from '@mui/material/Link';
 import LoadingButton from '@mui/lab/LoadingButton';
 import { Box, Stack, Alert, Button, CardMedia, Typography } from '@mui/material';
 
+import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { clearAuthDatas } from 'src/server/store/auth';
 import Image from 'src/assets/other/quick_register.png';
-// import { getPublicCourseDetails } from 'src/server/api/courses';
+import { getPublicCourseDetails } from 'src/server/api/courses';
 import { otpVerification, quickRegisterApi, quickRegistration } from 'src/server/api/auth';
 
 import FormProvider, { RHFCode, RHFTextField } from 'src/components/hook-form';
@@ -38,31 +39,48 @@ export default function AcademyQuickRegister() {
   const { quickRegisterData, error, loading, courseDetails, otpData } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     quickRegisterData: state.auth.quickRegisterData,
-    otpData: state.auth.otpData?.response,
+    otpData: state.auth.otpData,
+    otpLoading: state.auth.otpData?.response,
     error: state.auth.error,
     loading: state.auth.loading,
   }));
-
-  const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const courseId = queryParams.get('param');
+  const params = useParams();
+  const courseId = params?.id;
   const courseType = courseDetails?.course_type;
   const title = courseDetails?.title;
 
   const [step, setStep] = useState('email');
 
   useEffect(() => {
+    setStep('email');
+    dispatch(clearAuthDatas());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (params?.id) {
+      const credentials = {
+        courseId,
+        dispatch,
+      };
+      dispatch(getPublicCourseDetails(credentials));
+    }
+  }, [courseId, dispatch, params?.id]);
+
+  useEffect(() => {
     if (quickRegisterData?.is_registered) {
       setStep('password');
+    } else if (otpData?.response?.message) {
+      setStep('register');
     } else if (quickRegisterData?.user) {
       setStep('otp');
+    } else {
+      setStep('email');
     }
-  }, [quickRegisterData]);
+  }, [quickRegisterData, otpData]);
 
   const handleChangeStep = (key) => {
     setStep(key);
   };
-
 
   const defaultValues = useMemo(
     () => ({
@@ -83,12 +101,10 @@ export default function AcademyQuickRegister() {
   const {
     handleSubmit,
     watch,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
   const email = watch('email');
-
-  console.log('data :', errors);
 
   const changeEmail = () => {
     dispatch(clearAuthDatas());
@@ -100,9 +116,6 @@ export default function AcademyQuickRegister() {
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('title =>');
-    console.log('data :', data);
-
     if (step === 'email') {
       dispatch(
         quickRegisterApi({
@@ -116,11 +129,10 @@ export default function AcademyQuickRegister() {
         quickRegistration({
           state: { email: data.email, password: data.password },
           dispatch,
-          // courseId,
-          // title: courseDetails?.title,
-          // courseType: courseDetails?.course_type,
-          // navigate,
-          // is_quick_register: true,
+          courseId,
+          title,
+          courseType,
+          navigate,
         })
       );
     } else if (step === 'otp') {
@@ -131,8 +143,11 @@ export default function AcademyQuickRegister() {
           dispatch,
         })
       );
-      handleChangeStep('register');
     }
+    // else{
+    // handleChangeStep('register');
+
+    // }
   });
 
   return (
@@ -215,7 +230,7 @@ export default function AcademyQuickRegister() {
                     sx={{ bgcolor: '#1A447B', color: 'white' }}
                     fullWidth
                     size="large"
-                    type="reset"
+                    type="submit"
                     variant="contained"
                     loading={isSubmitting || loading}
                   >
@@ -269,7 +284,11 @@ export default function AcademyQuickRegister() {
                       Resend OTP
                     </Link>
                   </Box>
-
+                  {error?.message && (
+                    <Alert severity="error" sx={{ mb: 3 }}>
+                      {error?.message}
+                    </Alert>
+                  )}
                   <RHFCode length={4} name="otp" />
                   <LoadingButton
                     type="submit"
@@ -282,7 +301,7 @@ export default function AcademyQuickRegister() {
                 </Stack>
               )}
             </FormProvider>
-            {step === 'register' && otpData && (
+            {step === 'register' && (
               <QuickRegisterForm
                 courseType={courseType}
                 title={title}

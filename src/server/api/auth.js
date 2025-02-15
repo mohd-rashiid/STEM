@@ -280,18 +280,18 @@ export const quickRegistration = createAsyncThunk(
       console.log(response);
 
       if (response) {
-        // useSetToken(response?.token);
-        // useSetRole(response?.role);
+        useSetToken(response?.token);
+        useSetRole(response?.role);
         console.log('response');
-        // if (courseType === 'FREE') {
-        //   console.log('response1');
+        if (courseType === 'FREE') {
+          console.log('response1');
 
-        //   navigate(paths.public.course_view(title?.replace(/\s+/g, '-')), { replace: true });
-        // } else {
-        //   console.log('response2');
+          navigate(paths.public.course_view(title?.replace(/\s+/g, '-')), { replace: true });
+        } else {
+          console.log('response2');
 
-        //   navigate(paths.public.course_checkout(courseId), { replace: true });
-        // }
+          navigate(paths.public.course_checkout(courseId), { replace: true });
+        }
         return response;
       }
 

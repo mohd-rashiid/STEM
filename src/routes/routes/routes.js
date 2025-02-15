@@ -375,7 +375,7 @@ const publicRoutes = [
     ),
   },
   {
-    path: 'academy-quick-register',
+    path: 'academy-quick-register/:id',
     element: <AcademyQuickRegister />,
   },
 
