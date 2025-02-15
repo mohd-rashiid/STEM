@@ -21,7 +21,7 @@ export default function AcademyHero() {
         height: { md: 500 },
         overflow: 'hidden',
         position: 'relative',
-        pt:3,
+        pt: 3,
       }}
     >
       <Box sx={{ height: '100%' }} component={MotionContainer}>
@@ -116,7 +116,7 @@ export default function AcademyHero() {
             sx={{
               width: '220px',
               height: '95%',
-             
+
               position: 'relative',
               flexShrink: 0,
               backgroundImage: `url(${liveClassBg})`,
@@ -189,7 +189,7 @@ export default function AcademyHero() {
             </CardContent>
           </Box>
         </Box>
-      </Box> 
+      </Box>
     </Box>
   );
 }

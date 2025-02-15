@@ -80,7 +80,9 @@ function CourseCategories({
           {...carouselSettings}
         >
           {firstHalf.map((item) => (
-            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}> {/* Decreased width */}
+            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}>
+              {' '}
+              {/* Decreased width */}
               <CourseCategoryItem
                 onClick={() => setSelectedCourseCategory(item)}
                 selectedLabModel={selectedCourseCategory}
@@ -123,7 +125,9 @@ function CourseCategories({
           {...carouselSettings}
         >
           {secondHalf.map((item) => (
-            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}> {/* Decreased width */}
+            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}>
+              {' '}
+              {/* Decreased width */}
               <CourseCategoryItem
                 onClick={() => setSelectedCourseCategory(item)}
                 selectedLabModel={selectedCourseCategory}

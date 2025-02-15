@@ -127,7 +127,6 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}
-          
         </Link>
       )}
     </>

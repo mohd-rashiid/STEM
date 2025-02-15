@@ -189,7 +189,7 @@ export const getAcademyCourseContents = createAsyncThunk(
 
 export const getallContentsWithsubcontents = createAsyncThunk(
   'academy/contents/course',
-  async ({ dispatch, courseId }) => {    
+  async ({ dispatch, courseId }) => {
     try {
       const response = await get(`/content/student/sub-content/all?course=${courseId}`);
       if (response) {

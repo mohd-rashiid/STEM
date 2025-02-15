@@ -214,15 +214,17 @@ export default function AcademyQuickRegister() {
                     <Typography variant="h6" mb={1} fontWeight="bold">
                       Hi {email.split('@')[0]}
                     </Typography>
-                    <Box sx={{display:'flex', justifyContent:'space-between'}}> <Typography variant="body2">Please enter your password</Typography>
-                    <Typography
-                      onClick={changeEmail}
-                      ml={1}
-                      sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}
-                    >
-                      Change mail
-                    </Typography></Box>
-                   
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                      {' '}
+                      <Typography variant="body2">Please enter your password</Typography>
+                      <Typography
+                        onClick={changeEmail}
+                        ml={1}
+                        sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}
+                      >
+                        Change mail
+                      </Typography>
+                    </Box>
                   </Box>
                   {error?.message && (
                     <Alert severity="error" sx={{ mb: 3 }}>

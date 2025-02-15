@@ -29,7 +29,6 @@ export default function AcademyLandingView() {
     _id: 1,
   });
 
-  
   const [coursePage, setCoursePage] = useState(1);
 
   useEffect(() => {
@@ -64,11 +63,15 @@ export default function AcademyLandingView() {
   }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <Container maxWidth="xl" component="main" sx={{ display: 'flex', width: '100%', height: '100%' }}>
+    <Container
+      maxWidth="xl"
+      component="main"
+      sx={{ display: 'flex', width: '100%', height: '100%' }}
+    >
       {/* Sidebar will only render on small screens */}
-      
+
       {isWeb && (
-        <Box sx={{ width: '20%'}}>
+        <Box sx={{ width: '20%' }}>
           <Sidebar
             courseCategoriesList={courseCategoriesList}
             selectedCourseCategory={selectedCourseCategory}
@@ -77,21 +80,19 @@ export default function AcademyLandingView() {
         </Box>
       )}
 
-      <Box sx={{ width: isWeb ? '80%' : '100%', p:2 }}>
-      
-          <AcademyHero />
-          {/* <AcademyBanner /> */}
-          
-          <CourseListView
-            courseList={courseList}
-            courseCategoriesList={courseCategoriesList}
-            selectedCourseCategory={selectedCourseCategory}
-            setSelectedCourseCategory={setSelectedCourseCategory}
-            coursePage={coursePage}
-            setCoursePage={setCoursePage}
-            loading={loading}
-          />
+      <Box sx={{ width: isWeb ? '80%' : '100%', p: 2 }}>
+        <AcademyHero />
+        {/* <AcademyBanner /> */}
 
+        <CourseListView
+          courseList={courseList}
+          courseCategoriesList={courseCategoriesList}
+          selectedCourseCategory={selectedCourseCategory}
+          setSelectedCourseCategory={setSelectedCourseCategory}
+          coursePage={coursePage}
+          setCoursePage={setCoursePage}
+          loading={loading}
+        />
       </Box>
     </Container>
   );
