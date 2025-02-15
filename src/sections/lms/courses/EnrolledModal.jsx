@@ -1,22 +1,52 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import MenuBookIcon from '@mui/icons-material/MenuBook';
+import CloseIcon from '@mui/icons-material/Close';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { Box, Dialog, Button, Typography, DialogContent } from '@mui/material';
+import {
+  Box,
+  Dialog,
+  Button,
+  Typography,
+  IconButton,
+  DialogTitle,
+  DialogContent,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
+
+import icon from 'src/assets/other/Vector.png';
 
 export default function EnrolledModal({ open, onClose, title, academyContents, courseId }) {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
+      {/* DialogTitle with close icon */}
+      <DialogTitle sx={{ m: 0, p: 2 }}>
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon sx={{ fontSize: 24, fontWeight: 'light' }} />
+        </IconButton>
+      </DialogTitle>
       <DialogContent sx={{ textAlign: 'center', p: 4 }}>
         <CheckCircleIcon sx={{ fontSize: 80, color: '#4CAF50' }} />
         <Typography variant="h6" sx={{ mt: 2, fontWeight: 'bold' }}>
           Course Enrolled Successfully
         </Typography>
-        <Box display="flex" alignItems="center" justifyContent="center" sx={{ mt: 1 }}>
-          <MenuBookIcon sx={{ fontSize: 18, mr: 1, color: 'gray' }} />
+        <Box display="flex" alignItems="flex-start" justifyContent="center" sx={{ mt: 1 }}>
+          <Box
+            component="img"
+            src={icon}
+            alt="Course Icon"
+            sx={{ width: 18, height: 18, mr: 1, mt: 0.5 }} // Adjust size and alignment
+          />
           <Typography variant="body1" color="textSecondary">
             {title}
           </Typography>
@@ -36,6 +66,7 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
     </Dialog>
   );
 }
+
 EnrolledModal.propTypes = {
   open: PropTypes.any,
   onClose: PropTypes.any,

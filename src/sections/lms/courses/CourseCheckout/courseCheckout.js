@@ -366,8 +366,7 @@ const CheckoutPage = () => {
                             {address?.address}
                           </Typography>
                           <Typography color="gray">
-                            {address?.state?.name},{address?.district?.name}
-                            {address?.pincode}
+                            {address?.state?.name},{address?.district?.name} -{address?.pincode}
                           </Typography>
                           <Typography color="gray">{address?.email}</Typography>
                         </Box>

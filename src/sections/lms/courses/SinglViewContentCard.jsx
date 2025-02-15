@@ -2,14 +2,11 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
-// import LockIcon from '@mui/icons-material/Lock';
-// import FolderIcon from '@mui/icons-material/Folder';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-// import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Card, Stack, Typography, IconButton, Pagination } from '@mui/material';
+import { Box, Card, Typography, IconButton } from '@mui/material';
 
 const CourseContentsCard = ({
   courseDetails,
@@ -25,8 +22,6 @@ const CourseContentsCard = ({
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  console.log('academyContents', academyContents);
-
   return (
     <Box>
       <Typography variant="subtitle1" mb={2} fontSize={20}>
@@ -36,7 +31,8 @@ const CourseContentsCard = ({
         Contents ({academyContents?.total})
       </Typography>
 
-      <Box sx={{ maxHeight: '700px', overflowY: 'auto' }}>
+      {/* Use a regular div with custom CSS to hide the scrollbar */}
+      <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
         {academyContents?.contents?.map((item, key) => (
           <Card key={key} sx={{ borderRadius: 0, p: 2, cursor: 'pointer' }}>
             <Link
@@ -91,7 +87,7 @@ const CourseContentsCard = ({
         ))}
       </Box>
 
-      {academyContents?.total > 10 && (
+      {/* {academyContents?.total > 10 && (
         <Stack>
           <Pagination
             onChange={(e, value) => setPageContent(value)}
@@ -100,7 +96,7 @@ const CourseContentsCard = ({
             sx={{ mt: 2, [`& .MuiPagination-ul`]: { justifyContent: 'center' } }}
           />
         </Stack>
-      )}
+      )} */}
     </Box>
   );
 };
