@@ -312,3 +312,107 @@ export const deleteBlillingAddress = createAsyncThunk(
     }
   }
 );
+
+// course category
+
+export const getAllCourseCategoryList = createAsyncThunk(
+  'Course/category/list',
+  async ({ page, limit, search, dispatch }) => {
+    try {
+      const response = await get(
+        `/course-category/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createCourseCategory = createAsyncThunk(
+  'course-category/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/course-category/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category created successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseCategory = createAsyncThunk(
+  'course-category/update',
+  async ({ state, dispatch, handleClose, categoryId }) => {
+    try {
+      const URL = `/course-category/admin/${categoryId}`;
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category Updated successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseCategoryStatus = createAsyncThunk(
+  'course-category/status/update',
+  async ({ state, dispatch, categoryId }) => {
+    try {
+      const URL = `/course-category/admin/active/${categoryId}`;
+      const response = await post(URL, state);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Category Status Updated successfully' }));
+
+        return categoryId;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteCourseCategory = createAsyncThunk(
+  'course-category/delete',
+  async ({ state, dispatch, handleModalClose, categoryId }) => {
+    try {
+      const URL = `/course-category/admin/${categoryId}`;
+      const response = await del(URL, state);
+      if (response) {
+        if (handleModalClose) {
+          handleModalClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category Deleted successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

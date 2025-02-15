@@ -60,6 +60,7 @@ import { SplashScreen } from 'src/components/loading-screen';
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
+import CourseCategoryList from 'src/pages/Admin/course/Category/Course-Admin-Category-list';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -695,6 +696,10 @@ const adminRoutes = [
   {
     path: 'course',
     element: <CourseListPage />,
+  },
+  {
+    path: 'course/category',
+    element: <CourseCategoryList />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {

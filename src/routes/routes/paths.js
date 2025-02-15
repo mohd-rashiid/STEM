@@ -110,6 +110,9 @@ export const paths = {
     course: `${ROOTS.DASHBOARD}/course`,
 
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
+
+    course_category: `${ROOTS.DASHBOARD}/course/category`,
+
     session_view: (id) => `${ROOTS.DASHBOARD}/session/${id}`,
     lab: `${ROOTS.DASHBOARD}/lab`,
     lab_single: (id) => `${ROOTS.DASHBOARD}/lab/${id}`,

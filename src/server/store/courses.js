@@ -13,10 +13,15 @@ import {
   getAllbillingAddress,
   createBillingAddress,
   updateBillingAddress,
+  createCourseCategory,
+  updateCourseCategory,
+  deleteCourseCategory,
   deleteBlillingAddress,
   getAllPreivewContents,
   getPublicCourseDetails,
   getAllCoursesCategories,
+  getAllCourseCategoryList,
+  updateCourseCategoryStatus,
   getPublicCourseDetailsbyTitle,
 } from '../api/courses';
 
@@ -39,6 +44,9 @@ export const coursesSlice = createSlice({
     publicCourseDetails: {},
     staffDropList: [],
     courseDetails: {},
+    courseCategory: {},
+    courseCategoryLoading: false,
+    categoryStatusLoading: false,
   },
   reducers: {
     clearStaffError: (state) => {
@@ -332,6 +340,132 @@ export const coursesSlice = createSlice({
     },
     [hardDeleteCourse.rejected]: (state, action) => {
       state.loading = false;
+      state.error = action.error;
+    },
+
+    // course category
+    [getAllCourseCategoryList.pending]: (state) => {
+      state.courseCategoryLoading = true;
+    },
+    [getAllCourseCategoryList.fulfilled]: (state, action) => {
+      state.courseCategoryLoading = false;
+      state.courseCategory = action.payload;
+      state.error = {};
+    },
+    [getAllCourseCategoryList.rejected]: (state, action) => {
+      state.courseCategoryLoading = false;
+      state.error = action.error;
+    },
+
+    [createCourseCategory.pending]: (state) => {
+      state.courseCategoryLoading = true;
+    },
+    // [createCourseCategory.fulfilled]: (state, action) => {
+    //   state.courseCategoryLoading = false;
+    //   state.courseCategory = action.payload;
+    //   state.error = {};
+    // },
+
+    [createCourseCategory.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.courseCategory;
+      const oldSaleList = jsonState?.courseCategories;
+
+      const modifiedSaleItemList = {
+        ...jsonState,
+        courseCategories: Array.isArray(oldSaleList)
+          ? [action.payload, ...oldSaleList]
+          : [action.payload],
+      };
+      state.courseCategoryLoading = false;
+      // state.saleDetails = action.payload;
+      state.courseCategory = modifiedSaleItemList;
+      state.error = {};
+    },
+    [createCourseCategory.rejected]: (state, action) => {
+      state.courseCategoryLoading = false;
+      state.error = action.error;
+    },
+
+    [updateCourseCategory.pending]: (state) => {
+      state.courseCategoryLoading = true;
+    },
+    [updateCourseCategory.fulfilled]: (state, action) => {
+      state.courseCategoryLoading = false;
+      state.courseCategory = action.payload;
+      state.error = {};
+    },
+
+    [updateCourseCategory.fulfilled]: (state, action) => {
+      state.courseCategoryLoading = false;
+
+      const jsonState = covertToJSON(state)?.courseCategory;
+
+      console.log('jsonState=>', jsonState);
+
+      const modifiedNotificationList = {
+        ...jsonState,
+        courseCategories: jsonState.courseCategories?.map((i) =>
+          i?._id === action?.payload?._id ? action?.payload : i
+        ),
+      };
+
+      console.log(action.payload);
+      console.log(modifiedNotificationList);
+
+      state.courseCategory = modifiedNotificationList;
+      state.error = {};
+    },
+    [updateCourseCategory.rejected]: (state, action) => {
+      state.courseCategoryLoading = false;
+      state.error = action.error;
+    },
+
+    [updateCourseCategoryStatus.pending]: (state) => {
+      state.categoryStatusLoading = true;
+    },
+    [updateCourseCategoryStatus.fulfilled]: (state, action) => {
+      state.categoryStatusLoading = false;
+      state.courseCategory = action.payload;
+      state.error = {};
+    },
+
+    [updateCourseCategoryStatus.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.courseCategory;
+      const modifiedProductPagesList = {
+        ...jsonState,
+        courseCategories: jsonState?.courseCategories?.map((item) =>
+          item?._id === action.payload ? { ...item, is_active: action.payload?.is_active } : item
+        ),
+      };
+
+      state.categoryStatusLoading = false;
+      state.courseCategory = modifiedProductPagesList;
+      state.error = {};
+    },
+    [updateCourseCategoryStatus.rejected]: (state, action) => {
+      state.categoryStatusLoading = false;
+      state.error = action.error;
+    },
+    [deleteCourseCategory.pending]: (state) => {
+      state.courseCategoryLoading = true;
+    },
+
+    [deleteCourseCategory.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.courseCategory;
+
+      const modifiedSaleItemList = {
+        ...jsonState,
+        courseCategories: jsonState?.courseCategories?.filter(
+          (sale) => sale._id !== action.payload?._id
+        ),
+      };
+
+      state.courseCategoryLoading = false;
+      state.courseCategory = modifiedSaleItemList;
+      state.error = {};
+    },
+    [deleteCourseCategory.rejected]: (state, action) => {
+      state.courseCategoryLoading = false;
       state.error = action.error;
     },
   },

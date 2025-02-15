@@ -152,11 +152,28 @@ export function useNavData() {
           //   icon: icon('ic_booking'),
           //   info: <Label color="warning">{counts?.totalSupportMaterialCouroutnt}</Label>,
           // },
+          // {
+          //   title: 'Course',
+          //   path: paths.dashboard.course,
+          //   icon: icon('ic_external'),
+          //   info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+          // },
+
           {
             title: 'Course',
             path: paths.dashboard.course,
             icon: icon('ic_external'),
             info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+            children: [
+              {
+                title: 'Grades',
+                path: paths.dashboard.course,
+              },
+              {
+                title: 'Category',
+                path: `${paths.dashboard.club}?search=club-members`,
+              },
+            ],
           },
           {
             title: 'Exams',

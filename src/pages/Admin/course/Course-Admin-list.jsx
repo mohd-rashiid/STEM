@@ -13,6 +13,7 @@ import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import ListIcon from '@mui/icons-material/List';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -25,7 +26,7 @@ import Label from 'src/components/label';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 
-import { Tab, Tabs, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Tab, Tabs, Paper, TableRow, TableCell, CircularProgress, Link } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
@@ -300,35 +301,66 @@ export default function Course() {
           ]}
           action={
             <Stack flexDirection="row" spacing={2}>
-              <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
-                {ExcelData && ExcelData?.courses && ExcelData?.courses?.length > 0 && (
-                  <Button
-                    sx={{
-                      borderRadius: '8px',
-                      padding: '6px 16px',
-                      fontSize: '14px',
-
-                      backgroundColor: '#fda92d',
-                      ':hover': { backgroundColor: '#B66816' },
-                    }}
-                  >
-                    <CSVLink
-                      data={excelDownloadData}
-                      headers={headers}
-                      filename="Course-List.csv"
-                      style={{
-                        textDecoration: 'none',
-                        color: 'white',
-                        display: 'flex',
-                        alignItems: 'center',
+              <Stack direction="row" alignItems="start" justifyContent="flex-end">
+                {ExcelData?.courses?.length > 0 && (
+                  <Stack spacing={2} direction="row">
+                    <Button
+                      sx={{
+                        borderRadius: '8px',
+                        padding: '6px 16px',
+                        fontSize: '14px',
+                        backgroundColor: '#fda92d',
+                        ':hover': { backgroundColor: '#B66816' },
                       }}
                     >
-                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                      {ExcelData?.courses.length})
-                    </CSVLink>
-                  </Button>
+                      <CSVLink
+                        data={excelDownloadData}
+                        headers={headers}
+                        filename="Course-List.csv"
+                        style={{
+                          textDecoration: 'none',
+                          color: 'white',
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <CloudDownloadIcon sx={{ marginRight: '5px' }} />
+                        Download ({ExcelData.courses.length})
+                      </CSVLink>
+                    </Button>
+                    <Link href={paths?.dashboard?.course_category}>
+                      <Button
+                        startIcon={<ListIcon />}
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                          color: 'white',
+                        }}
+                      >
+                        Category
+                      </Button>
+                    </Link>
+
+                    <Button
+                      startIcon={<Iconify icon="zondicons:badge" />}
+                      sx={{
+                        borderRadius: '8px',
+                        padding: '6px 16px',
+                        fontSize: '14px',
+                        backgroundColor: '#fda92d',
+                        ':hover': { backgroundColor: '#B66816' },
+                        color: 'white',
+                      }}
+                    >
+                      Grade
+                    </Button>
+                  </Stack>
                 )}
               </Stack>
+
               <Button
                 onClick={() => setOpenCreateSchoolDialog(true)}
                 variant="contained"
