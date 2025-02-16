@@ -37,7 +37,7 @@ export default function TabContent({ activeTab }) {
   return (
     <Container maxWidth="xl">
       {!pdfUrl && !academycontentDetails?.content?.video_url && !trainingPdfUrl && (
-        <EmptyContent filled title="No Data" sx={{ py: 10,mt:3 }} />
+        <EmptyContent filled title="No Data" sx={{ py: 10, mt: 3 }} />
       )}
       <Stack container mt="30px">
         {activeTab === 'video' && (

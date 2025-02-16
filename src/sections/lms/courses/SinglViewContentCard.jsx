@@ -83,7 +83,7 @@ const CourseContentsCard = ({
                     component="img"
                     image={getIcon(item)}
                     alt="icon"
-                    sx={{ width: 30, height: 30, }}
+                    sx={{ width: 30, height: 30 }}
                   />
                   <Typography fontSize={14} sx={{ color: 'black' }}>
                     {item?.mainContent?.title}
@@ -99,7 +99,7 @@ const CourseContentsCard = ({
 
             {!item?.subContents?.length > 0 && (
               <Box display="flex" gap={1} ml={4} mt={1}>
-                {item?.mainContent?.is_youtube&& (
+                {item?.mainContent?.is_youtube && (
                   <PlayCircleIcon sx={{ color: '#12121299', fontSize: 20 }} />
                 )}
                 {item?.mainContent?.is_pdf && (

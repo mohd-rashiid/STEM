@@ -183,7 +183,15 @@ export default function StudentCourses() {
                         fontWeight={600}
                         mt={1.5}
                         mb={1}
-                        sx={{ color: '#1A447B', minHeight: '3em', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
+                        sx={{
+                          color: '#1A447B',
+                          minHeight: '3em',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                        }}
                       >
                         {course.title}
                       </Typography>

@@ -277,7 +277,7 @@ export default function AcademyContentView({ minimal }) {
                 </Tabs>
 
                 {academycontentDetails?.content?.is_sub_content && (
-                  <Box display="flex" alignItems="center" px= {2} mb={3} mt={1} gap={1}>
+                  <Box display="flex" alignItems="center" px={2} mb={3} mt={1} gap={1}>
                     <CardMedia
                       component="img"
                       image={BookImage}
