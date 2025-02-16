@@ -1,13 +1,14 @@
 import PropType from 'prop-types';
 // import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
-// import { useTheme } from '@emotion/react';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import HomeIcon from '@mui/icons-material/Home';
-
+// import { useTheme } from '@emotion/react';
+import SkipNextIcon from '@mui/icons-material/SkipNext';
+import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
 // import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 // import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import {
@@ -16,6 +17,7 @@ import {
   Grid,
   Tabs,
   Stack,
+  Button,
   Container,
   CardMedia,
   Typography,
@@ -250,31 +252,100 @@ export default function AcademyContentView({ minimal }) {
 
                 {/* Main Content Title Below */}
               </Box>
+
               <Stack mt={2} mr={2} display="flex" flexDirection="column">
-                <Tabs
-                  value={activeTab}
-                  onChange={(e, newValue) => setActiveTab(newValue)}
-                  sx={{
-                    px: 2,
-                    display: 'inline-block',
-                    '& .MuiTabs-indicator': {
-                      backgroundColor: '#1A447B',
-                    },
-                  }}
-                >
-                  {TABS.map((tab) => (
-                    <Tab
-                      key={tab.value}
-                      value={tab.value}
-                      label={tab.label}
+                <Box display="flex" alignItems="center" justifyContent="space-between">
+                  <Tabs
+                    value={activeTab}
+                    onChange={(e, newValue) => setActiveTab(newValue)}
+                    sx={{
+                      px: 2,
+                      display: 'inline-block',
+                      '& .MuiTabs-indicator': {
+                        backgroundColor: '#1A447B',
+                        height: '2px',
+                      },
+                    }}
+                  >
+                    {TABS.map((tab) => (
+                      <Tab
+                        key={tab.value}
+                        value={tab.value}
+                        label={tab.label}
+                        sx={{
+                          '&.Mui-selected': {
+                            color: '#1A447B',
+                          },
+                          textTransform: 'none',
+                          fontSize: '14px',
+                        }}
+                      />
+                    ))}
+                  </Tabs>
+
+                  {/* Previous and Next Buttons */}
+                  <Box display="flex" alignItems="center" gap={1}>
+                    <Button
+                      variant="outlined"
                       sx={{
-                        '&.Mui-selected': {
-                          color: '#1A447B',
-                        },
+                        color: '#12121299',
+                        borderColor: '#ACACAC',
+                        textTransform: 'none',
+                        borderRadius: '4px',
+                        padding: '3px 10px',
+                        display: 'flex',
+                        width: '129px',
+                        height: '44px',
+                        flexDirection: 'column',
+                        alignItems: 'center', // Center icon and text
                       }}
-                    />
-                  ))}
-                </Tabs>
+                    >
+                      <Box sx={{ display: 'flex', gap: 0.7 }}>
+                        <SkipPreviousIcon fontSize="small" />
+                        <Typography
+                          variant="body2"
+                          sx={{ fontWeight: 400, fontSize: '12px', mt: 0.3 }}
+                        >
+                          Previous
+                        </Typography>
+                      </Box>
+
+                      <Typography sx={{ color: '#12121299', fontWeight: 500, fontSize: '14px' }}>
+                        Sample Demo
+                      </Typography>
+                    </Button>
+
+                    <Button
+                      variant="outlined"
+                      sx={{
+                        color: '#121212',
+                        borderColor: '#ACACAC',
+                        textTransform: 'none',
+                        borderRadius: '4px',
+                        padding: '3px 10px',
+                        display: 'flex',
+                        width: '129px',
+                        height: '44px',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', gap: 0.7, color: '#121212' }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ fontWeight: 400, fontSize: '12px', mt: 0.3 }}
+                        >
+                          Next
+                        </Typography>
+                        <SkipNextIcon fontSize="small" />
+                      </Box>
+
+                      <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
+                        Sample Demo
+                      </Typography>
+                    </Button>
+                  </Box>
+                </Box>
 
                 {academycontentDetails?.content?.is_sub_content && (
                   <Box display="flex" alignItems="center" px={2} mb={3} mt={1} gap={1}>
@@ -282,7 +353,7 @@ export default function AcademyContentView({ minimal }) {
                       component="img"
                       image={BookImage}
                       alt="Book Image"
-                      sx={{ width: 20, height: 20, mt: '15px' }} // Adjust size as needed
+                      sx={{ width: 20, height: 20, mt: '15px' }}
                     />
                     <Typography fontSize={15} mt={2} fontWeight="bold">
                       Subcontent : {academycontentDetails?.content?.title}
