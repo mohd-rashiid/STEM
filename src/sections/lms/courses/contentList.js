@@ -111,7 +111,10 @@ const ContentList = ({
         <Grid container spacing={1}>
           {contentToShow?.map((item, key) => (
             <Grid key={key} md={12} mb={2}>
-              <Card sx={{ borderRadius: '0', minHeight: '92px', width: '100%' }}>
+              <Card
+                onClick={() => handleContentViewClick(item?._id)}
+                sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer' }}
+              >
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
                   <Stack>
                     <Typography
@@ -125,7 +128,6 @@ const ContentList = ({
                   </Stack>
                   <Stack direction="row" alignItems="center" spacing={1}>
                     <Button
-                      onClick={() => handleContentViewClick(item?._id)}
                       state={{ schoolCourseId: schoolCourseData?._id }}
                       size="medium"
                       sx={{
@@ -159,7 +161,7 @@ const ContentList = ({
           <Button
             fullWidth
             variant="outlined"
-            sx={{ mt: '5px', p: 1 }}
+            sx={{ mt: '5px', p: 1, color: '#1A447B' }}
             onClick={() => setShowAll(true)}
           >
             View All

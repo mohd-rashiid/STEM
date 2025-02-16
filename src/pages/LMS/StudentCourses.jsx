@@ -39,14 +39,7 @@ export default function StudentCourses() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
 
-  console.log(studentCourses);
-
-  console.log();
-
   useEffect(() => {
-    // const filterData = {
-    //   search,
-    // };
     const credentials = {
       search,
       page,
@@ -67,6 +60,7 @@ export default function StudentCourses() {
   const handleGoBack = () => {
     navigate(-1);
   };
+
   const total = studentCourses?.total || 0;
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
   const displayedCourses = studentCourses?.studentCourses || [];
@@ -135,11 +129,14 @@ export default function StudentCourses() {
                     overflow: 'hidden',
                     transition: '0.3s',
                     '&:hover': { boxShadow: 4 },
+                    height: '100%', // Ensure all cards have the same height
+                    display: 'flex',
+                    flexDirection: 'column',
                   }}
                 >
                   <Link
                     to={paths.public.course_view(course?.course?.title.replace(/\s+/g, '-'))}
-                    style={{ textDecoration: 'unset' }}
+                    style={{ textDecoration: 'unset', flexGrow: 1 }}
                   >
                     <CardMedia
                       component="img"
@@ -160,7 +157,7 @@ export default function StudentCourses() {
                         }}
                       />
                     )}
-                    <CardContent sx={{ position: 'relative' }}>
+                    <CardContent sx={{ position: 'relative', flexGrow: 1 }}>
                       {course?.course?.grades.length > 0 &&
                         course?.course?.grades.map((grade, index) => (
                           <Label
@@ -186,7 +183,7 @@ export default function StudentCourses() {
                         fontWeight={600}
                         mt={1.5}
                         mb={1}
-                        sx={{ color: '#1A447B' }}
+                        sx={{ color: '#1A447B', minHeight: '3em', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
                       >
                         {course.title}
                       </Typography>

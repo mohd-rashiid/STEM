@@ -19,7 +19,6 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
   }, [open, videoUrl]);
 
   const handleVideoChange = (newVideoUrl) => {
-    console.log('Video Changed:', newVideoUrl);
     setCurrentVideo(newVideoUrl);
   };
 
@@ -75,7 +74,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           <Typography variant="body2  " px={2} fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ height: 190, pb: 5 }}>
+          <Scrollbar sx={{ height: 190, pb: 6, mt: 1.2 }}>
             <Stack spacing={1}>
               {previewContents?.contents?.length > 0 &&
                 previewContents.contents.map((content, index) => {
