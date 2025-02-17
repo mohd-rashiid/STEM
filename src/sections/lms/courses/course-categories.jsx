@@ -1,9 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import { Button, Typography } from '@mui/material';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -39,21 +43,46 @@ function CourseCategories({
 
   const itemsPerRow = isSmallScreen ? 2 : 6;
 
+  let carouselRef1 = null;
+  let carouselRef2 = null;
+
   const carouselSettings = {
     slidesToShow: itemsPerRow,
     arrows: false,
     infinite: true,
-    autoplay: true,
-    autoplaySpeed: 3000,
-    variableWidth: true, // Allow carousel items to have variable widths
+    slidesToScroll: 5,
+    autoplay: true, // Enable autoplay
+    autoplaySpeed: 3000, // Set autoplay speed to 3 seconds
+    variableWidth: false,
+    centerMode: true,
+    centerPadding: '60px',
   };
 
   return (
-    <Box sx={{ py: 2, pr: 3, ...sx }} {...other} position="relative">
-      <Box sx={{ mb: 2 }}>
-        <Carousel {...carouselSettings}>
+    <Box sx={{ py: 2, ...sx }} {...other} position="relative">
+      {/* First Carousel */}
+      <Box sx={{ position: 'relative', mb: 2 }}>
+        <ArrowBackIosNewIcon
+          onClick={() => carouselRef1?.slickPrev()}
+          sx={{
+            position: 'absolute',
+            left: -30, // Increased space
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            cursor: 'pointer',
+            fontSize: 'small',
+          }}
+        />
+        <Carousel
+          // eslint-disable-next-line no-return-assign
+          ref={(slider) => (carouselRef1 = slider)}
+          {...carouselSettings}
+        >
           {firstHalf.map((item) => (
-            <Box key={item._id} sx={{ px: 1 }}>
+            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}>
+              {' '}
+              {/* Decreased width */}
               <CourseCategoryItem
                 onClick={() => setSelectedCourseCategory(item)}
                 selectedLabModel={selectedCourseCategory}
@@ -62,12 +91,43 @@ function CourseCategories({
             </Box>
           ))}
         </Carousel>
+        <ArrowForwardIosIcon
+          onClick={() => carouselRef1?.slickNext()}
+          sx={{
+            position: 'absolute',
+            right: -30, // Increased space
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            cursor: 'pointer',
+            fontSize: 'small',
+          }}
+        />
       </Box>
 
-      <Box>
-        <Carousel {...carouselSettings}>
+      {/* Second Carousel */}
+      <Box sx={{ position: 'relative' }}>
+        <ArrowBackIosNewIcon
+          onClick={() => carouselRef2?.slickPrev()}
+          sx={{
+            position: 'absolute',
+            left: -30, // Increased space
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            cursor: 'pointer',
+            fontSize: 'small',
+          }}
+        />
+        <Carousel
+          // eslint-disable-next-line no-return-assign
+          ref={(slider) => (carouselRef2 = slider)}
+          {...carouselSettings}
+        >
           {secondHalf.map((item) => (
-            <Box key={item._id} sx={{ px: 1 }}>
+            <Box key={item._id} sx={{ px: 1, width: `calc(60% / ${itemsPerRow})` }}>
+              {' '}
+              {/* Decreased width */}
               <CourseCategoryItem
                 onClick={() => setSelectedCourseCategory(item)}
                 selectedLabModel={selectedCourseCategory}
@@ -76,6 +136,18 @@ function CourseCategories({
             </Box>
           ))}
         </Carousel>
+        <ArrowForwardIosIcon
+          onClick={() => carouselRef2?.slickNext()}
+          sx={{
+            position: 'absolute',
+            right: -30, // Increased space
+            top: '50%',
+            transform: 'translateY(-50%)',
+            zIndex: 10,
+            cursor: 'pointer',
+            fontSize: 'small',
+          }}
+        />
       </Box>
     </Box>
   );
@@ -104,7 +176,7 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
         mr: 1,
         position: 'relative',
         display: 'inline-block',
-        width: 'auto',
+        width: '100%', // Ensure the item takes the full width of its container
       }}
     >
       <Button
@@ -114,7 +186,7 @@ function CourseCategoryItem({ item, selectedLabModel, onClick }) {
         color={check ? 'info' : 'inherit'}
         sx={{
           px: mobile ? 0 : 2,
-          height: 50,
+          height: 40, // Decreased height
           backgroundColor: check ? colors.stem_blue : colors.white,
           color: check ? colors.white : colors.stem_blue,
           fontWeight: 'bold',

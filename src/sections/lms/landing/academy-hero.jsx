@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Container, Typography, CardContent } from '@mui/material';
+import { Box, Stack, Typography, CardContent } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -18,13 +18,13 @@ export default function AcademyHero() {
   return (
     <Box
       sx={{
-        height: { md: 510 },
-        py: { xs: 7, md: 0 },
+        height: { md: 500 },
         overflow: 'hidden',
         position: 'relative',
+        pt: 3,
       }}
     >
-      <Container sx={{ height: '100%' }} component={MotionContainer}>
+      <Box sx={{ height: '100%' }} component={MotionContainer}>
         <Box
           sx={{
             display: 'flex',
@@ -35,7 +35,7 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box py={7}>
+          <Box py={7} px={5}>
             <Stack
               spacing={1.5}
               display="inline-flex"
@@ -115,8 +115,8 @@ export default function AcademyHero() {
           <Box
             sx={{
               width: '220px',
-              height: '90%',
-              margin: 3,
+              height: '95%',
+
               position: 'relative',
               flexShrink: 0,
               backgroundImage: `url(${liveClassBg})`,
@@ -189,7 +189,7 @@ export default function AcademyHero() {
             </CardContent>
           </Box>
         </Box>
-      </Container>
+      </Box>
     </Box>
   );
 }

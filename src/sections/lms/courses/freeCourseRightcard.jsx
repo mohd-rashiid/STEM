@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
 
@@ -13,6 +13,7 @@ import { useGetToken } from 'src/hooks/useHandleSessions';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 import { createStudentCourse } from 'src/server/api/student';
+import { getCheckCourseEnroll } from 'src/server/api/content';
 
 import Label from 'src/components/label';
 
@@ -24,7 +25,6 @@ export default function FreeCourseRightCard({
   discountPrice,
   previewContents,
   academyContents,
-  isEnrolled,
 }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -35,6 +35,10 @@ export default function FreeCourseRightCard({
   const [enrolledModalOpen, setEnrolledModalOpen] = useState(false);
 
   const { token } = useGetToken(TOKEN_PREFIX);
+  const { enrollCheck } = useSelector((state) => ({
+    enrollCheck: state.content.enrollCheck,
+  }));
+  const isEnrolled = enrollCheck?.is_enrolled;
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -46,6 +50,18 @@ export default function FreeCourseRightCard({
   const handleCloseModal = () => {
     setOpenModal(false);
     setCurrentVideoUrl(null);
+  };
+
+  const handleEnrolledModalOpen = () => {
+    setEnrolledModalOpen(false);
+    console.log('close working');
+    // if (courseDetails?._id && token) {
+    const credentials = {
+      courseId,
+      dispatch,
+    };
+    dispatch(getCheckCourseEnroll(credentials));
+    // }
   };
 
   const freeCourseEnroll = () => {
@@ -203,10 +219,10 @@ export default function FreeCourseRightCard({
 
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                <Typography sx={{ fontSize: '14px' }} fontWeight={500}>
                   Language
                 </Typography>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
                   {courseDetails?.video_language}
                 </Typography>
               </Stack>
@@ -283,8 +299,8 @@ export default function FreeCourseRightCard({
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
                       Discount
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                      ₹{discountPrice}
+                    <Typography variant="body2" sx={{ mt: 2, color: 'black', fontWeight: 500 }}>
+                      {discountPrice ? `₹${discountPrice}` : '₹0'}
                     </Typography>
                   </Stack>
 
@@ -300,7 +316,7 @@ export default function FreeCourseRightCard({
                         fontWeight={600}
                         sx={{ textDecoration: 'line-through', color: 'gray' }}
                       >
-                        ₹{Number(courseDetails?.original_price || 0).toLocaleString('en-IN')}
+                        ₹{Number(courseDetails?.price || 0).toLocaleString('en-IN')}
                       </Typography>
                       <Typography variant="body1" fontWeight={400} sx={{ color: '#00A76F' }}>
                         Free
@@ -368,7 +384,9 @@ export default function FreeCourseRightCard({
           title={courseDetails?.title}
           courseDetails={courseDetails}
           open={enrolledModalOpen}
-          onClose={() => setEnrolledModalOpen(false)}
+          onClose={handleEnrolledModalOpen}
+
+          // onClose={() => setEnrolledModalOpen(false)}
         />
       )}
 
@@ -390,5 +408,5 @@ FreeCourseRightCard.propTypes = {
   discountPrice: PropTypes.any,
   previewContents: PropTypes.any,
   academyContents: PropTypes.any,
-  isEnrolled: PropTypes.any,
+  // isEnrolled: PropTypes.any,
 };

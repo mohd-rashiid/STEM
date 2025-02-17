@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 
-import Container from '@mui/material/Container';
+// import Container from '@mui/material/Container';
 import { Box, Typography } from '@mui/material';
 
 import EmptyContent from 'src/components/empty-content';
 import { useSettingsContext } from 'src/components/settings';
-import DashboardLoading from 'src/components/loading/DashboardLoading';
+// import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import CourseList from './course-list';
 import CourseCategories from './course-categories';
@@ -24,7 +24,7 @@ export default function CourseListView({
   const notFound = courseList?.total <= 0;
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5, mt: 1 }}>
+    <Box maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5 }}>
       <CourseCategories
         list={courseCategoriesList.courseCategories || []}
         selectedCourseCategory={selectedCourseCategory}
@@ -39,17 +39,14 @@ export default function CourseListView({
       </Box>
 
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
-      {loading ? (
-        <DashboardLoading />
-      ) : (
-        <CourseList
-          page={coursePage}
-          setPage={setCoursePage}
-          total={courseList?.total}
-          course={courseList?.courses}
-        />
-      )}
-    </Container>
+
+      <CourseList
+        page={coursePage}
+        setPage={setCoursePage}
+        total={courseList?.total}
+        course={courseList?.courses}
+      />
+    </Box>
   );
 }
 
