@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
 
@@ -9,10 +9,11 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
-
+ 
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 import { createStudentCourse } from 'src/server/api/student';
+import { getCheckCourseEnroll } from 'src/server/api/content';
 
 import Label from 'src/components/label';
 
@@ -24,7 +25,6 @@ export default function FreeCourseRightCard({
   discountPrice,
   previewContents,
   academyContents,
-  isEnrolled,
 }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -35,6 +35,13 @@ export default function FreeCourseRightCard({
   const [enrolledModalOpen, setEnrolledModalOpen] = useState(false);
 
   const { token } = useGetToken(TOKEN_PREFIX);
+ const { enrollCheck } = useSelector(
+    (state) => ({
+     
+      enrollCheck: state.content.enrollCheck,
+    })
+  );
+  const isEnrolled = enrollCheck?.is_enrolled;
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -46,7 +53,20 @@ export default function FreeCourseRightCard({
   const handleCloseModal = () => {
     setOpenModal(false);
     setCurrentVideoUrl(null);
+    
   };
+
+  const handleEnrolledModalOpen = ()=>{
+    setEnrolledModalOpen(false)
+    console.log('close working')
+    // if (courseDetails?._id && token) {
+      const credentials = {
+        courseId,
+        dispatch,
+      };
+      dispatch(getCheckCourseEnroll(credentials));
+    // }
+  }
 
   const freeCourseEnroll = () => {
     if (isEnrolled) {
@@ -368,7 +388,9 @@ export default function FreeCourseRightCard({
           title={courseDetails?.title}
           courseDetails={courseDetails}
           open={enrolledModalOpen}
-          onClose={() => setEnrolledModalOpen(false)}
+          onClose={handleEnrolledModalOpen}
+
+          // onClose={() => setEnrolledModalOpen(false)}
         />
       )}
 
@@ -390,5 +412,5 @@ FreeCourseRightCard.propTypes = {
   discountPrice: PropTypes.any,
   previewContents: PropTypes.any,
   academyContents: PropTypes.any,
-  isEnrolled: PropTypes.any,
+  // isEnrolled: PropTypes.any,
 };
