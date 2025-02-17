@@ -385,7 +385,7 @@ export const updateCourseCategoryStatus = createAsyncThunk(
       if (response) {
         dispatch(activeSnack({ type: 'success', message: 'Category Status Updated successfully' }));
 
-        return categoryId;
+        return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
@@ -406,6 +406,107 @@ export const deleteCourseCategory = createAsyncThunk(
           handleModalClose();
         }
         dispatch(activeSnack({ type: 'success', message: 'Category Deleted successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// course grade
+export const getAllCourseGradeList = createAsyncThunk(
+  'Course/grade/list',
+  async ({ page, limit, search, dispatch }) => {
+    try {
+      const response = await get(
+        `/grade/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createCourseGrade = createAsyncThunk(
+  'course-grade/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/grade/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade created successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseGrade = createAsyncThunk(
+  'course-grade/update',
+  async ({ state, dispatch, handleClose, gradeId }) => {
+    try {
+      const URL = `/grade/admin/${gradeId}`;
+      const response = await put(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade Updated successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseGradeStatus = createAsyncThunk(
+  'course-grade/status/update',
+  async ({ state, dispatch, gradeId }) => {
+    try {
+      const URL = `/grade/admin/active/${gradeId}`;
+      const response = await post(URL, state);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Grade Status Updated successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteCourseGrade = createAsyncThunk(
+  'course-grade/delete',
+  async ({ state, dispatch, handleModalClose, gradeId }) => {
+    try {
+      const URL = `/grade/admin/${gradeId}`;
+      const response = await del(URL, state);
+      if (response) {
+        if (handleModalClose) {
+          handleModalClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade Deleted successfully' }));
 
         return response;
       }

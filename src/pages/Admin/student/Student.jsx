@@ -11,6 +11,7 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
@@ -25,6 +26,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllStudents } from 'src/server/api/student';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -60,7 +62,7 @@ export default function Student() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
-  const [selectedSchool, setSelectedSchool] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
 
   const { role } = useGetRoles();
   const { loading, studentsList, ExcelData } = useSelector((state) => ({
@@ -118,7 +120,7 @@ export default function Student() {
 
       limit: storedRowsPerPage || table.rowsPerPage,
 
-      school: selectedSchool?.value,
+      school: selectedCourse?.value,
       student_type: '',
       dispatch,
     };
@@ -129,7 +131,7 @@ export default function Student() {
     table.page,
     storedRowsPerPage,
     table.rowsPerPage,
-    selectedSchool?.value,
+    selectedCourse?.value,
     sortDate,
   ]);
 
@@ -180,11 +182,11 @@ export default function Student() {
         break;
 
       case 'Country':
-        setSelectedSchool();
+        setSelectedCourse();
         break;
 
       case 'Reset':
-        setSelectedSchool();
+        setSelectedCourse();
 
         break;
 
@@ -204,12 +206,12 @@ export default function Student() {
       status: '',
       type: '',
       country: '',
-      school: selectedSchool?.value,
+      school: selectedCourse?.value,
       classID: '',
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedSchool?.value]);
+  }, [dispatch, searchText, selectedCourse?.value]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -229,6 +231,21 @@ export default function Student() {
 
     shuffle_code: item?.shuffle_code,
   }));
+
+  const [type, setType] = useState('all');
+
+  const TABS = [
+    {
+      label: 'All',
+      value: 'all',
+      count: studentsList?.total,
+    },
+    {
+      label: 'Course',
+      value: 'COURSE',
+      count: '',
+    },
+  ];
 
   return (
     <>
@@ -302,7 +319,7 @@ export default function Student() {
         />
 
         <Card>
-          {/* <Tabs
+          <Tabs
             value={type}
             onChange={(e, newValue) => setType(newValue)}
             sx={{
@@ -317,28 +334,31 @@ export default function Student() {
                 label={tab.label}
                 iconPosition="end"
                 icon={
-                  <Label   variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'} color={tab.color}>
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === type) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
                     {tab.count}
                   </Label>
                 }
               />
             ))}
-          </Tabs> */}
+          </Tabs>
 
           <StudentTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             isSearchAvailable
-            setSelectedSchool={setSelectedSchool}
+            setSelectedCourse={setSelectedCourse}
             dateFilter={{ state: sortDate, setState: setSortDate }}
           />
 
-          {!table?.dense && selectedSchool?.label && (
+          {!table?.dense && selectedCourse?.label && (
             <StudentFiltersResult
               filters={[
                 {
                   title: 'School',
-                  value: selectedSchool?.label,
+                  value: selectedCourse?.label,
                 },
               ]}
               onFilters={handleFilters}

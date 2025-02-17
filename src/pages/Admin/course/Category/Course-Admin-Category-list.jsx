@@ -207,7 +207,7 @@ export default function CourseCategoryList() {
             // value={filters.name}
             className="small-select"
             onChange={handleSearchCourseCategory}
-            placeholder="Search a Course"
+            placeholder="Search a Category"
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -322,8 +322,7 @@ export default function CourseCategoryList() {
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
                 />  */}
-
-              <TableNoData notFound={notFound} />
+              {courseCategoryList?.total === 0 && <TableNoData notFound={notFound} />}
             </Table>
           </Scrollbar>
         </TableContainer>

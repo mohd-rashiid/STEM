@@ -1,9 +1,11 @@
-import { Container, Stack } from '@mui/material';
 import React from 'react';
-import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import { useSettingsContext } from 'src/components/settings';
+
+import { Stack, Container } from '@mui/material';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { paths } from 'src/routes/routes/paths';
+
+import { useSettingsContext } from 'src/components/settings';
+
 import CourseCategoryList from './Course-Admin-Category-list';
 
 function CourseCategory() {

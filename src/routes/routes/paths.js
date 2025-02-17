@@ -107,11 +107,14 @@ export const paths = {
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_profile: `${ROOTS.DASHBOARD}/school-profile`,
     school_resource: `${ROOTS.DASHBOARD}/resource`,
-    course: `${ROOTS.DASHBOARD}/course`,
 
+    course: `${ROOTS.DASHBOARD}/course`,
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
+    course_create: `${ROOTS.DASHBOARD}/course/create`,
+    course_update: (id) => `${ROOTS.DASHBOARD}/course/update/${id}`,
 
     course_category: `${ROOTS.DASHBOARD}/course/category`,
+    course_grade: `${ROOTS.DASHBOARD}/course/grade`,
 
     session_view: (id) => `${ROOTS.DASHBOARD}/session/${id}`,
     lab: `${ROOTS.DASHBOARD}/lab`,

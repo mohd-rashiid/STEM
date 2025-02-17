@@ -161,17 +161,22 @@ export function useNavData() {
 
           {
             title: 'Course',
-            path: paths.dashboard.course,
             icon: icon('ic_external'),
+            path: paths.dashboard.course,
+
             info: <Label color="warning">{counts?.totalCourseCount}</Label>,
             children: [
               {
-                title: 'Grades',
+                title: 'Course',
                 path: paths.dashboard.course,
               },
               {
+                title: 'Grades',
+                path: paths.dashboard.course_grade,
+              },
+              {
                 title: 'Category',
-                path: `${paths.dashboard.club}?search=club-members`,
+                path: paths.dashboard.course_category,
               },
             ],
           },

@@ -39,10 +39,12 @@ import HomePage from 'src/pages/LandingPage/Home';
 import Privacy from 'src/pages/LandingPage/Privacy';
 import AboutUs from 'src/pages/LandingPage/AboutUs';
 import CoursePage from 'src/pages/LandingPage/Courses';
+import CourseGrade from 'src/pages/Admin/course/Grade';
 import CollagePage from 'src/pages/LandingPage/Collage';
 import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
+import CourseCategory from 'src/pages/Admin/course/Category';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
@@ -57,10 +59,10 @@ import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Tem
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
-import CourseCategoryList from 'src/pages/Admin/course/Category/Course-Admin-Category-list';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -697,9 +699,22 @@ const adminRoutes = [
     path: 'course',
     element: <CourseListPage />,
   },
+
+  {
+    path: 'course/create',
+    element: <NewCourseCRUDPage />,
+  },
+  {
+    path: 'course/update/:id',
+    element: <NewCourseCRUDPage />,
+  },
   {
     path: 'course/category',
-    element: <CourseCategoryList />,
+    element: <CourseCategory />,
+  },
+  {
+    path: 'course/grade',
+    element: <CourseGrade />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {

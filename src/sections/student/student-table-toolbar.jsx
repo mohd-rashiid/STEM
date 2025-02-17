@@ -1,11 +1,17 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
+import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
+
+import { useGetRoles } from 'src/hooks/useHandleSessions';
+
+import { getAllCourses } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -18,21 +24,24 @@ export default function StudentTableToolbar({
   //
   isSearchAvailable,
 
-  setSelectedSchool,
+  setSelectedCourse,
 
   dateFilter,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
-  // const [schoolSearchText, setSchoolSearchText] = useState('');
+  const [courseSearchText, setCourseSearchText] = useState('');
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-  const { state, setState } = dateFilter;
-  // const { schoolList } = useSelector((state) => ({
-  //   schoolList: state.school.school,
-  // }));
-  // const { role } = useGetRoles();
+  const { state: stateValue, setState: setStateValue } = dateFilter;
+  const { courseList } = useSelector((state) => ({
+    courseList: state.Course.course,
+  }));
+
+  console.log('courseList =>', courseList);
+
+  const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -40,34 +49,33 @@ export default function StudentTableToolbar({
     [onFilters]
   );
 
-  // const optionSchool = [
-  //   { label: 'All', value: '' },
-  //   ...(schoolList?.schools || []).map((results) => ({
-  //     label: results?.name,
-  //     value: results?._id,
-  //   })),
-  // ];
+  const optionCourse = [
+    { label: 'All', value: '' },
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
 
-  // const handleAutocompleteChangeSchool = (e, newValue) => {
-  //   setSelectedSchool(newValue || '');
-  // };
+  const handleAutocompleteChangeCourse = (e, newValue) => {
+    setSelectedCourse(newValue || '');
+  };
 
-  // const handleTextFieldChangeSchool = (event) => {
-  //   setSchoolSearchText(event.target.value);
-  // };
+  const handleTextFieldChangeCourse = (event) => {
+    setCourseSearchText(event.target.value);
+  };
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     search: schoolSearchText,
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: courseSearchText,
 
-  //     limit: 10,
-  //     partner: '',
-  //     lab_model: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getAllSchool(credentials));
-  // }, [dispatch, schoolSearchText]);
+      limit: 10,
+
+      dispatch,
+    };
+    dispatch(getAllCourses(credentials));
+  }, [dispatch, courseSearchText]);
 
   return (
     <>
@@ -95,8 +103,8 @@ export default function StudentTableToolbar({
             inputProps={{ maxLength: 4 }}
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setState({
-                ...state,
+              setStateValue({
+                ...stateValue,
                 from: e.target.value,
               })
             }
@@ -110,24 +118,24 @@ export default function StudentTableToolbar({
             variant="filled"
             InputLabelProps={{ shrink: true }}
             onChange={(e) =>
-              setState({
-                ...state,
+              setStateValue({
+                ...stateValue,
                 to: e.target.value,
               })
             }
           />
         </Stack>
-        {/* {role === 'super_admin' && (
+        {role === 'super_admin' && (
           <Stack lg={3}>
             <Autocomplete
               id="school-select-demo"
               sx={{ width: 300 }}
-              options={optionSchool}
+              options={optionCourse}
               autoHighlight
               size="small"
               className="small-select"
               getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeSchool}
+              onChange={handleAutocompleteChangeCourse}
               renderOption={(props, option) => (
                 <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                   {option.label}
@@ -136,8 +144,8 @@ export default function StudentTableToolbar({
               renderInput={(params) => (
                 <TextField
                   {...params}
-                  label="School"
-                  onChange={handleTextFieldChangeSchool}
+                  label="Course"
+                  onChange={handleTextFieldChangeCourse}
                   inputProps={{
                     ...params.inputProps,
                     autoComplete: 'new-password',
@@ -146,7 +154,7 @@ export default function StudentTableToolbar({
               )}
             />
           </Stack>
-        )} */}
+        )}
 
         {/* <Select
             value={saleStatus}
@@ -293,5 +301,5 @@ StudentTableToolbar.propTypes = {
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
 
-  setSelectedSchool: PropTypes.any,
+  setSelectedCourse: PropTypes.any,
 };

@@ -9,11 +9,11 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import ListIcon from '@mui/icons-material/List';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-import ListIcon from '@mui/icons-material/List';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -26,7 +26,7 @@ import Label from 'src/components/label';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 
-import { Tab, Tabs, Paper, TableRow, TableCell, CircularProgress, Link } from '@mui/material';
+import { Tab, Tabs, Link, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
@@ -343,31 +343,33 @@ export default function Course() {
                         Category
                       </Button>
                     </Link>
-
-                    <Button
-                      startIcon={<Iconify icon="zondicons:badge" />}
-                      sx={{
-                        borderRadius: '8px',
-                        padding: '6px 16px',
-                        fontSize: '14px',
-                        backgroundColor: '#fda92d',
-                        ':hover': { backgroundColor: '#B66816' },
-                        color: 'white',
-                      }}
-                    >
-                      Grade
-                    </Button>
+                    <Link href={paths.dashboard.course_grade}>
+                      <Button
+                        startIcon={<Iconify icon="zondicons:badge" />}
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                          color: 'white',
+                        }}
+                      >
+                        Grade
+                      </Button>
+                    </Link>
                   </Stack>
                 )}
               </Stack>
-
-              <Button
-                onClick={() => setOpenCreateSchoolDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                New Course
-              </Button>
+              <Link href={paths?.dashboard?.course_create}>
+                <Button
+                  // onClick={() => setOpenCreateSchoolDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Course
+                </Button>
+              </Link>
             </Stack>
           }
           sx={{

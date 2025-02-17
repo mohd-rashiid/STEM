@@ -9,7 +9,6 @@ import IconButton from '@mui/material/IconButton';
 import { Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
@@ -27,12 +26,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 export default function CourseCategoryTableRow({
   row,
   selected,
-  onSelectRow,
-  onViewRow,
-  onEditRow,
-  onDeleteRow,
-  loading,
-  colSpan,
+
   handleEditClick,
   index,
   page,
@@ -44,8 +38,6 @@ export default function CourseCategoryTableRow({
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
-  const { role } = useGetRoles();
-  console.log(role);
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -59,9 +51,6 @@ export default function CourseCategoryTableRow({
 
   const handleToggleActive = (e, value) => {
     const UpdateCredentials = {
-      state: {
-        is_active: value,
-      },
       categoryId: _id,
       dispatch,
     };
@@ -147,14 +136,8 @@ export default function CourseCategoryTableRow({
 }
 
 CourseCategoryTableRow.propTypes = {
-  onDeleteRow: PropTypes.func,
-  onEditRow: PropTypes.func,
-  onSelectRow: PropTypes.func,
-  onViewRow: PropTypes.func,
   row: PropTypes.object,
   selected: PropTypes.bool,
-  loading: PropTypes.bool,
-  colSpan: PropTypes.number,
   handleEditClick: PropTypes.any,
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
