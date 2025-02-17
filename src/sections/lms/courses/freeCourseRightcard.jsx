@@ -9,7 +9,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetToken } from 'src/hooks/useHandleSessions';
- 
+
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 import { createStudentCourse } from 'src/server/api/student';
@@ -35,12 +35,9 @@ export default function FreeCourseRightCard({
   const [enrolledModalOpen, setEnrolledModalOpen] = useState(false);
 
   const { token } = useGetToken(TOKEN_PREFIX);
- const { enrollCheck } = useSelector(
-    (state) => ({
-     
-      enrollCheck: state.content.enrollCheck,
-    })
-  );
+  const { enrollCheck } = useSelector((state) => ({
+    enrollCheck: state.content.enrollCheck,
+  }));
   const isEnrolled = enrollCheck?.is_enrolled;
 
   const handleVideoClick = (videoUrl) => {
@@ -53,20 +50,19 @@ export default function FreeCourseRightCard({
   const handleCloseModal = () => {
     setOpenModal(false);
     setCurrentVideoUrl(null);
-    
   };
 
-  const handleEnrolledModalOpen = ()=>{
-    setEnrolledModalOpen(false)
-    console.log('close working')
+  const handleEnrolledModalOpen = () => {
+    setEnrolledModalOpen(false);
+    console.log('close working');
     // if (courseDetails?._id && token) {
-      const credentials = {
-        courseId,
-        dispatch,
-      };
-      dispatch(getCheckCourseEnroll(credentials));
+    const credentials = {
+      courseId,
+      dispatch,
+    };
+    dispatch(getCheckCourseEnroll(credentials));
     // }
-  }
+  };
 
   const freeCourseEnroll = () => {
     if (isEnrolled) {
