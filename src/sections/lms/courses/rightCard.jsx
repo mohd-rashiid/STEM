@@ -194,8 +194,8 @@ export default function RightCard({
 
               {/* Language */}
               <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
-                  Video language
+                <Typography sx={{ fontSize: '14px' }} fontWeight={500}>
+                  Language
                 </Typography>
                 <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
                   {courseDetails?.video_language}

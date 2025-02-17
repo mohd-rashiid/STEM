@@ -22,7 +22,6 @@ import {
 
 const defaultCourseSearch = {
   search: '',
-  // other filters and sorts
 };
 export const coursesSlice = createSlice({
   name: 'Course',

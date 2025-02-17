@@ -110,7 +110,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
           href={
             token && location?.pathname !== '/on-boarding'
               ? paths.dashboard.root
-              : paths.public.home
+              : paths.public.academy_landing
           }
           sx={{ display: 'contents' }}
         >
@@ -122,7 +122,7 @@ const Logo = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, r
           href={
             token && location?.pathname !== '/on-boarding'
               ? paths.dashboard.root
-              : paths.public.home
+              : paths.public.academy_landing
           }
           sx={{ display: 'contents' }}
         >

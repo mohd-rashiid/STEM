@@ -37,13 +37,13 @@ export default function TabContent({ activeTab }) {
   return (
     <Container maxWidth="xl">
       {!pdfUrl && !academycontentDetails?.content?.video_url && !trainingPdfUrl && (
-        <EmptyContent filled title="No Data" sx={{ py: 10 }} />
+        <EmptyContent filled title="No Data" sx={{ py: 10, mt: 3 }} />
       )}
       <Stack container mt="30px">
         {activeTab === 'video' && (
           <>
             <Youtube link={academycontentDetails?.content?.video_url} />
-            <Box pl={5} py={3}>
+            <Box pl={2} py={3}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}

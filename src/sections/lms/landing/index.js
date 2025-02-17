@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Stack } from '@mui/material';
+import { Box, Container } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
 
@@ -63,8 +63,13 @@ export default function AcademyLandingView() {
   }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <Box component="main" sx={{ display: 'flex', width: '100%', height: '100%' }}>
+    <Container
+      maxWidth="xl"
+      component="main"
+      sx={{ display: 'flex', width: '100%', height: '100%' }}
+    >
       {/* Sidebar will only render on small screens */}
+
       {isWeb && (
         <Box sx={{ width: '20%' }}>
           <Sidebar
@@ -75,21 +80,20 @@ export default function AcademyLandingView() {
         </Box>
       )}
 
-      <Box sx={{ width: isWeb ? '80%' : '100%' }}>
-        <Stack>
-          <AcademyHero />
-          {/* <AcademyBanner /> */}
-          <CourseListView
-            courseList={courseList}
-            courseCategoriesList={courseCategoriesList}
-            selectedCourseCategory={selectedCourseCategory}
-            setSelectedCourseCategory={setSelectedCourseCategory}
-            coursePage={coursePage}
-            setCoursePage={setCoursePage}
-            loading={loading}
-          />
-        </Stack>
+      <Box sx={{ width: isWeb ? '80%' : '100%', p: 2 }}>
+        <AcademyHero />
+        {/* <AcademyBanner /> */}
+
+        <CourseListView
+          courseList={courseList}
+          courseCategoriesList={courseCategoriesList}
+          selectedCourseCategory={selectedCourseCategory}
+          setSelectedCourseCategory={setSelectedCourseCategory}
+          coursePage={coursePage}
+          setCoursePage={setCoursePage}
+          loading={loading}
+        />
       </Box>
-    </Box>
+    </Container>
   );
 }

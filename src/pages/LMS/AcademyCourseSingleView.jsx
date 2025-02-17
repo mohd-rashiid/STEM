@@ -146,7 +146,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               <Grid item xs={12} sm={4}>
                 {courseDetails?.course_type === 'FREE' ? (
                   <FreeCourseRightCard
-                    isEnrolled={isEnrolled}
+                    // isEnrolled={isEnrolled}
                     academyContents={academyContents}
                     courseDetails={courseDetails}
                     previewContents={previewContents}
