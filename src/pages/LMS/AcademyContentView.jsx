@@ -74,13 +74,19 @@ export default function AcademyContentView({ minimal }) {
     // const filterData = {
     //   search,
     // };
+    const filterData = {
+      course: courseDetails?._id,
+    };
+
     const credentials = {
       search: '',
       page: '',
       limit: '',
+      state: {filterData},
     };
+
     dispatch(getStudentCourses(credentials));
-  }, [dispatch]);
+  }, [courseDetails?._id, dispatch]);
 
   useEffect(() => {
     dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
