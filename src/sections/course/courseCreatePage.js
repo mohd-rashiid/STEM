@@ -7,7 +7,16 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 // @mui
-import { Box, Card, Stack, TextField, Container, Autocomplete } from '@mui/material';
+import {
+  Box,
+  Card,
+  Grid,
+  Stack,
+  TextField,
+  Container,
+  Typography,
+  Autocomplete,
+} from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -17,11 +26,20 @@ import { getAllLabModel } from 'src/server/api/labModel';
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { createCourse, updateCourseDetails } from 'src/server/api/courses';
+import {
+  createCourse,
+  updateCourseDetails,
+  getAllCourseCategoryList,
+} from 'src/server/api/courses';
 
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import FormProvider, {
+  RHFEditor,
+  RHFTextField,
+  RHFRadioGroup,
+  OspSelectAutocomplete,
+} from 'src/components/hook-form';
 
 NewCourseCRUDPage.propTypes = {
   open: PropTypes.bool,
@@ -34,8 +52,9 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  const { labModelList } = useSelector((state) => ({
+  const { labModelList, categoryList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
+    categoryList: state.Course.courseCategory,
   }));
 
   const isUpdateData = !!isUpdate?._id;
@@ -67,6 +86,8 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
   // const [selectedClass, setSelectedClass] = useState(defaultClass || {});
   const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
+
+  const [searchCategory, setSearchCategory] = useState('');
 
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -249,12 +270,149 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchValueLabModel]);
 
+  const OPTIONS = [
+    { label: 'Yes', value: 'YES' },
+    { label: 'No', value: 'NO' },
+  ];
+
+  const COURSE_TYPE_OPTIONS = [
+    { label: 'Paid', value: 'PAID' },
+    { label: 'Free', value: 'FREE' },
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchCategory,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseCategoryList(credentials));
+  }, [dispatch, searchCategory]);
+
+  const handleTextFieldChangeCategory = (value) => {
+    setSearchCategory(value);
+  };
+  const optionCategory = [
+    ...(categoryList?.courseCategories || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
   const renderCourseForm = (
-    <Card>
+    <Card
+      sx={{
+        p: 2,
+        px: 4,
+      }}
+    >
       <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-        <Stack spacing={1.5}>
-          <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
-        </Stack>
+        <Grid container spacing={6}>
+          <Grid item md={6} lg={6}>
+            <RHFTextField name="title" required label="Title" type="text" placeholder="Title" />
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <RHFTextField
+              name="description"
+              type="text"
+              placeholder="Description"
+              label="Description"
+              multiline
+              rows={4}
+            />
+          </Grid>
+        </Grid>
+        <Grid container spacing={6}>
+          <Grid item md={6} lg={6}>
+            <FileUploadCustom
+              uploadUrl="stemxpert"
+              setImagesPreview={setCourseImagePreview}
+              imagesPreview={courseImagePreview}
+              title="Upload Image"
+              isMultiple
+              // isLogo={true}
+              imageSize={4}
+              onChangeUpdate={updateProductWhenImageChange}
+              isUpdate={isUpdateData}
+            />
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <Stack>
+              <Typography fontSize={12} fontWeight={600}>
+                Is Academy Course?
+              </Typography>
+
+              <RHFRadioGroup
+                row
+                spacing={4}
+                id="partner-type-id"
+                name="is_academy_course"
+                options={OPTIONS}
+              />
+            </Stack>
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={6}>
+          <Grid item md={6} lg={6}>
+            <Stack>
+              <Typography fontSize={12} fontWeight={600}>
+                Course Type
+              </Typography>
+
+              <RHFRadioGroup
+                row
+                spacing={4}
+                id="partner-type-id"
+                name="course_type"
+                options={COURSE_TYPE_OPTIONS}
+              />
+            </Stack>
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <OspSelectAutocomplete
+              name="category"
+              label="Category"
+              options={optionCategory}
+              handleTextFieldChange={handleTextFieldChangeCategory}
+              size="medium"
+            />
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={6}>
+          <Grid item md={6} lg={6}>
+            <Typography fontSize={12} fontWeight={600}>
+              Highlights
+            </Typography>
+            <RHFEditor name="highlight" simple />
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <Typography fontSize={12} fontWeight={600}>
+              Learning Outcomes
+            </Typography>
+            <RHFEditor name="learning_outcomes" simple />
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={6}>
+          <Grid item md={6} lg={6}>
+            <RHFTextField
+              name="duration"
+              type="number"
+              label="Duration"
+              placeholder="Enter Course Duration"
+            />
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <Typography fontSize={12} fontWeight={600}>
+              Learning Outcomes
+            </Typography>
+            {/* <RHFMultiCheckbox name="rashd" label='Topics Covered' options={} /> */}
+          </Grid>
+        </Grid>
+
         {/* <Stack lg={3}>
         <Autocomplete
           id="class-select-demo"
@@ -358,29 +516,6 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
             sx={{ width: '33%' }}
           />
         </Stack>
-        <Stack spacing={1.5}>
-          <RHFTextField
-            name="description"
-            type="text"
-            placeholder="Description"
-            label="Description"
-            multiline
-            rows={4}
-          />
-        </Stack>
-        <Stack spacing={1.5}>
-          <FileUploadCustom
-            uploadUrl="stemxpert"
-            setImagesPreview={setCourseImagePreview}
-            imagesPreview={courseImagePreview}
-            title="Upload Image"
-            isMultiple
-            // isLogo={true}
-            imageSize={4}
-            onChangeUpdate={updateProductWhenImageChange}
-            isUpdate={isUpdateData}
-          />
-        </Stack>
 
         <Stack
           sx={{
@@ -422,7 +557,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
           sx={{ mb: { xs: 3, md: 5 } }}
         />
         {/* <DialogTitle id="responsive-dialog-title"> */}
-        {isUpdate?._id ? 'Update Course' : 'Create Course'}
+        {/* {isUpdate?._id ? 'Update Course' : 'Create Course'} */}
         {/* </DialogTitle> */}
         {/* <DialogContent sx={{ minWidth: '450px' }}> */}
         <FormProvider methods={methods} onSubmit={onSubmit}>
