@@ -9,7 +9,9 @@ import {
   getStudentCourses,
   getAllGradesPublic,
   createStudentCourse,
+  getCheckIscompleted,
   updateStudentDetails,
+  createCompletedStudentCourseContent,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -20,6 +22,7 @@ export const studentSlice = createSlice({
     // students
     students: {},
     grades: {},
+    checkIscompleted:{},
     studentDetails: {},
     studentCourses: {},
     studentCoursesDetails: {},
@@ -79,6 +82,21 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+// create completed content
+    [createCompletedStudentCourseContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedStudentCourseContent.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentCoursesDetails = action.payload;
+    },
+    [createCompletedStudentCourseContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get all students
     [getAllStudents.pending]: (state) => {
       state.loading = true;
@@ -133,6 +151,19 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+       // content Is completed check
+       [getCheckIscompleted.pending]: (state) => {
+        state.loading = true;
+      },
+      [getCheckIscompleted.fulfilled]: (state, action) => {
+        state.loading = false;
+        state.checkIscompleted = action.payload;
+        state.error = {};
+      },
+      [getCheckIscompleted.rejected]: (state, action) => {
+        state.loading = false;
+        state.error = action.error;
+      },
     // update students details
     [updateStudentDetails.pending]: (state) => {
       state.loading = true;

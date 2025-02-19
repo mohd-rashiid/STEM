@@ -1,16 +1,13 @@
+import { m } from 'framer-motion';
 import PropType from 'prop-types';
-// import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import HomeIcon from '@mui/icons-material/Home';
-// import { useTheme } from '@emotion/react';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
 import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
-// import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-// import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import {
   Box,
   Tab,
@@ -28,17 +25,13 @@ import { paths } from 'src/routes/routes/paths';
 
 import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getStudentCourses } from 'src/server/api/student';
 import {
   getAcademyCourseContents,
   getallContentsWithsubcontents,
   getAcademyCourseContentDetails,
 } from 'src/server/api/content';
 
-// import Scrollbar from 'src/components/scrollbar';
-// import { useSettingsContext } from 'src/components/settings';
-import { getStudentCourses } from 'src/server/api/student';
-
-// import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
@@ -49,8 +42,6 @@ export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const navigate = useNavigate();
-  // const theme = useTheme();
-  // const settings = useSettingsContext();
 
   const { academycontentDetails, loading, academyContents, academyContentsAll, studentCourses } =
     useSelector((state) => ({
@@ -60,7 +51,6 @@ export default function AcademyContentView({ minimal }) {
       loading: state.content.loading,
       studentCourses: state.student.studentCourses,
     }));
-  console.log('studentCourses', studentCourses);
 
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
@@ -68,14 +58,20 @@ export default function AcademyContentView({ minimal }) {
   const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
-  // const [expanded, setExpanded] = useState({});
+  const [sortedContents, setSortedContents] = useState([]);
+  const [currentContentIndex, setCurrentContentIndex] = useState(-1);
+  const [contentId, setContentId] = useState(null);
+  const [currentSubContentIndex, setCurrentSubContentIndex] = useState(0); // Track sub-content index
 
   useEffect(() => {
-    // const filterData = {
-    //   search,
-    // };
+    if (academyContents?.contents?.length > 0 && !contentId) {
+      setContentId(academyContents.contents[0]._id);
+    }
+  }, [academyContents, contentId]);
+
+  useEffect(() => {
     const filterData = {
-      course: courseDetails?._id,
+      course: params?.id,
     };
 
     const credentials = {
@@ -86,21 +82,37 @@ export default function AcademyContentView({ minimal }) {
     };
 
     dispatch(getStudentCourses(credentials));
-  }, [courseDetails?._id, dispatch]);
-
-  useEffect(() => {
-    dispatch(getAcademyCourseContentDetails({ contentId: params?.id, dispatch }));
   }, [dispatch, params?.id]);
 
   useEffect(() => {
-    if (courseDetails?._id) {
+    if (params?.id) {
+      dispatch(
+        getAcademyCourseContents({
+          page: pageContent,
+          search: '',
+          limit: 10,
+          courseId: params?.id,
+          dispatch,
+        })
+      );
+    }
+  }, [dispatch, academycontentDetails, params?.id, pageContent]);
+
+  useEffect(() => {
+    if (contentId) {
+      dispatch(getAcademyCourseContentDetails({ contentId, dispatch }));
+    }
+  }, [dispatch, contentId]);
+
+  useEffect(() => {
+    if (params?.id) {
       const credentials = {
-        courseId: courseDetails?._id,
+        courseId: params?.id,
         dispatch,
       };
       dispatch(getallContentsWithsubcontents(credentials));
     }
-  }, [courseDetails?._id, dispatch]);
+  }, [params?.id, dispatch]);
 
   useEffect(() => {
     if (academycontentDetails?.content?.video_url) setActiveTab('video');
@@ -125,102 +137,95 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [dispatch, academycontentDetails, courseDetails?._id, pageContent]);
 
+  useEffect(() => {
+    if (academyContentsAll?.contents) {
+      setSortedContents(academyContentsAll.contents);
+
+      const currentIndex = academyContentsAll?.contents?.findIndex(
+        (content) => content?.mainContent?._id === params?.id
+      );
+      setCurrentContentIndex(currentIndex);
+    }
+  }, [academyContentsAll, params?.id]);
+
+  const handleNext = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    // Check if there are sub-contents and if the current sub-content index is within bounds
+    if (subContents.length > 0 && currentSubContentIndex < subContents.length - 1) {
+      // Move to the next sub-content
+      setCurrentSubContentIndex((prev) => prev + 1);
+      setContentId(subContents[currentSubContentIndex + 1]._id);
+    } else {
+      // Move to the next main content
+      // eslint-disable-next-line no-lonely-if
+      if (currentContentIndex < sortedContents.length - 1) {
+        const nextContent = sortedContents[currentContentIndex + 1];
+        setCurrentContentIndex((prev) => prev + 1);
+        setContentId(nextContent?.mainContent?._id);
+        setCurrentSubContentIndex(0); // Reset sub-content index
+      }
+    }
+  };
+
+  const handlePrevious = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    // Check if there are sub-contents and if the current sub-content index is within bounds
+    if (subContents.length > 0 && currentSubContentIndex > 0) {
+      // Move to the previous sub-content
+      setCurrentSubContentIndex((prev) => prev - 1);
+      setContentId(subContents[currentSubContentIndex - 1]._id);
+    } else {
+      // Move to the previous main content
+      // eslint-disable-next-line no-lonely-if
+      if (currentContentIndex > 0) {
+        const previousContent = sortedContents[currentContentIndex - 1];
+        setCurrentContentIndex((prev) => prev - 1);
+        setContentId(previousContent?.mainContent?._id);
+        // eslint-disable-next-line no-unsafe-optional-chaining
+        setCurrentSubContentIndex(previousContent?.subContents?.length - 1 || 0); // Reset sub-content index
+      }
+    }
+  };
+
+  const handleContentClick = (Id) => {
+    setContentId(Id);
+    setCurrentSubContentIndex(0); // Reset sub-content index when a new main content is selected
+  };
+
   const TABS = [];
   if (academycontentDetails?.content?.video_url) TABS.push({ value: 'video', label: 'Video' });
   if (academycontentDetails?.content?.pdf_url)
     TABS.push({ value: 'document', label: 'Support Materials' });
-  // if (academycontentDetails?.content?.training_pdf_url)
-  //   TABS.push({ value: 'training', label: 'Training Material' });
-  // const toggleDescription = (key) => {
-  //   setExpanded((prev) => ({
-  //     ...prev,
-  //     [key]: !prev[key],
-  //   }));
-  // };
   TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
 
   return (
-    <>
-      {loading ? (
-        <DashboardLoading />
-      ) : (
-        <Container maxWidth="xl" sx={{ borderTop: '1px solid  #D3D3D3' }}>
-          <MetaHelmet title="Content" />
+    <Container maxWidth="xl" sx={{ borderTop: '1px solid  #D3D3D3' }}>
+      <MetaHelmet title="Content" />
 
-          <Grid container spacing={3} pt={3}>
-            <Grid item md={3} sx={{ borderRight: '1px solid  #D3D3D3' }}>
-              {/* <Box>
-                <Typography variant="subtitle1" mb={2} fontSize={20}>
-                  {courseDetails?.title}
-                </Typography>
-                <Typography fontWeight="bold" sx={{ color: '#989898' }}>
-                  Contents ({AcademyContents?.total})
-                </Typography>
-              </Box> */}
-              {/* <Scrollbar sx={{ maxHeight: '700px' }}>
-                {AcademyContents?.contents?.map((item, key) => (
-                  <Box key={key}>
-                    <Card sx={{ borderRadius: 0, p: 2, cursor: 'pointer' }}>
-                      <Link
-                        key={key}
-                        to={paths.auth.course_content_view(item?.mainContent?._id)}
-                        style={{ textDecoration: 'none' }}
-                      >
-                        <Box display="flex" justifyContent="space-between" alignItems="center">
-                          <Typography fontWeight={600} fontSize={14}>
-                            {`${(pageContent - 1) * 10 + key + 1}. ${item?.mainContent?.title}`}
-                          </Typography>
-                          {item?.subContents?.length > 0 && (
-                            <IconButton onClick={() => toggleDescription(key)}>
-                              {expanded[key] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                            </IconButton>
-                          )}
-                        </Box>
-                      </Link>
+      <Grid container spacing={3} pt={3}>
+        <Grid item md={3} sx={{ borderRight: '1px solid  #D3D3D3' }}>
+          <CourseContentsCard
+            studentCourses={studentCourses}
+            setPageContent={setPageContent}
+            count={totalClassCount}
+            page={pageContent}
+            courseDetails={courseDetails}
+            academyContents={academyContentsAll}
+            paths={paths}
+            onContentClick={handleContentClick}
+            Id={contentId}
+          />
+        </Grid>
 
-                      {expanded[key] && (
-                        <Box pl={4} pt={2}>
-                          {item?.subContents?.map((subItem, subKey) => (
-                            <Link
-                              key={subKey}
-                              to={paths.auth.course_content_view(subItem?._id)}
-                              style={{ textDecoration: 'none' }}
-                            >
-                              <Box>
-                                <Typography sx={{ color: 'black', mb: 2 }} fontSize={14}>
-                                  {subItem?.title}
-                                </Typography>
-                              </Box>
-                            </Link>
-                          ))}
-                        </Box>
-                      )}
-                    </Card>
-                  </Box>
-                ))}
-              </Scrollbar> */}
-              {/* {AcademyContents?.total > 10 && (
-                <Stack>
-                  <Pagination
-                    onChange={(e, value) => setPageContent(value)}
-                    count={totalClassCount}
-                    page={pageContent}
-                    sx={{ mt: 2, [`& .MuiPagination-ul`]: { justifyContent: 'center' } }}
-                  />
-                </Stack>
-              )} */}
-              <CourseContentsCard
-                studentCourses={studentCourses}
-                setPageContent={setPageContent}
-                count={totalClassCount}
-                page={pageContent}
-                courseDetails={courseDetails}
-                academyContents={academyContentsAll}
-                paths={paths}
-              />
-            </Grid>
-
-            <Grid item md={9}>
+        <Grid item md={9}>
+          {loading ? (
+            <DashboardLoading />
+          ) : (
+            <>
               <Stack direction="row" alignItems="center" spacing={1} mb={2}>
                 <IconButton onClick={() => navigate(paths.public.academy_landing)}>
                   <HomeIcon fontSize="small" sx={{ color: '#989898' }} />
@@ -249,19 +254,17 @@ export default function AcademyContentView({ minimal }) {
                 </Link>
               </Stack>
               <Box display="flex" flexDirection="column" mb={2}>
-                {/* Image and Subcontent in a Row */}
                 <Typography fontSize={24} fontWeight={700} mt={1}>
                   {academycontentDetails?.content?.main_content
                     ? academycontentDetails?.content?.main_content?.title
                     : academycontentDetails?.content?.title}
                 </Typography>
-
-                {/* Main Content Title Below */}
               </Box>
 
               <Stack mt={2} mr={2} display="flex" flexDirection="column">
                 <Box display="flex" alignItems="center" justifyContent="space-between">
                   <Tabs
+                    className="content-tab"
                     value={activeTab}
                     onChange={(e, newValue) => setActiveTab(newValue)}
                     sx={{
@@ -289,66 +292,141 @@ export default function AcademyContentView({ minimal }) {
                     ))}
                   </Tabs>
 
-                  {/* Previous and Next Buttons */}
                   <Box display="flex" alignItems="center" gap={1}>
+                    {/* Previous Button */}
                     <Button
                       variant="outlined"
+                      onClick={handlePrevious}
+                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
                       sx={{
                         color: '#12121299',
                         borderColor: '#ACACAC',
                         textTransform: 'none',
-                        borderRadius: '4px',
+                        borderRadius: '24px',
                         padding: '3px 10px',
                         display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                         width: '129px',
                         height: '44px',
-                        flexDirection: 'column',
-                        alignItems: 'center', // Center icon and text
+                        overflow: 'hidden',
+                        position: 'relative',
                       }}
                     >
                       <Box sx={{ display: 'flex', gap: 0.7 }}>
                         <SkipPreviousIcon fontSize="small" />
-                        <Typography
-                          variant="body2"
-                          sx={{ fontWeight: 400, fontSize: '12px', mt: 0.3 }}
-                        >
+                        <Typography variant="body2" sx={{ fontWeight: 400, fontSize: '12px' }}>
                           Previous
                         </Typography>
                       </Box>
 
-                      <Typography sx={{ color: '#12121299', fontWeight: 500, fontSize: '14px' }}>
-                        Sample Demo
-                      </Typography>
+                      {/* Auto Scrolling Text on Hover Only */}
+                      <Box
+                        sx={{
+                          width: '100%',
+                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
+                          position: 'relative',
+                          mb: -0.5,
+                        }}
+                      >
+                        <m.div
+                          style={{ display: 'inline-block' }}
+                          initial={{ x: 0 }}
+                          whileHover={{ x: '-100%' }}
+                          transition={{
+                            duration: 4,
+                            ease: 'linear',
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              color: '#12121299',
+                              fontWeight: 500,
+                              fontSize: '14px',
+                            }}
+                          >
+                            {currentContentIndex > 0
+                              ? sortedContents[currentContentIndex - 1]?.mainContent?.title
+                              : sortedContents[currentContentIndex]?.subContents[
+                                  currentSubContentIndex - 1
+                                ]?.title}
+                          </Typography>
+                        </m.div>
+                      </Box>
                     </Button>
 
+                    {/* Next Button */}
                     <Button
                       variant="outlined"
+                      onClick={handleNext}
+                      disabled={
+                        currentContentIndex >= sortedContents.length - 1 &&
+                        currentSubContentIndex >=
+                          // eslint-disable-next-line no-unsafe-optional-chaining
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || 0)
+                      }
                       sx={{
-                        color: '#121212',
+                        color: '#12121299',
                         borderColor: '#ACACAC',
                         textTransform: 'none',
-                        borderRadius: '4px',
+                        borderRadius: '24px',
                         padding: '3px 10px',
                         display: 'flex',
-                        width: '129px',
-                        height: '44px',
                         flexDirection: 'column',
                         alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '129px',
+                        height: '44px',
+                        overflow: 'hidden',
+                        position: 'relative',
                       }}
                     >
-                      <Box sx={{ display: 'flex', gap: 0.7, color: '#121212' }}>
+                      <Box sx={{ display: 'flex', gap: 0.7 }}>
                         <Typography
                           variant="body2"
-                          sx={{ fontWeight: 400, fontSize: '12px', mt: 0.3 }}
+                          sx={{ fontWeight: 400, color: '#121212', fontSize: '12px' }}
                         >
                           Next
                         </Typography>
-                        <SkipNextIcon fontSize="small" />
+                        <SkipNextIcon sx={{ color: '#121212' }} fontSize="small" />
                       </Box>
 
-                      <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
-                        Sample Demo
-                      </Typography>
+                      {/* Auto Scrolling Text on Hover Only */}
+                      <Box
+                        sx={{
+                          width: '100%',
+                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
+                          position: 'relative',
+                          mb: -0.5,
+                        }}
+                      >
+                        <m.div
+                          style={{ display: 'inline-block' }}
+                          initial={{ x: 0 }}
+                          whileHover={{ x: '-100%' }}
+                          transition={{
+                            duration: 4,
+                            ease: 'linear',
+                          }}
+                        >
+                          <Typography
+                            sx={{
+                              color: '#121212',
+                              fontWeight: 500,
+                              fontSize: '14px',
+                            }}
+                          >
+                            {currentContentIndex < sortedContents.length - 1
+                              ? sortedContents[currentContentIndex + 1]?.mainContent?.title
+                              : sortedContents[currentContentIndex]?.subContents[
+                                  currentSubContentIndex + 1
+                                ]?.title}
+                          </Typography>
+                        </m.div>
+                      </Box>
                     </Button>
                   </Box>
                 </Box>
@@ -366,13 +444,13 @@ export default function AcademyContentView({ minimal }) {
                     </Typography>
                   </Box>
                 )}
-                <TabContent activeTab={activeTab} />
+                <TabContent activeTab={activeTab} studentCourses={studentCourses} />
               </Stack>
-            </Grid>
-          </Grid>
-        </Container>
-      )}
-    </>
+            </>
+          )}
+        </Grid>
+      </Grid>
+    </Container>
   );
 }
 

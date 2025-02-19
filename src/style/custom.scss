@@ -752,3 +752,32 @@ input {
 .custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
+.content-tab .css-1qz90fd-MuiTabs-scroller {
+  border-bottom: 1px solid #12121233 !important; 
+}
+
+
+
+// @keyframes scrollText {
+//   0% {
+//     transform: translateX(100%); /* Start from the right */
+//   }
+//   100% {
+//     transform: translateX(-100%); /* Scroll to the left */
+//   }
+// }
+
+// .scrollable-title {
+//   white-space: nowrap; /* Prevent text from wrapping */
+//   overflow: hidden; /* Hide overflowing text */
+//   display: inline-block;
+//   width: 100%; /* Take up full width of the container */
+// }
+
+// .scrollable-title:hover {
+//   animation: scrollText 60s linear infinite; /* Slower scroll (60 seconds) */
+// }
+
+// .scrollable-title:hover {
+//   animation-play-state: paused; /* Pause animation on hover */
+// }

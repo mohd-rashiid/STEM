@@ -68,7 +68,7 @@ export default function FreeCourseRightCard({
     if (isEnrolled) {
       navigate(
         academyContents?.contents?.length > 0
-          ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+          ? paths.public.course_content_view(courseDetails?._id)
           : paths.public.course_view(courseDetails?.title.replace(/\s+/g, '-'))
       );
     } else {

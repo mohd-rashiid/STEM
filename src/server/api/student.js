@@ -154,7 +154,6 @@ export const deleteStudent = createAsyncThunk('student/delete', async ({ Student
 export const getStudentCourses = createAsyncThunk(
   'student/courses',
   async ({ StudentId, state, dispatch, search, page, limit }) => {
-    console.log('state', state);
 
     try {
       const response = await post(
@@ -171,3 +170,43 @@ export const getStudentCourses = createAsyncThunk(
     }
   }
 );
+
+
+export const createCompletedStudentCourseContent = createAsyncThunk(
+  'student/content/complete',
+  async ({ state, dispatch, studentCourseId, setIsCompleted }) => {
+    try {
+      const URL = `/student-course/student/${studentCourseId}`;
+      const response = await post(URL, state);
+
+      if (response) {
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      console.log(error);
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+
+
+export const getCheckIscompleted = createAsyncThunk(
+  'iscompleted/check',
+  async ({courseId, contentId ,dispatch }) => {
+    try {
+      const response = await get(`/student-course/content-check/${contentId}/${courseId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
