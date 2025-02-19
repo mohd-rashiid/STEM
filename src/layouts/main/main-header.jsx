@@ -1,4 +1,5 @@
 // import { useSnackbar } from 'notistack';
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router';
 
 import Stack from '@mui/material/Stack';
@@ -34,7 +35,7 @@ import AccountPopover from '../common/account-popover';
 
 // ----------------------------------------------------------------------
 
-export default function MainHeader() {
+export default function MainHeader({ noBanner }) {
   const theme = useTheme();
   const location = useLocation();
   const router = useRouter();
@@ -85,8 +86,8 @@ export default function MainHeader() {
   // };
 
   return (
-    <AppBar>
-      <Stack
+    <AppBar sx={{ backgroundColor: noBanner && "#fff" }}>
+      {!noBanner && <Stack
         display="flex"
         alignItems="center"
         justifyContent="center"
@@ -103,7 +104,7 @@ export default function MainHeader() {
           <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
           events!
         </Typography>
-      </Stack>
+      </Stack>}
 
       <Toolbar
         disableGutters
@@ -223,3 +224,8 @@ export default function MainHeader() {
     </AppBar>
   );
 }
+
+
+MainHeader.propTypes = {
+  noBanner: PropTypes.any,
+};

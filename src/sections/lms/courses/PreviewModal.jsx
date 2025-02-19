@@ -66,7 +66,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
             {title}
           </Typography>
         </Box>
-        <Box sx={{ overflow: 'hidden', px: 2 }}>
+        <Box sx={{ overflow: 'hidden', px: 2, mb: 1.5 }}>
           <YoutubeAcademy key={currentVideo} link={currentVideo} autoplay />
         </Box>
         {/* Video List Below */}

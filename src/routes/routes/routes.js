@@ -44,6 +44,7 @@ import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
+import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
@@ -376,7 +377,11 @@ const publicRoutes = [
   },
   {
     path: 'academy-quick-register/:id',
-    element: <AcademyQuickRegister />,
+    element: (
+      <SimpleHeaderLayout fallback={<SplashScreen />}>
+        <AcademyQuickRegister />
+      </SimpleHeaderLayout>
+    ),
   },
 
   {
