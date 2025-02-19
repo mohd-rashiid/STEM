@@ -121,10 +121,7 @@ function CourseCategories({
 
       {/* Second Carousel */}
       <Box sx={{ position: 'relative' }}>
-        <Carousel
-          ref={carouselRef2}
-          {...carouselSettings}
-        >
+        <Carousel ref={carouselRef2} {...carouselSettings}>
           {secondHalf.map((item) => (
             <Box key={item._id} sx={{ px: 1, width: `calc(100% / ${itemsPerRow})` }}>
               <CourseCategoryItem

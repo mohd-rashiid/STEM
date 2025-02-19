@@ -22,7 +22,7 @@ export const studentSlice = createSlice({
     // students
     students: {},
     grades: {},
-    checkIscompleted:{},
+    checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
     studentCoursesDetails: {},
@@ -83,7 +83,7 @@ export const studentSlice = createSlice({
       state.error = action.error;
     },
 
-// create completed content
+    // create completed content
     [createCompletedStudentCourseContent.pending]: (state) => {
       state.loading = true;
     },
@@ -151,19 +151,19 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-       // content Is completed check
-       [getCheckIscompleted.pending]: (state) => {
-        state.loading = true;
-      },
-      [getCheckIscompleted.fulfilled]: (state, action) => {
-        state.loading = false;
-        state.checkIscompleted = action.payload;
-        state.error = {};
-      },
-      [getCheckIscompleted.rejected]: (state, action) => {
-        state.loading = false;
-        state.error = action.error;
-      },
+    // content Is completed check
+    [getCheckIscompleted.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCheckIscompleted.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.checkIscompleted = action.payload;
+      state.error = {};
+    },
+    [getCheckIscompleted.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // update students details
     [updateStudentDetails.pending]: (state) => {
       state.loading = true;

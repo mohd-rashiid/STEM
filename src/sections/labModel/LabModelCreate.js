@@ -79,29 +79,41 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     const { price } = context.parent;
     return value <= price;
   };
-  
+
   const validatePrice = (value, context) => {
     const { base_price } = context.parent;
     return value >= base_price;
   };
-  
+
   const validateOfferPrice = (value, context) => {
     const { base_price, price } = context.parent;
     return value >= base_price && value <= price;
   };
-  
+
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
     priority: Yup.number(),
     base_price: Yup.number()
       .required('Base Price is required')
-      .test('is-less-than-or-equal-to-price', 'Base Price must be less than or equal to Price', validateBasePrice),
+      .test(
+        'is-less-than-or-equal-to-price',
+        'Base Price must be less than or equal to Price',
+        validateBasePrice
+      ),
     price: Yup.number()
       .required('Price is required')
-      .test('is-greater-than-or-equal-to-base-price', 'Price must be greater than or equal to Base Price', validatePrice),
+      .test(
+        'is-greater-than-or-equal-to-base-price',
+        'Price must be greater than or equal to Base Price',
+        validatePrice
+      ),
     offer_price: Yup.number()
       .required('Offer Price is required')
-      .test('is-between-base-price-and-price', 'Offer Price must be between Base Price and Price', validateOfferPrice),
+      .test(
+        'is-between-base-price-and-price',
+        'Offer Price must be between Base Price and Price',
+        validateOfferPrice
+      ),
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),

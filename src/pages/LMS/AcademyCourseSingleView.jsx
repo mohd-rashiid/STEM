@@ -31,8 +31,8 @@ export default function AcademyCourseSingleView({ minimal }) {
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
 
-  const { loading, courseDetails, error, previewContents, academyContents, enrollCheck } = useSelector(
-    (state) => ({
+  const { loading, courseDetails, error, previewContents, academyContents, enrollCheck } =
+    useSelector((state) => ({
       courseDetails: state.Course.publicCourseDetails,
       error: state.Course.error,
       academyContents: state.content.academyContents,
@@ -40,8 +40,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       studentExams: state.exam.studentExams,
       previewContents: state.Course.previewContents,
       enrollCheck: state.content.enrollCheck,
-    })
-  );
+    }));
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
@@ -95,10 +94,7 @@ export default function AcademyCourseSingleView({ minimal }) {
     }
   }, [dispatch, courseDetails?._id, token]);
 
-  // Handle error message and render only error UI
-  console.log('error',error);
-  
-  if (error?.message === "course not fount") {
+  if (error?.message === 'course not fount') {
     return (
       <Box
         sx={{

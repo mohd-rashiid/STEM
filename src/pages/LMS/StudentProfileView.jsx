@@ -57,8 +57,8 @@ export default function StudentProfileView() {
         }}
       >
         <Box>
-          <Typography sx={{fontWeight:700,fontSize:'24px',mt:4}}>Account</Typography>
-          <Box sx={{ width: '100%', maxWidth: 800,mt:5 }}>
+          <Typography sx={{ fontWeight: 700, fontSize: '24px', mt: 4 }}>Account</Typography>
+          <Box sx={{ width: '100%', maxWidth: 800, mt: 5 }}>
             {' '}
             {/* Control width of Tabs and content */}
             <Tabs

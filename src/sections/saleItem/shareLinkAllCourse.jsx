@@ -22,7 +22,6 @@ export default function ShareLinkAllCourse() {
 
   const [activeTab, setActiveTab] = useState('courses');
 
-
   const handleScroll = (type) => {
     console.log('type', type);
 

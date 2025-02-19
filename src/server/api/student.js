@@ -154,7 +154,6 @@ export const deleteStudent = createAsyncThunk('student/delete', async ({ Student
 export const getStudentCourses = createAsyncThunk(
   'student/courses',
   async ({ StudentId, state, dispatch, search, page, limit }) => {
-
     try {
       const response = await post(
         `/student-course/student/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`,
@@ -170,7 +169,6 @@ export const getStudentCourses = createAsyncThunk(
     }
   }
 );
-
 
 export const createCompletedStudentCourseContent = createAsyncThunk(
   'student/content/complete',
@@ -192,11 +190,9 @@ export const createCompletedStudentCourseContent = createAsyncThunk(
   }
 );
 
-
-
 export const getCheckIscompleted = createAsyncThunk(
   'iscompleted/check',
-  async ({courseId, contentId ,dispatch }) => {
+  async ({ courseId, contentId, dispatch }) => {
     try {
       const response = await get(`/student-course/content-check/${contentId}/${courseId}`);
       if (response) {
@@ -209,4 +205,3 @@ export const getCheckIscompleted = createAsyncThunk(
     }
   }
 );
-

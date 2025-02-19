@@ -64,14 +64,17 @@ export default function TabContent({ activeTab, studentCourses }) {
   const renderContent = () => {
     switch (activeTab) {
       case 'video':
-        if (!academycontentDetails?.content?.is_youtube || !academycontentDetails?.content?.video_url) {
-          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb:5 }} />;
+        if (
+          !academycontentDetails?.content?.is_youtube ||
+          !academycontentDetails?.content?.video_url
+        ) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
           <>
             <Youtube
               link={academycontentDetails?.content?.video_url}
-              onStateChange={handleVideoStateChange} 
+              onStateChange={handleVideoStateChange}
             />
             <Box pl={2} py={3}>
               {academycontentDetails?.content?.description && (
@@ -85,10 +88,10 @@ export default function TabContent({ activeTab, studentCourses }) {
 
       case 'document':
         if (!academycontentDetails?.content?.is_pdf || !pdfUrl) {
-          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2,mb:5 }} />;
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
-          <Scrollbar sx={{ maxHeight: 600,mb:3 }}>
+          <Scrollbar sx={{ maxHeight: 600, mb: 3 }}>
             <Worker
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
             >
@@ -103,7 +106,7 @@ export default function TabContent({ activeTab, studentCourses }) {
 
       case 'training':
         if (!trainingPdfUrl) {
-          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb:5 }} />;
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
           <Scrollbar sx={{ maxHeight: 600 }}>
@@ -120,7 +123,7 @@ export default function TabContent({ activeTab, studentCourses }) {
         );
 
       default:
-        return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb:5 }} />;
+        return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
     }
   };
 

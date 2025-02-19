@@ -34,7 +34,7 @@ import AddAddressModal from 'src/sections/lms/courses/CourseCheckout/AddAddressM
 // ----------------------------------------------------------------------
 
 export default function AccountGeneral() {
-const { enqueueSnackbar } = useSnackbar();
+  const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const { role } = useGetRoles();
   const { loading, grades, schoolUserProfile, studentProfile, partnerProfile, billingAddresses } =

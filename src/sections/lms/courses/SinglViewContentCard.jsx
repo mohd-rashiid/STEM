@@ -71,8 +71,7 @@ const CourseContentsCard = ({
               cursor: 'pointer',
               border: 'none',
               boxShadow: 'none',
-              backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent'
-
+              backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent',
             }}
           >
             <Link
@@ -116,7 +115,7 @@ const CourseContentsCard = ({
             )}
 
             {expanded[key] && (
-              <Box pl={4} pt={2} >
+              <Box pl={4} pt={2}>
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link
                     key={subKey}
@@ -130,7 +129,6 @@ const CourseContentsCard = ({
                       mb={2}
                       onClick={() => onContentClick(subItem?._id)}
                       sx={{ backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent' }}
-
                     >
                       <CardMedia
                         component="img"
