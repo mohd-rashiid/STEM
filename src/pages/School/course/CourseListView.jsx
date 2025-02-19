@@ -80,8 +80,6 @@ export default function CourseListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolCourse?.total;
 
-  console.log('sorttab', sortValue);
-
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
