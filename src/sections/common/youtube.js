@@ -6,33 +6,31 @@ import YouTube from 'react-youtube';
 import { styled } from '@mui/material/styles';
 import { Grid, Container } from '@mui/material';
 
-// import useResponsive from 'src/hooks/useResponsive';
-
 const StyledRoot = styled('div')(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
     display: 'flex',
   },
 }));
 
-export default function Youtube({ link }) {
-  // const isMobile = useResponsive('sm', 'xs', 'md');
+export default function Youtube({ link, onStateChange }) {
   const opts = {
-    // width: isMobile ? '500px' : '1000px',
-    // height: '550px',
     playerVars: {
       autoplay: 0,
     },
+  };
+
+  const handleStateChange = (event) => {
+    if (onStateChange) {
+      onStateChange(event);
+    }
   };
 
   return (
     <div>
       <StyledRoot sx={{ marginBottom: 0 }}>
         <Container
-          className=""
           maxWidth="lg"
           sx={{
-            // paddingTop: { xs: '0', sm: '45px' },
-            // paddingBottom: { xs: '0', sm: '125px' },
             paddingLeft: { xs: '0', sm: '16px' },
             paddingRight: { xs: '0', sm: '16px' },
           }}
@@ -45,18 +43,7 @@ export default function Youtube({ link }) {
                 opts={opts}
                 className="react-player-video"
                 iframeClassName="w-100"
-                // className={string}
-                // style={object}
-                // title={string}
-                // loading={string}
-                // onReady={func}
-                // onPlay={func}
-                // onPause={func}
-                // onEnd={func}
-                // onError={func}
-                // onStateChange={func}
-                // onPlaybackRateChange={func}
-                // onPlaybackQualityChange={func}
+                onStateChange={handleStateChange} // Pass the event handler
               />
             </Grid>
           </Grid>
@@ -68,4 +55,5 @@ export default function Youtube({ link }) {
 
 Youtube.propTypes = {
   link: PropType.any,
+  onStateChange: PropType.func, // Add prop type for onStateChange
 };

@@ -75,12 +75,45 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   //   });
   // };
 
+  const validateBasePrice = (value, context) => {
+    const { price } = context.parent;
+    return value <= price;
+  };
+
+  const validatePrice = (value, context) => {
+    const { base_price } = context.parent;
+    return value >= base_price;
+  };
+
+  const validateOfferPrice = (value, context) => {
+    const { base_price, price } = context.parent;
+    return value >= base_price && value <= price;
+  };
+
   const LabModelSchema = Yup.object().shape({
     description: Yup.string(),
     priority: Yup.number(),
-    base_price: Yup.number(),
-    price: Yup.number(),
-    offer_price: Yup.number(),
+    base_price: Yup.number()
+      .required('Base Price is required')
+      .test(
+        'is-less-than-or-equal-to-price',
+        'Base Price must be less than or equal to Price',
+        validateBasePrice
+      ),
+    price: Yup.number()
+      .required('Price is required')
+      .test(
+        'is-greater-than-or-equal-to-base-price',
+        'Price must be greater than or equal to Base Price',
+        validatePrice
+      ),
+    offer_price: Yup.number()
+      .required('Offer Price is required')
+      .test(
+        'is-between-base-price-and-price',
+        'Offer Price must be between Base Price and Price',
+        validateOfferPrice
+      ),
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
@@ -421,6 +454,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     label="Country Partner Base Price"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
+                    error={!!errors.base_price}
+                    helperText={errors.base_price?.message}
                   />
 
                   <RHFTextField
@@ -430,6 +465,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     type="Number"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
+                    error={!!errors.price}
+                    helperText={errors.price?.message}
                   />
                   <RHFTextField
                     size="small"
@@ -438,6 +475,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                     type="Number"
                     InputLabelProps={{ shrink: true }}
                     sx={{ width: '30%' }}
+                    error={!!errors.offer_price}
+                    helperText={errors.offer_price?.message}
                   />
                 </Stack>
 

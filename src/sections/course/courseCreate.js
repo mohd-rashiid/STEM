@@ -80,12 +80,45 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     stateList: state.address.state,
   }));
 
+  const validateBasePrice = (value, context) => {
+    const { price } = context.parent;
+    return value <= price;
+  };
+
+  const validatePrice = (value, context) => {
+    const { base_price } = context.parent;
+    return value >= base_price;
+  };
+
+  const validateOfferPrice = (value, context) => {
+    const { base_price, price } = context.parent;
+    return value >= base_price && value <= price;
+  };
+
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string(),
     description: Yup.string(),
-    base_price: Yup.number(),
-    price: Yup.number(),
-    offer_price: Yup.number(),
+    base_price: Yup.number()
+      .required('Base Price is required')
+      .test(
+        'is-less-than-or-equal-to-price',
+        'Base Price must be less than or equal to Price',
+        validateBasePrice
+      ),
+    price: Yup.number()
+      .required('Price is required')
+      .test(
+        'is-greater-than-or-equal-to-base-price',
+        'Price must be greater than or equal to Base Price',
+        validatePrice
+      ),
+    offer_price: Yup.number()
+      .required('Offer Price is required')
+      .test(
+        'is-between-base-price-and-price',
+        'Offer Price must be between Base Price and Price',
+        validateOfferPrice
+      ),
   });
 
   const defaultValues = useMemo(() => {

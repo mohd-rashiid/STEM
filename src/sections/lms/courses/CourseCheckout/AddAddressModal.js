@@ -215,7 +215,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email, isUpdate })
       dispatch,
       handleModalClose,
     };
-    if (isUpdate) {
+    if (addressForEdit?._id) {
       dispatch(updateBillingAddress(credentialsUpdate));
     } else {
       dispatch(createBillingAddress(credentials));
