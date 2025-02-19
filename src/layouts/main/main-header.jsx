@@ -86,25 +86,27 @@ export default function MainHeader({ noBanner }) {
   // };
 
   return (
-    <AppBar sx={{ backgroundColor: noBanner && "#fff" }}>
-      {!noBanner && <Stack
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        padding={1}
-        sx={{ backgroundColor: '#B20000' }}
-      >
-        <Typography
-          variant={mobile ? 'caption' : 'body2'}
-          textAlign="center"
-          className="footer-copyrights"
-          color={colors.white}
+    <AppBar sx={{ backgroundColor: noBanner && '#fff' }}>
+      {!noBanner && (
+        <Stack
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          padding={1}
+          sx={{ backgroundColor: '#B20000' }}
         >
-          EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
-          <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
-          events!
-        </Typography>
-      </Stack>}
+          <Typography
+            variant={mobile ? 'caption' : 'body2'}
+            textAlign="center"
+            className="footer-copyrights"
+            color={colors.white}
+          >
+            EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
+            <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
+            events!
+          </Typography>
+        </Stack>
+      )}
 
       <Toolbar
         disableGutters
@@ -224,7 +226,6 @@ export default function MainHeader({ noBanner }) {
     </AppBar>
   );
 }
-
 
 MainHeader.propTypes = {
   noBanner: PropTypes.any,

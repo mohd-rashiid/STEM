@@ -6,10 +6,8 @@ import MainHeader from '../main/main-header';
 import MainFooter from '../main/main-footer';
 
 export default function SimpleHeaderLayout({ children, image, name }) {
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: 1, }}>
-
+    <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
       <MainHeader noBanner />
 
       <Box

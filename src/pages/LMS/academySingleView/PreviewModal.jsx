@@ -62,7 +62,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           sx={{
             overflow: 'hidden',
             px: 2,
-            mb: 1.5
+            mb: 1.5,
           }}
         >
           <YoutubeAcademy link={currentVideo} autoplay />
