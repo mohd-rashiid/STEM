@@ -8,6 +8,7 @@ import Container from '@mui/material/Container';
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 
+import StudentResourses from './StudentResourses';
 import AccountGeneral from '../Common/Auth/profile/account-general';
 import AccountChangePassword from '../Common/Auth/profile/account-change-password';
 
@@ -27,7 +28,7 @@ const TABS = [
   {
     value: 'resources',
     label: 'Resources',
-    icon: <Iconify icon="ic:round-vpn-key" width={24} />,
+    icon: <Iconify icon="solar:user-id-bold" width={24} />,
   },
   {
     value: 'my-orders',
@@ -47,7 +48,8 @@ export default function StudentProfileView() {
   }, []);
 
   return (
-    <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+    <Box sx={{backgroundColor:"#EBEDF0"}}>
+    <Container  maxWidth={settings.themeStretch ? false : 'lg'}>
       {/* Tab Navigation */}
       <Box
         sx={{
@@ -74,15 +76,17 @@ export default function StudentProfileView() {
             <Box
               sx={{
                 mt: 2,
-                maxWidth: 600,
+                width: { xs: 450, md: 700, lg: 750 },
               }}
             >
               {currentTab === 'profile' && <AccountGeneral />}
               {currentTab === 'security' && <AccountChangePassword />}
+              {currentTab === 'resources' && <StudentResourses />}
             </Box>
           </Box>
         </Box>
       </Box>
     </Container>
+    </Box>
   );
 }

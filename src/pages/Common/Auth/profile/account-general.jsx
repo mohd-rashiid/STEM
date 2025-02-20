@@ -16,7 +16,7 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import LoadingButton from '@mui/lab/LoadingButton';
 import PersonIcon from '@mui/icons-material/Person';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
-import { Paper, Button, TextField, IconButton, Typography, Autocomplete } from '@mui/material';
+import { Button, TextField, IconButton, Typography, Autocomplete } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -26,10 +26,13 @@ import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
 import { getAllbillingAddress, deleteBlillingAddress } from 'src/server/api/courses';
 
+import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 import AddAddressModal from 'src/sections/lms/courses/CourseCheckout/AddAddressModal';
+
+import ChangePasswordModal from './change-password-modal';
 
 // ----------------------------------------------------------------------
 
@@ -54,6 +57,16 @@ export default function AccountGeneral() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addresses, setAddresses] = useState([]);
+  const [isPasswordModalOpen, setIsPAsswordModalOpen] = useState(false); // State to manage modal open/close
+
+  const handleOpenModal = () => {
+    setIsPAsswordModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsPAsswordModalOpen(false);
+  };
+
   useEffect(() => {
     if (billingAddresses?.billingAddresses) {
       setAddresses(billingAddresses?.billingAddresses);
@@ -258,9 +271,12 @@ export default function AccountGeneral() {
       <Grid spacing={3} mb={5} alignItems="stretch">
         {/* Left side - Form Section */}
         <Grid xs={12} md={12}>
-          <Card sx={{ p: 3, width: 700, display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <Card sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
+            <Typography sx={{ fontSize: '14px', color: 'black', fontWeight: 500, mb: 3 }}>
+              Basic Details{' '}
+            </Typography>
             <Box
-              rowGap={3}
+              rowGap={3} 
               columnGap={2}
               display="grid"
               gridTemplateColumns={{
@@ -320,127 +336,91 @@ export default function AccountGeneral() {
                 Save
               </LoadingButton>
             </Stack>
-            <Grid container spacing={2} sx={{ mt: 2 }}>
+            <Grid container spacing={2} sx={{ mt: 1.5 }}>
               {/* Map through the addresses */}
               {addresses.map((address, index) => (
                 <Grid item xs={12} sm={6} md={6} key={index}>
-                  <Box
+                  <Stack
+                    spacing={2}
                     sx={{
-                      position: 'relative',
                       width: '100%',
-                      paddingTop: '90%',
+                      padding: '1.5rem',
+                      borderRadius: '10px',
+                      boxShadow: 3,
+                      height: '95%',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between', // Ensures buttons stick to the bottom
                     }}
                   >
-                    <Paper
-                      elevation={3}
-                      // sx={{
-                      //   position: 'absolute',
-                      //   top: 0,
-                      //   left: 0,
-                      //   width: '100%',
-                      //   height: '80%',
-                      //   padding: '1.5rem',
-                      //   borderRadius: '10px',
-                      //   display: 'flex',
-                      //   flexDirection: 'column',
-                      //   justifyContent: 'space-between',
-                      //   alignItems: 'flex-start',
-                      // }}
-                      sx={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '80%',
-                        padding: '1.5rem',
-                        borderRadius: '10px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'flex-start',
-                        justifyContent: 'space-between', // Ensures buttons stick to the bottom
-                      }}
-                    >
-                      <Box>
-                        <Typography variant="subtitle1" sx={{ fontSize: '14px' }}>
-                          {address?.full_name}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }} mt={2}>
-                          +{address?.country_code} {address?.phone}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }} mt={1.5}>
-                          {address?.address}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          {address?.state?.name}, {address?.district?.name} - {address?.pincode}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          {address?.email}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-                        <Button
-                          variant="text"
-                          color="error"
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                          onClick={() => handleDelete(address?._id)}
-                        >
-                          Delete
-                        </Button>
-                        <Button
-                          variant="outlined"
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                          onClick={() => handleEdit(index)}
-                        >
-                          Edit
-                        </Button>
-                      </Box>
-                    </Paper>
-                  </Box>
+                    <Stack spacing={0.5}>
+                      <Typography variant="subtitle1" mb={1} sx={{ fontSize: '14px' }}>
+                        {address?.full_name}
+                      </Typography>
+                      <Typography color="gray" sx={{ fontSize: '14px' }}>
+                        +{address?.country_code} {address?.phone}
+                      </Typography>
+                      <Typography color="gray" sx={{ fontSize: '14px' }}>
+                        {address?.address}
+                      </Typography>
+                      <Typography color="gray" sx={{ fontSize: '14px' }}>
+                        {address?.state?.name}, {address?.district?.name} - {address?.pincode}
+                      </Typography>
+                      <Typography color="gray" sx={{ fontSize: '14px' }}>
+                        {address?.email}
+                      </Typography>
+                    </Stack>
+
+                    <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
+                      <Button
+                        variant="text"
+                        color="error"
+                        sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        onClick={() => handleDelete(address?._id)}
+                      >
+                        Delete
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        onClick={() => handleEdit(index)}
+                      >
+                        Edit
+                      </Button>
+                    </Stack>
+                  </Stack>
                 </Grid>
               ))}
 
               {/* Add new address button */}
               <Grid item xs={12} sm={6} md={6}>
-                <Box
+                <Stack
                   sx={{
-                    position: 'relative',
                     width: '100%',
-                    paddingTop: '80%', // Matches the address card height
+                    height: '95%',
+                    borderRadius: '10px',
+                    boxShadow: 3,
+                    justifyContent: 'center',
+                    alignItems: 'center',
                   }}
                 >
-                  <Paper
-                    elevation={3}
+                  <Button
                     sx={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
                       width: '100%',
-                      height: '90%',
-                      borderRadius: '10px',
+                      height: '100%',
                       display: 'flex',
-                      justifyContent: 'center',
+                      flexDirection: 'column',
                       alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#1A447B',
                     }}
+                    onClick={handleAddAddress}
                   >
-                    <Button
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#1A447B',
-                      }}
-                      onClick={handleAddAddress}
-                    >
-                      <AddIcon fontSize="large" sx={{ mb: 1 }} />
-                      <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
-                        Add new address
-                      </Typography>
-                    </Button>
-                  </Paper>
-                </Box>
+                    <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                    <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                      Add new address
+                    </Typography>
+                  </Button>
+                </Stack>
               </Grid>
 
               <AddAddressModal
@@ -452,6 +432,26 @@ export default function AccountGeneral() {
                 handleAddNewAddress={handleAddNewAddress}
               />
             </Grid>
+            <Box mt={7}>
+              <Typography variant="body1" sx={{ mb: 2, fontSize: '14px', fontWeight: 500 }}>
+                Account Security
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 2 }}>
+                <Iconify icon="ic:round-vpn-key" sx={{ color: '#1A447B' }} width={24} />
+                <Typography
+                  onClick={handleOpenModal}
+                  variant="subtitle"
+                  sx={{
+                    color: '#1A447B',
+                    fontWeight: 'bold',
+                    fontSize: '14px',
+                  }}
+                >
+                  Change password
+                </Typography>
+                <ChangePasswordModal isOpen={isPasswordModalOpen} onClose={handleCloseModal} />
+              </Box>
+            </Box>
           </Card>
         </Grid>
 
