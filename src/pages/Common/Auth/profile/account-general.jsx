@@ -24,7 +24,7 @@ import { updateStudentProfile } from 'src/server/api/auth';
 import { getAllGradesPublic } from 'src/server/api/student';
 import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
-import { getAllbillingAddress, deleteBlillingAddress } from 'src/server/api/courses';
+import { getAllBillingAddress, deleteBillingAddress } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
@@ -60,7 +60,7 @@ export default function AccountGeneral() {
     }
   }, [billingAddresses?.billingAddresses]);
   useEffect(() => {
-    dispatch(getAllbillingAddress({ dispatch }));
+    dispatch(getAllBillingAddress());
   }, [dispatch, isModalOpen]);
 
   const handleAddNewAddress = (newAddress) => {
@@ -77,7 +77,7 @@ export default function AccountGeneral() {
       addressId: Id,
       dispatch,
     };
-    dispatch(deleteBlillingAddress(credentials));
+    dispatch(deleteBillingAddress(credentials));
   };
 
   const handleEdit = (index) => {
