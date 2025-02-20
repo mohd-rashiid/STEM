@@ -54,7 +54,7 @@ export default function StudentResourses() {
           sx={{ borderRadius: 1, '& input': { py: 1.2 }, width: { xs: '100%', md: '50%' }, mb: 2 }}
           placeholder="Search..."
           variant="outlined"
-          size='large' 
+          size="large"
           value={search}
           onChange={handleSearch}
         />
@@ -66,7 +66,10 @@ export default function StudentResourses() {
               src={noResourseImg}
               sx={{ width: '150px', height: '236px' }}
             />
-            <Typography sx={{color:'#637381',fontSize:'14px'}}> No resources availible </Typography>
+            <Typography sx={{ color: '#637381', fontSize: '14px' }}>
+              {' '}
+              No resources availible{' '}
+            </Typography>
           </Stack>
         ) : (
           <Box
@@ -81,7 +84,7 @@ export default function StudentResourses() {
             }}
           >
             {(studentResources?.resources || []).map((row, index) => (
-                <ResourceItem folder={row} index={index} />
+              <ResourceItem folder={row} index={index} />
             ))}
           </Box>
         )}

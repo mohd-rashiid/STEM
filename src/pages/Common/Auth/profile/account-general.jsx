@@ -276,7 +276,7 @@ export default function AccountGeneral() {
               Basic Details{' '}
             </Typography>
             <Box
-              rowGap={3} 
+              rowGap={3}
               columnGap={2}
               display="grid"
               gridTemplateColumns={{

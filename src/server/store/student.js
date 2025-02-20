@@ -21,7 +21,7 @@ export const studentSlice = createSlice({
     loading: false,
     error: {},
     // students
-    studentResources:{},
+    studentResources: {},
     students: {},
     grades: {},
     checkIscompleted: {},
@@ -167,10 +167,8 @@ export const studentSlice = createSlice({
       state.error = action.error;
     },
 
-    
-
-     // get all student resources
-     [getAllStudentResourses.pending]: (state) => {
+    // get all student resources
+    [getAllStudentResourses.pending]: (state) => {
       state.loading = true;
     },
     [getAllStudentResourses.fulfilled]: (state, action) => {

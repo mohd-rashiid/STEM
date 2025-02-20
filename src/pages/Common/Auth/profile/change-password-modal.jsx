@@ -64,7 +64,7 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
       state: data,
     };
     dispatch(updatePassword(credentials));
-    handleCloseModal()
+    handleCloseModal();
   });
 
   const handleCloseModal = () => {
@@ -73,9 +73,12 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
 
   return (
     <Dialog open={isOpen} onClose={handleCloseModal} maxWidth="xs" fullWidth>
-      <DialogTitle sx={{ mb: -2,fontWeight:'bold' }}>Change Password</DialogTitle> {/* Decreased bottom margin */}
+      <DialogTitle sx={{ mb: -2, fontWeight: 'bold' }}>Change Password</DialogTitle>{' '}
+      {/* Decreased bottom margin */}
       <FormProvider methods={methods} onSubmit={onSubmit}>
-        <Stack spacing={1.7} sx={{ p: 2 }}> {/* Reduced padding and spacing */}
+        <Stack spacing={1.7} sx={{ p: 2 }}>
+          {' '}
+          {/* Reduced padding and spacing */}
           <RHFTextField
             name="oldPassword"
             type={password.value ? 'text' : 'password'}
@@ -90,7 +93,6 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
               ),
             }}
           />
-
           <RHFTextField
             name="newPassword"
             label="New Password"
@@ -106,11 +108,11 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
             }}
             helperText={
               <Stack component="span" direction="row" alignItems="center">
-                <Iconify icon="eva:info-fill" width={16} sx={{ mr: 0.5 }} /> Password must be minimum 6+
+                <Iconify icon="eva:info-fill" width={16} sx={{ mr: 0.5 }} /> Password must be
+                minimum 6+
               </Stack>
             }
           />
-
           <RHFTextField
             name="confirmNewPassword"
             type={password.value ? 'text' : 'password'}
@@ -125,13 +127,16 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
               ),
             }}
           />
-
           <Box display="flex" justifyContent="flex-end" mt={2} gap={2}>
             <LoadingButton
               type="submit"
               variant="contained"
               loading={isSubmitting || loading}
-              sx={{ backgroundColor: '#1A447B', color: '#FFFFFF', '&:hover': { backgroundColor: 'darkblue' } }}
+              sx={{
+                backgroundColor: '#1A447B',
+                color: '#FFFFFF',
+                '&:hover': { backgroundColor: 'darkblue' },
+              }}
             >
               Save
             </LoadingButton>

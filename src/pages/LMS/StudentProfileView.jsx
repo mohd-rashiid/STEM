@@ -48,45 +48,45 @@ export default function StudentProfileView() {
   }, []);
 
   return (
-    <Box sx={{backgroundColor:"#EBEDF0"}}>
-    <Container  maxWidth={settings.themeStretch ? false : 'lg'}>
-      {/* Tab Navigation */}
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-        }}
-      >
-        <Box>
-          <Typography sx={{ fontWeight: 700, fontSize: '24px', mt: 4 }}>Account</Typography>
-          <Box sx={{ width: '100%', maxWidth: 800, mt: 5 }}>
-            {' '}
-            {/* Control width of Tabs and content */}
-            <Tabs
-              value={currentTab}
-              onChange={handleChangeTab}
-              sx={{ mb: { xs: 3, md: 5 }, width: '100%' }} // Ensure Tabs take full width of parent
-            >
-              {TABS.map((tab) => (
-                <Tab key={tab.value} label={tab.label} icon={tab.icon} value={tab.value} />
-              ))}
-            </Tabs>
-            {/* Tab Content */}
-            <Box
-              sx={{
-                mt: 2,
-                width: { xs: 450, md: 700, lg: 750 },
-              }}
-            >
-              {currentTab === 'profile' && <AccountGeneral />}
-              {currentTab === 'security' && <AccountChangePassword />}
-              {currentTab === 'resources' && <StudentResourses />}
+    <Box sx={{ backgroundColor: '#EBEDF0' }}>
+      <Container maxWidth={settings.themeStretch ? false : 'lg'}>
+        {/* Tab Navigation */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+          }}
+        >
+          <Box>
+            <Typography sx={{ fontWeight: 700, fontSize: '24px', mt: 4 }}>Account</Typography>
+            <Box sx={{ width: '100%', maxWidth: 800, mt: 5 }}>
+              {' '}
+              {/* Control width of Tabs and content */}
+              <Tabs
+                value={currentTab}
+                onChange={handleChangeTab}
+                sx={{ mb: { xs: 3, md: 5 }, width: '100%' }} // Ensure Tabs take full width of parent
+              >
+                {TABS.map((tab) => (
+                  <Tab key={tab.value} label={tab.label} icon={tab.icon} value={tab.value} />
+                ))}
+              </Tabs>
+              {/* Tab Content */}
+              <Box
+                sx={{
+                  mt: 2,
+                  width: { xs: 450, md: 700, lg: 750 },
+                }}
+              >
+                {currentTab === 'profile' && <AccountGeneral />}
+                {currentTab === 'security' && <AccountChangePassword />}
+                {currentTab === 'resources' && <StudentResourses />}
+              </Box>
             </Box>
           </Box>
         </Box>
-      </Box>
-    </Container>
+      </Container>
     </Box>
   );
 }

@@ -17,7 +17,7 @@ import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import Iconify from 'src/components/iconify'; 
+import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -62,26 +62,28 @@ export default function ResourceItem({
       ) : (
         <Tooltip title={folder?.is_external_url ? 'View' : 'Download'}>
           {folder?.is_external_url ? (
-           <Link
-           href={folder?.external_url}
-           target="_blank"
-           rel="noreferrer"
-           sx={{
-             display: 'flex',
-             alignItems: 'center',
-             textDecoration: 'underline', 
-             color: '#1A447B',
-             fontSize: '12px',
-             fontWeight: 400,
-             '&:hover': { textDecoration: 'underline' }, 
-           }}
-         >
-           <Typography component="span" sx={{ marginRight: 1, mt: 1, textDecoration: 'inherit' }}>
-             Open Link
-           </Typography>
-           <LaunchIcon fontSize="medium" sx={{ mt: 1, color: '#637381' }} />
-         </Link>
-         
+            <Link
+              href={folder?.external_url}
+              target="_blank"
+              rel="noreferrer"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                textDecoration: 'underline',
+                color: '#1A447B',
+                fontSize: '12px',
+                fontWeight: 400,
+                '&:hover': { textDecoration: 'underline' },
+              }}
+            >
+              <Typography
+                component="span"
+                sx={{ marginRight: 1, mt: 1, textDecoration: 'inherit' }}
+              >
+                Open Link
+              </Typography>
+              <LaunchIcon fontSize="medium" sx={{ mt: 1, color: '#637381' }} />
+            </Link>
           ) : (
             <a
               href={folder?.file_url?.url}
