@@ -236,7 +236,7 @@ const CheckoutPage = () => {
 
     if (selectedAddress?._id) {
       // after select address create base order
-      handleCreateRazorpayOrder(selectedAddress?._id);
+      handleCreateRazorpayOrder(selectedAddress);
     } else {
       // create new address and then create base order
       const registerData = {
@@ -259,8 +259,12 @@ const CheckoutPage = () => {
   /// ///////// RAZORPAY START ////////////////////
 
   // step 2 (call razorpay order after valid address )
-  const handleCreateRazorpayOrder = (billing_address_id) => {
-    console.log('billing_address_id', billing_address_id);
+  const handleCreateRazorpayOrder = (billing_address) => {
+    console.log('billing_address_id', billing_address);
+
+    if (!selectedAddress?._id) {
+      setSelectedAddress(billing_address);
+    }
 
     dispatch(createRazorpayOrder({ dispatch }));
   };
