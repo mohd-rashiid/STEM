@@ -7,6 +7,25 @@
 //   transform: translateY(-50%);
 //   z-index: 8;
 // }
+
+.custom-phone-input {
+  .css-gcgov3-MuiOutlinedInput-notchedOutline {
+    border: none;
+    //  border-left: 1px solid #efefef;
+    //  border-radius: 0;
+  }
+  .css-v49clp {
+    border: none;
+  }
+  p {
+    position: absolute;
+    bottom: -25px;
+    width: 100%;
+    white-space: nowrap;
+    left: -75px;
+  }
+}
+
 .new-stack {
   display: flex !important;
   flex-direction: row !important;
