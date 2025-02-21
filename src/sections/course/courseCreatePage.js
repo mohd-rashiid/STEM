@@ -7,20 +7,10 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 // @mui
-import {
-  Box,
-  Card,
-  Grid,
-  Stack,
-  TextField,
-  Container,
-  Typography,
-  Autocomplete,
-} from '@mui/material';
+import { Card, Grid, Chip, Stack, MenuItem, Container, Typography } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
-import { getAllLabModel } from 'src/server/api/labModel';
 // components
 
 import { paths } from 'src/routes/routes/paths';
@@ -29,13 +19,16 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import {
   createCourse,
   updateCourseDetails,
+  getAllCourseGradeList,
   getAllCourseCategoryList,
 } from 'src/server/api/courses';
 
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import RHFAutocompleteNew from 'src/components/hook-form/rhf-autocomplete';
 import FormProvider, {
   RHFEditor,
+  RHFSelect,
   RHFTextField,
   RHFRadioGroup,
   OspSelectAutocomplete,
@@ -52,9 +45,10 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  const { labModelList, categoryList } = useSelector((state) => ({
+  const { categoryList, gradeList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     categoryList: state.Course.courseCategory,
+    gradeList: state.Course.courseGrade,
   }));
 
   const isUpdateData = !!isUpdate?._id;
@@ -83,11 +77,13 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
 
   const [courseImagePreview, setCourseImagePreview] = useState([]);
   // const [schoolSearchText, setSchoolSearchText] = useState('');
-  const [searchValueLabModel, setSearchValueLabModel] = useState('');
+  // const [searchValueLabModel, setSearchValueLabModel] = useState('');
   // const [selectedClass, setSelectedClass] = useState(defaultClass || {});
   const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
 
   const [searchCategory, setSearchCategory] = useState('');
+
+  const [searchGrade, setSearchGrade] = useState('');
 
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
@@ -101,6 +97,14 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
     base_price: Yup.number(),
     price: Yup.number(),
     offer_price: Yup.number(),
+    is_academy_course: Yup.bool(),
+    is_exclusive: Yup.bool(),
+    kit_requirement: Yup.string(),
+    duration: Yup.string(),
+    course_type: Yup.string(),
+    highlights: Yup.string(),
+    learning_outcomes: Yup.string(),
+    video_language: Yup.string(),
   });
 
   const defaultValues = useMemo(() => {
@@ -245,39 +249,44 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   //   dispatch(getAllClasses(credentials));
   // }, [dispatch, schoolSearchText]);
 
-  const optionLabModel = [
-    ...(labModelList?.labModels || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-  const handleAutocompleteChange = (e, newValue) => {
-    setSelectedLabModel(newValue || '');
-  };
+  // const optionLabModel = [
+  //   ...(labModelList?.labModels || []).map((results) => ({
+  //     label: results?.title,
+  //     value: results?._id,
+  //   })),
+  // ];
+  // const handleAutocompleteChange = (e, newValue) => {
+  //   setSelectedLabModel(newValue || '');
+  // };
 
-  const handleTextFieldChange = (event) => {
-    setSearchValueLabModel(event.target.value);
-  };
+  // const handleTextFieldChange = (event) => {
+  //   setSearchValueLabModel(event.target.value);
+  // };
 
-  useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchValueLabModel,
-      dispatch,
-      limit: 10,
-      school: '',
-    };
-    dispatch(getAllLabModel(credentials));
-  }, [dispatch, searchValueLabModel]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     page: 1,
+  //     search: searchValueLabModel,
+  //     dispatch,
+  //     limit: 10,
+  //     school: '',
+  //   };
+  //   dispatch(getAllLabModel(credentials));
+  // }, [dispatch, searchValueLabModel]);
 
   const OPTIONS = [
-    { label: 'Yes', value: 'YES' },
-    { label: 'No', value: 'NO' },
+    { label: 'Yes', value: true },
+    { label: 'No', value: false },
   ];
 
   const COURSE_TYPE_OPTIONS = [
     { label: 'Paid', value: 'PAID' },
     { label: 'Free', value: 'FREE' },
+  ];
+
+  const KIT_OPTIONS = [
+    { label: 'Required', value: 'REQUIRED' },
+    { label: 'Not Required', value: 'NOT_REQUIRED' },
   ];
 
   useEffect(() => {
@@ -298,6 +307,53 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
       label: results?.title,
       value: results?._id,
     })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchGrade,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseGradeList(credentials));
+  }, [dispatch, searchGrade]);
+
+  const handleTextFieldChangeGrade = (value) => {
+    setSearchGrade(value);
+  };
+  const optionGrade = [
+    ...(gradeList?.grades || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const languageOptions = [
+    {
+      label: 'Select..',
+      value: '',
+    },
+    {
+      label: 'Malayalam',
+      value: 'malayalam',
+    },
+    {
+      label: 'Tamil',
+      value: 'tamil',
+    },
+    {
+      label: 'Hindi',
+      value: 'hindi',
+    },
+    {
+      label: 'Telugu',
+      value: 'telugu',
+    },
+    {
+      label: 'Kannada',
+      value: 'kannada',
+    },
   ];
 
   const renderCourseForm = (
@@ -323,7 +379,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
             />
           </Grid>
         </Grid>
-        <Grid container spacing={6}>
+        <Grid container spacing={6} py={1}>
           <Grid item md={6} lg={6}>
             <FileUploadCustom
               uploadUrl="stemxpert"
@@ -354,7 +410,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
           </Grid>
         </Grid>
 
-        <Grid container spacing={6}>
+        <Grid container spacing={6} py={1}>
           <Grid item md={6} lg={6}>
             <Stack>
               <Typography fontSize={12} fontWeight={600}>
@@ -370,46 +426,234 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
               />
             </Stack>
           </Grid>
-          <Grid item md={6} lg={6}>
+          <Grid item md={6} lg={6} className="multiple-select-chip">
             <OspSelectAutocomplete
               name="category"
               label="Category"
               options={optionCategory}
               handleTextFieldChange={handleTextFieldChangeCategory}
               size="medium"
+              multiple
             />
           </Grid>
         </Grid>
 
-        <Grid container spacing={6}>
+        <Grid container spacing={6} py={1}>
           <Grid item md={6} lg={6}>
-            <Typography fontSize={12} fontWeight={600}>
+            <Typography fontSize={12} fontWeight={600} pb={1}>
               Highlights
             </Typography>
             <RHFEditor name="highlight" simple />
           </Grid>
           <Grid item md={6} lg={6}>
-            <Typography fontSize={12} fontWeight={600}>
+            <Typography fontSize={12} fontWeight={600} pb={1}>
               Learning Outcomes
             </Typography>
             <RHFEditor name="learning_outcomes" simple />
           </Grid>
         </Grid>
 
-        <Grid container spacing={6}>
-          <Grid item md={6} lg={6}>
+        <Grid container spacing={6} py={1}>
+          <Grid item md={6} lg={6} mt={3}>
             <RHFTextField
               name="duration"
-              type="number"
+              type="string"
               label="Duration"
               placeholder="Enter Course Duration"
             />
           </Grid>
           <Grid item md={6} lg={6}>
-            <Typography fontSize={12} fontWeight={600}>
-              Learning Outcomes
+            <Typography fontSize={12} fontWeight={600} pb={1}>
+              Topic Covered
             </Typography>
-            {/* <RHFMultiCheckbox name="rashd" label='Topics Covered' options={} /> */}
+            <RHFAutocompleteNew
+              name="topic_covered"
+              // label="Search Keywords"
+              placeholder="+ Type and enter"
+              multiple
+              freeSolo
+              // multiline
+              // rows={4}
+              size="medium"
+              // options={_tags.map((option) => option)}
+              getOptionLabel={(option) => option}
+              renderOption={(props, option) => (
+                <li {...props} key={option}>
+                  {option}
+                </li>
+              )}
+              renderTags={(selected, getTagProps) =>
+                selected.map((option, index) => (
+                  <Chip
+                    {...getTagProps({ index })}
+                    key={option}
+                    label={option}
+                    size="small"
+                    color="info"
+                    variant="soft"
+                  />
+                ))
+              }
+            />
+          </Grid>
+        </Grid>
+        <Grid container spacing={6} py={1}>
+          <Grid item md={6} lg={6}>
+            <Typography fontSize={12} fontWeight={600} pb={1}>
+              Projects
+            </Typography>
+            <RHFAutocompleteNew
+              name="projects"
+              // label="Search Keywords"
+              placeholder="+ Type and enter"
+              multiple
+              freeSolo
+              // multiline
+              // rows={4}
+              size="medium"
+              // options={_tags.map((option) => option)}
+              getOptionLabel={(option) => option}
+              renderOption={(props, option) => (
+                <li {...props} key={option}>
+                  {option}
+                </li>
+              )}
+              renderTags={(selected, getTagProps) =>
+                selected.map((option, index) => (
+                  <Chip
+                    {...getTagProps({ index })}
+                    key={option}
+                    label={option}
+                    size="small"
+                    color="info"
+                    variant="soft"
+                  />
+                ))
+              }
+            />
+          </Grid>
+          <Grid item md={6} lg={6} className="multiple-select-chip" mt={3}>
+            <OspSelectAutocomplete
+              name="grade"
+              label="Grade"
+              options={optionGrade}
+              handleTextFieldChange={handleTextFieldChangeGrade}
+              size="medium"
+              multiple
+            />
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={6} py={1}>
+          <Grid item md={6} lg={6}>
+            <RHFSelect name="type" label="Type">
+              {languageOptions?.map((type) => (
+                <MenuItem key={type?.value} value={type?.value}>
+                  {type?.label}
+                </MenuItem>
+              ))}
+            </RHFSelect>
+          </Grid>
+
+          <Grid item md={6} lg={6}>
+            <Stack>
+              <Typography fontSize={12} fontWeight={600}>
+                Kit Requirement
+              </Typography>
+              <RHFRadioGroup
+                row
+                spacing={4}
+                id="partner-type-id"
+                name="kit_requirement"
+                options={KIT_OPTIONS}
+              />
+            </Stack>
+          </Grid>
+        </Grid>
+        <Grid container spacing={6} py={1}>
+          {/* <Grid item md={6} lg={6}>
+            <OspSelectAutocomplete
+              name="kits"
+              label="Kits"
+              options={optionGrade}
+              handleTextFieldChange={handleTextFieldChangeGrade}
+              size="medium"
+              multiple
+            />
+          </Grid> */}
+          <Grid item md={6} lg={6}>
+            <Stack direction="row" spacing={2}>
+              <RHFTextField
+                name="base_price"
+                type="Number"
+                label="Base Price"
+                InputLabelProps={{ shrink: true }}
+              />
+
+              <RHFTextField
+                name="price"
+                label="Price"
+                type="Number"
+                InputLabelProps={{ shrink: true }}
+              />
+              <RHFTextField
+                name="offer_price"
+                label="Offer Price"
+                type="Number"
+                InputLabelProps={{ shrink: true }}
+              />
+            </Stack>
+          </Grid>
+          <Grid item md={6} lg={6}>
+            <Stack>
+              <Typography fontSize={12} fontWeight={600}>
+                Is Exclusive
+              </Typography>
+
+              <RHFRadioGroup
+                row
+                spacing={4}
+                id="partner-type-id"
+                name="is_exclusive"
+                options={OPTIONS}
+              />
+            </Stack>
+          </Grid>
+        </Grid>
+        <Grid container spacing={6} py={1}>
+          <Grid item md={12} lg={12}>
+            <Typography fontSize={12} fontWeight={600}>
+              Keywords
+            </Typography>
+            <RHFAutocompleteNew
+              name="keywords"
+              // label="Search Keywords"
+              placeholder="+ Type and enter"
+              multiple
+              freeSolo
+              // multiline
+              // rows={4}
+              size="medium"
+              // options={_tags.map((option) => option)}
+              getOptionLabel={(option) => option}
+              renderOption={(props, option) => (
+                <li {...props} key={option}>
+                  {option}
+                </li>
+              )}
+              renderTags={(selected, getTagProps) =>
+                selected.map((option, index) => (
+                  <Chip
+                    {...getTagProps({ index })}
+                    key={option}
+                    label={option}
+                    size="medium"
+                    color="info"
+                    variant="soft"
+                  />
+                ))
+              }
+            />
           </Grid>
         </Grid>
 
@@ -451,7 +695,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
           )}
         />
       </Stack> */}
-        <Stack lg={3}>
+        {/* <Stack lg={3}>
           <Autocomplete
             id="support-material-select-demo"
             options={optionLabModel}
@@ -488,34 +732,8 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
               />
             )}
           />
-        </Stack>
-        <Stack direction={{ xs: 'row' }} spacing={2} sx={{ width: 1, mt: 2, mb: 2 }}>
-          <RHFTextField
-            size="small"
-            name="base_price"
-            type="Number"
-            label="Country Partner Base Price"
-            InputLabelProps={{ shrink: true }}
-            sx={{ width: '33%' }}
-          />
-
-          <RHFTextField
-            size="small"
-            name="price"
-            label="MRP for User"
-            type="Number"
-            InputLabelProps={{ shrink: true }}
-            sx={{ width: '33%' }}
-          />
-          <RHFTextField
-            size="small"
-            name="offer_price"
-            label="Offer Price for User"
-            type="Number"
-            InputLabelProps={{ shrink: true }}
-            sx={{ width: '33%' }}
-          />
-        </Stack>
+        </Stack> */}
+        {/* <Stack direction={{ xs: 'row' }} spacing={2} sx={{ width: 1, mt: 2, mb: 2 }}></Stack> */}
 
         <Stack
           sx={{

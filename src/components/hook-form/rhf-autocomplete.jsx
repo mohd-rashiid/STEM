@@ -171,7 +171,9 @@ export default function RHFAutocompleteNew({
   helperText,
   size,
   multiple,
+  multiline,
   placeholder,
+  rows,
   ...other
 }) {
   const { control, setValue } = useFormContext();
@@ -195,6 +197,8 @@ export default function RHFAutocompleteNew({
             <TextField
               size={size}
               {...params}
+              multiline={multiline}
+              rows={rows}
               label={label}
               placeholder={placeholder}
               error={!!error}
@@ -220,4 +224,6 @@ RHFAutocompleteNew.propTypes = {
   placeholder: PropTypes.string,
   size: PropTypes.string,
   multiple: PropTypes.bool,
+  multiline: PropTypes.any,
+  rows: PropTypes.any,
 };
