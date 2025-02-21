@@ -35,3 +35,19 @@ export const updateSettingsDetails = createAsyncThunk(
     }
   }
 );
+
+// get public settings data
+export const getPublicSettingData = createAsyncThunk('settings/public', async ({ dispatch }) => {
+  try {
+    const response = await get(`/settings/public`);
+    console.log(response);
+
+    if (response) {
+      return response;
+    }
+    return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+  } catch (error) {
+    dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+    throw error?.response?.data?.message;
+  }
+});

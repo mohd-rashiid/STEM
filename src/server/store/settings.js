@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// import { covertToJSON } from '../../utils/stateToJson';
-import { getSettingsDetails, updateSettingsDetails } from '../api/settings';
+import { getSettingsDetails, getPublicSettingData, updateSettingsDetails } from '../api/settings';
 
 export const settings = createSlice({
   name: 'settings',
@@ -10,6 +9,7 @@ export const settings = createSlice({
     error: {},
     staffDropList: [],
     settingsDetails: {},
+    publicSettingsDetails: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -40,6 +40,20 @@ export const settings = createSlice({
       state.error = {};
     },
     [updateSettingsDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get public settings details
+    [getPublicSettingData.pending]: (state) => {
+      state.loading = true;
+    },
+    [getPublicSettingData.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.publicSettingsDetails = action.payload;
+      state.error = {};
+    },
+    [getPublicSettingData.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

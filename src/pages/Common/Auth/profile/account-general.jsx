@@ -16,7 +16,7 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import LoadingButton from '@mui/lab/LoadingButton';
 import PersonIcon from '@mui/icons-material/Person';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
-import { Paper, Button, TextField, IconButton, Typography, Autocomplete } from '@mui/material';
+import { Button, TextField, IconButton, Typography, Autocomplete } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -24,12 +24,15 @@ import { updateStudentProfile } from 'src/server/api/auth';
 import { getAllGradesPublic } from 'src/server/api/student';
 import { updatePartnerProfile } from 'src/server/api/partner';
 import { updateSchoolUserProfile } from 'src/server/api/schoolUser';
-import { getAllbillingAddress, deleteBlillingAddress } from 'src/server/api/courses';
+import { getAllBillingAddress, deleteBillingAddress } from 'src/server/api/courses';
 
+import Iconify from 'src/components/iconify';
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
 import AddAddressModal from 'src/sections/lms/courses/CourseCheckout/AddAddressModal';
+
+import ChangePasswordModal from './change-password-modal';
 
 // ----------------------------------------------------------------------
 
@@ -54,13 +57,23 @@ export default function AccountGeneral() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addresses, setAddresses] = useState([]);
+  const [isPasswordModalOpen, setIsPAsswordModalOpen] = useState(false); // State to manage modal open/close
+
+  const handleOpenModal = () => {
+    setIsPAsswordModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsPAsswordModalOpen(false);
+  };
+
   useEffect(() => {
     if (billingAddresses?.billingAddresses) {
       setAddresses(billingAddresses?.billingAddresses);
     }
   }, [billingAddresses?.billingAddresses]);
   useEffect(() => {
-    dispatch(getAllbillingAddress({ dispatch }));
+    dispatch(getAllBillingAddress());
   }, [dispatch, isModalOpen]);
 
   const handleAddNewAddress = (newAddress) => {
@@ -77,7 +90,7 @@ export default function AccountGeneral() {
       addressId: Id,
       dispatch,
     };
-    dispatch(deleteBlillingAddress(credentials));
+    dispatch(deleteBillingAddress(credentials));
   };
 
   const handleEdit = (index) => {
@@ -254,120 +267,110 @@ export default function AccountGeneral() {
   ];
 
   return (
-    <FormProvider methods={methods} onSubmit={onSubmit}>
-      <Grid spacing={3} mb={5} alignItems="stretch">
-        {/* Left side - Form Section */}
-        <Grid xs={12} md={12}>
-          <Card sx={{ p: 3, width: 700, display: 'flex', flexDirection: 'column', height: '100%' }}>
-            <Box
-              rowGap={3}
-              columnGap={2}
-              display="grid"
-              gridTemplateColumns={{
-                xs: 'repeat(1, 1fr)',
-                sm: 'repeat(2, 1fr)',
-              }}
-            >
-              <RHFTextField name="name" label="Name" />
-              {/* <RHFTextField name="phone" label="Phone Number" /> */}
-              <RHFTextField disabled name="email" label="Email Address" />
+    <>
+      <AddAddressModal
+        open={isModalOpen}
+        isUpdate={isUpdate}
+        email={studentProfile?.email}
+        addressForEdit={addressForEdit}
+        handleClose={() => setIsModalOpen(false)}
+        handleAddNewAddress={handleAddNewAddress}
+      />
+      <ChangePasswordModal isOpen={isPasswordModalOpen} onClose={handleCloseModal} />
 
-              <RHFPhoneInput
-                name="phone"
-                label="Phone"
-                placeholder="Enter Phone"
-                setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
-              />
-              <Autocomplete
-                id="grade-select"
-                sx={{ width: '100%' }}
-                options={optionGrades}
-                autoHighlight
-                value={selectedGrade}
-                getOptionLabel={(option) => option.label}
-                onChange={(event, newValue) => handleAutocompleteChange(newValue)}
-                renderOption={(props, option) => (
-                  <Box component="li" {...props}>
-                    {option.label}
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    label="Grades"
-                    name="grade"
-                    value={selectedGrade}
-                    required
-                    onChange={handleTextFieldChange}
-                    error={!!errors.grade}
-                    helperText={errors.grade?.message}
-                    inputProps={{
-                      ...params.inputProps,
-                      autoComplete: 'new-password',
-                    }}
-                  />
-                )}
-              />
-            </Box>
-
-            <Stack spacing={3} alignItems="flex-end" sx={{ mt: 2 }}>
-              <LoadingButton
-                type="submit"
-                sx={{ backgroundColor: '#1A447B' }}
-                variant="contained"
-                loading={isSubmitting || loading}
+      <FormProvider methods={methods} onSubmit={onSubmit}>
+        <Grid spacing={3} mb={5} alignItems="stretch">
+          {/* Left side - Form Section */}
+          <Grid xs={12} md={12}>
+            <Card sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <Typography sx={{ fontSize: '14px', color: 'black', fontWeight: 500, mb: 3 }}>
+                Basic Details{' '}
+              </Typography>
+              <Box
+                rowGap={3}
+                columnGap={2}
+                display="grid"
+                gridTemplateColumns={{
+                  xs: 'repeat(1, 1fr)',
+                  sm: 'repeat(2, 1fr)',
+                }}
               >
-                Save
-              </LoadingButton>
-            </Stack>
-            <Grid container spacing={2} sx={{ mt: 2 }}>
-              {/* Map through the addresses */}
-              {addresses.map((address, index) => (
-                <Grid item xs={12} sm={6} md={6} key={index}>
-                  <Box
-                    sx={{
-                      position: 'relative',
-                      width: '100%',
-                      paddingTop: '90%',
-                    }}
-                  >
-                    <Paper
-                      elevation={3}
-                      // sx={{
-                      //   position: 'absolute',
-                      //   top: 0,
-                      //   left: 0,
-                      //   width: '100%',
-                      //   height: '80%',
-                      //   padding: '1.5rem',
-                      //   borderRadius: '10px',
-                      //   display: 'flex',
-                      //   flexDirection: 'column',
-                      //   justifyContent: 'space-between',
-                      //   alignItems: 'flex-start',
-                      // }}
+                <RHFTextField name="name" label="Name" />
+                {/* <RHFTextField name="phone" label="Phone Number" /> */}
+                <RHFTextField disabled name="email" label="Email Address" />
+
+                <RHFPhoneInput
+                  name="phone"
+                  label="Phone"
+                  placeholder="Enter Phone"
+                  setSelectedCode={(value) => handlePhoneInputChange(value, 'phone')}
+                />
+                <Autocomplete
+                  id="grade-select"
+                  sx={{ width: '100%' }}
+                  options={optionGrades}
+                  autoHighlight
+                  value={selectedGrade}
+                  getOptionLabel={(option) => option.label}
+                  onChange={(event, newValue) => handleAutocompleteChange(newValue)}
+                  renderOption={(props, option) => (
+                    <Box component="li" {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Grades"
+                      name="grade"
+                      value={selectedGrade}
+                      required
+                      onChange={handleTextFieldChange}
+                      error={!!errors.grade}
+                      helperText={errors.grade?.message}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
+                />
+              </Box>
+
+              <Stack spacing={3} alignItems="flex-end" sx={{ mt: 2 }}>
+                <LoadingButton
+                  type="submit"
+                  sx={{ backgroundColor: '#1A447B' }}
+                  variant="contained"
+                  loading={isSubmitting || loading}
+                >
+                  Save
+                </LoadingButton>
+              </Stack>
+              <Grid container spacing={2} sx={{ mt: 1.5 }}>
+                {/* Map through the addresses */}
+                {addresses.map((address, index) => (
+                  <Grid item xs={12} sm={6} md={6} key={index}>
+                    <Stack
+                      spacing={2}
                       sx={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
                         width: '100%',
-                        height: '80%',
                         padding: '1.5rem',
                         borderRadius: '10px',
-                        display: 'flex',
+                        boxShadow: 3,
+                        height: '95%',
                         flexDirection: 'column',
-                        alignItems: 'flex-start',
                         justifyContent: 'space-between', // Ensures buttons stick to the bottom
                       }}
                     >
-                      <Box>
-                        <Typography variant="subtitle1" sx={{ fontSize: '14px' }}>
+                      <Stack spacing={0.5}>
+                        <Typography variant="subtitle1" mb={1} sx={{ fontSize: '14px' }}>
                           {address?.full_name}
                         </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }} mt={2}>
+                        <Typography color="gray" sx={{ fontSize: '14px' }}>
                           +{address?.country_code} {address?.phone}
                         </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }} mt={1.5}>
+                        <Typography color="gray" sx={{ fontSize: '14px' }}>
                           {address?.address}
                         </Typography>
                         <Typography color="gray" sx={{ fontSize: '14px' }}>
@@ -376,8 +379,9 @@ export default function AccountGeneral() {
                         <Typography color="gray" sx={{ fontSize: '14px' }}>
                           {address?.email}
                         </Typography>
-                      </Box>
-                      <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+                      </Stack>
+
+                      <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
                         <Button
                           variant="text"
                           color="error"
@@ -393,31 +397,19 @@ export default function AccountGeneral() {
                         >
                           Edit
                         </Button>
-                      </Box>
-                    </Paper>
-                  </Box>
-                </Grid>
-              ))}
+                      </Stack>
+                    </Stack>
+                  </Grid>
+                ))}
 
-              {/* Add new address button */}
-              <Grid item xs={12} sm={6} md={6}>
-                <Box
-                  sx={{
-                    position: 'relative',
-                    width: '100%',
-                    paddingTop: '80%', // Matches the address card height
-                  }}
-                >
-                  <Paper
-                    elevation={3}
+                {/* Add new address button */}
+                <Grid item xs={12} sm={6} md={6}>
+                  <Stack
                     sx={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
                       width: '100%',
-                      height: '90%',
+                      height: '95%',
                       borderRadius: '10px',
-                      display: 'flex',
+                      boxShadow: 3,
                       justifyContent: 'center',
                       alignItems: 'center',
                     }}
@@ -439,83 +431,93 @@ export default function AccountGeneral() {
                         Add new address
                       </Typography>
                     </Button>
-                  </Paper>
-                </Box>
+                  </Stack>
+                </Grid>
               </Grid>
-
-              <AddAddressModal
-                open={isModalOpen}
-                isUpdate={isUpdate}
-                email={studentProfile?.email}
-                addressForEdit={addressForEdit}
-                handleClose={() => setIsModalOpen(false)}
-                handleAddNewAddress={handleAddNewAddress}
-              />
-            </Grid>
-          </Card>
-        </Grid>
-
-        {role === 'partner' && partnerProfile?.head_partner && (
-          <Grid xs={12} md={4}>
-            <Card
-              sx={{
-                p: 2,
-                borderRadius: 2,
-                boxShadow: 2,
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-              }}
-            >
-              <Typography variant="body2" fontWeight="bold" gutterBottom>
-                Head Partner Information
-              </Typography>
-
-              <Stack direction="row" alignItems="center" spacing={2} mb={1}>
-                <PersonIcon
-                  sx={{
-                    fontSize: 40,
-                    color: '#808080',
-                    background: '#A9A9A9',
-                    borderRadius: '50%',
-                    paddingTop: '10px',
-                  }}
-                />
-                <Box>
-                  <Typography variant="h6" fontWeight="bold">
-                    {partnerProfile?.head_partner?.name}
-                  </Typography>
-                  <Typography variant="body2" fontWeight="medium">
-                    {partnerProfile?.head_partner?.partner_type?.title || ''}
-                  </Typography>
-                </Box>
-              </Stack>
-
-              {headPartnerDetails.map(({ label, value, icon }) => (
-                <Stack key={label} direction="row" alignItems="center" spacing={2} mb={1}>
-                  <IconButton
+              <Box mt={7}>
+                <Typography variant="body1" sx={{ mb: 2, fontSize: '14px', fontWeight: 500 }}>
+                  Account Security
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 2 }}>
+                  <Iconify icon="ic:round-vpn-key" sx={{ color: '#1A447B' }} width={24} />
+                  <Typography
+                    onClick={handleOpenModal}
+                    variant="subtitle"
                     sx={{
-                      border: '1px solid #F1F1F1',
-                      borderRadius: '4px',
-                      padding: '4px',
+                      color: '#1A447B',
+                      fontWeight: 'bold',
+                      fontSize: '14px',
                     }}
                   >
-                    {icon}
-                  </IconButton>
+                    Change password
+                  </Typography>
+                </Box>
+              </Box>
+            </Card>
+          </Grid>
+
+          {role === 'partner' && partnerProfile?.head_partner && (
+            <Grid xs={12} md={4}>
+              <Card
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  boxShadow: 2,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%',
+                }}
+              >
+                <Typography variant="body2" fontWeight="bold" gutterBottom>
+                  Head Partner Information
+                </Typography>
+
+                <Stack direction="row" alignItems="center" spacing={2} mb={1}>
+                  <PersonIcon
+                    sx={{
+                      fontSize: 40,
+                      color: '#808080',
+                      background: '#A9A9A9',
+                      borderRadius: '50%',
+                      paddingTop: '10px',
+                    }}
+                  />
                   <Box>
-                    <Typography variant="caption" color="text.secondary">
-                      {label}
+                    <Typography variant="h6" fontWeight="bold">
+                      {partnerProfile?.head_partner?.name}
                     </Typography>
                     <Typography variant="body2" fontWeight="medium">
-                      {value || '---'}
+                      {partnerProfile?.head_partner?.partner_type?.title || ''}
                     </Typography>
                   </Box>
                 </Stack>
-              ))}
-            </Card>
-          </Grid>
-        )}
-      </Grid>
-    </FormProvider>
+
+                {headPartnerDetails.map(({ label, value, icon }) => (
+                  <Stack key={label} direction="row" alignItems="center" spacing={2} mb={1}>
+                    <IconButton
+                      sx={{
+                        border: '1px solid #F1F1F1',
+                        borderRadius: '4px',
+                        padding: '4px',
+                      }}
+                    >
+                      {icon}
+                    </IconButton>
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        {label}
+                      </Typography>
+                      <Typography variant="body2" fontWeight="medium">
+                        {value || '---'}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                ))}
+              </Card>
+            </Grid>
+          )}
+        </Grid>
+      </FormProvider>
+    </>
   );
 }

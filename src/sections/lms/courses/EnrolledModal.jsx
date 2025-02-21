@@ -47,7 +47,7 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
             alt="Course Icon"
             sx={{ width: 18, height: 18, mr: 1, mt: 0.5 }} // Adjust size and alignment
           />
-          <Typography variant="body1" color="textSecondary">
+          <Typography variant="body2" color="textSecondary">
             {title}
           </Typography>
         </Box>

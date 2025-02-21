@@ -3,30 +3,24 @@ import PropTypes from 'prop-types';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import { Tooltip } from '@mui/material';
 import Button from '@mui/material/Button';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
-// import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
 import LaunchIcon from '@mui/icons-material/Launch';
-// import ListItemText from '@mui/material/ListItemText';
 import DownloadIcon from '@mui/icons-material/Download';
+import { Link, Tooltip, Typography } from '@mui/material';
 import AttachmentIcon from '@mui/icons-material/Attachment';
 import AvatarGroup, { avatarGroupClasses } from '@mui/material/AvatarGroup';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
-// import { UseDownloadPdf } from 'src/hooks/use-download-pdf';
-// import { UseDownloadImage } from 'src/hooks/use-download-image';
 
-// import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-// ----------------------------------------------------------------------
 
 export default function ResourceItem({
   folder,
@@ -38,24 +32,9 @@ export default function ResourceItem({
   ...other
 }) {
   const checkbox = useBoolean();
-
   const popover = usePopover();
-
   const confirm = useBoolean();
-
-  // const details = useBoolean();
-
   const { role } = useGetRoles();
-
-  // const handleDownload = (fileUrl, fileType, fileName) => {
-  //   popover.onClose();
-  //   if (fileType === 'pdf') {
-  //     UseDownloadPdf(fileUrl, fileName);
-  //   }
-  //   if (fileType === 'image') {
-  //     UseDownloadImage(fileUrl, fileName);
-  //   }
-  // };
 
   const renderAction = (
     <Stack
@@ -67,18 +46,6 @@ export default function ResourceItem({
         position: 'absolute',
       }}
     >
-      {/* <Checkbox
-        color="warning"
-        icon={<Iconify icon="eva:star-outline" />}
-        checkedIcon={<Iconify icon="eva:star-fill" />}
-        checked={favorite.value}
-        onChange={favorite.onToggle}
-      /> */}
-      {/* {folder?.is_external_url && (
-          <a href={folder?.external_url} target="_blank" rel="noreferrer">
-            <LaunchIcon fontSize="small" sx={{color:'black'}} />{' '}
-          </a>
-      )} */}
       {role === 'super_admin' ? (
         <>
           {folder?.is_external_url && (
@@ -95,9 +62,28 @@ export default function ResourceItem({
       ) : (
         <Tooltip title={folder?.is_external_url ? 'View' : 'Download'}>
           {folder?.is_external_url ? (
-            <a href={folder?.external_url} target="_blank" rel="noreferrer">
-              <LaunchIcon fontSize="medium" sx={{ color: 'black', mr: 1, mt: 1 }} />{' '}
-            </a>
+            <Link
+              href={folder?.external_url}
+              target="_blank"
+              rel="noreferrer"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                textDecoration: 'underline',
+                color: '#1A447B',
+                fontSize: '12px',
+                fontWeight: 400,
+                '&:hover': { textDecoration: 'underline' },
+              }}
+            >
+              <Typography
+                component="span"
+                sx={{ marginRight: 1, mt: 1, textDecoration: 'inherit' }}
+              >
+                Open Link
+              </Typography>
+              <LaunchIcon fontSize="medium" sx={{ mt: 1, color: '#637381' }} />
+            </Link>
           ) : (
             <a
               href={folder?.file_url?.url}
@@ -107,9 +93,12 @@ export default function ResourceItem({
             >
               <IconButton
                 color="inherit"
-                // onClick={() =>
-                //   handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)
-                // }
+                sx={{
+                  backgroundColor: '#F0F6FF',
+                  '&:hover': {
+                    backgroundColor: 'rgba(0, 0, 0, 0.08)', // Slightly darker on hover
+                  },
+                }}
               >
                 <Iconify icon="material-symbols:download-sharp" sx={{ width: 30, height: 30 }} />
               </IconButton>
@@ -121,17 +110,6 @@ export default function ResourceItem({
   );
 
   const renderIcon = (
-    // (checkbox.value || selected) && onSelect ? (
-    //   <Checkbox
-    //     size="medium"
-    //     checked={selected}
-    //     onClick={onSelect}
-    //     icon={<Iconify icon="eva:radio-button-off-fill" />}
-    //     checkedIcon={<Iconify icon="eva:checkmark-circle-2-fill" />}
-    //     sx={{ p: 0.75 }}
-    //   />
-    // ) : (
-    // );
     <>
       {folder?.file_type === 'video' && (
         <a href={folder?.file_url?.url} target="_blank" rel="noreferrer">
@@ -183,19 +161,9 @@ export default function ResourceItem({
           {folder?.external_url ? (
             <a href={folder?.external_url} target="_blank" rel="noreferrer">
               <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
-              {/* <Box
-                component="img"
-                src="/assets/icons/files/ic_folder.svg"
-                sx={{ width: 36, height: 36 }}
-              /> */}
             </a>
           ) : (
             <AttachmentIcon sx={{ width: 36, height: 36, color: '#3F51B5' }} />
-            // <Box
-            //   component="img"
-            //   src="/assets/icons/files/ic_folder.svg"
-            //   sx={{ width: 36, height: 36 }}
-            // />
           )}
         </Tooltip>
       )}
@@ -203,53 +171,9 @@ export default function ResourceItem({
   );
 
   const renderText = (
-    <>
-      <TextMaxLine variant="subtitle1" line={2}>
-        {folder.title}
-      </TextMaxLine>
-      {/* <ListItemText
-        onClick={details.onTrue}
-        primary={folder.title}
-          secondary={
-            <>
-              <Box
-                component="span"
-                sx={{
-                  mx: 0.75,
-                  width: 2,
-                  height: 2,
-                  borderRadius: '50%',
-                  bgcolor: 'currentColor',
-                }}
-              />
-              {folder.description}
-            </>
-          }
-        primaryTypographyProps={{
-          noWrap: true,
-          typography: 'subtitle1',
-        }}
-        secondaryTypographyProps={{
-          mt: 0.5,
-          component: 'span',
-          alignItems: 'center',
-          typography: 'caption',
-          color: 'text.disabled',
-          display: 'inline-flex',
-        }}
-      /> */}
-      {/* {folder?.is_external_url && (
-        <Stack direction="row" justifyContent="end" width="100%">
-          <Label variant="filled" color="warning">
-            External
-          </Label>
-        </Stack>
-      )} */}
-    </>
-    // <>
-    // <Typography variant='subtitle1'>{folder.title}</Typography>
-    // <Typography variant='caption'>{folder.description}</Typography>
-    // </>
+    <TextMaxLine variant="subtitle1" line={2}>
+      {folder.title}
+    </TextMaxLine>
   );
 
   const renderAvatar = (
@@ -282,7 +206,7 @@ export default function ResourceItem({
           p: 2.5,
           maxWidth: 222,
           borderRadius: 2,
-          bgcolor: 'unset',
+          bgcolor: '#FFFFFF',
           cursor: 'pointer',
           position: 'relative',
           ...((checkbox.value || selected) && {
@@ -317,9 +241,7 @@ export default function ResourceItem({
             rel="noreferrer"
             style={{ textDecoration: 'none', color: 'black' }}
           >
-            <MenuItem
-            // onClick={() => handleDownload(folder?.file_url?.url, folder?.file_type, folder?.title)}
-            >
+            <MenuItem>
               <DownloadIcon />
               Download
             </MenuItem>
