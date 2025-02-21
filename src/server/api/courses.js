@@ -343,6 +343,26 @@ export const createBaseOrderPurchase = createAsyncThunk(
     }
   }
 );
+export const updateBaseOrderPurchase = createAsyncThunk(
+  'course-purchase/base-order/update',
+  async ({ state, dispatch }) => {
+    try {
+      const URL = `/course-order/student/base/update`;
+      const response = await post(URL, state);
+
+      if (response) {
+        console.log(response);
+        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
   async ({ dispatch }) => {

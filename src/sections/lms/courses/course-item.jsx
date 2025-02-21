@@ -20,7 +20,7 @@ export default function CourseItem({ course }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const discountPercentage =
-    price && offer_price ? Math.round(((price - offer_price) / price) * 100) : null;
+    price && offer_price !== 0 ? Math.round(((price - offer_price) / price) * 100) : null;
 
   return (
     <Card
@@ -167,21 +167,19 @@ export default function CourseItem({ course }) {
             )}
           </Stack>
 
-          {discountPercentage !== null ? (
-            offer_price ? (
-              <Label
-                variant="soft"
-                sx={{
-                  px: 1,
-                  borderRadius: 1,
-                  backgroundColor: '#D7FAF2',
-                  color: '#00895D',
-                }}
-              >
-                {discountPercentage}% off
-              </Label>
-            ) : null
-          ) : (
+          {discountPercentage !== null && offer_price ? (
+            <Label
+              variant="soft"
+              sx={{
+                px: 1,
+                borderRadius: 1,
+                backgroundColor: '#D7FAF2',
+                color: '#00895D',
+              }}
+            >
+              {discountPercentage}% off
+            </Label>
+          ) : course_type === 'FREE' ? (
             <Label
               variant="soft"
               sx={{
@@ -194,7 +192,7 @@ export default function CourseItem({ course }) {
             >
               FREE
             </Label>
-          )}
+          ) : null}
         </Stack>
       </Link>
     </Card>
