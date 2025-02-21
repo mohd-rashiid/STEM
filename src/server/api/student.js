@@ -224,7 +224,6 @@ export const getAllStudentResourses = createAsyncThunk(
   }
 );
 
-
 export const getAllStudentCertificate = createAsyncThunk(
   'get/certificate',
   async ({ page, search, limit, dispatch }) => {

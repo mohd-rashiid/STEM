@@ -97,7 +97,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
                 justifyContent: 'space-between',
                 boxShadow: 'none',
                 border: '1px solid #F0F0F0',
-                '&:hover': { boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }
+                '&:hover': { boxShadow: '0 4px 12px rgba(0,0,0,0.1)' },
               }}
             >
               <Stack direction="row" alignItems="flex-start" spacing={2}>
@@ -109,7 +109,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
                     transform: 'scale(1.6)',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center'
+                    justifyContent: 'center',
                   }}
                 >
                   <Image
@@ -118,7 +118,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
                     sx={{
                       width: '100%',
                       height: '100%',
-                      objectFit: 'contain'
+                      objectFit: 'contain',
                     }}
                   />
                 </Box>
@@ -142,7 +142,7 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
                     fontWeight: 400,
                     minWidth: 110,
                     px: 1,
-                    '&:hover': { backgroundColor: '#0056b3' }
+                    '&:hover': { backgroundColor: '#0056b3' },
                   }}
                   onClick={() => handleDownloadPDF(item)}
                   variant="contained"

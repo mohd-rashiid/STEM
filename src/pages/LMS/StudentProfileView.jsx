@@ -83,9 +83,8 @@ export default function StudentProfileView() {
                 {currentTab === 'profile' && <AccountGeneral />}
                 {currentTab === 'security' && <AccountChangePassword />}
                 {currentTab === 'resources' && <StudentResourses />}
-                
-                {currentTab === 'certificates' && <StudentCertificateList />}
 
+                {currentTab === 'certificates' && <StudentCertificateList />}
               </Box>
             </Box>
           </Box>

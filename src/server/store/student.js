@@ -23,7 +23,7 @@ export const studentSlice = createSlice({
     error: {},
     // students
     studentResources: {},
-    studentCertificates:{},
+    studentCertificates: {},
     students: {},
     grades: {},
     checkIscompleted: {},
