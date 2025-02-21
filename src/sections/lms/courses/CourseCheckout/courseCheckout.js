@@ -34,13 +34,14 @@ import CardVisaLogo from 'src/assets/other/CardVisa.svg';
 import { CheckPartnerCode } from 'src/server/api/school';
 import { getPublicSettingData } from 'src/server/api/settings';
 import {
-  updateOrderDetails,
+  // updateOrderDetails,
   createRazorpayOrder,
-  verifyRazorpayOrder,
+  // verifyRazorpayOrder,
   getAllBillingAddress,
   deleteBillingAddress,
   createBillingAddress,
   getPublicCourseDetails,
+  updateBaseOrderPurchase,
 } from 'src/server/api/courses';
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
@@ -102,7 +103,7 @@ const CheckoutPage = () => {
     addressLoading,
     publicSettingsDetails,
     razorpayInfo,
-    razorpayVerifyInfo,
+    // razorpayVerifyInfo,
     partnerCodesCheck,
   } = useSelector((state) => ({
     billingAddresses: state.Course.billingAddresses,
@@ -116,7 +117,7 @@ const CheckoutPage = () => {
   }));
 
   const { price, offer_price, title } = courseDetails;
-  const discountPrice = price - offer_price;
+  const discountPrice = offer_price ? price - offer_price : 0;
   const billingAddressesList = billingAddresses?.billingAddresses || [];
   const courseId = param?.id;
 
@@ -209,6 +210,19 @@ const CheckoutPage = () => {
   // watch form
   const referCode = watch('referral_code');
 
+  useEffect(() => {
+    const datas = {
+      course: courseDetails?._id,
+      billing_address_id: selectedAddress?._id || null,
+      partner_code: referCode,
+    };
+    const credentials = {
+      state: datas,
+      dispatch,
+    };
+    dispatch(updateBaseOrderPurchase(credentials));
+  }, [courseDetails?._id, dispatch, referCode, selectedAddress?._id]);
+
   console.log(referCode);
 
   useEffect(() => {
@@ -297,7 +311,7 @@ const CheckoutPage = () => {
       handler: async (res) => {
         try {
           console.log('payment response', res);
-          dispatch(verifyRazorpayOrder(res));
+          // dispatch(verifyRazorpayOrder(res));
         } catch (error) {
           console.log('error', error);
           enqueueSnackbar('payment verification failed, try again', { variant: 'error' });
@@ -318,27 +332,27 @@ const CheckoutPage = () => {
 
   // step 4 (update order data with payment info)
 
-  useEffect(() => {
-    if (razorpayVerifyInfo?.isVerified) {
-      const credentials = {
-        state: {
-          orderId: razorpayOrderInfo?._id,
-          onlinePayment: {
-            isVerified: razorpayVerifyInfo?.isVerified,
-            ...razorpayVerifyInfo?.razorpayRes,
-          },
-        },
-        dispatch,
-      };
+  // useEffect(() => {
+  //   if (razorpayVerifyInfo?.isVerified) {
+  //     const credentials = {
+  //       state: {
+  //         orderId: razorpayOrderInfo?._id,
+  //         onlinePayment: {
+  //           isVerified: razorpayVerifyInfo?.isVerified,
+  //           ...razorpayVerifyInfo?.razorpayRes,
+  //         },
+  //       },
+  //       dispatch,
+  //     };
 
-      dispatch(updateOrderDetails(credentials));
-    }
-  }, [
-    dispatch,
-    razorpayOrderInfo?._id,
-    razorpayVerifyInfo?.isVerified,
-    razorpayVerifyInfo?.razorpayRes,
-  ]);
+  //     dispatch(updateOrderDetails(credentials));
+  //   }
+  // }, [
+  //   dispatch,
+  //   razorpayOrderInfo?._id,
+  //   razorpayVerifyInfo?.isVerified,
+  //   razorpayVerifyInfo?.razorpayRes,
+  // ]);
 
   return (
     <>
@@ -528,7 +542,7 @@ const CheckoutPage = () => {
                     Total
                   </Typography>
                   <Typography variant="body2" fontWeight="bold">
-                    ₹ {offer_price}
+                    ₹{offer_price || price}
                   </Typography>
                 </Box>
               </Stack>
@@ -548,7 +562,7 @@ const CheckoutPage = () => {
                   }}
                   loading={isSubmitting || addressLoading}
                 >
-                  Pay (₹{offer_price})
+                  Pay (₹{offer_price || price})
                 </LoadingButton>
               </Stack>
               <Stack direction="row" spacing={3} mt={2} mb={1} justifyContent="center">

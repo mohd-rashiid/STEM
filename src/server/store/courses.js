@@ -21,6 +21,7 @@ import {
   getPublicCourseDetails,
   getAllCoursesCategories,
   createBaseOrderPurchase,
+  updateBaseOrderPurchase,
   getPublicCourseDetailsbyTitle,
 } from '../api/courses';
 
@@ -333,6 +334,21 @@ export const coursesSlice = createSlice({
       state.error = {};
     },
     [createBaseOrderPurchase.rejected]: (state, action) => {
+      state.purchaseLoading = false;
+      state.error = action.error;
+    },
+
+    // purchase course update
+    [updateBaseOrderPurchase.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [updateBaseOrderPurchase.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.purchase = action.payload;
+      state.error = {};
+    },
+    [updateBaseOrderPurchase.rejected]: (state, action) => {
       state.purchaseLoading = false;
       state.error = action.error;
     },
