@@ -11,13 +11,14 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
+import PercentIcon from '@mui/icons-material/Percent';
 
 import { useKeyPress } from 'src/hooks/useKeyPress';
 import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getSettingsDetails, updateSettingsDetails } from 'src/server/api/settings';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSwitch, RHFTextField, RHFRadioGroup } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -53,6 +54,10 @@ export default function SettingsForm() {
     exam_introduction: Yup.string(),
     question_limit: Yup.number(),
     instagram_token: Yup.string(),
+    banner: Yup.object().shape({
+      show_banner: Yup.bool(),
+      text: Yup.string(),
+    }),
   });
 
   const defaultValues = useMemo(
@@ -77,6 +82,10 @@ export default function SettingsForm() {
       exam_introduction: settingsDetails?.exam_introduction,
       question_limit: settingsDetails?.question_limit,
       instagram_token: settingsDetails?.instagram_token,
+      banner: {
+        show_banner: settingsDetails?.banner?.show_banner,
+        text: settingsDetails?.banner?.text,
+      },
     }),
     [settingsDetails]
   );
@@ -313,6 +322,106 @@ export default function SettingsForm() {
     </>
   );
 
+  const eventBannerDetails = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" sx={{ mb: 0.5 }}>
+            Event Banner
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Event Banner
+          </Typography>
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Details" />}
+
+          <Stack spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={1} flexDirection="row" alignItems="center">
+              <Typography variant="caption" color="black">
+                Show Banner
+              </Typography>
+              <RHFSwitch name="banner.show_banner" />
+            </Stack>
+            <Stack spacing={1.5}>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="banner.text"
+                label="Banner Text"
+              />
+            </Stack>
+            <Stack spacing={1.5} width="50%">
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="date"
+                label="Date"
+                type="date"
+              />
+            </Stack>
+          </Stack>
+        </Card>
+      </Grid>
+    </>
+  );
+  const OPTIONS = [
+    { label: 'Yes', value: true },
+    { label: 'No', value: false },
+  ];
+
+  const academyDetails = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" sx={{ mb: 0.5 }}>
+            Academy Course Discount
+          </Typography>
+          {/* <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Event Banner
+          </Typography> */}
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Details" />}
+
+          <Stack direction="row" spacing={5} justifyContent="start" sx={{ p: 3 }}>
+            <Stack spacing={1} flexDirection="row" alignItems="center">
+              <Typography fontSize={12} fontWeight={600} color="text.primary">
+                Is site wide discount available?
+              </Typography>
+              <RHFSwitch name="is_site_wide_discount_available" />
+            </Stack>
+            <Stack pl={10}>
+              <Typography fontSize={12} fontWeight={600} color="text.primary">
+                Is site wide discount available?
+              </Typography>
+
+              <RHFRadioGroup
+                row
+                spacing={4}
+                id="partner-type-id"
+                name="is_academy_course"
+                options={OPTIONS}
+              />
+            </Stack>
+          </Stack>
+          <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
+            <RHFTextField
+              InputLabelProps={{ shrink: true }}
+              name="site_wide_discount_percentage"
+              label="Site Wide Discount Percentage"
+              statIcon={<PercentIcon />}
+            />
+          </Stack>
+        </Card>
+      </Grid>
+    </>
+  );
+
   // const examDetails = (
   //   <>
   //     {mdUp && (
@@ -380,7 +489,8 @@ export default function SettingsForm() {
         {currencyDetails}
 
         {/* {examDetails} */}
-
+        {eventBannerDetails}
+        {academyDetails}
         {renderActions}
       </Grid>
     </FormProvider>
