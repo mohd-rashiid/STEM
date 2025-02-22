@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import parse from 'html-react-parser';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -18,6 +19,7 @@ import { Link } from 'react-router-dom';
 import { deleteCourseCategory, updateCourseCategoryStatus } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
+import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -33,7 +35,7 @@ export default function CourseCategoryTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, _id, is_active } = row;
+  const { title, _id, priority, description, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -79,6 +81,27 @@ export default function CourseCategoryTableRow({
           }}
         >
           {title}
+        </TableCell>
+
+        <TableCell
+          // component={Link}
+          // to={paths.dashboard.course_view(_id)}
+          sx={{
+            textDecoration: 'none',
+          }}
+        >
+          <TextMaxLine line="2" sx={{ width: 350 }}>
+            {parse(description)}
+          </TextMaxLine>
+        </TableCell>
+        <TableCell
+          // component={Link}
+          // to={paths.dashboard.course_view(_id)}
+          sx={{
+            textDecoration: 'none',
+          }}
+        >
+          {priority}
         </TableCell>
 
         <TableCell>

@@ -92,6 +92,8 @@ export default function CourseCategoryList() {
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
+    { id: 'description', label: 'Description' },
+    { id: 'priority', label: 'Priority' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];

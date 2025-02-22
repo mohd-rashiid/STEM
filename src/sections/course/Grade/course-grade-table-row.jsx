@@ -39,7 +39,7 @@ export default function CourseGradeTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, _id, is_active } = row;
+  const { title, _id, priority, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -92,6 +92,15 @@ export default function CourseGradeTableRow({
           }}
         >
           {title}
+        </TableCell>
+        <TableCell
+          // component={Link}
+          // to={paths.dashboard.course_view(_id)}
+          sx={{
+            textDecoration: 'none',
+          }}
+        >
+          {priority}
         </TableCell>
 
         <TableCell>

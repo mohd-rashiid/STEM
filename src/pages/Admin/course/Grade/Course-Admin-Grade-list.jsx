@@ -92,6 +92,7 @@ export default function CourseGradeList() {
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
+    { id: 'priority', label: 'Priority' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
