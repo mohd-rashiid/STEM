@@ -25,6 +25,7 @@ import Label from 'src/components/label';
 
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+import { useNavigate } from 'react-router';
 
 import { Tab, Tabs, Link, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
@@ -52,7 +53,6 @@ import CourseTableRow from 'src/sections/course/course-table-row';
 import CreateCourseDialog from 'src/sections/course/courseCreate';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
 import CourseFiltersResult from 'src/sections/course/course-filters-result';
-import { useNavigate } from 'react-router';
 
 // ----------------------------------------------------------------------
 

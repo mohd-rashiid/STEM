@@ -43,12 +43,14 @@ import CourseGrade from 'src/pages/Admin/course/Grade';
 import CollagePage from 'src/pages/LandingPage/Collage';
 import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import CourseOrders from 'src/pages/Admin/orders/Orders';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import CourseCategory from 'src/pages/Admin/course/Category';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
@@ -717,6 +719,15 @@ const adminRoutes = [
     element: <CourseGrade />,
   },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
+
+  {
+    path: 'course-orders',
+    element: <CourseOrders />,
+  },
+  {
+    path: 'course-order/:id',
+    element: <OrderSingleView />,
+  },
   {
     path: 'exam',
     element: <ExamPage />,

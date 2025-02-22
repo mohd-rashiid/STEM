@@ -829,23 +829,18 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         </Stack> */}
         {/* <Stack direction={{ xs: 'row' }} spacing={2} sx={{ width: 1, mt: 2, mb: 2 }}></Stack> */}
 
-        <Stack
-          sx={{
-            marginBottom: '1rem',
-            alignItems: 'center',
-          }}
-        >
+        <Grid display="flex" alignItems="center" justifyContent="center">
           <LoadingButton
             type="submit"
             variant="contained"
             size="medium"
             loading={isSubmitting || loading}
-            sx={{ color: 'white', marginLeft: 'auto' }}
+            sx={{ color: 'white' }}
             color="warning"
           >
             Submit Form
           </LoadingButton>
-        </Stack>
+        </Grid>
       </Stack>
     </Card>
   );

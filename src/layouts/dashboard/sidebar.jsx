@@ -13,6 +13,7 @@ import Person3Icon from '@mui/icons-material/Person3';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import LocalMallIcon from '@mui/icons-material/LocalMall';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 
@@ -179,6 +180,12 @@ export function useNavData() {
                 path: paths.dashboard.course_category,
               },
             ],
+          },
+          {
+            title: 'Orders',
+            path: paths.dashboard.course_orders,
+            icon: <LocalMallIcon />,
+            info: <Label color="warning">{counts?.totalOrdersCount || 0}</Label>,
           },
           {
             title: 'Exams',
