@@ -223,3 +223,21 @@ export const getAllStudentResourses = createAsyncThunk(
     }
   }
 );
+
+export const getAllStudentCertificate = createAsyncThunk(
+  'get/certificate',
+  async ({ page, search, limit, dispatch }) => {
+    try {
+      const response = await get(
+        `/student-certificate/student/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
