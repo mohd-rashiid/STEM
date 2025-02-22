@@ -9,6 +9,7 @@ import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 
 import StudentResourses from './StudentResourses';
+import StudentCertificateList from './StudentCertificate';
 import AccountGeneral from '../Common/Auth/profile/account-general';
 import AccountChangePassword from '../Common/Auth/profile/account-change-password';
 
@@ -82,6 +83,8 @@ export default function StudentProfileView() {
                 {currentTab === 'profile' && <AccountGeneral />}
                 {currentTab === 'security' && <AccountChangePassword />}
                 {currentTab === 'resources' && <StudentResourses />}
+
+                {currentTab === 'certificates' && <StudentCertificateList />}
               </Box>
             </Box>
           </Box>
