@@ -13,11 +13,14 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
 
+import { useParams, useNavigate } from 'react-router';
+
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import {
   createCourse,
+  getCourseDetails,
   updateCourseDetails,
   getAllCourseGradeList,
   getAllCourseCategoryList,
@@ -38,26 +41,30 @@ NewCourseCRUDPage.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   setOpenSchoolId: PropTypes.func,
-  isUpdate: PropTypes.object,
 };
 
-export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenSchoolId }) {
+export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  const { categoryList, gradeList } = useSelector((state) => ({
+  const { categoryList, gradeList, courseDetails } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     categoryList: state.Course.courseCategory,
     gradeList: state.Course.courseGrade,
+    courseDetails: state?.Course?.courseDetails,
   }));
+  const params = useParams();
+  const navigate = useNavigate();
 
-  const isUpdateData = !!isUpdate?._id;
+  console.log(courseDetails);
+
+  const isUpdateData = !!courseDetails?._id;
 
   console.log(role);
-  const handleClose = () => {
-    setOpen(false);
-    setOpenSchoolId({});
-  };
+  // const handleClose = () => {
+  //   setOpen(false);
+  //   setOpenSchoolId({});
+  // };
   const dispatch = useDispatch();
 
   // const defaultClass = useMemo(
@@ -67,19 +74,19 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   //   }),
   //   [isUpdate]
   // );
-  const defaultLabModel = useMemo(
-    () => ({
-      label: isUpdate?.lab_model?.title,
-      value: isUpdate?.lab_model?._id,
-    }),
-    [isUpdate]
-  );
+  // const defaultLabModel = useMemo(
+  //   () => ({
+  //     label: courseDetails?.lab_model?.title,
+  //     value: courseDetails?.lab_model?._id,
+  //   }),
+  //   [courseDetails]
+  // );
 
   const [courseImagePreview, setCourseImagePreview] = useState([]);
   // const [schoolSearchText, setSchoolSearchText] = useState('');
   // const [searchValueLabModel, setSearchValueLabModel] = useState('');
   // const [selectedClass, setSelectedClass] = useState(defaultClass || {});
-  const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
+  // const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
 
   const [searchCategory, setSearchCategory] = useState('');
 
@@ -91,53 +98,120 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
     stateList: state.address.state,
   }));
 
+  useEffect(() => {
+    if (params?.id) {
+      const credentials = {
+        CourseId: params?.id,
+      };
+      dispatch(getCourseDetails(credentials));
+    }
+  }, [dispatch, params?.id]);
+
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string(),
     description: Yup.string(),
-    base_price: Yup.number(),
-    price: Yup.number(),
-    offer_price: Yup.number(),
+    base_price: Yup.number().nullable(),
+    price: Yup.number().nullable(),
+    offer_price: Yup.number().nullable(),
     is_academy_course: Yup.bool(),
     is_exclusive: Yup.bool(),
-    kit_requirement: Yup.string(),
+    is_kit_required: Yup.bool(),
     duration: Yup.string(),
     course_type: Yup.string(),
-    highlights: Yup.string(),
+    highlights: Yup.string(), // Fixed to match defaultValues
     learning_outcomes: Yup.string(),
     video_language: Yup.string(),
+    class: Yup.string(), // Added to match defaultValues
+    categories: Yup.array().of(
+      Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+    ),
+    grades: Yup.array().of(
+      Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+    ),
+    keywords: Yup.array().of(Yup.string()),
+    topic_covered: Yup.array().of(Yup.string()),
+    projects: Yup.array().of(Yup.string()),
   });
 
+  const defaultCategory = useMemo(
+    () =>
+      courseDetails?.categories?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
+    [courseDetails]
+  );
+
+  const defaultGrade = useMemo(
+    () =>
+      courseDetails?.grades?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
+    [courseDetails]
+  );
+
   const defaultValues = useMemo(() => {
-    if (isUpdate?._id) {
+    if (courseDetails?._id) {
       return {
-        title: isUpdate?.title || '',
-        description: isUpdate?.description || '',
-        class: isUpdate?.class?._id,
-        base_price: isUpdate?.base_price,
-        price: isUpdate?.price,
-        offer_price: isUpdate?.offer_price,
-        //  {
-        //   value: isUpdate?.class?._id,
-        //   title: isUpdate?.class?.title,
-        // },
-        // lab_model: '',
+        title: courseDetails?.title || '',
+        description: courseDetails?.description || '',
+        class: courseDetails?.class?._id || '',
+        base_price: courseDetails?.base_price ?? null,
+        price: courseDetails?.price ?? null,
+        offer_price: courseDetails?.offer_price ?? null,
+        highlights: courseDetails?.highlights || '',
+        video_language: courseDetails?.video_language || '',
+        learning_outcomes: courseDetails?.learning_outcomes || '',
+        course_type: courseDetails?.course_type || '',
+        duration: courseDetails?.duration || '',
+        is_kit_required: courseDetails?.is_kit_required ?? false,
+        is_exclusive: courseDetails?.is_exclusive ?? false,
+        is_academy_course: courseDetails?.is_academy_course ?? false,
+        categories: defaultCategory || [],
+        grades: defaultGrade || [],
+        keywords: courseDetails?.keywords,
+        topics_covered: courseDetails?.topics_covered || [],
+        projects: courseDetails?.projects,
       };
     }
+
+    // Ensure an object is always returned
     return {
       title: '',
       description: '',
       class: '',
-      // lab_model: '',
+      base_price: null,
+      price: null,
+      offer_price: null,
+      highlights: '',
+      video_language: '',
+      learning_outcomes: '',
+      course_type: '',
+      duration: '',
+      is_kit_required: false,
+      is_exclusive: false,
+      is_academy_course: false,
+      categories: [],
+      keywords: [],
+      topics_covered: [],
+      projects: [],
     };
-  }, [isUpdate]);
+  }, [courseDetails, defaultCategory, defaultGrade]);
 
   useEffect(() => {
-    if (isUpdate?._id) {
-      setCourseImagePreview(isUpdate?.images);
+    if (courseDetails?._id) {
+      setCourseImagePreview(courseDetails?.images);
     } else {
       /* empty */
     }
-  }, [dispatch, isUpdate]);
+  }, [dispatch, courseDetails]);
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchoolSchema),
@@ -150,22 +224,26 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
     formState: { isSubmitting, errors },
   } = methods;
 
-  console.log(errors);
+  console.log('errors =>', errors);
 
-  const handleClear = () => {
-    reset(defaultValues);
-  };
+  // const handleClear = () => {
+  //   reset(defaultValues);
+  // };
 
   useEffect(() => {
-    // setSelectedClass({
-    //   label: isUpdate?.class?.title,
-    //   value: isUpdate?.class?._id,
-    // });
-    setSelectedLabModel({
-      label: isUpdate?.lab_model?.title,
-      value: isUpdate?.lab_model?._id,
-    });
-  }, [isUpdate]);
+    reset(defaultValues);
+  }, [defaultValues, reset]);
+
+  // useEffect(() => {
+  //   // setSelectedClass({
+  //   //   label: isUpdate?.class?.title,
+  //   //   value: isUpdate?.class?._id,
+  //   // });
+  //   setSelectedLabModel({
+  //     label: courseDetails?.lab_model?.title,
+  //     value: courseDetails?.lab_model?._id,
+  //   });
+  // }, [courseDetails]);
 
   const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
     if (type === 'remove') {
@@ -173,10 +251,10 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
       if (newImageId) {
         const credential = {
           state: {
-            ...isUpdate,
+            ...courseDetails,
             images: newImage,
           },
-          CourseId: isUpdate?._id,
+          CourseId: courseDetails?._id,
           dispatch,
         };
         dispatch(updateCourseDetails(credential));
@@ -193,30 +271,32 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   };
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log(data);
+
     const createCredentials = {
       state: {
         ...data,
         images: courseImagePreview,
-        lab_model: selectedLabModel?.value,
+        categories: data?.categories?.map((i) => i?.value),
+        grades: data?.grades?.map((i) => i?.value),
       },
       dispatch,
-      handleClose,
-      handleClear,
+      navigate,
     };
 
     const updateCredentials = {
       state: {
         ...data,
         images: courseImagePreview,
-        lab_model: selectedLabModel?.value,
+        categories: data?.categories?.map((i) => i?.value),
+        grades: data?.grades?.map((i) => i?.value),
       },
-      CourseId: isUpdate?._id,
+      CourseId: courseDetails?._id,
       dispatch,
-      handleClose,
-      handleClear,
+      navigate,
     };
 
-    if (isUpdate?._id) {
+    if (courseDetails?._id) {
       dispatch(updateCourseDetails(updateCredentials));
     } else {
       dispatch(createCourse(createCredentials));
@@ -285,8 +365,8 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
   ];
 
   const KIT_OPTIONS = [
-    { label: 'Required', value: 'REQUIRED' },
-    { label: 'Not Required', value: 'NOT_REQUIRED' },
+    { label: 'Required', value: true },
+    { label: 'Not Required', value: false },
   ];
 
   useEffect(() => {
@@ -387,6 +467,8 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
               imagesPreview={courseImagePreview}
               title="Upload Image"
               isMultiple
+              // type="course"
+              // theme="course"
               // isLogo={true}
               imageSize={4}
               onChangeUpdate={updateProductWhenImageChange}
@@ -428,7 +510,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
           </Grid>
           <Grid item md={6} lg={6} className="multiple-select-chip">
             <OspSelectAutocomplete
-              name="category"
+              name="categories"
               label="Category"
               options={optionCategory}
               handleTextFieldChange={handleTextFieldChangeCategory}
@@ -467,7 +549,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
               Topic Covered
             </Typography>
             <RHFAutocompleteNew
-              name="topic_covered"
+              name="topics_covered"
               // label="Search Keywords"
               placeholder="+ Type and enter"
               multiple
@@ -489,7 +571,11 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
                     key={option}
                     label={option}
                     size="small"
-                    color="info"
+                    // color="info"
+                    sx={{
+                      backgroundColor: 'rgba(145, 158, 171, 0.1215686275)',
+                      color: 'black',
+                    }}
                     variant="soft"
                   />
                 ))
@@ -525,7 +611,11 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
                     key={option}
                     label={option}
                     size="small"
-                    color="info"
+                    // color="info"
+                    sx={{
+                      backgroundColor: 'rgba(145, 158, 171, 0.1215686275)',
+                      color: 'black',
+                    }}
                     variant="soft"
                   />
                 ))
@@ -534,8 +624,8 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
           </Grid>
           <Grid item md={6} lg={6} className="multiple-select-chip" mt={3}>
             <OspSelectAutocomplete
-              name="grade"
-              label="Grade"
+              name="grades"
+              label="Grades"
               options={optionGrade}
               handleTextFieldChange={handleTextFieldChangeGrade}
               size="medium"
@@ -546,7 +636,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
 
         <Grid container spacing={6} py={1}>
           <Grid item md={6} lg={6}>
-            <RHFSelect name="type" label="Type">
+            <RHFSelect name="video_language" label="Video Language">
               {languageOptions?.map((type) => (
                 <MenuItem key={type?.value} value={type?.value}>
                   {type?.label}
@@ -564,7 +654,7 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
                 row
                 spacing={4}
                 id="partner-type-id"
-                name="kit_requirement"
+                name="is_kit_required"
                 options={KIT_OPTIONS}
               />
             </Stack>
@@ -648,7 +738,11 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
                     key={option}
                     label={option}
                     size="medium"
-                    color="info"
+                    sx={{
+                      backgroundColor: 'rgba(145, 158, 171, 0.1215686275)',
+                      color: 'black',
+                    }}
+                    // color="info"
                     variant="soft"
                   />
                 ))
@@ -766,11 +860,11 @@ export default function NewCourseCRUDPage({ open, setOpen, isUpdate, setOpenScho
       <MetaHelmet title="Course CRUD" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading={isUpdate?._id ? 'Course Update' : 'Course Create'}
+          heading={courseDetails?._id ? 'Course Update' : 'Course Create'}
           links={[
             { name: 'Dashboard', href: paths.dashboard.root },
             { name: 'Course', href: paths?.dashboard?.course },
-            { name: isUpdate?._id ? 'Update Course' : 'Create Course' },
+            { name: courseDetails?._id ? 'Update Course' : 'Create Course' },
           ]}
           sx={{ mb: { xs: 3, md: 5 } }}
         />

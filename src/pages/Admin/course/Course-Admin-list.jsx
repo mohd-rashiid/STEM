@@ -52,6 +52,7 @@ import CourseTableRow from 'src/sections/course/course-table-row';
 import CreateCourseDialog from 'src/sections/course/courseCreate';
 import CourseTableToolbar from 'src/sections/course/course-table-toolbar';
 import CourseFiltersResult from 'src/sections/course/course-filters-result';
+import { useNavigate } from 'react-router';
 
 // ----------------------------------------------------------------------
 
@@ -65,6 +66,7 @@ export default function Course() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const navigate = useNavigate();
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -212,7 +214,8 @@ export default function Course() {
     if (row) {
       setOpenSchoolId(row);
     }
-    setOpenCreateSchoolDialog(true);
+    // setOpenCreateSchoolDialog(true);
+    navigate(paths?.dashboard?.course_update(row?._id));
   };
   const handleFilters = (Type) => {
     switch (Type) {

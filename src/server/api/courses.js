@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -40,19 +42,18 @@ export const getAllCoursesList = createAsyncThunk(
 );
 export const createCourse = createAsyncThunk(
   'course/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, navigate }) => {
     try {
       const URL = `/course/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        handleClose();
-        handleClear();
-        const credentials = {
-          page: 1,
-          limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
-          search: '',
-        };
-        dispatch(getAllCoursesList(credentials));
+        // const credentials = {
+        //   page: 1,
+        //   limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
+        //   search: '',
+        // };
+        // dispatch(getAllCoursesList(credentials));
+        navigate(paths?.dashboard?.course);
         dispatch(activeSnack({ type: 'success', message: 'Course created successfully' }));
 
         return response;
@@ -83,29 +84,16 @@ export const getCourseDetails = createAsyncThunk(
 
 export const updateCourseDetails = createAsyncThunk(
   'course/update',
-  async ({ state, CourseId, dispatch, handleClose, handleClear }) => {
+  async ({ state, CourseId, dispatch, navigate }) => {
     try {
       const URL = `/course/admin/${CourseId}`;
 
       const response = await put(URL, state);
       if (response) {
-        if (handleClose) {
-          handleClose();
+        if (navigate) {
+          navigate(paths?.dashboard?.course);
         }
 
-        if (handleClear) {
-          handleClear();
-        }
-        dispatch(
-          getAllCoursesList({
-            page: 1,
-            limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
-            search: '',
-            school: '',
-            sort: '',
-            dispatch,
-          })
-        );
         dispatch(activeSnack({ type: 'success', message: 'Course updated Successfully' }));
         return response;
       }
