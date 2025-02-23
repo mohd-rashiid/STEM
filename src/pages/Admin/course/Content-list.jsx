@@ -20,6 +20,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { useParams } from 'react-router';
 
+import { Typography } from '@mui/material';
+
 import { getAllContents } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
@@ -99,8 +101,8 @@ export default function Content() {
 
     { id: 'description', label: 'Description' },
     { id: 'is_free', label: 'Status' },
-    // { id: 'is_locked', label: 'Locked' },
-    { id: 'material', label: 'Material' },
+    { id: 'subcontent', label: 'Sub-Content' },
+    // { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];
   // if (role === 'super_admin') {
@@ -250,7 +252,15 @@ export default function Content() {
               />
             ))}
           </Tabs> */}
-          <Stack sx={{ alignItems: 'flex-end', margin: '1rem' }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            sx={{ margin: '1rem' }}
+          >
+            <Typography fontSize="20px" fontWeight={500} color="#212B36">
+              Contents ({tableData?.length})
+            </Typography>
             <Button
               sx={{ width: '200px' }}
               onClick={() => setOpenCreateContentDialog(true)}

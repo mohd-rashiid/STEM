@@ -24,6 +24,7 @@ export const PdfUploadCustom = ({
   theme,
   onChangeUpdate,
   isUpdate,
+  width,
 }) => {
   const dispatch = useDispatch();
   const uploadBaseUrl = `/file/admin/upload`;
@@ -175,7 +176,11 @@ export const PdfUploadCustom = ({
             <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Stack flexDirection="row" alignItems="center">
-                <Button variant="outlined" color="inherit" sx={{ color: 'gray', width: '200px' }}>
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  sx={{ color: 'gray', width: width || '200px' }}
+                >
                   {title || 'Select File'}{' '}
                   {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
                 </Button>
@@ -264,6 +269,7 @@ PdfUploadCustom.propTypes = {
   isMultiple: PropTypes.bool,
   onChangeUpdate: PropTypes.any,
   isUpdate: PropTypes.any,
+  width: PropTypes.any,
 };
 
 PdfUploadCustom.defaultProps = {

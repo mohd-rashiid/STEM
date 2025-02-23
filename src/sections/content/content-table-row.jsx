@@ -9,10 +9,19 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import PlayCircleRoundedIcon from '@mui/icons-material/PlayCircleRounded';
-import TextSnippetRoundedIcon from '@mui/icons-material/TextSnippetRounded';
-import { Box, Stack, Tooltip, Typography, CircularProgress } from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import {
+  Card,
+  Stack,
+  Table,
+  Switch,
+  Container,
+  TableBody,
+  Typography,
+  TableContainer,
+  CircularProgress,
+} from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -24,13 +33,20 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
-import { deleteContent } from 'src/server/api/content';
+import { useState } from 'react';
+
+import { deleteContent, updateContentDetails } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Label from 'src/components/label/label';
+import Scrollbar from 'src/components/scrollbar';
 import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
+import { useSettingsContext } from 'src/components/settings';
+import { useTable, TableHeadCustom } from 'src/components/table';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import CreateSubContentDialog from './sub-contentCreate';
 
 // ----------------------------------------------------------------------
 
@@ -48,13 +64,35 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, pdf_url, video_url, training_pdf_url, _id, is_free } = row;
+  const { title, description, is_free, subcontent, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
   const { role } = useGetRoles();
+  const [isShowSub, setIsShowSub] = useState(false);
   // const navigate = useNavigate();
+  const settings = useSettingsContext();
+  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const [openCreateContentDialog, setOpenCreateContentDialog] = useState(false);
+  const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_sub-content`);
+  const [openContentId, setOpenContentId] = useState({});
+
+  const handleShow = () => {
+    setIsShowSub(!isShowSub);
+  };
+
+  const TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    // { id: 'createDate', label: 'Created at' },
+    { id: 'title', label: 'Title' },
+
+    { id: 'description', label: 'Description' },
+    { id: 'is_free', label: 'Status' },
+    // { id: 'material', label: 'Material' },
+    { id: '', label: '' },
+  ];
+
   console.log(role);
 
   const handleDeleteConfirmClick = (id) => {
@@ -74,21 +112,35 @@ export default function ContentTableRow({
   //   // handleCloseMenu();
   // };
 
-  // const handleToggle = (e, value) => {
-  //   const UpdateCredentials = {
-  //     state: {
-  //       ...row,
-  //       course: row?.course?._id || row?.course,
-  //       is_locked: value,
-  //     },
-  //     ContentId: row?._id,
-  //     dispatch,
-  //   };
-  //   dispatch(updateContentDetails(UpdateCredentials));
-  // };
+  const handleToggle = (e, value) => {
+    const UpdateCredentials = {
+      state: {
+        ...row,
+        course: row?.course?._id || row?.course,
+        is_free: value,
+      },
+      ContentId: row?._id,
+      dispatch,
+    };
+    dispatch(updateContentDetails(UpdateCredentials));
+  };
+
+  const handleEditClickSubContent = (item) => {
+    setOpenCreateContentDialog(true);
+    setOpenContentId(item);
+  };
 
   return (
     <>
+      {openCreateContentDialog && (
+        <CreateSubContentDialog
+          isUpdate={openContentId}
+          setOpenContentId={setOpenContentId}
+          setOpen={setOpenCreateContentDialog}
+          open={openCreateContentDialog}
+          contentId={_id}
+        />
+      )}
       {loading ? (
         <TableRow>
           <TableCell colSpan={colSpan + 1} align="center">
@@ -96,17 +148,18 @@ export default function ContentTableRow({
           </TableCell>
         </TableRow>
       ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+        <>
+          <TableRow hover selected={selected}>
+            {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
-          {/* <TableCell>
+            <TableCell>
+              <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+                {/* {index + 1}    */}
+                {(page - 1) * rowsPerPage + index + 1}
+              </Typography>
+            </TableCell>
+            {/* <TableCell>
             <ListItemText
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
@@ -119,24 +172,39 @@ export default function ContentTableRow({
             />
           </TableCell> */}
 
-          <TableCell>{title}</TableCell>
+            <TableCell>{title}</TableCell>
 
-          <TableCell width="50%">
-            <TextMaxLine variant="caption" line={3}>
-              {/* {description} */}
-              {parse(description)}
-            </TextMaxLine>
-          </TableCell>
+            <TableCell width="50%">
+              <TextMaxLine variant="caption" line={3}>
+                {/* {description} */}
+                {parse(description)}
+              </TextMaxLine>
+            </TableCell>
 
-          <TableCell>
+            {/* <TableCell>
             <Label color={is_free ? 'success' : 'error'}>{is_free ? 'Free' : 'Paid'}</Label>
-          </TableCell>
-
-          {/* <TableCell>
-            <Switch checked={is_locked} onChange={handleToggle} />
           </TableCell> */}
 
-          <TableCell>
+            <TableCell>
+              <Stack direction="row" alignItems="center">
+                <Switch checked={is_free} onChange={handleToggle} />
+                <Typography>{is_free === true ? 'Free' : 'Paid'}</Typography>
+              </Stack>
+            </TableCell>
+            <TableCell>
+              <Stack direction="row" alignItems="center" onClick={handleShow}>
+                <Label sx={{ backgroundColor: '#FFF8EE', px: 2, color: '#212B36' }}>
+                  Sub-Content ({subcontent?.length || 0}){' '}
+                  {isShowSub ? (
+                    <ExpandLessIcon fontSize="small" />
+                  ) : (
+                    <ExpandMoreIcon fontSize="small" />
+                  )}
+                </Label>
+              </Stack>
+            </TableCell>
+
+            {/* <TableCell>
             <Stack sx={{ display: 'flex', flexDirection: 'row' }}>
               <Box>
                 {pdf_url?.length > 0 && (
@@ -192,14 +260,119 @@ export default function ContentTableRow({
                 )}
               </Box>
             </Stack>
-          </TableCell>
+          </TableCell> */}
 
-          <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-              <Iconify icon="eva:more-vertical-fill" />
-            </IconButton>
-          </TableCell>
-        </TableRow>
+            <TableCell align="right" sx={{ px: 1 }}>
+              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+                <Iconify icon="eva:more-vertical-fill" />
+              </IconButton>
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            {isShowSub && (
+              <Container maxWidth={settings.themeStretch ? false : 'xl'} style={{ padding: '0px' }}>
+                <Card>
+                  {/* <Tabs
+            value={sort}
+            onChange={(e, newValue) => setSort(newValue)}
+            sx={{
+              px: 2.5,
+              boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+            }}
+          >
+            {TABS?.map((tab) => (
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={<Label color={tab.color}>{tab.count}</Label>}
+              />
+            ))}
+          </Tabs> */}
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    sx={{ margin: '1rem' }}
+                  >
+                    <Typography fontSize="20px" fontWeight={500} color="#212B36">
+                      Contents (2)
+                    </Typography>
+                    <Button
+                      sx={{ width: '200px' }}
+                      onClick={() => setOpenCreateContentDialog(true)}
+                      variant="contained"
+                      startIcon={<Iconify icon="mingcute:add-line" />}
+                    >
+                      New Sub-Content
+                    </Button>
+                  </Stack>
+
+                  <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
+                    <Scrollbar>
+                      <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+                        <TableHeadCustom
+                          order={table.order}
+                          orderBy={table.orderBy}
+                          headLabel={TABLE_HEAD}
+                          rowCount={subcontent?.length}
+                          numSelected={table.selected?.length}
+                          onSort={table.onSort}
+                          // onSelectAllRows={(checked) =>
+                          //   table.onSelectAllRows(
+                          //     checked,
+                          //     tableData.map((row) => row.id)
+                          //   )
+                          // }
+                        />
+
+                        <TableBody>
+                          {(subcontent || []).map((i, key) => (
+                            <ContentTableRow
+                              // setOpenCreateContentDialog={setOpenCreateContentDialog}
+                              // setOpenContentId={setOpenContentId}
+                              index={key}
+                              page={table.page + 1}
+                              rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                              // handleEditClick={handleEditClick}
+                              key={row.id}
+                              row={i}
+                              selected={table?.selected?.includes(row.id)}
+                              onSelectRow={() => table.onSelectRow(row.id)}
+                              // onViewRow={() => handleViewRow(row.id)}
+                              onEditRow={() => handleEditClickSubContent(i)}
+                              // onDeleteRow={() => handleDeleteRow(row.id)}
+                              loading={loading}
+                              colSpan={TABLE_HEAD?.length}
+                            />
+                          ))}
+                        </TableBody>
+                        {/* <TableEmptyRows
+                  height={denseHeight}
+                  emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}
+                />  */}
+
+                        {/* <TableNoData notFound={notFound} /> */}
+                      </Table>
+                    </Scrollbar>
+                  </TableContainer>
+
+                  {/* <TablePaginationCustom
+                  count={totalPage || 0}
+                  page={table.page}
+                  rowsPerPage={table.rowsPerPage}
+                  onPageChange={table.onChangePage}
+                  onRowsPerPageChange={table.onChangeRowsPerPage}
+                  dense={table.dense}
+                  onChangeDense={table.onChangeDense}
+                  identifier={identifier}
+                /> */}
+                </Card>
+              </Container>
+            )}
+          </TableRow>
+        </>
       )}
 
       <CustomPopover
