@@ -212,7 +212,7 @@ export default function AcademyQuickRegister() {
                 <Stack spacing={3}>
                   <Box>
                     <Typography variant="h6" mb={1} fontWeight="bold">
-                      Hi {email.split('@')[0]}
+                      Hi {quickRegisterData?.student}
                     </Typography>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                       {' '}

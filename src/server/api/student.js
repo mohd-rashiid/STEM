@@ -178,7 +178,24 @@ export const createCompletedStudentCourseContent = createAsyncThunk(
       const response = await post(URL, state);
 
       if (response) {
+        console.log('response',response?.course)
+        const filterData = {
+          course: response?.course,
+        };
+
+        // Prepare credentials
+        const credentials = {
+          search: "",
+          page: "",
+          limit: "",
+          state: { filterData },
+        };
+
+        // Dispatch API call to get updated student courses
+        dispatch(getStudentCourses(credentials));
+
         return response;
+        // api
       }
 
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -230,6 +247,25 @@ export const getAllStudentCertificate = createAsyncThunk(
     try {
       const response = await get(
         `/student-certificate/student/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+
+export const getAllStudentCourseOrders = createAsyncThunk(
+  'get/course-orders',
+  async ({ page, search, limit, dispatch }) => {
+    try {
+      const response = await get(
+        `/course-order/student/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
       );
       if (response) {
         return response;

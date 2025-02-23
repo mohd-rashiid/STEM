@@ -15,7 +15,6 @@ import {
   Tabs,
   Stack,
   Button,
-  Container,
   CardMedia,
   Typography,
   IconButton,
@@ -193,7 +192,44 @@ export default function AcademyContentView({ minimal }) {
 
   const handleContentClick = (Id) => {
     setContentId(Id);
-    setCurrentSubContentIndex(0); // Reset sub-content index when a new main content is selected
+    setCurrentSubContentIndex(0); // Reset sub-content index when a new content is clicked
+  };
+
+  const getNextContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    // If there are sub-contents and the current sub-content index is within bounds
+    if (subContents.length > 0 && currentSubContentIndex < subContents.length - 1) {
+      return subContents[currentSubContentIndex + 1]?.title;
+    }
+
+    // If there are no sub-contents or we're at the last sub-content, show the next main content title
+    if (currentContentIndex < sortedContents.length - 1) {
+      return sortedContents[currentContentIndex + 1]?.mainContent?.title;
+    }
+
+    // If there's no next content, return an empty string
+    return '';
+  };
+
+  // Helper function to get the previous content title
+  const getPreviousContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    // If there are sub-contents and the current sub-content index is within bounds
+    if (subContents.length > 0 && currentSubContentIndex > 0) {
+      return subContents[currentSubContentIndex - 1]?.title;
+    }
+
+    // If there are no sub-contents or we're at the first sub-content, show the previous main content title
+    if (currentContentIndex > 0) {
+      return sortedContents[currentContentIndex - 1]?.mainContent?.title;
+    }
+
+    // If there's no previous content, return an empty string
+    return '';
   };
 
   const TABS = [];
@@ -201,9 +237,8 @@ export default function AcademyContentView({ minimal }) {
   if (academycontentDetails?.content?.pdf_url)
     TABS.push({ value: 'document', label: 'Support Materials' });
   TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
-
   return (
-    <Container maxWidth="xl" sx={{ borderTop: '1px solid  #D3D3D3' }}>
+    <Box sx={{ borderTop: '1px solid  #D3D3D3' }}>
       <MetaHelmet title="Content" />
 
       <Grid container spacing={3} pt={3}>
@@ -347,11 +382,7 @@ export default function AcademyContentView({ minimal }) {
                               fontSize: '14px',
                             }}
                           >
-                            {currentContentIndex > 0
-                              ? sortedContents[currentContentIndex - 1]?.mainContent?.title
-                              : sortedContents[currentContentIndex]?.subContents[
-                                  currentSubContentIndex - 1
-                                ]?.title}
+                            {getPreviousContentTitle()}
                           </Typography>
                         </m.div>
                       </Box>
@@ -419,11 +450,7 @@ export default function AcademyContentView({ minimal }) {
                               fontSize: '14px',
                             }}
                           >
-                            {currentContentIndex < sortedContents.length - 1
-                              ? sortedContents[currentContentIndex + 1]?.mainContent?.title
-                              : sortedContents[currentContentIndex]?.subContents[
-                                  currentSubContentIndex + 1
-                                ]?.title}
+                            {getNextContentTitle()}
                           </Typography>
                         </m.div>
                       </Box>
@@ -450,7 +477,7 @@ export default function AcademyContentView({ minimal }) {
           )}
         </Grid>
       </Grid>
-    </Container>
+    </Box>
   );
 }
 

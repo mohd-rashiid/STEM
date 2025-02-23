@@ -43,6 +43,7 @@ export default function TabContent({ activeTab, studentCourses }) {
       studentCourseId,
       state: { completed_contents },
       dispatch,
+      
     };
     dispatch(createCompletedStudentCourseContent(credentials));
   };
@@ -76,7 +77,7 @@ export default function TabContent({ activeTab, studentCourses }) {
               link={academycontentDetails?.content?.video_url}
               onStateChange={handleVideoStateChange}
             />
-            <Box pl={2} py={3}>
+            <Box pl={2} py={3} mb={5}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
