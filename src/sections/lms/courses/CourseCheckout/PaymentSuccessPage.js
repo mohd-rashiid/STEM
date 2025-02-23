@@ -15,26 +15,33 @@ export default function PaymentSuccessPage() {
     studentCourseOrders: state.student.studentCourseOrders,
   }));
 
-  console.log('studentCourseOrders =>',studentCourseOrders);
+  console.log('studentCourseOrders =>', studentCourseOrders);
 
-  const courseOrder = studentCourseOrders?.courseorders?.[0]
+  const courseOrder = studentCourseOrders?.courseorders?.[0];
 
-           console.log('courseOrder',courseOrder);
-           
+  console.log('courseOrder', courseOrder);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const param = useParams();
 
   useEffect(() => {
-    if(param?.id){
-    dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
+    if (param?.id) {
+      dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
     }
   }, [dispatch, param._id, param?.id]);
- 
+
   return (
     <Stack
       spacing={3}
-      sx={{ maxWidth: 700, margin: 'auto', p: 4,mb:5, bgcolor: 'background.paper', textAlign: 'center' }}
+      sx={{
+        maxWidth: 700,
+        margin: 'auto',
+        p: 4,
+        mb: 5,
+        bgcolor: 'background.paper',
+        textAlign: 'center',
+      }}
     >
       {/* Success Icon */}
       <Stack justifyContent="center" alignItems="center">
@@ -46,7 +53,7 @@ export default function PaymentSuccessPage() {
           Paymeny Successfull
         </Typography>
         <Typography sx={{ fontWeight: 500, fontSize: '16px', mt: 1 }}>
-         { `Your Payment of ₹${courseOrder?.total_price} was successfully received`}
+          {`Your Payment of ₹${courseOrder?.total_price} was successfully received`}
         </Typography>
       </Stack>
 
@@ -75,11 +82,9 @@ export default function PaymentSuccessPage() {
             sx={{ width: 80, height: 60, borderRadius: 1 }}
           />
           <Stack sx={{ flex: 1, textAlign: 'left' }}>
-            <Typography fontWeight="bold">
-             {courseOrder?.course?.title}
-            </Typography>
+            <Typography fontWeight="bold">{courseOrder?.course?.title}</Typography>
             <Typography variant="body2" color="text.secondary">
-            {courseOrder?.course?.discription}
+              {courseOrder?.course?.discription}
             </Typography>
           </Stack>
         </Stack>
@@ -126,13 +131,14 @@ export default function PaymentSuccessPage() {
           </Stack>
           <Stack px={3} mt={2} spacing={0.5} textAlign="left">
             <Typography fontWeight="bold" color="text.primary">
-             {courseOrder?.billing_address?.full_name}
+              {courseOrder?.billing_address?.full_name}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-              +{courseOrder?.billing_address?.country_code}{courseOrder?.billing_address?.phone}
+              +{courseOrder?.billing_address?.country_code}
+              {courseOrder?.billing_address?.phone}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-            {courseOrder?.billing_address?.address}
+              {courseOrder?.billing_address?.address}
             </Typography>
           </Stack>
         </Stack>

@@ -77,7 +77,7 @@ export default function AcademyContentView({ minimal }) {
       search: '',
       page: '',
       limit: '',
-    state: { filterData },
+      state: { filterData },
     };
 
     dispatch(getStudentCourses(credentials));
