@@ -44,15 +44,15 @@ export default function OrderTableRow({
         color: 'warning',
       };
     }
-    if (status === 'SUCCESS') {
+    if (status === 'COMPLETED') {
       return {
-        label: 'Success',
+        label: 'Completed',
         color: 'success',
       };
     }
-    if (status === 'CANCELLED') {
+    if (status === 'FAILED') {
       return {
-        label: 'Cancelled',
+        label: 'Failed',
         color: 'error',
       };
     }

@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import moment from 'moment';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
@@ -18,7 +19,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getSettingsDetails, updateSettingsDetails } from 'src/server/api/settings';
 
-import FormProvider, { RHFSwitch, RHFTextField, RHFRadioGroup } from 'src/components/hook-form';
+import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -56,9 +57,18 @@ export default function SettingsForm() {
     instagram_token: Yup.string(),
     banner: Yup.object().shape({
       show_banner: Yup.bool(),
-      text: Yup.string(),
+      banner_text: Yup.string(),
+      date: Yup.date(),
+    }),
+    academy_course_discount: Yup.object().shape({
+      is_site_wide_discount: Yup.bool(),
+      site_wide_discount_percentage: Yup.number(),
     }),
   });
+
+  const formattedDate = settingsDetails?.banner?.date
+    ? moment(settingsDetails?.banner?.date).format('YYYY-MM-DD')
+    : '';
 
   const defaultValues = useMemo(
     () => ({
@@ -84,11 +94,20 @@ export default function SettingsForm() {
       instagram_token: settingsDetails?.instagram_token,
       banner: {
         show_banner: settingsDetails?.banner?.show_banner,
-        text: settingsDetails?.banner?.text,
+        banner_text: settingsDetails?.banner?.banner_text,
+        date: formattedDate,
+      },
+
+      academy_course_discount: {
+        is_site_wide_discount: settingsDetails?.academy_course_discount?.is_site_wide_discount,
+        site_wide_discount_percentage:
+          settingsDetails?.academy_course_discount?.site_wide_discount_percentage,
       },
     }),
-    [settingsDetails]
+    [settingsDetails, formattedDate]
   );
+
+  console.log(defaultValues);
 
   const methods = useForm({
     resolver: yupResolver(NewJobSchema),
@@ -349,14 +368,14 @@ export default function SettingsForm() {
             <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
-                name="banner.text"
+                name="banner.banner_text"
                 label="Banner Text"
               />
             </Stack>
             <Stack spacing={1.5} width="50%">
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
-                name="date"
+                name="banner.date"
                 label="Date"
                 type="date"
               />
@@ -366,10 +385,10 @@ export default function SettingsForm() {
       </Grid>
     </>
   );
-  const OPTIONS = [
-    { label: 'Yes', value: true },
-    { label: 'No', value: false },
-  ];
+  // const OPTIONS = [
+  //   { label: 'Yes', value: true },
+  //   { label: 'No', value: false },
+  // ];
 
   const academyDetails = (
     <>
@@ -393,10 +412,10 @@ export default function SettingsForm() {
               <Typography fontSize={12} fontWeight={600} color="text.primary">
                 Is site wide discount available?
               </Typography>
-              <RHFSwitch name="is_site_wide_discount_available" />
+              <RHFSwitch name="academy_course_discount.is_site_wide_discount" />
             </Stack>
-            <Stack pl={10}>
-              <Typography fontSize={12} fontWeight={600} color="text.primary">
+            <Stack>
+              {/* <Typography fontSize={12} fontWeight={600} color="text.primary">
                 Is site wide discount available?
               </Typography>
 
@@ -406,17 +425,23 @@ export default function SettingsForm() {
                 id="partner-type-id"
                 name="is_academy_course"
                 options={OPTIONS}
+              /> */}
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="academy_course_discount.site_wide_discount_percentage"
+                label="Site Wide Discount Percentage"
+                statIcon={<PercentIcon />}
               />
             </Stack>
           </Stack>
-          <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
+          {/* <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
             <RHFTextField
               InputLabelProps={{ shrink: true }}
               name="site_wide_discount_percentage"
               label="Site Wide Discount Percentage"
               statIcon={<PercentIcon />}
             />
-          </Stack>
+          </Stack> */}
         </Card>
       </Grid>
     </>
