@@ -261,10 +261,10 @@ export const getAllStudentCertificate = createAsyncThunk(
 
 export const getAllStudentCourseOrders = createAsyncThunk(
   'get/course-orders',
-  async ({ page, search, limit, dispatch }) => {
+  async ({ page, search, limit, dispatch, courseId }) => {
     try {
       const response = await get(
-        `/course-order/student/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
+        `/course-order/student/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8},&course=${courseId || ''}`
       );
       if (response) {
         return response;

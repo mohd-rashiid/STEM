@@ -77,7 +77,7 @@ export default function AcademyContentView({ minimal }) {
       search: '',
       page: '',
       limit: '',
-      state: { filterData },
+    state: { filterData },
     };
 
     dispatch(getStudentCourses(credentials));
@@ -157,7 +157,6 @@ export default function AcademyContentView({ minimal }) {
       setCurrentSubContentIndex((prev) => prev + 1);
       setContentId(subContents[currentSubContentIndex + 1]._id);
     } else {
-      // Move to the next main content
       // eslint-disable-next-line no-lonely-if
       if (currentContentIndex < sortedContents.length - 1) {
         const nextContent = sortedContents[currentContentIndex + 1];

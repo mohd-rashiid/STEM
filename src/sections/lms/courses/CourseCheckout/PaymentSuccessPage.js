@@ -1,28 +1,40 @@
-// import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-// import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Box, Stack, Button, Divider, Typography } from '@mui/material';
 
-// import { useParams } from 'src/routes/hooks';
+import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-// import { updateBaseOrderPurchase } from 'src/server/api/courses';
+import { getAllStudentCourseOrders } from 'src/server/api/student';
 
 export default function PaymentSuccessPage() {
-  // const { purchase } = useSelector((state) => ({
-  //   purchase: state.Course.purchase,
-  // }));
+  const { studentCourseOrders } = useSelector((state) => ({
+    studentCourseOrders: state.student.studentCourseOrders,
+  }));
 
-  // const dispatch = useDispatch();
+  console.log('studentCourseOrders =>',studentCourseOrders);
+
+  const courseOrder = studentCourseOrders?.courseorders?.[0]
+
+           console.log('courseOrder',courseOrder);
+           
+  const dispatch = useDispatch();
   const navigate = useNavigate();
-  // const param = useParams();
+  const param = useParams();
 
+  useEffect(() => {
+    if(param?.id){
+    dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
+    }
+  }, [dispatch, param._id, param?.id]);
+ 
   return (
     <Stack
       spacing={3}
-      sx={{ maxWidth: 600, margin: 'auto', p: 4, bgcolor: 'background.paper', textAlign: 'center' }}
+      sx={{ maxWidth: 700, margin: 'auto', p: 4,mb:5, bgcolor: 'background.paper', textAlign: 'center' }}
     >
       {/* Success Icon */}
       <Stack justifyContent="center" alignItems="center">
@@ -34,7 +46,7 @@ export default function PaymentSuccessPage() {
           Paymeny Successfull
         </Typography>
         <Typography sx={{ fontWeight: 500, fontSize: '16px', mt: 1 }}>
-          Your Payment of ₹5000 was successfully received
+         { `Your Payment of ₹${courseOrder?.total_price} was successfully received`}
         </Typography>
       </Stack>
 
@@ -58,17 +70,16 @@ export default function PaymentSuccessPage() {
         <Stack direction="row" px={3} spacing={2} alignItems="center">
           <Box
             component="img"
-            src="/path-to-demo-image.jpg"
+            src={courseOrder?.course?.image?.url}
             alt="Course"
             sx={{ width: 80, height: 60, borderRadius: 1 }}
           />
-          <Stack sx={{ flex: 1, textAlign: 'right' }}>
+          <Stack sx={{ flex: 1, textAlign: 'left' }}>
             <Typography fontWeight="bold">
-              Mastering the Fundamentals of Artificial Intelligence
+             {courseOrder?.course?.title}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Artificial Intelligence (AI) refers to the development of computer systems that can
-              perform tasks that typically require human intelligence.
+            {courseOrder?.course?.discription}
             </Typography>
           </Stack>
         </Stack>
@@ -93,7 +104,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" mt={2} px={3} spacing={1}>
           <Typography fontWeight="bold">Order ID :</Typography>
-          <Typography>152456</Typography>
+          <Typography>{courseOrder?.orderId}</Typography>
         </Stack>
 
         <Stack spacing={2}>
@@ -115,13 +126,13 @@ export default function PaymentSuccessPage() {
           </Stack>
           <Stack px={3} mt={2} spacing={0.5} textAlign="left">
             <Typography fontWeight="bold" color="text.primary">
-              Harrison Sins
+             {courseOrder?.billing_address?.full_name}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-              +91 7745584056
+              +{courseOrder?.billing_address?.country_code}{courseOrder?.billing_address?.phone}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-              Address Int.1, Address Int.2, Kerala, Malappuram - 367456, kevin14@gmail.com
+            {courseOrder?.billing_address?.address}
             </Typography>
           </Stack>
         </Stack>
@@ -151,7 +162,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" px={3} spacing={1}>
           <Typography>Amount :</Typography>
-          <Typography>₹5000</Typography>
+          <Typography>₹{courseOrder?.total_price}</Typography>
         </Stack>
       </Stack>
 
