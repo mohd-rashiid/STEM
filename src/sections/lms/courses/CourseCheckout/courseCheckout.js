@@ -131,8 +131,8 @@ const CheckoutPage = () => {
 
   // const finalPrice = offer_price || price; // final price after discount
   const razorpayOrderInfo = razorpayInfo?.razorPayOrder;
-  console.log('razorpayOrderInfo datas',razorpayInfo);
-  
+  console.log('razorpayOrderInfo datas', razorpayInfo);
+
   const [addressForEdit, setAddressEdit] = useState({});
   const isModalOpen = useBoolean(false);
 

@@ -91,7 +91,6 @@ function CourseCategories({
           borderRadius: '50%',
           width: 34,
           height: 34,
-         
         }}
       >
         <ArrowBackIosNewIcon
@@ -119,7 +118,6 @@ function CourseCategories({
           borderRadius: '50%',
           width: 34,
           height: 34,
-          
         }}
       >
         <ArrowForwardIosIcon

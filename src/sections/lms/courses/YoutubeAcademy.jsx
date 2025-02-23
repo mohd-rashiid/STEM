@@ -14,7 +14,7 @@ const StyledRoot = styled('div')(({ theme }) => ({
   },
 }));
 
-export default function YoutubeAcademy({ key,link }) {
+export default function YoutubeAcademy({ key, link }) {
   // const isMobile = useResponsive('sm', 'xs', 'md');
   const opts = {
     // width: isMobile ? '500px' : '1000px',
@@ -59,5 +59,5 @@ export default function YoutubeAcademy({ key,link }) {
 
 YoutubeAcademy.propTypes = {
   link: PropType.any,
-  key:  PropType.any,
+  key: PropType.any,
 };

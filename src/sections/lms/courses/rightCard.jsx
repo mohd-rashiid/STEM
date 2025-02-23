@@ -45,7 +45,7 @@ export default function RightCard({
     }
   };
 
-  const handleVideoClick = (videoUrl) => {    
+  const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };
@@ -302,7 +302,7 @@ export default function RightCard({
                       Discount
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                      ₹{discountPrice?discountPrice?.toFixed(2):'0'}
+                      ₹{discountPrice ? discountPrice?.toFixed(2) : '0'}
                     </Typography>
                   </Stack>
 
@@ -313,7 +313,10 @@ export default function RightCard({
                       Total
                     </Typography>
                     <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
-                      ₹{courseDetails?.offer_price!==0?courseDetails?.offer_price:courseDetails?.price}
+                      ₹
+                      {courseDetails?.offer_price !== 0
+                        ? courseDetails?.offer_price
+                        : courseDetails?.price}
                     </Typography>
                   </Stack>
                 </Box>

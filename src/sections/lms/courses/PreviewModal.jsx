@@ -9,18 +9,25 @@ import Scrollbar from 'src/components/scrollbar';
 
 import YoutubeAcademy from './YoutubeAcademy';
 
-export default function PreviewModal({ open, onClose, videoUrl, previewContents, title, handleVideoClick }) {
+export default function PreviewModal({
+  open,
+  onClose,
+  videoUrl,
+  previewContents,
+  title,
+  handleVideoClick,
+}) {
   const [currentVideo, setCurrentVideo] = useState(videoUrl);
 
   useEffect(() => {
-    if (open && videoUrl) {      
+    if (open && videoUrl) {
       setCurrentVideo(videoUrl);
     }
   }, [open, videoUrl]);
 
   // const handleVideoChange = (newVideoUrl) => {
   //   console.log('fdfdfdf',newVideoUrl);
-    
+
   //   setCurrentVideo(newVideoUrl);
   // };
 

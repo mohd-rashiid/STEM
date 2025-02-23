@@ -38,7 +38,6 @@ export default function StudentCertificateList() {
     dispatch(getAllStudentCertificate({ search, page, limit: ITEMS_PER_PAGE }));
   }, [dispatch, page, search]);
 
-
   return (
     <Stack spacing={3} mb={5}>
       <Card sx={{ p: 3, backgroundColor: '#F5F5F5' }}>

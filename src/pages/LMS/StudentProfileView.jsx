@@ -37,7 +37,6 @@ const TABS = [
     label: 'Resources',
     icon: <Iconify icon="solar:user-id-bold" width={24} />,
   },
-
 ];
 
 // ----------------------------------------------------------------------
@@ -88,8 +87,6 @@ export default function StudentProfileView() {
 
                 {currentTab === 'certificates' && <StudentCertificateList />}
                 {currentTab === 'my-orders' && <StudentCourseOrders />}
-
-                
               </Box>
             </Box>
           </Box>

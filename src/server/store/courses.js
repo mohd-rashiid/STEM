@@ -50,8 +50,8 @@ export const coursesSlice = createSlice({
     razorpayVerifyInfo: {},
   },
   reducers: {
-    clearRazorPayInfo:(state)=>{
-      state.razorpayInfo={}
+    clearRazorPayInfo: (state) => {
+      state.razorpayInfo = {};
     },
 
     clearStaffError: (state) => {
@@ -405,6 +405,7 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError, searchCourseState, clearSearchCourse, clearRazorPayInfo } = coursesSlice.actions;
+export const { clearStaffError, searchCourseState, clearSearchCourse, clearRazorPayInfo } =
+  coursesSlice.actions;
 
 export default coursesSlice.reducer;

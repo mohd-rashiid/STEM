@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 
-import { Box, Card, Grid, Button, Typography  } from '@mui/material';
+import { Box, Card, Grid, Button, Typography } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -108,7 +108,6 @@ const CertificateList = ({ materialData, page, setPage, total }) => {
           </Grid>
         ))}
       </Grid>
-   
     </>
   );
 };

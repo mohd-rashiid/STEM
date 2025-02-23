@@ -178,16 +178,16 @@ export const createCompletedStudentCourseContent = createAsyncThunk(
       const response = await post(URL, state);
 
       if (response) {
-        console.log('response',response?.course)
+        console.log('response', response?.course);
         const filterData = {
           course: response?.course,
         };
 
         // Prepare credentials
         const credentials = {
-          search: "",
-          page: "",
-          limit: "",
+          search: '',
+          page: '',
+          limit: '',
           state: { filterData },
         };
 
@@ -258,7 +258,6 @@ export const getAllStudentCertificate = createAsyncThunk(
     }
   }
 );
-
 
 export const getAllStudentCourseOrders = createAsyncThunk(
   'get/course-orders',

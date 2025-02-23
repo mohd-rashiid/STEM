@@ -43,7 +43,6 @@ export default function TabContent({ activeTab, studentCourses }) {
       studentCourseId,
       state: { completed_contents },
       dispatch,
-      
     };
     dispatch(createCompletedStudentCourseContent(credentials));
   };

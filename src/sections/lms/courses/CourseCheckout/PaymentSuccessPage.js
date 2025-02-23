@@ -17,8 +17,7 @@ export default function PaymentSuccessPage() {
 
   // const dispatch = useDispatch();
   const navigate = useNavigate();
-    // const param = useParams();
-  
+  // const param = useParams();
 
   return (
     <Stack
@@ -104,7 +103,7 @@ export default function PaymentSuccessPage() {
               sx={{
                 whiteSpace: 'nowrap',
                 pr: 1,
-                mt:2,
+                mt: 2,
                 color: '#637381',
                 fontSize: '14px',
                 fontWeight: 600,
@@ -115,11 +114,13 @@ export default function PaymentSuccessPage() {
             <Divider sx={{ flexGrow: 1, height: 1, backgroundColor: '#EEEEEE' }} />
           </Stack>
           <Stack px={3} mt={2} spacing={0.5} textAlign="left">
-            <Typography  fontWeight="bold" color="text.primary">
+            <Typography fontWeight="bold" color="text.primary">
               Harrison Sins
             </Typography>
-            <Typography mt={1} sx={{color:'#637381'}}>+91 7745584056</Typography>
-            <Typography mt={1} sx={{color:'#637381'}}>
+            <Typography mt={1} sx={{ color: '#637381' }}>
+              +91 7745584056
+            </Typography>
+            <Typography mt={1} sx={{ color: '#637381' }}>
               Address Int.1, Address Int.2, Kerala, Malappuram - 367456, kevin14@gmail.com
             </Typography>
           </Stack>
@@ -134,7 +135,7 @@ export default function PaymentSuccessPage() {
             sx={{
               whiteSpace: 'nowrap',
               pr: 1,
-              mt:2,
+              mt: 2,
               color: '#637381',
               fontSize: '14px',
               fontWeight: 600,
@@ -156,7 +157,6 @@ export default function PaymentSuccessPage() {
 
       {/* Action Buttons */}
       <Stack direction="row" spacing={2} width="100%">
-      
         <Button
           variant="contained"
           sx={{ bgcolor: '#003087', borderRadius: 0.5, color: 'white', px: 3, width: '50%' }}
@@ -164,11 +164,10 @@ export default function PaymentSuccessPage() {
         >
           View My Learning
         </Button>
-       
+
         <Button
           variant="outlined"
           onClick={() => navigate(paths.public.academy_landing)}
-
           sx={{
             borderColor: '#1A447B80',
             borderRadius: 0.5,

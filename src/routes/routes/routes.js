@@ -258,7 +258,7 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
-      
+
       {
         path: 'payment-success/:id',
         element: (
@@ -267,7 +267,7 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
-      
+
       {
         // remove incept option from this page
         path: 'payment-failure/:id',
