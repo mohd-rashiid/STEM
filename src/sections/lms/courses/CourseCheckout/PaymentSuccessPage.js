@@ -143,8 +143,7 @@ export default function PaymentSuccessPage() {
               <Typography variant="body2" sx={{ color: '#212B36' }}>
                 {courseOrder?.billing_address?.state?.name},
                 {courseOrder?.billing_address?.country?.name}-
-                {courseOrder?.billing_address?.pincode},
-                {courseOrder?.billing_address?.email}
+                {courseOrder?.billing_address?.pincode},{courseOrder?.billing_address?.email}
               </Typography>
             </Typography>
           </Stack>
