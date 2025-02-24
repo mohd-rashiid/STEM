@@ -11,6 +11,7 @@ import {
   createCourseGrade,
   updateCourseGrade,
   deleteCourseGrade,
+  getAllTransactions,
   updateCourseDetails,
   getAllPublicCourses,
   getAllbillingAddress,
@@ -55,6 +56,7 @@ export const coursesSlice = createSlice({
     courseGrade: {},
     courseGradeLoading: false,
     gradeStatusLoading: false,
+    transactionLoading: false,
   },
   reducers: {
     clearStaffError: (state) => {
@@ -577,6 +579,19 @@ export const coursesSlice = createSlice({
     },
     [deleteCourseGrade.rejected]: (state, action) => {
       state.courseGradeLoading = false;
+      state.error = action.error;
+    },
+
+    [getAllTransactions.pending]: (state) => {
+      state.transactionLoading = true;
+    },
+    [getAllTransactions.fulfilled]: (state, action) => {
+      state.transactionLoading = false;
+      state.allTransactions = action.payload;
+      state.error = {};
+    },
+    [getAllTransactions.rejected]: (state, action) => {
+      state.transactionLoading = false;
       state.error = action.error;
     },
   },

@@ -50,6 +50,7 @@ import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import Transactions from 'src/pages/Admin/Transactions/Transaction';
 import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
@@ -761,6 +762,11 @@ const adminRoutes = [
   {
     path: 'subscription',
     element: <SubscriptionView />,
+  },
+
+  {
+    path: 'Transactions',
+    element: <Transactions />,
   },
 ];
 

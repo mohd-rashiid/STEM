@@ -140,6 +140,8 @@ export const paths = {
 
     earnings: `${ROOTS.DASHBOARD}/earnings`,
     supportMaterial: `${ROOTS.DASHBOARD}/supportMaterial`,
+
+    transactions: `${ROOTS.DASHBOARD}/transactions`,
   },
 };
 

@@ -43,6 +43,26 @@ export const getAllContents = createAsyncThunk(
   }
 );
 
+export const getAllBulkContents = createAsyncThunk(
+  'content-bulk/list',
+  async ({ page, search, limit, courseId, school, dispatch }) => {
+    try {
+      const response = await get(
+        `/content/admin/bulk/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&course=${courseId ?? ''}&school=${school || ''}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getContentDetails = createAsyncThunk(
   'course-content/single',
   async ({ contentId, dispatch }) => {

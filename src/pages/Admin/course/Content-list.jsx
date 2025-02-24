@@ -22,7 +22,7 @@ import { useParams } from 'react-router';
 
 import { Typography } from '@mui/material';
 
-import { getAllContents } from 'src/server/api/content';
+import { getAllBulkContents } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -120,7 +120,7 @@ export default function Content() {
       course: selectedCourse?.value,
       dispatch,
     };
-    dispatch(getAllContents(credentials));
+    dispatch(getAllBulkContents(credentials));
   }, [
     dispatch,
     searchText,

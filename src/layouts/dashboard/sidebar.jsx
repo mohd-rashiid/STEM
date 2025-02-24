@@ -89,6 +89,13 @@ export function useNavData() {
             icon: icon('ic_order'),
             info: <Label color="warning">{counts?.totalSalesCount}</Label>,
           },
+
+          {
+            title: 'Transactions',
+            path: paths.dashboard.transactions,
+            icon: icon('ic_order'),
+            info: <Label color="warning">{counts?.totalTransactionCount}</Label>,
+          },
         ],
       },
       {

@@ -64,7 +64,7 @@ export default function ContentTableRow({
   page,
   rowsPerPage,
 }) {
-  const { title, description, is_free, subcontent, _id } = row;
+  const { mainContent, title, is_free, subcontent, _id } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -172,12 +172,12 @@ export default function ContentTableRow({
             />
           </TableCell> */}
 
-            <TableCell>{title}</TableCell>
+            <TableCell>{mainContent?.title}</TableCell>
 
             <TableCell width="50%">
               <TextMaxLine variant="caption" line={3}>
                 {/* {description} */}
-                {parse(description)}
+                {parse(mainContent.description)}
               </TextMaxLine>
             </TableCell>
 
@@ -194,7 +194,7 @@ export default function ContentTableRow({
             <TableCell>
               <Stack direction="row" alignItems="center" onClick={handleShow}>
                 <Label sx={{ backgroundColor: '#FFF8EE', px: 2, color: '#212B36' }}>
-                  Sub-Content ({subcontent?.length || 0}){' '}
+                  Sub-Content ({row?.subContents?.length || 0}){' '}
                   {isShowSub ? (
                     <ExpandLessIcon fontSize="small" />
                   ) : (

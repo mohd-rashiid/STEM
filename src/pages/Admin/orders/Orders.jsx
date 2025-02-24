@@ -13,7 +13,17 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-import { Paper, TableRow, TableCell, Typography, CircularProgress } from '@mui/material';
+import {
+  Tab,
+  Tabs,
+  Paper,
+  alpha,
+  TableRow,
+  useTheme,
+  TableCell,
+  Typography,
+  CircularProgress,
+} from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -22,8 +32,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCourseOrders } from 'src/server/api/order';
-import { getExcelDetails } from 'src/server/api/excelDownload';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -52,15 +62,18 @@ export default function CourseOrders() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
   const settings = useSettingsContext();
+  const theme = useTheme();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const [type, setType] = useState('');
 
   const [selectedStudent, setSelectedStudent] = useState('');
 
-  const { loading, allOrders, ExcelData } = useSelector((state) => ({
+  const { loading, allOrders, ExcelData, orderCount } = useSelector((state) => ({
     loading: state.orders.loading,
     allOrders: state.orders.allOrders,
+    orderCount: state.orders.allOrders?.courseOrderCounts,
     ExcelData: state.excel.ExcelData,
   }));
 
@@ -110,6 +123,7 @@ export default function CourseOrders() {
       limit: storedRowsPerPage || table.rowsPerPage,
       student: selectedStudent?.value,
       dispatch,
+      status: type,
     };
     dispatch(getAllCourseOrders(credentials));
   }, [
@@ -120,6 +134,7 @@ export default function CourseOrders() {
     table.rowsPerPage,
     selectedStudent?.value,
     sortDate,
+    type,
   ]);
 
   useEffect(() => {
@@ -169,24 +184,24 @@ export default function CourseOrders() {
         break;
     }
   };
-  useEffect(() => {
-    const credentials = {
-      module_type: 'order',
-      sort: '',
-      date: '',
-      search: searchText || '',
-      partner: '',
-      partner_type: '',
-      lab_model: '',
-      status: '',
-      type: '',
-      country: '',
-      student: selectedStudent?.value,
-      classID: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedStudent?.value]);
+  // useEffect(() => {
+  //   const credentials = {
+  //     module_type: 'order',
+  //     sort: '',
+  //     date: '',
+  //     search: searchText || '',
+  //     partner: '',
+  //     partner_type: '',
+  //     lab_model: '',
+  //     status: '',
+  //     type: '',
+  //     country: '',
+  //     student: selectedStudent?.value,
+  //     classID: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getExcelDetails(credentials));
+  // }, [dispatch, searchText, selectedStudent?.value]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -207,20 +222,28 @@ export default function CourseOrders() {
     shuffle_code: item?.shuffle_code,
   }));
 
-  // const [type, setType] = useState('all');
-
-  // const TABS = [
-  //   {
-  //     label: 'All',
-  //     value: 'all',
-  //     count: allOrders?.total,
-  //   },
-  //   {
-  //     label: 'Course',
-  //     value: 'COURSE',
-  //     count: '',
-  //   },
-  // ];
+  const TABS = [
+    {
+      label: 'All',
+      value: '',
+      count: orderCount?.AllCourseOrderCount || 0,
+    },
+    {
+      label: 'Pending',
+      value: 'PENDING',
+      count: orderCount?.pendingCourseOrderCount || 0,
+    },
+    {
+      label: 'Completed',
+      value: 'COMPLETED',
+      count: orderCount?.completedCourseOrderCount || 0,
+    },
+    {
+      label: 'Failed',
+      value: 'FAILED',
+      count: orderCount?.failedCourseOrderCount || 0,
+    },
+  ];
 
   return (
     <>
@@ -297,7 +320,7 @@ export default function CourseOrders() {
         />
 
         <Card>
-          {/* <Tabs
+          <Tabs
             value={type}
             onChange={(e, newValue) => setType(newValue)}
             sx={{
@@ -321,7 +344,7 @@ export default function CourseOrders() {
                 }
               />
             ))}
-          </Tabs> */}
+          </Tabs>
 
           <OrderTableToolbar
             // filters={sort}

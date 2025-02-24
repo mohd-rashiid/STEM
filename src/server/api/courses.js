@@ -505,3 +505,22 @@ export const deleteCourseGrade = createAsyncThunk(
     }
   }
 );
+
+// transactions
+
+export const getAllTransactions = createAsyncThunk(
+  'transaction/list',
+  async ({ page, sort, date, limit, search, dispatch, status, transactionType }) => {
+    try {
+      const response = await get(
+        `/transaction/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&dateFrom=${date?.from || ''}&dateTo=${date?.to || ''}&sort=${sort || ''}&status=${status || ''}&transaction_type=${transactionType}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

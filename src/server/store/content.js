@@ -7,6 +7,7 @@ import {
   deleteContent,
   getAllContents,
   getContentDetails,
+  getAllBulkContents,
   updateContentDetails,
   getCheckCourseEnroll,
   getAcademyContentDetails,
@@ -126,6 +127,19 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getAllContents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getAllBulkContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllBulkContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.contents = action.payload;
+      state.error = {};
+    },
+    [getAllBulkContents.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

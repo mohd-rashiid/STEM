@@ -135,7 +135,13 @@ export default function CourseTableRow({
             />
           )}
         </TableCell>
-        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
+        <TableCell
+          component={Link}
+          sx={{
+            textDecoration: 'none',
+          }}
+          to={paths.dashboard.course_view(_id)}
+        >
           {title}
         </TableCell>
 
