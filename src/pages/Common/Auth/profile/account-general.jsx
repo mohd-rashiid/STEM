@@ -367,19 +367,60 @@ export default function AccountGeneral() {
                         }}
                       >
                         <Stack spacing={0.5}>
-                          <Typography variant="subtitle1" mb={1} sx={{ fontSize: '14px' }}>
+                          <Typography
+                            variant="subtitle1"
+                            mb={1}
+                            sx={{
+                              fontSize: '14px',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              maxWidth: '100%',
+                            }}
+                          >
                             {address?.full_name}
                           </Typography>
-                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                          <Typography
+                            color="gray"
+                            sx={{
+                              fontSize: '14px',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              maxWidth: '100%',
+                            }}
+                          >
                             +{address?.country_code} {address?.phone}
                           </Typography>
-                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                          <Typography
+                            color="gray"
+                            sx={{
+                              fontSize: '14px',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              maxWidth: '100%',
+                            }}
+                          >
                             {address?.address}
                           </Typography>
-                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                          <Typography
+                            color="gray"
+                            sx={{
+                              fontSize: '14px',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              maxWidth: '100%',
+                            }}
+                          >
                             {address?.state?.name}, {address?.district?.name} - {address?.pincode}
                           </Typography>
-                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                          <Typography
+                            color="gray"
+                            sx={{
+                              fontSize: '14px',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              maxWidth: '100%',
+                            }}
+                          >
                             {address?.email}
                           </Typography>
                         </Stack>
@@ -410,7 +451,7 @@ export default function AccountGeneral() {
                   <Stack
                     sx={{
                       width: '100%',
-                      minHeight: '200px', // Same as the address cards
+                      minHeight: '250px', // Same as the address cards
                       borderRadius: '10px',
                       boxShadow: 3,
                       justifyContent: 'center',
