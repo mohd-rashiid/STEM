@@ -45,7 +45,7 @@ export default function StudentCourseOrders() {
   // };
 
   useEffect(() => {
-    dispatch(getAllStudentCourseOrders({ search:'', page, limit: ITEMS_PER_PAGE }));
+    dispatch(getAllStudentCourseOrders({ search: '', page, limit: ITEMS_PER_PAGE }));
   }, [dispatch, page]);
 
   return (
