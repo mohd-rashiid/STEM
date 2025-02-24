@@ -94,7 +94,9 @@ export default function StudentCourseOrders() {
                     >
                       Order ID
                     </Typography>
-                    <Typography sx={{ color: '#212B36', fontSize: '14px' }}>{index + 1}</Typography>
+                    <Typography sx={{ color: '#212B36', fontSize: '14px' }}>
+                      {order?.order_id}
+                    </Typography>
                   </Stack>
 
                   <Stack sx={{ flex: 2, textAlign: 'center' }}>
@@ -151,7 +153,7 @@ export default function StudentCourseOrders() {
                       Price
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      ₹{order.price || '0'}
+                      ₹{order?.course?.price || '0'}
                     </Typography>
                   </Grid>
                   <Grid item xs={4}>
@@ -204,7 +206,7 @@ export default function StudentCourseOrders() {
                       Paid At
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      {order?.paidAt ? format(new Date(order?.paidAt), 'dd/MM/yyyy') : 'N/A'}
+                      {order?.paid_at ? format(new Date(order?.paid_at), 'dd/MM/yyyy') : 'N/A'}
                     </Typography>
                   </Grid>
                   <Grid item xs={4}>
@@ -216,7 +218,9 @@ export default function StudentCourseOrders() {
                       Billing Address
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      {order?.billing_address?.full_name}, {order?.billing_address?.address}
+                      {order?.billing_address?.full_name}, {order?.billing_address?.address}, 
+                      {order?.billing_address?.state?.name}, 
+                      {order?.billing_address?.country?.name}
                     </Typography>
                   </Grid>
                 </Grid>
