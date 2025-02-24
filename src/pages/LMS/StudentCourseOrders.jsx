@@ -218,9 +218,8 @@ export default function StudentCourseOrders() {
                       Billing Address
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      {order?.billing_address?.full_name}, {order?.billing_address?.address}, 
-                      {order?.billing_address?.state?.name}, 
-                      {order?.billing_address?.country?.name}
+                      {order?.billing_address?.full_name}, {order?.billing_address?.address},
+                      {order?.billing_address?.state?.name},{order?.billing_address?.country?.name}
                     </Typography>
                   </Grid>
                 </Grid>
