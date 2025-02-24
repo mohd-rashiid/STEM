@@ -10,7 +10,7 @@ import {
   Stack,
   Divider,
   Accordion,
-  TextField,
+  // TextField,
   Typography,
   Pagination,
   AccordionSummary,
@@ -32,21 +32,21 @@ export default function StudentCourseOrders() {
 
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
-  const [search, setSearch] = useState('');
+  // const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
 
   const handlePageChange = (_, value) => {
     setPage(value);
   };
 
-  const handleSearch = (event) => {
-    setSearch(event.target.value);
-    setPage(1);
-  };
+  // const handleSearch = (event) => {
+  //   setSearch(event.target.value);
+  //   setPage(1);
+  // };
 
   useEffect(() => {
-    dispatch(getAllStudentCourseOrders({ search, page, limit: ITEMS_PER_PAGE }));
-  }, [dispatch, page, search]);
+    dispatch(getAllStudentCourseOrders({ search:'', page, limit: ITEMS_PER_PAGE }));
+  }, [dispatch, page]);
 
   return (
     <Stack spacing={2}>
@@ -58,14 +58,14 @@ export default function StudentCourseOrders() {
           boxShadow: 2,
         }}
       >
-        <TextField
+        {/* <TextField
           sx={{ borderRadius: 1, '& input': { py: 1.2 }, width: { xs: '100%', md: '50%' }, mb: 2 }}
           placeholder="Search..."
           variant="outlined"
           size="large"
           value={search}
           onChange={handleSearch}
-        />
+        /> */}
 
         {total === 0 ? (
           <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -225,9 +225,14 @@ export default function StudentCourseOrders() {
           ))
         )}
 
-        {totalPages > 1 && (
+        {totalPages > 0 && (
           <Stack sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 5 }}>
-            <Pagination count={totalPages} page={page} onChange={handlePageChange} />
+            <Pagination
+              count={totalPages}
+              page={page}
+              onChange={handlePageChange}
+              className="custom-pagination"
+            />{' '}
           </Stack>
         )}
       </Card>

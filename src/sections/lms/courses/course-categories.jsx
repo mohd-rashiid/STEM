@@ -54,7 +54,7 @@ function CourseCategories({
     slidesToScroll: 5,
     autoplay: false,
     autoplaySpeed: 3000,
-    variableWidth: false,
+    variableWidth: true,
     centerMode: false,
     centerPadding: '60px',
   };

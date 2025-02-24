@@ -349,69 +349,73 @@ export default function AccountGeneral() {
               </Stack>
               <Grid container spacing={2} sx={{ mt: 1.5 }}>
                 {/* Map through the addresses */}
-                {addresses.map((address, index) => (
-                  <Grid item xs={12} sm={6} md={6} key={index}>
-                    <Stack
-                      spacing={2}
-                      sx={{
-                        width: '100%',
-                        padding: '1.5rem',
-                        borderRadius: '10px',
-                        boxShadow: 3,
-                        height: '95%',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between', // Ensures buttons stick to the bottom
-                      }}
-                    >
-                      <Stack spacing={0.5}>
-                        <Typography variant="subtitle1" mb={1} sx={{ fontSize: '14px' }}>
-                          {address?.full_name}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          +{address?.country_code} {address?.phone}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          {address?.address}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          {address?.state?.name}, {address?.district?.name} - {address?.pincode}
-                        </Typography>
-                        <Typography color="gray" sx={{ fontSize: '14px' }}>
-                          {address?.email}
-                        </Typography>
-                      </Stack>
+                {addresses.length > 0 &&
+                  addresses.map((address, index) => (
+                    <Grid item xs={12} sm={6} md={6} key={index} sx={{ display: 'flex' }}>
+                      <Stack
+                        spacing={2}
+                        sx={{
+                          width: '100%',
+                          padding: '1.5rem',
+                          borderRadius: '10px',
+                          boxShadow: 3,
+                          minHeight: '180px', // Ensuring consistent height
+                          flexGrow: 1, // Makes all cards take equal space
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <Stack spacing={0.5}>
+                          <Typography variant="subtitle1" mb={1} sx={{ fontSize: '14px' }}>
+                            {address?.full_name}
+                          </Typography>
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                            +{address?.country_code} {address?.phone}
+                          </Typography>
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                            {address?.address}
+                          </Typography>
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                            {address?.state?.name}, {address?.district?.name} - {address?.pincode}
+                          </Typography>
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
+                            {address?.email}
+                          </Typography>
+                        </Stack>
 
-                      <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
-                        <Button
-                          variant="text"
-                          color="error"
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                          onClick={() => handleDelete(address?._id)}
-                        >
-                          Delete
-                        </Button>
-                        <Button
-                          variant="outlined"
-                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                          onClick={() => handleEdit(index)}
-                        >
-                          Edit
-                        </Button>
+                        <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
+                          <Button
+                            variant="text"
+                            color="error"
+                            sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                            onClick={() => handleDelete(address?._id)}
+                          >
+                            Delete
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                            onClick={() => handleEdit(index)}
+                          >
+                            Edit
+                          </Button>
+                        </Stack>
                       </Stack>
-                    </Stack>
-                  </Grid>
-                ))}
+                    </Grid>
+                  ))}
 
                 {/* Add new address button */}
-                <Grid item xs={12} sm={6} md={6}>
+                <Grid item xs={12} sm={6} md={6} sx={{ display: 'flex' }}>
                   <Stack
                     sx={{
                       width: '100%',
-                      height: '95%',
+                      minHeight: '200px', // Same as the address cards
                       borderRadius: '10px',
                       boxShadow: 3,
                       justifyContent: 'center',
                       alignItems: 'center',
+                      flexGrow: 1, // Ensures the button container takes full height
                     }}
                   >
                     <Button
@@ -434,6 +438,7 @@ export default function AccountGeneral() {
                   </Stack>
                 </Grid>
               </Grid>
+
               <Box mt={7}>
                 <Typography variant="body1" sx={{ mb: 2, fontSize: '14px', fontWeight: 500 }}>
                   Account Security
