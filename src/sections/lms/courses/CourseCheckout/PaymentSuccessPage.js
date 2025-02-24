@@ -3,12 +3,14 @@ import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { Box, Stack, Button, Divider, Typography } from '@mui/material';
+import { Stack, Button, Divider, Typography } from '@mui/material';
 
 import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { getAllStudentCourseOrders } from 'src/server/api/student';
+
+import Image from 'src/components/image';
 
 export default function PaymentSuccessPage() {
   const { studentCourseOrders } = useSelector((state) => ({
@@ -18,8 +20,6 @@ export default function PaymentSuccessPage() {
   console.log('studentCourseOrders =>', studentCourseOrders);
 
   const courseOrder = studentCourseOrders?.courseorders?.[0];
-
-  console.log('courseOrder', courseOrder);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -75,12 +75,14 @@ export default function PaymentSuccessPage() {
           <Divider sx={{ flexGrow: 1, height: 1, backgroundColor: '#EEEEEE' }} />
         </Stack>
         <Stack direction="row" px={3} spacing={2} alignItems="center">
-          <Box
-            component="img"
-            src={courseOrder?.course?.image?.url}
+          <Image
+            src={courseOrder?.course?.images?.[0]?.url}
             alt="Course"
-            sx={{ width: 80, height: 60, borderRadius: 1 }}
+            width={80}
+            height={60}
+            borderRadius={1}
           />
+
           <Stack sx={{ flex: 1, textAlign: 'left' }}>
             <Typography fontWeight="bold">{courseOrder?.course?.title}</Typography>
             <Typography variant="body2" color="text.secondary">
@@ -109,7 +111,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" mt={2} px={3} spacing={1}>
           <Typography fontWeight="bold">Order ID :</Typography>
-          <Typography>{courseOrder?.orderId}</Typography>
+          <Typography>{courseOrder?.order_id}</Typography>
         </Stack>
 
         <Stack spacing={2}>
@@ -138,7 +140,12 @@ export default function PaymentSuccessPage() {
               {courseOrder?.billing_address?.phone}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-              {courseOrder?.billing_address?.address}
+              <Typography variant="body2" sx={{ color: '#212B36' }}>
+                {courseOrder?.billing_address?.state?.name},
+                {courseOrder?.billing_address?.country?.name}-
+                {courseOrder?.billing_address?.pincode},
+                {courseOrder?.billing_address?.email}
+              </Typography>
             </Typography>
           </Stack>
         </Stack>
