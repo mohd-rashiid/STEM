@@ -25,10 +25,10 @@ export const createState = createAsyncThunk(
 
 export const getAllState = createAsyncThunk(
   'state/list',
-  async ({ page, search, dispatch, limit, country }) => {
+  async ({ page, search, dispatch, limit, countryId }) => {
     try {
       const response = await get(
-        `state/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&country=${country || ''}`
+        `state/all?page=${page || 1}&search=${search || ''}&limit=${limit || 5}&country=${countryId || ''}`
       );
       if (response) {
         return response;

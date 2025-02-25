@@ -131,7 +131,6 @@ const CheckoutPage = () => {
 
   // const finalPrice = offer_price || price; // final price after discount
   const razorpayOrderInfo = razorpayInfo?.razorPayOrder;
-  console.log('razorpayOrderInfo datas', razorpayInfo);
 
   const [addressForEdit, setAddressEdit] = useState({});
   const isModalOpen = useBoolean(false);
@@ -227,16 +226,18 @@ const CheckoutPage = () => {
   const referCode = watch('referral_code');
 
   useEffect(() => {
-    const datas = {
-      course: courseDetails?._id,
-      billing_address_id: selectedAddress?._id || null,
-      partner_code: referCode,
-    };
-    const credentials = {
-      state: datas,
-      dispatch,
-    };
-    dispatch(updateBaseOrderPurchase(credentials));
+    if (courseDetails?._id) {
+      const datas = {
+        course: courseDetails?._id,
+        billing_address_id: selectedAddress?._id || null,
+        partner_code: referCode,
+      };
+      const credentials = {
+        state: datas,
+        dispatch,
+      };
+      dispatch(updateBaseOrderPurchase(credentials));
+    }
   }, [courseDetails?._id, dispatch, referCode, selectedAddress?._id]);
 
   console.log(referCode);
@@ -434,7 +435,8 @@ const CheckoutPage = () => {
                         {address?.address}
                       </Typography>
                       <Typography variant="body2" color="gray">
-                        {address?.state?.name},{address?.district?.name} -{address?.pincode}
+                        {address?.state?.name},{address?.district?.name}
+                        {address?.pincode ? '-' : ''} {address?.pincode}
                       </Typography>
                       <Typography variant="body2" color="gray">
                         {address?.email}
