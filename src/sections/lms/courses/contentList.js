@@ -93,7 +93,7 @@ const ContentList = ({
     }
     const logged = checkUserLogged();
     if (logged || isEnrolled) {
-      navigate(paths.auth.course_content_view(id));
+      navigate(paths.public.course_content_view(id));
     }
   };
 

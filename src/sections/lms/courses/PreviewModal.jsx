@@ -9,7 +9,14 @@ import Scrollbar from 'src/components/scrollbar';
 
 import YoutubeAcademy from './YoutubeAcademy';
 
-export default function PreviewModal({ open, onClose, videoUrl, previewContents, title }) {
+export default function PreviewModal({
+  open,
+  onClose,
+  videoUrl,
+  previewContents,
+  title,
+  handleVideoClick,
+}) {
   const [currentVideo, setCurrentVideo] = useState(videoUrl);
 
   useEffect(() => {
@@ -18,9 +25,11 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
     }
   }, [open, videoUrl]);
 
-  const handleVideoChange = (newVideoUrl) => {
-    setCurrentVideo(newVideoUrl);
-  };
+  // const handleVideoChange = (newVideoUrl) => {
+  //   console.log('fdfdfdf',newVideoUrl);
+
+  //   setCurrentVideo(newVideoUrl);
+  // };
 
   return (
     <Dialog
@@ -85,7 +94,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
                   return (
                     <Box
                       key={index}
-                      onClick={() => handleVideoChange(content.video_url)}
+                      onClick={() => handleVideoClick(content.video_url)}
                       sx={{
                         display: 'flex',
                         alignItems: 'center',
@@ -161,4 +170,5 @@ PreviewModal.propTypes = {
     ),
   }),
   title: PropTypes.any,
+  handleVideoClick: PropTypes.any,
 };

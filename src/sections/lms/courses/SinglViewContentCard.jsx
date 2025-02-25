@@ -23,8 +23,10 @@ const CourseContentsCard = ({
   page,
   paths,
   Id,
+  setContentId,
 }) => {
   const [expanded, setExpanded] = useState({});
+  // const [selectedSubContentId, setSelectedSubContentId] = useState(Id);
 
   const toggleDescription = (key) => {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -39,6 +41,7 @@ const CourseContentsCard = ({
     }
     return false;
   };
+
   const getIcon = (item) => {
     if (isContentCompleted(item?.mainContent?._id)) {
       return TicIcon;
@@ -52,48 +55,69 @@ const CourseContentsCard = ({
     return BookIcon;
   };
 
-  return (
-    <Box p={1}>
-      <Typography variant="subtitle1" mb={2} fontSize={20}>
-        {courseDetails?.title}
-      </Typography>
-      <Typography fontWeight="bold" sx={{ color: '#989898' }}>
-        Contents ({academyContents?.total})
-      </Typography>
+  // const handleMainContentClick = (mainContentId) => {
+  //   setSelectedSubContentId(null);
+  //   onContentClick(mainContentId);
+  // };
 
+  // const handleSubContentClick = (subContentId) => {
+  //   setSelectedSubContentId(subContentId);
+  //   onContentClick(subContentId);
+  // };
+
+  return (
+    <Box>
+      <Box py={1} px={2.5}>
+        <Typography variant="subtitle1" mb={2} fontSize={20}>
+          {courseDetails?.title}
+        </Typography>
+        <Typography fontWeight="bold" sx={{ color: '#989898' }}>
+          Contents ({academyContents?.total})
+        </Typography>
+      </Box>
       <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
         {academyContents?.contents?.map((item, key) => (
           <Card
             key={key}
             sx={{
               borderRadius: 0,
-              py: 1,
               cursor: 'pointer',
               border: 'none',
               boxShadow: 'none',
-              backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent',
             }}
           >
-            <Link
-              // to={paths.public.course_content_view(item?.mainContent?._id)}
-              style={{ textDecoration: 'none' }}
-            >
+            <Link style={{ textDecoration: 'none' }}>
               <Box
                 display="flex"
                 alignItems="center"
+                py={1}
+                px={2.5}
                 justifyContent="space-between"
                 onClick={() => onContentClick(item?.mainContent?._id)}
+                sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
               >
-                <Box display="flex" alignItems="center" gap={1}>
-                  <CardMedia
-                    component="img"
-                    image={getIcon(item)}
-                    alt="icon"
-                    sx={{ width: 30, height: 30 }}
-                  />
-                  <Typography fontSize={14} sx={{ color: '#121212', fontWeight: 500 }}>
-                    {item?.mainContent?.title}
-                  </Typography>
+                <Box display="flex" flexDirection="column" gap={1}>
+                  <Box display="flex" alignItems="center" gap={1}>
+                    <CardMedia
+                      component="img"
+                      image={getIcon(item)}
+                      alt="icon"
+                      sx={{ width: 30, height: 30 }}
+                    />
+                    <Typography fontSize={14} sx={{ color: '#121212', fontWeight: 500 }}>
+                      {item?.mainContent?.title}
+                    </Typography>
+                  </Box>
+                  {!item?.subContents?.length > 0 && (
+                    <Box display="flex" gap={1} ml={4}>
+                      {item?.mainContent?.is_youtube && (
+                        <PlayCircleIcon sx={{ color: '#12121299', fontSize: 20 }} />
+                      )}
+                      {item?.mainContent?.is_pdf && (
+                        <TextSnippetIcon sx={{ color: '#12121299', fontSize: 20 }} />
+                      )}
+                    </Box>
+                  )}
                 </Box>
                 {item?.subContents?.length > 0 && (
                   <IconButton onClick={() => toggleDescription(key)}>
@@ -103,39 +127,30 @@ const CourseContentsCard = ({
               </Box>
             </Link>
 
-            {!item?.subContents?.length > 0 && (
-              <Box display="flex" gap={1} ml={4} mt={1}>
-                {item?.mainContent?.is_youtube && (
-                  <PlayCircleIcon sx={{ color: '#12121299', fontSize: 20 }} />
-                )}
-                {item?.mainContent?.is_pdf && (
-                  <TextSnippetIcon sx={{ color: '#12121299', fontSize: 20 }} />
-                )}
-              </Box>
-            )}
-
             {expanded[key] && (
-              <Box pl={4} pt={2}>
+              <Box>
                 {item?.subContents?.map((subItem, subKey) => (
-                  <Link
-                    key={subKey}
-                    // to={paths.public.course_content_view(subItem?._id)}
-                    style={{ textDecoration: 'none' }}
-                  >
+                  <Link key={subKey} style={{ textDecoration: 'none' }}>
                     <Box
                       display="flex"
                       alignItems="center"
-                      p={1}
-                      mb={2}
+                      mb={1.5}
+                      py={1.5}
+                      px={2.3}
                       onClick={() => onContentClick(subItem?._id)}
-                      sx={{ backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent' }}
+                      sx={{
+                        backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent',
+                        ml: 6,
+                        pl: 2,
+                        pr: 2,
+                      }}
                     >
                       <CardMedia
                         component="img"
                         image={BookIcon}
                         alt="icon"
-                        sx={{ width: 20, height: 20, mr: 1 }}
-                      />{' '}
+                        sx={{ width: 26, height: 26, mr: 1 }}
+                      />
                       <Typography sx={{ color: 'black' }} fontSize={14}>
                         {subItem?.title}
                       </Typography>
@@ -163,4 +178,5 @@ CourseContentsCard.propTypes = {
   studentCourses: PropTypes.any,
   onContentClick: PropTypes.any,
   Id: PropTypes.any,
+  setContentId: PropTypes.any,
 };
