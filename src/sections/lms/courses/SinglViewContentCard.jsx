@@ -94,15 +94,15 @@ const CourseContentsCard = ({
                       alt="icon"
                       sx={{ width: 30, height: 30 }}
                     />
-                    <Typography 
-                      fontSize={14} 
-                      sx={{ 
-                        color: '#121212', 
-                        fontWeight: 500, 
-                        whiteSpace: 'nowrap', 
-                        overflow: 'hidden', 
-                        textOverflow: 'ellipsis', 
-                        maxWidth: 'calc(100% - 40px)' // Adjust the maxWidth as needed
+                    <Typography
+                      fontSize={14}
+                      sx={{
+                        color: '#121212',
+                        fontWeight: 500,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        maxWidth: 'calc(100% - 40px)', // Adjust the maxWidth as needed
                       }}
                     >
                       {item?.mainContent?.title}
@@ -151,14 +151,14 @@ const CourseContentsCard = ({
                         alt="icon"
                         sx={{ width: 26, height: 26, mr: 1 }}
                       />
-                      <Typography 
-                        sx={{ 
-                          color: 'black', 
-                          fontSize: 14, 
-                          whiteSpace: 'nowrap', 
-                          overflow: 'hidden', 
-                          textOverflow: 'ellipsis', 
-                          maxWidth: 'calc(100% - 40px)' // Adjust the maxWidth as needed
+                      <Typography
+                        sx={{
+                          color: 'black',
+                          fontSize: 14,
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          maxWidth: 'calc(100% - 40px)', // Adjust the maxWidth as needed
                         }}
                       >
                         {subItem?.title}

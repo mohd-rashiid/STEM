@@ -90,7 +90,7 @@ export default function FreeCourseRightCard({
     <Box
       sx={{
         p: 1,
-        
+
         position: 'absolute',
         top: '50px',
         right: '100px',
