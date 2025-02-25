@@ -26,8 +26,8 @@ import {
   getAllCourseCategoryList,
 } from 'src/server/api/courses';
 
+import OspImageUploader from 'src/components/image-upload-new';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
 import RHFAutocompleteNew from 'src/components/hook-form/rhf-autocomplete';
 import FormProvider, {
   RHFEditor,
@@ -58,7 +58,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
 
   console.log(courseDetails);
 
-  const isUpdateData = !!courseDetails?._id;
+  // const isUpdateData = !!courseDetails?._id;
 
   console.log(role);
   // const handleClose = () => {
@@ -245,30 +245,30 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   //   });
   // }, [courseDetails]);
 
-  const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
-    if (type === 'remove') {
-      const newImage = courseImagePreview?.filter((i) => i?.public_id !== newImageId);
-      if (newImageId) {
-        const credential = {
-          state: {
-            ...courseDetails,
-            images: newImage,
-          },
-          CourseId: courseDetails?._id,
-          dispatch,
-        };
-        dispatch(updateCourseDetails(credential));
-      }
-    }
-    // if (type === "add") {
-    //   const newImage = [...imagesPreview, newImageObj]
-    //   if (newImageId && newImage) {
-    //     dispatch(
-    //       updateCountryDetails({ ...productDetails, images: newImage }, params.id)
-    //     )
-    //   }
-    // }
-  };
+  // const updateProductWhenImageChange = (newImageId, type, newImageObj) => {
+  //   if (type === 'remove') {
+  //     const newImage = courseImagePreview?.filter((i) => i?.public_id !== newImageId);
+  //     if (newImageId) {
+  //       const credential = {
+  //         state: {
+  //           ...courseDetails,
+  //           images: newImage,
+  //         },
+  //         CourseId: courseDetails?._id,
+  //         dispatch,
+  //       };
+  //       dispatch(updateCourseDetails(credential));
+  //     }
+  //   }
+  //   // if (type === "add") {
+  //   //   const newImage = [...imagesPreview, newImageObj]
+  //   //   if (newImageId && newImage) {
+  //   //     dispatch(
+  //   //       updateCountryDetails({ ...productDetails, images: newImage }, params.id)
+  //   //     )
+  //   //   }
+  //   // }
+  // };
 
   const onSubmit = handleSubmit(async (data) => {
     console.log(data);
@@ -461,18 +461,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         </Grid>
         <Grid container spacing={6} py={1}>
           <Grid item md={6} lg={6}>
-            <FileUploadCustom
-              uploadUrl="stemxpert"
+            <OspImageUploader
               setImagesPreview={setCourseImagePreview}
               imagesPreview={courseImagePreview}
-              title="Upload Image"
-              isMultiple
-              // type="course"
-              // theme="course"
-              // isLogo={true}
-              imageSize={4}
-              onChangeUpdate={updateProductWhenImageChange}
-              isUpdate={isUpdateData}
+              folder="course"
             />
           </Grid>
           <Grid item md={6} lg={6}>
