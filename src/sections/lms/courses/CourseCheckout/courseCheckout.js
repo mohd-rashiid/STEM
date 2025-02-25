@@ -23,6 +23,9 @@ import {
   LinearProgress,
 } from '@mui/material';
 
+import { useRouter } from 'src/routes/hooks';
+import { paths } from 'src/routes/routes/paths';
+
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import Paytm from 'src/assets/other/Paytm.svg';
@@ -32,6 +35,7 @@ import MasterCard from 'src/assets/other/Mastercard.svg';
 import RazorPayLogo from 'src/assets/other/Razorpay.svg';
 import CardVisaLogo from 'src/assets/other/CardVisa.svg';
 import { CheckPartnerCode } from 'src/server/api/school';
+import { clearRazorPayInfo } from 'src/server/store/courses';
 import { getPublicSettingData } from 'src/server/api/settings';
 import {
   // updateOrderDetails,
@@ -92,6 +96,8 @@ export const RegisterAcademySchema = (selectedAddress = null) =>
 
 const CheckoutPage = () => {
   const dispatch = useDispatch();
+  const router = useRouter();
+
   const param = useParams();
   const { enqueueSnackbar } = useSnackbar();
   const Razorpay = useRazorpay();
@@ -104,6 +110,7 @@ const CheckoutPage = () => {
     publicSettingsDetails,
     razorpayInfo,
     // razorpayVerifyInfo,
+    // purchase,
     partnerCodesCheck,
   } = useSelector((state) => ({
     billingAddresses: state.Course.billingAddresses,
@@ -113,6 +120,7 @@ const CheckoutPage = () => {
     publicSettingsDetails: state.settings.publicSettingsDetails,
     razorpayInfo: state.Course.razorpayInfo,
     razorpayVerifyInfo: state.Course.razorpayVerifyInfo,
+    purchase: state.Course.purchase,
     partnerCodesCheck: state.school.checkPartnerCodes,
   }));
 
@@ -123,6 +131,7 @@ const CheckoutPage = () => {
 
   // const finalPrice = offer_price || price; // final price after discount
   const razorpayOrderInfo = razorpayInfo?.razorPayOrder;
+  console.log('razorpayOrderInfo datas', razorpayInfo);
 
   const [addressForEdit, setAddressEdit] = useState({});
   const isModalOpen = useBoolean(false);
@@ -132,6 +141,13 @@ const CheckoutPage = () => {
   const [selectedAddress, setSelectedAddress] = useState(null);
 
   // api calls
+
+  useEffect(() => {
+    if (razorpayInfo?.razorPayOrder) {
+      dispatch(clearRazorPayInfo());
+    }
+  }, [dispatch, razorpayInfo?.razorPayOrder]);
+
   useEffect(() => {
     const credentials = {
       courseId,
@@ -274,8 +290,6 @@ const CheckoutPage = () => {
 
   // step 2 (call razorpay order after valid address )
   const handleCreateRazorpayOrder = (billing_address) => {
-    console.log('billing_address_id', billing_address);
-
     if (!selectedAddress?._id) {
       setSelectedAddress(billing_address);
     }
@@ -310,11 +324,16 @@ const CheckoutPage = () => {
 
       handler: async (res) => {
         try {
-          console.log('payment response', res);
           // dispatch(verifyRazorpayOrder(res));
+          if (res.razorpay_payment_id) {
+            router.push(paths.public.payment_successpage(courseId));
+          } else {
+            router.push(paths.public.payment_failurepage(courseId));
+          }
         } catch (error) {
           console.log('error', error);
           enqueueSnackbar('payment verification failed, try again', { variant: 'error' });
+          router.push(paths.public.payment_failurepage(courseId));
         }
       },
       notes: {

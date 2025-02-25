@@ -13,6 +13,7 @@ import {
   updateStudentDetails,
   getAllStudentResourses,
   getAllStudentCertificate,
+  getAllStudentCourseOrders,
   createCompletedStudentCourseContent,
 } from '../api/student';
 
@@ -24,6 +25,7 @@ export const studentSlice = createSlice({
     // students
     studentResources: {},
     studentCertificates: {},
+    studentCourseOrders: {},
     students: {},
     grades: {},
     checkIscompleted: {},
@@ -197,6 +199,19 @@ export const studentSlice = createSlice({
       state.error = action.error;
     },
 
+    // get all student courseOrders
+    [getAllStudentCourseOrders.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentCourseOrders.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCourseOrders = action.payload;
+      state.error = {};
+    },
+    [getAllStudentCourseOrders.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // update students details
     [updateStudentDetails.pending]: (state) => {
       state.loading = true;

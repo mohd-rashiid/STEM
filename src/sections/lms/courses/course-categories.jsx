@@ -54,7 +54,7 @@ function CourseCategories({
     slidesToScroll: 5,
     autoplay: false,
     autoplaySpeed: 3000,
-    variableWidth: false,
+    variableWidth: true,
     centerMode: false,
     centerPadding: '60px',
   };
@@ -74,7 +74,7 @@ function CourseCategories({
   return (
     <Box sx={{ py: 2, ...sx }} {...other} position="relative">
       {/* Navigation Buttons */}
-      <ArrowBackIosNewIcon
+      <Box
         onClick={handlePrev}
         sx={{
           position: 'absolute',
@@ -83,10 +83,25 @@ function CourseCategories({
           transform: 'translateY(-50%)',
           zIndex: 10,
           cursor: 'pointer',
-          fontSize: 'small',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'white',
+          boxShadow: 2,
+          borderRadius: '50%',
+          width: 34,
+          height: 34,
         }}
-      />
-      <ArrowForwardIosIcon
+      >
+        <ArrowBackIosNewIcon
+          sx={{
+            fontSize: 'medium',
+            color: colors.stem_blue,
+          }}
+        />
+      </Box>
+
+      <Box
         onClick={handleNext}
         sx={{
           position: 'absolute',
@@ -95,9 +110,23 @@ function CourseCategories({
           transform: 'translateY(-50%)',
           zIndex: 10,
           cursor: 'pointer',
-          fontSize: 'small',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'white',
+          boxShadow: 2,
+          borderRadius: '50%',
+          width: 34,
+          height: 34,
         }}
-      />
+      >
+        <ArrowForwardIosIcon
+          sx={{
+            fontSize: 'medium',
+            color: colors.stem_blue,
+          }}
+        />
+      </Box>
 
       {/* First Carousel */}
       <Box sx={{ position: 'relative', mb: 2 }}>

@@ -27,13 +27,13 @@ export const paths = {
     academy_landing: ROOTS.LMS,
     academy_login: '/academy-login',
     academy_regstration: '/academy-registration',
-
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
     quick_register: (id) => `/academy-quick-register/${id}`,
     course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
-
     student_courses: `${ROOTS.LMS}/courses`,
+    payment_successpage: (id) => `${ROOTS.LMS}/payment-success/${id}`,
+    payment_failurepage: (id) => `${ROOTS.LMS}/payment-failure/${id}`,
   },
 
   // AUTH

@@ -9,6 +9,7 @@ import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
 
 import StudentResourses from './StudentResourses';
+import StudentCourseOrders from './StudentCourseOrders';
 import StudentCertificateList from './StudentCertificate';
 import AccountGeneral from '../Common/Auth/profile/account-general';
 import AccountChangePassword from '../Common/Auth/profile/account-change-password';
@@ -22,6 +23,11 @@ const TABS = [
     icon: <Iconify icon="solar:user-id-bold" width={24} />,
   },
   {
+    value: 'my-orders',
+    label: 'My Orders',
+    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+  },
+  {
     value: 'certificates',
     label: 'Certificates',
     icon: <Iconify icon="solar:user-id-bold" width={24} />,
@@ -29,11 +35,6 @@ const TABS = [
   {
     value: 'resources',
     label: 'Resources',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
-  },
-  {
-    value: 'my-orders',
-    label: 'My Orders',
     icon: <Iconify icon="solar:user-id-bold" width={24} />,
   },
 ];
@@ -85,6 +86,7 @@ export default function StudentProfileView() {
                 {currentTab === 'resources' && <StudentResourses />}
 
                 {currentTab === 'certificates' && <StudentCertificateList />}
+                {currentTab === 'my-orders' && <StudentCourseOrders />}
               </Box>
             </Box>
           </Box>

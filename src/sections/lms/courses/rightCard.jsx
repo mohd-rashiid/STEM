@@ -59,7 +59,7 @@ export default function RightCard({
   // eslint-disable-next-line no-unsafe-optional-chaining
   const lastElement = courseDetails?.topics_covered?.length - 1;
   const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
-  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(' ');
+  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
 
   return (
     <Box
@@ -302,7 +302,7 @@ export default function RightCard({
                       Discount
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                      ₹{discountPrice?.toFixed(2)}
+                      ₹{discountPrice ? discountPrice?.toFixed(2) : '0'}
                     </Typography>
                   </Stack>
 
@@ -313,7 +313,10 @@ export default function RightCard({
                       Total
                     </Typography>
                     <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
-                      ₹{courseDetails?.offer_price}
+                      ₹
+                      {courseDetails?.offer_price !== 0
+                        ? courseDetails?.offer_price
+                        : courseDetails?.price}
                     </Typography>
                   </Stack>
                 </Box>
@@ -351,6 +354,7 @@ export default function RightCard({
           title={courseDetails?.title}
           open={openModal}
           videoUrl={currentVideoUrl}
+          handleVideoClick={handleVideoClick}
           onClose={handleCloseModal}
           previewContents={previewContents}
         />

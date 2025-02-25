@@ -15,7 +15,6 @@ import {
   Tabs,
   Stack,
   Button,
-  Container,
   CardMedia,
   Typography,
   IconButton,
@@ -61,26 +60,46 @@ export default function AcademyContentView({ minimal }) {
   const [sortedContents, setSortedContents] = useState([]);
   const [currentContentIndex, setCurrentContentIndex] = useState(-1);
   const [contentId, setContentId] = useState(null);
-  const [currentSubContentIndex, setCurrentSubContentIndex] = useState(0); // Track sub-content index
+  const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
 
+  // Set initial contentId to the first content's ID
   useEffect(() => {
     if (academyContents?.contents?.length > 0 && !contentId) {
       setContentId(academyContents.contents[0]._id);
     }
   }, [academyContents, contentId]);
 
+  // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
-    const filterData = {
-      course: params?.id,
-    };
+    if (contentId && sortedContents.length > 0) {
+      let foundContentIndex = -1;
+      let foundSubIndex = -1;
 
-    const credentials = {
-      search: '',
-      page: '',
-      limit: '',
-      state: { filterData },
-    };
+      sortedContents.forEach((content, index) => {
+        if (content.mainContent._id === contentId) {
+          foundContentIndex = index;
+          foundSubIndex = -1;
+        } else {
+          content.subContents.forEach((sub, subIndex) => {
+            if (sub._id === contentId) {
+              foundContentIndex = index;
+              foundSubIndex = subIndex;
+            }
+          });
+        }
+      });
 
+      if (foundContentIndex !== -1) {
+        setCurrentContentIndex(foundContentIndex);
+        setCurrentSubContentIndex(foundSubIndex);
+      }
+    }
+  }, [contentId, sortedContents]);
+
+  // Fetch student courses and content data
+  useEffect(() => {
+    const filterData = { course: params?.id };
+    const credentials = { search: '', page: '', limit: '', state: { filterData } };
     dispatch(getStudentCourses(credentials));
   }, [dispatch, params?.id]);
 
@@ -96,7 +115,7 @@ export default function AcademyContentView({ minimal }) {
         })
       );
     }
-  }, [dispatch, academycontentDetails, params?.id, pageContent]);
+  }, [dispatch, params?.id, pageContent]);
 
   useEffect(() => {
     if (contentId) {
@@ -106,108 +125,113 @@ export default function AcademyContentView({ minimal }) {
 
   useEffect(() => {
     if (params?.id) {
-      const credentials = {
-        courseId: params?.id,
-        dispatch,
-      };
-      dispatch(getallContentsWithsubcontents(credentials));
+      dispatch(getallContentsWithsubcontents({ courseId: params?.id, dispatch }));
     }
   }, [params?.id, dispatch]);
 
   useEffect(() => {
-    if (academycontentDetails?.content?.video_url) setActiveTab('video');
-    else if (
-      academycontentDetails?.content?.pdf_url ||
-      academycontentDetails?.content?.training_pdf_url
-    )
-      setActiveTab('document');
-  }, [academycontentDetails]);
+    setSortedContents(academyContentsAll?.contents || []);
+  }, [academyContentsAll]);
 
-  useEffect(() => {
-    if (courseDetails?._id) {
-      dispatch(
-        getAcademyCourseContents({
-          page: pageContent,
-          search: '',
-          limit: 10,
-          courseId: courseDetails?._id,
-          dispatch,
-        })
-      );
-    }
-  }, [dispatch, academycontentDetails, courseDetails?._id, pageContent]);
-
-  useEffect(() => {
-    if (academyContentsAll?.contents) {
-      setSortedContents(academyContentsAll.contents);
-
-      const currentIndex = academyContentsAll?.contents?.findIndex(
-        (content) => content?.mainContent?._id === params?.id
-      );
-      setCurrentContentIndex(currentIndex);
-    }
-  }, [academyContentsAll, params?.id]);
-
+  // Handle next content navigation
   const handleNext = () => {
     const currentContent = sortedContents[currentContentIndex];
     const subContents = currentContent?.subContents || [];
 
-    // Check if there are sub-contents and if the current sub-content index is within bounds
-    if (subContents.length > 0 && currentSubContentIndex < subContents.length - 1) {
-      // Move to the next sub-content
-      setCurrentSubContentIndex((prev) => prev + 1);
-      setContentId(subContents[currentSubContentIndex + 1]._id);
-    } else {
-      // Move to the next main content
-      // eslint-disable-next-line no-lonely-if
-      if (currentContentIndex < sortedContents.length - 1) {
+    if (currentSubContentIndex === -1) {
+      if (subContents.length > 0) {
+        setCurrentSubContentIndex(0);
+        setContentId(subContents[0]._id);
+      } else if (currentContentIndex < sortedContents.length - 1) {
         const nextContent = sortedContents[currentContentIndex + 1];
+        setContentId(nextContent.mainContent._id);
         setCurrentContentIndex((prev) => prev + 1);
-        setContentId(nextContent?.mainContent?._id);
-        setCurrentSubContentIndex(0); // Reset sub-content index
       }
+    } else if (currentSubContentIndex < subContents.length - 1) {
+      const nextSubIndex = currentSubContentIndex + 1;
+      setCurrentSubContentIndex(nextSubIndex);
+      setContentId(subContents[nextSubIndex]._id);
+    } else if (currentContentIndex < sortedContents.length - 1) {
+      const nextContent = sortedContents[currentContentIndex + 1];
+      setContentId(nextContent.mainContent._id);
+      setCurrentContentIndex((prev) => prev + 1);
+      setCurrentSubContentIndex(-1);
     }
   };
 
+  // Handle previous content navigation
   const handlePrevious = () => {
     const currentContent = sortedContents[currentContentIndex];
     const subContents = currentContent?.subContents || [];
 
-    // Check if there are sub-contents and if the current sub-content index is within bounds
-    if (subContents.length > 0 && currentSubContentIndex > 0) {
-      // Move to the previous sub-content
-      setCurrentSubContentIndex((prev) => prev - 1);
-      setContentId(subContents[currentSubContentIndex - 1]._id);
-    } else {
-      // Move to the previous main content
-      // eslint-disable-next-line no-lonely-if
-      if (currentContentIndex > 0) {
-        const previousContent = sortedContents[currentContentIndex - 1];
+    if (currentSubContentIndex > 0) {
+      const prevSubIndex = currentSubContentIndex - 1;
+      setCurrentSubContentIndex(prevSubIndex);
+      setContentId(subContents[prevSubIndex]._id);
+    } else if (currentSubContentIndex === 0) {
+      setCurrentSubContentIndex(-1);
+      setContentId(currentContent.mainContent._id);
+    } else if (currentContentIndex > 0) {
+      const prevContent = sortedContents[currentContentIndex - 1];
+      const prevSubs = prevContent.subContents || [];
+      if (prevSubs.length > 0) {
         setCurrentContentIndex((prev) => prev - 1);
-        setContentId(previousContent?.mainContent?._id);
-        // eslint-disable-next-line no-unsafe-optional-chaining
-        setCurrentSubContentIndex(previousContent?.subContents?.length - 1 || 0); // Reset sub-content index
+        setCurrentSubContentIndex(prevSubs.length - 1);
+        setContentId(prevSubs[prevSubs.length - 1]._id);
+      } else {
+        setContentId(prevContent.mainContent._id);
+        setCurrentContentIndex((prev) => prev - 1);
       }
     }
   };
 
-  const handleContentClick = (Id) => {
-    setContentId(Id);
-    setCurrentSubContentIndex(0); // Reset sub-content index when a new main content is selected
+  // Get title for next content
+  const getNextContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex === -1) {
+      return subContents[0]?.title || sortedContents[currentContentIndex + 1]?.mainContent?.title;
+    }
+    if (currentSubContentIndex < subContents.length - 1) {
+      return subContents[currentSubContentIndex + 1]?.title;
+    }
+    return sortedContents[currentContentIndex + 1]?.mainContent?.title;
   };
 
+  // Get title for previous content
+  const getPreviousContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex > 0) {
+      return subContents[currentSubContentIndex - 1]?.title;
+    }
+    if (currentSubContentIndex === 0) {
+      return currentContent.mainContent.title;
+    }
+    const prevContent = sortedContents[currentContentIndex - 1];
+    const prevSubs = prevContent?.subContents || [];
+    return prevSubs[prevSubs.length - 1]?.title || prevContent?.mainContent?.title;
+  };
+
+  // Handle content card click
+  const handleContentClick = (Id) => {
+    setContentId(Id);
+  };
+
+  // Tabs setup based on content type
   const TABS = [];
   if (academycontentDetails?.content?.video_url) TABS.push({ value: 'video', label: 'Video' });
-  if (academycontentDetails?.content?.pdf_url)
-    TABS.push({ value: 'document', label: 'Support Materials' });
+  if (academycontentDetails?.content?.pdf_url) TABS.push({ value: 'document', label: 'Materials' });
   TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
 
   return (
-    <Container maxWidth="xl" sx={{ borderTop: '1px solid  #D3D3D3' }}>
+    <Box sx={{ borderTop: '1px solid #D3D3D3' }}>
       <MetaHelmet title="Content" />
 
       <Grid container spacing={3} pt={3}>
-        <Grid item md={3} sx={{ borderRight: '1px solid  #D3D3D3' }}>
+        <Grid item md={3} sx={{ borderRight: '1px solid #D3D3D3' }}>
           <CourseContentsCard
             studentCourses={studentCourses}
             setPageContent={setPageContent}
@@ -226,54 +250,38 @@ export default function AcademyContentView({ minimal }) {
             <DashboardLoading />
           ) : (
             <>
+              {/* Breadcrumb and Navigation Buttons */}
               <Stack direction="row" alignItems="center" spacing={1} mb={2}>
                 <IconButton onClick={() => navigate(paths.public.academy_landing)}>
                   <HomeIcon fontSize="small" sx={{ color: '#989898' }} />
                 </IconButton>
-                <Link
-                  to={paths.public.student_courses}
-                  style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
-                >
-                  <Typography variant="subtitle2" color="text.secondary">
-                    <Typography component="span" variant="subtitle2" color="text.secondary" pr={1}>
-                      /
-                    </Typography>{' '}
-                    My Learning
+                {/* Breadcrumb links */}
+                <Link to={paths.public.student_courses} style={{ textDecoration: 'none' }}>
+                  <Typography variant="subtitle2" color="textSecondary">
+                    / My Learning
                   </Typography>
                 </Link>
-                <Link
-                  to={paths.public.course_view(courseTitle)}
-                  style={{ textDecoration: 'none', color: '#989898', fontWeight: 'bold' }}
-                >
-                  <Typography variant="subtitle2" color="text.secondary">
-                    <Typography component="span" variant="subtitle2" color="text.secondary" pr={1}>
-                      /
-                    </Typography>{' '}
-                    Course Details
+                <Link to={paths.public.course_view(courseTitle)} style={{ textDecoration: 'none' }}>
+                  <Typography variant="subtitle2" color="textSecondary">
+                    / Course Details
                   </Typography>
                 </Link>
               </Stack>
-              <Box display="flex" flexDirection="column" mb={2}>
-                <Typography fontSize={24} fontWeight={700} mt={1}>
-                  {academycontentDetails?.content?.main_content
-                    ? academycontentDetails?.content?.main_content?.title
-                    : academycontentDetails?.content?.title}
+
+              <Box mb={2}>
+                <Typography fontSize={24} fontWeight={700}>
+                  {academycontentDetails?.content?.main_content?.title ||
+                    academycontentDetails?.content?.title}
                 </Typography>
               </Box>
 
-              <Stack mt={2} mr={2} display="flex" flexDirection="column">
+              <Stack mt={2} mr={2}>
                 <Box display="flex" alignItems="center" justifyContent="space-between">
                   <Tabs
-                    className="content-tab"
                     value={activeTab}
                     onChange={(e, newValue) => setActiveTab(newValue)}
                     sx={{
-                      px: 2,
-                      display: 'inline-block',
-                      '& .MuiTabs-indicator': {
-                        backgroundColor: '#1A447B',
-                        height: '2px',
-                      },
+                      '& .MuiTabs-indicator': { backgroundColor: '#1A447B' },
                     }}
                   >
                     {TABS.map((tab) => (
@@ -282,11 +290,8 @@ export default function AcademyContentView({ minimal }) {
                         value={tab.value}
                         label={tab.label}
                         sx={{
-                          '&.Mui-selected': {
-                            color: '#1A447B',
-                          },
+                          '&.Mui-selected': { color: '#1A447B' },
                           textTransform: 'none',
-                          fontSize: '14px',
                         }}
                       />
                     ))}
@@ -347,11 +352,7 @@ export default function AcademyContentView({ minimal }) {
                               fontSize: '14px',
                             }}
                           >
-                            {currentContentIndex > 0
-                              ? sortedContents[currentContentIndex - 1]?.mainContent?.title
-                              : sortedContents[currentContentIndex]?.subContents[
-                                  currentSubContentIndex - 1
-                                ]?.title}
+                            {getPreviousContentTitle()}
                           </Typography>
                         </m.div>
                       </Box>
@@ -361,11 +362,12 @@ export default function AcademyContentView({ minimal }) {
                     <Button
                       variant="outlined"
                       onClick={handleNext}
+                      // eslint-disable-next-line no-unsafe-optional-chaining
                       disabled={
-                        currentContentIndex >= sortedContents.length - 1 &&
-                        currentSubContentIndex >=
+                        currentContentIndex === sortedContents.length - 1 &&
+                        currentSubContentIndex ===
                           // eslint-disable-next-line no-unsafe-optional-chaining
-                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || 0)
+                          sortedContents[currentContentIndex]?.subContents?.length - 1
                       }
                       sx={{
                         color: '#12121299',
@@ -419,11 +421,7 @@ export default function AcademyContentView({ minimal }) {
                               fontSize: '14px',
                             }}
                           >
-                            {currentContentIndex < sortedContents.length - 1
-                              ? sortedContents[currentContentIndex + 1]?.mainContent?.title
-                              : sortedContents[currentContentIndex]?.subContents[
-                                  currentSubContentIndex + 1
-                                ]?.title}
+                            {getNextContentTitle()}
                           </Typography>
                         </m.div>
                       </Box>
@@ -432,25 +430,21 @@ export default function AcademyContentView({ minimal }) {
                 </Box>
 
                 {academycontentDetails?.content?.is_sub_content && (
-                  <Box display="flex" alignItems="center" px={2} mb={3} mt={1} gap={1}>
-                    <CardMedia
-                      component="img"
-                      image={BookImage}
-                      alt="Book Image"
-                      sx={{ width: 20, height: 20, mt: '15px' }}
-                    />
-                    <Typography fontSize={15} mt={2} fontWeight="bold">
-                      Subcontent : {academycontentDetails?.content?.title}
+                  <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
+                    <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
+                    <Typography fontWeight="bold">
+                      Subcontent: {academycontentDetails?.content?.title}
                     </Typography>
                   </Box>
                 )}
+
                 <TabContent activeTab={activeTab} studentCourses={studentCourses} />
               </Stack>
             </>
           )}
         </Grid>
       </Grid>
-    </Container>
+    </Box>
   );
 }
 
