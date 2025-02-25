@@ -26,7 +26,6 @@ const CourseContentsCard = ({
   setContentId,
 }) => {
   const [expanded, setExpanded] = useState({});
-  // const [selectedSubContentId, setSelectedSubContentId] = useState(Id);
 
   const toggleDescription = (key) => {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -55,16 +54,6 @@ const CourseContentsCard = ({
     return BookIcon;
   };
 
-  // const handleMainContentClick = (mainContentId) => {
-  //   setSelectedSubContentId(null);
-  //   onContentClick(mainContentId);
-  // };
-
-  // const handleSubContentClick = (subContentId) => {
-  //   setSelectedSubContentId(subContentId);
-  //   onContentClick(subContentId);
-  // };
-
   return (
     <Box>
       <Box py={1} px={2.5}>
@@ -92,19 +81,30 @@ const CourseContentsCard = ({
                 alignItems="center"
                 py={1}
                 px={2.5}
+                pr={7}
                 justifyContent="space-between"
                 onClick={() => onContentClick(item?.mainContent?._id)}
                 sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
               >
-                <Box display="flex" flexDirection="column" gap={1}>
-                  <Box display="flex" alignItems="center" gap={1}>
+                <Box display="flex" flexDirection="column" gap={1} sx={{ width: '100%' }}>
+                  <Box display="flex" alignItems="center" gap={1} sx={{ width: '100%' }}>
                     <CardMedia
                       component="img"
                       image={getIcon(item)}
                       alt="icon"
                       sx={{ width: 30, height: 30 }}
                     />
-                    <Typography fontSize={14} sx={{ color: '#121212', fontWeight: 500 }}>
+                    <Typography 
+                      fontSize={14} 
+                      sx={{ 
+                        color: '#121212', 
+                        fontWeight: 500, 
+                        whiteSpace: 'nowrap', 
+                        overflow: 'hidden', 
+                        textOverflow: 'ellipsis', 
+                        maxWidth: 'calc(100% - 40px)' // Adjust the maxWidth as needed
+                      }}
+                    >
                       {item?.mainContent?.title}
                     </Typography>
                   </Box>
@@ -134,7 +134,7 @@ const CourseContentsCard = ({
                     <Box
                       display="flex"
                       alignItems="center"
-                      mb={1.5}
+                      mb={1.3}
                       py={1.5}
                       px={2.3}
                       onClick={() => onContentClick(subItem?._id)}
@@ -151,7 +151,16 @@ const CourseContentsCard = ({
                         alt="icon"
                         sx={{ width: 26, height: 26, mr: 1 }}
                       />
-                      <Typography sx={{ color: 'black' }} fontSize={14}>
+                      <Typography 
+                        sx={{ 
+                          color: 'black', 
+                          fontSize: 14, 
+                          whiteSpace: 'nowrap', 
+                          overflow: 'hidden', 
+                          textOverflow: 'ellipsis', 
+                          maxWidth: 'calc(100% - 40px)' // Adjust the maxWidth as needed
+                        }}
+                      >
                         {subItem?.title}
                       </Typography>
                     </Box>

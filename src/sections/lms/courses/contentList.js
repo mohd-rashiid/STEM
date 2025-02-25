@@ -112,7 +112,7 @@ const ContentList = ({
           {contentToShow?.map((item, key) => (
             <Grid key={key} md={12} mb={2}>
               <Card
-                onClick={() => handleContentViewClick(item?._id)}
+                onClick={() => handleContentViewClick(courseDetails?._id)}
                 sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer' }}
               >
                 <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
