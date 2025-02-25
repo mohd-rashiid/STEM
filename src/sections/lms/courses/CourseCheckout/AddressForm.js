@@ -237,7 +237,7 @@ function AddressForm({ control, watch, countryCode, setCountryCode }) {
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <RHFTextField label="Pin code" name="pincode" />
+          <RHFTextField label="Zip/Pin code" name="pincode" />
         </Grid>
       </Grid>
     </>

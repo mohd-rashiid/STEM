@@ -351,9 +351,6 @@ export const updateBaseOrderPurchase = createAsyncThunk(
       const response = await post(URL, state);
 
       if (response) {
-        console.log('update crete razpy order=>', response);
-
-        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -372,7 +369,6 @@ export const createRazorpayOrder = createAsyncThunk(
       const response = await post(URL, { type: 'COURSE' });
 
       if (response) {
-        console.log('response crete razpy order=>', response);
         dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
