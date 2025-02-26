@@ -8,8 +8,9 @@ import CourseItem from './course-item';
 
 // ----------------------------------------------------------------------
 
-export default function CourseList({ course, page, setPage, total }) {
+export default function CourseList({ course, page, setPage, total, handileSetPage }) {
   const totalPages = Math.ceil(total / 12);
+
   return (
     <>
       {course?.length > 0 && (
@@ -17,7 +18,7 @@ export default function CourseList({ course, page, setPage, total }) {
           <Pagination
             count={totalPages}
             page={page}
-            onChange={(e, value) => setPage(value)}
+            onChange={handileSetPage}
             className="custom-pagination"
           />
         </Stack>
@@ -46,4 +47,5 @@ CourseList.propTypes = {
   page: PropTypes.number,
   total: PropTypes.number,
   setPage: PropTypes.func,
+  handileSetPage: PropTypes.any,
 };

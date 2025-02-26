@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 import { Link } from 'react-router-dom';
@@ -278,6 +279,7 @@ export default function AcademyContentView({ minimal }) {
               <Stack mt={2} mr={2}>
                 <Box display="flex" alignItems="center" justifyContent="space-between">
                   <Tabs
+                    className="content-tab"
                     value={activeTab}
                     onChange={(e, newValue) => setActiveTab(newValue)}
                     sx={{
@@ -304,7 +306,10 @@ export default function AcademyContentView({ minimal }) {
                       onClick={handlePrevious}
                       disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
                       sx={{
-                        color: '#12121299',
+                        color:
+                          currentContentIndex <= 0 && currentSubContentIndex <= 0
+                            ? '#ACACAC'
+                            : '#121212', // Gray if first content, black otherwise
                         borderColor: '#ACACAC',
                         textTransform: 'none',
                         borderRadius: '24px',
@@ -317,11 +322,33 @@ export default function AcademyContentView({ minimal }) {
                         height: '44px',
                         overflow: 'hidden',
                         position: 'relative',
+                        '&.Mui-disabled': {
+                          color: '#ACACAC', // Gray when disabled
+                          borderColor: '#ACACAC', // Optional: Gray border when disabled
+                        },
                       }}
                     >
                       <Box sx={{ display: 'flex', gap: 0.7 }}>
-                        <SkipPreviousIcon fontSize="small" />
-                        <Typography variant="body2" sx={{ fontWeight: 400, fontSize: '12px' }}>
+                        <SkipPreviousIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212', // Gray if first content, black otherwise
+                          }}
+                        />
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: '12px',
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212', // Gray if first content, black otherwise
+                          }}
+                        >
                           Previous
                         </Typography>
                       </Box>
@@ -347,7 +374,10 @@ export default function AcademyContentView({ minimal }) {
                         >
                           <Typography
                             sx={{
-                              color: '#12121299',
+                              color:
+                                currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                  ? '#ACACAC'
+                                  : '#121212', // Gray if first content, black otherwise
                               fontWeight: 500,
                               fontSize: '14px',
                             }}
@@ -362,15 +392,18 @@ export default function AcademyContentView({ minimal }) {
                     <Button
                       variant="outlined"
                       onClick={handleNext}
-                      // eslint-disable-next-line no-unsafe-optional-chaining
                       disabled={
                         currentContentIndex === sortedContents.length - 1 &&
                         currentSubContentIndex ===
-                          // eslint-disable-next-line no-unsafe-optional-chaining
-                          sortedContents[currentContentIndex]?.subContents?.length - 1
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
                       }
                       sx={{
-                        color: '#12121299',
+                        color:
+                          currentContentIndex === sortedContents.length - 1 &&
+                          currentSubContentIndex ===
+                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                            ? '#ACACAC' // Gray if last content
+                            : '#121212', // Black otherwise
                         borderColor: '#ACACAC',
                         textTransform: 'none',
                         borderRadius: '24px',
@@ -383,16 +416,39 @@ export default function AcademyContentView({ minimal }) {
                         height: '44px',
                         overflow: 'hidden',
                         position: 'relative',
+                        '&.Mui-disabled': {
+                          color: '#ACACAC', // Gray when disabled
+                          borderColor: '#ACACAC', // Optional: Gray border when disabled
+                        },
                       }}
                     >
                       <Box sx={{ display: 'flex', gap: 0.7 }}>
                         <Typography
                           variant="body2"
-                          sx={{ fontWeight: 400, color: '#121212', fontSize: '12px' }}
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: '12px',
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC' // Gray if last content
+                                : '#121212', // Black otherwise
+                          }}
                         >
                           Next
                         </Typography>
-                        <SkipNextIcon sx={{ color: '#121212' }} fontSize="small" />
+                        <SkipNextIcon
+                          sx={{
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC' // Gray if last content
+                                : '#121212', // Black otherwise
+                          }}
+                          fontSize="small"
+                        />
                       </Box>
 
                       {/* Auto Scrolling Text on Hover Only */}
@@ -416,7 +472,14 @@ export default function AcademyContentView({ minimal }) {
                         >
                           <Typography
                             sx={{
-                              color: '#121212',
+                              color:
+                                currentContentIndex === sortedContents.length - 1 &&
+                                currentSubContentIndex ===
+                                  // eslint-disable-next-line no-unsafe-optional-chaining
+                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
+                                    -1)
+                                  ? '#ACACAC' // Gray if last content
+                                  : '#121212', // Black otherwise
                               fontWeight: 500,
                               fontSize: '14px',
                             }}

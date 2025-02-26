@@ -17,6 +17,7 @@ export default function CourseListView({
   setSelectedCourseCategory,
   coursePage,
   setCoursePage,
+  handileSetPage,
   loading,
 }) {
   const settings = useSettingsContext();
@@ -43,6 +44,7 @@ export default function CourseListView({
       <CourseList
         page={coursePage}
         setPage={setCoursePage}
+        handileSetPage={handileSetPage}
         total={courseList?.total}
         course={courseList?.courses}
       />
@@ -58,4 +60,5 @@ CourseListView.propTypes = {
   coursePage: PropTypes.any,
   setCoursePage: PropTypes.any,
   loading: PropTypes.any,
+  handileSetPage: PropTypes.any,
 };

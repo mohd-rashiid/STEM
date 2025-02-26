@@ -140,7 +140,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       ) : (
         <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
           {isWeb ? (
-            <Grid container sx={{ position: 'relative' }}>
+            <Grid container sx={{ position: 'relative',minHeight:'160vh' }}>
               {/* Full-width blue box */}
               <Grid item xs={12}>
                 <MainSection courseDetails={courseDetails} />

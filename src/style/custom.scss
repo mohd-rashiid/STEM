@@ -794,11 +794,14 @@ input {
 .custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
-.content-tab .css-1qz90fd-MuiTabs-scroller {
-  border-bottom: 1px solid #12121233 !important;
+.content-tab {
+
+  .css-1pyy021-MuiTabs-flexContainer {
+    border-bottom: 1px solid #D3D3D3 !important;
+  }
 }
 
-// @keyframes scrollText {
+// @keyframes scrollText { 
 //   0% {
 //     transform: translateX(100%); /* Start from the right */
 //   }
