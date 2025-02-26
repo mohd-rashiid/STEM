@@ -72,17 +72,21 @@ export default function PreviewModal({
           <YoutubeAcademy key={currentVideo} link={currentVideo} autoplay />
         </Box>
 
-        <Box sx={{ pb: 2 }}> {/* Reduced bottom padding here since parent has padding */}
+        <Box sx={{ pb: 2 }}>
+          {' '}
+          {/* Reduced bottom padding here since parent has padding */}
           <Typography variant="body2" px={2} fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ 
-            height: 190, 
-            // Added bottom padding inside scroll container
-            '& .simplebar-content': {
-              paddingBottom: '24px !important',
-            }
-          }}>
+          <Scrollbar
+            sx={{
+              height: 190,
+              // Added bottom padding inside scroll container
+              '& .simplebar-content': {
+                paddingBottom: '24px !important',
+              },
+            }}
+          >
             <Stack spacing={1}>
               {previewContents?.contents?.map((content, index) => {
                 const videoId = content.video_url.includes('youtube.com/watch?v=')
