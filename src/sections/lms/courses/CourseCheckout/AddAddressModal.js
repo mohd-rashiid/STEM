@@ -70,11 +70,13 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email }) => {
 
     const registerData = {
       ...data,
+      phone: String(data.phone),
       country_code: countryCode,
       state: data?.state?.value || null,
       country: data?.country?.value || null,
       district: data?.district?.value || null,
     };
+console.log('registerData modal', registerData);
 
     const credentials = {
       state: registerData,
