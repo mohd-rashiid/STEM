@@ -76,7 +76,7 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email }) => {
       country: data?.country?.value || null,
       district: data?.district?.value || null,
     };
-console.log('registerData modal', registerData);
+    console.log('registerData modal', registerData);
 
     const credentials = {
       state: registerData,

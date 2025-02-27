@@ -84,7 +84,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     talukList: state.taluk.taluk,
   }));
 
-
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
