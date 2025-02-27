@@ -545,11 +545,11 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
 
       <Stack direction="row" spacing={2}>
         <Box width="50%">
-          <Typography pb={1}>School</Typography>
+          <Typography pb={1}>School lab</Typography>
           <Stack direction="row" spacing={1.5}>
             <RHFTextField
               name="direct_commission_school"
-              label="Direct Income"
+              label="Direct Income (%)"
               type="number"
               placeholder="Direct Income (%)"
             />
@@ -557,7 +557,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
               name="hierarchy_commission_school"
               type="number"
               placeholder="Hierarchy Income (%)"
-              label="Hierarchy Income"
+              label="Hierarchy Income (%)"
             />
           </Stack>
         </Box>
@@ -566,7 +566,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
           <Stack direction="row" spacing={1.5}>
             <RHFTextField
               name="direct_commission_course"
-              label="Direct Income"
+              label="Direct Income (%)"
               type="number"
               placeholder="Direct Income (%)"
             />
@@ -574,7 +574,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
               name="hierarchy_commission_course"
               type="number"
               placeholder="Hierarchy Income (%)"
-              label="Hierarchy Income"
+              label="Hierarchy Income (%)"
             />
           </Stack>
         </Box>
@@ -585,7 +585,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
           <Stack direction="row" spacing={1.5}>
             <RHFTextField
               name="direct_commission_partnership"
-              label="Direct Income"
+              label="Direct Income (%)"
               type="number"
               placeholder="Direct Income (%)"
             />
@@ -593,7 +593,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
               name="hierarchy_commission_partnership"
               type="number"
               placeholder="Hierarchy Income (%)"
-              label="Hierarchy Income"
+              label="Hierarchy Income (%)"
             />
           </Stack>
         </Box>
@@ -602,7 +602,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
           <Stack direction="row" spacing={1.5}>
             <RHFTextField
               name="direct_commission_other_product"
-              label="Direct Income"
+              label="Direct Income (%)"
               type="number"
               placeholder="Direct Income (%)"
             />
@@ -610,17 +610,17 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
               name="hierarchy_commission_other_product"
               type="number"
               placeholder="Hierarchy Income (%)"
-              label="Hierarchy Income"
+              label="Hierarchy Income (%)"
             />
           </Stack>
         </Box>
       </Stack>
       <Box width="50%">
-        <Typography pb={1}>Product</Typography>
+        <Typography pb={1}>kit and lab equipment</Typography>
         <Stack direction="row" spacing={1.5}>
           <RHFTextField
             name="direct_commission_product"
-            label="Direct Income"
+            label="Direct Income (%)"
             type="number"
             placeholder="Direct Income (%)"
           />
@@ -628,7 +628,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
             name="hierarchy_commission_product"
             type="number"
             placeholder="Hierarchy Income (%)"
-            label="Hierarchy Income"
+            label="Hierarchy Income (%)"
           />
         </Stack>
       </Box>
