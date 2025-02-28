@@ -246,7 +246,6 @@ export default function AcademyContentView({ minimal }) {
         </Grid>
 
         <Grid item md={9}>
-
           <>
             {/* Breadcrumb and Navigation Buttons */}
             <Stack direction="row" alignItems="center" spacing={0} mb={2} color="GrayText">
@@ -275,7 +274,7 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              {<Box display="flex" alignItems="center" justifyContent="space-between"
+              <Box display="flex" alignItems="center" justifyContent="space-between"
               >
                 <Tabs
                   value={activeTab}
@@ -343,7 +342,7 @@ export default function AcademyContentView({ minimal }) {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-//                         width: '129px',
+                        //                         width: '129px',
                         height: '44px',
                         width: '120%',
 
@@ -389,23 +388,21 @@ export default function AcademyContentView({ minimal }) {
                           whiteSpace: 'nowrap',
                           position: 'relative',
                           mb: -0.5,
-                          px:2
+                          px: 2
                         }}
                       >
-                        <Typography
-                          sx={{
-                            color: '#12121299',
-                            fontWeight: 500,
-                            fontSize: '14px',
+                        <m.div
+                          style={{ display: 'inline-block' }}
+                          initial={{ x: 0 }}
+                          whileHover={{ x: '-100%' }}
+                          transition={{
+                            duration: 4,
+                            ease: 'linear',
                           }}
                         >
-
                           <Typography
                             sx={{
-                              color:
-                                currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                  ? '#ACACAC'
-                                  : '#121212', // Gray if first content, black otherwise
+                              color: '#12121299',
                               fontWeight: 500,
                               fontSize: '14px',
                             }}
@@ -414,81 +411,91 @@ export default function AcademyContentView({ minimal }) {
                           </Typography>
                         </m.div>
                       </Box>
-                    </Button>
+                    </Box>
+                  </Button>
 
-                    {/* Next Button */}
-                    <Button
-                      variant="outlined"
-                      onClick={handleNext}
-                      disabled={
+                  {/* Next Button */}
+                  <Button
+                    variant="outlined"
+                    onClick={handleNext}
+                    disabled={
+                      currentContentIndex === sortedContents.length - 1 &&
+                      currentSubContentIndex ===
+                      (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                    }
+                    sx={{
+                      color:
                         currentContentIndex === sortedContents.length - 1 &&
-                        currentSubContentIndex ===
-                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                      }
-                      sx={{
-                        color:
-                          currentContentIndex === sortedContents.length - 1 &&
                           currentSubContentIndex ===
-                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                            ? '#ACACAC' // Gray if last content
-                            : '#121212', // Black otherwise
-                        borderColor: '#ACACAC',
-                        textTransform: 'none',
-                        borderRadius: '24px',
-                        padding: '3px 10px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '129px',
-                        height: '44px',
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                          ? '#ACACAC' // Gray if last content
+                          : '#121212', // Black otherwise
+                      borderColor: '#ACACAC',
+                      textTransform: 'none',
+                      borderRadius: '24px',
+                      padding: '3px 10px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '129px',
+                      height: '44px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      position: 'relative',
+                      '&.Mui-disabled': {
+                        color: '#ACACAC', // Gray when disabled
+                        borderColor: '#ACACAC', // Optional: Gray border when disabled
+                      },
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', gap: 0.7 }}>
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          fontWeight: 400,
+                          fontSize: '12px',
+                          color:
+                            currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                              (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                              ? '#ACACAC' // Gray if last content
+                              : '#121212', // Black otherwise
+                        }}
+                      >
+                        Next
+                      </Typography>
+                      <SkipNextIcon
+                        sx={{
+                          color:
+                            currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                              (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                              ? '#ACACAC' // Gray if last content
+                              : '#121212', // Black otherwise
+                        }}
+                        fontSize="small"
+                      />
+                    </Box>
+
+                    {/* Auto Scrolling Text on Hover Only */}
+                    <Box
+                      sx={{
+                        width: '100%',
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',
                         position: 'relative',
-                        '&.Mui-disabled': {
-                          color: '#ACACAC', // Gray when disabled
-                          borderColor: '#ACACAC', // Optional: Gray border when disabled
-                        },
+                        mb: -0.5,
+
                       }}
                     >
-                      <Box sx={{ display: 'flex', gap: 0.7 }}>
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            fontWeight: 400,
-                            fontSize: '12px',
-                            color:
-                              currentContentIndex === sortedContents.length - 1 &&
-                              currentSubContentIndex ===
-                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                                ? '#ACACAC' // Gray if last content
-                                : '#121212', // Black otherwise
-                          }}
-                        >
-                          Next
-                        </Typography>
-                        <SkipNextIcon
-                          sx={{
-                            color:
-                              currentContentIndex === sortedContents.length - 1 &&
-                              currentSubContentIndex ===
-                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                                ? '#ACACAC' // Gray if last content
-                                : '#121212', // Black otherwise
-                          }}
-                          fontSize="small"
-                        />
-                      </Box>
-
-                      {/* Auto Scrolling Text on Hover Only */}
-                      <Box
-                        sx={{
-                          width: '100%',
-                          overflow: 'hidden',
-                          whiteSpace: 'nowrap',
-                          position: 'relative',
-                          mb: -0.5,
-
+                      <m.div
+                        style={{ display: 'inline-block' }}
+                        initial={{ x: 0 }}
+                        whileHover={{ x: '-100%' }}
+                        transition={{
+                          duration: 4,
+                          ease: 'linear',
                         }}
                       >
                         <Typography
@@ -498,45 +505,31 @@ export default function AcademyContentView({ minimal }) {
                             fontSize: '14px',
                           }}
                         >
+                          {getNextContentTitle()}
+                        </Typography>
+                      </m.div>
+                    </Box>
+                  </Button>
+                </Box>}
 
-                          <Typography
-                            sx={{
-                              color:
-                                currentContentIndex === sortedContents.length - 1 &&
-                                currentSubContentIndex ===
-                                  // eslint-disable-next-line no-unsafe-optional-chaining
-                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
-                                    -1)
-                                  ? '#ACACAC' // Gray if last content
-                                  : '#121212', // Black otherwise
-                              fontWeight: 500,
-                              fontSize: '14px',
-                            }}
-                          >
-                            {getNextContentTitle()}
-                          </Typography>
-                        </m.div>
-                      </Box>
-                    </Button>
+
+                {academycontentDetails?.content?.is_sub_content && (
+                  <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
+                    <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
+                    <Typography fontWeight="bold">
+                      Sub Content : {academycontentDetails?.content?.title}
+                    </Typography>
                   </Box>
-                      
+                )}
 
-              {academycontentDetails?.content?.is_sub_content && (
-                <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
-                  <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
-                  <Typography fontWeight="bold">
-                    Sub Content : {academycontentDetails?.content?.title}
-                  </Typography>
-                </Box>
-              )}
-
-              {loading ?
-                <Stack sx={{ mt: 2, minHeight: "100vh" }}>
-                  <DashboardLoading />
-                </Stack>
-                :
-                <TabContent activeTab={activeTab} studentCourses={studentCourses} />
-              }
+                {loading ?
+                  <Stack sx={{ mt: 2, minHeight: "100vh" }}>
+                    <DashboardLoading />
+                  </Stack>
+                  :
+                  <TabContent activeTab={activeTab} studentCourses={studentCourses} />
+                }
+              </Box>
             </Stack>
           </>
 
