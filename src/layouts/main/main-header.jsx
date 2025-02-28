@@ -86,7 +86,7 @@ export default function MainHeader({ noBanner }) {
   // };
 
   return (
-    <AppBar sx={{ backgroundColor: noBanner && '#fff' }}>
+    <AppBar sx={{ backgroundColor: '#fff' }}>
       {!noBanner && (
         <Stack
           display="flex"
