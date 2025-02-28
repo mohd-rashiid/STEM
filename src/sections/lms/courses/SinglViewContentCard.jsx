@@ -19,7 +19,6 @@ const CourseContentsCard = ({
   studentCourses,
   onContentClick,
   Id,
-
 }) => {
   const [expanded, setExpanded] = useState({});
 
@@ -69,7 +68,7 @@ const CourseContentsCard = ({
               cursor: 'pointer',
               border: 'none',
               boxShadow: 'none',
-              mb: 1.5
+              mb: 1.5,
             }}
           >
             <Link style={{ textDecoration: 'none' }}>
@@ -127,7 +126,7 @@ const CourseContentsCard = ({
 
             {/* // sub content */}
             {expanded[key] && (
-              <Box >
+              <Box>
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link key={subKey} style={{ textDecoration: 'none' }}>
                     <Box
@@ -170,7 +169,7 @@ const CourseContentsCard = ({
           </Card>
         ))}
       </Box>
-    </Box >
+    </Box>
   );
 };
 

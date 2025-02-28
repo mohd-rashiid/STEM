@@ -82,11 +82,9 @@ export default function TabContent({ activeTab, studentCourses }) {
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
                   <Divider />
-
                 </Typography>
               )}
             </Box>
-
           </>
         );
 
@@ -135,9 +133,7 @@ export default function TabContent({ activeTab, studentCourses }) {
     <Container maxWidth="xl">
       <Stack container mt="30px">
         {renderContent()}
-
       </Stack>
-
     </Container>
   );
 }
