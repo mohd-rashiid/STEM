@@ -301,9 +301,11 @@ export default function RightCard({
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
                       Discount
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                      ₹{discountPrice ? discountPrice?.toFixed(2) : '0'}
-                    </Typography>
+                    {discountPrice && (
+                      <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
+                        ₹{discountPrice.toFixed(2)}
+                      </Typography>
+                    )}
                   </Stack>
 
                   <Divider sx={{ mt: 2, mb: 1, backgroundColor: '#E0E0E0' }} />

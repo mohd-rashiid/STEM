@@ -211,21 +211,46 @@ export default function AcademyQuickRegister() {
               {step === 'password' && (
                 <Stack spacing={3}>
                   <Box>
-                    <Typography variant="h6" mb={1} fontWeight="bold">
-                      Hi {quickRegisterData?.student}
+                    <Typography
+                      mb={0.5}
+                      sx={{ color: '#212B36', fontWeight: 700, fontSize: '24px' }}
+                    >
+                      Hi, {quickRegisterData?.student}
                     </Typography>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                      {' '}
-                      <Typography variant="body2">Please enter your password</Typography>
+                    <Typography sx={{ color: '#212B36', fontWeight: 700, fontSize: '24px' }}>
+                      Enter your password
+                    </Typography>
+
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
+                      <Box
+                        sx={{
+                          border: '1px solid #B1C0D4',
+                          borderRadius: '16px',
+                          px: 2,
+                          py: 0.5,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          fontSize: '14px',
+                          color: '#515F73',
+                        }}
+                      >
+                        {email}
+                      </Box>
+
                       <Typography
                         onClick={changeEmail}
-                        ml={1}
-                        sx={{ color: '#1A447B', fontSize: '12px', fontWeight: 500 }}
+                        sx={{
+                          color: '#1A447B',
+                          fontSize: '12px',
+                          fontWeight: 500,
+                          cursor: 'pointer',
+                        }}
                       >
-                        Change mail
+                        Change
                       </Typography>
                     </Box>
                   </Box>
+
                   {error?.message && (
                     <Alert severity="error" sx={{ mb: 3 }}>
                       {error?.message}

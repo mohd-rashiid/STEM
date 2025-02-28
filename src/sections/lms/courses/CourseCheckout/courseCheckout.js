@@ -272,11 +272,14 @@ const CheckoutPage = () => {
       // create new address and then create base order
       const registerData = {
         ...data,
+        phone: String(data.phone),
         country_code: countryCode,
         state: data?.state?.value || null,
         country: data?.country?.value || null,
         district: data?.district?.value || null,
       };
+
+      console.log('registerData', registerData);
 
       const credentials = {
         state: registerData,

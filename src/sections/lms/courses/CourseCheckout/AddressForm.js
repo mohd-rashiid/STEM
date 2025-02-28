@@ -118,6 +118,7 @@ function AddressForm({ control, watch, countryCode, setCountryCode }) {
             name="phone"
             label="Phone Number"
             required
+            type="number"
             size="medium"
             countryCode={countryCode}
             setCountryCode={setCountryCode}
