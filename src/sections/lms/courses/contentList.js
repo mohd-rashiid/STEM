@@ -199,6 +199,7 @@ const ContentList = ({
         open={openModal}
         videoUrl={currentVideoUrl}
         onClose={handleCloseModal}
+        handleVideoClick={handleVideoClick}
         previewContents={previewContents}
       />
       {/* <CoursePreviewModal

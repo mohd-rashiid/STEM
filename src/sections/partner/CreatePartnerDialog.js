@@ -84,8 +84,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     talukList: state.taluk.taluk,
   }));
 
-  console.log('partnerdiltes', partnerDetails);
-
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -295,8 +293,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       handleClear,
       identifier,
     };
-
-    console.log('form datas', credentials);
 
     // console.log('credentials', credentials);
     dispatch(createPartner(credentials));

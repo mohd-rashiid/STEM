@@ -1,3 +1,4 @@
+/* eslint-disable no-unsafe-optional-chaining */
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 import { Link } from 'react-router-dom';
@@ -257,6 +258,7 @@ export default function AcademyContentView({ minimal }) {
                 <Typography variant="subtitle2" >
                   /&nbsp; My Learning
                 </Typography>
+
               </Link>
               <Link to={paths.public.course_view(courseTitle)} style={{ textDecoration: 'none', color: 'GrayText' }}>
                 <Typography variant="subtitle2" >
@@ -329,22 +331,65 @@ export default function AcademyContentView({ minimal }) {
                     {/* Auto Scrolling Text on Hover Only */}
                     <Box
                       sx={{
+                        color:
+                          currentContentIndex <= 0 && currentSubContentIndex <= 0
+                            ? '#ACACAC'
+                            : '#121212', // Gray if first content, black otherwise
+                        borderColor: '#ACACAC',
+                        textTransform: 'none',
+                        borderRadius: '24px',
+                        padding: '3px 10px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+//                         width: '129px',
+                        height: '44px',
                         width: '120%',
+
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',
                         position: 'relative',
-                        mb: -0.5,
-                        px: 2
-
+                        '&.Mui-disabled': {
+                          color: '#ACACAC', // Gray when disabled
+                          borderColor: '#ACACAC', // Optional: Gray border when disabled
+                        },
                       }}
                     >
-                      <m.div
-                        style={{ display: 'inline-block' }}
-                        initial={{ x: 0 }}
-                        whileHover={{ x: '-100%' }}
-                        transition={{
-                          duration: 4,
-                          ease: 'linear',
+                      <Box sx={{ display: 'flex', gap: 0.7 }}>
+                        <SkipPreviousIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212', // Gray if first content, black otherwise
+                          }}
+                        />
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: '12px',
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212', // Gray if first content, black otherwise
+                          }}
+                        >
+                          Previous
+                        </Typography>
+                      </Box>
+
+                      {/* Auto Scrolling Text on Hover Only */}
+                      <Box
+                        sx={{
+                          width: '100%',
+                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
+                          position: 'relative',
+                          mb: -0.5,
+                          px:2
                         }}
                       >
                         <Typography
@@ -354,67 +399,96 @@ export default function AcademyContentView({ minimal }) {
                             fontSize: '14px',
                           }}
                         >
-                          {getPreviousContentTitle()}
-                        </Typography>
-                      </m.div>
-                    </Box>
-                  </Button>
 
-                  {/* Next Button */}
-                  <Button
-                    variant="outlined"
-                    onClick={handleNext}
-                    // eslint-disable-next-line no-unsafe-optional-chaining
-                    disabled={
-                      currentContentIndex === sortedContents.length - 1 &&
-                      currentSubContentIndex ===
-                      // eslint-disable-next-line no-unsafe-optional-chaining
-                      sortedContents[currentContentIndex]?.subContents?.length - 1
-                    }
-                    sx={{
-                      color: '#12121299',
-                      borderColor: '#ACACAC',
-                      textTransform: 'none',
-                      borderRadius: '24px',
-                      padding: '3px 10px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: '129px',
-                      height: '48px',
-                      overflow: 'hidden',
-                      position: 'relative',
-                    }}
-                  >
-                    <Box sx={{ display: 'flex', gap: 0.7 }}>
-                      <Typography
-                        variant="body2"
-                        sx={{ fontWeight: 400, color: '#121212', fontSize: '12px' }}
-                      >
-                        Next
-                      </Typography>
-                      <SkipNextIcon sx={{ color: '#121212' }} fontSize="small" />
-                    </Box>
+                          <Typography
+                            sx={{
+                              color:
+                                currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                  ? '#ACACAC'
+                                  : '#121212', // Gray if first content, black otherwise
+                              fontWeight: 500,
+                              fontSize: '14px',
+                            }}
+                          >
+                            {getPreviousContentTitle()}
+                          </Typography>
+                        </m.div>
+                      </Box>
+                    </Button>
 
-                    {/* Auto Scrolling Text on Hover Only */}
-                    <Box
+                    {/* Next Button */}
+                    <Button
+                      variant="outlined"
+                      onClick={handleNext}
+                      disabled={
+                        currentContentIndex === sortedContents.length - 1 &&
+                        currentSubContentIndex ===
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                      }
                       sx={{
-                        width: '120%',
+                        color:
+                          currentContentIndex === sortedContents.length - 1 &&
+                          currentSubContentIndex ===
+                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                            ? '#ACACAC' // Gray if last content
+                            : '#121212', // Black otherwise
+                        borderColor: '#ACACAC',
+                        textTransform: 'none',
+                        borderRadius: '24px',
+                        padding: '3px 10px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        width: '129px',
+                        height: '44px',
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',
                         position: 'relative',
-                        mb: -0.5,
-                        px: 2
+                        '&.Mui-disabled': {
+                          color: '#ACACAC', // Gray when disabled
+                          borderColor: '#ACACAC', // Optional: Gray border when disabled
+                        },
                       }}
                     >
-                      <m.div
-                        style={{ display: 'inline-block' }}
-                        initial={{ x: 0 }}
-                        whileHover={{ x: '-100%' }}
-                        transition={{
-                          duration: 4,
-                          ease: 'linear',
+                      <Box sx={{ display: 'flex', gap: 0.7 }}>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            fontWeight: 400,
+                            fontSize: '12px',
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC' // Gray if last content
+                                : '#121212', // Black otherwise
+                          }}
+                        >
+                          Next
+                        </Typography>
+                        <SkipNextIcon
+                          sx={{
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC' // Gray if last content
+                                : '#121212', // Black otherwise
+                          }}
+                          fontSize="small"
+                        />
+                      </Box>
+
+                      {/* Auto Scrolling Text on Hover Only */}
+                      <Box
+                        sx={{
+                          width: '100%',
+                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
+                          position: 'relative',
+                          mb: -0.5,
+
                         }}
                       >
                         <Typography
@@ -424,13 +498,28 @@ export default function AcademyContentView({ minimal }) {
                             fontSize: '14px',
                           }}
                         >
-                          {getNextContentTitle()}
-                        </Typography>
-                      </m.div>
-                    </Box>
-                  </Button>
-                </Box>}
-              </Box>}
+
+                          <Typography
+                            sx={{
+                              color:
+                                currentContentIndex === sortedContents.length - 1 &&
+                                currentSubContentIndex ===
+                                  // eslint-disable-next-line no-unsafe-optional-chaining
+                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
+                                    -1)
+                                  ? '#ACACAC' // Gray if last content
+                                  : '#121212', // Black otherwise
+                              fontWeight: 500,
+                              fontSize: '14px',
+                            }}
+                          >
+                            {getNextContentTitle()}
+                          </Typography>
+                        </m.div>
+                      </Box>
+                    </Button>
+                  </Box>
+                      
 
               {academycontentDetails?.content?.is_sub_content && (
                 <Box display="flex" alignItems="center" px={2} my={2} gap={1}>

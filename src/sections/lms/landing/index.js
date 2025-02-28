@@ -36,6 +36,18 @@ export default function AcademyLandingView() {
   }, [dispatch]);
 
   useEffect(() => {
+    if (searchCourse?.search) {
+      setCoursePage(1);
+    }
+  }, [searchCourse?.search]);
+
+  const handileSetPage = (e, value) => {
+    if (searchCourse?.search) {
+      setCoursePage(1);
+    }
+    setCoursePage(value);
+  };
+  useEffect(() => {
     const credentials = {
       page: coursePage,
       limit: 12,
@@ -91,6 +103,7 @@ export default function AcademyLandingView() {
           setSelectedCourseCategory={setSelectedCourseCategory}
           coursePage={coursePage}
           setCoursePage={setCoursePage}
+          handileSetPage={handileSetPage}
           loading={loading}
         />
       </Box>

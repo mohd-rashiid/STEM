@@ -17,12 +17,12 @@ import {
   createBillingAddress,
   updateBillingAddress,
   deleteBillingAddress,
-  getAllPreivewContents,
+  getAllPreviewContents,
   getPublicCourseDetails,
   getAllCoursesCategories,
   createBaseOrderPurchase,
   updateBaseOrderPurchase,
-  getPublicCourseDetailsbyTitle,
+  getPublicCourseDetailsTitle,
 } from '../api/courses';
 
 const defaultCourseSearch = {
@@ -160,15 +160,15 @@ export const coursesSlice = createSlice({
 
     // get all preview contents
 
-    [getAllPreivewContents.pending]: (state) => {
+    [getAllPreviewContents.pending]: (state) => {
       state.loading = true;
     },
-    [getAllPreivewContents.fulfilled]: (state, action) => {
+    [getAllPreviewContents.fulfilled]: (state, action) => {
       state.loading = false;
       state.previewContents = action.payload;
       state.error = {};
     },
-    [getAllPreivewContents.rejected]: (state, action) => {
+    [getAllPreviewContents.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -188,15 +188,15 @@ export const coursesSlice = createSlice({
     },
 
     // // get all courses public details by title
-    [getPublicCourseDetailsbyTitle.pending]: (state) => {
+    [getPublicCourseDetailsTitle.pending]: (state) => {
       state.loading = true;
     },
-    [getPublicCourseDetailsbyTitle.fulfilled]: (state, action) => {
+    [getPublicCourseDetailsTitle.fulfilled]: (state, action) => {
       state.loading = false;
       state.publicCourseDetails = action.payload;
       state.error = {};
     },
-    [getPublicCourseDetailsbyTitle.rejected]: (state, action) => {
+    [getPublicCourseDetailsTitle.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
