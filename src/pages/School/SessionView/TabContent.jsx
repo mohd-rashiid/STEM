@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Worker, Viewer, SpecialZoomLevel } from '@react-pdf-viewer/core';
 
-import { Box, Stack, Container, Typography } from '@mui/material';
+import { Box, Stack, Divider, Container, Typography } from '@mui/material';
 
 import { createCompletedStudentCourseContent } from 'src/server/api/student';
 
@@ -75,14 +75,18 @@ export default function TabContent({ activeTab, studentCourses }) {
             <Youtube
               link={academycontentDetails?.content?.video_url}
               onStateChange={handleVideoStateChange}
+              controls={false}
             />
             <Box pl={2} py={3} mb={5}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
+                  <Divider />
+
                 </Typography>
               )}
             </Box>
+
           </>
         );
 
@@ -131,7 +135,9 @@ export default function TabContent({ activeTab, studentCourses }) {
     <Container maxWidth="xl">
       <Stack container mt="30px">
         {renderContent()}
+
       </Stack>
+
     </Container>
   );
 }
