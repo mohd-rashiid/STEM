@@ -216,7 +216,7 @@ export default function StudentCourses() {
                           marginTop: 0.5,
                         }}
                       >
-                        {course.completion_percentage.toFIxed(2)}% completed
+                        {Math.ceil(course.completion_percentage)}% completed{' '}
                       </Typography>
                     </CardContent>
                   </Link>

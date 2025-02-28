@@ -13,7 +13,7 @@ import { useGetToken } from 'src/hooks/useHandleSessions';
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
 import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
-import {getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/api/courses';
+import { getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/api/courses';
 
 import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
