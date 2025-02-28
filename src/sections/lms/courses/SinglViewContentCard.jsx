@@ -18,12 +18,8 @@ const CourseContentsCard = ({
   academyContents,
   studentCourses,
   onContentClick,
-  setPageContent,
-  count,
-  page,
-  paths,
   Id,
-  setContentId,
+
 }) => {
   const [expanded, setExpanded] = useState({});
 
@@ -57,7 +53,7 @@ const CourseContentsCard = ({
   return (
     <Box>
       <Box py={1} px={2.5}>
-        <Typography variant="subtitle1" mb={2} fontSize={20}>
+        <Typography variant="subtitle1" mb={4} fontSize={20}>
           {courseDetails?.title}
         </Typography>
         <Typography fontWeight="bold" sx={{ color: '#989898' }}>
@@ -73,6 +69,7 @@ const CourseContentsCard = ({
               cursor: 'pointer',
               border: 'none',
               boxShadow: 'none',
+              mb: 1.5
             }}
           >
             <Link style={{ textDecoration: 'none' }}>
@@ -86,35 +83,36 @@ const CourseContentsCard = ({
                 onClick={() => onContentClick(item?.mainContent?._id)}
                 sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
               >
-                <Box display="flex" flexDirection="column" gap={1} sx={{ width: '100%' }}>
+                <Box display="flex" flexDirection="column" gap={0} sx={{ width: '100%' }}>
                   <Box display="flex" alignItems="center" gap={1} sx={{ width: '100%' }}>
                     <CardMedia
                       component="img"
                       image={getIcon(item)}
                       alt="icon"
-                      sx={{ width: 30, height: 30 }}
+                      sx={{ width: 25, height: 25 }}
                     />
                     <Typography
                       fontSize={14}
                       sx={{
+                        fontWeight: isContentCompleted(item?.mainContent?._id) ? 'bold' : 'normal',
                         color: '#121212',
-                        fontWeight: 500,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
-                        maxWidth: 'calc(100% - 40px)', // Adjust the maxWidth as needed
+                        maxWidth: 'calc(100% - 40px)',
                       }}
                     >
                       {item?.mainContent?.title}
                     </Typography>
                   </Box>
+
                   {!item?.subContents?.length > 0 && (
                     <Box display="flex" gap={1} ml={4}>
                       {item?.mainContent?.is_youtube && (
-                        <PlayCircleIcon sx={{ color: '#12121299', fontSize: 20 }} />
+                        <PlayCircleIcon sx={{ color: '#12121299', fontSize: 18 }} />
                       )}
                       {item?.mainContent?.is_pdf && (
-                        <TextSnippetIcon sx={{ color: '#12121299', fontSize: 20 }} />
+                        <TextSnippetIcon sx={{ color: '#12121299', fontSize: 18 }} />
                       )}
                     </Box>
                   )}
@@ -127,8 +125,9 @@ const CourseContentsCard = ({
               </Box>
             </Link>
 
+            {/* // sub content */}
             {expanded[key] && (
-              <Box>
+              <Box >
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link key={subKey} style={{ textDecoration: 'none' }}>
                     <Box
@@ -171,7 +170,7 @@ const CourseContentsCard = ({
           </Card>
         ))}
       </Box>
-    </Box>
+    </Box >
   );
 };
 
@@ -180,12 +179,7 @@ export default CourseContentsCard;
 CourseContentsCard.propTypes = {
   courseDetails: PropTypes.any,
   academyContents: PropTypes.any,
-  paths: PropTypes.any,
-  setPageContent: PropTypes.any,
-  count: PropTypes.any,
-  page: PropTypes.any,
   studentCourses: PropTypes.any,
   onContentClick: PropTypes.any,
   Id: PropTypes.any,
-  setContentId: PropTypes.any,
 };
