@@ -19,7 +19,7 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import { getStudentCourses } from 'src/server/api/student';
-import exclusiveimage from 'src/assets/other/imageExclusive.svg';
+import exclusiveImage from 'src/assets/other/imageExclusive.svg';
 
 import Label from 'src/components/label';
 import Image from 'src/components/image';
@@ -147,7 +147,7 @@ export default function StudentCourses() {
                     {course?.course?.is_exclusive && (
                       <Image
                         alt="exclusive badge"
-                        src={exclusiveimage}
+                        src={exclusiveImage}
                         sx={{
                           position: 'absolute',
                           top: 157,
@@ -216,7 +216,7 @@ export default function StudentCourses() {
                           marginTop: 0.5,
                         }}
                       >
-                        {course.completion_percentage}% completed
+                        {course.completion_percentage.toFIxed(2)}% completed
                       </Typography>
                     </CardContent>
                   </Link>

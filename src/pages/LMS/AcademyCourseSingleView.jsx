@@ -11,9 +11,9 @@ import useResponsive from 'src/hooks/useResponsive';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
-import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
+import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
 import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
-import { getAllPreivewContents, getPublicCourseDetailsbyTitle } from 'src/server/api/courses';
+import {getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/api/courses';
 
 import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -58,7 +58,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       title: courseTitle,
       dispatch,
     };
-    dispatch(getPublicCourseDetailsbyTitle(credentials));
+    dispatch(getPublicCourseDetailsTitle(credentials));
   }, [dispatch, courseTitle]);
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function AcademyCourseSingleView({ minimal }) {
         courseId: courseDetails?._id,
         dispatch,
       };
-      dispatch(getAllPreivewContents(credentials));
+      dispatch(getAllPreviewContents(credentials));
     }
   }, [dispatch, courseDetails?._id, token]);
 
@@ -240,7 +240,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                     {courseDetails?.is_exclusive && (
                       <Image
                         alt="exclusive badge"
-                        src={exclusiveimage}
+                        src={exclusiveImage}
                         sx={{
                           width: '80px',
                           mt: -5,

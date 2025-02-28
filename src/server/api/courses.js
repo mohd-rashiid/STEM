@@ -215,7 +215,7 @@ export const getPublicCourseDetails = createAsyncThunk(
     }
   }
 );
-export const getPublicCourseDetailsbyTitle = createAsyncThunk(
+export const getPublicCourseDetailsTitle = createAsyncThunk(
   'Courses/view-title',
   async ({ title, dispatch }) => {
     try {
@@ -228,8 +228,8 @@ export const getPublicCourseDetailsbyTitle = createAsyncThunk(
   }
 );
 
-export const getAllPreivewContents = createAsyncThunk(
-  'Course/preveiw-Contents',
+export const getAllPreviewContents = createAsyncThunk(
+  'Course/preview-Contents',
   async ({ courseId, dispatch }) => {
     try {
       const response = await get(`/content/preview/all?course=${courseId}`);

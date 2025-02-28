@@ -211,10 +211,13 @@ export default function AcademyQuickRegister() {
               {step === 'password' && (
                 <Stack spacing={3}>
                   <Box>
-                    <Typography  mb={0.5} sx={{color:'#212B36',fontWeight:700,fontSize:'24px'}}>
+                    <Typography
+                      mb={0.5}
+                      sx={{ color: '#212B36', fontWeight: 700, fontSize: '24px' }}
+                    >
                       Hi, {quickRegisterData?.student}
                     </Typography>
-                    <Typography  sx={{color:'#212B36',fontWeight:700,fontSize:'24px'}}>
+                    <Typography sx={{ color: '#212B36', fontWeight: 700, fontSize: '24px' }}>
                       Enter your password
                     </Typography>
 
