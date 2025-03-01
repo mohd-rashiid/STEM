@@ -368,7 +368,7 @@ export default function AcademyContentView({ minimal }) {
                 </Stack>
 
                 {academycontentDetails?.content?.is_sub_content && (
-                  <Stack direction="row" alignItems="start" px={2} my={2} gap={1} width="100%" >
+                  <Stack direction="row" alignItems="start" px={2} my={2} gap={1} width="100%">
                     <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
                     <Typography fontWeight="bold">
                       Sub Content : {academycontentDetails?.content?.title}

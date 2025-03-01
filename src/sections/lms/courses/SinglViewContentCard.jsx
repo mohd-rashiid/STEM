@@ -6,13 +6,7 @@ import DoneIcon from '@mui/icons-material/Done';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import StickyNote2Icon from '@mui/icons-material/StickyNote2';
 import { Box, Card, Stack, Typography, IconButton } from '@mui/material';
-import {
-  MenuBook,
-  ExpandLess,
-  ExpandMore,
-  PlayCircle,
-  TextSnippet,
-} from '@mui/icons-material';
+import { MenuBook, ExpandLess, ExpandMore, PlayCircle, TextSnippet } from '@mui/icons-material';
 
 const CourseContentsCard = ({
   courseDetails,
@@ -47,79 +41,94 @@ const CourseContentsCard = ({
       height: 34,
       borderRadius: '50%', // Makes it perfectly circular
       mr: 1.5,
-      flexShrink: 0 // Prevents shrinking in flex layouts
+      flexShrink: 0, // Prevents shrinking in flex layouts
     };
-  
+
     // Completed content
     if (isContentCompleted(item?.mainContent?._id)) {
       return (
-        <Box sx={{ 
-          ...iconContainer, 
-          backgroundColor: '#4CAF5020',
-        }}>
-          <DoneIcon sx={{ 
-            width: 26, 
-            height: 26, 
-            color: '#4CAF50',
-            borderRadius: '50%'
-          }} />
+        <Box
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#4CAF5020',
+          }}
+        >
+          <DoneIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#4CAF50',
+              borderRadius: '50%',
+            }}
+          />
         </Box>
       );
     }
-  
+
     // Video content
     if (item?.mainContent?.video_url) {
       return (
-        <Box sx={{ 
-          ...iconContainer, 
-          backgroundColor: '#1A447B20',
-          '&:hover': { backgroundColor: '#1A447B30' }
-        }}>
-          <PlayArrowIcon sx={{ 
-            width: 26, 
-            height: 26, 
-            color: '#1A447B',
-            borderRadius: '50%'
-          }} />
+        <Box
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <PlayArrowIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+              borderRadius: '50%',
+            }}
+          />
         </Box>
       );
     }
-  
+
     // PDF content
     if (item?.mainContent?.pdf_url) {
       return (
-        <Box sx={{ 
-          ...iconContainer, 
-          backgroundColor: '#1A447B20',
-          '&:hover': { backgroundColor: '#1A447B30' }
-        }}>
-          <StickyNote2Icon sx={{ 
-            width: 26, 
-            height: 26, 
-            color: '#1A447B',
-            borderRadius: '50%'
-          }} />
+        <Box
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <StickyNote2Icon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+              borderRadius: '50%',
+            }}
+          />
         </Box>
       );
     }
-  
+
     // Default content (book)
     return (
-      <Box sx={{ 
-        ...iconContainer, 
-        backgroundColor: '#1976d220',
-        '&:hover': { backgroundColor: '#1976d230' }
-      }}>
-        <MenuBook sx={{ 
-          width: 26, 
-          height: 26, 
-          color: '#1976d2',
-          borderRadius: '50%'
-        }} />
+      <Box
+        sx={{
+          ...iconContainer,
+          backgroundColor: '#1976d220',
+          '&:hover': { backgroundColor: '#1976d230' },
+        }}
+      >
+        <MenuBook
+          sx={{
+            width: 26,
+            height: 26,
+            color: '#1976d2',
+            borderRadius: '50%',
+          }}
+        />
       </Box>
     );
   };
-
 
   return (
     <Box>
