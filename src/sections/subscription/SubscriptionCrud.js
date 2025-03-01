@@ -50,6 +50,8 @@ export default function SubscriptionCrud({
   const theme = useTheme();
   const dispatch = useDispatch();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [pendingSubmission, setPendingSubmission] = useState(null);
 
   const handleClose = () => {
     setOpen(false);
@@ -186,25 +188,56 @@ export default function SubscriptionCrud({
   } = methods;
 
   const labAmount = watch('lab_amount');
-  const courseAmount = watch('course_amount');
-  const discount = watch('discount');
-
-  const totalAmount = labAmount + courseAmount - discount;
+  const totalAmount = labAmount;
 
   const handleClear = () => {
     reset(defaultValues);
   };
 
-  // const paymentStatus = [
-  //   {
-  //     label: 'Paid',
-  //     value: 'paid',
-  //   },
-  //   {
-  //     label: 'Unpaid',
-  //     value: 'unpaid',
-  //   },
-  // ];
+  const onSubmit = handleSubmit(async (data) => {
+    const credentials = isUpdate?._id
+      ? {
+          state: {
+            ...data,
+            total_amount: totalAmount,
+            school: isUpdate.school._id,
+            lab_model: isUpdate.lab_model._id,
+          },
+          subscriptionId: isUpdate._id,
+        }
+      : {
+          state: {
+            ...data,
+            total_amount: totalAmount,
+            school: selectedSchool?.value,
+            lab_model: selectedSchoolData?.lab_model?._id,
+          },
+        };
+
+    setPendingSubmission(credentials);
+    setShowConfirmModal(true);
+  });
+
+  const handleConfirm = () => {
+    if (!pendingSubmission) return;
+
+    const credentials = {
+      ...pendingSubmission,
+      dispatch,
+      handleClose,
+      handleClear,
+      subscriptionPage,
+    };
+
+    if (isUpdate?._id) {
+      dispatch(updateSubscriptionListDetails(credentials));
+    } else {
+      dispatch(createSubscriptionList(credentials));
+    }
+
+    setShowConfirmModal(false);
+    setPendingSubmission(null);
+  };
 
   const renderForm = (
     <>
@@ -300,72 +333,26 @@ export default function SubscriptionCrud({
           }}
         />
       </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="lab_amount" type="number" label="Lab Amount" />
-        <RHFTextField name="course_amount" type="number" label="Course Amount" />
-      </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="discount" type="number" label="Discount" />
-        <RHFTextField
-          disabled
-          name="total_amount"
-          type="number"
-          label="Total Amount"
-          value={totalAmount}
-        />
-      </Stack>
-      {/* {isUpdate?._id && (
+      {selectedSchoolData?.lab_model?._id && (
         <Stack spacing={2} direction="row" mb="24px">
-          <RHFSelect
-            native
-            name="payment_status"
-            label="Payment Status"
-            InputLabelProps={{ shrink: true }}
-          >
-            {paymentStatus?.map((status) => (
-              <option key={status?.value} value={status?.value}>
-                {status?.label}
-              </option>
-            ))}
-          </RHFSelect>
+          <RHFTextField
+            name="lab_amount"
+            type="number"
+            label="Lab Amount"
+            value={selectedSchoolData?.lab_model?.lab_cost || ''}
+            disabled
+          />
+          <RHFTextField
+            disabled
+            name="total_amount"
+            type="number"
+            label="Total Amount"
+            value={selectedSchoolData?.lab_model?.lab_cost || ''}
+          />
         </Stack>
-      )} */}
+      )}
     </>
   );
-
-  const onSubmit = handleSubmit(async (data) => {
-    const credentialsCreate = {
-      state: {
-        ...data,
-        total_amount: totalAmount,
-        school: selectedSchool?.value || null,
-        lab_model: selectedSchoolData?.lab_model?._id || null,
-      },
-      dispatch,
-      handleClose,
-      handleClear,
-      subscriptionPage,
-    };
-
-    if (isUpdate?._id) {
-      const credentialsUpdate = {
-        state: {
-          ...data,
-          total_amount: totalAmount,
-          school: isUpdate?.school?._id || null,
-          lab_model: isUpdate?.lab_model?._id || null,
-        },
-        subscriptionId: isUpdate?._id,
-        dispatch,
-        handleClose,
-        handleClear,
-        subscriptionPage,
-      };
-      dispatch(updateSubscriptionListDetails(credentialsUpdate));
-    } else {
-      dispatch(createSubscriptionList(credentialsCreate));
-    }
-  });
 
   return (
     <div>
@@ -399,7 +386,7 @@ export default function SubscriptionCrud({
                     type="submit"
                     variant="contained"
                     color="primary"
-                    loading={isSubmitting || loading}
+                    loading={isSubmitting}
                     autoFocus
                   >
                     {isUpdate?._id ? 'Update' : 'Create'}
@@ -412,6 +399,39 @@ export default function SubscriptionCrud({
             </Stack>
           </FormProvider>
         </DialogContent>
+      </Dialog>
+
+      {/* Confirmation Dialog */}
+      <Dialog
+        open={showConfirmModal}
+        onClose={() => setShowConfirmModal(false)}
+        aria-labelledby="confirm-dialog-title"
+      >
+        <DialogTitle id="confirm-dialog-title">Confirm Subscription</DialogTitle>
+        <DialogContent>
+          <Alert severity="warning" sx={{ mt: 2, mb: 2 }}>
+            Subscription can’t be updated or deleted later. Confirm the details.
+          </Alert>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              setShowConfirmModal(false);
+              setPendingSubmission(null);
+            }}
+          >
+            Cancel
+          </Button>
+          <LoadingButton
+            onClick={handleConfirm}
+            color="primary"
+            variant="contained"
+            loading={loading}
+            autoFocus
+          >
+            Confirm
+          </LoadingButton>
+        </DialogActions>
       </Dialog>
     </div>
   );

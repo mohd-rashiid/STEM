@@ -61,6 +61,9 @@ export default function SaleTableRow({
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
 
+  const handleSaleItemName = () =>
+    other_product?.title || school?.lab_model?.title || course?.title || '---';
+
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
       dispatch,
@@ -197,7 +200,13 @@ export default function SaleTableRow({
           {/* // )} */}
 
           <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
-            {type === 'other' ? 'Other Product' : type}
+            <Typography variant="body2">
+              <Typography component="span" variant="body2">
+                {handleSaleItemName().charAt(0).toUpperCase() +
+                  handleSaleItemName().slice(1).toLowerCase()}
+              </Typography>
+              ({type})
+            </Typography>
           </TableCell>
 
           <TableCell>
