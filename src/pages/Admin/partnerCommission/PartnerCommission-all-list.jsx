@@ -156,7 +156,7 @@ export default function PartneredCommission() {
     // },
     {
       value: 'school',
-      label: 'School',
+      label: 'School lab',
       color: 'info',
       count: partnerCommissionList?.count?.totalSchoolCount,
     },
