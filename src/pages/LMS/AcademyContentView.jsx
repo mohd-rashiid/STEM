@@ -281,8 +281,19 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              <Box display="flex" alignItems="center" flexDirection="column" justifyContent="space-between">
-                <Stack flexDirection="row" alignItems="center" justifyContent="space-between" gap={2} width="100%">
+              <Box
+                display="flex"
+                alignItems="center"
+                flexDirection="column"
+                justifyContent="space-between"
+              >
+                <Stack
+                  flexDirection="row"
+                  alignItems="center"
+                  justifyContent="space-between"
+                  gap={2}
+                  width="100%"
+                >
                   <Tabs
                     value={activeTab}
                     onChange={(e, newValue) => setActiveTab(newValue)}
@@ -290,7 +301,6 @@ export default function AcademyContentView({ minimal }) {
                       '& .MuiTabs-indicator': { backgroundColor: '#1A447B' },
                       width: '100%',
                       borderBottom: '1px solid #E9ECEE',
-
                     }}
                   >
                     {TABS.map((tab) => (
@@ -304,35 +314,56 @@ export default function AcademyContentView({ minimal }) {
                         }}
                       />
                     ))}
-
-
-
                   </Tabs>
-                  {activeTab === 'video' && <Box display="flex" alignItems="center" gap={1}>
-                    {/* Previous Button */}
-                    <NavigationButton
-                      label="Previous"
-                      onClick={handlePrevious}
-                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
-                      getTitle={getPreviousContentTitle}
-                      icon={<SkipPreviousIcon fontSize="small" sx={{ color: currentContentIndex <= 0 && currentSubContentIndex <= 0 ? "#ACACAC" : "#121212" }} />}
-                    />
+                  {activeTab === 'video' && (
+                    <Box display="flex" alignItems="center" gap={1}>
+                      {/* Previous Button */}
+                      <NavigationButton
+                        label="Previous"
+                        onClick={handlePrevious}
+                        disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
+                        getTitle={getPreviousContentTitle}
+                        icon={
+                          <SkipPreviousIcon
+                            fontSize="small"
+                            sx={{
+                              color:
+                                currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                  ? '#ACACAC'
+                                  : '#121212',
+                            }}
+                          />
+                        }
+                      />
 
-                    {/* Next Button */}
-                    <NavigationButton
-                      label="Next"
-                      onClick={handleNext}
-                      disabled={
-                        currentContentIndex === sortedContents.length - 1 &&
-                        currentSubContentIndex ===
-                        (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                      }
-                      getTitle={getNextContentTitle}
-                      icon={<SkipNextIcon fontSize="small" sx={{ color: currentContentIndex === sortedContents.length - 1 && currentSubContentIndex === (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1) ? "#ACACAC" : "#121212" }} />}
-                    />
-                  </Box>}
+                      {/* Next Button */}
+                      <NavigationButton
+                        label="Next"
+                        onClick={handleNext}
+                        disabled={
+                          currentContentIndex === sortedContents.length - 1 &&
+                          currentSubContentIndex ===
+                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                        }
+                        getTitle={getNextContentTitle}
+                        icon={
+                          <SkipNextIcon
+                            fontSize="small"
+                            sx={{
+                              color:
+                                currentContentIndex === sortedContents.length - 1 &&
+                                currentSubContentIndex ===
+                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
+                                    -1)
+                                  ? '#ACACAC'
+                                  : '#121212',
+                            }}
+                          />
+                        }
+                      />
+                    </Box>
+                  )}
                 </Stack>
-
 
                 {academycontentDetails?.content?.is_sub_content && (
                   <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
@@ -365,33 +396,33 @@ const NavigationButton = ({ label, onClick, disabled, getTitle, icon }) => (
     onClick={onClick}
     disabled={disabled}
     sx={{
-      color: disabled ? "#ACACAC" : "#121212",
-      borderColor: "#ACACAC",
-      textTransform: "none",
-      borderRadius: "24px",
-      padding: "3px 10px",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      width: "129px",
-      height: "48px",
-      overflow: "hidden",
-      position: "relative",
-      "&.Mui-disabled": {
-        color: "#ACACAC",
-        borderColor: "#ACACAC",
+      color: disabled ? '#ACACAC' : '#121212',
+      borderColor: '#ACACAC',
+      textTransform: 'none',
+      borderRadius: '24px',
+      padding: '3px 10px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '129px',
+      height: '48px',
+      overflow: 'hidden',
+      position: 'relative',
+      '&.Mui-disabled': {
+        color: '#ACACAC',
+        borderColor: '#ACACAC',
       },
     }}
   >
-    <Stack alignItems="center" display="flex" flexDirection="row" spacing={1} >
+    <Stack alignItems="center" display="flex" flexDirection="row" spacing={1}>
       {icon}
       <Typography
         variant="body2"
         sx={{
           fontWeight: 400,
-          fontSize: "12px",
-          color: disabled ? "#ACACAC" : "#121212",
+          fontSize: '12px',
+          color: disabled ? '#ACACAC' : '#121212',
         }}
       >
         {label}
@@ -399,21 +430,21 @@ const NavigationButton = ({ label, onClick, disabled, getTitle, icon }) => (
     </Stack>
     <Box
       sx={{
-        width: "120%",
-        overflow: "hidden",
-        whiteSpace: "nowrap",
-        position: "relative",
+        width: '120%',
+        overflow: 'hidden',
+        whiteSpace: 'nowrap',
+        position: 'relative',
         mb: -0.5,
         px: 2,
       }}
     >
       <m.div
-        style={{ display: "inline-block" }}
+        style={{ display: 'inline-block' }}
         initial={{ x: 0 }}
-        whileHover={{ x: "-100%" }}
-        transition={{ duration: 4, ease: "linear" }}
+        whileHover={{ x: '-100%' }}
+        transition={{ duration: 4, ease: 'linear' }}
       >
-        <Typography sx={{ color: "#121212", fontWeight: 500, fontSize: "14px" }}>
+        <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
           {getTitle()}
         </Typography>
       </m.div>

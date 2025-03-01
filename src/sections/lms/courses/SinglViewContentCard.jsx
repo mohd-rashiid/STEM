@@ -104,7 +104,7 @@ const CourseContentsCard = ({
                       {item?.mainContent?.title}
                     </Typography>
                     {!item?.subContents?.length > 0 && (
-                      <Stack alignItems="center" flexDirection="row" gap={1} >
+                      <Stack alignItems="center" flexDirection="row" gap={1}>
                         {item?.mainContent?.is_youtube && (
                           <PlayCircleIcon sx={{ color: '#12121299', fontSize: 18 }} />
                         )}
@@ -114,8 +114,6 @@ const CourseContentsCard = ({
                       </Stack>
                     )}
                   </Stack>
-
-
                 </Stack>
                 {item?.subContents?.length > 0 && (
                   <IconButton onClick={() => toggleDescription(key)}>
