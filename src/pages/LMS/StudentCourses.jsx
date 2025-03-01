@@ -141,7 +141,7 @@ export default function StudentCourses() {
                     <CardMedia
                       component="img"
                       height="180"
-                      image={course.image || '/assets/images/lms/academy_bg.png'}
+                      image={course?.course?.images?.[0]?.url}
                       alt={course.title}
                     />
                     {course?.course?.is_exclusive && (
