@@ -1,7 +1,7 @@
+import React from 'react';
 import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import YouTube from 'react-youtube';
-import React, { useRef } from 'react';
 
 import { styled } from '@mui/material/styles';
 import { Grid, Container } from '@mui/material';
@@ -31,26 +31,26 @@ export default function Youtube({ link, onStateChange }) {
     }
   };
 
-  const playerRef = useRef(null);
+  // const playerRef = useRef(null);
 
   // Handle when the player is ready
-  const handleOnReady = (event) => {
-    playerRef.current = event.target; // Store player instance
-  };
+  // const handleOnReady = (event) => {
+  //   playerRef.current = event.target; // Store player instance
+  // };
 
-  // Play video
-  const handlePlay = () => {
-    if (playerRef.current) {
-      playerRef.current.playVideo();
-    }
-  };
+  // // Play video
+  // const handlePlay = () => {
+  //   if (playerRef.current) {
+  //     playerRef.current.playVideo();
+  //   }
+  // };
 
-  // Stop video
-  const handleStop = () => {
-    if (playerRef.current) {
-      playerRef.current.stopVideo();
-    }
-  };
+  // // Stop video
+  // const handleStop = () => {
+  //   if (playerRef.current) {
+  //     playerRef.current.stopVideo();
+  //   }
+  // };
 
   return (
     <div>
