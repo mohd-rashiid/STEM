@@ -281,246 +281,58 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Tabs
-                  value={activeTab}
-                  onChange={(e, newValue) => setActiveTab(newValue)}
-                  sx={{
-                    '& .MuiTabs-indicator': { backgroundColor: '#1A447B' },
-                    width: '100%',
-                    borderBottom: '1px solid #E9ECEE',
-                  }}
-                >
-                  {TABS.map((tab) => (
-                    <Tab
-                      key={tab.value}
-                      value={tab.value}
-                      label={tab.label}
-                      sx={{
-                        '&.Mui-selected': { color: '#1A447B' },
-                        textTransform: 'none',
-                      }}
-                    />
-                  ))}
-                </Tabs>
+              <Box display="flex" alignItems="center" flexDirection="column" justifyContent="space-between">
+                <Stack flexDirection="row" alignItems="center" justifyContent="space-between" gap={2} width="100%">
+                  <Tabs
+                    value={activeTab}
+                    onChange={(e, newValue) => setActiveTab(newValue)}
+                    sx={{
+                      '& .MuiTabs-indicator': { backgroundColor: '#1A447B' },
+                      width: '100%',
+                      borderBottom: '1px solid #E9ECEE',
 
-                {activeTab === 'video' && (
-                  <Box display="flex" alignItems="center" gap={1}>
+                    }}
+                  >
+                    {TABS.map((tab) => (
+                      <Tab
+                        key={tab.value}
+                        value={tab.value}
+                        label={tab.label}
+                        sx={{
+                          '&.Mui-selected': { color: '#1A447B' },
+                          textTransform: 'none',
+                        }}
+                      />
+                    ))}
+
+
+
+                  </Tabs>
+                  {activeTab === 'video' && <Box display="flex" alignItems="center" gap={1}>
                     {/* Previous Button */}
-                    <Button
-                      variant="outlined"
+                    <NavigationButton
+                      label="Previous"
                       onClick={handlePrevious}
                       disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
-                      sx={{
-                        color: '#12121299',
-                        borderColor: '#ACACAC',
-                        textTransform: 'none',
-                        borderRadius: '24px',
-                        padding: '3px 10px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '129px',
-                        height: '48px',
-                        overflow: 'hidden',
-                        position: 'relative',
-                      }}
-                    >
-                      <Box sx={{ display: 'flex', gap: 0.7 }}>
-                        <SkipPreviousIcon fontSize="small" />
-                        <Typography
-                          variant="body2"
-                          sx={{ fontWeight: 400, fontSize: '12px', px: 1 }}
-                        >
-                          Previous
-                        </Typography>
-                      </Box>
-
-                      {/* Auto Scrolling Text on Hover Only */}
-                      <Box
-                        sx={{
-                          color:
-                            currentContentIndex <= 0 && currentSubContentIndex <= 0
-                              ? '#ACACAC'
-                              : '#121212', // Gray if first content, black otherwise
-                          borderColor: '#ACACAC',
-                          textTransform: 'none',
-                          borderRadius: '24px',
-                          padding: '3px 10px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          //                         width: '129px',
-                          height: '44px',
-                          width: '120%',
-
-                          overflow: 'hidden',
-                          whiteSpace: 'nowrap',
-                          position: 'relative',
-                          '&.Mui-disabled': {
-                            color: '#ACACAC', // Gray when disabled
-                            borderColor: '#ACACAC', // Optional: Gray border when disabled
-                          },
-                        }}
-                      >
-                        <Box sx={{ display: 'flex', gap: 0.7 }}>
-                          <SkipPreviousIcon
-                            fontSize="small"
-                            sx={{
-                              color:
-                                currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                  ? '#ACACAC'
-                                  : '#121212', // Gray if first content, black otherwise
-                            }}
-                          />
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              fontWeight: 400,
-                              fontSize: '12px',
-                              color:
-                                currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                  ? '#ACACAC'
-                                  : '#121212', // Gray if first content, black otherwise
-                            }}
-                          >
-                            Previous
-                          </Typography>
-                        </Box>
-
-                        {/* Auto Scrolling Text on Hover Only */}
-                        <Box
-                          sx={{
-                            width: '100%',
-                            overflow: 'hidden',
-                            whiteSpace: 'nowrap',
-                            position: 'relative',
-                            mb: -0.5,
-                            px: 2,
-                          }}
-                        >
-                          <m.div
-                            style={{ display: 'inline-block' }}
-                            initial={{ x: 0 }}
-                            whileHover={{ x: '-100%' }}
-                            transition={{
-                              duration: 4,
-                              ease: 'linear',
-                            }}
-                          >
-                            <Typography
-                              sx={{
-                                color: '#12121299',
-                                fontWeight: 500,
-                                fontSize: '14px',
-                              }}
-                            >
-                              {getPreviousContentTitle()}
-                            </Typography>
-                          </m.div>
-                        </Box>
-                      </Box>
-                    </Button>
+                      getTitle={getPreviousContentTitle}
+                      icon={<SkipPreviousIcon fontSize="small" sx={{ color: currentContentIndex <= 0 && currentSubContentIndex <= 0 ? "#ACACAC" : "#121212" }} />}
+                    />
 
                     {/* Next Button */}
-                    <Button
-                      variant="outlined"
+                    <NavigationButton
+                      label="Next"
                       onClick={handleNext}
                       disabled={
                         currentContentIndex === sortedContents.length - 1 &&
                         currentSubContentIndex ===
-                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                        (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
                       }
-                      sx={{
-                        color:
-                          currentContentIndex === sortedContents.length - 1 &&
-                          currentSubContentIndex ===
-                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                            ? '#ACACAC' // Gray if last content
-                            : '#121212', // Black otherwise
-                        borderColor: '#ACACAC',
-                        textTransform: 'none',
-                        borderRadius: '24px',
-                        padding: '3px 10px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '129px',
-                        height: '44px',
-                        overflow: 'hidden',
-                        whiteSpace: 'nowrap',
-                        position: 'relative',
-                        '&.Mui-disabled': {
-                          color: '#ACACAC', // Gray when disabled
-                          borderColor: '#ACACAC', // Optional: Gray border when disabled
-                        },
-                      }}
-                    >
-                      <Box sx={{ display: 'flex', gap: 0.7 }}>
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            fontWeight: 400,
-                            fontSize: '12px',
-                            color:
-                              currentContentIndex === sortedContents.length - 1 &&
-                              currentSubContentIndex ===
-                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                                ? '#ACACAC' // Gray if last content
-                                : '#121212', // Black otherwise
-                          }}
-                        >
-                          Next
-                        </Typography>
-                        <SkipNextIcon
-                          sx={{
-                            color:
-                              currentContentIndex === sortedContents.length - 1 &&
-                              currentSubContentIndex ===
-                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                                ? '#ACACAC' // Gray if last content
-                                : '#121212', // Black otherwise
-                          }}
-                          fontSize="small"
-                        />
-                      </Box>
+                      getTitle={getNextContentTitle}
+                      icon={<SkipNextIcon fontSize="small" sx={{ color: currentContentIndex === sortedContents.length - 1 && currentSubContentIndex === (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1) ? "#ACACAC" : "#121212" }} />}
+                    />
+                  </Box>}
+                </Stack>
 
-                      {/* Auto Scrolling Text on Hover Only */}
-                      <Box
-                        sx={{
-                          width: '100%',
-                          overflow: 'hidden',
-                          whiteSpace: 'nowrap',
-                          position: 'relative',
-                          mb: -0.5,
-                        }}
-                      >
-                        <m.div
-                          style={{ display: 'inline-block' }}
-                          initial={{ x: 0 }}
-                          whileHover={{ x: '-100%' }}
-                          transition={{
-                            duration: 4,
-                            ease: 'linear',
-                          }}
-                        >
-                          <Typography
-                            sx={{
-                              color: '#121212',
-                              fontWeight: 500,
-                              fontSize: '14px',
-                            }}
-                          >
-                            {getNextContentTitle()}
-                          </Typography>
-                        </m.div>
-                      </Box>
-                    </Button>
-                  </Box>
-                )}
 
                 {academycontentDetails?.content?.is_sub_content && (
                   <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
@@ -547,6 +359,75 @@ export default function AcademyContentView({ minimal }) {
   );
 }
 
+const NavigationButton = ({ label, onClick, disabled, getTitle, icon }) => (
+  <Button
+    variant="outlined"
+    onClick={onClick}
+    disabled={disabled}
+    sx={{
+      color: disabled ? "#ACACAC" : "#121212",
+      borderColor: "#ACACAC",
+      textTransform: "none",
+      borderRadius: "24px",
+      padding: "3px 10px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "129px",
+      height: "48px",
+      overflow: "hidden",
+      position: "relative",
+      "&.Mui-disabled": {
+        color: "#ACACAC",
+        borderColor: "#ACACAC",
+      },
+    }}
+  >
+    <Stack alignItems="center" display="flex" flexDirection="row" spacing={1} >
+      {icon}
+      <Typography
+        variant="body2"
+        sx={{
+          fontWeight: 400,
+          fontSize: "12px",
+          color: disabled ? "#ACACAC" : "#121212",
+        }}
+      >
+        {label}
+      </Typography>
+    </Stack>
+    <Box
+      sx={{
+        width: "120%",
+        overflow: "hidden",
+        whiteSpace: "nowrap",
+        position: "relative",
+        mb: -0.5,
+        px: 2,
+      }}
+    >
+      <m.div
+        style={{ display: "inline-block" }}
+        initial={{ x: 0 }}
+        whileHover={{ x: "-100%" }}
+        transition={{ duration: 4, ease: "linear" }}
+      >
+        <Typography sx={{ color: "#121212", fontWeight: 500, fontSize: "14px" }}>
+          {getTitle()}
+        </Typography>
+      </m.div>
+    </Box>
+  </Button>
+);
+
+NavigationButton.propTypes = {
+  label: PropType.any,
+  onClick: PropType.any,
+  disabled: PropType.any,
+  getTitle: PropType.any,
+  icon: PropType.any,
+};
 AcademyContentView.propTypes = {
   minimal: PropType.bool,
 };

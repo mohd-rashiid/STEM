@@ -6,7 +6,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Card, CardMedia, Typography, IconButton } from '@mui/material';
+import { Box, Card, Stack, CardMedia, Typography, IconButton } from '@mui/material';
 
 import TicIcon from 'src/assets/other/tic_icon.png';
 import PdfIcon from 'src/assets/other/pdf_icon.png';
@@ -82,14 +82,14 @@ const CourseContentsCard = ({
                 onClick={() => onContentClick(item?.mainContent?._id)}
                 sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
               >
-                <Box display="flex" flexDirection="column" gap={0} sx={{ width: '100%' }}>
-                  <Box display="flex" alignItems="center" gap={1} sx={{ width: '100%' }}>
-                    <CardMedia
-                      component="img"
-                      image={getIcon(item)}
-                      alt="icon"
-                      sx={{ width: 25, height: 25 }}
-                    />
+                <Stack alignItems="center" flexDirection="row" gap={2} sx={{ width: '100%' }}>
+                  <CardMedia
+                    component="img"
+                    image={getIcon(item)}
+                    alt="icon"
+                    sx={{ width: 30, height: 30 }}
+                  />
+                  <Stack gap={1} sx={{ width: '100%' }}>
                     <Typography
                       fontSize={14}
                       sx={{
@@ -103,19 +103,20 @@ const CourseContentsCard = ({
                     >
                       {item?.mainContent?.title}
                     </Typography>
-                  </Box>
+                    {!item?.subContents?.length > 0 && (
+                      <Stack alignItems="center" flexDirection="row" gap={1} >
+                        {item?.mainContent?.is_youtube && (
+                          <PlayCircleIcon sx={{ color: '#12121299', fontSize: 18 }} />
+                        )}
+                        {item?.mainContent?.is_pdf && (
+                          <TextSnippetIcon sx={{ color: '#12121299', fontSize: 18 }} />
+                        )}
+                      </Stack>
+                    )}
+                  </Stack>
 
-                  {!item?.subContents?.length > 0 && (
-                    <Box display="flex" gap={1} ml={4}>
-                      {item?.mainContent?.is_youtube && (
-                        <PlayCircleIcon sx={{ color: '#12121299', fontSize: 18 }} />
-                      )}
-                      {item?.mainContent?.is_pdf && (
-                        <TextSnippetIcon sx={{ color: '#12121299', fontSize: 18 }} />
-                      )}
-                    </Box>
-                  )}
-                </Box>
+
+                </Stack>
                 {item?.subContents?.length > 0 && (
                   <IconButton onClick={() => toggleDescription(key)}>
                     {expanded[key] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
