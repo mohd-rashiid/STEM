@@ -65,7 +65,7 @@ export default function SubPartnerEarningList({ filterData }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Value (Excl.Tax)' },
     { id: 'commission', label: 'Commission' },
     { id: 'partner', label: 'Partner' },
     { id: 'status', label: 'Status' },
