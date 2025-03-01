@@ -187,6 +187,8 @@ export default function SubscriptionCrud({
     watch,
   } = methods;
 
+  console.log('selectedSchoolData', selectedSchoolData);
+
   const labAmount = watch('lab_amount');
   const totalAmount = labAmount;
 
@@ -347,7 +349,10 @@ export default function SubscriptionCrud({
             name="total_amount"
             type="number"
             label="Total Amount"
-            value={selectedSchoolData?.lab_model?.lab_cost || ''}
+            value={
+              selectedSchoolData?.lab_model?.price ||
+              selectedSchoolData?.lab_model?.offer_price?.toFixed(2)
+            }
           />
         </Stack>
       )}
