@@ -70,7 +70,6 @@ export default function CourseGradeList() {
     courseGradeList: state.Course.courseGrade,
     ExcelData: state.excel.ExcelData,
   }));
-  console.log(courseGradeList);
 
   const identifier = 'admin-course';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -180,8 +179,6 @@ export default function CourseGradeList() {
       count: '',
     },
   ];
-
-  console.log(tab);
 
   return (
     <>
