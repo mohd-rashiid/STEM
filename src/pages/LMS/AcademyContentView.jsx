@@ -28,7 +28,7 @@ import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getStudentCourses } from 'src/server/api/student';
 import {
-  getAcademyCourseContents,
+  // getAcademyCourseContents,
   getallContentsWithsubcontents,
   getAcademyCourseContentDetails,
 } from 'src/server/api/content';
@@ -47,7 +47,7 @@ export default function AcademyContentView({ minimal }) {
   const {
     academycontentDetails,
     loading,
-    academyContents,
+    // academyContents,
     academyContentsAll,
     studentCourses,
     studentLoading,
@@ -60,11 +60,13 @@ export default function AcademyContentView({ minimal }) {
     studentLoading: state.student.loading,
   }));
 
+  // console.log('academyContents', academyContents);
+
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
-  const [pageContent, setPageContent] = useState(1);
-  const totalContent = academyContents?.total;
-  const totalClassCount = Math.ceil(totalContent / 10);
+  // const [pageContent, setPageContent] = useState(1);
+  // const totalContent = academyContentsAll?.total;
+  // const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
   const [sortedContents, setSortedContents] = useState([]);
   const [currentContentIndex, setCurrentContentIndex] = useState(-1);
@@ -73,10 +75,10 @@ export default function AcademyContentView({ minimal }) {
 
   // Set initial contentId to the first content's ID
   useEffect(() => {
-    if (academyContents?.contents?.length > 0 && !contentId) {
-      setContentId(academyContents.contents[0]._id);
+    if (academyContentsAll?.contents?.length > 0 && !contentId) {
+      setContentId(academyContentsAll.contents[0]?.mainContent?._id);
     }
-  }, [academyContents, contentId]);
+  }, [academyContentsAll, contentId]);
 
   // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
@@ -112,19 +114,19 @@ export default function AcademyContentView({ minimal }) {
     dispatch(getStudentCourses(credentials));
   }, [dispatch, params?.id]);
 
-  useEffect(() => {
-    if (params?.id) {
-      dispatch(
-        getAcademyCourseContents({
-          page: pageContent,
-          search: '',
-          limit: 10,
-          courseId: params?.id,
-          dispatch,
-        })
-      );
-    }
-  }, [dispatch, params?.id, pageContent]);
+  // useEffect(() => {
+  //   if (params?.id) {
+  //     dispatch(
+  //       getAcademyCourseContents({
+  //         page: pageContent,
+  //         search: '',
+  //         limit: 10,
+  //         courseId: params?.id,
+  //         dispatch,
+  //       })
+  //     );
+  //   }
+  // }, [dispatch, params?.id, pageContent]);
 
   useEffect(() => {
     if (contentId) {
@@ -366,12 +368,12 @@ export default function AcademyContentView({ minimal }) {
                 </Stack>
 
                 {academycontentDetails?.content?.is_sub_content && (
-                  <Box display="flex" alignItems="center" px={2} my={2} gap={1}>
+                  <Stack direction="row" alignItems="start" px={2} my={2} gap={1} width="100%">
                     <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
                     <Typography fontWeight="bold">
                       Sub Content : {academycontentDetails?.content?.title}
                     </Typography>
-                  </Box>
+                  </Stack>
                 )}
 
                 {loading ? (
