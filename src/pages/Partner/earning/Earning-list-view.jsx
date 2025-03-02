@@ -76,7 +76,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Value ' },
     { id: 'commission', label: 'Commission' },
     { id: 'status', label: 'Status' },
   ];

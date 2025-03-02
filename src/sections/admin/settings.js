@@ -50,7 +50,7 @@ export default function SettingsForm() {
     }),
     defaultCurrency: Yup.string(),
     defaultCurrencySymbol: Yup.string(),
-    tax_percentage: Yup.number(),
+    // tax_percentage: Yup.number(),
     exam_introduction: Yup.string(),
     question_limit: Yup.number(),
     instagram_token: Yup.string(),
@@ -75,7 +75,7 @@ export default function SettingsForm() {
       },
       defaultCurrency: settingsDetails?.defaultCurrency,
       defaultCurrencySymbol: settingsDetails?.defaultCurrencySymbol,
-      tax_percentage: settingsDetails?.tax_percentage,
+      // tax_percentage: settingsDetails?.tax_percentage,
       exam_introduction: settingsDetails?.exam_introduction,
       question_limit: settingsDetails?.question_limit,
       instagram_token: settingsDetails?.instagram_token,
@@ -309,13 +309,13 @@ export default function SettingsForm() {
                 label="Currency Symbol"
               />
             </Stack>
-            <Stack spacing={1.5}>
+            {/* <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="tax_percentage"
                 label="Tax Percentage"
               />
-            </Stack>
+            </Stack> */}
           </Stack>
         </Card>
       </Grid>
