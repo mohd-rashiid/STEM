@@ -6,7 +6,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Switch, Typography } from '@mui/material';
+import { Box, Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -39,7 +39,7 @@ export default function CourseGradeTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, _id, priority, is_active } = row;
+  const { title, _id, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -93,7 +93,7 @@ export default function CourseGradeTableRow({
         >
           {title}
         </TableCell>
-        <TableCell
+        {/* <TableCell
           // component={Link}
           // to={paths.dashboard.course_view(_id)}
           sx={{
@@ -101,10 +101,13 @@ export default function CourseGradeTableRow({
           }}
         >
           {priority}
-        </TableCell>
+        </TableCell> */}
 
-        <TableCell>
-          <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
+        <TableCell align="left">
+          <Box display="flex" flexDirection="column" alignItems="center" justifyContent="start">
+            <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
+            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          </Box>
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>

@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import parse from 'html-react-parser';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
@@ -7,7 +6,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Switch, Typography } from '@mui/material';
+import { Box, Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
@@ -19,7 +18,6 @@ import { Link } from 'react-router-dom';
 import { deleteCourseCategory, updateCourseCategoryStatus } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -35,7 +33,7 @@ export default function CourseCategoryTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, _id, priority, description, is_active } = row;
+  const { title, _id, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -83,7 +81,7 @@ export default function CourseCategoryTableRow({
           {title}
         </TableCell>
 
-        <TableCell
+        {/* <TableCell
           // component={Link}
           // to={paths.dashboard.course_view(_id)}
           sx={{
@@ -93,8 +91,8 @@ export default function CourseCategoryTableRow({
           <TextMaxLine line="2" sx={{ width: 350 }}>
             {parse(description)}
           </TextMaxLine>
-        </TableCell>
-        <TableCell
+        </TableCell> */}
+        {/* <TableCell
           // component={Link}
           // to={paths.dashboard.course_view(_id)}
           sx={{
@@ -102,10 +100,13 @@ export default function CourseCategoryTableRow({
           }}
         >
           {priority}
-        </TableCell>
+        </TableCell> */}
 
-        <TableCell>
-          <Switch checked={is_active} onChange={handleToggleActive} />
+        <TableCell align="left">
+          <Box display="flex" flexDirection="column" alignItems="center" justifyContent="start">
+            <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
+            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          </Box>
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>

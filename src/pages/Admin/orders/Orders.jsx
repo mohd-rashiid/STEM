@@ -108,7 +108,7 @@ export default function CourseOrders() {
     { id: 'student', label: 'Student' },
     { id: 'course', label: 'Course' },
     { id: 'price', label: 'Total Price' },
-    { id: 'status', label: 'Status' },
+    { id: 'status', label: 'Payment Status' },
     { id: '', label: '' },
   ];
 

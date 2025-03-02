@@ -10,6 +10,7 @@ import {
   getAllGradesPublic,
   createStudentCourse,
   updateStudentDetails,
+  getStudentCoursesForAdmin,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -23,6 +24,7 @@ export const studentSlice = createSlice({
     studentDetails: {},
     studentCourses: {},
     studentCoursesDetails: {},
+    adminStudentCourse: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -163,6 +165,19 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [deleteStudent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getStudentCoursesForAdmin.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentCoursesForAdmin.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.adminStudentCourse = action.payload;
+      state.error = {};
+    },
+    [getStudentCoursesForAdmin.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

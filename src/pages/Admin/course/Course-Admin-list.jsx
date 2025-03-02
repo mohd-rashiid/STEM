@@ -159,14 +159,14 @@ export default function Course() {
 
   const TABS = [
     {
-      value: 'active',
-      label: 'Active',
+      value: '',
+      label: 'All',
       color: 'info',
       count: courseList?.count?.activeCount,
     },
     {
-      value: 'inActive',
-      label: 'InActive',
+      value: 'active',
+      label: 'Published',
       color: 'success',
       count: courseList?.count?.inActiveCount,
     },
@@ -178,8 +178,8 @@ export default function Course() {
     // },
 
     {
-      value: 'deleted',
-      label: 'Deleted',
+      value: 'inActive',
+      label: 'Drafts',
       color: 'error',
       count: courseList?.count?.deletedCount,
     },
@@ -275,6 +275,8 @@ export default function Course() {
   const setPage = () => {
     table.setPage(0);
   };
+
+  console.log(sort);
 
   return (
     <>

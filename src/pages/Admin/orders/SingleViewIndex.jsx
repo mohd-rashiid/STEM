@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router';
+import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
 import Container from '@mui/material/Container';
-import { Box, Card, Grid, Link, Stack, Button, Divider, Typography } from '@mui/material';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import { Box, Card, Grid, Stack, Button, Divider, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { fDate } from 'src/utils/format-time';
+
 import { getOrderDetails } from 'src/server/api/order';
 
-import TextMaxLine from 'src/components/text-max-line';
+import Label from 'src/components/label';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
@@ -17,6 +20,7 @@ export default function OrderSingleView() {
   const settings = useSettingsContext();
   const params = useParams();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { orderDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     orderDetails: state.orders.orderDetails,
@@ -34,25 +38,33 @@ export default function OrderSingleView() {
     if (orderDetails?.status === 'PENDING') {
       return {
         label: 'Pending',
-        color: 'warning',
+        color: 'info',
       };
     }
-    if (orderDetails?.status === 'SUCCESS') {
+    if (orderDetails?.status === 'COMPLETED') {
       return {
-        label: 'Success',
+        label: 'Completed',
         color: 'success',
       };
     }
-    if (orderDetails?.status === 'CANCELLED') {
+    if (orderDetails?.status === 'FAILED') {
       return {
-        label: 'Cancelled',
+        label: 'Failed',
         color: 'error',
       };
     }
     return {
       label: '',
-      color: '',
+      color: 'error',
     };
+  };
+
+  const handleStudentRoute = () => {
+    navigate(paths?.dashboard?.student_view(orderDetails?.student?._id));
+  };
+
+  const handlePartnerRoute = () => {
+    navigate(paths?.dashboard?.partner_view(orderDetails?.partner?._id));
   };
 
   return (
@@ -85,193 +97,243 @@ export default function OrderSingleView() {
       />
       <Stack>
         <Card
-          sx={{ marginBottom: '1rem', boxShadow: 'none', borderRadius: '16px' }}
+          sx={{ marginBottom: '1rem', boxShadow: 'none', borderRadius: '16px', minHeight: 616 }}
           variant="outlined"
         >
-          <Box px={2.5} pt={2.5} pb={0}>
-            <Stack>
-              <Typography color="text.secondary" fontSize="12px" fontWeight={700}>
-                ORDER DETAILS
-              </Typography>
-            </Stack>
-            <Box p={3}>
-              <Grid container>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Order ID
+          <Box px={3} pt={5} pb={1}>
+            <Grid container spacing={3}>
+              {/* Order Details Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                    Order Details
                   </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.order_id || '---'}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Status
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {handleStatus()?.label}
-                  </Typography>
-                </Grid>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Order ID
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.order_id || '---'}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Status
+                    </Typography>
+                    :
+                    <Label color={handleStatus()?.color} variant="soft" sx={{ marginLeft: '4px' }}>
+                      {handleStatus()?.label}
+                    </Label>
+                  </Stack>
+                </Stack>
               </Grid>
-            </Box>
+
+              {/* Student Information Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                    Student Information
+                  </Typography>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Student
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.student?.name || '---'}
+                    </Typography>
+                    {orderDetails?.student?.name && (
+                      <Button
+                        size="small"
+                        variant="contained"
+                        endIcon={<VisibilityIcon fontSize="small" />}
+                        sx={{
+                          marginLeft: 1,
+                          backgroundColor: '#919EAB29',
+                          color: '#637381',
+                          '&:hover': {
+                            backgroundColor: '#919EAB29',
+                            color: '#637381',
+                            boxShadow: 'none', // Remove shadow on hover
+                          },
+                        }}
+                        onClick={handleStudentRoute}
+                      >
+                        View
+                      </Button>
+                    )}
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Course
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.course?.title || '---'}
+                    </Typography>
+                  </Stack>
+                </Stack>
+              </Grid>
+
+              {/* Partner Details Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                    Partner Details
+                  </Typography>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Partner Code
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.partner?.partner_code || '---'}
+                    </Typography>
+                    {orderDetails?.partner?.partner_code && (
+                      <Button
+                        size="small"
+                        variant="contained"
+                        endIcon={<VisibilityIcon fontSize="small" />}
+                        sx={{
+                          marginLeft: 1,
+                          backgroundColor: '#919EAB29',
+                          color: '#637381',
+                          '&:hover': {
+                            backgroundColor: '#919EAB29',
+                            color: '#637381',
+                            boxShadow: 'none', // Remove shadow on hover
+                          },
+                        }}
+                        onClick={handlePartnerRoute}
+                      >
+                        View
+                      </Button>
+                    )}
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Partner
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.partner?.name || '---'}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      E-mail
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.partner?.email || '---'}
+                    </Typography>
+                  </Stack>
+                </Stack>
+              </Grid>
+            </Grid>
           </Box>
-          <Divider
-            sx={{
-              mb: 1,
-            }}
-          />
+          <Divider sx={{ mb: 2, mt: 2 }} />
           <Box px={2.5} pt={2.5} pb={1}>
-            <Stack>
-              <Typography color="text.secondary" fontSize="12px" fontWeight={700}>
-                STUDENT INFORMATION{' '}
-              </Typography>
-            </Stack>
-            <Box p={3}>
-              <Grid container>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Student
+            <Grid container spacing={3}>
+              {/* Price Details Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                    Price Details
                   </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.student?.name || '---'}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Course
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.course?.title || '---'}
-                  </Typography>
-                </Grid>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Price
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : ₹ {orderDetails?.price || 0}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Discount
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : ₹ {orderDetails?.discount || 0}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Total Price
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : ₹ {orderDetails?.total_price || 0}
+                    </Typography>
+                  </Stack>
+                </Stack>
               </Grid>
-            </Box>
-          </Box>
-          <Divider
-            sx={{
-              mb: 1,
-            }}
-          />
-          <Box px={2.5} pt={2.5} pb={1}>
-            <Stack>
-              <Typography color="text.secondary" fontSize="12px" fontWeight={700}>
-                PAYMENT DETAILS{' '}
-              </Typography>
-            </Stack>
-            <Box p={3}>
-              <Grid container>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Price
+
+              {/* Payment Details Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                    Payment Details
                   </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    ₹ {orderDetails?.price?.toFixed(2) || 0}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Discount
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    ₹ {orderDetails?.offer_price?.toFixed(2) || 0}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Total Price
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    ₹ {orderDetails?.total_price?.toFixed(2) || 0}
-                  </Typography>
-                </Grid>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Payment Status
+                    </Typography>
+                    :
+                    <Label
+                      color={orderDetails?.is_paid === true ? 'success' : 'error'}
+                      variant="soft"
+                      sx={{ marginLeft: '4px' }}
+                    >
+                      {orderDetails?.is_paid === true ? 'Paid' : 'Unpaid' || '---'}
+                    </Label>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Paid At
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {fDate(orderDetails?.paid_at) || '---'}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center">
+                    <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
+                      Payment ID
+                    </Typography>
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      : {orderDetails?.payment_id || '---'}
+                    </Typography>
+                  </Stack>
+                </Stack>
               </Grid>
-              <Grid container py={4}>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Is Paid
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.is_paid === true ? 'Paid' : 'Unpaid'}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Paid At
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.paid_at || '---'}
-                  </Typography>
-                </Grid>
-              </Grid>
-              <Grid container>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Payment Data
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.paymentData || '---'}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
+
+              {/* Billing Address Column */}
+              <Grid item xs={12} md={4}>
+                <Stack spacing={2}>
+                  <Typography color="text.primary" fontSize={18} fontWeight={700}>
                     Billing Address
                   </Typography>
-                  <TextMaxLine line={3} width="280px">
-                    <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                      {orderDetails?.billing_address?.address || '---'},<br />
-                      {orderDetails?.billing_address?.state || '---'},<br />
-                      {orderDetails?.billing_address?.district || '---'},
-                      {orderDetails?.billing_address?.pincode || '---'},
+                  <Stack direction="row" alignItems="center">
+                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                      <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                        {orderDetails?.billing_address?.full_name &&
+                          `${orderDetails.billing_address.full_name}, `}
+                        <br />
+                        {orderDetails?.billing_address?.address &&
+                          `${orderDetails.billing_address.address}, `}
+                        {orderDetails?.billing_address?.phone &&
+                          `${orderDetails.billing_address.phone},`}
+                        <br />
+                        {orderDetails?.billing_address?.email &&
+                          `${orderDetails.billing_address.email}, `}
+                        <br />
+                        {orderDetails?.billing_address?.state &&
+                          `${orderDetails.billing_address.state}, `}
+                        {orderDetails?.billing_address?.pincode &&
+                          `${orderDetails.billing_address.pincode}`}
+                        {orderDetails?.billing_address?.country &&
+                          `${orderDetails.billing_address.country}, `}
+                      </Typography>
                     </Typography>
-                  </TextMaxLine>
-                </Grid>
+                  </Stack>
+                </Stack>
               </Grid>
-            </Box>
+            </Grid>
           </Box>
-          <Divider
-            sx={{
-              mb: 1,
-            }}
-          />
-          <Box px={2.5} pt={2.5} pb={1}>
-            <Stack>
-              <Typography color="text.secondary" fontSize="12px" fontWeight={700}>
-                PARTNER INFORMATION{' '}
-              </Typography>
-            </Stack>
-            <Box p={3}>
-              <Grid container>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Partner Code
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.partner?.partner_code || '---'}
-                  </Typography>
-                </Grid>
-                <Grid item md={3} lg={3}>
-                  <Typography fontSize="12px" fontWeight={600} color="text.secondary">
-                    Partner
-                  </Typography>
-                  <Typography fontSize="14px" fontWeight={400} color="text.primary">
-                    {orderDetails?.partner?.name || '---'}
-                  </Typography>
-                </Grid>
-              </Grid>
-            </Box>
-          </Box>
-          <Divider
-            sx={{
-              mb: 1,
-            }}
-          />
-          <Stack direction="row" alignItems="center" justifyContent="center" pt={3} pb={2}>
-            <Link href={paths?.dashboard?.course_orders} sx={{ textDecoration: 'none' }}>
-              <Button color="warning" variant="contained" sx={{ color: 'white', px: 3 }}>
-                Close
-              </Button>
-            </Link>
-          </Stack>
         </Card>
       </Stack>
     </Container>

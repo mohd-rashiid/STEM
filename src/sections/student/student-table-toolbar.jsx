@@ -9,9 +9,8 @@ import TextField from '@mui/material/TextField';
 import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-
 import { getAllCourses } from 'src/server/api/courses';
+import { getAllStudents } from 'src/server/api/student';
 
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -25,23 +24,27 @@ export default function StudentTableToolbar({
   isSearchAvailable,
 
   setSelectedCourse,
+  setSelectedStudent,
 
   dateFilter,
+  tab,
 }) {
   const popover = usePopover();
   // const dispatch = useDispatch();
   const [courseSearchText, setCourseSearchText] = useState('');
+  const [studentSearchText, setStudentSearchText] = useState('');
 
   const dispatch = useDispatch();
 
   const { state: stateValue, setState: setStateValue } = dateFilter;
-  const { courseList } = useSelector((state) => ({
+  const { courseList, studentsList } = useSelector((state) => ({
     courseList: state.Course.course,
+    studentsList: state.student.students,
   }));
 
   console.log('courseList =>', courseList);
 
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
       onFilters('name', event.target.value);
@@ -74,8 +77,40 @@ export default function StudentTableToolbar({
 
       dispatch,
     };
-    dispatch(getAllCourses(credentials));
-  }, [dispatch, courseSearchText]);
+    if (tab === 'COURSE') {
+      dispatch(getAllCourses(credentials));
+    }
+  }, [dispatch, courseSearchText, tab]);
+
+  const optionStudents = [
+    { label: 'All', value: '' },
+    ...(studentsList?.students || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeStudent = (e, newValue) => {
+    setSelectedCourse(newValue || '');
+  };
+
+  const handleTextFieldChangeStudent = (event) => {
+    setStudentSearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: studentSearchText,
+
+      limit: 10,
+
+      dispatch,
+    };
+    if (tab === 'COURSE') {
+      dispatch(getAllStudents(credentials));
+    }
+  }, [dispatch, studentSearchText, tab]);
 
   return (
     <>
@@ -125,7 +160,7 @@ export default function StudentTableToolbar({
             }
           />
         </Stack>
-        {role === 'super_admin' && (
+        {tab === 'COURSE' && (
           <Stack lg={3}>
             <Autocomplete
               id="school-select-demo"
@@ -231,7 +266,7 @@ export default function StudentTableToolbar({
           />
         </Stack> */}
 
-        {isSearchAvailable && (
+        {isSearchAvailable && tab !== 'COURSE' ? (
           <Stack
             direction="row"
             alignItems="center"
@@ -245,7 +280,7 @@ export default function StudentTableToolbar({
               // value={filters.name}
               className="small-select"
               onChange={handleFilterName}
-              placeholder="Search Student"
+              placeholder="Search Students"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -255,6 +290,33 @@ export default function StudentTableToolbar({
               }}
             />
           </Stack>
+        ) : (
+          <Autocomplete
+            id="school-select-demo"
+            sx={{ width: 300 }}
+            options={optionStudents}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handleAutocompleteChangeStudent}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Students"
+                onChange={handleTextFieldChangeStudent}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
         )}
       </Stack>
 
@@ -302,4 +364,6 @@ StudentTableToolbar.propTypes = {
   onFilters: PropTypes.func,
 
   setSelectedCourse: PropTypes.any,
+  setSelectedStudent: PropTypes.any,
+  tab: PropTypes.any,
 };

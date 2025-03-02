@@ -5,13 +5,12 @@ import TableRow from '@mui/material/TableRow';
 // import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { Typography, ListItemText } from '@mui/material';
+import { Stack, Typography, ListItemText } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -30,37 +29,37 @@ export default function OrderTableRow({
   page,
   rowsPerPage,
 }) {
-  const { _id, student, course, createdAt, price, status, order_id } = row;
+  const { _id, student, course, createdAt, price, order_id, is_paid } = row;
   // const navigate = useNavigate();
   const confirm = useBoolean();
   const popover = usePopover();
 
   // const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
-  const handleStatus = () => {
-    if (status === 'PENDING') {
-      return {
-        label: 'Pending',
-        color: 'warning',
-      };
-    }
-    if (status === 'COMPLETED') {
-      return {
-        label: 'Completed',
-        color: 'success',
-      };
-    }
-    if (status === 'FAILED') {
-      return {
-        label: 'Failed',
-        color: 'error',
-      };
-    }
-    return {
-      label: '',
-      color: '',
-    };
-  };
+  // const handleStatus = () => {
+  //   if (status === 'PENDING') {
+  //     return {
+  //       label: 'Pending',
+  //       color: 'warning',
+  //     };
+  //   }
+  //   if (status === 'COMPLETED') {
+  //     return {
+  //       label: 'Completed',
+  //       color: 'success',
+  //     };
+  //   }
+  //   if (status === 'FAILED') {
+  //     return {
+  //       label: 'Failed',
+  //       color: 'error',
+  //     };
+  //   }
+  //   return {
+  //     label: '',
+  //     color: '',
+  //   };
+  // };
   return (
     <>
       {/* {loading ? (
@@ -106,9 +105,23 @@ export default function OrderTableRow({
           <Typography variant="body2">{price || 0}</Typography>
         </TableCell>
         <TableCell>
-          <Label variant="soft" color={handleStatus()?.color}>
-            {handleStatus()?.label}
-          </Label>
+          {/* <Label variant="soft" color={is_paid ? 'success': 'default'}>
+          {is_paid ? 'Paid' : 'Unpaid'}
+          </Label> */}
+          <Stack
+            sx={{
+              backgroundColor: is_paid ? '#22C55E' : '#637381',
+              color: 'white',
+              borderRadius: '6px',
+              textAlign: 'center',
+              display: 'inline-block',
+              padding: '4px 18px',
+            }}
+          >
+            <Typography fontSize={12} fontWeight={700}>
+              {is_paid ? 'Paid' : 'Unpaid'}
+            </Typography>
+          </Stack>
         </TableCell>
 
         <TableCell sx={{ px: 1 }}>

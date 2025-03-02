@@ -11,8 +11,12 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import {
+  Tab,
+  Tabs,
   Paper,
+  alpha,
   TableRow,
+  useTheme,
   TableCell,
   TextField,
   InputAdornment,
@@ -26,6 +30,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCourseCategoryList } from 'src/server/api/courses';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -52,7 +57,7 @@ import CourseCategoryTableRow from 'src/sections/course/Category/course-category
 export default function CourseCategoryList() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
+  const theme = useTheme();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -64,7 +69,7 @@ export default function CourseCategoryList() {
     courseCategoryList: state.Course.courseCategory,
     ExcelData: state.excel.ExcelData,
   }));
-  console.log(courseCategoryList);
+  const [tab, setTab] = useState('all');
 
   const identifier = 'admin-course';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
@@ -92,10 +97,28 @@ export default function CourseCategoryList() {
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
-    { id: 'description', label: 'Description' },
-    { id: 'priority', label: 'Priority' },
+    // { id: 'description', label: 'Description' },
+    // { id: 'priority', label: 'Priority' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
+  ];
+
+  const TABS = [
+    {
+      label: 'All',
+      value: 'all',
+      // count: studentsList?.total,
+    },
+    {
+      label: 'Published',
+      value: 'PUBLISHED',
+      count: '',
+    },
+    {
+      label: 'Draft',
+      value: 'DRAFT',
+      count: '',
+    },
   ];
 
   useEffect(() => {
@@ -103,11 +126,11 @@ export default function CourseCategoryList() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-
+      tab,
       dispatch,
     };
     dispatch(getAllCourseCategoryList(credentials));
-  }, [dispatch, searchText, storedRowsPerPage, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, storedRowsPerPage, tab, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(courseCategoryList?.courseCategories);
@@ -195,6 +218,31 @@ export default function CourseCategoryList() {
       />
 
       <Card sx={{ p: 2 }}>
+        <Tabs
+          value={tab}
+          onChange={(e, newValue) => setTab(newValue)}
+          sx={{
+            px: 2.5,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {TABS?.map((t) => (
+            <Tab
+              key={t.value}
+              value={t.value}
+              label={t.label}
+              iconPosition="end"
+              icon={
+                <Label
+                  variant={((t.value === 'all' || t.value === tab) && 'filled') || 'soft'}
+                  color={t.color}
+                >
+                  {t.count}
+                </Label>
+              }
+            />
+          ))}
+        </Tabs>
         <Stack
           direction="row"
           alignItems="center"
@@ -202,7 +250,7 @@ export default function CourseCategoryList() {
           flexGrow={1}
           sx={{ width: '50%' }}
           lg={3}
-          pb={2}
+          py={2}
         >
           <TextField
             fullWidth

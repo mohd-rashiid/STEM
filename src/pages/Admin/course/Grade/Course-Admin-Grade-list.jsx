@@ -11,8 +11,12 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import {
+  Tab,
+  Tabs,
   Paper,
+  alpha,
   TableRow,
+  useTheme,
   TableCell,
   TextField,
   InputAdornment,
@@ -26,6 +30,7 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { getAllCourseGradeList } from 'src/server/api/courses';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -52,10 +57,11 @@ import CourseGradeTableRow from 'src/sections/course/Grade/course-grade-table-ro
 export default function CourseGradeList() {
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  // const theme = useTheme();
+  const theme = useTheme();
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const [tab, setTab] = useState('all');
 
   // const { role } = useGetRoles();
   const { loading, courseGradeList, statusLoading } = useSelector((state) => ({
@@ -102,11 +108,11 @@ export default function CourseGradeList() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-
+      tab,
       dispatch,
     };
     dispatch(getAllCourseGradeList(credentials));
-  }, [dispatch, searchText, storedRowsPerPage, table.page, table.rowsPerPage]);
+  }, [dispatch, searchText, storedRowsPerPage, tab, table.page, table.rowsPerPage]);
 
   useEffect(() => {
     setTableData(courseGradeList?.grades);
@@ -157,6 +163,26 @@ export default function CourseGradeList() {
     setSearchText(e.target.value);
   };
 
+  const TABS = [
+    {
+      label: 'All',
+      value: 'all',
+      // count: studentsList?.total,
+    },
+    {
+      label: 'Published',
+      value: 'PUBLISHED',
+      count: '',
+    },
+    {
+      label: 'Draft',
+      value: 'DRAFT',
+      count: '',
+    },
+  ];
+
+  console.log(tab);
+
   return (
     <>
       {openCreateSchoolDialog && (
@@ -194,6 +220,31 @@ export default function CourseGradeList() {
       />
 
       <Card sx={{ p: 2 }}>
+        <Tabs
+          value={tab}
+          onChange={(e, newValue) => setTab(newValue)}
+          sx={{
+            px: 2.5,
+            boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
+          }}
+        >
+          {TABS?.map((t) => (
+            <Tab
+              key={t.value}
+              value={t.value}
+              label={t.label}
+              iconPosition="end"
+              icon={
+                <Label
+                  variant={((t.value === 'all' || t.value === tab) && 'filled') || 'soft'}
+                  color={t.color}
+                >
+                  {t.count}
+                </Label>
+              }
+            />
+          ))}
+        </Tabs>
         <Stack
           direction="row"
           alignItems="center"
@@ -201,7 +252,7 @@ export default function CourseGradeList() {
           flexGrow={1}
           sx={{ width: '50%' }}
           lg={3}
-          pb={2}
+          py={2}
         >
           <TextField
             fullWidth

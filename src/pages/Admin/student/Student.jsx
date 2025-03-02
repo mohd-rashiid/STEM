@@ -11,10 +11,10 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
-import { Tab, Tabs, alpha } from '@mui/material';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -23,8 +23,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllStudents } from 'src/server/api/student';
 import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getAllStudents, getStudentCoursesForAdmin } from 'src/server/api/student';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -62,12 +62,16 @@ export default function Student() {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
 
+  const [type, setType] = useState('all');
+
   const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState('');
 
   const { role } = useGetRoles();
-  const { loading, studentsList, ExcelData } = useSelector((state) => ({
+  const { loading, studentsList, ExcelData, studentsCourses } = useSelector((state) => ({
     loading: state.student.loading,
     studentsList: state.student.students,
+    studentsCourses: state.student.adminStudentCourse,
     ExcelData: state.excel.ExcelData,
   }));
   console.log(role, theme);
@@ -98,7 +102,7 @@ export default function Student() {
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = studentsList?.total;
+  const totalPage = type === 'COURSE' ? studentsCourses?.total : studentsList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
@@ -109,9 +113,19 @@ export default function Student() {
     { id: '' },
   ];
 
-  // if (!userType === 'country_head') {
-  //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
-  // }
+  if (type === 'COURSE') {
+    const registeredDateIndex = TABLE_HEAD.findIndex((item) => item.id === 'createDate');
+    if (registeredDateIndex !== -1) {
+      TABLE_HEAD[registeredDateIndex].label = 'Start Date';
+    }
+
+    const emailIndex = TABLE_HEAD.findIndex((item) => item.id === 'email');
+    if (emailIndex !== -1) {
+      TABLE_HEAD.splice(emailIndex + 1, 0, { id: 'course_name', label: 'Course Name' });
+    }
+  }
+
+  console.log(TABLE_HEAD);
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -136,8 +150,60 @@ export default function Student() {
   ]);
 
   useEffect(() => {
-    setTableData(studentsList?.students);
-  }, [studentsList]);
+    const credentials = {
+      page: table.page + 1,
+      search: searchText || '',
+      date: sortDate,
+
+      limit: storedRowsPerPage || table.rowsPerPage,
+
+      school: selectedCourse?.value,
+      student_type: '',
+      dispatch,
+    };
+    dispatch(getAllStudents(credentials));
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedCourse?.value,
+    sortDate,
+  ]);
+
+  useEffect(() => {
+    if (type === 'COURSE') {
+      const credentials = {
+        page: table.page + 1,
+        search: searchText || '',
+        date: sortDate,
+        limit: storedRowsPerPage || table.rowsPerPage,
+        course: selectedCourse?.value,
+        student: selectedStudent?.value,
+        dispatch,
+      };
+      dispatch(getStudentCoursesForAdmin(credentials));
+    }
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedCourse?.value,
+    sortDate,
+    type,
+    selectedStudent?.value,
+  ]);
+
+  useEffect(() => {
+    if (type === 'COURSE') {
+      setTableData(studentsCourses?.studentCourses);
+    } else {
+      setTableData(studentsList?.students);
+    }
+  }, [studentsCourses?.studentCourses, studentsList, type]);
 
   const dataInPage = [];
 
@@ -213,6 +279,25 @@ export default function Student() {
     dispatch(getExcelDetails(credentials));
   }, [dispatch, searchText, selectedCourse?.value]);
 
+  // useEffect(() => {
+  //   const credentials = {
+  //     module_type: 'student-course',
+  //     sort: '',
+  //     date: '',
+  //     search: searchText || '',
+  //     partner: '',
+  //     partner_type: '',
+  //     lab_model: '',
+  //     status: '',
+  //     type: '',
+  //     country: '',
+  //     school: selectedCourse?.value,
+  //     classID: '',
+  //     dispatch,
+  //   };
+  //   dispatch(getExcelDetails(credentials));
+  // }, [dispatch, searchText, selectedCourse?.value]);
+
   const headers = [
     { label: 'sl', key: 'sl' },
 
@@ -222,7 +307,7 @@ export default function Student() {
     { label: 'Shuffle Code', key: 'shuffle_code' },
   ];
 
-  const excelDownloadData = map(ExcelData?.students, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.students || ExcelData?.studentCourses, (item, key) => ({
     ...item,
     sl: key,
     name: item?.name,
@@ -231,8 +316,6 @@ export default function Student() {
 
     shuffle_code: item?.shuffle_code,
   }));
-
-  const [type, setType] = useState('all');
 
   const TABS = [
     {
@@ -351,14 +434,20 @@ export default function Student() {
             isSearchAvailable
             setSelectedCourse={setSelectedCourse}
             dateFilter={{ state: sortDate, setState: setSortDate }}
+            tab={type}
+            setSelectedStudent={setSelectedStudent}
           />
 
           {!table?.dense && selectedCourse?.label && (
             <StudentFiltersResult
               filters={[
                 {
-                  title: 'School',
+                  title: 'Course',
                   value: selectedCourse?.label,
+                },
+                {
+                  title: 'Student',
+                  value: selectedStudent?.label,
                 },
               ]}
               onFilters={handleFilters}
@@ -424,28 +513,44 @@ export default function Student() {
                   //   )
                   // }
                 />
-
-                <TableBody>
-                  {(tableData || []).map((row, index) => (
-                    <StudentTableRow
-                      // setOpenCreateStudentDialog={setOpenCreateStudentDialog}
-                      // setOpenStudentId={setOpenStudentId}
-                      index={index}
-                      page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
-                      key={row.id}
-                      row={row}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
+                {loading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {(tableData || []).map((row, index) => (
+                      <StudentTableRow
+                        // setOpenCreateStudentDialog={setOpenCreateStudentDialog}
+                        // setOpenStudentId={setOpenStudentId}
+                        index={index}
+                        page={table.page + 1}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        handleEditClick={handleEditClick}
+                        key={row.id}
+                        row={row}
+                        selected={table?.selected?.includes(row.id)}
+                        onSelectRow={() => table.onSelectRow(row.id)}
+                        onViewRow={() => handleViewRow(row.id)}
+                        onEditRow={() => handleEditRow(row.id)}
+                        onDeleteRow={() => handleDeleteRow(row.id)}
+                        loading={loading}
+                        colSpan={TABLE_HEAD?.length}
+                        tab={type}
+                      />
+                    ))}
+                  </TableBody>
+                )}
                 {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}

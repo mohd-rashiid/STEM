@@ -49,7 +49,7 @@ export default function CourseTableToolbar({
     },
     [onFilters]
   );
-  const { state, setState } = dateFilter;
+  // const { state, setState } = dateFilter;
 
   // const optionClass = [
   //   { label: 'All', value: '' },
@@ -222,7 +222,7 @@ export default function CourseTableToolbar({
             },
           }}
         /> */}
-        <Stack flexDirection="row" lg={3}>
+        {/* <Stack flexDirection="row" lg={3}>
           <TextField
             name="date"
             label="From Date"
@@ -256,7 +256,7 @@ export default function CourseTableToolbar({
               setPage();
             }}
           />
-        </Stack>
+        </Stack> */}
         {isSearchAvailable && (
           <Stack
             direction="row"

@@ -12,7 +12,6 @@ import Grid from '@mui/material/Unstable_Grid2';
 import CardHeader from '@mui/material/CardHeader';
 import Typography from '@mui/material/Typography';
 import LoadingButton from '@mui/lab/LoadingButton';
-import PercentIcon from '@mui/icons-material/Percent';
 
 import { useKeyPress } from 'src/hooks/useKeyPress';
 import { useResponsive } from 'src/hooks/use-responsive';
@@ -62,7 +61,7 @@ export default function SettingsForm() {
     }),
     academy_course_discount: Yup.object().shape({
       is_site_wide_discount: Yup.bool(),
-      site_wide_discount_percentage: Yup.number(),
+      site_wide_discount_percentage: Yup.string(),
     }),
   });
 
@@ -101,7 +100,7 @@ export default function SettingsForm() {
       academy_course_discount: {
         is_site_wide_discount: settingsDetails?.academy_course_discount?.is_site_wide_discount,
         site_wide_discount_percentage:
-          settingsDetails?.academy_course_discount?.site_wide_discount_percentage,
+          settingsDetails?.academy_course_discount?.site_wide_discount_percentage || 0,
       },
     }),
     [settingsDetails, formattedDate]
@@ -407,30 +406,24 @@ export default function SettingsForm() {
         <Card>
           {!mdUp && <CardHeader title="Details" />}
 
-          <Stack direction="row" spacing={5} justifyContent="start" sx={{ p: 3 }}>
-            <Stack spacing={1} flexDirection="row" alignItems="center">
+          <Stack direction="column" spacing={5} justifyContent="start" sx={{ p: 3 }}>
+            <Stack spacing={3} flexDirection="row" alignItems="center">
               <Typography fontSize={12} fontWeight={600} color="text.primary">
                 Is site wide discount available?
               </Typography>
               <RHFSwitch name="academy_course_discount.is_site_wide_discount" />
             </Stack>
-            <Stack>
-              {/* <Typography fontSize={12} fontWeight={600} color="text.primary">
-                Is site wide discount available?
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Typography fontSize={12} fontWeight={600} color="text.primary" sx={{}}>
+                Site Wide Discount Percentage
               </Typography>
-
-              <RHFRadioGroup
-                row
-                spacing={4}
-                id="partner-type-id"
-                name="is_academy_course"
-                options={OPTIONS}
-              /> */}
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="academy_course_discount.site_wide_discount_percentage"
-                label="Site Wide Discount Percentage"
-                statIcon={<PercentIcon />}
+                // label="Site Wide Discount Percentage"
+                placeholder="%"
+                type="number"
+                sx={{ width: '25%' }}
               />
             </Stack>
           </Stack>
