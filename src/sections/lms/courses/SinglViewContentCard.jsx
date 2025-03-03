@@ -179,7 +179,7 @@ const CourseContentsCard = ({
                     <Typography
                       fontSize={14}
                       sx={{
-                        fontWeight:'normal',
+                        fontWeight: 'normal',
                         color: '#121212',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
