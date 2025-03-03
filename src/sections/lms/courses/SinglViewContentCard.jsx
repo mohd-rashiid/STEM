@@ -47,7 +47,7 @@ const CourseContentsCard = ({
     // Completed content
     if (isContentCompleted(item?.mainContent?._id)) {
       return (
-        <Box
+        <Stack
           sx={{
             ...iconContainer,
             backgroundColor: '#4CAF5020',
@@ -61,14 +61,14 @@ const CourseContentsCard = ({
               borderRadius: '50%',
             }}
           />
-        </Box>
+        </Stack>
       );
     }
 
     // Video content
     if (item?.mainContent?.video_url) {
       return (
-        <Box
+        <Stack
           sx={{
             ...iconContainer,
             backgroundColor: '#1A447B20',
@@ -83,14 +83,14 @@ const CourseContentsCard = ({
               borderRadius: '50%',
             }}
           />
-        </Box>
+        </Stack>
       );
     }
 
     // PDF content
     if (item?.mainContent?.pdf_url) {
       return (
-        <Box
+        <Stack
           sx={{
             ...iconContainer,
             backgroundColor: '#1A447B20',
@@ -105,13 +105,13 @@ const CourseContentsCard = ({
               borderRadius: '50%',
             }}
           />
-        </Box>
+        </Stack>
       );
     }
 
     // Default content (book)
     return (
-      <Box
+      <Stack
         sx={{
           ...iconContainer,
           backgroundColor: '#1976d220',
@@ -126,7 +126,7 @@ const CourseContentsCard = ({
             borderRadius: '50%',
           }}
         />
-      </Box>
+      </Stack>
     );
   };
 
@@ -153,8 +153,7 @@ const CourseContentsCard = ({
             }}
           >
             <Link style={{ textDecoration: 'none' }}>
-              <Box
-                display="flex"
+              <Stack
                 alignItems="center"
                 py={1}
                 px={2.5}
@@ -196,7 +195,7 @@ const CourseContentsCard = ({
                     {expanded[key] ? <ExpandLess /> : <ExpandMore />}
                   </IconButton>
                 )}
-              </Box>
+              </Stack>
             </Link>
 
             {/* Sub content */}
@@ -204,8 +203,7 @@ const CourseContentsCard = ({
               <Box>
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link key={subKey} style={{ textDecoration: 'none' }}>
-                    <Box
-                      display="flex"
+                    <Stack
                       alignItems="center"
                       mb={1.3}
                       py={1.5}
@@ -231,7 +229,7 @@ const CourseContentsCard = ({
                       >
                         {subItem?.title}
                       </Typography>
-                    </Box>
+                    </Stack>
                   </Link>
                 ))}
               </Box>
