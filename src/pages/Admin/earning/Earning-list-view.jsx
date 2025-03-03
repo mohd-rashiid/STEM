@@ -82,7 +82,7 @@ export default function EarningListView({ minimal, partnerId }) {
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
 
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Value (Excl.Tax)' },
     { id: 'commission', label: 'Commission ' },
     { id: 'partner', label: 'Partner' },
     // { id: 'partner_type', label: 'Partner Type' },
