@@ -305,12 +305,12 @@ export const deleteBlillingAddress = createAsyncThunk(
 
 export const getAllCourseCategoryList = createAsyncThunk(
   'Course/category/list',
-  async ({ page, limit, search, dispatch, tab }) => {
+  async ({ page, limit, search, dispatch, filterValue }) => {
     try {
       const response = await get(
         `/course-category/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&is_active=${tab === 'PUBLISHED'}`
+        }&filterValue=${filterValue || ''}`
       );
       return response;
     } catch (error) {
@@ -411,7 +411,7 @@ export const getAllCourseGradeList = createAsyncThunk(
   async ({ page, limit, search, dispatch, tab }) => {
     try {
       const response = await get(
-        `/grade/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&is_active=${tab === 'PUBLISHED'}`
+        `/grade/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&filterValue=${tab}`
       );
       return response;
     } catch (error) {

@@ -26,7 +26,6 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllStudents, getStudentCoursesForAdmin } from 'src/server/api/student';
 
-import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -279,24 +278,24 @@ export default function Student() {
     dispatch(getExcelDetails(credentials));
   }, [dispatch, searchText, selectedCourse?.value]);
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     module_type: 'student-course',
-  //     sort: '',
-  //     date: '',
-  //     search: searchText || '',
-  //     partner: '',
-  //     partner_type: '',
-  //     lab_model: '',
-  //     status: '',
-  //     type: '',
-  //     country: '',
-  //     school: selectedCourse?.value,
-  //     classID: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getExcelDetails(credentials));
-  // }, [dispatch, searchText, selectedCourse?.value]);
+  useEffect(() => {
+    const credentials = {
+      module_type: 'student_course',
+      sort: '',
+      date: '',
+      search: searchText || '',
+      partner: '',
+      partner_type: '',
+      lab_model: '',
+      status: '',
+      type: '',
+      country: '',
+      school: selectedCourse?.value,
+      classID: '',
+      dispatch,
+    };
+    dispatch(getExcelDetails(credentials));
+  }, [dispatch, searchText, selectedCourse?.value]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -411,20 +410,7 @@ export default function Student() {
             }}
           >
             {TABS?.map((tab) => (
-              <Tab
-                key={tab.value}
-                value={tab.value}
-                label={tab.label}
-                iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === type) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
-              />
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
             ))}
           </Tabs>
 

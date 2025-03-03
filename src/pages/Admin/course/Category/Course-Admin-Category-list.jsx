@@ -63,12 +63,15 @@ export default function CourseCategoryList() {
   const confirm = useBoolean();
 
   // const { role } = useGetRoles();
-  const { loading, courseCategoryList, statusLoading } = useSelector((state) => ({
-    loading: state.Course.courseCategoryLoading,
-    statusLoading: state.Course.categoryStatusLoading,
-    courseCategoryList: state.Course.courseCategory,
-    ExcelData: state.excel.ExcelData,
-  }));
+  const { loading, courseCategoryList, statusLoading, courseCategoryCount } = useSelector(
+    (state) => ({
+      loading: state.Course.courseCategoryLoading,
+      statusLoading: state.Course.categoryStatusLoading,
+      courseCategoryList: state.Course.courseCategory,
+      courseCategoryCount: state.Course.courseCategory?.count,
+      ExcelData: state.excel.ExcelData,
+    })
+  );
   const [tab, setTab] = useState('all');
 
   const identifier = 'admin-course';
@@ -107,17 +110,17 @@ export default function CourseCategoryList() {
     {
       label: 'All',
       value: 'all',
-      // count: studentsList?.total,
+      count: courseCategoryCount?.allCount,
     },
     {
       label: 'Published',
-      value: 'PUBLISHED',
-      count: '',
+      value: 'active',
+      count: courseCategoryCount?.activeCount,
     },
     {
       label: 'Draft',
-      value: 'DRAFT',
-      count: '',
+      value: 'inActive',
+      count: courseCategoryCount?.inActiveCount,
     },
   ];
 
@@ -126,7 +129,7 @@ export default function CourseCategoryList() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      tab,
+      filterValue: tab,
       dispatch,
     };
     dispatch(getAllCourseCategoryList(credentials));
@@ -214,10 +217,11 @@ export default function CourseCategoryList() {
         }
         sx={{
           pb: 2,
+          width: '50%',
         }}
       />
 
-      <Card sx={{ p: 2 }}>
+      <Card sx={{ p: 2, width: '50%' }}>
         <Tabs
           value={tab}
           onChange={(e, newValue) => setTab(newValue)}
@@ -314,7 +318,7 @@ export default function CourseCategoryList() {
                 <LoadingScreen sx={{ width: '100%' }} minWidth="100%" />
               </Stack>
             )}
-            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 500 }}>
               <TableHeadCustom
                 order={table.order}
                 orderBy={table.orderBy}

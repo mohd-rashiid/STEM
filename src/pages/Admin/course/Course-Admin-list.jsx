@@ -111,13 +111,13 @@ export default function Course() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
-    { id: 'images', label: 'Image' },
+    // { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'base_price', label: 'Base Price' },
     { id: 'price', label: 'Price' },
-    { id: 'description', label: 'Description' },
-    // { id: 'class', label: 'Class' },
-    { id: 'lab_model', label: 'Lab Model' },
+    // { id: 'description', label: 'Description' },
+    { id: 'type', label: 'Course Type' },
+    // { id: 'lab_model', label: 'Lab Model' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
@@ -168,7 +168,7 @@ export default function Course() {
       value: 'active',
       label: 'Published',
       color: 'success',
-      count: courseList?.count?.inActiveCount,
+      count: courseList?.count?.activeCount,
     },
     // {
     //   value: 'product',
@@ -181,7 +181,7 @@ export default function Course() {
       value: 'inActive',
       label: 'Drafts',
       color: 'error',
-      count: courseList?.count?.deletedCount,
+      count: courseList?.count?.inActiveCount,
     },
   ];
 

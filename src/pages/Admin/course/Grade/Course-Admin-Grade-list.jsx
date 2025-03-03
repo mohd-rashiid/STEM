@@ -64,10 +64,11 @@ export default function CourseGradeList() {
   const [tab, setTab] = useState('all');
 
   // const { role } = useGetRoles();
-  const { loading, courseGradeList, statusLoading } = useSelector((state) => ({
+  const { loading, courseGradeList, statusLoading, courseGradeCount } = useSelector((state) => ({
     loading: state.Course.courseGradeLoading,
     statusLoading: state.Course.GradeStatusLoading,
     courseGradeList: state.Course.courseGrade,
+    courseGradeCount: state.Course.courseGrade?.count,
     ExcelData: state.excel.ExcelData,
   }));
 
@@ -97,7 +98,7 @@ export default function CourseGradeList() {
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
-    { id: 'priority', label: 'Priority' },
+    // { id: 'priority', label: 'Priority' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
@@ -166,17 +167,17 @@ export default function CourseGradeList() {
     {
       label: 'All',
       value: 'all',
-      // count: studentsList?.total,
+      count: courseGradeCount?.allCount,
     },
     {
       label: 'Published',
-      value: 'PUBLISHED',
-      count: '',
+      value: 'active',
+      count: courseGradeCount?.activeCount,
     },
     {
       label: 'Draft',
-      value: 'DRAFT',
-      count: '',
+      value: 'inActive',
+      count: courseGradeCount?.inActiveCount,
     },
   ];
 
@@ -213,10 +214,11 @@ export default function CourseGradeList() {
         }
         sx={{
           pb: 2,
+          width: '50%',
         }}
       />
 
-      <Card sx={{ p: 2 }}>
+      <Card sx={{ p: 2, width: '50%' }}>
         <Tabs
           value={tab}
           onChange={(e, newValue) => setTab(newValue)}
@@ -313,7 +315,7 @@ export default function CourseGradeList() {
                 <LoadingScreen sx={{ width: '100%' }} minWidth="100%" />
               </Stack>
             )}
-            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
+            <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 500 }}>
               <TableHeadCustom
                 order={table.order}
                 orderBy={table.orderBy}
