@@ -42,6 +42,7 @@ export default function EarningTableRow({
     sale,
   } = row;
 
+
   const currency = CurrencySwitch();
   const { role } = useGetRoles();
 
@@ -63,6 +64,7 @@ export default function EarningTableRow({
       </TableCell>
       <TableCell align="left">
         <Typography variant="body2">
+
           <Typography component="span" variant="body2" sx={{ marginRight: 0.5 }}>
             {handleSaleItemName().charAt(0).toUpperCase() +
               handleSaleItemName().slice(1).toLowerCase()}
