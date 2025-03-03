@@ -94,7 +94,7 @@ export default function MiniImageCarousel({ instagramData }) {
                   <img
                     className=""
                     src={item?.media_url}
-                    alt="Event Slide 1"
+                    alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
                     style={{
                       objectFit: 'contain',
                       height: 200,
@@ -117,7 +117,7 @@ export default function MiniImageCarousel({ instagramData }) {
                     <img
                       className=""
                       src={item?.img}
-                      alt="Event Slide 1"
+                      alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
                       style={{ objectFit: 'contain', width: 35, height: 30, padding: 5 }}
                     />
                   </a>

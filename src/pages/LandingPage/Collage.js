@@ -5,7 +5,10 @@ import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mu
 
 // import { paths } from 'src/routes/routes/paths';
 
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { usePathname } from 'src/routes/hooks';
+
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import EnquiryForm from 'src/sections/landingPage/segment/enquiryForm';
@@ -20,6 +23,9 @@ export default function CollagePage() {
       display: 'flex',
     },
   }));
+
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const curriculumImages = [
     { img: '/assets/imagesWeb/collage/Curriculum/python.png', title: 'Python' },
@@ -70,8 +76,33 @@ export default function CollagePage() {
 
   return (
     <>
-      <MetaHelmet title="For Collages" />
-
+      <MetaHead
+        title="Learn AI and Machine Learning: Top Online Courses for College Students"
+        description="Explore AI, Machine Learning, Robotics, and Coding courses online for college students in India. Gain hands-on skills in emerging technologies and start your tech journey!"
+        keywords=" 
+Artificial Intelligence Courses Online, 
+Machine Learning Online Course, 
+Artificial Intelligence Courses in India, 
+Emerging Technology,
+Machine Learning Courses Online, 
+Professional Courses in India, 
+Basics of Machine Learning, 
+AI Learning Courses, 
+Best AI and ML Courses in India, 
+Machine Learning Courses for Beginners, 
+      "
+        openGraph={{
+          title: 'AI, Robotics, Machine Learning, and Coding Courses for College Students',
+          description:
+            'Explore Artificial Intelligence, Machine Learning, Robotics, and Coding courses for college students in India. Our professional courses cover AI technology, basics of machine learning, and emerging technologies. Gain hands-on skills to excel in the best AI and ML courses for beginners and beyond.',
+        }}
+        twitter={{
+          title: 'AI, Robotics, Machine Learning, and Coding Courses for College Students',
+          description:
+            'Join AI, Robotics, Machine Learning, and Coding courses for college students in India. Learn emerging technologies, gain hands-on skills, and build your career with professional online and offline courses.',
+        }}
+        canonical={canonicalUrl}
+      />{' '}
       <StyledRoot>
         {isMobile === true ? (
           <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
@@ -128,7 +159,7 @@ export default function CollagePage() {
                 <Box sx={{ width: '70%', height: '100%' }}>
                   <img
                     src="/assets/imagesWeb/collage/collage-main-image.png"
-                    alt="mainimg"
+                    alt="College students learning AI and Robotics online"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -177,7 +208,7 @@ export default function CollagePage() {
               <Box sx={{ display: 'flex', alignItems: 'start', justifyContent: 'start' }}>
                 <img
                   src="/assets/imagesWeb/collage/collage-main-image.png"
-                  alt="mainimg"
+                  alt="College students learning AI and Robotics online"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </Box>
@@ -185,7 +216,6 @@ export default function CollagePage() {
           </Grid>
         )}
       </StyledRoot>
-
       <Stack display="flex" alignItems="center" justifyContent="center" padding={isMobile ? 2 : 3}>
         <Typography
           className={isMobile ? 'collage-after-main-content-mobile' : 'collage-after-main-content'}
@@ -210,7 +240,6 @@ export default function CollagePage() {
           Get experience before you graduate
         </Typography>
       </Stack>
-
       <Box display="flex" alignItems="center" justifyContent="center" padding={2}>
         <Card
           sx={{
@@ -271,7 +300,7 @@ export default function CollagePage() {
               </Grid> */}
               <img
                 src="/assets/imagesWeb/collage/collage1.jpeg"
-                alt="mainimg"
+                alt="Hands-on Coding and Machine Learning courses for college students"
                 style={{ objectFit: 'cover', borderRadius: 25 }}
               />
               <Box mt={2}>
@@ -365,7 +394,7 @@ export default function CollagePage() {
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
                     src="/assets/imagesWeb/collage/collage1.jpeg"
-                    alt="mainimg"
+                    alt="Emerging technology courses for college students in India"
                     style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 25 }}
                   />
                 </Box>
@@ -535,7 +564,7 @@ export default function CollagePage() {
               </Grid> */}
               <img
                 src="/assets/imagesWeb/collage/collage2.jpeg"
-                alt="mainimg"
+                alt="AI and Robotics classes designed for college learners"
                 style={{ objectFit: 'cover', borderRadius: 25 }}
               />
               <Box mt={2}>
@@ -577,7 +606,7 @@ export default function CollagePage() {
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
                     src="/assets/imagesWeb/collage/collage2.jpeg"
-                    alt="mainimg"
+                    alt="AI and Robotics classes designed for college learners"
                     style={{ width: '100%', height: '250px', objectFit: 'cover', borderRadius: 25 }}
                   />
                 </Box>
@@ -816,7 +845,6 @@ export default function CollagePage() {
           Diploma/BCA
         </Typography>
       </Stack>
-
       <Container maxWidth="xl" sx={{ padding: isMobile ? '' : 3 }}>
         <Box
           sx={{
@@ -829,7 +857,7 @@ export default function CollagePage() {
         >
           <img
             src="/assets/imagesWeb/collage/Benefits/feature.png"
-            alt="mainimg"
+            alt="College students learning AI and Robotics online"
             style={{ width: isMobile ? '50px' : ' 80px', height: '70px', objectFit: 'contain' }}
           />
           <Typography
@@ -852,7 +880,7 @@ export default function CollagePage() {
                   <Grid display="flex" alignItems="center" justifyContent="space-between">
                     <Stack paddingTop={!isMobile && 3} className="img-parent-collage">
                       <img
-                        alt={i?.title}
+                        alt="Hands-on Coding and Machine Learning courses for college students"
                         src={i?.img}
                         // style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                         className={
@@ -876,7 +904,6 @@ export default function CollagePage() {
           ))}
         </Grid>
       </Container>
-
       <Container>
         <Stack paddingLeft={-3} paddingTop={isMobile ? 5 : 10}>
           <Typography className="curriculum-title">Curriculum</Typography>
@@ -895,7 +922,7 @@ export default function CollagePage() {
                   <Stack display="flex" alignItems="center" justifyItems="center">
                     <Stack paddingTop={3} className="lab-curriculum-img-parent">
                       <img
-                        alt={i?.title}
+                        alt="Emerging technology courses for college students in India"
                         src={i?.img}
                         style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                         className="img-container-lab-curriculum"
@@ -909,7 +936,6 @@ export default function CollagePage() {
           ))}
         </Grid>
       </Container>
-
       <Container>
         <Stack sx={{ py: 2 }}>
           <EnquiryForm />
