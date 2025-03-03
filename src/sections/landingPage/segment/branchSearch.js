@@ -137,7 +137,8 @@ function BranchSearch({ px }) {
           >
             <img
               src="/assets/imagesWeb/Home/Location.png"
-              alt="mainimg"
+              alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab
+              "
               style={{ width: '80px', height: '70px', objectFit: 'contain' }}
             />
             <Typography

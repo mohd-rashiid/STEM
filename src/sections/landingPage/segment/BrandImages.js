@@ -46,7 +46,7 @@ function BrandImages() {
             <Stack key={index}>
               <img
                 src={url?.url}
-                alt={`mainimg-${index}`}
+                alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
                 style={{ width: isMobile ? '100%' : '100%', height: '80px', objectFit: 'contain' }}
               />
             </Stack>

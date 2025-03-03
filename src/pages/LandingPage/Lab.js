@@ -14,9 +14,11 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
+import { usePathname } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import Form from 'src/sections/landingPage/segment/experienceLabForm';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -25,6 +27,8 @@ import VideoCarousel from 'src/sections/landingPage/segment/videoCarousal';
 
 export default function LabPage() {
   const { isMobile } = useDevice();
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const StyledRoot = styled('div')(({ theme }) => ({
     [theme.breakpoints.up('md')]: {
@@ -168,7 +172,23 @@ export default function LabPage() {
 
   return (
     <>
-      <MetaHelmet title="Stem & Tinkering-lab" />
+      <MetaHead
+        title="Robotics, AI & Tinkering Labs | STEM Lab for Schools"
+        description="Set up Robotics, ATL, and STEM Labs in schools with STEM-Xpert. Empower students with hands-on STEM activities in AI, Robotics, and Innovation. Explore now!"
+        keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools
+"
+        openGraph={{
+          title: 'Robotics & STEM Lab Setup for Schools | ATL & Tinkering Labs',
+          description:
+            'Set up Robotics, STEM, and ATL Labs in schools with STEM-Xpert. Our labs inspire innovation with hands-on STEM activities in Robotics, AI, and Tinkering. Empower students to excel in 21st-century skills with cutting-edge learning spaces tailored for schools. Partner with us to transform education!',
+        }}
+        twitter={{
+          title: 'Set Up Robotics, AI, and Coding Labs in Schools with STEM-Xpert',
+          description:
+            'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
+        }}
+        canonical={canonicalUrl}
+      />{' '}
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (
@@ -250,7 +270,7 @@ export default function LabPage() {
                 <Box sx={{ width: '70%', height: '100%' }}>
                   <img
                     src="/assets/imagesWeb/Lab/main-image.png"
-                    alt="mainimg"
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     style={{ width: '80%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -333,7 +353,7 @@ export default function LabPage() {
                 <Box sx={{ width: '50%', height: '100%' }}>
                   <img
                     src="/assets/imagesWeb/Lab/main-image.png"
-                    alt="mainimg"
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     style={{ width: '80%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -428,7 +448,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/innovationNew.jpeg"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -488,7 +508,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/innovationNew.jpeg"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -555,7 +575,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/robotics.png"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -613,7 +633,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/robotics.png"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -678,7 +698,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -739,7 +759,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -774,7 +794,6 @@ export default function LabPage() {
           </Card>
         </Box>
       )}
-
       <Stack sx={{ py: isMobile === true ? 0 : 3 }}>
         <Grid>
           <Typography className="course-video-header">How We Work</Typography>
@@ -786,7 +805,6 @@ export default function LabPage() {
       <Stack sx={{ py: 3 }}>
         <Form />
       </Stack>
-
       <Container>
         <Grid container spacing={1} paddingY={5}>
           <Grid item xs={12} md={6}>
@@ -803,7 +821,7 @@ export default function LabPage() {
                       <Stack display="flex" alignItems="center" justifyItems="center">
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
-                            alt={i?.title}
+                            alt="Robotics Lab Setup for Schools with STEM Activities"
                             src={i?.img}
                             style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                             className="img-container-lab-curriculum"
@@ -848,7 +866,7 @@ export default function LabPage() {
               <img
                 src="/assets/imagesWeb/Lab/curriculum.png"
                 style={{ objectFit: 'contain' }}
-                alt="curriculum"
+                alt="Robotics Lab Setup for Schools with STEM Activities"
                 // eslint-disable-next-line no-nested-ternary
                 height={isMobile ? '100%' : alignment === 'innovation' ? '750px' : '600px'}
                 width={isMobile ? '50%' : '70%'}
@@ -875,7 +893,7 @@ export default function LabPage() {
                   mb={3}
                 >
                   <img
-                    alt={i?.title}
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     src={i?.img}
                     style={{
                       height: isMobile ? ' 50px' : '100%',
@@ -898,7 +916,7 @@ export default function LabPage() {
                       <Grid display="flex" alignItems="center" justifyContent="center">
                         <Stack paddingTop={3} className="img-parent-feature">
                           <img
-                            alt={i?.title}
+                            alt="Robotics Lab Setup for Schools with STEM Activities"
                             src={i?.img}
                             style={{
                               height: '100%',
@@ -919,7 +937,6 @@ export default function LabPage() {
         </Grid>
       </Container>
       {/* </Container> */}
-
       <Stack padding={isMobile ? 0 : 5} paddingTop={isMobile ? 10 : 10}>
         <Typography className="curriculum-title" style={{ color: '#FFFFFF' }}>
           Lab Equipments
@@ -963,7 +980,7 @@ export default function LabPage() {
                           <Stack display="flex" alignItems="center" justifyItems="center">
                             <Stack paddingTop={3} className="img-parent">
                               <img
-                                alt={i?.title}
+                                alt="Robotics Lab Setup for Schools with STEM Activities"
                                 src={i?.img}
                                 style={{ height: '70px', width: '100%', objectFit: 'contain' }}
                                 className="img-container-course"
@@ -989,7 +1006,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/box-image.png"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ width: '100%', objectFit: 'contain' }}
                     />
                   </Box>
@@ -1030,7 +1047,7 @@ export default function LabPage() {
                     <Box display="flex" justifyContent="center">
                       <CardMedia
                         component="img"
-                        alt={i?.title}
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         src={i?.img}
                         sx={{ height: '100px', width: '100px', objectFit: 'contain' }}
                         // className="img-container-course"
@@ -1046,7 +1063,6 @@ export default function LabPage() {
           )}
         </Card>
       </Box>
-
       <Grid sx={{ padding: isMobile ? ' ' : 7 }}>
         <Typography className="client-list-header">Our Top Clients</Typography>
       </Grid>
@@ -1062,7 +1078,7 @@ export default function LabPage() {
             <img
               key={index}
               src={url?.url}
-              alt={`mainimg-${index}`}
+              alt="Robotics Lab Setup for Schools with STEM Activities"
               style={{ maxWidth: '100%', height: 'auto' }}
             />
           ))}

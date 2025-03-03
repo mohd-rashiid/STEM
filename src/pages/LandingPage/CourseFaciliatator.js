@@ -2,7 +2,10 @@ import { Box, Grid, Card, Link, Stack, Button, Container, Typography } from '@mu
 
 // import { paths } from 'src/routes/routes/paths';
 
-import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { usePathname } from 'src/routes/hooks';
+
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -12,10 +15,36 @@ import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 export default function FacilitatorPage() {
   const isMobiles = useDevice();
   const isMobile = isMobiles?.isMobile;
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
-      <MetaHelmet title="STEM Facilitator" />
-
+      <MetaHead
+        title="Robotics Trainer Course: Job-Oriented Training After Graduation"
+        description="Become a Robotics Trainer with our career-focused courses for engineers and graduates. Learn robotics, AI, and cutting-edge skills for top careers in India."
+        keywords="
+Robotics Trainer, 
+Robotics Courses, 
+Job-Oriented Courses After Graduation, 
+Short Term Courses After Graduation, 
+Best Course After Graduation, 
+Courses for Engineers, 
+Job-Oriented Courses After Degree, 
+Robotics Training Courses, 
+Career in Robotics in India, 
+Robotics Jobs in India"
+        openGraph={{
+          title: 'Robotics Trainer Courses: Career-Focused Training for Engineers & Graduates',
+          description:
+            'Join our Robotics Trainer courses designed for engineers and graduates in India. Gain expertise in robotics, AI, and advanced technologies with hands-on, career-focused training. Build a rewarding career in robotics and explore opportunities in cutting-edge industries with our specialized courses.',
+        }}
+        twitter={{
+          title: 'Become a Robotics Trainer with Expert Courses for Engineers and Graduates',
+          description:
+            'Learn robotics and AI with expert courses for engineers and graduates. Build hands-on skills, explore career opportunities, and become a certified robotics trainer for a rewarding future in India.',
+        }}
+        canonical={canonicalUrl}
+      />{' '}
       {isMobile === true ? (
         <Container className="landgmainsection" maxWidth="" sx={{ pt: 2 }}>
           <Grid
@@ -66,7 +95,7 @@ export default function FacilitatorPage() {
               <Box sx={{ width: '100%', height: '100%' }}>
                 <img
                   src="/assets/imagesWeb/Faciliatoter/rocket.png"
-                  alt="mainimg"
+                  alt="Robotics trainer teaching advanced skills to students"
                   style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </Box>
@@ -130,7 +159,7 @@ export default function FacilitatorPage() {
             <Box sx={{ width: '80%', height: '100%' }}>
               <img
                 src="/assets/imagesWeb/Faciliatoter/rocket.png"
-                alt="mainimg"
+                alt="Career-focused robotics training courses for engineers"
                 style={{ width: '60%', height: '100%', objectFit: 'contain' }}
               />
             </Box>
@@ -226,7 +255,7 @@ export default function FacilitatorPage() {
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
                       src="/assets/imagesWeb/collage/facilitator1.jpeg"
-                      alt="mainimg"
+                      alt="Career-focused robotics training courses for engineers"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </Box>
@@ -292,7 +321,7 @@ export default function FacilitatorPage() {
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
                     src="/assets/imagesWeb/collage/facilitator1.jpeg"
-                    alt="mainimg"
+                    alt="Engineers exploring robotics and AI in specialized courses"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -429,7 +458,7 @@ export default function FacilitatorPage() {
                   <Box sx={{ width: '100%', height: '100%' }}>
                     <img
                       src="/assets/imagesWeb/collage/facilitator2.jpeg"
-                      alt="mainimg"
+                      alt="Professional robotics trainer guiding students in India"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </Box>
@@ -496,7 +525,7 @@ export default function FacilitatorPage() {
                 <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                   <img
                     src="/assets/imagesWeb/collage/facilitator2.jpeg"
-                    alt="mainimg"
+                    alt="Career-focused robotics training courses for engineers"
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -719,7 +748,6 @@ export default function FacilitatorPage() {
           </Stack>
         </Card>
       </Box>
-
       {isMobile ? (
         <EnquiryForm />
       ) : (
