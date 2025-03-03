@@ -2,16 +2,11 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
-import ExpandLessIcon from '@mui/icons-material/ExpandLess';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import TextSnippetIcon from '@mui/icons-material/TextSnippet';
-import { Box, Card, CardMedia, Typography, IconButton } from '@mui/material';
-
-import TicIcon from 'src/assets/other/tic_icon.png';
-import PdfIcon from 'src/assets/other/pdf_icon.png';
-import BookIcon from 'src/assets/other/book_icon.png';
-import VedioIcon from 'src/assets/other/vedio_icon.png';
+import DoneIcon from '@mui/icons-material/Done';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import StickyNote2Icon from '@mui/icons-material/StickyNote2';
+import { Box, Card, Stack, Typography, IconButton } from '@mui/material';
+import { MenuBook, ExpandLess, ExpandMore, PlayCircle, TextSnippet } from '@mui/icons-material';
 
 const CourseContentsCard = ({
   courseDetails,
@@ -19,7 +14,6 @@ const CourseContentsCard = ({
   studentCourses,
   onContentClick,
   Id,
-
 }) => {
   const [expanded, setExpanded] = useState({});
 
@@ -38,16 +32,102 @@ const CourseContentsCard = ({
   };
 
   const getIcon = (item) => {
+    // Circular container style
+    const iconContainer = {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 34,
+      height: 34,
+      borderRadius: '50%', // Makes it perfectly circular
+      mr: 1.5,
+      flexShrink: 0, // Prevents shrinking in flex layouts
+    };
+
+    // Completed content
     if (isContentCompleted(item?.mainContent?._id)) {
-      return TicIcon;
+      return (
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#4CAF5020',
+          }}
+        >
+          <DoneIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#4CAF50',
+              borderRadius: '50%',
+            }}
+          />
+        </Stack>
+      );
     }
+
+    // Video content
     if (item?.mainContent?.video_url) {
-      return VedioIcon;
+      return (
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <PlayArrowIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+              borderRadius: '50%',
+            }}
+          />
+        </Stack>
+      );
     }
+
+    // PDF content
     if (item?.mainContent?.pdf_url) {
-      return PdfIcon;
+      return (
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <StickyNote2Icon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+              borderRadius: '50%',
+            }}
+          />
+        </Stack>
+      );
     }
-    return BookIcon;
+
+    // Default content (book)
+    return (
+      <Stack
+        sx={{
+          ...iconContainer,
+          backgroundColor: '#1976d220',
+          '&:hover': { backgroundColor: '#1976d230' },
+        }}
+      >
+        <MenuBook
+          sx={{
+            width: 26,
+            height: 26,
+            color: '#1976d2',
+            borderRadius: '50%',
+          }}
+        />
+      </Stack>
+    );
   };
 
   return (
@@ -69,69 +149,77 @@ const CourseContentsCard = ({
               cursor: 'pointer',
               border: 'none',
               boxShadow: 'none',
-              mb: 1.5
+              mb: 1.5,
             }}
           >
             <Link style={{ textDecoration: 'none' }}>
-              <Box
-                display="flex"
+              <Stack
                 alignItems="center"
                 py={1}
                 px={2.5}
-                pr={7}
+                pr={1.5} // Adjusted padding for spacing from the right
                 justifyContent="space-between"
+                direction="row"
                 onClick={() => onContentClick(item?.mainContent?._id)}
                 sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
+                width="100%"
               >
-                <Box display="flex" flexDirection="column" gap={0} sx={{ width: '100%' }}>
-                  <Box display="flex" alignItems="center" gap={1} sx={{ width: '100%' }}>
-                    <CardMedia
-                      component="img"
-                      image={getIcon(item)}
-                      alt="icon"
-                      sx={{ width: 25, height: 25 }}
-                    />
+                {/* Left Content */}
+                <Stack
+                  alignItems="center"
+                  flexDirection="row"
+                  gap={0.5}
+                  sx={{ flexGrow: 1, overflow: 'hidden' }}
+                >
+                  {getIcon(item)}
+                  <Stack
+                    gap={0.5}
+                    sx={{ flexShrink: 1, maxWidth: 'calc(100% - 50px)', overflow: 'hidden' }}
+                  >
                     <Typography
                       fontSize={14}
                       sx={{
-                        fontWeight: isContentCompleted(item?.mainContent?._id) ? 'bold' : 'normal',
+                        fontWeight: 'normal',
                         color: '#121212',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
-                        maxWidth: 'calc(100% - 40px)',
+                        maxWidth: '200px', // Set a reasonable max width
                       }}
                     >
                       {item?.mainContent?.title}
                     </Typography>
-                  </Box>
 
-                  {!item?.subContents?.length > 0 && (
-                    <Box display="flex" gap={1} ml={4}>
-                      {item?.mainContent?.is_youtube && (
-                        <PlayCircleIcon sx={{ color: '#12121299', fontSize: 18 }} />
-                      )}
-                      {item?.mainContent?.is_pdf && (
-                        <TextSnippetIcon sx={{ color: '#12121299', fontSize: 18 }} />
-                      )}
-                    </Box>
-                  )}
-                </Box>
+                    {/* Icons below the title */}
+                    {!item?.subContents?.length > 0 && (
+                      <Stack alignItems="center" flexDirection="row" gap={1}>
+                        {item?.mainContent?.is_youtube && (
+                          <PlayCircle sx={{ color: '#12121299', fontSize: 18 }} />
+                        )}
+                        {item?.mainContent?.is_pdf && (
+                          <TextSnippet sx={{ color: '#12121299', fontSize: 18 }} />
+                        )}
+                      </Stack>
+                    )}
+                  </Stack>
+                </Stack>
+
+                {/* Expand/Collapse Button */}
                 {item?.subContents?.length > 0 && (
-                  <IconButton onClick={() => toggleDescription(key)}>
-                    {expanded[key] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                  <IconButton onClick={() => toggleDescription(key)} sx={{ ml: 1 }}>
+                    {expanded[key] ? <ExpandLess /> : <ExpandMore />}
                   </IconButton>
                 )}
-              </Box>
+              </Stack>
             </Link>
 
-            {/* // sub content */}
+            {/* Sub content */}
             {expanded[key] && (
-              <Box >
+              <Box>
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link key={subKey} style={{ textDecoration: 'none' }}>
-                    <Box
-                      display="flex"
+                    <Stack
+                      direction="row"
                       alignItems="center"
                       mb={1.3}
                       py={1.5}
@@ -144,12 +232,10 @@ const CourseContentsCard = ({
                         pr: 2,
                       }}
                     >
-                      <CardMedia
-                        component="img"
-                        image={BookIcon}
-                        alt="icon"
-                        sx={{ width: 26, height: 26, mr: 1 }}
-                      />
+                      {/* Book Icon on the Left */}
+                      <MenuBook sx={{ width: 26, height: 26, color: '#1A447B' }} />
+
+                      {/* Title next to the Icon */}
                       <Typography
                         sx={{
                           color: 'black',
@@ -157,12 +243,13 @@ const CourseContentsCard = ({
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
-                          maxWidth: 'calc(100% - 40px)', // Adjust the maxWidth as needed
+                          maxWidth: 'calc(100% - 40px)',
+                          ml: 1, // Add some spacing between the icon and title
                         }}
                       >
                         {subItem?.title}
                       </Typography>
-                    </Box>
+                    </Stack>
                   </Link>
                 ))}
               </Box>
@@ -170,7 +257,7 @@ const CourseContentsCard = ({
           </Card>
         ))}
       </Box>
-    </Box >
+    </Box>
   );
 };
 

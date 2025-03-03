@@ -3,7 +3,16 @@ import { useParams, useNavigate } from 'react-router'; // Import useNavigate
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, Paper, Stack, Button, CardMedia, Typography, LinearProgress } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Paper,
+  Stack,
+  Button,
+  CardMedia,
+  Typography,
+  LinearProgress,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -31,16 +40,23 @@ export default function AcademyCourseSingleView({ minimal }) {
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
 
-  const { loading, courseDetails, courseLoading, error, previewContents, academyContents, enrollCheck } =
-    useSelector((state) => ({
-      courseDetails: state.Course.publicCourseDetails,
-      error: state.Course.error,
-      academyContents: state.content.academyContents,
-      loading: state.content.loading,
-      courseLoading: state.Course.loading,
-      previewContents: state.Course.previewContents,
-      enrollCheck: state.content.enrollCheck,
-    }));
+  const {
+    loading,
+    courseDetails,
+    courseLoading,
+    error,
+    previewContents,
+    academyContents,
+    enrollCheck,
+  } = useSelector((state) => ({
+    courseDetails: state.Course.publicCourseDetails,
+    error: state.Course.error,
+    academyContents: state.content.academyContents,
+    loading: state.content.loading,
+    courseLoading: state.Course.loading,
+    previewContents: state.Course.previewContents,
+    enrollCheck: state.content.enrollCheck,
+  }));
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
@@ -136,12 +152,12 @@ export default function AcademyCourseSingleView({ minimal }) {
   return (
     <>
       {loading ? (
-        <Stack sx={{ minHeight: "100vh", padding: 2 }}>
+        <Stack sx={{ minHeight: '100vh', padding: 2 }}>
           <DashboardLoading />
         </Stack>
       ) : (
         <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
-          {loading && courseLoading && <LinearProgress color='warning' />}
+          {loading && courseLoading && <LinearProgress color="warning" />}
           {isWeb ? (
             <Grid container sx={{ position: 'relative', minHeight: '160vh' }}>
               {/* Full-width blue box */}
