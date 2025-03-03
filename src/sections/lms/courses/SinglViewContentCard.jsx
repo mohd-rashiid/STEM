@@ -157,27 +157,40 @@ const CourseContentsCard = ({
                 alignItems="center"
                 py={1}
                 px={2.5}
-                pr={7}
+                pr={1.5} // Adjusted padding for spacing from the right
                 justifyContent="space-between"
+                direction="row"
                 onClick={() => onContentClick(item?.mainContent?._id)}
                 sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
+                width="100%"
               >
-                <Stack alignItems="center" flexDirection="row" gap={0.2} sx={{ width: '100%' }}>
+                {/* Left Content */}
+                <Stack
+                  alignItems="center"
+                  flexDirection="row"
+                  gap={0.5}
+                  sx={{ flexGrow: 1, overflow: 'hidden' }}
+                >
                   {getIcon(item)}
-                  <Stack gap={1} sx={{ width: '100%' }}>
+                  <Stack
+                    gap={0.5}
+                    sx={{ flexShrink: 1, maxWidth: 'calc(100% - 50px)', overflow: 'hidden' }}
+                  >
                     <Typography
                       fontSize={14}
                       sx={{
-                        fontWeight: 'normal',
+                        fontWeight:'normal',
                         color: '#121212',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
-                        maxWidth: 'calc(100% - 40px)',
+                        maxWidth: '200px', // Set a reasonable max width
                       }}
                     >
                       {item?.mainContent?.title}
                     </Typography>
+
+                    {/* Icons below the title */}
                     {!item?.subContents?.length > 0 && (
                       <Stack alignItems="center" flexDirection="row" gap={1}>
                         {item?.mainContent?.is_youtube && (
@@ -190,8 +203,10 @@ const CourseContentsCard = ({
                     )}
                   </Stack>
                 </Stack>
+
+                {/* Expand/Collapse Button */}
                 {item?.subContents?.length > 0 && (
-                  <IconButton onClick={() => toggleDescription(key)}>
+                  <IconButton onClick={() => toggleDescription(key)} sx={{ ml: 1 }}>
                     {expanded[key] ? <ExpandLess /> : <ExpandMore />}
                   </IconButton>
                 )}
@@ -204,6 +219,7 @@ const CourseContentsCard = ({
                 {item?.subContents?.map((subItem, subKey) => (
                   <Link key={subKey} style={{ textDecoration: 'none' }}>
                     <Stack
+                      direction="row"
                       alignItems="center"
                       mb={1.3}
                       py={1.5}
@@ -216,7 +232,10 @@ const CourseContentsCard = ({
                         pr: 2,
                       }}
                     >
-                      <MenuBook sx={{ width: 26, height: 26, mr: 1, color: '#1A447B' }} />
+                      {/* Book Icon on the Left */}
+                      <MenuBook sx={{ width: 26, height: 26, color: '#1A447B' }} />
+
+                      {/* Title next to the Icon */}
                       <Typography
                         sx={{
                           color: 'black',
@@ -225,6 +244,7 @@ const CourseContentsCard = ({
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           maxWidth: 'calc(100% - 40px)',
+                          ml: 1, // Add some spacing between the icon and title
                         }}
                       >
                         {subItem?.title}
