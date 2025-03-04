@@ -13,6 +13,7 @@ import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 
 import ContentList from './Content-list';
+import { CollapsibleTable } from './collabsive-table';
 
 export default function CourseSingleView() {
   const settings = useSettingsContext();
@@ -92,7 +93,9 @@ export default function CourseSingleView() {
             </Box>
           </Box>
         </Card>
-        <ContentList />
+        {/* <ContentList /> */}
+
+        <CollapsibleTable />
       </Stack>
     </Container>
   );
