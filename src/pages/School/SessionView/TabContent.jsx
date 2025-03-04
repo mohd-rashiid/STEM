@@ -15,7 +15,7 @@ import { createCompletedStudentCourseContent } from 'src/server/api/student';
 import Scrollbar from 'src/components/scrollbar';
 import EmptyContent from 'src/components/empty-content/empty-content';
 
-import Youtube from 'src/sections/common/youtube';
+import Youtube from './youtube';
 
 export default function TabContent({ activeTab, studentCourses }) {
   const dispatch = useDispatch();

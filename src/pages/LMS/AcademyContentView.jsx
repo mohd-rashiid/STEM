@@ -283,8 +283,7 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              <Box
-                display="flex"
+              <Stack
                 alignItems="center"
                 flexDirection="column"
                 justifyContent="space-between"
@@ -383,7 +382,7 @@ export default function AcademyContentView({ minimal }) {
                 ) : (
                   <TabContent activeTab={activeTab} studentCourses={studentCourses} />
                 )}
-              </Box>
+              </Stack>
             </Stack>
           </>
         </Grid>
