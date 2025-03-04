@@ -8,7 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
+import { Stack, Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -52,6 +52,9 @@ export default function SaleTableRow({
     other_product,
     course,
     school,
+    total_price_without_tax,
+    total_tax_amount,
+    tax_percentage,
   } = row;
   // const navigate = useNavigate();
 
@@ -61,8 +64,8 @@ export default function SaleTableRow({
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
 
-  const handleSaleItemName = () =>
-    other_product?.title || school?.lab_model?.title || course?.title || '---';
+  // const handleSaleItemName = () =>
+  //   other_product?.title || school?.lab_model?.title || course?.title || '---';
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -78,7 +81,7 @@ export default function SaleTableRow({
       case 'partnership':
         return {
           title: other_product?.title,
-          subtitle: 'Registration',
+          subtitle: '',
         };
 
       case 'course':
@@ -90,14 +93,17 @@ export default function SaleTableRow({
       case 'school':
         return {
           title: school?.name,
-          subtitle: school?.email,
+          subtitle: '',
         };
 
       default:
         return '';
     }
   };
-
+  const formatText = (text) =>
+    text
+      .replace(/_/g, ' ') // Replace underscores with spaces
+      .replace(/\b\w/g, (char) => char.toUpperCase());
   return (
     <>
       {loading ? (
@@ -185,7 +191,7 @@ export default function SaleTableRow({
             </TableCell>
           )}
           {/* {other_product && ( */}
-          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+          {/* <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
             <ListItemText
               primary={getSaleItemDetails()?.title || ''}
               secondary={getSaleItemDetails()?.subtitle ?? ''}
@@ -196,19 +202,61 @@ export default function SaleTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
           {/* // )} */}
 
-          <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
+          <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
             <Typography variant="body2">
-              <Typography component="span" variant="body2">
-                {handleSaleItemName().charAt(0).toUpperCase() +
-                  handleSaleItemName().slice(1).toLowerCase()}
-              </Typography>
-              ({type})
+              <ListItemText
+                primary={getSaleItemDetails()?.title || ''}
+                secondary={getSaleItemDetails()?.subtitle ?? ''}
+                primaryTypographyProps={{
+                  sx: {
+                    maxWidth: 200,
+                    wordBreak: 'break-word', // Ensure it wraps inside max-width
+                    whiteSpace: 'normal', // Allow wrapping
+                  },
+                  typography: 'body2',
+                }}
+                secondaryTypographyProps={{
+                  mt: 0.5,
+                  component: 'span',
+                  typography: 'caption',
+                }}
+              />
+              <Label>{type}</Label>
             </Typography>
           </TableCell>
 
+          {role === 'super_admin' && !minimal && (
+            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+              <Typography
+                sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
+                variant="caption"
+              >
+                {partner?.name || '---'}
+              </Typography>
+
+              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
+                {partner?.type ? formatText(partner.type) : '---'}
+              </Typography>
+            </TableCell>
+          )}
+
+          <TableCell align="left">
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {total_price_without_tax ? `₹${total_price_without_tax}` : '---'}
+            </Typography>
+          </TableCell>
+
+          <TableCell align="left">
+            <Stack direction="column" spacing={1}>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {total_tax_amount ? `₹${total_tax_amount}` : '---'}
+              </Typography>
+              <Typography variant="caption">{total_tax_amount && `%${tax_percentage}`}</Typography>
+            </Stack>
+          </TableCell>
           <TableCell>
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
               ₹ {amount}
@@ -228,14 +276,6 @@ export default function SaleTableRow({
               {status}
             </Label>
           </TableCell>
-
-          {role === 'super_admin' && !minimal && (
-            <TableCell align="left">
-              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner?.name || '−−−'}
-              </Typography>
-            </TableCell>
-          )}
 
           {partnerType === 'country_head' && (
             <TableCell>

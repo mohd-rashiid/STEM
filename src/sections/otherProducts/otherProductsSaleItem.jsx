@@ -25,7 +25,13 @@ import Label from 'src/components/label/label';
 
 // ----------------------------------------------------------------------
 
-export default function OtherProductsTableRowSaleItem({ row, selected, activeTab, otherProduct }) {
+export default function OtherProductsTableRowSaleItem({
+  row,
+  selected,
+  activeTab,
+  otherProduct,
+  taxPercentage,
+}) {
   const {
     title,
     offer_price,
@@ -44,10 +50,14 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
   const directCommission = otherProduct?.direct_commission;
   const hierarchyCommission = otherProduct?.hierarchy_commission;
 
-  const priceValue = offer_price || price;
-  const valuePrice = priceValue - base_price;
-  const directCommissionValue = (valuePrice * directCommission) / 100;
-  const hierarchyCommissionValue = (valuePrice * hierarchyCommission) / 100;
+  const valuePrice = offer_price || price;
+  const finalPrice = valuePrice - base_price;
+
+  // Calculate without tax price value
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100);
+
+  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
 
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
@@ -125,10 +135,10 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
         </Typography>
       </TableCell> */}
       <TableCell>
-        {isNaN(directCommissionValue) ? 'N/A' : `₹${directCommissionValue.toFixed(2)}`}
+        {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
       </TableCell>{' '}
       <TableCell>
-        {isNaN(hierarchyCommissionValue) ? 'N/A' : `₹${hierarchyCommissionValue.toFixed(2)}`}
+        {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
       </TableCell>
       <TableCell align="left">
         <Typography variant="body2">{formattedDate}</Typography>
@@ -226,4 +236,5 @@ OtherProductsTableRowSaleItem.propTypes = {
   selected: PropTypes.bool,
   activeTab: PropTypes.any,
   otherProduct: PropTypes.any,
+  taxPercentage: PropTypes.any,
 };
