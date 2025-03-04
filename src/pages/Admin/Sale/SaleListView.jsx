@@ -84,18 +84,17 @@ export default function SaleListView() {
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
   ];
-  
+
   if (role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
   }
-  
+
   TABLE_HEAD.push(
     { id: 'taxable_amount', label: 'Taxable amount' },
     { id: 'tax', label: 'Tax' },
     { id: 'total_price', label: 'Total' },
     { id: 'sale_status', label: 'Status' },
     { id: '', label: '' }
-
   );
   useEffect(() => {
     const partnerFilterValue = {

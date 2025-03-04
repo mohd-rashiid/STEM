@@ -85,7 +85,6 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
     { id: 'tax', label: 'Tax ' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
-
   ];
 
   const TABLE_HEAD_COUNTRY = [
