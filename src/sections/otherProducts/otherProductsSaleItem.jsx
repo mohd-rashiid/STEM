@@ -46,6 +46,9 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
 
   const priceValue = offer_price || price;
   const valuePrice = priceValue - base_price;
+
+
+  // calculate with out tax price vlue
   const directCommissionValue = (valuePrice * directCommission) / 100;
   const hierarchyCommissionValue = (valuePrice * hierarchyCommission) / 100;
 

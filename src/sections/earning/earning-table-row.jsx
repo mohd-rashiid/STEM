@@ -33,12 +33,13 @@ export default function EarningTableRow({
 
   const {
     commission_percentage,
-    total_price,
+    // total_price,
     createdAt,
     status,
     commission_amount,
     partner,
     sale_item_type,
+    total_price_without_tax,
     sale,
   } = row;
 
@@ -73,7 +74,7 @@ export default function EarningTableRow({
 
       <TableCell align="left">
         <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-          {currency} {total_price}
+          {currency} {total_price_without_tax}
         </Typography>
       </TableCell>
       <TableCell>
@@ -106,9 +107,9 @@ export default function EarningTableRow({
         <Label
           variant="soft"
           color={
-            (status === 'paid' && 'success') ||
-            (status === 'pending' && 'warning') ||
-            (status === 'overdue' && 'error') ||
+            (status === 'approved' && 'success') ||
+            (status === 'processing' && 'warning') ||
+            (status === 'overdue' && 'rejected') ||
             'default'
           }
         >
