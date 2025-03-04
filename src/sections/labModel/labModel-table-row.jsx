@@ -46,16 +46,21 @@ export default function LabmodelTableRow({
   colSpan,
   sort,
   school,
+  taxPercentage,
 }) {
   const { title, offer_price, price, _id, base_price } = row;
 
   const directCommission = school?.direct_commission;
   const hierarchyCommission = school?.hierarchy_commission;
 
-  const priceValue = offer_price || price;
-  const valuePrice = priceValue - base_price;
-  const directCommissionValue = (valuePrice * directCommission) / 100;
-  const hierarchyCommissionValue = (valuePrice * hierarchyCommission) / 100;
+  const valuePrice = offer_price || price;
+  const finalPrice = valuePrice - base_price;
+
+  // Calculate without tax price value
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100);
+
+  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -177,10 +182,10 @@ export default function LabmodelTableRow({
             </Stack>
           </TableCell>
           <TableCell>
-            {isNaN(directCommissionValue) ? 'N/A' : `₹${directCommissionValue.toFixed(2)}`}
+            {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
           </TableCell>{' '}
           <TableCell>
-            {isNaN(hierarchyCommissionValue) ? 'N/A' : `₹${hierarchyCommissionValue.toFixed(2)}`}
+            {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
           </TableCell>
           <TableCell align="left">
             <Stack direction="row" spacing={1}>
@@ -335,4 +340,5 @@ LabmodelTableRow.propTypes = {
   colSpan: PropTypes.number,
   sort: PropTypes.any,
   school: PropTypes.any,
+  taxPercentage: PropTypes.any,
 };
