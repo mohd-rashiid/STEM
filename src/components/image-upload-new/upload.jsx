@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
@@ -17,10 +16,9 @@ import CropRotateIcon from '@mui/icons-material/CropRotate';
 import { Card, Tooltip, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { activeSnack } from 'src/server/store/common';
-import { del, TOKEN_PREFIX, RESOURCE_BASE_URL, RESOURCE_DELETE_URL } from 'src/server/api/http';
+import { post, RESOURCE_BASE_URL, RESOURCE_DELETE_URL } from 'src/server/api/http';
 
 import Iconify from 'src/components/iconify';
 import { varFade } from 'src/components/animate';
@@ -41,10 +39,7 @@ export default function Upload({
 }) {
   const dispatch = useDispatch();
 
-  const uploadBaseUrl = `https://res.stem-xpert.com${RESOURCE_BASE_URL}/${folder}`;
   const imageSize = 2;
-
-  const { token } = useGetToken(TOKEN_PREFIX);
 
   function bytesToSize(bytes) {
     const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
@@ -85,67 +80,65 @@ export default function Upload({
     // setImageUploadLoading(false);
   };
 
-  const uploadingImage = async (imageFile, type, action) => {
-    setImageUploadLoading(true);
-    const formData = new FormData();
+  const uploadingImage = (files) => {
+    files.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        if (reader.readyState === 2) {
+          try {
+            setImageUploadLoading(true);
 
-    try {
-      let fileToUpload;
-      if (type === 'base64') {
-        const response = await fetch(imageFile?.url);
-        const blob = await response.blob();
-        fileToUpload = new File([blob], 'croppedImage.png', { type: blob.type });
-      } else {
-        fileToUpload = imageFile[0];
-      }
+            // const res = await axios.post(
+            //   RESOURCE_BASE_URL,
+            //   { file: reader.result },
+            //   {
+            //     headers: {
+            //       Authorization: `Bearer ${token}`,
+            //     },
+            //   }
+            // );
+            const res = await post(RESOURCE_BASE_URL, { file: reader.result });
 
-      formData.append('file', fileToUpload, fileToUpload.name);
+            if (res) {
+              setImagesPreview([...imagesPreview, res]);
+              dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
+              setImageUploadLoading(false);
+            }
+          } catch (error) {
+            setImageUploadLoading(false);
+            dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
+          }
+        }
+      };
 
-      const { data: resData } = await axios.post(uploadBaseUrl, formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const newImageData = resData?.data;
-
-      if (newImageData?.public_id && type === 'base64' && action === 'replace') {
-        handleReplaceAction(imageFile, newImageData);
-      } else {
-        addNewImage(newImageData);
-      }
-    } catch (error) {
-      handleError(error);
-    } finally {
-      setImageUploadLoading(false);
-    }
+      reader.readAsDataURL(file);
+    });
   };
+  // const handleReplaceAction = async (imageFile, newImageData) => {
+  //   setImagesPreview([...imagesPreview, newImageData]);
 
-  const handleReplaceAction = async (imageFile, newImageData) => {
-    setImagesPreview([...imagesPreview, newImageData]);
+  //   const deleteRes = await del(`${RESOURCE_DELETE_URL}${imageFile?.public_id}`, {}, 'resource');
 
-    const deleteRes = await del(`${RESOURCE_DELETE_URL}${imageFile?.public_id}`, {}, 'resource');
+  //   dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
 
-    dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
+  //   if (deleteRes?.isSuccess) {
+  //     setTimeout(() => {
+  //       setImagesPreview((prev) => prev.filter((img) => img.public_id !== imageFile?.public_id));
+  //       onCropImagePopup.onFalse();
+  //     }, 1000);
+  //   }
+  // };
 
-    if (deleteRes?.isSuccess) {
-      setTimeout(() => {
-        setImagesPreview((prev) => prev.filter((img) => img.public_id !== imageFile?.public_id));
-        onCropImagePopup.onFalse();
-      }, 1000);
-    }
-  };
+  // const addNewImage = (newImageData) => {
+  //   setImagesPreview((prev) => [...(prev || []), newImageData]);
+  //   dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
+  //   onCropImagePopup.onFalse();
+  // };
 
-  const addNewImage = (newImageData) => {
-    setImagesPreview((prev) => [...(prev || []), newImageData]);
-    dispatch(activeSnack({ type: 'success', message: 'Uploaded Successfully' }));
-    onCropImagePopup.onFalse();
-  };
-
-  const handleError = (error) => {
-    dispatch(activeSnack({ type: 'error', message: 'File Upload Failed' }));
-    console.error(error);
-  };
+  // const handleError = (error) => {
+  //   dispatch(activeSnack({ type: 'error', message: 'File Upload Failed' }));
+  //   console.error(error);
+  // };
 
   const { getRootProps, getInputProps, isDragActive, isDragReject, fileRejections } = useDropzone({
     multiple: true,
@@ -162,26 +155,30 @@ export default function Upload({
         status: true,
         id,
       });
-      const res = await del(`/resource/${id}`, {}, 'resource');
-
-      if (res?.isSuccess) {
+      const res = await post(RESOURCE_DELETE_URL, {
+        public_id: id,
+      });
+      if (
+        res?.result === 'ok' ||
+        res?.result === 'not found' ||
+        res?.message === 'File deleted successfully'
+      ) {
         setImagesPreview(imagesPreview?.filter((img) => img.public_id !== id));
-        dispatch(activeSnack({ type: 'success', message: 'Image removed' }));
-      } else {
-        dispatch(activeSnack({ type: 'error', message: 'Image delete fail, try again' }));
+        dispatch(activeSnack({ type: 'success', message: 'File removed successfully' }));
       }
+      setDeleteLoad({
+        status: false,
+        id,
+      });
 
-      if (res?.status === 2001 && res?.message === 'File not found!') {
+      if (
+        res?.message === `Error deleting file: ENOENT: no such file or directory, unlink '${id}'`
+      ) {
         setDeleteErrorPopup({
           status: true,
           imageId: id,
         });
       }
-
-      setDeleteLoad({
-        status: false,
-        id,
-      });
     } catch (error) {
       setDeleteLoad({
         status: false,
