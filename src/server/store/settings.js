@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { getSettingsDetails, getPublicSettingData,updateSettingsDetails, getPublicSettingDataTax } from '../api/settings';
+import {
+  getSettingsDetails,
+  getPublicSettingData,
+  updateSettingsDetails,
+  getPublicSettingDataTax,
+} from '../api/settings';
 
 export const settings = createSlice({
   name: 'settings',
@@ -9,7 +14,7 @@ export const settings = createSlice({
     error: {},
     staffDropList: [],
     settingsDetails: {},
-    settingsDataTax:{},
+    settingsDataTax: {},
     publicSettingsDetails: {},
   },
   reducers: {
@@ -59,7 +64,6 @@ export const settings = createSlice({
       state.error = action.error;
     },
 
-    
     // get public settings for tax
     [getPublicSettingDataTax.pending]: (state) => {
       state.loading = true;

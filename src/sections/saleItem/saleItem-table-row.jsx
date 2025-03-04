@@ -34,16 +34,14 @@ export default function SaleItemTableRow({
   colSpan,
   partner_code,
   courseData,
-  taxPercentage
-}) { 
+  taxPercentage,
+}) {
   const navigate = useNavigate();
   const { title, images, price, offer_price, _id, base_price } = row;
-  
+
   const directCommission = courseData?.direct_commission;
   const hierarchyCommission = courseData?.hierarchy_commission;
 
-
-  
   const valuePrice = offer_price || price;
   const finalPrice = valuePrice - base_price;
 

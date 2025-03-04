@@ -59,8 +59,6 @@ export default function OtherProductsTableRowSaleItem({
   const finalDirectCommission = priceWithoutTax * (directCommission / 100);
   const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
 
-
-
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();

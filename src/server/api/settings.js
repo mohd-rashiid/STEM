@@ -52,7 +52,6 @@ export const getPublicSettingData = createAsyncThunk('settings/public', async ({
   }
 });
 
-
 export const getPublicSettingDataTax = createAsyncThunk('settings/tax', async ({ dispatch }) => {
   try {
     const response = await get(`/settings/tax`);
