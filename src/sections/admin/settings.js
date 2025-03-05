@@ -312,14 +312,12 @@ export default function SettingsForm() {
               />
             </Stack>
             <Stack spacing={1.5}>
-
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="tax_percentage"
                 label="Tax Percentage"
               />
             </Stack>
-
           </Stack>
         </Card>
       </Grid>

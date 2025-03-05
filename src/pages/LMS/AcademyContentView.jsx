@@ -243,7 +243,16 @@ export default function AcademyContentView({ minimal }) {
 
       {(loading || studentLoading) && <LinearProgress color="warning" />}
       <Grid container spacing={3} pt={3}>
-        <Grid item md={3} sx={{ borderRight: '1px solid #E9ECEE' }}>
+        <Grid
+          item
+          xs={12}
+          md={3}
+          sx={{
+            borderRight: {
+              md: '1px solid #E9ECEE', // Border only on desktop
+            },
+          }}
+        >
           <CourseContentsCard
             studentCourses={studentCourses}
             courseDetails={courseDetails}
@@ -253,7 +262,7 @@ export default function AcademyContentView({ minimal }) {
           />
         </Grid>
 
-        <Grid item md={9}>
+        <Grid item xs={12} md={9}>
           <>
             {/* Breadcrumb and Navigation Buttons */}
             <Stack direction="row" alignItems="center" spacing={0} mb={2} color="GrayText">
@@ -283,12 +292,7 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              <Box
-                display="flex"
-                alignItems="center"
-                flexDirection="column"
-                justifyContent="space-between"
-              >
+              <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
                   flexDirection="row"
                   alignItems="center"
@@ -383,7 +387,7 @@ export default function AcademyContentView({ minimal }) {
                 ) : (
                   <TabContent activeTab={activeTab} studentCourses={studentCourses} />
                 )}
-              </Box>
+              </Stack>
             </Stack>
           </>
         </Grid>

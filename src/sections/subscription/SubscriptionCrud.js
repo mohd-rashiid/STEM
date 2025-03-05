@@ -187,7 +187,6 @@ export default function SubscriptionCrud({
     watch,
   } = methods;
 
-
   const labAmount = watch('lab_amount');
   const totalAmount = labAmount;
 

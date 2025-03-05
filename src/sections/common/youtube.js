@@ -60,21 +60,20 @@ export default function Youtube({ link, onStateChange }) {
           sx={{
             paddingLeft: { xs: '0', sm: '16px' },
             paddingRight: { xs: '0', sm: '16px' },
+            backgroundColor: 'blue',
           }}
         >
-          <Grid container direction="row" className="bg-color">
-            <Grid className="react-player">
+          <Grid container direction="row" width="100%" bgcolor="green" className="bg-color">
+            <Grid className="react-player" width="100%" bgcolor="red">
               <YouTube
                 videoId={link}
                 id={link}
                 opts={opts}
                 className="react-player-video"
                 iframeClassName="w-100"
-                style={
-                  {
-                    // pointerEvents: 'none',
-                  }
-                }
+                style={{
+                  width: '100%',
+                }}
                 onStateChange={handleStateChange} // Pass the event handler
               />
             </Grid>

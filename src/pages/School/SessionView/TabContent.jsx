@@ -15,7 +15,7 @@ import { createCompletedStudentCourseContent } from 'src/server/api/student';
 import Scrollbar from 'src/components/scrollbar';
 import EmptyContent from 'src/components/empty-content/empty-content';
 
-import Youtube from 'src/sections/common/youtube';
+import Youtube from './youtube';
 
 export default function TabContent({ activeTab, studentCourses }) {
   const dispatch = useDispatch();
@@ -77,7 +77,7 @@ export default function TabContent({ activeTab, studentCourses }) {
               onStateChange={handleVideoStateChange}
               controls={false}
             />
-            <Box pl={2} py={3} mb={5}>
+            <Box mb={5} mt={4}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
@@ -130,10 +130,8 @@ export default function TabContent({ activeTab, studentCourses }) {
   };
 
   return (
-    <Container maxWidth="xl">
-      <Stack container mt="30px">
-        {renderContent()}
-      </Stack>
+    <Container maxWidth="xl" disableGutters>
+      <Stack sx={{ pt: '30px', width: '100%' }}>{renderContent()}</Stack>
     </Container>
   );
 }
