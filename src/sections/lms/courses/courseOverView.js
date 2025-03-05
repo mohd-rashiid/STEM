@@ -38,7 +38,6 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
             fontWeight={400}
             color="#637381"
             pt="3px"
-            ml={1}
             width="95%"
             textAlign="justify"
             component="div"
