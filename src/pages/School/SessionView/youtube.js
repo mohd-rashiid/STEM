@@ -4,7 +4,7 @@ import PropType from 'prop-types';
 import YouTube from 'react-youtube';
 
 // import { styled } from '@mui/material/styles';
-import { Grid, Container } from '@mui/material';
+import { Grid } from '@mui/material';
 
 // const StyledRoot = styled('div')(({ theme }) => ({
 //   [theme.breakpoints.up('md')]: {
@@ -53,22 +53,18 @@ export default function Youtube({ link, onStateChange }) {
   // };
 
   return (
-    <div>
-        <Container >
-          <Grid container direction="row" width="100%" className="bg-color">
-            <Grid  width="100%">
-              <YouTube
-                videoId={link}
-                id={link}
-                opts={opts}
-                className="youtube-player-video"
-                iframeClassName="w-100"
-                onStateChange={handleStateChange} // Pass the event handler
-              />
-            </Grid>
-          </Grid>
-        </Container>
-    </div>
+    <Grid container direction="row" pr={1} width="100%" className="bg-color">
+      <Grid width="100%">
+        <YouTube
+          videoId={link}
+          id={link}
+          opts={opts}
+          className="youtube-player-video"
+          iframeClassName="w-100"
+          onStateChange={handleStateChange} // Pass the event handler
+        />
+      </Grid>
+    </Grid>
   );
 }
 

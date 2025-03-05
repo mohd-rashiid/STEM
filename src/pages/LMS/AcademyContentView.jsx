@@ -283,11 +283,7 @@ export default function AcademyContentView({ minimal }) {
             </Box>
 
             <Stack mt={2} mr={2}>
-              <Stack
-                alignItems="center"
-                flexDirection="column"
-                justifyContent="space-between"
-              >
+              <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
                   flexDirection="row"
                   alignItems="center"

@@ -77,7 +77,7 @@ export default function TabContent({ activeTab, studentCourses }) {
               onStateChange={handleVideoStateChange}
               controls={false}
             />
-            <Box pl={2} py={3} mb={5}>
+            <Box mb={5} mt={4}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
@@ -130,8 +130,8 @@ export default function TabContent({ activeTab, studentCourses }) {
   };
 
   return (
-    <Container maxWidth="xl">
-      <Stack container mt="30px">
+    <Container maxWidth='xl' disableGutters >
+      <Stack sx={{ pt: '30px', width: '100%' }}>
         {renderContent()}
       </Stack>
     </Container>
