@@ -130,10 +130,8 @@ export default function TabContent({ activeTab, studentCourses }) {
   };
 
   return (
-    <Container maxWidth='xl' disableGutters >
-      <Stack sx={{ pt: '30px', width: '100%' }}>
-        {renderContent()}
-      </Stack>
+    <Container maxWidth="xl" disableGutters>
+      <Stack sx={{ pt: '30px', width: '100%' }}>{renderContent()}</Stack>
     </Container>
   );
 }
