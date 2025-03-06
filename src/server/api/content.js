@@ -48,7 +48,7 @@ export const getAllBulkContents = createAsyncThunk(
   async ({ page, search, limit, courseId, school, dispatch }) => {
     try {
       const response = await get(
-        `/content/admin/bulk/all?page=${page && page}&search=${search && search}&limit=${
+        `/content/admin/bulk/all?page=${page && page}&search=${search || ''}&limit=${
           limit || 5
         }&course=${courseId ?? ''}&school=${school || ''}`
       );
