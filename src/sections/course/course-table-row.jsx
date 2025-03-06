@@ -199,7 +199,7 @@ export default function CourseTableRow({
         {/* <TableCell>{lab_model?.title || '---'}</TableCell> */}
 
         <TableCell>
-          <Box display="flex" flexDirection="column" alignItems="center" justifyContent="start">
+          <Box display="flex" flexDirection="column" alignItems="start" justifyContent="start">
             <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
             <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
           </Box>

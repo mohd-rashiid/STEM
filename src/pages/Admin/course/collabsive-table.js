@@ -14,88 +14,21 @@ import TableCell from '@mui/material/TableCell';
 import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { Stack, Button, CircularProgress, Box, Switch } from '@mui/material';
+import { Box, Stack, Button, Switch, Divider, MenuItem, CircularProgress } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import { getAllBulkContents } from 'src/server/api/content';
+import { deleteContent, getAllBulkContents, updateContentDetails } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import { useTable } from 'src/components/table';
 import Scrollbar from 'src/components/scrollbar';
+import CustomPopover, { usePopover } from 'src/components/custom-popover';
+
+import ConfirmDialog from 'src/sections/common/DeleteConfirm';
+import CreateSubContentDialog from 'src/sections/content/sub-contentCreate';
 
 // ----------------------------------------------------------------------
-
-// const TABLE_DATA = [
-//   createData('Frozen yoghurt', 159, 6.0, 24, 4.0, 3.99),
-//   createData('Ice cream sandwich', 237, 9.0, 37, 4.3, 4.99),
-//   createData('Eclair', 262, 16.0, 24, 6.0, 3.79),
-//   createData('Cupcake', 305, 3.7, 67, 4.3, 2.5),
-//   createData('Gingerbread', 356, 16.0, 49, 3.9, 1.5),
-// ];
-
-// const tableData = [
-//   {
-//     name: 'Frozen yoghurt',
-//     calories: 159,
-//     fat: 6.0,
-//     carbs: 24,
-//     protein: 4.0,
-//     price: 3.99,
-//     history: [
-//       { date: '2024-02-01', customerId: 'John Doe', amount: 3 },
-//       { date: '2024-02-10', customerId: 'Jane Smith', amount: 1 },
-//     ],
-//   },
-//   {
-//     name: 'Ice cream sandwich',
-//     calories: 237,
-//     fat: 9.0,
-//     carbs: 37,
-//     protein: 4.3,
-//     price: 4.99,
-//     history: [
-//       { date: '2024-02-05', customerId: 'Alice Johnson', amount: 2 },
-//       { date: '2024-02-15', customerId: 'Bob Brown', amount: 5 },
-//     ],
-//   },
-//   {
-//     name: 'Eclair',
-//     calories: 262,
-//     fat: 16.0,
-//     carbs: 24,
-//     protein: 6.0,
-//     price: 3.79,
-//     history: [
-//       { date: '2024-02-08', customerId: 'Charlie Green', amount: 4 },
-//       { date: '2024-02-20', customerId: 'David White', amount: 2 },
-//     ],
-//   },
-//   {
-//     name: 'Cupcake',
-//     calories: 305,
-//     fat: 3.7,
-//     carbs: 67,
-//     protein: 4.3,
-//     price: 2.5,
-//     history: [
-//       { date: '2024-02-12', customerId: 'Emma Black', amount: 3 },
-//       { date: '2024-02-25', customerId: 'Frank Miller', amount: 2 },
-//     ],
-//   },
-//   {
-//     name: 'Gingerbread',
-//     calories: 356,
-//     fat: 16.0,
-//     carbs: 49,
-//     protein: 3.9,
-//     price: 1.5,
-//     history: [
-//       { date: '2024-02-18', customerId: 'Grace Lee', amount: 1 },
-//       { date: '2024-02-28', customerId: 'Hank Wilson', amount: 6 },
-//     ],
-//   },
-// ];
 
 const TABLE_HEAD = [
   { id: '', label: 'No.' },
@@ -125,7 +58,7 @@ export function CollapsibleTable() {
   useEffect(() => {
     setTableData(contents?.contents);
   }, [contents]);
-  console.log(tableData);
+  console.log('tableData =>', tableData);
 
   useEffect(() => {
     const credentials = {
@@ -169,6 +102,7 @@ export function CollapsibleTable() {
               key={index}
               row={row?.mainContent}
               subContents={row?.subContents}
+              setTableData={setTableData}
             />
           ))}
         </TableBody>
@@ -177,46 +111,131 @@ export function CollapsibleTable() {
   );
 }
 
-function CollapsibleTableRow({ key, row, subContents }) {
+function CollapsibleTableRow({ row, subContents, setTableData }) {
   const collapsible = useBoolean();
-  console.log(key);
+  const [openCreateContentDialog, setOpenCreateContentDialog] = useState(false);
+  const [openContentId, setOpenContentId] = useState({});
+  const dispatch = useDispatch();
+  const confirm = useBoolean();
+  const popover = usePopover();
+  console.log(row, 'row');
 
-  const handleToggleActive = (e, value) => {
-    // console.log('value=>', e.target.checked);
-    // const UpdateCredentials = {
-    //   // state: {
-    //   //   is_active: e.target.checked,
-    //   // },
-    //   gradeId: _id,
-    //   dispatch,
-    // };
-    // dispatch(updateCourseGradeStatus(UpdateCredentials));
+  const handleEditClickSubContent = (item) => {
+    setOpenCreateContentDialog(true);
+    setOpenContentId(item);
+  };
+
+  const handleToggle = (e, value) => {
+    const updatedRow = {
+      ...row,
+      is_active: value,
+    };
+
+    const UpdateCredentials = {
+      state: {
+        ...updatedRow,
+        course: row?.course?._id || row?.course,
+      },
+      ContentId: row?._id,
+      dispatch,
+    };
+
+    dispatch(updateContentDetails(UpdateCredentials));
+
+    setTableData((prevData) =>
+      prevData.map((item) =>
+        item.mainContent._id === row._id ? { ...item, mainContent: updatedRow } : item
+      )
+    );
+  };
+
+  const handleDeleteConfirmClick = (id) => {
+    const credentials = {
+      ContentId: id,
+      dispatch,
+    };
+    console.log(id);
+
+    dispatch(deleteContent(credentials));
+    confirm.onFalse();
   };
 
   return (
     <>
+      {openCreateContentDialog && (
+        <CreateSubContentDialog
+          isUpdate={openContentId}
+          setOpenContentId={setOpenContentId}
+          setOpen={setOpenCreateContentDialog}
+          open={openCreateContentDialog}
+          contentId={row?._id}
+        />
+      )}
       <TableRow sx={{ '& > *': { borderBottom: 'unset' } }}>
         <TableCell component="th" scope="row">
-          {key + 1}
+          {1}
         </TableCell>
-        <TableCell align="left">{row.title}</TableCell>
-        <TableCell align="left">{parse(row.description)}</TableCell>
+        <TableCell align="left">{row?.title}</TableCell>
+        <TableCell align="left">{parse(row?.description)}</TableCell>
         <TableCell align="right">
-          <Box display="flex" flexDirection="column" alignItems="start">
-            <Switch checked={row?.is_active} onChange={(e) => handleToggleActive(e)} />
-            <Typography variant="caption">{row?.is_active ? 'Published' : 'Draft'}</Typography>
-          </Box>
-        </TableCell>{' '}
-        {/* <TableCell align="right">{row.protein}</TableCell> */}
-        <TableCell>
-          <IconButton
-            size="small"
-            color={collapsible.value ? 'inherit' : 'default'}
-            onClick={collapsible.onToggle}
+          <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+            justifyContent="start"
+            width="54px"
           >
-            <Iconify
-              icon={collapsible.value ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'}
-            />
+            <Switch checked={row?.is_active} onChange={(e) => handleToggle(e, e.target.checked)} />
+            <Typography variant="caption" textAlign="center">
+              {row?.is_active ? 'Published' : 'Draft'}
+            </Typography>
+          </Box>
+        </TableCell>
+        <TableCell>
+          {subContents?.length > 0 ? (
+            <IconButton
+              size="medium"
+              onClick={collapsible.onToggle}
+              sx={{
+                borderRadius: '5px',
+                backgroundColor: collapsible.value ? '#fda92d' : '#fda92d',
+                color: 'white',
+                '&:hover': {
+                  backgroundColor: collapsible.value ? '#fda92d' : '#fda92d',
+                  color: 'white',
+                },
+              }}
+            >
+              <Typography variant="subtitle2">Sub-Contents ({subContents?.length})</Typography>
+              <Iconify
+                icon={
+                  collapsible.value ? 'eva:arrow-ios-upward-fill' : 'eva:arrow-ios-downward-fill'
+                }
+              />
+            </IconButton>
+          ) : (
+            <IconButton
+              size="medium"
+              sx={{
+                borderRadius: '5px',
+                backgroundColor: collapsible.value ? '#fda92d' : '#fda92d',
+                color: 'white',
+                '&:hover': {
+                  backgroundColor: collapsible.value ? '#fda92d' : '#fda92d',
+                  color: 'white',
+                },
+              }}
+            >
+              <AddIcon />
+              <Typography variant="subtitle2" onClick={() => handleEditClickSubContent(row)}>
+                Add Sub-Contents
+              </Typography>
+            </IconButton>
+          )}
+        </TableCell>
+        <TableCell align="right" sx={{ px: 1 }}>
+          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
         </TableCell>
       </TableRow>
@@ -237,72 +256,123 @@ function CollapsibleTableRow({ key, row, subContents }) {
                 <Typography variant="h6" component="div" sx={{ p: 2 }}>
                   Sub Contents ({subContents?.length})
                 </Typography>
-                <Button variant="contained" startIcon={<AddIcon />}>
-                  {' '}
+                <Button
+                  variant="contained"
+                  onClick={() => handleEditClickSubContent(row)}
+                  startIcon={<AddIcon />}
+                >
                   New
                 </Button>
               </Stack>
-              <Table size="small" aria-label="purchases">
-                <TableHead>
-                  <TableRow>
-                    {TABLE_HEAD?.map((i, k) => (
-                      <TableCell key={k}>{i?.label}</TableCell>
-                    ))}
-                  </TableRow>
-                </TableHead>
-
-                <TableBody>
-                  {subContents?.map((historyRow, k) => (
-                    <TableRow key={historyRow.date}>
-                      <TableCell component="th" scope="row">
-                        {k + 1}
-                      </TableCell>
-                      <TableCell align="right">{historyRow.title}</TableCell>
-                      <TableCell align="right">{historyRow.description}</TableCell>
-                      <TableCell align="left">
-                        <Box
-                          display="flex"
-                          flexDirection="column"
-                          alignItems="center"
-                          justifyContent="start"
-                        >
-                          <Switch
-                            checked={historyRow?.is_active}
-                            onChange={(e) => handleToggleActive(e)}
-                          />
-                          <Typography variant="caption">
-                            {historyRow?.is_active ? 'Published' : 'Draft'}
-                          </Typography>
-                        </Box>
-                      </TableCell>{' '}
-                      {/* <TableCell>
-                        <IconButton
-                          size="small"
-                          color={collapsible.value ? 'inherit' : 'default'}
-                          onClick={collapsible.onToggle}
-                        >
-                          <Iconify
-                            icon={
-                              collapsible.value
-                                ? 'eva:arrow-ios-upward-fill'
-                                : 'eva:arrow-ios-downward-fill'
-                            }
-                          />
-                        </IconButton>
-                      </TableCell> */}
+              {subContents?.length > 0 && (
+                <Table size="small" aria-label="purchases">
+                  <TableHead>
+                    <TableRow>
+                      {TABLE_HEAD?.map((i, k) => (
+                        <TableCell key={k}>{i?.label}</TableCell>
+                      ))}
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHead>
+
+                  <TableBody>
+                    {subContents?.map((historyRow, k) => (
+                      <TableRow key={historyRow.date}>
+                        <TableCell component="th" scope="row">
+                          {k + 1}
+                        </TableCell>
+                        <TableCell align="left">{historyRow.title}</TableCell>
+                        <TableCell align="left">{historyRow.description}</TableCell>
+                        <TableCell align="left">
+                          <Box
+                            display="flex"
+                            flexDirection="column"
+                            alignItems="center"
+                            justifyContent="start"
+                            width="54px"
+                          >
+                            <Switch
+                              checked={historyRow?.is_active}
+                              onChange={(e) => handleToggle(e, !historyRow?.is_active)}
+                            />
+                            <Typography variant="caption" textAlign="center">
+                              {historyRow?.is_active ? 'Published' : 'Draft'}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell align="right" sx={{ px: 1 }}>
+                          <IconButton
+                            color={popover.open ? 'inherit' : 'default'}
+                            onClick={popover.onOpen}
+                          >
+                            <Iconify icon="eva:more-vertical-fill" />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
             </Paper>
           </Collapse>
         </TableCell>
       </TableRow>
+
+      <CustomPopover
+        open={popover.open}
+        onClose={popover.onClose}
+        arrow="right-top"
+        sx={{ width: 160 }}
+      >
+        {/* <MenuItem onClick={() => handleViewClick(_id)}>
+          <Iconify icon="solar:eye-bold" />
+          View
+        </MenuItem> */}
+
+        <MenuItem
+          onClick={() => {
+            popover.onClose();
+            handleEditClickSubContent();
+          }}
+        >
+          <Iconify icon="solar:pen-bold" />
+          Edit
+        </MenuItem>
+
+        <Divider sx={{ borderStyle: 'dashed' }} />
+
+        <MenuItem
+          onClick={() => {
+            confirm.onTrue();
+            popover.onClose();
+          }}
+          sx={{ color: 'error.main' }}
+        >
+          <Iconify icon="solar:trash-bin-trash-bold" />
+          Delete
+        </MenuItem>
+      </CustomPopover>
+
+      <ConfirmDialog
+        open={confirm.value}
+        onClose={confirm.onFalse}
+        title="Delete"
+        content="Are you sure want to delete?"
+        action={
+          <Button
+            variant="contained"
+            color="error"
+            onClick={() => handleDeleteConfirmClick(row?._id)}
+          >
+            Delete
+          </Button>
+        }
+      />
     </>
   );
 }
+
 CollapsibleTableRow.propTypes = {
   row: PropTypes.any,
-  key: PropTypes.func,
   subContents: PropTypes.any,
+  setTableData: PropTypes.func.isRequired,
 };

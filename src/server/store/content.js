@@ -164,10 +164,14 @@ export const contentSlice = createSlice({
 
     [updateContentDetails.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.contents;
+
+      console.log(action.payload, 'action.payload');
+      console.log(jsonState, 'jsonState');
+
       const modifiedContentList = {
         ...jsonState,
         contents: jsonState.contents?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
+          i?.mainContent._id === action.payload._id ? action?.payload : i
         ),
       };
 

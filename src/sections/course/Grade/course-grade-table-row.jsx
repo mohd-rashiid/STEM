@@ -104,9 +104,17 @@ export default function CourseGradeTableRow({
         </TableCell> */}
 
         <TableCell align="left">
-          <Box display="flex" flexDirection="column" alignItems="center" justifyContent="start">
+          <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+            justifyContent="start"
+            width="54px"
+          >
             <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
-            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+            <Typography textAlign="center" variant="caption">
+              {is_active ? 'Published' : 'Draft'}
+            </Typography>
           </Box>
         </TableCell>
 
