@@ -80,6 +80,10 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [academyContentsAll, contentId]);
 
+  const checkIfMaincontentVideo = () => academyContentsAll?.contents?.some(content => 
+        content.mainContent?._id === contentId && content.subContents.length > 0
+    );
+
   // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
     if (contentId && sortedContents.length > 0) {
@@ -385,7 +389,8 @@ export default function AcademyContentView({ minimal }) {
                     <DashboardLoading />
                   </Stack>
                 ) : (
-                  <TabContent activeTab={activeTab} studentCourses={studentCourses} />
+                  
+                  <TabContent  activeTab={activeTab} isMaincontentVideo={checkIfMaincontentVideo} studentCourses={studentCourses} academyContentsAll={academyContentsAll}  handleNext={handleNext} getTitle={getNextContentTitle} />
                 )}
               </Stack>
             </Stack>
