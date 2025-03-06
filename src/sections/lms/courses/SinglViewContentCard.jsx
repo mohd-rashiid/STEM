@@ -24,22 +24,22 @@ const CourseContentsCard = ({
   const isContentCompleted = (contentItem) => {
     const studentCourse = studentCourses?.studentCourses?.[0];
     if (!studentCourse?.completed_contents) return false;
-  
+
     // Check direct completion
     const isDirectCompleted = studentCourse.completed_contents.some(
-      c => c.content._id === contentItem.mainContent._id
+      (c) => c.content._id === contentItem.mainContent._id
     );
-    
+
     if (isDirectCompleted) return true;
-  
+
     // Check subcontent completion
     if (contentItem.subContents?.length > 0) {
-      const subIds = contentItem.subContents.map(sub => sub._id);
-      return subIds.every(subId => 
-        studentCourse.completed_contents.some(c => c.content._id === subId)
+      const subIds = contentItem.subContents.map((sub) => sub._id);
+      return subIds.every((subId) =>
+        studentCourse.completed_contents.some((c) => c.content._id === subId)
       );
     }
-  
+
     return false;
   };
 
@@ -55,70 +55,86 @@ const CourseContentsCard = ({
       mr: 1.5,
       flexShrink: 0,
     };
-  
+
     // Check completion status first - shows checkmark if completed
     if (isContentCompleted(item)) {
       return (
-        <Stack sx={{ 
-          ...iconContainer, 
-          backgroundColor: '#4CAF5020',
-          '&:hover': { backgroundColor: '#4CAF5030' }
-        }}>
-          <DoneIcon sx={{ 
-            width: 26,
-            height: 26,
-            color: '#4CAF50',
-          }}/>
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#4CAF5020',
+            '&:hover': { backgroundColor: '#4CAF5030' },
+          }}
+        >
+          <DoneIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#4CAF50',
+            }}
+          />
         </Stack>
       );
     }
-  
+
     // Video content
     if (item?.mainContent?.video_url) {
       return (
-        <Stack sx={{ 
-          ...iconContainer,
-          backgroundColor: '#1A447B20',
-          '&:hover': { backgroundColor: '#1A447B30' }
-        }}>
-          <PlayArrowIcon sx={{ 
-            width: 26,
-            height: 26,
-            color: '#1A447B',
-          }}/>
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <PlayArrowIcon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+            }}
+          />
         </Stack>
       );
     }
-  
+
     // PDF content
     if (item?.mainContent?.pdf_url) {
       return (
-        <Stack sx={{ 
-          ...iconContainer,
-          backgroundColor: '#1A447B20',
-          '&:hover': { backgroundColor: '#1A447B30' }
-        }}>
-          <StickyNote2Icon sx={{ 
-            width: 26,
-            height: 26,
-            color: '#1A447B',
-          }}/>
+        <Stack
+          sx={{
+            ...iconContainer,
+            backgroundColor: '#1A447B20',
+            '&:hover': { backgroundColor: '#1A447B30' },
+          }}
+        >
+          <StickyNote2Icon
+            sx={{
+              width: 26,
+              height: 26,
+              color: '#1A447B',
+            }}
+          />
         </Stack>
       );
     }
-  
+
     // Default content (book icon)
     return (
-      <Stack sx={{ 
-        ...iconContainer,
-        backgroundColor: '#1976d220',
-        '&:hover': { backgroundColor: '#1976d230' }
-      }}>
-        <MenuBook sx={{ 
-          width: 26,
-          height: 26,
-          color: '#1976d2',
-        }}/>
+      <Stack
+        sx={{
+          ...iconContainer,
+          backgroundColor: '#1976d220',
+          '&:hover': { backgroundColor: '#1976d230' },
+        }}
+      >
+        <MenuBook
+          sx={{
+            width: 26,
+            height: 26,
+            color: '#1976d2',
+          }}
+        />
       </Stack>
     );
   };

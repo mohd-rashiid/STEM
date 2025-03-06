@@ -80,8 +80,9 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [academyContentsAll, contentId]);
 
-  const checkIfMaincontentVideo = () => academyContentsAll?.contents?.some(content => 
-        content.mainContent?._id === contentId && content.subContents.length > 0
+  const checkIfMaincontentVideo = () =>
+    academyContentsAll?.contents?.some(
+      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
     );
 
   // Update currentContentIndex and currentSubContentIndex when contentId changes
@@ -389,8 +390,14 @@ export default function AcademyContentView({ minimal }) {
                     <DashboardLoading />
                   </Stack>
                 ) : (
-                  
-                  <TabContent  activeTab={activeTab} isMaincontentVideo={checkIfMaincontentVideo} studentCourses={studentCourses} academyContentsAll={academyContentsAll}  handleNext={handleNext} getTitle={getNextContentTitle} />
+                  <TabContent
+                    activeTab={activeTab}
+                    isMaincontentVideo={checkIfMaincontentVideo}
+                    studentCourses={studentCourses}
+                    academyContentsAll={academyContentsAll}
+                    handleNext={handleNext}
+                    getTitle={getNextContentTitle}
+                  />
                 )}
               </Stack>
             </Stack>

@@ -241,12 +241,11 @@ export default function TabContent({
           <>
             <Box sx={{ position: 'relative' }}>
               {showNextPopup && renderCompletionPopup()}
-                <Youtube
-                  link={academycontentDetails?.content?.video_url}
-                  onStateChange={handleVideoStateChange}
-                  controls={false}
-                />
-             
+              <Youtube
+                link={academycontentDetails?.content?.video_url}
+                onStateChange={handleVideoStateChange}
+                controls={false}
+              />
             </Box>
             <Box mb={5} mt={4}>
               I
