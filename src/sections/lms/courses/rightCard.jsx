@@ -84,43 +84,63 @@ export default function RightCard({
               sx={{
                 width: '100%',
                 height: '100%',
+                paddingTop: '56.25%',
                 cursor: 'pointer',
-                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/hqdefault.jpg)`,
-                backgroundSize: 'contain',
+                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/maxresdefault.jpg)`,
+                backgroundSize: 'cover',
                 backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
                 borderRadius: 0,
-                color: 'white',
-                padding: '6px 16px',
-                fontWeight: 'bold',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
                 position: 'relative',
+                overflow: 'hidden',
+                '&::before': {
+                  content: '""',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundColor: 'rgba(0,0,0,0.3)',
+                },
               }}
             >
-              {/* Play Button - Centered */}
-              <CardMedia
-                component="img"
-                alt="exclusive badge"
-                src={PlayCircle}
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  width: '64px',
-                  height: '64px',
-                  cursor: 'pointer',
-                }}
-              />
-              <Typography
-                fontWeight="bold"
-                color="white"
+              {/* Centered Play Button */}
+              <Box
                 sx={{
                   position: 'absolute',
-                  bottom: '16px', // Fixed to the bottom with some spacing
+                  top: '50%',
                   left: '50%',
-                  transform: 'translateX(-50%)', // Centers it horizontally
-                  whiteSpace: 'nowrap',
+                  transform: 'translate(-50%, -50%)',
+                  zIndex: 1,
+                }}
+              >
+                <CardMedia
+                  component="img"
+                  alt="play button"
+                  src={PlayCircle}
+                  sx={{
+                    width: '64px',
+                    height: '64px',
+                    transition: 'transform 0.3s',
+                    '&:hover': {
+                      transform: 'scale(1.1)',
+                    },
+                  }}
+                />
+              </Box>
+
+              {/* Bottom Text */}
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  position: 'absolute',
+                  bottom: '16px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  color: 'white',
+                  fontWeight: 'bold',
+                  zIndex: 1,
+                  textShadow: '0 2px 4px rgba(0,0,0,0.5)',
                 }}
               >
                 Preview this course
