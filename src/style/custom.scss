@@ -7,6 +7,25 @@
 //   transform: translateY(-50%);
 //   z-index: 8;
 // }
+
+.custom-phone-input {
+  .css-gcgov3-MuiOutlinedInput-notchedOutline {
+    border: none;
+    //  border-left: 1px solid #efefef;
+    //  border-radius: 0;
+  }
+  .css-v49clp {
+    border: none;
+  }
+  p {
+    position: absolute;
+    bottom: -25px;
+    width: 100%;
+    white-space: nowrap;
+    left: -75px;
+  }
+}
+
 .new-stack {
   display: flex !important;
   flex-direction: row !important;
@@ -554,7 +573,36 @@ input {
     }
   }
 }
+.youtube-player-video {
+  iframe {
+    border-radius: 12px;
 
+    @media screen and (max-width: 2560px) {
+      width: 100%;
+      height: 550px;
+    }
+
+    @media screen and (max-width: 1800px) {
+      width: 100%;
+      height: 450px;
+    }
+
+    @media screen and (max-width: 1440px) {
+      width: 100%;
+      height: 450px;
+    }
+
+    @media screen and (max-width: 1024px) {
+      width: 100%;
+      height: 400px;
+    }
+
+    @media screen and (max-width: 768px) {
+      width: 430px;
+      height: 300px;
+    }
+  }
+}
 .testnew {
   .css-1s13gk4-MuiPaper-root-MuiDialog-paper {
     max-width: 70% !important;
@@ -697,6 +745,29 @@ input {
     background-color: #1a447b !important;
   }
 }
+
+// .custom-pagination {
+//   .css-vxb02d-MuiPagination-root,
+//   .MuiPaginationItem-root.Mui-selected {
+//     background-color: #1a447b !important;
+//   }
+
+//   .MuiPaginationItem-root {
+//     width: 32px; /* Set width */
+//     height: 32px; /* Set height */
+//     border-radius: 4px !important; /* Small border radius */
+//   }
+
+//   .MuiPaginationItem-root.Mui-selected {
+//     background-color: #1a447b !important;
+//     color: white !important;
+//   }
+
+//   .MuiPaginationItem-root:hover {
+//     background-color: #1a447b !important;
+//     opacity: 0.8;
+//   }
+// }
 .react-player-custom {
   iframe {
     @media screen and (max-width: 2560px) {
@@ -758,3 +829,32 @@ input {
 .custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
+.content-tab {
+  .css-1pyy021-MuiTabs-flexContainer {
+    border-bottom: 1px solid #d3d3d3 !important;
+  }
+}
+
+// @keyframes scrollText {
+//   0% {
+//     transform: translateX(100%); /* Start from the right */
+//   }
+//   100% {
+//     transform: translateX(-100%); /* Scroll to the left */
+//   }
+// }
+
+// .scrollable-title {
+//   white-space: nowrap; /* Prevent text from wrapping */
+//   overflow: hidden; /* Hide overflowing text */
+//   display: inline-block;
+//   width: 100%; /* Take up full width of the container */
+// }
+
+// .scrollable-title:hover {
+//   animation: scrollText 60s linear infinite; /* Slower scroll (60 seconds) */
+// }
+
+// .scrollable-title:hover {
+//   animation-play-state: paused; /* Pause animation on hover */
+// }

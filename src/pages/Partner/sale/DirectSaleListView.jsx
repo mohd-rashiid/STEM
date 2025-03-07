@@ -80,10 +80,10 @@ export default function DirectPartnerSaleListView({ filterData }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
-    { id: 'saleType', label: 'Sale Type' },
+    { id: 'taxable_amount', label: 'Taxable amount ' },
+    { id: 'tax', label: 'Tax ' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
-    { id: '' },
   ];
 
   const TABLE_HEAD_COUNTRY = [

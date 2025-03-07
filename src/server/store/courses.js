@@ -12,9 +12,12 @@ import {
   updateCourseGrade,
   deleteCourseGrade,
   getAllTransactions,
+  updateOrderDetails,
   updateCourseDetails,
   getAllPublicCourses,
-  getAllbillingAddress,
+  createRazorpayOrder,
+  verifyRazorpayOrder,
+  getAllBillingAddress,
   createBillingAddress,
   updateBillingAddress,
   createCourseCategory,
@@ -29,11 +32,17 @@ import {
   getAllCourseCategoryList,
   updateCourseCategoryStatus,
   getPublicCourseDetailsbyTitle,
+  deleteBillingAddress,
+  getAllPreviewContents,
+  getPublicCourseDetails,
+  getAllCoursesCategories,
+  createBaseOrderPurchase,
+  updateBaseOrderPurchase,
+  getPublicCourseDetailsTitle,
 } from '../api/courses';
 
 const defaultCourseSearch = {
   search: '',
-  // other filters and sorts
 };
 export const coursesSlice = createSlice({
   name: 'Course',
@@ -57,8 +66,17 @@ export const coursesSlice = createSlice({
     courseGradeLoading: false,
     gradeStatusLoading: false,
     transactionLoading: false,
+    addressLoading: false,
+    purchaseLoading: false,
+    purchase: {},
+    razorpayInfo: {},
+    razorpayVerifyInfo: {},
   },
   reducers: {
+    clearRazorPayInfo: (state) => {
+      state.razorpayInfo = {};
+    },
+
     clearStaffError: (state) => {
       state.error = true;
     },
@@ -72,59 +90,38 @@ export const coursesSlice = createSlice({
   extraReducers: {
     // create billing address
     [createBillingAddress.pending]: (state) => {
-      state.loading = true;
+      state.addressLoading = true;
     },
 
     [createBillingAddress.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.contents;
-      const newAddressList = jsonState?.billingAddresses;
-
-      const modifiedContentList = {
-        ...jsonState,
-        contents: Array.isArray(newAddressList)
-          ? [action.payload, ...newAddressList]
-          : [action.payload],
-      };
-      state.loading = false;
-      // state.contentDetails = action.payload;
-      state.billingAddresses = modifiedContentList;
+      state.addressLoading = false;
       state.error = {};
     },
+
     [createBillingAddress.rejected]: (state, action) => {
-      state.loading = false;
+      state.addressLoading = false;
       state.error = action.error;
     },
 
     // update billing address
     [updateBillingAddress.pending]: (state) => {
-      state.loading = true;
+      state.addressLoading = true;
     },
 
     [updateBillingAddress.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.billingAddresses;
-      const modifiedAddressList = {
-        ...jsonState,
-        billingAddresses: jsonState.billingAddresses?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
-        ),
-      };
-
-      state.loading = false;
-      // state.contents = modifiedContentList;
-      //  state.contentDetails = action.payload;
-      state.billingAddresses = modifiedAddressList;
+      state.addressLoading = false;
       state.error = {};
     },
     [updateBillingAddress.rejected]: (state, action) => {
-      state.loading = false;
+      state.addressLoading = false;
       state.error = action.error;
     },
     // delete billing address
-    [deleteBlillingAddress.pending]: (state) => {
-      state.loading = true;
+    [deleteBillingAddress.pending]: (state) => {
+      state.addressLoading = true;
     },
 
-    [deleteBlillingAddress.fulfilled]: (state, action) => {
+    [deleteBillingAddress.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.billingAddresses;
       const modifiedAddressList = {
         ...jsonState,
@@ -132,13 +129,13 @@ export const coursesSlice = createSlice({
           (addresses) => addresses._id !== action.payload
         ),
       };
-      state.loading = false;
+      state.addressLoading = false;
       state.billingAddresses = modifiedAddressList;
       state.error = {};
     },
 
-    [deleteBlillingAddress.rejected]: (state, action) => {
-      state.loading = false;
+    [deleteBillingAddress.rejected]: (state, action) => {
+      state.addressLoading = false;
       state.error = action.error;
     },
 
@@ -156,15 +153,15 @@ export const coursesSlice = createSlice({
       state.error = action.error;
     },
     // get all billing address
-    [getAllbillingAddress.pending]: (state) => {
+    [getAllBillingAddress.pending]: (state) => {
       state.loading = true;
     },
-    [getAllbillingAddress.fulfilled]: (state, action) => {
+    [getAllBillingAddress.fulfilled]: (state, action) => {
       state.loading = false;
       state.billingAddresses = action.payload;
       state.error = {};
     },
-    [getAllbillingAddress.rejected]: (state, action) => {
+    [getAllBillingAddress.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -186,15 +183,15 @@ export const coursesSlice = createSlice({
 
     // get all preview contents
 
-    [getAllPreivewContents.pending]: (state) => {
+    [getAllPreviewContents.pending]: (state) => {
       state.loading = true;
     },
-    [getAllPreivewContents.fulfilled]: (state, action) => {
+    [getAllPreviewContents.fulfilled]: (state, action) => {
       state.loading = false;
       state.previewContents = action.payload;
       state.error = {};
     },
-    [getAllPreivewContents.rejected]: (state, action) => {
+    [getAllPreviewContents.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -214,15 +211,15 @@ export const coursesSlice = createSlice({
     },
 
     // // get all courses public details by title
-    [getPublicCourseDetailsbyTitle.pending]: (state) => {
+    [getPublicCourseDetailsTitle.pending]: (state) => {
       state.loading = true;
     },
-    [getPublicCourseDetailsbyTitle.fulfilled]: (state, action) => {
+    [getPublicCourseDetailsTitle.fulfilled]: (state, action) => {
       state.loading = false;
       state.publicCourseDetails = action.payload;
       state.error = {};
     },
-    [getPublicCourseDetailsbyTitle.rejected]: (state, action) => {
+    [getPublicCourseDetailsTitle.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -352,6 +349,7 @@ export const coursesSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
 
     // course category
     [getAllCourseCategoryList.pending]: (state) => {
@@ -592,11 +590,85 @@ export const coursesSlice = createSlice({
     },
     [getAllTransactions.rejected]: (state, action) => {
       state.transactionLoading = false;
+    // purchase course
+    [createBaseOrderPurchase.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [createBaseOrderPurchase.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.purchase = action.payload;
+      state.error = {};
+    },
+    [createBaseOrderPurchase.rejected]: (state, action) => {
+      state.purchaseLoading = false;
+      state.error = action.error;
+    },
+
+    // purchase course update
+    [updateBaseOrderPurchase.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [updateBaseOrderPurchase.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.purchase = action.payload;
+      state.error = {};
+    },
+    [updateBaseOrderPurchase.rejected]: (state, action) => {
+      state.purchaseLoading = false;
+      state.error = action.error;
+    },
+
+    // razorpay purchase course
+    [createRazorpayOrder.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [createRazorpayOrder.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.razorpayInfo = action.payload;
+      state.error = {};
+    },
+    [createRazorpayOrder.rejected]: (state, action) => {
+      state.purchaseLoading = false;
+      state.error = action.error;
+    },
+    // razorpay purchase verify
+    [verifyRazorpayOrder.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [verifyRazorpayOrder.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.razorpayVerifyInfo = action.payload;
+      state.error = {};
+    },
+    [verifyRazorpayOrder.rejected]: (state, action) => {
+      state.purchaseLoading = false;
+      state.error = action.error;
+    },
+
+    // update razorpay order
+    [updateOrderDetails.pending]: (state) => {
+      state.purchaseLoading = true;
+    },
+
+    [updateOrderDetails.fulfilled]: (state, action) => {
+      state.purchaseLoading = false;
+      state.razorpayVerifyInfo = {};
+      state.razorpayInfo = {};
+      state.purchase = action.payload;
+      state.error = {};
+    },
+    [updateOrderDetails.rejected]: (state, action) => {
+      state.purchaseLoading = false;
       state.error = action.error;
     },
   },
 });
 
-export const { clearStaffError, searchCourseState, clearSearchCourse } = coursesSlice.actions;
+export const { clearStaffError, searchCourseState, clearSearchCourse, clearRazorPayInfo } =
+  coursesSlice.actions;
 
 export default coursesSlice.reducer;

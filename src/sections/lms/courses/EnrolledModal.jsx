@@ -47,14 +47,14 @@ export default function EnrolledModal({ open, onClose, title, academyContents, c
             alt="Course Icon"
             sx={{ width: 18, height: 18, mr: 1, mt: 0.5 }} // Adjust size and alignment
           />
-          <Typography variant="body1" color="textSecondary">
+          <Typography variant="body2" color="textSecondary">
             {title}
           </Typography>
         </Box>
         <Button
           href={
             academyContents?.contents?.length > 0
-              ? paths.auth.course_content_view(academyContents?.contents[0]?._id)
+              ? paths.public.course_content_view(courseId)
               : paths.public.course_view(title.replace(/\s+/g, '-'))
           }
           variant="contained"

@@ -2,29 +2,56 @@ import { useState } from 'react';
 import PropType from 'prop-types';
 import { pdfjs } from 'react-pdf';
 import parse from 'html-react-parser';
-import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import '@react-pdf-viewer/core/lib/styles/index.css';
+import { useDispatch, useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { Worker, Viewer, SpecialZoomLevel } from '@react-pdf-viewer/core';
 
-import { Box, Stack, Container, Typography } from '@mui/material';
+import { Box, Stack, Divider, Container, Typography } from '@mui/material';
+
+import { createCompletedStudentCourseContent } from 'src/server/api/student';
 
 import Scrollbar from 'src/components/scrollbar';
 import EmptyContent from 'src/components/empty-content/empty-content';
 
-import Youtube from 'src/sections/common/youtube';
+import Youtube from './youtube';
 
-export default function TabContent({ activeTab }) {
+export default function TabContent({ activeTab, studentCourses }) {
+  const dispatch = useDispatch();
   const { academycontentDetails } = useSelector((state) => ({
     academycontentDetails: state.content.academycontentDetails,
   }));
+
+  const studentCourseId = studentCourses?.studentCourses?.[0]?._id;
+  const contentId = academycontentDetails?.content?._id;
 
   const [numPages, setNumPages] = useState(null);
   console.log(numPages); // do not remove
 
   const onDocumentLoadSuccess = ({ Pages }) => {
     setNumPages(Pages);
+  };
+
+  const handleCompletedContent = () => {
+    const completed_contents = [
+      {
+        content: contentId,
+      },
+    ];
+    const credentials = {
+      studentCourseId,
+      state: { completed_contents },
+      dispatch,
+    };
+    dispatch(createCompletedStudentCourseContent(credentials));
+  };
+
+  const handleVideoStateChange = (event) => {
+    // Check if the video has ended
+    if (event.data === 0) {
+      handleCompletedContent(); // Call the API to mark the content as completed
+    }
   };
 
   const pdfUrl =
@@ -34,27 +61,39 @@ export default function TabContent({ activeTab }) {
     academycontentDetails?.content?.training_pdf_url?.length > 0 &&
     academycontentDetails?.content?.training_pdf_url[0]?.url;
 
-  return (
-    <Container maxWidth="xl">
-      {!pdfUrl && !academycontentDetails?.content?.video_url && !trainingPdfUrl && (
-        <EmptyContent filled title="No Data" sx={{ py: 10 }} />
-      )}
-      <Stack container mt="30px">
-        {activeTab === 'video' && (
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'video':
+        if (
+          !academycontentDetails?.content?.is_youtube ||
+          !academycontentDetails?.content?.video_url
+        ) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+        }
+        return (
           <>
-            <Youtube link={academycontentDetails?.content?.video_url} />
-            <Box pl={5} py={3}>
+            <Youtube
+              link={academycontentDetails?.content?.video_url}
+              onStateChange={handleVideoStateChange}
+              controls={false}
+            />
+            <Box mb={5} mt={4}>
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
+                  <Divider />
                 </Typography>
               )}
             </Box>
           </>
-        )}
+        );
 
-        {activeTab === 'document' && pdfUrl && (
-          <Scrollbar sx={{ maxHeight: 600 }}>
+      case 'document':
+        if (!academycontentDetails?.content?.is_pdf || !pdfUrl) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+        }
+        return (
+          <Scrollbar sx={{ maxHeight: 600, mb: 3 }}>
             <Worker
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
             >
@@ -65,22 +104,13 @@ export default function TabContent({ activeTab }) {
               />
             </Worker>
           </Scrollbar>
-          // <div className="my-pdf-reader">
-          //   <Box display="flex" justifyContent="center" className='my-pdf-reader'>
-          //     <iframe
-          //       src={`https://docs.google.com/viewer?url=${pdfUrl}&embedded=true`}
-          //       width="1200"
-          //       height="580"
-          //       title="pdf-viewer"
-          //       className="my-pdf-reader-iframe"
-          //       id="my-pdf-reader-iframe"
-          //       frameBorder="0"
-          //       style={{ background: 'transparent', backgroundColor: '#ffff' }}
-          //     />
-          //   </Box>
-          // </div>
-        )}
-        {activeTab === 'training' && trainingPdfUrl && (
+        );
+
+      case 'training':
+        if (!trainingPdfUrl) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+        }
+        return (
           <Scrollbar sx={{ maxHeight: 600 }}>
             <Worker
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
@@ -92,26 +122,21 @@ export default function TabContent({ activeTab }) {
               />
             </Worker>
           </Scrollbar>
-          // <div className="my-pdf-reader">
-          //   <Box display="flex" justifyContent="center">
-          //     <iframe
-          //       src={`https://docs.google.com/viewer?url=${trainingPdfUrl}&embedded=true`}
-          //       width="1200"
-          //       height="580"
-          //       title="pdf-viewer"
-          //       className="my-pdf-reader-iframe"
-          //       id="my-pdf-reader-iframe"
-          //       frameBorder="0"
-          //       style={{ background: 'transparent', backgroundColor: '#ffff' }}
-          //     />
-          //   </Box>
-          // </div>
-        )}
-      </Stack>
+        );
+
+      default:
+        return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+    }
+  };
+
+  return (
+    <Container maxWidth="xl" disableGutters>
+      <Stack sx={{ pt: '30px', width: '100%' }}>{renderContent()}</Stack>
     </Container>
   );
 }
 
 TabContent.propTypes = {
   activeTab: PropType.any,
+  studentCourses: PropType.any,
 };

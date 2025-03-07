@@ -203,7 +203,7 @@ export const getPublicCourseDetails = createAsyncThunk(
     }
   }
 );
-export const getPublicCourseDetailsbyTitle = createAsyncThunk(
+export const getPublicCourseDetailsTitle = createAsyncThunk(
   'Courses/view-title',
   async ({ title, dispatch }) => {
     try {
@@ -216,8 +216,8 @@ export const getPublicCourseDetailsbyTitle = createAsyncThunk(
   }
 );
 
-export const getAllPreivewContents = createAsyncThunk(
-  'Course/preveiw-Contents',
+export const getAllPreviewContents = createAsyncThunk(
+  'Course/preview-Contents',
   async ({ courseId, dispatch }) => {
     try {
       const response = await get(`/content/preview/all?course=${courseId}`);
@@ -229,31 +229,34 @@ export const getAllPreivewContents = createAsyncThunk(
   }
 );
 
-export const getAllbillingAddress = createAsyncThunk(
-  'Course/billing-addresses',
-  async ({ dispatch }) => {
-    try {
-      const response = await get(`/billing-address/me`);
-      return response;
-    } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
-    }
+export const getAllBillingAddress = createAsyncThunk('Course/billing-addresses', async () => {
+  try {
+    const response = await get(`/billing-address/me`);
+    return response;
+  } catch (error) {
+    throw error?.response?.data?.message;
   }
-);
+});
 
 export const createBillingAddress = createAsyncThunk(
   'billing-address/create',
-  async ({ state, dispatch, handleModalClose }) => {
+  async ({ state, dispatch, handleModalClose, handleCreateOnline }) => {
     try {
       const URL = `/billing-address/user/new`;
       const response = await post(URL, state);
+
       if (response) {
+        console.log(response);
+        if (handleCreateOnline) {
+          handleCreateOnline(response);
+        }
+
         if (handleModalClose) {
           handleModalClose();
         }
         dispatch(activeSnack({ type: 'success', message: 'Address created successfully' }));
 
+        dispatch(getAllBillingAddress());
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -272,7 +275,12 @@ export const updateBillingAddress = createAsyncThunk(
 
       const response = await put(URL, state);
       if (response) {
+        console.log(response);
+
+        dispatch(getAllBillingAddress());
+
         handleModalClose();
+
         dispatch(activeSnack({ type: 'success', message: 'Billing address updated successfully' }));
         return response;
       }
@@ -284,7 +292,7 @@ export const updateBillingAddress = createAsyncThunk(
   }
 );
 
-export const deleteBlillingAddress = createAsyncThunk(
+export const deleteBillingAddress = createAsyncThunk(
   'address/delete',
   async ({ addressId, dispatch }) => {
     try {
@@ -300,6 +308,7 @@ export const deleteBlillingAddress = createAsyncThunk(
     }
   }
 );
+
 
 // course category
 
@@ -354,6 +363,20 @@ export const updateCourseCategory = createAsyncThunk(
         }
         dispatch(activeSnack({ type: 'success', message: 'Category Updated successfully' }));
 
+
+// purchase course
+// /course-order/student/base-order/new
+
+export const createBaseOrderPurchase = createAsyncThunk(
+  'course-purchase/base-order',
+  async ({ state, dispatch }) => {
+    try {
+      const URL = `/course-order/student/base-order/new`;
+      const response = await post(URL, state);
+
+      if (response) {
+        console.log(response);
+        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -363,6 +386,7 @@ export const updateCourseCategory = createAsyncThunk(
     }
   }
 );
+
 
 export const updateCourseCategoryStatus = createAsyncThunk(
   'course-category/status/update',
@@ -395,6 +419,15 @@ export const deleteCourseCategory = createAsyncThunk(
         }
         dispatch(activeSnack({ type: 'success', message: 'Category Deleted successfully' }));
 
+
+export const updateBaseOrderPurchase = createAsyncThunk(
+  'course-purchase/base-order/update',
+  async ({ state, dispatch }) => {
+    try {
+      const URL = `/course-order/student/base/update`;
+      const response = await post(URL, state);
+
+      if (response) {
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -433,6 +466,16 @@ export const createCourseGrade = createAsyncThunk(
         }
         dispatch(activeSnack({ type: 'success', message: 'Grade created successfully' }));
 
+
+export const createRazorpayOrder = createAsyncThunk(
+  'course-purchase/razorpay-order',
+  async ({ dispatch }) => {
+    try {
+      const URL = `/payment/v2/razorpay`;
+      const response = await post(URL, { type: 'COURSE' });
+
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -455,6 +498,17 @@ export const updateCourseGrade = createAsyncThunk(
         }
         dispatch(activeSnack({ type: 'success', message: 'Grade Updated successfully' }));
 
+export const verifyRazorpayOrder = createAsyncThunk(
+  'course-purchase/razorpay-order-verify',
+  async ({ state, dispatch }) => {
+    try {
+      const URL = `/payment/razorpay/verify`;
+      const response = await post(URL, state);
+
+      if (response) {
+        console.log('verify=>', response);
+
+        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -496,6 +550,16 @@ export const deleteCourseGrade = createAsyncThunk(
         }
         dispatch(activeSnack({ type: 'success', message: 'Grade Deleted successfully' }));
 
+export const updateOrderDetails = createAsyncThunk(
+  'course-purchase/razorpay-order-verify',
+  async ({ state, dispatch }) => {
+    try {
+      const URL = `/payment/v2/razorpay/update`;
+      const response = await post(URL, state);
+
+      if (response) {
+        console.log('update rzpy order api =>', response);
+        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -524,3 +588,4 @@ export const getAllTransactions = createAsyncThunk(
     }
   }
 );
+

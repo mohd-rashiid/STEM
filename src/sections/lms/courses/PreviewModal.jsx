@@ -9,7 +9,14 @@ import Scrollbar from 'src/components/scrollbar';
 
 import YoutubeAcademy from './YoutubeAcademy';
 
-export default function PreviewModal({ open, onClose, videoUrl, previewContents, title }) {
+export default function PreviewModal({
+  open,
+  onClose,
+  videoUrl,
+  previewContents,
+  title,
+  handleVideoClick,
+}) {
   const [currentVideo, setCurrentVideo] = useState(videoUrl);
 
   useEffect(() => {
@@ -18,23 +25,15 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
     }
   }, [open, videoUrl]);
 
-  const handleVideoChange = (newVideoUrl) => {
-    console.log('Video Changed:', newVideoUrl);
-    setCurrentVideo(newVideoUrl);
-  };
-
   return (
     <Dialog
       open={open}
       onClose={onClose}
       sx={{
-        display: 'flex',
-        justifyContent: 'center',
-        paddingBottom: '5px',
-        alignItems: 'center',
         '& .MuiDialog-paper': {
+          paddingBottom: 3.5, // Increased bottom padding for dialog paper
           overflow: 'hidden',
-          paddingBottom: 2,
+          margin: 2, // Adds margin around the dialog for spacing from viewport edges
         },
       }}
     >
@@ -44,9 +43,9 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           position: 'relative',
           width: '100%',
           pt: 1,
+          pb: 3, // Added bottom padding to main container
         }}
       >
-        {/* Close Button */}
         <IconButton
           onClick={onClose}
           sx={{
@@ -54,11 +53,12 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
             top: 10,
             right: 10,
             color: '#616161',
+            zIndex: 1,
           }}
         >
           <CloseIcon />
         </IconButton>
-        {/* Main Video Player */}
+
         <Box sx={{ mb: 2, px: 2, py: 1 }}>
           <Typography sx={{ fontWeight: 500, fontSize: 12, color: '#212B36' }}>
             Course Preview
@@ -67,80 +67,80 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
             {title}
           </Typography>
         </Box>
-        <Box sx={{ overflow: 'hidden', px: 2 }}>
+
+        <Box sx={{ overflow: 'hidden', px: 2, mb: 1.5 }}>
           <YoutubeAcademy key={currentVideo} link={currentVideo} autoplay />
         </Box>
-        {/* Video List Below */}
-        <Box sx={{ pb: 3, mb: 3 }}>
-          <Typography variant="body2  " px={2} fontWeight={600} mb={1}>
+
+        <Box sx={{ pb: 2 }}>
+          {' '}
+          {/* Reduced bottom padding here since parent has padding */}
+          <Typography variant="body2" px={2} fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
-          <Scrollbar sx={{ height: 190, pb: 5 }}>
+          <Scrollbar
+            sx={{
+              height: 190,
+              // Added bottom padding inside scroll container
+              '& .simplebar-content': {
+                paddingBottom: '24px !important',
+              },
+            }}
+          >
             <Stack spacing={1}>
-              {previewContents?.contents?.length > 0 &&
-                previewContents.contents.map((content, index) => {
-                  const videoId = content.video_url.includes('youtube.com/watch?v=')
-                    ? content.video_url.split('v=')[1].split('&')[0]
-                    : content.video_url;
+              {previewContents?.contents?.map((content, index) => {
+                const videoId = content.video_url.includes('youtube.com/watch?v=')
+                  ? content.video_url.split('v=')[1].split('&')[0]
+                  : content.video_url;
 
-                  return (
-                    <Box
-                      key={index}
-                      onClick={() => handleVideoChange(content.video_url)}
+                return (
+                  <Box
+                    key={index}
+                    onClick={() => handleVideoClick(content.video_url)}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      py: 1,
+                      px: 2,
+                      cursor: 'pointer',
+                      '&:hover': { backgroundColor: '#F0F0F0' },
+                      '&:hover .play-icon': { opacity: 1 },
+                    }}
+                  >
+                    <img
+                      src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
+                      alt={content.title}
+                      style={{
+                        width: 90,
+                        height: 50,
+                        marginRight: 16,
+                        flexShrink: 0,
+                      }}
+                    />
+                    <Typography
+                      variant="body2"
+                      fontWeight={500}
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'flex-start',
-                        py: 1,
-                        px: 2,
-                        width: '100%',
-                        cursor: 'pointer',
-                        '&:hover': { backgroundColor: '#F0F0F0' },
-                        '&:hover .play-icon': { opacity: 1 }, // Show Play Circle only when this box is hovered
+                        flexGrow: 1,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
-                      {/* Video Thumbnail */}
-                      <Box
-                        component="img"
-                        src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
-                        alt={content.title}
-                        sx={{
-                          width: 90,
-                          height: 50,
-                          marginRight: 2,
-                          flexShrink: 0,
-                        }}
-                      />
-
-                      {/* Video Title */}
-                      <Typography
-                        variant="body2"
-                        fontWeight={500}
-                        sx={{
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          flexGrow: 1,
-                        }}
-                      >
-                        {content.title}
-                      </Typography>
-
-                      {/* Play Circle Icon (Hidden by default, shown only on hover) */}
-                      <PlayCircleIcon
-                        fontSize="small"
-                        className="play-icon"
-                        sx={{
-                          mr: 1,
-                          color: '#212B36',
-                          marginLeft: 'auto',
-                          opacity: 0,
-                          transition: 'opacity 0.3s ease-in-out',
-                        }}
-                      />
-                    </Box>
-                  );
-                })}
+                      {content.title}
+                    </Typography>
+                    <PlayCircleIcon
+                      className="play-icon"
+                      sx={{
+                        color: '#212B36',
+                        opacity: 0,
+                        transition: 'opacity 0.3s',
+                        ml: 1,
+                      }}
+                    />
+                  </Box>
+                );
+              })}
             </Stack>
           </Scrollbar>
         </Box>
@@ -153,13 +153,7 @@ PreviewModal.propTypes = {
   open: PropTypes.any,
   onClose: PropTypes.any,
   videoUrl: PropTypes.any,
-  previewContents: PropTypes.shape({
-    contents: PropTypes.arrayOf(
-      PropTypes.shape({
-        video_url: PropTypes.any,
-        title: PropTypes.any,
-      })
-    ),
-  }),
+  previewContents: PropTypes.object,
   title: PropTypes.any,
+  handleVideoClick: PropTypes.any,
 };

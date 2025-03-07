@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useTheme } from '@emotion/react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Table from '@mui/material/Table';
 import Stack from '@mui/material/Stack';
@@ -21,8 +21,8 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
-import { paths } from 'src/routes/routes/paths';
+// import { useRouter } from 'src/routes/hooks';
+// import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -34,11 +34,12 @@ import { getAllOtherProducts } from 'src/server/api/otherProduct';
 // import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 
 import { getAllLabModel } from 'src/server/api/labModel';
+import { getPublicSettingDataTax } from 'src/server/api/settings';
 import { getAllPartnerCommisionV5 } from 'src/server/api/partner';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
-import { useSnackbar } from 'src/components/snackbar';
+// import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import {
   useTable,
@@ -59,9 +60,9 @@ import OtherProductsTableRowSaleItem from '../otherProducts/otherProductsSaleIte
 // ----------------------------------------------------------------------
 
 export default function SaleItemListView({ minimal, partnerCode, activeTab, setActiveTab }) {
-  const { enqueueSnackbar } = useSnackbar();
+  // const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
-  const router = useRouter();
+  // const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const otherProductsTable = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
@@ -79,6 +80,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     otherProductLoading,
     labModelLoading,
     partnerCommission,
+    settingsDataTax,
   } = useSelector((state) => ({
     loading: state.Course.loading,
     courses: state.Course.course,
@@ -87,7 +89,10 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     otherProductLoading: state.otherProducts.loading,
     labModelLoading: state.labModel.loading,
     partnerCommission: state.partner.partnerCommissions,
+    settingsDataTax: state.settings.settingsDataTax,
   }));
+
+  const taxPercentage = settingsDataTax?.tax_percentage || 18;
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -126,6 +131,13 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
 
   useEffect(() => {
     dispatch(getAllPartnerCommisionV5({ dispatch }));
+  }, [dispatch]);
+
+  useEffect(() => {
+    const credentials = {
+      dispatch,
+    };
+    dispatch(getPublicSettingDataTax(credentials));
   }, [dispatch]);
 
   useEffect(() => {
@@ -220,7 +232,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 
-  const dataInPage = [];
+  // const dataInPage = [];
 
   const canReset = false;
 
@@ -230,34 +242,34 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const notFoundOther =
     (!otherProductsTableData?.length && canReset) || !otherProductsTableData?.length;
 
-  const handleDeleteRow = useCallback(
-    (id) => {
-      const deleteRow = tableData?.filter((row) => row.id !== id);
+  // const handleDeleteRow = useCallback(
+  //   (id) => {
+  //     const deleteRow = tableData?.filter((row) => row.id !== id);
 
-      enqueueSnackbar('Delete success!');
+  //     enqueueSnackbar('Delete success!');
 
-      setTableData(deleteRow);
+  //     setTableData(deleteRow);
 
-      table.onUpdatePageDeleteRow(dataInPage?.length);
-    },
-    [dataInPage?.length, enqueueSnackbar, table, tableData]
-  );
+  //     table.onUpdatePageDeleteRow(dataInPage?.length);
+  //   },
+  //   [dataInPage?.length, enqueueSnackbar, table, tableData]
+  // );
 
   const handleDeleteRows = () => {};
 
-  const handleEditRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.edit(id));
-    },
-    [router]
-  );
+  // const handleEditRow = useCallback(
+  //   (id) => {
+  //     router.push(paths.dashboard.invoice.edit(id));
+  //   },
+  //   [router]
+  // );
 
-  const handleViewRow = useCallback(
-    (id) => {
-      router.push(paths.dashboard.invoice.details(id));
-    },
-    [router]
-  );
+  // const handleViewRow = useCallback(
+  //   (id) => {
+  //     router.push(paths.dashboard.invoice.details(id));
+  //   },
+  //   [router]
+  // );
   // const handleCopy = () => {
   //   enqueueSnackbar('Link copied!', { variant: 'success' });
   // };
@@ -276,9 +288,6 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   const school = partnerCommissions.find((item) => item?.sale_item_type === 'school');
 
   const otherProductValue = activeTab === 'otherproduct' ? otherProduct : partnership;
-
-  console.log('otherProduct', otherProduct);
-
   return (
     <Card>
       <Tabs
@@ -360,17 +369,18 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                 <TableBody className="course-table" sx={{ minHeight: '500px' }}>
                   {(tableData || []).map((row) => (
                     <SaleItemTableRow
-                      course={course}
+                      courseData={course}
                       key={row.id}
                       row={row}
                       selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
+                      // onSelectRow={() => table.onSelectRow(row.id)}
+                      // onViewRow={() => handleViewRow(row.id)}
+                      // onEditRow={() => handleEditRow(row.id)}
+                      // onDeleteRow={() => handleDeleteRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
                       partner_code={partnerCode}
+                      taxPercentage={taxPercentage}
                     />
                   ))}
                 </TableBody>
@@ -432,6 +442,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}
+                        taxPercentage={taxPercentage}
                       />
                     ))}
                   </TableBody>
@@ -495,6 +506,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                         row={row}
                         selected={table.selected.includes(row._id)}
                         activeTab={activeTab}
+                        taxPercentage={taxPercentage}
                       />
                     ))}
                   </TableBody>
@@ -557,6 +569,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}
+                        taxPercentage={taxPercentage}
                       />
                     ))}
                   </TableBody>

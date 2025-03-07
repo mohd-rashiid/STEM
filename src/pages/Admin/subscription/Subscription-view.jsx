@@ -110,12 +110,12 @@ export default function SubscriptionView() {
     { id: 'lab_model', label: 'Lab Model' },
     { id: 'start_date', label: 'Start Date' },
     { id: 'end_date', label: 'End Date' },
-    { id: 'lab_amount', label: 'Lab Amount' },
-    { id: 'course_amount', label: 'Course Amount' },
-    { id: 'discount', label: 'Discount' },
+    // { id: 'lab_amount', label: 'Lab Amount' },
+    // { id: 'course_amount', label: 'Course Amount' },
+    // { id: 'discount', label: 'Discount' },
     { id: 'total_amount', label: 'Total Amount' },
     { id: 'payment_status', label: 'Payment Status' },
-    { id: '', label: '' },
+    // { id: '', label: '' },
   ];
 
   useEffect(() => {

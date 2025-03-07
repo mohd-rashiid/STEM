@@ -23,6 +23,8 @@ import { Link } from 'react-router-dom';
 
 import { deleteCourse, hardDeleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
+import defaultImage from 'src/assets/other/noImage.png';
+
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
@@ -63,15 +65,15 @@ export default function CourseTableRow({
     confirm.onFalse();
   };
 
-  const handleHardDelete = (id) => {
-    const credentials = {
-      CourseId: id,
-      dispatch,
-    };
+  // const handleHardDelete = (id) => {
+  //   const credentials = {
+  //     CourseId: id,
+  //     dispatch,
+  //   };
 
-    dispatch(hardDeleteCourse(credentials));
-    confirm.onFalse();
-  };
+  //   dispatch(hardDeleteCourse(credentials));
+  //   confirm.onFalse();
+  // };
 
   const handleViewClick = (id) => {
     navigate(paths.dashboard.course_view(id), {
@@ -235,7 +237,7 @@ export default function CourseTableRow({
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        {sort === 'deleted' ? (
+        {/* {sort === 'deleted' ? (
           <MenuItem
             onClick={() => {
               popover.onClose();
@@ -269,7 +271,7 @@ export default function CourseTableRow({
             <Iconify icon="ph:warning-octagon-fill" />
             Hard Delete
           </MenuItem>
-        )}
+        )} */}
       </CustomPopover>
 
       <ConfirmDialog

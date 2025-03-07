@@ -1,4 +1,5 @@
 // import { useSnackbar } from 'notistack';
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router';
 
 import Stack from '@mui/material/Stack';
@@ -34,7 +35,7 @@ import AccountPopover from '../common/account-popover';
 
 // ----------------------------------------------------------------------
 
-export default function MainHeader() {
+export default function MainHeader({ noBanner }) {
   const theme = useTheme();
   const location = useLocation();
   const router = useRouter();
@@ -85,25 +86,27 @@ export default function MainHeader() {
   // };
 
   return (
-    <AppBar>
-      <Stack
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        padding={1}
-        sx={{ backgroundColor: '#B20000' }}
-      >
-        <Typography
-          variant={mobile ? 'caption' : 'body2'}
-          textAlign="center"
-          className="footer-copyrights"
-          color={colors.white}
+    <AppBar sx={{ backgroundColor: '#fff' }}>
+      {!noBanner && (
+        <Stack
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          padding={1}
+          sx={{ backgroundColor: '#B20000' }}
         >
-          EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
-          <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
-          events!
-        </Typography>
-      </Stack>
+          <Typography
+            variant={mobile ? 'caption' : 'body2'}
+            textAlign="center"
+            className="footer-copyrights"
+            color={colors.white}
+          >
+            EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
+            <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
+            events!
+          </Typography>
+        </Stack>
+      )}
 
       <Toolbar
         disableGutters
@@ -223,3 +226,7 @@ export default function MainHeader() {
     </AppBar>
   );
 }
+
+MainHeader.propTypes = {
+  noBanner: PropTypes.any,
+};

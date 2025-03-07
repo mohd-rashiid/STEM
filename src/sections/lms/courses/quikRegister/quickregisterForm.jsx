@@ -130,9 +130,9 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
     methods.setValue('grade', newValue?.value || '');
   };
 
-  const handleTextFieldChange = (event) => {
-    setGradeSearchValue(event.target.value);
-  };
+  // const handleTextFieldChange = (event) => {
+  //   setGradeSearchValue(event.target.value);
+  // };
 
   return (
     <FormProvider {...methods}>
@@ -174,6 +174,7 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
             autoHighlight
             getOptionLabel={(option) => option.label}
             onChange={(event, newValue) => handleAutocompleteChange(newValue)}
+            onInputChange={(event, value) => setGradeSearchValue(value)} // Update here
             renderOption={(props, option) => (
               <Box component="li" {...props}>
                 {option.label}
@@ -184,7 +185,6 @@ export default function QuickRegisterForm({ email, courseId, courseType, title }
                 {...params}
                 label="Grades"
                 required
-                onChange={handleTextFieldChange}
                 error={!!errors.grade}
                 helperText={errors.grade?.message}
                 inputProps={{

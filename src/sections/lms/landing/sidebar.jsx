@@ -49,20 +49,14 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   return (
     <Box
       sx={{
-        py: { xs: 10, md: 0 },
-        px: 1,
         overflow: 'hidden',
         position: 'sticky',
         top: 120,
         zIndex: 1,
+        mb: 6,
       }}
     >
-      <Stack
-        sx={{
-          width: 240,
-          flexShrink: 0,
-        }}
-      >
+      <Stack>
         <Box>
           <Typography variant="h6" sx={{ paddingLeft: '13px', color: 'gray' }}>
             Select your courses

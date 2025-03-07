@@ -47,6 +47,7 @@ import CourseOrders from 'src/pages/Admin/orders/Orders';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import CourseCategory from 'src/pages/Admin/course/Category';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
+import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
@@ -62,7 +63,12 @@ import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Tem
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+
 import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
+
+import PaymentSuccessPage from 'src/sections/lms/courses/CourseCheckout/PaymentSuccessPage';
+import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentFailurePage';
+
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
@@ -145,6 +151,7 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
+
 const OtherProductPage = lazy(() => import('src/pages/LandingPage/otherProductPage'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
@@ -257,6 +264,25 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <CheckoutPage />
+          </PublicGuard>
+        ),
+      },
+
+      {
+        path: 'payment-success/:id',
+        element: (
+          <PublicGuard isProtected>
+            <PaymentSuccessPage />
+          </PublicGuard>
+        ),
+      },
+
+      {
+        // remove incept option from this page
+        path: 'payment-failure/:id',
+        element: (
+          <PublicGuard isProtected>
+            <PaymentFailurePage />
           </PublicGuard>
         ),
       },
@@ -382,7 +408,11 @@ const publicRoutes = [
   },
   {
     path: 'academy-quick-register/:id',
-    element: <AcademyQuickRegister />,
+    element: (
+      <SimpleHeaderLayout fallback={<SplashScreen />}>
+        <AcademyQuickRegister />
+      </SimpleHeaderLayout>
+    ),
   },
 
   {

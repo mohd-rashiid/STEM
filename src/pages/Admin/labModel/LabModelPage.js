@@ -147,10 +147,10 @@ export default function LabModel() {
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
-  const handleDeleteClick = (item) => {
-    setOpenLabModelId(item);
-    setOpenDeleteConfirmDialog(true);
-  };
+  // const handleDeleteClick = (item) => {
+  //   setOpenLabModelId(item);
+  //   setOpenDeleteConfirmDialog(true);
+  // };
 
   const handleDeleteConfirmClick = () => {
     const credentials = {
@@ -503,13 +503,13 @@ export default function LabModel() {
                             >
                               <Iconify icon="eva:edit-fill" />
                             </IconButton>
-                            <IconButton
+                            {/* <IconButton
                               size="large"
                               color="error"
                               onClick={() => handleDeleteClick(item)}
                             >
                               <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
+                            </IconButton> */}
                           </Stack>
                         </TableCell>
                       </TableRow>

@@ -36,7 +36,7 @@ export default function SalesTableToolbar({ saleFilters }) {
   const TABS = [
     { label: 'All', value: '', color: 'default', count: saleList?.saleCounts?.AllSalesCount ?? 0 },
     {
-      label: 'School',
+      label: 'School Lab',
       value: 'school',
       count: saleList?.saleCounts?.schoolSalesCount ?? 0,
     },

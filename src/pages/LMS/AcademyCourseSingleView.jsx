@@ -1,9 +1,18 @@
 import PropType from 'prop-types';
-import { useParams } from 'react-router';
+import { useParams, useNavigate } from 'react-router'; // Import useNavigate
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Grid, Paper, Stack, Button, CardMedia, Typography } from '@mui/material';
+import {
+  Box,
+  Grid,
+  Paper,
+  Stack,
+  Button,
+  CardMedia,
+  Typography,
+  LinearProgress,
+} from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -11,10 +20,9 @@ import useResponsive from 'src/hooks/useResponsive';
 import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
-// import { getAllStudentExams } from 'src/server/api/exam';
-import exclusiveimage from 'src/assets/other/Exclusive_badge.png';
+import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
 import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
-import { getAllPreivewContents, getPublicCourseDetailsbyTitle } from 'src/server/api/courses';
+import { getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/api/courses';
 
 import Image from 'src/components/image';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -25,26 +33,30 @@ import MainSection from 'src/sections/lms/courses/MainSection';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
 import FreeCourseRightCard from 'src/sections/lms/courses/freeCourseRightcard';
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
-
 export default function AcademyCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
+  const navigate = useNavigate(); // Initialize useNavigate
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
 
-  const { loading, courseDetails, previewContents, academyContents, enrollCheck } = useSelector(
-    (state) => ({
-      courseDetails: state.Course.publicCourseDetails,
-      academyContents: state.content.academyContents,
-      loading: state.content.loading,
-      studentExams: state.exam.studentExams,
-      previewContents: state.Course.previewContents,
-      enrollCheck: state.content.enrollCheck,
-    })
-  );
+  const {
+    loading,
+    courseDetails,
+    courseLoading,
+    error,
+    previewContents,
+    academyContents,
+    enrollCheck,
+  } = useSelector((state) => ({
+    courseDetails: state.Course.publicCourseDetails,
+    error: state.Course.error,
+    academyContents: state.content.academyContents,
+    loading: state.content.loading,
+    courseLoading: state.Course.loading,
+    previewContents: state.Course.previewContents,
+    enrollCheck: state.content.enrollCheck,
+  }));
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
@@ -62,7 +74,7 @@ export default function AcademyCourseSingleView({ minimal }) {
       title: courseTitle,
       dispatch,
     };
-    dispatch(getPublicCourseDetailsbyTitle(credentials));
+    dispatch(getPublicCourseDetailsTitle(credentials));
   }, [dispatch, courseTitle]);
 
   useEffect(() => {
@@ -88,34 +100,66 @@ export default function AcademyCourseSingleView({ minimal }) {
     }
   }, [courseDetails?._id, dispatch, pageContent]);
 
-  // useEffect(() => {
-  //   if (courseDetails?._id && token) {
-  //     const credentials = {
-  //       courseId: courseDetails?._id,
-  //       dispatch,
-  //     };
-  //     dispatch(getAllStudentExams(credentials));
-  //   }
-  // }, [dispatch, courseDetails?._id, token]);
-
   useEffect(() => {
     if (courseDetails?._id) {
       const credentials = {
         courseId: courseDetails?._id,
         dispatch,
       };
-      dispatch(getAllPreivewContents(credentials));
+      dispatch(getAllPreviewContents(credentials));
     }
   }, [dispatch, courseDetails?._id, token]);
+
+  if (error?.message === 'course not fount') {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          textAlign: 'center',
+        }}
+      >
+        <Typography variant="h4" sx={{ mb: 2 }}>
+          Course Not Found
+        </Typography>
+        <Typography variant="body1" sx={{ mb: 4 }}>
+          The course you are looking for does not exist or has been removed.
+        </Typography>
+        <Button
+          variant="contained"
+          onClick={() => navigate(paths.public.academy_landing)} // Navigate to home
+          sx={{
+            backgroundColor: '#1B3A61',
+            color: 'white',
+            borderRadius: '5px',
+            textTransform: 'none',
+            padding: '6px 16px',
+            fontWeight: 'bold',
+            '&:hover': {
+              backgroundColor: '#1A3360',
+            },
+          }}
+        >
+          Go to Home
+        </Button>
+      </Box>
+    );
+  }
 
   return (
     <>
       {loading ? (
-        <DashboardLoading />
+        <Stack sx={{ minHeight: '100vh', padding: 2 }}>
+          <DashboardLoading />
+        </Stack>
       ) : (
         <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
+          {loading && courseLoading && <LinearProgress color="warning" />}
           {isWeb ? (
-            <Grid container sx={{ position: 'relative' }}>
+            <Grid container sx={{ position: 'relative', minHeight: '160vh' }}>
               {/* Full-width blue box */}
               <Grid item xs={12}>
                 <MainSection courseDetails={courseDetails} />
@@ -132,7 +176,6 @@ export default function AcademyCourseSingleView({ minimal }) {
                     isEnrolled={isEnrolled}
                     isStudent
                     sessionData={academyContents}
-                    // schoolCourseData={courseDetails}
                     courseDetails={courseDetails}
                     previewContents={previewContents}
                     page={pageContent}
@@ -146,7 +189,6 @@ export default function AcademyCourseSingleView({ minimal }) {
               <Grid item xs={12} sm={4}>
                 {courseDetails?.course_type === 'FREE' ? (
                   <FreeCourseRightCard
-                    isEnrolled={isEnrolled}
                     academyContents={academyContents}
                     courseDetails={courseDetails}
                     previewContents={previewContents}
@@ -217,7 +259,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                     {courseDetails?.is_exclusive && (
                       <Image
                         alt="exclusive badge"
-                        src={exclusiveimage}
+                        src={exclusiveImage}
                         sx={{
                           width: '80px',
                           mt: -5,

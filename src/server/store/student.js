@@ -9,8 +9,14 @@ import {
   getStudentCourses,
   getAllGradesPublic,
   createStudentCourse,
+  getCheckIscompleted,
   updateStudentDetails,
   getStudentCoursesForAdmin,
+
+  getAllStudentResourses,
+  getAllStudentCertificate,
+  getAllStudentCourseOrders,
+  createCompletedStudentCourseContent,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -19,8 +25,12 @@ export const studentSlice = createSlice({
     loading: false,
     error: {},
     // students
+    studentResources: {},
+    studentCertificates: {},
+    studentCourseOrders: {},
     students: {},
     grades: {},
+    checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
     studentCoursesDetails: {},
@@ -81,6 +91,21 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // create completed content
+    [createCompletedStudentCourseContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedStudentCourseContent.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentCoursesDetails = action.payload;
+    },
+    [createCompletedStudentCourseContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get all students
     [getAllStudents.pending]: (state) => {
       state.loading = true;
@@ -132,6 +157,61 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [getStudentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // content Is completed check
+    [getCheckIscompleted.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCheckIscompleted.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.checkIscompleted = action.payload;
+      state.error = {};
+    },
+    [getCheckIscompleted.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student resources
+    [getAllStudentResourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentResourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentResources = action.payload;
+      state.error = {};
+    },
+    [getAllStudentResourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student certificates
+    [getAllStudentCertificate.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentCertificate.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCertificates = action.payload;
+      state.error = {};
+    },
+    [getAllStudentCertificate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student courseOrders
+    [getAllStudentCourseOrders.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentCourseOrders.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCourseOrders = action.payload;
+      state.error = {};
+    },
+    [getAllStudentCourseOrders.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

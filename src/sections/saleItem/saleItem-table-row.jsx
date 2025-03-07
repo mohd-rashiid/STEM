@@ -33,19 +33,23 @@ export default function SaleItemTableRow({
   loading,
   colSpan,
   partner_code,
-  course,
+  courseData,
+  taxPercentage,
 }) {
   const navigate = useNavigate();
   const { title, images, price, offer_price, _id, base_price } = row;
 
-  const directCommission = course?.direct_commission;
-  const hierarchyCommission = course?.hierarchy_commission;
+  const directCommission = courseData?.direct_commission;
+  const hierarchyCommission = courseData?.hierarchy_commission;
 
-  const priceValue = offer_price || price;
-  const value = priceValue - base_price;
-  const directCommissionValue = (value * directCommission) / 100;
+  const valuePrice = offer_price || price;
+  const finalPrice = valuePrice - base_price;
 
-  const hierarchyCommissionValue = (value * hierarchyCommission) / 100;
+  // Calculate without tax price value
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100);
+
+  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
 
   // const { profile } = useSelector((state) => ({
   //   profile: state.partner.profile,
@@ -110,10 +114,10 @@ export default function SaleItemTableRow({
             </Stack>
           </TableCell>
           <TableCell>
-            {isNaN(directCommissionValue) ? 'N/A' : `₹${directCommissionValue.toFixed(2)}`}
+            {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
           </TableCell>{' '}
           <TableCell>
-            {isNaN(hierarchyCommissionValue) ? 'N/A' : `₹${hierarchyCommissionValue.toFixed(2)}`}
+            {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
           </TableCell>
           <TableCell>
             <IconButton onClick={() => handleEditClick(_id)}>
@@ -153,5 +157,6 @@ SaleItemTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   partner_code: PropTypes.any,
-  course: PropTypes.any,
+  courseData: PropTypes.any,
+  taxPercentage: PropTypes.any,
 };
