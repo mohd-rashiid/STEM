@@ -13,7 +13,15 @@ import NavItem from './nav-item';
 export default function NavList({ data, depth, slotProps }) {
   const pathname = usePathname();
 
-  const active = useActiveLink(data.path, !!data.children);
+  // Check if the current path matches the parent's path
+  const isParentActive = useActiveLink(data.path, false); // Forcefully check the parent path
+
+  // Check if any child is active (optional, if you want to highlight the parent when a child is active)
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const isChildActive = data.children?.some((child) => useActiveLink(child.path, false));
+
+  // Parent is active if either its path matches or any of its children's paths match
+  const active = isParentActive || isChildActive;
 
   const [openMenu, setOpenMenu] = useState(active);
 
@@ -41,7 +49,7 @@ export default function NavList({ data, depth, slotProps }) {
         onClick={handleToggleMenu}
         //
         title={data.title}
-        path={data.path}
+        path={data.path} // Always use the parent's path
         icon={data.icon}
         info={data.info}
         roles={data.roles}
@@ -53,7 +61,7 @@ export default function NavList({ data, depth, slotProps }) {
         externalLink={data.path.includes('http')}
         currentRole={slotProps?.currentRole}
         //
-        active={active}
+        active={active} // Mark as active if either parent or child is active
         className={active ? 'active' : ''}
         sx={{
           mb: `${slotProps?.gap}px`,

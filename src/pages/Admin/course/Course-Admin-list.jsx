@@ -9,6 +9,7 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import Container from '@mui/material/Container';
 import TableBody from '@mui/material/TableBody';
+import ListIcon from '@mui/icons-material/List';
 import IconButton from '@mui/material/IconButton';
 import { alpha, useTheme } from '@mui/material/styles';
 import TableContainer from '@mui/material/TableContainer';
@@ -24,8 +25,9 @@ import Label from 'src/components/label';
 
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
+import { useNavigate } from 'react-router';
 
-import { Tab, Tabs, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
+import { Tab, Tabs, Link, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
@@ -64,6 +66,7 @@ export default function Course() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const navigate = useNavigate();
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -108,13 +111,13 @@ export default function Course() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Created at' },
-    { id: 'images', label: 'Image' },
+    // { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
     { id: 'base_price', label: 'Base Price' },
     { id: 'price', label: 'Price' },
-    { id: 'description', label: 'Description' },
-    // { id: 'class', label: 'Class' },
-    { id: 'lab_model', label: 'Lab Model' },
+    // { id: 'description', label: 'Description' },
+    { id: 'type', label: 'Course Type' },
+    // { id: 'lab_model', label: 'Lab Model' },
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
@@ -156,16 +159,16 @@ export default function Course() {
 
   const TABS = [
     {
-      value: 'active',
-      label: 'Active',
+      value: '',
+      label: 'All',
       color: 'info',
       count: courseList?.count?.activeCount,
     },
     {
-      value: 'inActive',
-      label: 'InActive',
+      value: 'active',
+      label: 'Published',
       color: 'success',
-      count: courseList?.count?.inActiveCount,
+      count: courseList?.count?.activeCount,
     },
     // {
     //   value: 'product',
@@ -175,10 +178,10 @@ export default function Course() {
     // },
 
     {
-      value: 'deleted',
-      label: 'Deleted',
+      value: 'inActive',
+      label: 'Drafts',
       color: 'error',
-      count: courseList?.count?.deletedCount,
+      count: courseList?.count?.inActiveCount,
     },
   ];
 
@@ -211,7 +214,8 @@ export default function Course() {
     if (row) {
       setOpenSchoolId(row);
     }
-    setOpenCreateSchoolDialog(true);
+    // setOpenCreateSchoolDialog(true);
+    navigate(paths?.dashboard?.course_update(row?._id));
   };
   const handleFilters = (Type) => {
     switch (Type) {
@@ -272,6 +276,8 @@ export default function Course() {
     table.setPage(0);
   };
 
+  console.log(sort);
+
   return (
     <>
       <MetaHelmet title="Course" />
@@ -300,42 +306,75 @@ export default function Course() {
           ]}
           action={
             <Stack flexDirection="row" spacing={2}>
-              <Stack direction="row" alignItems="start" justifyContent="flex-end" display="flex">
-                {ExcelData && ExcelData?.courses && ExcelData?.courses?.length > 0 && (
-                  <Button
-                    sx={{
-                      borderRadius: '8px',
-                      padding: '6px 16px',
-                      fontSize: '14px',
-
-                      backgroundColor: '#fda92d',
-                      ':hover': { backgroundColor: '#B66816' },
-                    }}
-                  >
-                    <CSVLink
-                      data={excelDownloadData}
-                      headers={headers}
-                      filename="Course-List.csv"
-                      style={{
-                        textDecoration: 'none',
-                        color: 'white',
-                        display: 'flex',
-                        alignItems: 'center',
+              <Stack direction="row" alignItems="start" justifyContent="flex-end">
+                {ExcelData?.courses?.length > 0 && (
+                  <Stack spacing={2} direction="row">
+                    <Button
+                      sx={{
+                        borderRadius: '8px',
+                        padding: '6px 16px',
+                        fontSize: '14px',
+                        backgroundColor: '#fda92d',
+                        ':hover': { backgroundColor: '#B66816' },
                       }}
                     >
-                      <CloudDownloadIcon sx={{ marginRight: '5px' }} /> Download (
-                      {ExcelData?.courses.length})
-                    </CSVLink>
-                  </Button>
+                      <CSVLink
+                        data={excelDownloadData}
+                        headers={headers}
+                        filename="Course-List.csv"
+                        style={{
+                          textDecoration: 'none',
+                          color: 'white',
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        <CloudDownloadIcon sx={{ marginRight: '5px' }} />
+                        Download ({ExcelData.courses.length})
+                      </CSVLink>
+                    </Button>
+                    <Link href={paths?.dashboard?.course_category}>
+                      <Button
+                        startIcon={<ListIcon />}
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                          color: 'white',
+                        }}
+                      >
+                        Category
+                      </Button>
+                    </Link>
+                    <Link href={paths.dashboard.course_grade}>
+                      <Button
+                        startIcon={<Iconify icon="zondicons:badge" />}
+                        sx={{
+                          borderRadius: '8px',
+                          padding: '6px 16px',
+                          fontSize: '14px',
+                          backgroundColor: '#fda92d',
+                          ':hover': { backgroundColor: '#B66816' },
+                          color: 'white',
+                        }}
+                      >
+                        Grade
+                      </Button>
+                    </Link>
+                  </Stack>
                 )}
               </Stack>
-              <Button
-                onClick={() => setOpenCreateSchoolDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                New Course
-              </Button>
+              <Link href={paths?.dashboard?.course_create}>
+                <Button
+                  // onClick={() => setOpenCreateSchoolDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Course
+                </Button>
+              </Link>
             </Stack>
           }
           sx={{

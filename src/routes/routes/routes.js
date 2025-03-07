@@ -39,15 +39,20 @@ import HomePage from 'src/pages/LandingPage/Home';
 import Privacy from 'src/pages/LandingPage/Privacy';
 import AboutUs from 'src/pages/LandingPage/AboutUs';
 import CoursePage from 'src/pages/LandingPage/Courses';
+import CourseGrade from 'src/pages/Admin/course/Grade';
 import CollagePage from 'src/pages/LandingPage/Collage';
 import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import CourseOrders from 'src/pages/Admin/orders/Orders';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
+import CourseCategory from 'src/pages/Admin/course/Category';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import Transactions from 'src/pages/Admin/Transactions/Transaction';
+import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
@@ -58,8 +63,12 @@ import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Tem
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+
+import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
+
 import PaymentSuccessPage from 'src/sections/lms/courses/CourseCheckout/PaymentSuccessPage';
 import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentFailurePage';
+
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
@@ -723,7 +732,33 @@ const adminRoutes = [
     path: 'course',
     element: <CourseListPage />,
   },
+
+  {
+    path: 'course/create',
+    element: <NewCourseCRUDPage />,
+  },
+  {
+    path: 'course/update/:id',
+    element: <NewCourseCRUDPage />,
+  },
+  {
+    path: 'course/category',
+    element: <CourseCategory />,
+  },
+  {
+    path: 'course/grade',
+    element: <CourseGrade />,
+  },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
+
+  {
+    path: 'course-orders',
+    element: <CourseOrders />,
+  },
+  {
+    path: 'course-order/:id',
+    element: <OrderSingleView />,
+  },
   {
     path: 'exam',
     element: <ExamPage />,
@@ -757,6 +792,11 @@ const adminRoutes = [
   {
     path: 'subscription',
     element: <SubscriptionView />,
+  },
+
+  {
+    path: 'Transactions',
+    element: <Transactions />,
   },
 ];
 

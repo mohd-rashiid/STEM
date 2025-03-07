@@ -7,6 +7,7 @@ import {
   deleteContent,
   getAllContents,
   getContentDetails,
+  getAllBulkContents,
   updateContentDetails,
   getCheckCourseEnroll,
   getAcademyContentDetails,
@@ -130,6 +131,19 @@ export const contentSlice = createSlice({
       state.error = action.error;
     },
 
+    [getAllBulkContents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllBulkContents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.contents = action.payload;
+      state.error = {};
+    },
+    [getAllBulkContents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get single content
     [getContentDetails.pending]: (state) => {
       state.loading = true;
@@ -150,10 +164,14 @@ export const contentSlice = createSlice({
 
     [updateContentDetails.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.contents;
+
+      console.log(action.payload, 'action.payload');
+      console.log(jsonState, 'jsonState');
+
       const modifiedContentList = {
         ...jsonState,
         contents: jsonState.contents?.map((i) =>
-          i._id === action.payload._id ? action?.payload : i
+          i?.mainContent._id === action.payload._id ? action?.payload : i
         ),
       };
 

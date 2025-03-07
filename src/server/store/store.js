@@ -7,6 +7,7 @@ import saleReducer from './sale';
 import talukReducer from './taluk';
 import ClassReducer from './class';
 import StateReducer from './state';
+import ordersReducer from './order';
 import commonReducer from './common';
 import schoolReducer from './school';
 import CourseReducer from './courses';
@@ -83,5 +84,6 @@ export default configureStore({
     registrations: registrationsReducer,
     customField: customFieldReducer,
     bulkCertificate: bulkCertificateReducer,
+    orders: ordersReducer,
   },
 });

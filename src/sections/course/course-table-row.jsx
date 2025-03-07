@@ -7,7 +7,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Stack, Switch, Typography } from '@mui/material';
+import { Box, Stack, Switch, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -21,11 +21,11 @@ import { paths } from 'src/routes/routes/paths';
 
 import { Link } from 'react-router-dom';
 
+import { deleteCourse, hardDeleteCourse, updateCourseDetails } from 'src/server/api/courses';
+
 import defaultImage from 'src/assets/other/noImage.png';
-import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
@@ -46,8 +46,7 @@ export default function CourseTableRow({
   rowsPerPage,
   sort,
 }) {
-  const { title, description, lab_model, images, _id, is_active, price, offer_price, base_price } =
-    row;
+  const { title, _id, is_active, price, offer_price, base_price } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -120,7 +119,7 @@ export default function CourseTableRow({
               }}
             />
           </TableCell> */}
-        <TableCell>
+        {/* <TableCell>
           {images.length > 0 && images[0]?.url.length > 0 ? (
             <img
               src={images[0]?.url}
@@ -134,8 +133,14 @@ export default function CourseTableRow({
               style={{ width: '50px', height: '50px', objectFit: 'cover' }}
             />
           )}
-        </TableCell>
-        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
+        </TableCell> */}
+        <TableCell
+          component={Link}
+          sx={{
+            textDecoration: 'none',
+          }}
+          to={paths.dashboard.course_view(_id)}
+        >
           {title}
         </TableCell>
 
@@ -155,6 +160,22 @@ export default function CourseTableRow({
             </Typography>
           </Stack>
         </TableCell>
+        <TableCell>
+          {/* <Stack
+            sx={{
+              backgroundColor: is_paid ? '#22C55E' : '#637381',
+              color: 'white',
+              borderRadius: '6px',
+              textAlign: 'center',
+              display: 'inline-block',
+              padding: '4px 18px',
+            }}
+          >
+            <Typography fontSize={12} fontWeight={700}>
+              {is_paid ? 'Paid' : 'Unpaid'}
+            </Typography>
+          </Stack> */}
+        </TableCell>
         {/* <TableCell>
             <Label
               variant="soft"
@@ -168,19 +189,22 @@ export default function CourseTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
-        <TableCell sx={{ maxWidth: '400px' }}>
+        {/* <TableCell sx={{ maxWidth: '400px' }}>
           <TextMaxLine line={3} variant="caption">
             {description}
           </TextMaxLine>
-        </TableCell>
+        </TableCell> */}
 
         {/* <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
           ?.title || '---'}</TableCell> */}
 
-        <TableCell>{lab_model?.title || '---'}</TableCell>
+        {/* <TableCell>{lab_model?.title || '---'}</TableCell> */}
 
         <TableCell>
-          <Switch checked={is_active} onChange={handleToggleActive} />
+          <Box display="flex" flexDirection="column" alignItems="start" justifyContent="start">
+            <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
+            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          </Box>
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>

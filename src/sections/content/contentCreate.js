@@ -11,6 +11,7 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Grid,
   Stack,
   Dialog,
   Button,
@@ -25,7 +26,7 @@ import {
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
 import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
-import FormProvider, { RHFEditor, RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFEditor, RHFCheckbox, RHFTextField } from 'src/components/hook-form';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -130,6 +131,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
   const {
     reset,
+    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -187,6 +189,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   useEffect(() => {
     reset({});
   }, [reset]);
+
+  const is_preview = watch('is_preview');
 
   const isUpdateData = !!isUpdate?._id;
   const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
@@ -257,15 +261,23 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      <Stack flexDirection="row" spacing={1.5}>
-        <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Typography>Free Content</Typography>
-          <Switch
-            name="is_free"
-            label="Free Content"
-            checked={isFree}
-            onChange={handleStatusChange}
-          />
+      <Stack spacing={1.5}>
+        <Stack flexDirection="row" alignItems="center" justifyContent="space-between">
+          <Stack direction="row" alignItems="center">
+            <Typography>Free Content</Typography>
+            <Switch
+              name="is_free"
+              label="Free Content"
+              checked={isFree}
+              onChange={handleStatusChange}
+            />
+          </Stack>
+          <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.5}>
+            <RHFCheckbox name="is_preview" sx={{ p: 0, m: 0, width: 'auto' }} />
+            <Typography variant="body2" color="text.primary">
+              Is Preview
+            </Typography>
+          </Stack>
         </Stack>
 
         {/* <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -274,63 +286,88 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         </Stack> */}
       </Stack>
 
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-      </Stack>
+      {is_preview ? (
+        <>
+          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+          </Stack>
+          <Stack>
+            <RHFTextField
+              name="video_url"
+              label="Youtube Video Id"
+              type="text"
+              placeholder="Youtube video url"
+            />
+          </Stack>
+        </>
+      ) : (
+        <>
+          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+          </Stack>
 
-      <Stack spacing={1.5}>
-        {/* <RHFTextField
-          name="description"
-          type="text"
-          placeholder="Description"
-          label="Description"
-          multiline
-          rows={4}
-        /> */}
-        <Typography variant="subtitle2">Description</Typography>
-        <RHFEditor simple name="description" />
-      </Stack>
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField
-          name="priority"
-          label="Priority"
-          type="number"
-          placeholder="Priority"
-          sx={{ width: '50%' }}
-        />
-        <RHFTextField
-          name="video_url"
-          label="Youtube Video Id"
-          type="text"
-          placeholder="Youtube video url"
-        />
-      </Stack>
+          <Stack spacing={1.5}>
+            {/* <RHFTextField
+      name="description"
+      type="text"
+      placeholder="Description"
+      label="Description"
+      multiline
+      rows={4}
+    /> */}
+            <Typography variant="subtitle2">Description</Typography>
+            <RHFEditor simple name="description" />
+          </Stack>
+          <Stack spacing={1.5}>
+            <RHFTextField
+              name="priority"
+              label="Priority"
+              type="number"
+              placeholder="Priority"
+              sx={{ width: '100%' }}
+            />
+            <RHFTextField
+              name="video_url"
+              label="Youtube Video Id"
+              type="text"
+              placeholder="Youtube video url"
+            />
+          </Stack>
 
-      <Stack spacing={1.5} sx={{ flexDirection: 'column' }}>
-        <PdfUploadCustom
-          uploadUrl="/stemxpert"
-          setImagesPreview={setPdfPreview}
-          imagesPreview={pdfPreview}
-          title="Upload Pdf"
-          // isMultiple
-          onChangeUpdate={updateContentWhenFileChange}
-          isUpdate={isUpdateData}
-          // isLogo={true}
-          imageSize={4}
-        />
-        <PdfUploadCustom
-          uploadUrl="stemxpert"
-          setImagesPreview={setTrainingPdfPreview}
-          imagesPreview={trainingPdfPreview}
-          title="Upload Training PDF"
-          onChangeUpdate={updateContentWhenMaterialChange}
-          isUpdate={isUpdateData}
-          // isMultiple
-          // isLogo={true}
-          imageSize={4}
-          // isUpdate={isUpdateData}
-        />
-      </Stack>
+          <Grid container spacing={1.5}>
+            <Grid item md={6} lg={6}>
+              <PdfUploadCustom
+                uploadUrl="/stemxpert"
+                setImagesPreview={setPdfPreview}
+                imagesPreview={pdfPreview}
+                title="Upload Pdf"
+                // isMultiple
+                onChangeUpdate={updateContentWhenFileChange}
+                isUpdate={isUpdateData}
+                // isLogo={true}
+                imageSize={4}
+                width="100%"
+              />
+            </Grid>
+            <Grid item md={6} lg={6}>
+              <PdfUploadCustom
+                uploadUrl="stemxpert"
+                setImagesPreview={setTrainingPdfPreview}
+                imagesPreview={trainingPdfPreview}
+                title="Upload Training PDF"
+                onChangeUpdate={updateContentWhenMaterialChange}
+                isUpdate={isUpdateData}
+                // isMultiple
+                // isLogo={true}
+                imageSize={4}
+                width="100%"
+                // isUpdate={isUpdateData}
+              />
+            </Grid>
+          </Grid>
+        </>
+      )}
+
       <Stack
         direction="row"
         justifyContent="end"
