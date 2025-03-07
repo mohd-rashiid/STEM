@@ -20,16 +20,15 @@ const CourseContentsCard = ({
   const toggleDescription = (key) => {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   };
-  
+
   const isContentCompleted = (contentItem) => {
-    
     const studentCourse = studentCourses?.studentCourses?.[0];
     if (!studentCourse?.completed_contents) return false;
 
     // Check direct completion
     const isDirectCompleted = studentCourse?.completed_contents.some(
       (c) => c.content._id === contentItem?.mainContent._id
-    );    
+    );
     if (isDirectCompleted) return true;
 
     // // Check subcontent completion

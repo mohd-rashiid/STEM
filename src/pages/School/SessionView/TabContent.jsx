@@ -28,7 +28,6 @@ export default function TabContent({
     academycontentDetails: state.content.academycontentDetails,
   }));
 
-
   const studentCourseId = studentCourses?.studentCourses?.[0]?._id;
   const contentId = academycontentDetails?.content?._id;
 
@@ -45,56 +44,63 @@ export default function TabContent({
   const handleCompletedContent = () => {
     const currentContent = academycontentDetails?.content;
     if (!currentContent) return;
-  
+
     const isSubContent = currentContent?.is_sub_content;
     const mainContentId = currentContent?.main_content?._id;
-  
+
     const handleSubcontentCompletion = () => {
       // Always dispatch subcontent ID first
-      dispatch(createCompletedStudentCourseContent({
-        studentCourseId,
-        state: { completed_contents: [{ content: contentId }] },
-        dispatch
-      }));
-  
+      dispatch(
+        createCompletedStudentCourseContent({
+          studentCourseId,
+          state: { completed_contents: [{ content: contentId }] },
+          dispatch,
+        })
+      );
+
       // Check if all subcontents are now completed
       const parentContent = academyContentsAll?.contents?.find(
-        c => c.mainContent._id === mainContentId
+        (c) => c.mainContent._id === mainContentId
       );
-  
+
       if (parentContent) {
-        const subIds = parentContent.subContents.map(sub => sub._id);
-        const allCompleted = subIds.every(subId => 
-          studentCourses?.studentCourses?.[0]?.completed_contents?.some(
-            c => c.content._id === subId
-          ) || subId === contentId // Include current subcontent
+        const subIds = parentContent.subContents.map((sub) => sub._id);
+        const allCompleted = subIds.every(
+          (subId) =>
+            studentCourses?.studentCourses?.[0]?.completed_contents?.some(
+              (c) => c.content._id === subId
+            ) || subId === contentId // Include current subcontent
         );
-  
+
         // Dispatch main content if all subs completed
         if (allCompleted) {
-          dispatch(createCompletedStudentCourseContent({
-            studentCourseId,
-            state: { completed_contents: [{ content: mainContentId }] },
-            dispatch
-          }));
+          dispatch(
+            createCompletedStudentCourseContent({
+              studentCourseId,
+              state: { completed_contents: [{ content: mainContentId }] },
+              dispatch,
+            })
+          );
         }
       }
     };
-  
+
     const handleMainContentCompletion = () => {
-      const hasSubs = academyContentsAll?.contents?.find(
-        c => c.mainContent._id === contentId
-      )?.subContents?.length > 0;
-  
+      const hasSubs =
+        academyContentsAll?.contents?.find((c) => c.mainContent._id === contentId)?.subContents
+          ?.length > 0;
+
       if (!hasSubs) {
-        dispatch(createCompletedStudentCourseContent({
-          studentCourseId,
-          state: { completed_contents: [{ content: contentId }] },
-          dispatch
-        }));
+        dispatch(
+          createCompletedStudentCourseContent({
+            studentCourseId,
+            state: { completed_contents: [{ content: contentId }] },
+            dispatch,
+          })
+        );
       }
     };
-  
+
     if (isSubContent) {
       handleSubcontentCompletion();
     } else {
