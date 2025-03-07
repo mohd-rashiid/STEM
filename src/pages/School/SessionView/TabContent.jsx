@@ -28,6 +28,7 @@ export default function TabContent({
     academycontentDetails: state.content.academycontentDetails,
   }));
 
+
   const studentCourseId = studentCourses?.studentCourses?.[0]?._id;
   const contentId = academycontentDetails?.content?._id;
 
@@ -44,52 +45,60 @@ export default function TabContent({
   const handleCompletedContent = () => {
     const currentContent = academycontentDetails?.content;
     if (!currentContent) return;
-
-    const completedContents = [];
-    const isSubContent = currentContent.is_sub_content;
-    const mainContentId = currentContent.main_content;
-
-    if (isSubContent) {
-      // Find parent content and all its subcontents
+  
+    const isSubContent = currentContent?.is_sub_content;
+    const mainContentId = currentContent?.main_content?._id;
+  
+    const handleSubcontentCompletion = () => {
+      // Always dispatch subcontent ID first
+      dispatch(createCompletedStudentCourseContent({
+        studentCourseId,
+        state: { completed_contents: [{ content: contentId }] },
+        dispatch
+      }));
+  
+      // Check if all subcontents are now completed
       const parentContent = academyContentsAll?.contents?.find(
-        (c) => c.mainContent._id === mainContentId
+        c => c.mainContent._id === mainContentId
       );
-
+  
       if (parentContent) {
-        const subContents = parentContent?.subContents;
-
-        // Check if this is the last uncompleted subcontent
-        const remainingSubs = subContents.filter(
-          (sub) =>
-            !studentCourses?.studentCourses?.[0]?.completed_contents?.some(
-              (c) => c.content._id === sub._id
-            )
+        const subIds = parentContent.subContents.map(sub => sub._id);
+        const allCompleted = subIds.every(subId => 
+          studentCourses?.studentCourses?.[0]?.completed_contents?.some(
+            c => c.content._id === subId
+          ) || subId === contentId // Include current subcontent
         );
-
-        // If this is the last remaining subcontent
-        if (remainingSubs.length === 1 && remainingSubs[0]._id === contentId) {
-          completedContents.push({ content: mainContentId });
+  
+        // Dispatch main content if all subs completed
+        if (allCompleted) {
+          dispatch(createCompletedStudentCourseContent({
+            studentCourseId,
+            state: { completed_contents: [{ content: mainContentId }] },
+            dispatch
+          }));
         }
       }
-    } else {
-      // Handle main content without subcontents
-      const hasSubContents =
-        academyContentsAll?.contents?.find((c) => c.mainContent._id === contentId)?.subContents
-          ?.length > 0;
-
-      if (!hasSubContents) {
-        completedContents.push({ content: contentId });
-      }
-    }
-
-    if (completedContents.length > 0) {
-      dispatch(
-        createCompletedStudentCourseContent({
+    };
+  
+    const handleMainContentCompletion = () => {
+      const hasSubs = academyContentsAll?.contents?.find(
+        c => c.mainContent._id === contentId
+      )?.subContents?.length > 0;
+  
+      if (!hasSubs) {
+        dispatch(createCompletedStudentCourseContent({
           studentCourseId,
-          state: { completed_contents: completedContents },
-          dispatch,
-        })
-      );
+          state: { completed_contents: [{ content: contentId }] },
+          dispatch
+        }));
+      }
+    };
+  
+    if (isSubContent) {
+      handleSubcontentCompletion();
+    } else {
+      handleMainContentCompletion();
     }
   };
 
@@ -122,9 +131,10 @@ export default function TabContent({
       return () => clearInterval(interval);
     }
     if (timer === 0) {
-      setShowNextPopup(false); // Close popup when timer reaches 0
+      setShowNextPopup(false);
+      handleNext();
     }
-  }, [showNextPopup, timer]);
+  }, [handleNext, showNextPopup, timer]);
 
   const pdfUrl =
     academycontentDetails?.content?.pdf_url?.length > 0 &&
@@ -248,7 +258,6 @@ export default function TabContent({
               />
             </Box>
             <Box mb={5} mt={4}>
-              I
               {academycontentDetails?.content?.description && (
                 <Typography alignItems="start" sx={{ color: '#637381' }}>
                   {parse(academycontentDetails?.content?.description)}
