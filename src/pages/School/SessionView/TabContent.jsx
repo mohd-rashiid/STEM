@@ -44,67 +44,55 @@ export default function TabContent({
   const handleCompletedContent = () => {
     const currentContent = academycontentDetails?.content;
     if (!currentContent) return;
-
-    const isSubContent = currentContent?.is_sub_content;
-    const mainContentId = currentContent?.main_content?._id;
-
-    const handleSubcontentCompletion = () => {
-      // Always dispatch subcontent ID first
-      dispatch(
-        createCompletedStudentCourseContent({
-          studentCourseId,
-          state: { completed_contents: [{ content: contentId }] },
-          dispatch,
-        })
-      );
-
-      // Check if all subcontents are now completed
+  
+    const completedContents = [];
+    const isSubContent = currentContent.is_sub_content;
+    const mainContentId = currentContent.main_content?._id;
+  
+    if (isSubContent) {
+      // Always add current subcontent to completed
+      completedContents.push({ content: contentId });
+  
+      // Find parent content
       const parentContent = academyContentsAll?.contents?.find(
-        (c) => c.mainContent._id === mainContentId
+        c => c.mainContent._id === mainContentId
       );
-
+  
       if (parentContent) {
-        const subIds = parentContent.subContents.map((sub) => sub._id);
-        const allCompleted = subIds.every(
-          (subId) =>
-            studentCourses?.studentCourses?.[0]?.completed_contents?.some(
-              (c) => c.content._id === subId
-            ) || subId === contentId // Include current subcontent
+        const subIds = parentContent.subContents.map(sub => sub._id);
+        
+        // Check if all subcontents are completed
+        const allCompleted = subIds.every(subId => 
+          completedContents.some(c => c.content === subId) || // Current subcontent
+          studentCourses?.studentCourses?.[0]?.completed_contents?.some(
+            c => c.content._id === subId
+          )
         );
-
-        // Dispatch main content if all subs completed
+  
+        // Add main content if all subs completed
         if (allCompleted) {
-          dispatch(
-            createCompletedStudentCourseContent({
-              studentCourseId,
-              state: { completed_contents: [{ content: mainContentId }] },
-              dispatch,
-            })
-          );
+          completedContents.push({ content: mainContentId });
         }
       }
-    };
-
-    const handleMainContentCompletion = () => {
-      const hasSubs =
-        academyContentsAll?.contents?.find((c) => c.mainContent._id === contentId)?.subContents
-          ?.length > 0;
-
-      if (!hasSubs) {
-        dispatch(
-          createCompletedStudentCourseContent({
-            studentCourseId,
-            state: { completed_contents: [{ content: contentId }] },
-            dispatch,
-          })
-        );
-      }
-    };
-
-    if (isSubContent) {
-      handleSubcontentCompletion();
     } else {
-      handleMainContentCompletion();
+      // Handle main content
+      const hasSubs = academyContentsAll?.contents?.find(
+        c => c.mainContent._id === contentId
+      )?.subContents?.length > 0;
+  
+      // Add main content only if no subs exist
+      if (!hasSubs) {
+        completedContents.push({ content: contentId });
+      }
+    }
+  
+    // Always call API if there's something to update
+    if (completedContents.length > 0) {
+      dispatch(createCompletedStudentCourseContent({
+        studentCourseId,
+        state: { completed_contents: completedContents },
+        dispatch
+      }));
     }
   };
 
