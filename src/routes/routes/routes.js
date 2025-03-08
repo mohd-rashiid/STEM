@@ -63,12 +63,9 @@ import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Tem
 
 import { SplashScreen } from 'src/components/loading-screen';
 
-
 import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
-
 import PaymentSuccessPage from 'src/sections/lms/courses/CourseCheckout/PaymentSuccessPage';
 import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentFailurePage';
-
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';

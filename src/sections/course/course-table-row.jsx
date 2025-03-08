@@ -21,9 +21,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { Link } from 'react-router-dom';
 
-import { deleteCourse, hardDeleteCourse, updateCourseDetails } from 'src/server/api/courses';
-
-import defaultImage from 'src/assets/other/noImage.png';
+import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';

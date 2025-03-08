@@ -309,7 +309,6 @@ export const deleteBillingAddress = createAsyncThunk(
   }
 );
 
-
 // course category
 
 export const getAllCourseCategoryList = createAsyncThunk(
@@ -353,16 +352,25 @@ export const createCourseCategory = createAsyncThunk(
 
 export const updateCourseCategory = createAsyncThunk(
   'course-category/update',
-  async ({ state, dispatch, handleClose, categoryId }) => {
+  async ({ state, handleClose, categoryId }, { dispatch }) => {
     try {
       const URL = `/course-category/admin/${categoryId}`;
       const response = await put(URL, state);
+
       if (response) {
         if (handleClose) {
           handleClose();
         }
-        dispatch(activeSnack({ type: 'success', message: 'Category Updated successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Category updated successfully' }));
+      }
 
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to update category' }));
+      throw error;
+    }
+  }
+);
 
 // purchase course
 // /course-order/student/base-order/new
@@ -387,7 +395,6 @@ export const createBaseOrderPurchase = createAsyncThunk(
   }
 );
 
-
 export const updateCourseCategoryStatus = createAsyncThunk(
   'course-category/status/update',
   async ({ state, dispatch, categoryId }) => {
@@ -409,16 +416,25 @@ export const updateCourseCategoryStatus = createAsyncThunk(
 
 export const deleteCourseCategory = createAsyncThunk(
   'course-category/delete',
-  async ({ state, dispatch, handleModalClose, categoryId }) => {
+  async ({ state, handleModalClose, categoryId }, { dispatch }) => {
     try {
       const URL = `/course-category/admin/${categoryId}`;
       const response = await del(URL, state);
+
       if (response) {
         if (handleModalClose) {
           handleModalClose();
         }
-        dispatch(activeSnack({ type: 'success', message: 'Category Deleted successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Category deleted successfully' }));
+      }
 
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to delete category' }));
+      throw error;
+    }
+  }
+);
 
 export const updateBaseOrderPurchase = createAsyncThunk(
   'course-purchase/base-order/update',
@@ -456,16 +472,25 @@ export const getAllCourseGradeList = createAsyncThunk(
 
 export const createCourseGrade = createAsyncThunk(
   'course-grade/create',
-  async ({ state, dispatch, handleClose }) => {
+  async ({ state, handleClose }, { dispatch }) => {
     try {
       const URL = `/grade/admin/new`;
       const response = await post(URL, state);
+
       if (response) {
         if (handleClose) {
           handleClose();
         }
         dispatch(activeSnack({ type: 'success', message: 'Grade created successfully' }));
+      }
 
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to create grade' }));
+      throw error;
+    }
+  }
+);
 
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
@@ -488,15 +513,25 @@ export const createRazorpayOrder = createAsyncThunk(
 
 export const updateCourseGrade = createAsyncThunk(
   'course-grade/update',
-  async ({ state, dispatch, handleClose, gradeId }) => {
+  async ({ state, handleClose, gradeId }, { dispatch }) => {
     try {
       const URL = `/grade/admin/${gradeId}`;
       const response = await put(URL, state);
+
       if (response) {
         if (handleClose) {
           handleClose();
         }
-        dispatch(activeSnack({ type: 'success', message: 'Grade Updated successfully' }));
+        dispatch(activeSnack({ type: 'success', message: 'Grade updated successfully' }));
+      }
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to update grade' }));
+      throw error;
+    }
+  }
+);
 
 export const verifyRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order-verify',
@@ -549,6 +584,15 @@ export const deleteCourseGrade = createAsyncThunk(
           handleModalClose();
         }
         dispatch(activeSnack({ type: 'success', message: 'Grade Deleted successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 export const updateOrderDetails = createAsyncThunk(
   'course-purchase/razorpay-order-verify',
@@ -588,4 +632,3 @@ export const getAllTransactions = createAsyncThunk(
     }
   }
 );
-

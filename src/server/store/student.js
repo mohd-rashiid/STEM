@@ -11,10 +11,9 @@ import {
   createStudentCourse,
   getCheckIscompleted,
   updateStudentDetails,
-  getStudentCoursesForAdmin,
-
   getAllStudentResourses,
   getAllStudentCertificate,
+  getStudentCoursesForAdmin,
   getAllStudentCourseOrders,
   createCompletedStudentCourseContent,
 } from '../api/student';

@@ -23,21 +23,16 @@ import {
   createCourseCategory,
   updateCourseCategory,
   deleteCourseCategory,
-  deleteBlillingAddress,
-  getAllPreivewContents,
-  getAllCourseGradeList,
-  getPublicCourseDetails,
-  getAllCoursesCategories,
-  updateCourseGradeStatus,
-  getAllCourseCategoryList,
-  updateCourseCategoryStatus,
-  getPublicCourseDetailsbyTitle,
   deleteBillingAddress,
+  getAllCourseGradeList,
   getAllPreviewContents,
   getPublicCourseDetails,
   getAllCoursesCategories,
+  updateCourseGradeStatus,
   createBaseOrderPurchase,
   updateBaseOrderPurchase,
+  getAllCourseCategoryList,
+  updateCourseCategoryStatus,
   getPublicCourseDetailsTitle,
 } from '../api/courses';
 
@@ -350,7 +345,6 @@ export const coursesSlice = createSlice({
       state.error = action.error;
     },
 
-
     // course category
     [getAllCourseCategoryList.pending]: (state) => {
       state.courseCategoryLoading = true;
@@ -590,6 +584,7 @@ export const coursesSlice = createSlice({
     },
     [getAllTransactions.rejected]: (state, action) => {
       state.transactionLoading = false;
+    },
     // purchase course
     [createBaseOrderPurchase.pending]: (state) => {
       state.purchaseLoading = true;
