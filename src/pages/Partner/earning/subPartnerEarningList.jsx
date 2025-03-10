@@ -18,7 +18,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import {  useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -50,7 +50,7 @@ export default function SubPartnerEarningList({ filterData }) {
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const identifier = 'earning';
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
 
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -71,14 +71,14 @@ export default function SubPartnerEarningList({ filterData }) {
     { id: 'status', label: 'Status' },
   ];
 
-  if (partnerType === 'country_head' || role === 'super_admin') {
-    TABLE_HEAD.splice(
-      4,
-      0,
-      { id: 'partner_name', label: 'Partner' },
-      { id: 'partner_type', label: 'Partner Type' }
-    );
-  }
+  // if (partnerType === 'country_head' || role === 'super_admin') {
+  //   TABLE_HEAD.splice(
+  //     4,
+  //     0,
+  //     { id: 'partner_name', label: 'Partner' },
+  //     { id: 'partner_type', label: 'Partner Type' }
+  //   );
+  // }
 
   const [selectedPartner, setSelectedPartner] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState();

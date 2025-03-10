@@ -90,8 +90,8 @@ export default function SaleListView() {
   }
 
   TABLE_HEAD.push(
-    { id: 'amount', label: 'Amount (Excl.Tax' },
-    { id: 'tax', label: 'Tax' },
+    { id: 'amount', label: 'Amount (Excl.Tax)' },
+    { id: 'tax', label: 'Tax (Percentage) ' },
     { id: 'total_price', label: 'Total' },
     { id: 'sale_status', label: 'Status' },
     { id: '', label: '' }

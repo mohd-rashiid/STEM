@@ -90,10 +90,12 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
+    { id: 'amount', label: 'Amount(Excl.Tax)' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
     { id: '' },
+   
   ];
 
   const TABLE_HEAD_COUNTRY = [

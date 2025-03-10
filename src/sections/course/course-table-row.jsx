@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
@@ -210,8 +209,6 @@ export default function CourseTableRow({
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem>
-
-        <Divider sx={{ borderStyle: 'dashed' }} />
 
         {/* {sort === 'deleted' ? (
           <MenuItem

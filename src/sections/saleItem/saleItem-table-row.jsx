@@ -126,7 +126,7 @@ export default function SaleItemTableRow({
           </TableCell>
           <TableCell>
             <CopyToClipboard
-              text={`${frontEndUrl}${paths.public.course_view(_id)}?ref_id=${partner_code}`}
+              text={`${frontEndUrl}${paths.public.course_view(title.replace(/\s+/g, '-'))}?ref_id=${partner_code}`}
               onCopy={handleCopy}
             >
               <Button

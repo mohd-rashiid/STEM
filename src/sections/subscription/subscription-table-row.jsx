@@ -6,9 +6,9 @@ import { useDispatch } from 'react-redux';
 import TableRow from '@mui/material/TableRow';
 // import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-// import IconButton from '@mui/material/IconButton';
-import { Switch, Typography } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
+// import IconButton from '@mui/material/IconButton';
+import { Switch, Tooltip, Typography } from '@mui/material';
 
 // import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -100,11 +100,13 @@ export default function SubscriptionTableRow({
               {payment_status}
             </Label>
           ) : (
+            <Tooltip title="Change Payment Status" arrow>
             <Switch
               color="success"
               checked={payment_status === 'paid'}
               onChange={handlePaymentStatus}
             />
+          </Tooltip>
           )}
         </TableCell>
 
