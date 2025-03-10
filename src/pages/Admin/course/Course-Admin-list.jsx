@@ -157,6 +157,8 @@ export default function Course() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
+  console.log('courseList =>', courseList);
+  
   const TABS = [
     {
       value: '',
