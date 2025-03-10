@@ -23,6 +23,7 @@ import {
   Container,
   TextField,
   Typography,
+  Autocomplete,
   InputAdornment,
 } from '@mui/material';
 
@@ -35,6 +36,7 @@ import { useParams, useNavigate } from 'react-router';
 import { paths } from 'src/routes/routes/paths';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
+import { getAllLabModel } from 'src/server/api/labModel';
 import {
   createCourse,
   getCourseDetails,
@@ -65,7 +67,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { role } = useGetRoles();
-  const { categoryList, gradeList, courseDetails } = useSelector((state) => ({
+  const { categoryList, gradeList, labModelList, courseDetails } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     categoryList: state.Course.courseCategory,
     gradeList: state.Course.courseGrade,
@@ -113,6 +115,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
 
   const [searchGrade, setSearchGrade] = useState('');
 
+  const [searchLabModel, setSearchLabModel] = useState('');
+  const [selectedLabModel, setSelectedLabmodel] = useState('');
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
     error: state.country.error,
@@ -337,6 +341,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
+        lab_model: selectedLabModel?.value,
       },
       dispatch,
       navigate,
@@ -348,6 +353,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
+        lab_model: selectedLabModel?.value,
       },
       CourseId: courseDetails?._id,
       dispatch,
@@ -474,6 +480,43 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     })),
   ];
 
+  const defaultLabModel = useMemo(
+    () => ({
+      label: courseDetails?.lab_model?.title || '',
+      value: courseDetails?.lab_model?._id || '',
+    }),
+    [courseDetails]
+  );
+  useEffect(() => {
+    setSelectedLabmodel(defaultLabModel);
+  }, [defaultLabModel]);
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchLabModel,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllLabModel(credentials));
+  }, [dispatch, searchLabModel]);
+
+  const handleTextFieldChangeLabModel = (event) => {
+    setSearchLabModel(event.target.value);
+  };
+
+  const handleAutocompleteChangeLabmodel = (_, newValue) => {
+    setSelectedLabmodel({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+  };
+  const optionLabModel = [
+    ...(labModelList?.labModels || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
   const languageOptions = [
     {
       label: 'Select..',
@@ -558,69 +601,108 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             <RHFSwitch name="is_academy_course" />
           </Stack>
         </Grid>
-        <Grid item xs={12} md={4}>
-          <Stack direction="row" alignItems="center" spacing={2}>
-            <Typography fontSize={12} fontWeight={600}>
-              Is Exclusive Course?{' '}
-            </Typography>
-            <RHFSwitch name="is_exclusive" />
-          </Stack>
-        </Grid>
-        <Grid item xs={12} md={4}>
-          <Stack direction="row" alignItems="center" spacing={2}>
-            <Typography fontSize={12} fontWeight={600}>
-              Is Paid Course?{' '}
-            </Typography>
-            <RHFSwitch name="is_paid_course" />
-          </Stack>
-        </Grid>
+        {watch('is_academy_course') && (
+          <>
+            <Grid item xs={12} md={4}>
+              <Stack direction="row" alignItems="center" spacing={2}>
+                <Typography fontSize={12} fontWeight={600}>
+                  Is Exclusive Course?{' '}
+                </Typography>
+                <RHFSwitch name="is_exclusive" />
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Stack direction="row" alignItems="center" spacing={2}>
+                <Typography fontSize={12} fontWeight={600}>
+                  Is Paid Course?{' '}
+                </Typography>
+                <RHFSwitch name="is_paid_course" />
+              </Stack>
+            </Grid>
+          </>
+        )}
       </Grid>
       {/* Price Fields */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={4}>
-          <RHFTextField
-            name="base_price"
-            label="Base Price"
-            type="number"
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start" sx={{ color: 'black' }}>
-                  ₹
-                </InputAdornment>
-              ),
-            }}
-          />
+      {watch('is_academy_course') && (
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={4}>
+            <RHFTextField
+              name="base_price"
+              label="Base Price"
+              type="number"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ color: 'black' }}>
+                    ₹
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <RHFTextField
+              name="price"
+              label="Price"
+              type="number"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                    ₹
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <RHFTextField
+              name="offer_price"
+              label="Offer Price"
+              type="number"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ color: 'black' }}>
+                    ₹
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
         </Grid>
-        <Grid item xs={12} md={4}>
-          <RHFTextField
-            name="price"
-            label="Price"
-            type="number"
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start" sx={{ color: '#212B36' }}>
-                  ₹
-                </InputAdornment>
-              ),
-            }}
-          />
+      )}
+      {/* Lab Model Autocomplete */}
+      {!watch('is_academy_course') && (
+        <Grid container spacing={3}>
+          <Grid item xs={12}>
+            <Autocomplete
+              id="lab-model-select"
+              options={optionLabModel}
+              autoHighlight
+              value={defaultLabModel}
+              defaultValue={defaultLabModel}
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeLabmodel}
+              renderOption={(props, option) => (
+                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                  {option.label}
+                </Box>
+              )}
+              // eslint-disable-next-line no-shadow
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Lab Model"
+                  name="lab_model"
+                  onChange={handleTextFieldChangeLabModel}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password', // Disable autocomplete and autofill
+                  }}
+                />
+              )}
+            />
+          </Grid>
         </Grid>
-        <Grid item xs={12} md={4}>
-          <RHFTextField
-            name="offer_price"
-            label="Offer Price"
-            type="number"
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start" sx={{ color: 'black' }}>
-                  ₹
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Grid>
-      </Grid>
-
+      )}
       {/* Image Upload */}
       <Grid container spacing={3}>
         <Grid item xs={12}>

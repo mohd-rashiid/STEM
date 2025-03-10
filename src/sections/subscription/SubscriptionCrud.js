@@ -289,6 +289,7 @@ export default function SubscriptionCrud({
           />
         </Stack>
       )}
+      
       <Stack spacing={2} direction="row" mb="24px">
         <TextField
           name="start_date"
@@ -348,8 +349,8 @@ export default function SubscriptionCrud({
             type="number"
             label="Total Amount"
             value={
-              selectedSchoolData?.lab_model?.price ||
-              selectedSchoolData?.lab_model?.offer_price?.toFixed(2)
+              selectedSchoolData?.lab_model?.offer_price?.toFixed(2) ||
+              selectedSchoolData?.lab_model?.price
             }
           />
         </Stack>

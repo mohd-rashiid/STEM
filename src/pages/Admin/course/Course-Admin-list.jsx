@@ -167,10 +167,11 @@ export default function Course() {
       count: courseList?.count?.activeCount,
     },
     {
-      value: 'active',
-      label: 'Published',
-      color: 'success',
-      count: courseList?.count?.activeCount,
+      value: 'academy_course',
+      label: 'Lab Model',
+      color: 'warning',
+      count: courseList?.count?.academyCourseCount
+      ,
     },
     // {
     //   value: 'product',
@@ -180,10 +181,10 @@ export default function Course() {
     // },
 
     {
-      value: 'inActive',
-      label: 'Drafts',
+      value: 'school_course',
+      label: 'Academy',
       color: 'error',
-      count: courseList?.count?.inActiveCount,
+      count: courseList?.count?.schoolCourseCount,
     },
   ];
 
