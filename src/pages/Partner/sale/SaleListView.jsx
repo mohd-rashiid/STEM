@@ -95,7 +95,6 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
     { id: '' },
-   
   ];
 
   const TABLE_HEAD_COUNTRY = [

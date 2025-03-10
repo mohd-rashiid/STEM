@@ -224,7 +224,7 @@ export default function SaleTableRow({
                   typography: 'caption',
                 }}
               />
-              <Label color='warning'>{type}</Label>
+              <Label color="warning">{type}</Label>
             </Typography>
           </TableCell>
 

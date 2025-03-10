@@ -101,12 +101,12 @@ export default function SubscriptionTableRow({
             </Label>
           ) : (
             <Tooltip title="Change Payment Status" arrow>
-            <Switch
-              color="success"
-              checked={payment_status === 'paid'}
-              onChange={handlePaymentStatus}
-            />
-          </Tooltip>
+              <Switch
+                color="success"
+                checked={payment_status === 'paid'}
+                onChange={handlePaymentStatus}
+              />
+            </Tooltip>
           )}
         </TableCell>
 
