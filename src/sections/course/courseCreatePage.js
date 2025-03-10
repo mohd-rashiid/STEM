@@ -530,7 +530,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       {/* Grades & Categories */}
       <Grid container spacing={3}>
         <Grid item xs={12}>
-          <OspSelectAutocomplete name="grades" handleTextFieldChange={handleTextFieldChangeGrade} label="Grades" options={optionGrade} multiple />
+          <OspSelectAutocomplete
+            name="grades"
+            handleTextFieldChange={handleTextFieldChangeGrade}
+            label="Grades"
+            options={optionGrade}
+            multiple
+          />
         </Grid>
         <Grid item xs={12}>
           <OspSelectAutocomplete
@@ -681,7 +687,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             </RHFSelect>
           </Grid>
         </Grid>
-  
+
         {/* Keywords Section */}
         <Grid container spacing={3} py={1}>
           <Grid item xs={12}>
@@ -713,7 +719,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             />
           </Grid>
         </Grid>
-  
+
         {/* Highlights & Learning Outcomes */}
         <Grid container spacing={5} py={1}>
           <Grid item xs={12} md={6}>
@@ -729,7 +735,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             <RHFEditor name="learning_outcomes" simple />
           </Grid>
         </Grid>
-  
+
         {/* Projects & Topics Covered */}
         <Grid container spacing={3} py={1}>
           <Grid item xs={12} md={6}>
@@ -774,7 +780,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               ))}
             </Stack>
           </Grid>
-  
+
           <Grid item xs={12} md={6}>
             <Typography fontSize={12} fontWeight={600} pb={1}>
               Topics Covered
@@ -818,7 +824,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             </Stack>
           </Grid>
         </Grid>
-  
+
         {/* Course Kit Requirement */}
         <Grid container spacing={3} py={1}>
           <Grid item xs={12}>
@@ -855,22 +861,28 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             </Grid>
           )}
         </Grid>
-  
+
         {/* Divider & Action Buttons */}
-        <Grid item xs={12} sx={{ 
-          pl: '0 !important',
-          pr: '0 !important',
-          ml: -2,
-          width: 'calc(100% + 20px)'
-        }}>
-          <Divider sx={{ 
-            borderColor: '#919EAB33',
-            borderWidth: 1,
-            my: 2,
-            ml:2,
-            width: '100%'
-          }}/>
-          
+        <Grid
+          item
+          xs={12}
+          sx={{
+            pl: '0 !important',
+            pr: '0 !important',
+            ml: -2,
+            width: 'calc(100% + 20px)',
+          }}
+        >
+          <Divider
+            sx={{
+              borderColor: '#919EAB33',
+              borderWidth: 1,
+              my: 2,
+              ml: 2,
+              width: '100%',
+            }}
+          />
+
           <Grid container justifyContent="flex-end" spacing={2} sx={{ pr: 2 }}>
             <Grid item>
               <Button
