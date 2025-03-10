@@ -3,20 +3,13 @@ import PropType from 'prop-types';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import YouTube from 'react-youtube';
 
-// import { styled } from '@mui/material/styles';
 import { Grid } from '@mui/material';
-
-// const StyledRoot = styled('div')(({ theme }) => ({
-//   [theme.breakpoints.up('md')]: {
-//     display: 'flex',
-//   },
-// }));
 
 export default function Youtube({ link, onStateChange }) {
   const opts = {
     playerVars: {
       autoplay: 0,
-      controls: 0,
+      controls: 1,
       modestbranding: 1,
       rel: 0,
       disablekb: 1,
@@ -31,27 +24,6 @@ export default function Youtube({ link, onStateChange }) {
     }
   };
 
-  // const playerRef = useRef(null);
-
-  // Handle when the player is ready
-  // const handleOnReady = (event) => {
-  //   playerRef.current = event.target; // Store player instance
-  // };
-
-  // // Play video
-  // const handlePlay = () => {
-  //   if (playerRef.current) {
-  //     playerRef.current.playVideo();
-  //   }
-  // };
-
-  // // Stop video
-  // const handleStop = () => {
-  //   if (playerRef.current) {
-  //     playerRef.current.stopVideo();
-  //   }
-  // };
-
   return (
     <Grid container direction="row" pr={1} width="100%" className="bg-color">
       <Grid width="100%">
@@ -59,6 +31,7 @@ export default function Youtube({ link, onStateChange }) {
           videoId={link}
           id={link}
           opts={opts}
+          style={{ position: 'relative' }}
           className="youtube-player-video"
           iframeClassName="w-100"
           onStateChange={handleStateChange} // Pass the event handler

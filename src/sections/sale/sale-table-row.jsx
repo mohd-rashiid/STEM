@@ -245,7 +245,7 @@ export default function SaleTableRow({
 
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {total_price_without_tax ? `₹${total_price_without_tax}` : '---'}
+              {total_price_without_tax ? `₹${total_price_without_tax?.toFixed(2)}` : '---'}
             </Typography>
           </TableCell>
 
@@ -254,7 +254,7 @@ export default function SaleTableRow({
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
                 {total_tax_amount ? `₹${total_tax_amount}` : '---'}
               </Typography>
-              <Typography variant="caption">{total_tax_amount && `%${tax_percentage}`}</Typography>
+              <Typography variant="caption">{total_tax_amount && `${tax_percentage}%`}</Typography>
             </Stack>
           </TableCell>
           <TableCell>

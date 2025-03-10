@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 
-import { Typography } from '@mui/material';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
+import { Stack, Typography } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
 
 import { paths } from 'src/routes/routes/paths';
@@ -63,18 +63,18 @@ export default function EarningTableRow({
         />
       </TableCell>
       <TableCell align="left">
-        <Typography variant="body2">
-          <Typography component="span" variant="body2" sx={{ marginRight: 0.5 }}>
+        <Stack direction="column">
+          <Typography variant="body2">
             {handleSaleItemName().charAt(0).toUpperCase() +
               handleSaleItemName().slice(1).toLowerCase()}
           </Typography>
-          ({sale_item_type})
-        </Typography>
+          <Label sx={{ width: 'fit-content' }}>{sale_item_type}</Label>
+        </Stack>
       </TableCell>
 
       <TableCell align="left">
         <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-          {currency} {total_price_without_tax}
+          {currency} {total_price_without_tax?.toFixed(2)}
         </Typography>
       </TableCell>
       <TableCell>

@@ -348,8 +348,8 @@ export default function SubscriptionCrud({
             type="number"
             label="Total Amount"
             value={
-              selectedSchoolData?.lab_model?.price ||
-              selectedSchoolData?.lab_model?.offer_price?.toFixed(2)
+              selectedSchoolData?.lab_model?.offer_price?.toFixed(2) ||
+              selectedSchoolData?.lab_model?.price
             }
           />
         </Stack>
