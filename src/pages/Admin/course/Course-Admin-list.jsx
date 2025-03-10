@@ -170,8 +170,7 @@ export default function Course() {
       value: 'academy_course',
       label: 'Lab Model',
       color: 'warning',
-      count: courseList?.count?.academyCourseCount
-      ,
+      count: courseList?.count?.academyCourseCount,
     },
     // {
     //   value: 'product',

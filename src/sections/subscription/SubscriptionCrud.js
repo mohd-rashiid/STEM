@@ -289,7 +289,7 @@ export default function SubscriptionCrud({
           />
         </Stack>
       )}
-      
+
       <Stack spacing={2} direction="row" mb="24px">
         <TextField
           name="start_date"
