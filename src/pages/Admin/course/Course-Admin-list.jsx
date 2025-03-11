@@ -115,8 +115,8 @@ export default function Course() {
     { id: 'status', label: 'Status' },
     { id: 'action', label: 'Action' },
   ];
-  
-  if (sort === 'academy_course'||sort === 'all') {
+
+  if (sort === 'academy_course' || sort === 'all') {
     TABLE_HEAD.splice(2, 0, { id: 'base_price', label: 'Base Price' });
     TABLE_HEAD.splice(3, 0, { id: 'price', label: 'Price' });
   }
