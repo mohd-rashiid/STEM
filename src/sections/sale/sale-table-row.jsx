@@ -136,20 +136,19 @@ export default function SaleTableRow({
             />
           </TableCell>
           {partnerType === 'country_head' && (tab === 'subpartner' || !tab) && (
-            <>
-              <TableCell align="left">
-                <Link to={paths.dashboard.partner_view(partner?._id)}>
-                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                    {partner?.name}
-                  </Typography>
-                </Link>
-              </TableCell>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner_type?.title || '---'}
+            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+              <Link to={paths.dashboard.partner_view(partner?._id)}>
+                <Typography
+                  sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
                 </Typography>
-              </TableCell>
-            </>
+              </Link>
+              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
+                {partner_type?.title || partner?.type || '---'}
+              </Typography>
+            </TableCell>
           )}
 
           {sale_item?.course && (
