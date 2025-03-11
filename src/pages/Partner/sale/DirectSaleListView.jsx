@@ -83,7 +83,7 @@ export default function DirectPartnerSaleListView({ filterData }) {
     { id: 'amount', label: 'Amount(Excl.Tax) ' },
     { id: 'tax', label: 'Tax ' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'status', label: 'Status' },
+    // { id: 'status', label: 'Status' },
   ];
 
   const TABLE_HEAD_COUNTRY = [
@@ -93,7 +93,7 @@ export default function DirectPartnerSaleListView({ filterData }) {
     { id: 'amount', label: 'Amount(Excl.Tax)' },
     { id: 'tax', label: 'Tax' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'status', label: 'Status' },
+    // { id: 'status', label: 'Status' },
     { id: '' },
   ];
 

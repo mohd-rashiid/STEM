@@ -273,11 +273,12 @@ export default function SaleTableRow({
             </Typography>
           </TableCell>
 
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              ₹ {total_commission?.toFixed(2)}
-            </Typography>
-            {/* <Label
+          {role === 'super_admin' && (
+            <TableCell>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                ₹ {total_commission?.toFixed(2)}
+              </Typography>
+              {/* <Label
               variant="soft"
               color={
                 (status === 'approved' && 'success') ||
@@ -288,8 +289,8 @@ export default function SaleTableRow({
             >
               {status}
             </Label> */}
-          </TableCell>
-
+            </TableCell>
+          )}
           {partnerType === 'country_head' && (
             <TableCell>
               <Iconify
