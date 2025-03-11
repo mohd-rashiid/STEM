@@ -101,11 +101,11 @@ export default function PartneredCommission() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'country', label: 'Country ' },
+    { id: 'type', label: 'Type ' },
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Income' },
     { id: 'hierarchy_commission', label: 'Hierarchy Income' },
     // { label: 'Sale Item Type', key: 'sale_item_type' },
-    { id: 'type', label: 'Type ' },
     { id: 'priority', label: 'Priority ' },
     { id: '', label: '' },
   ];

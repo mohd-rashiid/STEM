@@ -311,13 +311,13 @@ export default function SettingsForm() {
                 label="Currency Symbol"
               />
             </Stack>
-            <Stack spacing={1.5}>
+            {/* <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="tax_percentage"
                 label="Tax Percentage"
               />
-            </Stack>
+            </Stack> */}
           </Stack>
         </Card>
       </Grid>

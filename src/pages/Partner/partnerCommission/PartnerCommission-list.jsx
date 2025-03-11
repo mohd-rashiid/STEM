@@ -104,11 +104,10 @@ export default function PartneredCommission() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     // { id: 'createDate', label: 'Joined On' },
-
+    { id: 'type', label: 'Type' },
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Commission' },
     { id: 'hierarchy_commission', label: 'Hierarchy Commission' },
-    { id: 'type', label: 'Type' },
     { id: 'priority', label: 'Priority' },
   ];
   if (role === 'super_admin') {
