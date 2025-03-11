@@ -103,25 +103,23 @@ export default function Course() {
     to: '',
   });
 
-  const [sort, setSort] = useState('');
+  const [sort, setSort] = useState('all');
 
   const [tableData, setTableData] = useState([]);
   const totalPage = courseList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    // { id: 'createDate', label: 'Created at' },
-    // { id: 'images', label: 'Image' },
     { id: 'title', label: 'Title' },
-    { id: 'base_price', label: 'Base Price' },
-    { id: 'price', label: 'Price' },
-    // { id: 'description', label: 'Description' },
     { id: 'type', label: 'Course Type' },
-    // { id: 'lab_model', label: 'Lab Model' },
-    { id: 'active', label: 'Active' },
-    { id: '', label: '' },
+    { id: 'status', label: 'Status' },
+    { id: 'action', label: 'Action' },
   ];
-
+  
+  if (sort === 'academy_course'||sort === 'all') {
+    TABLE_HEAD.splice(2, 0, { id: 'base_price', label: 'Base Price' });
+    TABLE_HEAD.splice(3, 0, { id: 'price', label: 'Price' });
+  }
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -157,17 +155,15 @@ export default function Course() {
 
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
-  console.log('courseList =>', courseList);
-
   const TABS = [
     {
-      value: '',
+      value: 'all',
       label: 'All',
       color: 'info',
       count: courseList?.count?.activeCount,
     },
     {
-      value: 'academy_course',
+      value: 'school_course',
       label: 'Lab Model',
       color: 'warning',
       count: courseList?.count?.academyCourseCount,
@@ -180,7 +176,7 @@ export default function Course() {
     // },
 
     {
-      value: 'school_course',
+      value: 'academy_course',
       label: 'Academy',
       color: 'error',
       count: courseList?.count?.schoolCourseCount,
