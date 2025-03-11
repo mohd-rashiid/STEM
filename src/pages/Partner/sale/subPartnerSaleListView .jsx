@@ -94,7 +94,7 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
     // { id: 'partner_type', label: 'Partner Type' },
     { id: 'sale_item', label: 'Sale Item' },
     { id: 'amount', label: 'Amount(Excl.Tax) ' },
-    { id: 'tax', label: 'Tax (percentage)' },
+    { id: 'tax', label: 'Tax' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
     { id: '' },

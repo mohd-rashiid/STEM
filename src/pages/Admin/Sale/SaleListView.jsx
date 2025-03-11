@@ -91,9 +91,10 @@ export default function SaleListView() {
 
   TABLE_HEAD.push(
     { id: 'amount', label: 'Amount (Excl.Tax)' },
-    { id: 'tax', label: 'Tax (Percentage) ' },
+    { id: 'tax', label: 'Tax' },
     { id: 'total_price', label: 'Total' },
-    { id: 'sale_status', label: 'Status' },
+    { id: 'commission', label: 'Commission' },
+    // { id: 'sale_status', label: 'Status' },
     { id: '', label: '' }
   );
   useEffect(() => {

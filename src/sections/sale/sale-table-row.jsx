@@ -42,7 +42,7 @@ export default function SaleTableRow({
   const {
     createdAt,
     total_price,
-    status,
+    // status,
     type,
     partner,
     partner_type,
@@ -55,6 +55,7 @@ export default function SaleTableRow({
     total_price_without_tax,
     total_tax_amount,
     tax_percentage,
+    total_commission,
   } = row;
   // const navigate = useNavigate();
 
@@ -257,21 +258,26 @@ export default function SaleTableRow({
           </TableCell>
 
           <TableCell align="left">
-            <Stack direction="column" spacing={1}>
+            <Stack direction="row" spacing={0.5}>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {total_tax_amount ? `₹${total_tax_amount}` : '---'}
+                {total_tax_amount ? `₹${total_tax_amount?.toFixed(2)}` : '---'}
               </Typography>
-              <Typography variant="caption">{total_tax_amount && `${tax_percentage}%`}</Typography>
+              <Typography variant="caption">
+                {total_tax_amount && `(${tax_percentage}%)`}
+              </Typography>
             </Stack>
           </TableCell>
           <TableCell>
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            <Typography sx={{ textTransform: 'capitalize', fontWeight: 'bold' }} variant="caption">
               ₹ {amount}
             </Typography>
           </TableCell>
 
           <TableCell>
-            <Label
+            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              ₹ {total_commission?.toFixed(2)}
+            </Typography>
+            {/* <Label
               variant="soft"
               color={
                 (status === 'approved' && 'success') ||
@@ -281,7 +287,7 @@ export default function SaleTableRow({
               }
             >
               {status}
-            </Label>
+            </Label> */}
           </TableCell>
 
           {partnerType === 'country_head' && (
