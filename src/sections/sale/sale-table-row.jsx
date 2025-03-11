@@ -224,22 +224,30 @@ export default function SaleTableRow({
                   typography: 'caption',
                 }}
               />
-              <Label>{type}</Label>
+              <Label color="warning">{type}</Label>
             </Typography>
           </TableCell>
 
           {role === 'super_admin' && !minimal && (
-            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
-              <Typography
-                sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
-                variant="caption"
-              >
-                {partner?.name || '---'}
-              </Typography>
-
-              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
-                {partner?.type ? formatText(partner.type) : '---'}
-              </Typography>
+            <TableCell align="left">
+              <Stack spacing={0.5}>
+                {' '}
+                {/* Reduce spacing */}
+                <Typography
+                  sx={{
+                    textTransform: 'capitalize',
+                    fontWeight: 'bold',
+                    fontSize: '13px',
+                    marginBottom: 0,
+                  }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
+                </Typography>
+                <Typography sx={{ textTransform: 'capitalize', marginBottom: 0 }} variant="caption">
+                  {partner?.type ? formatText(partner.type) : '---'}
+                </Typography>
+              </Stack>
             </TableCell>
           )}
 
