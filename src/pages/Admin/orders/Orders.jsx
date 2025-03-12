@@ -69,6 +69,7 @@ export default function CourseOrders() {
   const [type, setType] = useState('');
 
   const [selectedStudent, setSelectedStudent] = useState('');
+  const [selectedCourse, setSelectedCourse] = useState('');
 
   const { loading, allOrders, ExcelData, orderCount } = useSelector((state) => ({
     loading: state.orders.loading,
@@ -121,21 +122,13 @@ export default function CourseOrders() {
       search: searchText || '',
       date: sortDate,
       limit: storedRowsPerPage || table.rowsPerPage,
+      course: selectedCourse?.value,
       student: selectedStudent?.value,
       dispatch,
       status: type,
     };
     dispatch(getAllCourseOrders(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    storedRowsPerPage,
-    table.rowsPerPage,
-    selectedStudent?.value,
-    sortDate,
-    type,
-  ]);
+  }, [dispatch, searchText, table.page, storedRowsPerPage, table.rowsPerPage, selectedStudent?.value, sortDate, type, selectedCourse?.value]);
 
   useEffect(() => {
     setTableData(allOrders?.courseorders);
@@ -351,6 +344,7 @@ export default function CourseOrders() {
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             isSearchAvailable
             setSelectedStudent={setSelectedStudent}
+            setSelectedCourse={setSelectedCourse}
             dateFilter={{ state: sortDate, setState: setSortDate }}
           />
 

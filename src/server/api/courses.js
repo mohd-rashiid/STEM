@@ -86,6 +86,8 @@ export const updateCourseDetails = createAsyncThunk(
   'course/update',
   async ({ state, CourseId, dispatch, navigate }) => {
     try {
+      console.log('state', state);
+      
       const URL = `/course/admin/${CourseId}`;
 
       const response = await put(URL, state);
@@ -93,7 +95,6 @@ export const updateCourseDetails = createAsyncThunk(
         if (navigate) {
           navigate(paths?.dashboard?.course);
         }
-
         dispatch(activeSnack({ type: 'success', message: 'Course updated Successfully' }));
         return response;
       }

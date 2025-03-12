@@ -25,7 +25,7 @@ import {
 
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
-import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
+import { PdfUploadCustom } from 'src/components/CustomFields/pdfUploadNew';
 import FormProvider, { RHFEditor, RHFCheckbox, RHFTextField } from 'src/components/hook-form';
 
 CreateSubContentDialog.propTypes = {
@@ -50,6 +50,8 @@ export default function CreateSubContentDialog({
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
   }));
+
+  console.log('isUpdate', isUpdate);
 
   const handleClose = () => {
     setOpen(false);
@@ -163,7 +165,7 @@ export default function CreateSubContentDialog({
         training_pdf_url: trainingPdfPreview,
         pdf_url: pdfPreview,
         course: params?.id,
-        main_content: contentId,
+        main_content: contentId?._id,
         is_sub_content: true,
       },
       dispatch,
@@ -178,7 +180,7 @@ export default function CreateSubContentDialog({
         training_pdf_url: trainingPdfPreview,
         pdf_url: pdfPreview,
         course: params?.id,
-        main_content: contentId,
+        main_content: contentId?._id,
         is_sub_content: true,
       },
       ContentId: isUpdate?._id,
@@ -316,7 +318,28 @@ export default function CreateSubContentDialog({
           <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
             <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
           </Stack>
-
+          <Stack spacing={1.5}>
+            <Grid container spacing={1.5}>
+              <Grid item xs={12} md={6}>
+                <RHFTextField
+                  name="priority"
+                  label="Priority"
+                  type="number"
+                  placeholder="Priority"
+                  fullWidth
+                />
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <RHFTextField
+                  name="video_url"
+                  label="YouTube Id"
+                  type="text"
+                  placeholder="YouTube video URL"
+                  fullWidth
+                />
+              </Grid>
+            </Grid>
+          </Stack>
           <Stack spacing={1.5}>
             {/* <RHFTextField
       name="description"
@@ -329,26 +352,15 @@ export default function CreateSubContentDialog({
             <Typography variant="subtitle2">Description</Typography>
             <RHFEditor simple name="description" />
           </Stack>
-          <Stack spacing={1.5}>
-            <RHFTextField
-              name="priority"
-              label="Priority"
-              type="number"
-              placeholder="Priority"
-              sx={{ width: '100%' }}
-            />
-            <RHFTextField
-              name="video_url"
-              label="Youtube Video Id"
-              type="text"
-              placeholder="Youtube video url"
-            />
-          </Stack>
 
           <Grid container spacing={1.5}>
-            <Grid item md={6} lg={6}>
+            <Grid item md={6} lg={12}>
+              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
+                Upload Study Material
+              </Typography>
+
               <PdfUploadCustom
-                uploadUrl="/stemxpert"
+                uploadUrl=""
                 setImagesPreview={setPdfPreview}
                 imagesPreview={pdfPreview}
                 title="Upload Pdf"
@@ -360,7 +372,10 @@ export default function CreateSubContentDialog({
                 width="100%"
               />
             </Grid>
-            <Grid item md={6} lg={6}>
+            <Grid item md={6} lg={12}>
+              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
+                Upload Training PDF
+              </Typography>
               <PdfUploadCustom
                 uploadUrl="stemxpert"
                 setImagesPreview={setTrainingPdfPreview}
@@ -406,14 +421,17 @@ export default function CreateSubContentDialog({
   );
   return (
     <div>
-      <Dialog
-        fullScreen={fullScreen}
-        open={open}
-        // onClose={handleClose}
-        aria-labelledby="responsive-dialog-title"
-      >
+      <Dialog fullScreen={fullScreen}  open={open} aria-labelledby="responsive-dialog-title">
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Sub-Content' : 'Create Sub-Content'}
+          <Stack direction="row" sx={{ mt: 0.5 }}>
+            <Typography sx={{ fontSize: '14px', fontWeight: 400, color: '#637381' }}>
+              Content:
+            </Typography>
+            <Typography sx={{ fontSize: '14px', fontWeight: 500, ml: 0.5 }}>
+              {contentId?.title}
+            </Typography>
+          </Stack>
         </DialogTitle>
         <DialogContent sx={{ minWidth: '500px' }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>

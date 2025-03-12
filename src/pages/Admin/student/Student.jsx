@@ -26,6 +26,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllStudents, getStudentCoursesForAdmin } from 'src/server/api/student';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -147,30 +148,7 @@ export default function Student() {
     selectedCourse?.value,
     sortDate,
   ]);
-
-  useEffect(() => {
-    const credentials = {
-      page: table.page + 1,
-      search: searchText || '',
-      date: sortDate,
-
-      limit: storedRowsPerPage || table.rowsPerPage,
-
-      school: selectedCourse?.value,
-      student_type: '',
-      dispatch,
-    };
-    dispatch(getAllStudents(credentials));
-  }, [
-    dispatch,
-    searchText,
-    table.page,
-    storedRowsPerPage,
-    table.rowsPerPage,
-    selectedCourse?.value,
-    sortDate,
-  ]);
-
+    
   useEffect(() => {
     if (type === 'COURSE') {
       const credentials = {
@@ -279,6 +257,7 @@ export default function Student() {
   }, [dispatch, searchText, selectedCourse?.value]);
 
   useEffect(() => {
+    if (type === 'COURSE') {
     const credentials = {
       module_type: 'student_course',
       sort: '',
@@ -295,7 +274,8 @@ export default function Student() {
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedCourse?.value]);
+  }
+  }, [dispatch, searchText, selectedCourse?.value, type]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -321,11 +301,13 @@ export default function Student() {
       label: 'All',
       value: 'all',
       count: studentsList?.total,
+      color: 'success',
     },
     {
       label: 'Course',
       value: 'COURSE',
-      count: '',
+      count: studentsCourses?.total,
+      color: 'warning',
     },
   ];
 
@@ -410,7 +392,20 @@ export default function Student() {
             }}
           >
             {TABS?.map((tab) => (
-              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+              <Tab
+                key={tab.value}
+                value={tab.value}
+                label={tab.label}
+                iconPosition="end"
+                icon={
+                  <Label
+                    variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
+                    color={tab.color}
+                  >
+                    {tab.count}
+                  </Label>
+                }
+              />
             ))}
           </Tabs>
 

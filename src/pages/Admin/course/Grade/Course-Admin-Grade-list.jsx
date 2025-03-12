@@ -134,7 +134,7 @@ export default function CourseGradeList() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => {}; 
 
   const handleEditRow = useCallback(
     (id) => {
@@ -168,15 +168,18 @@ export default function CourseGradeList() {
       label: 'All',
       value: 'all',
       count: courseGradeCount?.allCount,
+      color:'success'
     },
     {
       label: 'Published',
       value: 'active',
+      color:'warning',
       count: courseGradeCount?.activeCount,
     },
     {
       label: 'Draft',
       value: 'inActive',
+      color:'error',
       count: courseGradeCount?.inActiveCount,
     },
   ];

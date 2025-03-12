@@ -5,12 +5,12 @@ import { activeSnack } from '../store/common';
 
 export const getAllCourseOrders = createAsyncThunk(
   'course-order/list',
-  async ({ page, search, date, limit, student, dispatch, status }) => {
+  async ({ page, search, date, limit, student,course, dispatch, status }) => {
     try {
       const response = await get(
         `/course-order/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
           limit || 5
-        }&student=${student || ''}&dateFrom=${date?.from || ''}&dateTo=${date?.to || ''}&status=${status || ''}`
+        }&student=${student || ''}&course=${course || ''}&dateFrom=${date?.from || ''}&dateTo=${date?.to || ''}&status=${status || ''}`
       );
       if (response) {
         return response;

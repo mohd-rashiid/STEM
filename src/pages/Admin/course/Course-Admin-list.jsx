@@ -77,7 +77,6 @@ export default function Course() {
     courseList: state.Course.course,
     ExcelData: state.excel.ExcelData,
   }));
-  console.log(courseList);
   const theme = useTheme();
 
   const identifier = 'admin-course';
@@ -420,6 +419,7 @@ export default function Course() {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             setSelectedLabModel={setSelectedLabModel}
             setPage={setPage}
+            setSort={setSort}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult
@@ -540,6 +540,7 @@ export default function Course() {
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
                       sort={sort}
+                      setSort={setSort}
                     />
                   ))}
                 </TableBody>

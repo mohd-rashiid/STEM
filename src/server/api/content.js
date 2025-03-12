@@ -13,7 +13,12 @@ export const createContent = createAsyncThunk(
         handleClose();
         handleClear();
         dispatch(activeSnack({ type: 'success', message: 'Content created successfully' }));
+        const credentials = {
+          courseId: response?.course,
 
+          dispatch,
+        };
+        dispatch(getAllBulkContents(credentials));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -93,7 +98,14 @@ export const updateContentDetails = createAsyncThunk(
         if (handleClear) {
           handleClear();
         }
+        const credentials = {
+          courseId: response?.course,
+
+          dispatch,
+        };
+
         dispatch(activeSnack({ type: 'success', message: 'Content updated Successfully' }));
+        dispatch(getAllBulkContents(credentials));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -108,6 +120,11 @@ export const deleteContent = createAsyncThunk('content/delete', async ({ Content
   try {
     const response = await del(`/content/admin/${ContentId}/`);
     if (response) {
+      const credentials = {
+        courseId: response?.course,
+        dispatch,
+      };
+      dispatch(getAllBulkContents(credentials));
       dispatch(activeSnack({ type: 'success', message: 'Content deleted Successfully' }));
       return response?._id;
     }

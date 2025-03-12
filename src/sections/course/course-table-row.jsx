@@ -2,11 +2,13 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
+import { Box, Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
 // import { useBoolean } from 'src/hooks/use-boolean';
+
+import { useState } from 'react';
 
 import { updateCourseDetails } from 'src/server/api/courses';
 
@@ -23,23 +25,29 @@ export default function CourseTableRow({
   page,
   rowsPerPage,
   sort,
+  setSort,
 }) {
   const { title, _id, is_active, price, offer_price, base_price, is_academy_course, lab_model } =
     row;
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
   // const confirm = useBoolean();
   // const popover = usePopover();
 
-  const handleToggleActive = (e, value) => {
+  const [isActive, setIsActive] = useState(is_active);
+
+  const handleToggleActive = (e) => {
+    const newActiveState = !isActive; // Toggle the state
+    setIsActive(newActiveState); // Update UI immediately
+
     const UpdateCredentials = {
-      state: { title: row?.title, is_active: value },
+      state: { title: row?.title, is_active: newActiveState },
       CourseId: _id,
       dispatch,
     };
     dispatch(updateCourseDetails(UpdateCredentials));
   };
-  console.log('sort', sort);
 
   const handleViewClick = (id) => {
     navigate(paths.dashboard.course_view(id));
@@ -75,28 +83,36 @@ export default function CourseTableRow({
         </>
       )}
       <TableCell align="center">
-        <Stack flexDirection="column">
+        <Stack sx={{ alignItems: 'center' }}>
           <Label
             color={is_academy_course ? 'info' : 'default'}
             sx={{
               borderRadius: '6px',
               padding: '4px 8px',
+              width: 'fit-content',
             }}
           >
             {is_academy_course ? 'Academy' : 'Lab Model'}
           </Label>
-          {!is_academy_course && lab_model?.title && (
+          {!is_academy_course  && (
             <Typography variant="caption" sx={{ fontSize: '12px', fontWight: 400, mt: 0.5 }}>
-              {lab_model.title}
+              {lab_model?.title}
             </Typography>
           )}
         </Stack>
       </TableCell>
 
       <TableCell>
-        <Stack flexDirection="column" alignItems="start">
-          <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
-          <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+        <Stack flexDirection="column" alignItems="center">
+          <Switch checked={is_active} onChange={handleToggleActive} />
+          <Box
+            sx={{
+              minWidth: 80,
+              textAlign: 'center',
+            }}
+          >
+            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          </Box>
         </Stack>
       </TableCell>
 
@@ -121,4 +137,5 @@ CourseTableRow.propTypes = {
   page: PropTypes.number,
   rowsPerPage: PropTypes.number,
   sort: PropTypes.string,
+  setSort: PropTypes.func,
 };

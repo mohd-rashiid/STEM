@@ -105,24 +105,27 @@ export default function CourseCategoryList() {
     { id: 'active', label: 'Active' },
     { id: '', label: '' },
   ];
-
   const TABS = [
     {
       label: 'All',
       value: 'all',
       count: courseCategoryCount?.allCount,
+      color:'success'
     },
     {
       label: 'Published',
       value: 'active',
+      color:'warning',
       count: courseCategoryCount?.activeCount,
     },
     {
       label: 'Draft',
       value: 'inActive',
+      color:'error',
       count: courseCategoryCount?.inActiveCount,
     },
   ];
+  
 
   useEffect(() => {
     const credentials = {
@@ -195,7 +198,7 @@ export default function CourseCategoryList() {
         />
       )}
       <CustomBreadcrumbs
-        heading="Category"
+        heading="Course Categories"
         links={[
           {
             name: 'Dashboard',

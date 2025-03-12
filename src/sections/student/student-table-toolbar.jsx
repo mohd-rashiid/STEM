@@ -4,16 +4,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import MenuItem from '@mui/material/MenuItem';
+import {Autocomplete } from '@mui/material';
+// import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
-import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { getAllCourses } from 'src/server/api/courses';
 import { getAllStudents } from 'src/server/api/student';
 
 import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ export default function StudentTableToolbar({
   dateFilter,
   tab,
 }) {
-  const popover = usePopover();
+  // const popover = usePopover();
   // const dispatch = useDispatch();
   const [courseSearchText, setCourseSearchText] = useState('');
   const [studentSearchText, setStudentSearchText] = useState('');
@@ -91,7 +91,7 @@ export default function StudentTableToolbar({
   ];
 
   const handleAutocompleteChangeStudent = (e, newValue) => {
-    setSelectedCourse(newValue || '');
+    setSelectedStudent(newValue || '');
   };
 
   const handleTextFieldChangeStudent = (event) => {
@@ -117,7 +117,7 @@ export default function StudentTableToolbar({
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
+        justifyContent={tab === 'COURSE' ? 'space-between' : 'flex-end'}
         direction={{
           xs: 'column',
           md: 'row',
@@ -127,160 +127,13 @@ export default function StudentTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="filled"
-            inputProps={{ maxLength: 4 }}
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setStateValue({
-                ...stateValue,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="filled"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setStateValue({
-                ...stateValue,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack>
-        {tab === 'COURSE' && (
-          <Stack lg={3}>
-            <Autocomplete
-              id="school-select-demo"
-              sx={{ width: 300 }}
-              options={optionCourse}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeCourse}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Course"
-                  onChange={handleTextFieldChangeCourse}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
-        )}
-
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
-
-        {isSearchAvailable && tab !== 'COURSE' ? (
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={6}
-          >
+        {isSearchAvailable && tab !== 'COURSE' && (
+          <Stack direction="row" alignItems="center" spacing={2} sx={{ width: 300 }}>
             <TextField
               fullWidth
-              // value={filters.name}
-              className="small-select"
               onChange={handleFilterName}
               placeholder="Search Students"
+              size='small'
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -290,69 +143,72 @@ export default function StudentTableToolbar({
               }}
             />
           </Stack>
-        ) : (
-          <Autocomplete
-            id="school-select-demo"
-            sx={{ width: 300 }}
-            options={optionStudents}
-            autoHighlight
+        )}
+
+        <Stack direction="row" spacing={2} sx={{ flexGrow: tab === 'COURSE' ? 0 : 1 }}>
+          <TextField
+            name="date"
+            label="From Date"
             size="small"
-            className="small-select"
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChangeStudent}
-            renderOption={(props, option) => (
-              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label="Students"
-                onChange={handleTextFieldChangeStudent}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
-              />
-            )}
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setStateValue({ ...stateValue, from: e.target.value })
+            }
+            sx={{ width: 180 }}
           />
+          <TextField
+            name="date"
+            label="To Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) =>
+              setStateValue({ ...stateValue, to: e.target.value })
+            }
+            sx={{ width: 180 }}
+          />
+        </Stack>
+
+        {tab === 'COURSE' && (
+          <Stack direction="row" spacing={2}>
+            <Autocomplete
+              sx={{ width: 250 }}
+              options={optionCourse}
+              autoHighlight
+              size="small"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeCourse}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="All Course"
+                  onChange={handleTextFieldChangeCourse}
+                />
+              )}
+            />
+            <Autocomplete
+              sx={{ width: 250 }}
+              options={optionStudents}
+              autoHighlight
+              size="small"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeStudent}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="All Students"
+                  onChange={handleTextFieldChangeStudent}
+                />
+              )}
+            />
+          </Stack>
         )}
       </Stack>
 
-      <CustomPopover
-        open={popover.open}
-        onClose={popover.onClose}
-        arrow="right-top"
-        sx={{ width: 140 }}
-      >
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:printer-minimalistic-bold" />
-          Print
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:import-bold" />
-          Import
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:export-bold" />
-          Export
-        </MenuItem>
-      </CustomPopover>
+      {/* Keep the existing CustomPopover */}
     </>
   );
 }

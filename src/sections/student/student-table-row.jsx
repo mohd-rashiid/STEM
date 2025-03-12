@@ -48,9 +48,7 @@ export default function StudentTableRow({
   const popover = usePopover();
   const { role } = useGetRoles();
   const navigate = useNavigate();
-
-  console.log(row);
-
+  
   const phoneNumber = country_code ? `+${country_code} ${phone}` : phone;
 
   const handleDeleteConfirmClick = (id) => {
