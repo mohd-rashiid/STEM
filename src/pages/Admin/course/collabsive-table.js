@@ -281,13 +281,12 @@ function CollapsibleTableRow({
   };
 
   const handleDelete = () => {
-
     dispatch(deleteContent({ ContentId: row?._id, dispatch }));
     confirm.onFalse();
   };
 
   const handleDeleteSubcontent = (item) => {
-    console.log('delete item',item);
+    console.log('delete item', item);
 
     dispatch(deleteContent({ ContentId: item?._id, dispatch }));
     // confirm.onFalse();

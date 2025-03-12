@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import {Autocomplete } from '@mui/material';
+import { Autocomplete } from '@mui/material';
 // import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -133,7 +133,7 @@ export default function StudentTableToolbar({
               fullWidth
               onChange={handleFilterName}
               placeholder="Search Students"
-              size='small'
+              size="small"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -153,9 +153,7 @@ export default function StudentTableToolbar({
             type="date"
             variant="filled"
             InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setStateValue({ ...stateValue, from: e.target.value })
-            }
+            onChange={(e) => setStateValue({ ...stateValue, from: e.target.value })}
             sx={{ width: 180 }}
           />
           <TextField
@@ -165,9 +163,7 @@ export default function StudentTableToolbar({
             type="date"
             variant="filled"
             InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setStateValue({ ...stateValue, to: e.target.value })
-            }
+            onChange={(e) => setStateValue({ ...stateValue, to: e.target.value })}
             sx={{ width: 180 }}
           />
         </Stack>
@@ -182,11 +178,7 @@ export default function StudentTableToolbar({
               getOptionLabel={(option) => option.label}
               onChange={handleAutocompleteChangeCourse}
               renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="All Course"
-                  onChange={handleTextFieldChangeCourse}
-                />
+                <TextField {...params} label="All Course" onChange={handleTextFieldChangeCourse} />
               )}
             />
             <Autocomplete

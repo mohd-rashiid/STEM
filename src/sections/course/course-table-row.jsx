@@ -94,7 +94,7 @@ export default function CourseTableRow({
           >
             {is_academy_course ? 'Academy' : 'Lab Model'}
           </Label>
-          {!is_academy_course  && (
+          {!is_academy_course && (
             <Typography variant="caption" sx={{ fontSize: '12px', fontWight: 400, mt: 0.5 }}>
               {lab_model?.title}
             </Typography>

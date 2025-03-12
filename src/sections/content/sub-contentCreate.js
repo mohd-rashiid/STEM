@@ -421,7 +421,7 @@ export default function CreateSubContentDialog({
   );
   return (
     <div>
-      <Dialog fullScreen={fullScreen}  open={open} aria-labelledby="responsive-dialog-title">
+      <Dialog fullScreen={fullScreen} open={open} aria-labelledby="responsive-dialog-title">
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Sub-Content' : 'Create Sub-Content'}
           <Stack direction="row" sx={{ mt: 0.5 }}>

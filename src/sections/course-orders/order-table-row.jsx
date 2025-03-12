@@ -105,14 +105,14 @@ export default function OrderTableRow({
         <TableCell align="left">
           <Typography variant="body2">{price || 0}</Typography>
         </TableCell>
-        <TableCell align='center'>
+        <TableCell align="center">
           {/* <Label variant="soft" color={is_paid ? 'success': 'default'}>
           {is_paid ? 'Paid' : 'Unpaid'}
           </Label> */}
-         
-            <Label color={is_paid?'success':'default'} sx={{width:'74px'}}>
-              {is_paid ? 'Paid' : 'Unpaid'}
-            </Label>
+
+          <Label color={is_paid ? 'success' : 'default'} sx={{ width: '74px' }}>
+            {is_paid ? 'Paid' : 'Unpaid'}
+          </Label>
         </TableCell>
 
         <TableCell sx={{ px: 1 }}>

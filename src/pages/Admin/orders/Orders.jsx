@@ -128,7 +128,17 @@ export default function CourseOrders() {
       status: type,
     };
     dispatch(getAllCourseOrders(credentials));
-  }, [dispatch, searchText, table.page, storedRowsPerPage, table.rowsPerPage, selectedStudent?.value, sortDate, type, selectedCourse?.value]);
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedStudent?.value,
+    sortDate,
+    type,
+    selectedCourse?.value,
+  ]);
 
   useEffect(() => {
     setTableData(allOrders?.courseorders);

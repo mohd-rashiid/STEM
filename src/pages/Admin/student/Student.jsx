@@ -148,7 +148,7 @@ export default function Student() {
     selectedCourse?.value,
     sortDate,
   ]);
-    
+
   useEffect(() => {
     if (type === 'COURSE') {
       const credentials = {
@@ -258,23 +258,23 @@ export default function Student() {
 
   useEffect(() => {
     if (type === 'COURSE') {
-    const credentials = {
-      module_type: 'student_course',
-      sort: '',
-      date: '',
-      search: searchText || '',
-      partner: '',
-      partner_type: '',
-      lab_model: '',
-      status: '',
-      type: '',
-      country: '',
-      school: selectedCourse?.value,
-      classID: '',
-      dispatch,
-    };
-    dispatch(getExcelDetails(credentials));
-  }
+      const credentials = {
+        module_type: 'student_course',
+        sort: '',
+        date: '',
+        search: searchText || '',
+        partner: '',
+        partner_type: '',
+        lab_model: '',
+        status: '',
+        type: '',
+        country: '',
+        school: selectedCourse?.value,
+        classID: '',
+        dispatch,
+      };
+      dispatch(getExcelDetails(credentials));
+    }
   }, [dispatch, searchText, selectedCourse?.value, type]);
 
   const headers = [

@@ -110,22 +110,21 @@ export default function CourseCategoryList() {
       label: 'All',
       value: 'all',
       count: courseCategoryCount?.allCount,
-      color:'success'
+      color: 'success',
     },
     {
       label: 'Published',
       value: 'active',
-      color:'warning',
+      color: 'warning',
       count: courseCategoryCount?.activeCount,
     },
     {
       label: 'Draft',
       value: 'inActive',
-      color:'error',
+      color: 'error',
       count: courseCategoryCount?.inActiveCount,
     },
   ];
-  
 
   useEffect(() => {
     const credentials = {

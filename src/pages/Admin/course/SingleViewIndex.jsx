@@ -106,7 +106,7 @@ export default function CourseSingleView() {
         <Grid item xs={12} md={4}>
           {/* Course Type Card */}
           <Card sx={{ p: 2, height: '100%' }}>
-            <Stack direction="row" justifyContent='space-between' spacing={3} mt={1}>
+            <Stack direction="row" justifyContent="space-between" spacing={3} mt={1}>
               <Typography
                 variant="subtitle1"
                 sx={{ fontSize: '12px', color: '#637381' }}
@@ -120,7 +120,7 @@ export default function CourseSingleView() {
               </Label>
             </Stack>
             {!CourseDetails?.is_academy_course && (
-              <Stack direction="row" justifyContent='space-between' spacing={3} mt={2}>
+              <Stack direction="row" justifyContent="space-between" spacing={3} mt={2}>
                 <Typography variant="subtitle1" sx={{ fontSize: '12px', color: '#637381' }} mb={1}>
                   Lab Model :
                 </Typography>
@@ -131,7 +131,7 @@ export default function CourseSingleView() {
             )}
             {CourseDetails?.is_academy_course && (
               <>
-                <Stack direction="row" justifyContent='space-between' spacing={3} mt={2}>
+                <Stack direction="row" justifyContent="space-between" spacing={3} mt={2}>
                   <Typography
                     variant="subtitle1"
                     sx={{ fontSize: '12px', color: '#637381' }}
@@ -146,7 +146,7 @@ export default function CourseSingleView() {
                       : ''}
                   </Label>{' '}
                 </Stack>
-                <Stack direction="row" justifyContent='space-between' spacing={3} mt={2}>
+                <Stack direction="row" justifyContent="space-between" spacing={3} mt={2}>
                   <Typography
                     variant="subtitle1"
                     sx={{ fontSize: '12px', color: '#637381' }}

@@ -146,7 +146,6 @@ export default function OrderTableToolbar({
   );
 }
 
-
 OrderTableToolbar.propTypes = {
   isSearchAvailable: PropTypes.bool,
   // filters: PropTypes.object,

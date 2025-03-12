@@ -118,7 +118,9 @@ export default function CourseTableToolbar({
           />
         )}
         <Stack direction="row" alignItems="center" spacing={1}>
-          <Typography variant="body2" sx={{fontWeight:600, fontSize:'12px'}}>View All Drafts</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '12px' }}>
+            View All Drafts
+          </Typography>
           <FormControlLabel
             control={<Switch checked={viewAllDrafts} onChange={handleSwitchChange} />}
             label=""

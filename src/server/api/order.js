@@ -5,7 +5,7 @@ import { activeSnack } from '../store/common';
 
 export const getAllCourseOrders = createAsyncThunk(
   'course-order/list',
-  async ({ page, search, date, limit, student,course, dispatch, status }) => {
+  async ({ page, search, date, limit, student, course, dispatch, status }) => {
     try {
       const response = await get(
         `/course-order/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${

@@ -87,7 +87,7 @@ export const updateCourseDetails = createAsyncThunk(
   async ({ state, CourseId, dispatch, navigate }) => {
     try {
       console.log('state', state);
-      
+
       const URL = `/course/admin/${CourseId}`;
 
       const response = await put(URL, state);
