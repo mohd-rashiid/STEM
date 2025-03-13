@@ -82,8 +82,8 @@ export default function CourseTableRow({
           </TableCell>
         </>
       )}
-      <TableCell align="center">
-        <Stack sx={{ alignItems: 'center' }}>
+      <TableCell align="left">
+        <Stack sx={{ alignItems: 'left' }}>
           <Label
             color={is_academy_course ? 'info' : 'default'}
             sx={{
@@ -95,7 +95,7 @@ export default function CourseTableRow({
             {is_academy_course ? 'Academy' : 'Lab Model'}
           </Label>
           {!is_academy_course && (
-            <Typography variant="caption" sx={{ fontSize: '12px', fontWight: 400, mt: 0.5 }}>
+            <Typography variant="caption"  sx={{ fontSize: '12px', fontWight: 400, ml:1.5, mt: 0.5 }}>
               {lab_model?.title}
             </Typography>
           )}
@@ -103,12 +103,12 @@ export default function CourseTableRow({
       </TableCell>
 
       <TableCell>
-        <Stack flexDirection="column" alignItems="center">
+        <Stack flexDirection="column" alignItems="left">
           <Switch checked={is_active} onChange={handleToggleActive} />
           <Box
             sx={{
               minWidth: 80,
-              textAlign: 'center',
+              textAlign: 'left',
             }}
           >
             <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>

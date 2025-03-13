@@ -6,6 +6,7 @@ import {
   createContent,
   deleteContent,
   getAllContents,
+  softDeleteContent,
   getContentDetails,
   getAllBulkContents,
   updateContentDetails,
@@ -205,6 +206,27 @@ export const contentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // soft delete content
+    [softDeleteContent.pending]: (state) => {
+      state.loading = true;
+    },
+
+    [softDeleteContent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.contents;
+      const modifiedContentList = {
+        ...jsonState,
+        contents: jsonState.contents?.filter((contents) => contents._id !== action.payload),
+      };
+      state.loading = false;
+      state.contents = modifiedContentList;
+      state.error = {};
+    },
+
+    [softDeleteContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    
     // public
     [getAcademyContentDetails.pending]: (state) => {
       state.loading = true;

@@ -11,7 +11,7 @@ import { Box, Card, Grid, Stack, Divider, CardMedia, Typography } from '@mui/mat
 
 import { paths } from 'src/routes/routes/paths';
 
-import { fDate } from 'src/utils/format-time';
+import { fDateTime } from 'src/utils/format-time';
 
 import { getOrderDetails } from 'src/server/api/order';
 
@@ -167,7 +167,7 @@ export default function OrderSingleView() {
               {/* Partner Details Column */}
               <Grid item xs={12} md={4}>
                 <Card sx={{ border: ' 1px solid #919EAB33', p: 2, height: '156px' }}>
-                  <Stack spacing={2}>
+                  <Stack spacing={1}>
                     <Typography color="text.primary" fontSize={18} fontWeight={700}>
                       Partner
                     </Typography>
@@ -205,6 +205,12 @@ export default function OrderSingleView() {
                         View
                       </Button>
                     )} */}
+                    </Stack>
+
+                    <Stack direction="row" alignItems="center">
+                      <Label color="warning" sx={{ mb: 2 }}>
+                        {orderDetails?.partner?.partner_type?.title || '---'}
+                      </Label>
                     </Stack>
 
                     {/* <Stack direction="row" alignItems="center">
@@ -258,6 +264,7 @@ export default function OrderSingleView() {
                     <Stack direction="row" alignItems="center" spacing={1.2}>
                       <LocalPhoneIcon sx={{ color: '#637381', height: '12px', width: '12px' }} />
                       <Typography sx={{ olor: '#212B36' }} fontSize={14} fontWeight={400}>
+                        +{orderDetails?.student?.country_code}{' '}
                         {orderDetails?.student?.phone || '---'}
                       </Typography>
                     </Stack>
@@ -295,7 +302,7 @@ export default function OrderSingleView() {
                       Paid At
                     </Typography>
                     <Typography color="text.primary" fontSize={14} fontWeight={400}>
-                      : {fDate(orderDetails?.paid_at) || '---'}
+                      : {orderDetails?.paid_at ? fDateTime(orderDetails.paid_at) : '---'}
                     </Typography>
                   </Stack>
                   <Stack direction="row" alignItems="center">
@@ -303,7 +310,7 @@ export default function OrderSingleView() {
                       Payment ID
                     </Typography>
                     <Typography color="text.primary" fontSize={14} fontWeight={400}>
-                      : {orderDetails?.payment_id || '---'}
+                      : {orderDetails?.transaction?.payment_transaction_id || '---'}
                     </Typography>
                   </Stack>
                 </Stack>
@@ -329,12 +336,16 @@ export default function OrderSingleView() {
                         {orderDetails?.billing_address?.email &&
                           `${orderDetails.billing_address.email}, `}
                         <br />
+                        {orderDetails?.billing_address?.district&&
+                        `${orderDetails.billing_address.district?.name}, `}
                         {orderDetails?.billing_address?.state &&
-                          `${orderDetails.billing_address.state}, `}
+                          `${orderDetails.billing_address.state?.name}, `}
+                           {orderDetails?.billing_address?.pincode &&
+                          `${orderDetails.billing_address.pincode}, `}
                         {orderDetails?.billing_address?.pincode &&
                           `${orderDetails.billing_address.pincode}`}
                         {orderDetails?.billing_address?.country &&
-                          `${orderDetails.billing_address.country}, `}
+                          `${orderDetails.billing_address.country?.name}, `}
                       </Typography>
                     </Typography>
                   </Stack>
@@ -350,11 +361,11 @@ export default function OrderSingleView() {
                 <Grid item xs={12} md={3}>
                   <CardMedia
                     component="img"
-                    image={orderDetails?.course?.image || '/assets/placeholder.jpg'}
+                    image={orderDetails?.course?.images[0]?.url|| '/assets/placeholder.jpg'}
                     sx={{
                       borderRadius: 1,
-                      minHeight: 140,
-                      width: '100%',
+                      height: 140,
+                      width: '140px',
                       objectFit: 'cover',
                     }}
                   />
@@ -372,27 +383,21 @@ export default function OrderSingleView() {
 
                         {/* Grades and Categories Stack */}
                         <Stack spacing={1.5}>
-                          <Stack spacing={0.5}>
-                            <Typography variant="body2" color="text.secondary">
-                              Grades
-                            </Typography>
+                          <Stack spacing={0.5}>                         
                             <Stack direction="row" spacing={0.5} flexWrap="wrap">
-                              {orderDetails?.grades?.map((grade, index) => (
+                              {orderDetails?.course?.grades?.map((grade, index) => (
                                 <Label key={index} sx={{ mb: 0.5 }}>
-                                  {grade}
+                                  {grade?.title}
                                 </Label>
                               ))}
                             </Stack>
                           </Stack>
 
                           <Stack spacing={0.5}>
-                            <Typography variant="body2" color="text.secondary">
-                              Categories
-                            </Typography>
                             <Stack direction="row" spacing={0.5} flexWrap="wrap">
-                              {orderDetails?.categories?.map((category, index) => (
+                              {orderDetails?.course?.categories?.map((category, index) => (
                                 <Label key={index} sx={{ mb: 0.5 }}>
-                                  {category}
+                                  {category?.title}
                                 </Label>
                               ))}
                             </Stack>

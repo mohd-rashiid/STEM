@@ -32,8 +32,6 @@ export const PdfUploadCustom = ({
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = 4;
 
-  console.log('isUpdate file ulaod', isUpdate);
-
   const [fileSizeIssue, setFileSizeIssue] = useState('');
   const [deleteLoad, setDeleteLoad] = useState({
     status: false,

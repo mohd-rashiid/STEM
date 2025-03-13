@@ -34,6 +34,7 @@ CreateSubContentDialog.propTypes = {
   setOpenContentId: PropTypes.func,
   isUpdate: PropTypes.object,
   contentId: PropTypes.any,
+  handleToggleCollabse: PropTypes.any,
 };
 
 export default function CreateSubContentDialog({
@@ -42,6 +43,7 @@ export default function CreateSubContentDialog({
   isUpdate,
   setOpenContentId,
   contentId,
+  handleToggleCollabse
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -51,7 +53,6 @@ export default function CreateSubContentDialog({
     loading: state.country.loading,
   }));
 
-  console.log('isUpdate', isUpdate);
 
   const handleClose = () => {
     setOpen(false);
@@ -184,9 +185,11 @@ export default function CreateSubContentDialog({
         is_sub_content: true,
       },
       ContentId: isUpdate?._id,
+      is_sub_content: true,
       dispatch,
       handleClose,
       handleClear,
+      handleToggleCollabse
     };
 
     if (isUpdate?._id) {
@@ -310,6 +313,7 @@ export default function CreateSubContentDialog({
               label="Youtube Video Id"
               type="text"
               placeholder="Youtube video url"
+              required
             />
           </Stack>
         </>
@@ -335,6 +339,7 @@ export default function CreateSubContentDialog({
                   label="YouTube Id"
                   type="text"
                   placeholder="YouTube video URL"
+                  required
                   fullWidth
                 />
               </Grid>

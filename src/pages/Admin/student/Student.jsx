@@ -23,10 +23,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 import { getAllStudents, getStudentCoursesForAdmin } from 'src/server/api/student';
 
-import Label from 'src/components/label';
+// import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -151,13 +151,16 @@ export default function Student() {
 
   useEffect(() => {
     if (type === 'COURSE') {
+      const filterData = {
+        course: selectedCourse?.value,
+        student: selectedStudent?.value,
+      };
       const credentials = {
         page: table.page + 1,
         search: searchText || '',
         date: sortDate,
         limit: storedRowsPerPage || table.rowsPerPage,
-        course: selectedCourse?.value,
-        student: selectedStudent?.value,
+        state: {filterData},
         dispatch,
       };
       dispatch(getStudentCoursesForAdmin(credentials));
@@ -253,7 +256,7 @@ export default function Student() {
       classID: '',
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
+    dispatch(getExcelDetailsV3(credentials));
   }, [dispatch, searchText, selectedCourse?.value]);
 
   useEffect(() => {
@@ -273,7 +276,7 @@ export default function Student() {
         classID: '',
         dispatch,
       };
-      dispatch(getExcelDetails(credentials));
+      dispatch(getExcelDetailsV3(credentials));
     }
   }, [dispatch, searchText, selectedCourse?.value, type]);
 
@@ -397,14 +400,14 @@ export default function Student() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-                icon={
-                  <Label
-                    variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
-                    color={tab.color}
-                  >
-                    {tab.count}
-                  </Label>
-                }
+                // icon={
+                //   <Label
+                //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
+                //     color={tab.color}
+                //   >
+                //     {tab.count}
+                //   </Label>
+                // }
               />
             ))}
           </Tabs>

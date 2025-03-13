@@ -50,7 +50,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   };
   const dispatch = useDispatch();
 
-  // partner type
+    // partner type
   // const [selectedCourse, setSelectedCourse] = useState('');
   // const [searchValueCourse, setSearchValueCourse] = useState('');
 
@@ -65,12 +65,17 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   };
 
   const ContentSchema = Yup.object().shape({
-    title: Yup.string().required(),
+    title: Yup.string().required('Title is required'),
     description: Yup.string(),
     priority: Yup.number(),
     type: Yup.string(),
-    video_url: Yup.string(),
+    video_url: Yup.string().when('is_preview', {
+      is: true,
+      then: (schema) => schema.required('Video URL is required for preview content'),
+      otherwise: (schema) => schema,
+    }),
     is_youtube: Yup.bool(),
+    is_preview: Yup.boolean(),
   });
 
   const defaultValues = useMemo(() => {
@@ -297,6 +302,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
               label="Youtube Video Id"
               type="text"
               placeholder="Youtube video url"
+              required={watch('is_preview')}
             />
           </Stack>
         </>

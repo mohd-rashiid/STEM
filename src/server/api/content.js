@@ -5,11 +5,14 @@ import { activeSnack } from '../store/common';
 
 export const createContent = createAsyncThunk(
   'content/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, handleClose, handleClear, handleToggleCollabse, is_sub_content }) => {
     try {
       const URL = `/content/admin/new`;
       const response = await post(URL, state);
       if (response) {
+        if (is_sub_content) {
+          handleToggleCollabse();
+        }
         handleClose();
         handleClear();
         dispatch(activeSnack({ type: 'success', message: 'Content created successfully' }));
@@ -134,6 +137,29 @@ export const deleteContent = createAsyncThunk('content/delete', async ({ Content
     throw error?.response?.data?.message;
   }
 });
+
+export const softDeleteContent = createAsyncThunk(
+  'content/soft/delete',
+  async ({ ContentId, dispatch }) => {
+    try {
+      const response = await del(`/content/admin/delete/${ContentId}/`);
+      if (response) {
+        const credentials = {
+          courseId: response?.course,
+          dispatch,
+        };
+        dispatch(getAllBulkContents(credentials));
+        dispatch(activeSnack({ type: 'success', message: 'Content deleted Successfully' }));
+        return response?._id;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 // public
 
 export const getAcademyContentDetails = createAsyncThunk(

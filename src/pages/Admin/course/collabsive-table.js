@@ -35,7 +35,7 @@ import {
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import trainingPdfimage from 'src/assets/other/training-kit-pdf.svg';
-import { deleteContent, getAllBulkContents, updateContentDetails } from 'src/server/api/content';
+import {  softDeleteContent, getAllBulkContents, updateContentDetails } from 'src/server/api/content';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -254,8 +254,6 @@ function CollapsibleTableRow({
   const dispatch = useDispatch();
   const confirm = useBoolean();
 
-  console.log('row=>', row);
-
   const handleEditClick = (item) => {
     setOpenCreateContentDialog(true);
     setOpenContentId(item);
@@ -280,21 +278,30 @@ function CollapsibleTableRow({
     );
   };
 
-  const handleDelete = () => {
-    dispatch(deleteContent({ ContentId: row?._id, dispatch }));
+  const handleDelete = (item) => {
+    console.log('item dfgffdf',item);
+    
+    if(item?._id){
+      dispatch(softDeleteContent({ ContentId: item?._id, dispatch }));
+
+    }
     confirm.onFalse();
   };
 
-  const handleDeleteSubcontent = (item) => {
-    console.log('delete item', item);
+  const handleDeleteContetent = () =>{
+    handleDelete(row)
+  }
 
-    dispatch(deleteContent({ ContentId: item?._id, dispatch }));
-    // confirm.onFalse();
-  };
+  // const handleDeleteSubcontent = (item) => {
+  //   console.log('delete item', item);
+
+  //   dispatch(deleteContent({ ContentId: item?._id, dispatch }));
+  //   // confirm.onFalse();
+  // };
 
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const handleToggleCollabse = () => {
+  const handleToggleCollabse = () => {    
     setIsExpanded((prev) => !prev);
     collapsible.onToggle();
   };
@@ -307,6 +314,7 @@ function CollapsibleTableRow({
           setOpen={setOpenCreateSubContentDialog}
           open={openCreateSubContentDialog}
           contentId={row}
+          handleToggleCollabse={handleToggleCollabse}
         />
       )}
 
@@ -459,7 +467,7 @@ function CollapsibleTableRow({
                           <IconButton onClick={() => handleEditSubcontentClick(subItem)}>
                             <Iconify icon="solar:pen-bold" />
                           </IconButton>
-                          <IconButton onClick={handleDeleteSubcontent(subItem)}>
+                          <IconButton onClick={()=>handleDelete(subItem)}>
                             <Iconify icon="mdi:delete" color="gray" fontSize={20} />
                           </IconButton>
                         </TableCell>
@@ -477,7 +485,7 @@ function CollapsibleTableRow({
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
-        onConfirmClick={handleDelete}
+        onConfirmClick={handleDeleteContetent}
         content="Are you sure you want to delete?"
         // action={
         //   <Button variant="contained" color="error" onClick={handleDelete}>
