@@ -43,7 +43,7 @@ export default function CreateSubContentDialog({
   isUpdate,
   setOpenContentId,
   contentId,
-  handleToggleCollabse
+  handleToggleCollabse,
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -52,7 +52,6 @@ export default function CreateSubContentDialog({
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
   }));
-
 
   const handleClose = () => {
     setOpen(false);
@@ -189,7 +188,7 @@ export default function CreateSubContentDialog({
       dispatch,
       handleClose,
       handleClear,
-      handleToggleCollabse
+      handleToggleCollabse,
     };
 
     if (isUpdate?._id) {

@@ -336,11 +336,11 @@ export default function OrderSingleView() {
                         {orderDetails?.billing_address?.email &&
                           `${orderDetails.billing_address.email}, `}
                         <br />
-                        {orderDetails?.billing_address?.district&&
-                        `${orderDetails.billing_address.district?.name}, `}
+                        {orderDetails?.billing_address?.district &&
+                          `${orderDetails.billing_address.district?.name}, `}
                         {orderDetails?.billing_address?.state &&
                           `${orderDetails.billing_address.state?.name}, `}
-                           {orderDetails?.billing_address?.pincode &&
+                        {orderDetails?.billing_address?.pincode &&
                           `${orderDetails.billing_address.pincode}, `}
                         {orderDetails?.billing_address?.pincode &&
                           `${orderDetails.billing_address.pincode}`}
@@ -361,7 +361,7 @@ export default function OrderSingleView() {
                 <Grid item xs={12} md={3}>
                   <CardMedia
                     component="img"
-                    image={orderDetails?.course?.images[0]?.url|| '/assets/placeholder.jpg'}
+                    image={orderDetails?.course?.images[0]?.url || '/assets/placeholder.jpg'}
                     sx={{
                       borderRadius: 1,
                       height: 140,
@@ -383,7 +383,7 @@ export default function OrderSingleView() {
 
                         {/* Grades and Categories Stack */}
                         <Stack spacing={1.5}>
-                          <Stack spacing={0.5}>                         
+                          <Stack spacing={0.5}>
                             <Stack direction="row" spacing={0.5} flexWrap="wrap">
                               {orderDetails?.course?.grades?.map((grade, index) => (
                                 <Label key={index} sx={{ mb: 0.5 }}>

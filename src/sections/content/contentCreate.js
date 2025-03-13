@@ -50,7 +50,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   };
   const dispatch = useDispatch();
 
-    // partner type
+  // partner type
   // const [selectedCourse, setSelectedCourse] = useState('');
   // const [searchValueCourse, setSearchValueCourse] = useState('');
 

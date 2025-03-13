@@ -226,7 +226,7 @@ export const contentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    
+
     // public
     [getAcademyContentDetails.pending]: (state) => {
       state.loading = true;

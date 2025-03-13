@@ -160,7 +160,7 @@ export default function Student() {
         search: searchText || '',
         date: sortDate,
         limit: storedRowsPerPage || table.rowsPerPage,
-        state: {filterData},
+        state: { filterData },
         dispatch,
       };
       dispatch(getStudentCoursesForAdmin(credentials));

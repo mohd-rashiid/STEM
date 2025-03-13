@@ -35,7 +35,11 @@ import {
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import trainingPdfimage from 'src/assets/other/training-kit-pdf.svg';
-import {  softDeleteContent, getAllBulkContents, updateContentDetails } from 'src/server/api/content';
+import {
+  softDeleteContent,
+  getAllBulkContents,
+  updateContentDetails,
+} from 'src/server/api/content';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -279,18 +283,17 @@ function CollapsibleTableRow({
   };
 
   const handleDelete = (item) => {
-    console.log('item dfgffdf',item);
-    
-    if(item?._id){
-      dispatch(softDeleteContent({ ContentId: item?._id, dispatch }));
+    console.log('item dfgffdf', item);
 
+    if (item?._id) {
+      dispatch(softDeleteContent({ ContentId: item?._id, dispatch }));
     }
     confirm.onFalse();
   };
 
-  const handleDeleteContetent = () =>{
-    handleDelete(row)
-  }
+  const handleDeleteContetent = () => {
+    handleDelete(row);
+  };
 
   // const handleDeleteSubcontent = (item) => {
   //   console.log('delete item', item);
@@ -301,7 +304,7 @@ function CollapsibleTableRow({
 
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const handleToggleCollabse = () => {    
+  const handleToggleCollabse = () => {
     setIsExpanded((prev) => !prev);
     collapsible.onToggle();
   };
@@ -467,7 +470,7 @@ function CollapsibleTableRow({
                           <IconButton onClick={() => handleEditSubcontentClick(subItem)}>
                             <Iconify icon="solar:pen-bold" />
                           </IconButton>
-                          <IconButton onClick={()=>handleDelete(subItem)}>
+                          <IconButton onClick={() => handleDelete(subItem)}>
                             <Iconify icon="mdi:delete" color="gray" fontSize={20} />
                           </IconButton>
                         </TableCell>
