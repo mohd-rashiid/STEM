@@ -93,7 +93,7 @@ export default function SaleTableRow({
 
       case 'school':
         return {
-          title: school?.name,
+          title: school?.lab_model?.title,
           subtitle: '',
         };
 
