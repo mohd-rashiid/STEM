@@ -32,8 +32,6 @@ export default function CourseSingleView() {
     dispatch(getCourseDetails(credentials));
   }, [dispatch, params.id]);
 
-  console.log('CourseDetails', CourseDetails);
-
   return (
     <Container maxWidth={settings.themeStretch ? false : 'xl'}>
       <CustomBreadcrumbs

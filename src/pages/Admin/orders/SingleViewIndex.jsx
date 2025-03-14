@@ -446,7 +446,7 @@ export default function OrderSingleView() {
                               Subtotal
                             </Typography>
                             <Typography variant="body2" fontSize="12px">
-                              ₹{orderDetails?.total_price}
+                              ₹{orderDetails?.total_price_without_tax.toFixed(2)}
                             </Typography>
                           </Stack>
 

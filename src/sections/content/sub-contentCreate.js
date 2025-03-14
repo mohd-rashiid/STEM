@@ -92,6 +92,7 @@ export default function CreateSubContentDialog({
         video_url: isUpdate?.video_url || '',
         is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
+        is_preview: isUpdate?.is_preview,
       };
     }
     return {
@@ -111,6 +112,7 @@ export default function CreateSubContentDialog({
     isUpdate?.type,
     isUpdate?.video_url,
     isUpdate?.is_youtube,
+    isUpdate?.is_preview,
     isFree,
   ]);
 
@@ -140,7 +142,6 @@ export default function CreateSubContentDialog({
 
   const {
     reset,
-    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -204,8 +205,6 @@ export default function CreateSubContentDialog({
   useEffect(() => {
     reset({});
   }, [reset]);
-
-  const is_preview = watch('is_preview');
 
   const isUpdateData = !!isUpdate?._id;
   const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
@@ -301,51 +300,35 @@ export default function CreateSubContentDialog({
         </Stack> */}
       </Stack>
 
-      {is_preview ? (
-        <>
-          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-          </Stack>
-          <Stack>
-            <RHFTextField
-              name="video_url"
-              label="Youtube Video Id"
-              type="text"
-              placeholder="Youtube video url"
-              required
-            />
-          </Stack>
-        </>
-      ) : (
-        <>
-          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-          </Stack>
-          <Stack spacing={1.5}>
-            <Grid container spacing={1.5}>
-              <Grid item xs={12} md={6}>
-                <RHFTextField
-                  name="priority"
-                  label="Priority"
-                  type="number"
-                  placeholder="Priority"
-                  fullWidth
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <RHFTextField
-                  name="video_url"
-                  label="YouTube Id"
-                  type="text"
-                  placeholder="YouTube video URL"
-                  required
-                  fullWidth
-                />
-              </Grid>
+      <>
+        <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+          <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <Grid container spacing={1.5}>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="priority"
+                label="Priority"
+                type="number"
+                placeholder="Priority"
+                fullWidth
+              />
             </Grid>
-          </Stack>
-          <Stack spacing={1.5}>
-            {/* <RHFTextField
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="video_url"
+                label="YouTube Id"
+                type="text"
+                placeholder="YouTube video URL"
+                required
+                fullWidth
+              />
+            </Grid>
+          </Grid>
+        </Stack>
+        <Stack spacing={1.5}>
+          {/* <RHFTextField
       name="description"
       type="text"
       placeholder="Description"
@@ -353,50 +336,49 @@ export default function CreateSubContentDialog({
       multiline
       rows={4}
     /> */}
-            <Typography variant="subtitle2">Description</Typography>
-            <RHFEditor simple name="description" />
-          </Stack>
+          <Typography variant="subtitle2">Description</Typography>
+          <RHFEditor simple name="description" />
+        </Stack>
 
-          <Grid container spacing={1.5}>
-            <Grid item md={6} lg={12}>
-              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
-                Upload Study Material
-              </Typography>
+        <Grid container spacing={1.5}>
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
+              Upload Study Material
+            </Typography>
 
-              <PdfUploadCustom
-                uploadUrl=""
-                setImagesPreview={setPdfPreview}
-                imagesPreview={pdfPreview}
-                title="Upload Pdf"
-                // isMultiple
-                onChangeUpdate={updateContentWhenFileChange}
-                isUpdate={isUpdateData}
-                // isLogo={true}
-                imageSize={4}
-                width="100%"
-              />
-            </Grid>
-            <Grid item md={6} lg={12}>
-              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
-                Upload Training PDF
-              </Typography>
-              <PdfUploadCustom
-                uploadUrl="stemxpert"
-                setImagesPreview={setTrainingPdfPreview}
-                imagesPreview={trainingPdfPreview}
-                title="Upload Training PDF"
-                onChangeUpdate={updateContentWhenMaterialChange}
-                isUpdate={isUpdateData}
-                // isMultiple
-                // isLogo={true}
-                imageSize={4}
-                width="100%"
-                // isUpdate={isUpdateData}
-              />
-            </Grid>
+            <PdfUploadCustom
+              uploadUrl=""
+              setImagesPreview={setPdfPreview}
+              imagesPreview={pdfPreview}
+              title="Upload Pdf"
+              // isMultiple
+              onChangeUpdate={updateContentWhenFileChange}
+              isUpdate={isUpdateData}
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+            />
           </Grid>
-        </>
-      )}
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
+              Upload Training PDF
+            </Typography>
+            <PdfUploadCustom
+              uploadUrl="stemxpert"
+              setImagesPreview={setTrainingPdfPreview}
+              imagesPreview={trainingPdfPreview}
+              title="Upload Training PDF"
+              onChangeUpdate={updateContentWhenMaterialChange}
+              isUpdate={isUpdateData}
+              // isMultiple
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+              // isUpdate={isUpdateData}
+            />
+          </Grid>
+        </Grid>
+      </>
 
       <Stack
         direction="row"

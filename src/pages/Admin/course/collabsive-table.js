@@ -89,6 +89,10 @@ export function CollapsibleTable() {
     contents: state.content.contents,
   }));
 
+  const totalPage = contents?.total;
+  const identifier = 'admin-contents';
+
+
   useEffect(() => {
     setTableData(contents?.contents);
   }, [contents]);
@@ -229,15 +233,16 @@ export function CollapsibleTable() {
           </Scrollbar>
         </TableContainer>
       </Card>{' '}
-      <TablePaginationCustom
-        count={tableData?.length || 0}
-        page={table.page}
-        rowsPerPage={table.rowsPerPage}
-        onPageChange={table.onChangePage}
-        onRowsPerPageChange={table.onChangeRowsPerPage}
-        dense={table.dense}
-        onChangeDense={table.onChangeDense}
-      />
+       <TablePaginationCustom
+            count={totalPage || 0}
+            page={table.page}
+            rowsPerPage={table.rowsPerPage}
+            onPageChange={table.onChangePage}
+            onRowsPerPageChange={table.onChangeRowsPerPage}
+            dense={table.dense}
+            onChangeDense={table.onChangeDense}
+            identifier={identifier}
+          />
     </Card>
   );
 }
@@ -305,6 +310,8 @@ function CollapsibleTableRow({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleToggleCollabse = () => {
+    console.log('collabse function');
+    
     setIsExpanded((prev) => !prev);
     collapsible.onToggle();
   };

@@ -88,6 +88,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         video_url: isUpdate?.video_url || '',
         is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
+        is_preview: isUpdate?.is_preview
+
       };
     }
     return {
@@ -99,16 +101,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       is_youtube: true,
       is_free: true,
     };
-  }, [
-    isUpdate?._id,
-    isUpdate?.title,
-    isUpdate?.description,
-    isUpdate?.priority,
-    isUpdate?.type,
-    isUpdate?.video_url,
-    isUpdate?.is_youtube,
-    isFree,
-  ]);
+  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.priority, isUpdate?.type, isUpdate?.video_url, isUpdate?.is_youtube, isUpdate?.is_preview, isFree]);
 
   useEffect(() => {
     setIsFree(isUpdate?.is_free);
@@ -291,7 +284,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         </Stack> */}
       </Stack>
 
-      {is_preview ? (
+      {/* {is_preview ? (
         <>
           <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
             <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
@@ -306,7 +299,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
             />
           </Stack>
         </>
-      ) : (
+      ) : ( */}
         <>
           <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
             <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
@@ -329,6 +322,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
                   type="text"
                   placeholder="YouTube video URL"
                   fullWidth
+                  required={is_preview}
                 />
               </Grid>
             </Grid>
@@ -385,7 +379,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
             </Grid>
           </Grid>
         </>
-      )}
+      {/* )} */}
 
       <Stack
         direction="row"
