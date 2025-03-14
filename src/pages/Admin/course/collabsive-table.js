@@ -315,11 +315,11 @@ function CollapsibleTableRow({
     collapsible.onToggle();
   };
   useEffect(() => {
-    if (subContents?.some(content => content._id === createdContent?._id)) {
+    if (subContents?.some((content) => content._id === createdContent?._id)) {
       setIsExpanded(true);
     }
   }, [createdContent, subContents]);
-  
+
   return (
     <>
       {openCreateSubContentDialog && (

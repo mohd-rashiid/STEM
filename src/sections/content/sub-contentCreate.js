@@ -175,7 +175,6 @@ export default function CreateSubContentDialog({
       handleClose,
       handleClear,
       handleToggleCollabse,
-
     };
 
     const UpdateCredentials = {
@@ -411,9 +410,13 @@ export default function CreateSubContentDialog({
   return (
     <div>
       <Dialog fullScreen={fullScreen} open={open} aria-labelledby="responsive-dialog-title">
-      <IconButton aria-label="close" onClick={handleClose} sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}>
+        <IconButton
+          aria-label="close"
+          onClick={handleClose}
+          sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}
+        >
           <CloseIcon sx={{ fontSize: '20px' }} />
-          </IconButton>
+        </IconButton>
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Sub-Content' : 'Create Sub-Content'}
           <Stack direction="row" sx={{ mt: 0.5 }}>

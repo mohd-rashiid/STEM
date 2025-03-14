@@ -425,9 +425,13 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <IconButton aria-label="close" onClick={handleClose} sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}>
-                  <CloseIcon sx={{ fontSize: '20px' }} />
-                  </IconButton>
+        <IconButton
+          aria-label="close"
+          onClick={handleClose}
+          sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}
+        >
+          <CloseIcon sx={{ fontSize: '20px' }} />
+        </IconButton>
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Content' : 'Create Content'}
         </DialogTitle>

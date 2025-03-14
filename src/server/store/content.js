@@ -30,7 +30,7 @@ export const contentSlice = createSlice({
     academyContentsAll: {},
     contentDetails: {},
     academycontentDetails: {},
-    createdContent:{}
+    createdContent: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -57,7 +57,7 @@ export const contentSlice = createSlice({
           : [action.payload],
       };
       state.loading = false;
-      state.createdContent=action.payload;
+      state.createdContent = action.payload;
       state.contentDetails = action.payload;
       state.contents = modifiedContentList;
       state.error = {};
@@ -261,6 +261,6 @@ export const contentSlice = createSlice({
     },
   },
 });
-export const { clearStaffError,clearContentState } = contentSlice.actions;
+export const { clearStaffError, clearContentState } = contentSlice.actions;
 
 export default contentSlice.reducer;
