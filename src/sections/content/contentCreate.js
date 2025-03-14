@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
+import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
@@ -17,6 +18,7 @@ import {
   Button,
   Switch,
   Typography,
+  IconButton,
   DialogTitle,
   DialogContent,
 } from '@mui/material';
@@ -88,8 +90,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         video_url: isUpdate?.video_url || '',
         is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
-        is_preview: isUpdate?.is_preview
-
+        is_preview: isUpdate?.is_preview,
       };
     }
     return {
@@ -101,7 +102,17 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       is_youtube: true,
       is_free: true,
     };
-  }, [isUpdate?._id, isUpdate?.title, isUpdate?.description, isUpdate?.priority, isUpdate?.type, isUpdate?.video_url, isUpdate?.is_youtube, isUpdate?.is_preview, isFree]);
+  }, [
+    isUpdate?._id,
+    isUpdate?.title,
+    isUpdate?.description,
+    isUpdate?.priority,
+    isUpdate?.type,
+    isUpdate?.video_url,
+    isUpdate?.is_youtube,
+    isUpdate?.is_preview,
+    isFree,
+  ]);
 
   useEffect(() => {
     setIsFree(isUpdate?.is_free);
@@ -300,35 +311,35 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           </Stack>
         </>
       ) : ( */}
-        <>
-          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-          </Stack>
-          <Stack spacing={1.5}>
-            <Grid container spacing={1.5}>
-              <Grid item xs={12} md={6}>
-                <RHFTextField
-                  name="priority"
-                  label="Priority"
-                  type="number"
-                  placeholder="Priority"
-                  fullWidth
-                />
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <RHFTextField
-                  name="video_url"
-                  label="YouTube Id"
-                  type="text"
-                  placeholder="YouTube video URL"
-                  fullWidth
-                  required={is_preview}
-                />
-              </Grid>
+      <>
+        <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+          <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <Grid container spacing={1.5}>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="priority"
+                label="Priority"
+                type="number"
+                placeholder="Priority"
+                fullWidth
+              />
             </Grid>
-          </Stack>
-          <Stack spacing={1.5}>
-            {/* <RHFTextField
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="video_url"
+                label="YouTube Id"
+                type="text"
+                placeholder="YouTube video URL"
+                fullWidth
+                required={is_preview}
+              />
+            </Grid>
+          </Grid>
+        </Stack>
+        <Stack spacing={1.5}>
+          {/* <RHFTextField
       name="description"
       type="text"
       placeholder="Description"
@@ -336,49 +347,49 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
       multiline
       rows={4}
     /> */}
-            <Typography variant="subtitle2">Description</Typography>
-            <RHFEditor simple name="description" />
-          </Stack>
+          <Typography variant="subtitle2">Description</Typography>
+          <RHFEditor simple name="description" />
+        </Stack>
 
-          <Grid container spacing={1.5}>
-            <Grid item md={6} lg={12}>
-              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
-                Upload Study Material
-              </Typography>
+        <Grid container spacing={1.5}>
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
+              Upload Study Material
+            </Typography>
 
-              <PdfUploadCustom
-                uploadUrl=""
-                setImagesPreview={setPdfPreview}
-                imagesPreview={pdfPreview}
-                title="Upload Pdf"
-                // isMultiple
-                onChangeUpdate={updateContentWhenFileChange}
-                isUpdate={isUpdateData}
-                // isLogo={true}
-                imageSize={4}
-                width="100%"
-              />
-            </Grid>
-            <Grid item md={6} lg={12}>
-              <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
-                Upload Training PDF
-              </Typography>
-              <PdfUploadCustom
-                uploadUrl="stemxpert"
-                setImagesPreview={setTrainingPdfPreview}
-                imagesPreview={trainingPdfPreview}
-                title="Upload Training PDF"
-                onChangeUpdate={updateContentWhenMaterialChange}
-                isUpdate={isUpdateData}
-                // isMultiple
-                // isLogo={true}
-                imageSize={4}
-                width="100%"
-                // isUpdate={isUpdateData}
-              />
-            </Grid>
+            <PdfUploadCustom
+              uploadUrl=""
+              setImagesPreview={setPdfPreview}
+              imagesPreview={pdfPreview}
+              title="Upload Pdf"
+              // isMultiple
+              onChangeUpdate={updateContentWhenFileChange}
+              isUpdate={isUpdateData}
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+            />
           </Grid>
-        </>
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
+              Upload Training PDF
+            </Typography>
+            <PdfUploadCustom
+              uploadUrl="stemxpert"
+              setImagesPreview={setTrainingPdfPreview}
+              imagesPreview={trainingPdfPreview}
+              title="Upload Training PDF"
+              onChangeUpdate={updateContentWhenMaterialChange}
+              isUpdate={isUpdateData}
+              // isMultiple
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+              // isUpdate={isUpdateData}
+            />
+          </Grid>
+        </Grid>
+      </>
       {/* )} */}
 
       <Stack
@@ -414,6 +425,9 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
+        <IconButton aria-label="close" onClick={handleClose} sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}>
+                  <CloseIcon sx={{ fontSize: '20px' }} />
+                  </IconButton>
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Content' : 'Create Content'}
         </DialogTitle>

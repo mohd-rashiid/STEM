@@ -3,6 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
+
 export const createContent = createAsyncThunk(
   'content/create',
   async ({ state, dispatch, handleClose, handleClear, handleToggleCollabse, is_sub_content }) => {
@@ -56,7 +57,7 @@ export const getAllBulkContents = createAsyncThunk(
   async ({ page, search, limit, courseId, school, dispatch }) => {
     try {
       const response = await get(
-        `/content/admin/bulk/all?page=${page && page}&search=${search || ''}&limit=${
+        `/content/admin/bulk/all?page=${page||1}&search=${search || ''}&limit=${
           limit || 5
         }&course=${courseId ?? ''}&school=${school || ''}`
       );
@@ -140,12 +141,15 @@ export const deleteContent = createAsyncThunk('content/delete', async ({ Content
 
 export const softDeleteContent = createAsyncThunk(
   'content/soft/delete',
-  async ({ ContentId, dispatch }) => {
+  
+  async ({ ContentId, dispatch,courseId }) => {
     try {
       const response = await del(`/content/admin/delete/${ContentId}/`);
       if (response) {
         const credentials = {
-          courseId: response?.course,
+          courseId,
+          page:1,
+          search:'',
           dispatch,
         };
         dispatch(getAllBulkContents(credentials));

@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
+import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
@@ -17,6 +18,7 @@ import {
   Button,
   Switch,
   Typography,
+  IconButton,
   DialogTitle,
   DialogContent,
 } from '@mui/material';
@@ -172,6 +174,8 @@ export default function CreateSubContentDialog({
       dispatch,
       handleClose,
       handleClear,
+      handleToggleCollabse,
+
     };
 
     const UpdateCredentials = {
@@ -189,7 +193,6 @@ export default function CreateSubContentDialog({
       dispatch,
       handleClose,
       handleClear,
-      handleToggleCollabse,
     };
 
     if (isUpdate?._id) {
@@ -408,6 +411,9 @@ export default function CreateSubContentDialog({
   return (
     <div>
       <Dialog fullScreen={fullScreen} open={open} aria-labelledby="responsive-dialog-title">
+      <IconButton aria-label="close" onClick={handleClose} sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}>
+          <CloseIcon sx={{ fontSize: '20px' }} />
+          </IconButton>
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Sub-Content' : 'Create Sub-Content'}
           <Stack direction="row" sx={{ mt: 0.5 }}>

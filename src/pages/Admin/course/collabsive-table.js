@@ -84,14 +84,14 @@ export function CollapsibleTable() {
   const [openCreateContentDialog, setOpenCreateContentDialog] = useState(false);
   const [openContentId, setOpenContentId] = useState({});
 
-  const { loading, contents } = useSelector((state) => ({
+  const { loading, contents, createdContent } = useSelector((state) => ({
     loading: state.content.loading,
     contents: state.content.contents,
+    createdContent: state.content.createdContent,
   }));
 
   const totalPage = contents?.total;
   const identifier = 'admin-contents';
-
 
   useEffect(() => {
     setTableData(contents?.contents);
@@ -215,6 +215,7 @@ export function CollapsibleTable() {
               <TableBody>
                 {(tableData || []).map((row, index) => (
                   <CollapsibleTableRow
+                    createdContent={createdContent}
                     key={index}
                     row={row?.mainContent}
                     index={index}
@@ -233,16 +234,16 @@ export function CollapsibleTable() {
           </Scrollbar>
         </TableContainer>
       </Card>{' '}
-       <TablePaginationCustom
-            count={totalPage || 0}
-            page={table.page}
-            rowsPerPage={table.rowsPerPage}
-            onPageChange={table.onChangePage}
-            onRowsPerPageChange={table.onChangeRowsPerPage}
-            dense={table.dense}
-            onChangeDense={table.onChangeDense}
-            identifier={identifier}
-          />
+      <TablePaginationCustom
+        count={totalPage || 0}
+        page={table.page}
+        rowsPerPage={table.rowsPerPage}
+        onPageChange={table.onChangePage}
+        onRowsPerPageChange={table.onChangeRowsPerPage}
+        dense={table.dense}
+        onChangeDense={table.onChangeDense}
+        identifier={identifier}
+      />
     </Card>
   );
 }
@@ -253,6 +254,7 @@ function CollapsibleTableRow({
   setTableData,
   setOpenCreateContentDialog,
   setOpenContentId,
+  createdContent,
   index,
   page,
   rowsPerPage,
@@ -260,9 +262,10 @@ function CollapsibleTableRow({
   const collapsible = useBoolean();
   const [openCreateSubContentDialog, setOpenCreateSubContentDialog] = useState(false);
   const [openSubContentId, setOpenSubContentId] = useState(null);
+  const [selectedRow, setSelectedRow] = useState(null);
   const dispatch = useDispatch();
   const confirm = useBoolean();
-
+  const params = useParams();
   const handleEditClick = (item) => {
     setOpenCreateContentDialog(true);
     setOpenContentId(item);
@@ -288,10 +291,8 @@ function CollapsibleTableRow({
   };
 
   const handleDelete = (item) => {
-    console.log('item dfgffdf', item);
-
     if (item?._id) {
-      dispatch(softDeleteContent({ ContentId: item?._id, dispatch }));
+      dispatch(softDeleteContent({ ContentId: item?._id, dispatch, courseId: params?.id }));
     }
     confirm.onFalse();
   };
@@ -310,11 +311,15 @@ function CollapsibleTableRow({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const handleToggleCollabse = () => {
-    console.log('collabse function');
-    
     setIsExpanded((prev) => !prev);
     collapsible.onToggle();
   };
+  useEffect(() => {
+    if (subContents?.some(content => content._id === createdContent?._id)) {
+      setIsExpanded(true);
+    }
+  }, [createdContent, subContents]);
+  
   return (
     <>
       {openCreateSubContentDialog && (
@@ -396,7 +401,12 @@ function CollapsibleTableRow({
           <IconButton onClick={() => handleEditClick(row)}>
             <Iconify icon="solar:pen-bold" />
           </IconButton>
-          <IconButton onClick={confirm.onTrue}>
+          <IconButton
+            onClick={() => {
+              setSelectedRow(row);
+              confirm.onTrue();
+            }}
+          >
             <Iconify icon="mdi:delete" color="gray" fontSize={20} />
           </IconButton>
         </TableCell>
@@ -404,7 +414,7 @@ function CollapsibleTableRow({
 
       <TableRow>
         <TableCell colSpan={6} sx={{ py: 0 }}>
-          <Collapse in={collapsible.value} timeout="auto" unmountOnExit>
+          <Collapse in={isExpanded} timeout="auto" unmountOnExit>
             <Paper variant="outlined" sx={{ borderRadius: 1.5 }}>
               <Stack
                 direction="row"
@@ -496,7 +506,7 @@ function CollapsibleTableRow({
         onClose={confirm.onFalse}
         title="Delete"
         onConfirmClick={handleDeleteContetent}
-        content="Are you sure you want to delete?"
+        content={`Are you sure you want to delete ${selectedRow?.title}?`}
         // action={
         //   <Button variant="contained" color="error" onClick={handleDelete}>
         //     Delete
@@ -516,4 +526,5 @@ CollapsibleTableRow.propTypes = {
   index: PropTypes.any,
   page: PropTypes.any,
   rowsPerPage: PropTypes.any,
+  createdContent: PropTypes.any,
 };
