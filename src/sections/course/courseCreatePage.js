@@ -341,7 +341,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: selectedLabModel?.value,
+        lab_model: selectedLabModel?.value || null,
       },
       dispatch,
       navigate,
@@ -353,7 +353,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: selectedLabModel?.value,
+        lab_model: selectedLabModel?.value || null,
       },
       CourseId: courseDetails?._id,
       dispatch,
@@ -525,6 +525,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     {
       label: 'Malayalam',
       value: 'malayalam',
+    },
+    {
+      label: 'English',
+      value: 'english',
     },
     {
       label: 'Tamil',
