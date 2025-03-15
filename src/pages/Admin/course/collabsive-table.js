@@ -1,4 +1,3 @@
-
 import { useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
@@ -23,9 +22,7 @@ import {
   CircularProgress,
 } from '@mui/material';
 
-import {
-  getAllBulkContents,
-} from 'src/server/api/content';
+import { getAllBulkContents } from 'src/server/api/content';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -40,7 +37,7 @@ import {
 
 import CreateContentDialog from 'src/sections/content/contentCreate';
 
-import CollapsibleTableRow from './collabsable-Table-Row'
+import CollapsibleTableRow from './collabsable-Table-Row';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [

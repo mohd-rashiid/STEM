@@ -223,12 +223,12 @@ export default function CollapsibleTableRow({
                 <Table size="small">
                   <TableHead>
                     <TableRow>
-                      <TableCell>#</TableCell>
-                      <TableCell>Title</TableCell>
+                      <TableCell>No</TableCell>
+                      <TableCell>Content Title</TableCell>
                       <TableCell>Description</TableCell>
-                      <TableCell>Materials</TableCell>
+                      {/* <TableCell>Materials</TableCell> */}
                       <TableCell>Status</TableCell>
-                      <TableCell>Actions</TableCell>
+                      <TableCell>{' '}</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -237,7 +237,7 @@ export default function CollapsibleTableRow({
                         <TableCell>{k + 1}</TableCell>
                         <TableCell align="left">{subItem.title}</TableCell>
                         <TableCell align="left">{parse(subItem.description)}</TableCell>
-                        <TableCell align="center">
+                        {/* <TableCell align="center">
                           <Stack direction="row" alignItems="center" spacing={1}>
                             {subItem?.is_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
 
@@ -257,7 +257,7 @@ export default function CollapsibleTableRow({
                               />
                             )}
                           </Stack>
-                        </TableCell>
+                        </TableCell> */}
                         <TableCell align="left">
                           <Switch
                             checked={subItem?.is_active}
@@ -288,7 +288,7 @@ export default function CollapsibleTableRow({
                             sx={{ width: 160 }}
                           >
                             <MenuItem
-                              onClick={()=>handleEditSubcontentClick(subItem)}
+                              onClick={() => handleEditSubcontentClick(subItem)}
                               sx={{ color: 'text.primary' }}
                             >
                               <Iconify icon="solar:pen-bold" />
@@ -297,7 +297,10 @@ export default function CollapsibleTableRow({
 
                             <Divider sx={{ borderStyle: 'dashed' }} />
 
-                            <MenuItem onClick={()=>handleDelete(subItem)} sx={{ color: 'error.main' }}>
+                            <MenuItem
+                              onClick={() => handleDelete(subItem)}
+                              sx={{ color: 'error.main' }}
+                            >
                               <Iconify icon="solar:trash-bin-trash-bold" />
                               Delete
                             </MenuItem>
