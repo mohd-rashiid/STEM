@@ -1,19 +1,17 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import MenuItem from '@mui/material/MenuItem';
+import { Autocomplete } from '@mui/material';
 import TextField from '@mui/material/TextField';
-import { Box, Autocomplete } from '@mui/material';
 import InputAdornment from '@mui/material/InputAdornment';
 
 import { getAllStudents } from 'src/server/api/student';
 import { getAllCoursesList } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -24,7 +22,6 @@ export default function OrderTableToolbar({
   setSelectedCourse,
   dateFilter,
 }) {
-  const popover = usePopover();
   const dispatch = useDispatch();
   const { state: stateValue, setState: setStateValue } = dateFilter;
 
