@@ -42,14 +42,11 @@ export default function SaleItemTableRow({
   const directCommission = courseData?.direct_commission;
   const hierarchyCommission = courseData?.hierarchy_commission;
 
-
   const valuePrice = offer_price || price;
   const finalPrice = valuePrice;
 
-
   // Calculate without tax price value
   const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
-
 
   const finalDirectCommission = priceWithoutTax * (directCommission / 100);
   const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
@@ -123,7 +120,9 @@ export default function SaleItemTableRow({
             {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
           </TableCell>
           <TableCell>
-          <IconButton onClick={() => handleEditClick(title?.replace(/\s+/g, '-'))}>              <VisibilityIcon />
+            <IconButton onClick={() => handleEditClick(title?.replace(/\s+/g, '-'))}>
+              {' '}
+              <VisibilityIcon />
             </IconButton>
           </TableCell>
           <TableCell>

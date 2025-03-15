@@ -52,25 +52,23 @@ export default function LabmodelTableRow({
 
   const directCommission = school?.direct_commission;
   const hierarchyCommission = school?.hierarchy_commission;
-  console.log('directCommission',directCommission);
-  console.log('hierarchyCommission',hierarchyCommission);
-
+  console.log('directCommission', directCommission);
+  console.log('hierarchyCommission', hierarchyCommission);
 
   const valuePrice = offer_price || price;
   const finalPrice = valuePrice;
 
-  console.log('basePrice',base_price);
-  console.log('finalPrice',finalPrice);
+  console.log('basePrice', base_price);
+  console.log('finalPrice', finalPrice);
 
-  
   // Calculate without tax price value
   const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
-  console.log('priceWithoutTax',priceWithoutTax);
+  console.log('priceWithoutTax', priceWithoutTax);
 
   const finalDirectCommission = priceWithoutTax * (directCommission / 100);
   const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
-  console.log('finalDirectCommission',finalDirectCommission);
-  console.log('finalHierarchyCommission',finalHierarchyCommission);
+  console.log('finalDirectCommission', finalDirectCommission);
+  console.log('finalHierarchyCommission', finalHierarchyCommission);
   console.log('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
 
   const dispatch = useDispatch();
