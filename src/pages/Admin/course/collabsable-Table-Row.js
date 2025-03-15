@@ -228,7 +228,7 @@ export default function CollapsibleTableRow({
                       <TableCell>Description</TableCell>
                       {/* <TableCell>Materials</TableCell> */}
                       <TableCell>Status</TableCell>
-                      <TableCell>{' '}</TableCell>
+                      <TableCell> </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
