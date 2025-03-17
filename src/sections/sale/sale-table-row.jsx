@@ -42,7 +42,7 @@ export default function SaleTableRow({
   const {
     createdAt,
     total_price,
-    status,
+    // status,
     type,
     partner,
     partner_type,
@@ -55,6 +55,7 @@ export default function SaleTableRow({
     total_price_without_tax,
     total_tax_amount,
     tax_percentage,
+    total_commission,
   } = row;
   // const navigate = useNavigate();
 
@@ -92,7 +93,7 @@ export default function SaleTableRow({
 
       case 'school':
         return {
-          title: school?.name,
+          title: school?.lab_model?.title,
           subtitle: '',
         };
 
@@ -136,20 +137,19 @@ export default function SaleTableRow({
             />
           </TableCell>
           {partnerType === 'country_head' && (tab === 'subpartner' || !tab) && (
-            <>
-              <TableCell align="left">
-                <Link to={paths.dashboard.partner_view(partner?._id)}>
-                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                    {partner?.name}
-                  </Typography>
-                </Link>
-              </TableCell>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner_type?.title || '---'}
+            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+              <Link to={paths.dashboard.partner_view(partner?._id)}>
+                <Typography
+                  sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
                 </Typography>
-              </TableCell>
-            </>
+              </Link>
+              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
+                {partner_type?.title || partner?.type || '---'}
+              </Typography>
+            </TableCell>
           )}
 
           {sale_item?.course && (
@@ -224,47 +224,61 @@ export default function SaleTableRow({
                   typography: 'caption',
                 }}
               />
-              <Label>{type}</Label>
+              <Label color="warning">{type}</Label>
             </Typography>
           </TableCell>
 
           {role === 'super_admin' && !minimal && (
-            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
-              <Typography
-                sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
-                variant="caption"
-              >
-                {partner?.name || '---'}
-              </Typography>
-
-              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
-                {partner?.type ? formatText(partner.type) : '---'}
-              </Typography>
+            <TableCell align="left">
+              <Stack spacing={0.5}>
+                {' '}
+                {/* Reduce spacing */}
+                <Typography
+                  sx={{
+                    textTransform: 'capitalize',
+                    fontWeight: 'bold',
+                    fontSize: '13px',
+                    marginBottom: 0,
+                  }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
+                </Typography>
+                <Typography sx={{ textTransform: 'capitalize', marginBottom: 0 }} variant="caption">
+                  {partner?.type ? formatText(partner.type) : '---'}
+                </Typography>
+              </Stack>
             </TableCell>
           )}
 
           <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-              {total_price_without_tax ? `₹${total_price_without_tax}` : '---'}
+              {total_price_without_tax ? `₹${total_price_without_tax?.toFixed(2)}` : '---'}
             </Typography>
           </TableCell>
 
           <TableCell align="left">
-            <Stack direction="column" spacing={1}>
+            <Stack direction="row" spacing={0.5}>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {total_tax_amount ? `₹${total_tax_amount}` : '---'}
+                {total_tax_amount ? `₹${total_tax_amount?.toFixed(2)}` : '---'}
               </Typography>
-              <Typography variant="caption">{total_tax_amount && `%${tax_percentage}`}</Typography>
+              <Typography variant="caption">
+                {total_tax_amount && `(${tax_percentage}%)`}
+              </Typography>
             </Stack>
           </TableCell>
           <TableCell>
-            <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+            <Typography sx={{ textTransform: 'capitalize', fontWeight: 'bold' }} variant="caption">
               ₹ {amount}
             </Typography>
           </TableCell>
 
-          <TableCell>
-            <Label
+          {role === 'super_admin' && (
+            <TableCell>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                ₹ {total_commission?.toFixed(2)}
+              </Typography>
+              {/* <Label
               variant="soft"
               color={
                 (status === 'approved' && 'success') ||
@@ -274,9 +288,9 @@ export default function SaleTableRow({
               }
             >
               {status}
-            </Label>
-          </TableCell>
-
+            </Label> */}
+            </TableCell>
+          )}
           {partnerType === 'country_head' && (
             <TableCell>
               <Iconify

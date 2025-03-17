@@ -2,9 +2,9 @@
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import HomeIcon from '@mui/icons-material/Home';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
@@ -80,6 +80,23 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [academyContentsAll, contentId]);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const checkIfMaincontentVideo = useCallback(() =>
+    academyContentsAll?.contents?.some(
+      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
+    )
+  );
+  const hasSubContents = checkIfMaincontentVideo();
+
+  useEffect(() => {
+    if (hasSubContents) {
+      setActiveTab('document');
+    } else if (academycontentDetails?.content?.video_url) {
+      setActiveTab('video');
+    } else {
+      setActiveTab('document');
+    }
+  }, [contentId, hasSubContents, academycontentDetails?.content?.video_url]);
   // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
     if (contentId && sortedContents.length > 0) {
@@ -231,12 +248,15 @@ export default function AcademyContentView({ minimal }) {
     setContentId(Id);
   };
 
-  // Tabs setup based on content type
+  // 2. Build TABS conditionally
   const TABS = [];
-  if (academycontentDetails?.content?.video_url) TABS.push({ value: 'video', label: 'Video' });
-  if (academycontentDetails?.content?.pdf_url) TABS.push({ value: 'document', label: 'Materials' });
+  if (academycontentDetails?.content?.video_url && !hasSubContents) {
+    TABS.push({ value: 'video', label: 'Video' });
+  }
+  if (academycontentDetails?.content?.pdf_url) {
+    TABS.push({ value: 'document', label: 'Materials' });
+  }
   TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
-
   return (
     <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
       <MetaHelmet title="Content" />
@@ -385,7 +405,14 @@ export default function AcademyContentView({ minimal }) {
                     <DashboardLoading />
                   </Stack>
                 ) : (
-                  <TabContent activeTab={activeTab} studentCourses={studentCourses} />
+                  <TabContent
+                    activeTab={activeTab}
+                    isMaincontentVideo={checkIfMaincontentVideo}
+                    studentCourses={studentCourses}
+                    academyContentsAll={academyContentsAll}
+                    handleNext={handleNext}
+                    getTitle={getNextContentTitle}
+                  />
                 )}
               </Stack>
             </Stack>

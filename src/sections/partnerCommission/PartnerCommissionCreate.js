@@ -616,7 +616,7 @@ export default function CreatePartnerCommissionDialog({ open, setOpen, isUpdate,
         </Box>
       </Stack>
       <Box width="50%">
-        <Typography pb={1}>kit and lab equipment</Typography>
+        <Typography pb={1}>Kit and Lab equipment</Typography>
         <Stack direction="row" spacing={1.5}>
           <RHFTextField
             name="direct_commission_product"

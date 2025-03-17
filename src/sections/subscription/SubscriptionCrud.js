@@ -335,6 +335,17 @@ export default function SubscriptionCrud({
         />
       </Stack>
       {selectedSchoolData?.lab_model?._id && (
+        <Stack mb="24px">
+          <TextField
+            name="lab_model"
+            value={selectedSchoolData?.lab_model?.title || ''}
+            label="Lab Model"
+            disabled
+          />
+        </Stack>
+      )}
+
+      {selectedSchoolData?.lab_model?._id && (
         <Stack spacing={2} direction="row" mb="24px">
           <RHFTextField
             name="lab_amount"

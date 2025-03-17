@@ -198,6 +198,7 @@ const ContentList = ({
         title={courseDetails?.title}
         open={openModal}
         videoUrl={currentVideoUrl}
+        handleVideoClick={handleVideoClick}
         onClose={handleCloseModal}
         handleVideoClick={handleVideoClick}
         previewContents={previewContents}

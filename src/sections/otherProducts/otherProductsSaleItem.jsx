@@ -51,10 +51,10 @@ export default function OtherProductsTableRowSaleItem({
   const hierarchyCommission = otherProduct?.hierarchy_commission;
 
   const valuePrice = offer_price || price;
-  const finalPrice = valuePrice - base_price;
+  const finalPrice = valuePrice;
 
   // Calculate without tax price value
-  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100);
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
 
   const finalDirectCommission = priceWithoutTax * (directCommission / 100);
   const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);

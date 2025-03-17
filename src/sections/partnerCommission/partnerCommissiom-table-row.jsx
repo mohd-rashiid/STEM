@@ -127,6 +127,14 @@ export default function PartnerCommissionTableRow({
               {sale_status}
             </Label>
           </TableCell> */}
+        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+          {type === 'country_head' && <Chip label="Partner" color="warning" size="small" />}
+          {type === 'sub_head' && <Chip label="Sub Partner" color="warning" size="small" />}
+          {type === 'affiliate' && <Chip label="Company Promoter" color="warning" size="small" />}
+          {type !== 'country_head' && type !== 'sub_head' && type !== 'affiliate' && (
+            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+          )}
+        </TableCell>
         <TableCell>{partner_type?.title || 'N/A'}</TableCell>
 
         <TableCell>
@@ -142,14 +150,7 @@ export default function PartnerCommissionTableRow({
             {sale_item_type}
           </Typography>
         </TableCell> */}
-        <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
-          {type === 'country_head' && <Chip label="Partner" color="warning" size="small" />}
-          {type === 'sub_head' && <Chip label="Sub Partner" color="warning" size="small" />}
-          {type === 'affiliate' && <Chip label="Company Promoter" color="warning" size="small" />}
-          {type !== 'country_head' && type !== 'sub_head' && type !== 'affiliate' && (
-            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
-          )}
-        </TableCell>
+
         <TableCell align="left">
           <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
             {priority}

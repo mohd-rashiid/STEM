@@ -21,13 +21,24 @@ const CourseContentsCard = ({
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const isContentCompleted = (contentId) => {
+  const isContentCompleted = (contentItem) => {
     const studentCourse = studentCourses?.studentCourses?.[0];
-    if (studentCourse?.completed_contents) {
-      return studentCourse.completed_contents.some(
-        (completedContent) => completedContent?.content?._id === contentId
-      );
-    }
+    if (!studentCourse?.completed_contents) return false;
+
+    // Check direct completion
+    const isDirectCompleted = studentCourse?.completed_contents.some(
+      (c) => c.content._id === contentItem?.mainContent._id
+    );
+    if (isDirectCompleted) return true;
+
+    // // Check subcontent completion
+    // if (contentItem.subContents?.length > 0) {
+    //   const subIds = contentItem.subContents.map((sub) => sub._id);
+    //   return subIds.every((subId) =>
+    //     studentCourse.completed_contents.some((c) => c.content._id === subId)
+    //   );
+    // }
+
     return false;
   };
 
@@ -39,18 +50,19 @@ const CourseContentsCard = ({
       justifyContent: 'center',
       width: 34,
       height: 34,
-      borderRadius: '50%', // Makes it perfectly circular
+      borderRadius: '50%',
       mr: 1.5,
-      flexShrink: 0, // Prevents shrinking in flex layouts
+      flexShrink: 0,
     };
 
-    // Completed content
-    if (isContentCompleted(item?.mainContent?._id)) {
+    // Check completion status first - shows checkmark if completed
+    if (isContentCompleted(item)) {
       return (
         <Stack
           sx={{
             ...iconContainer,
             backgroundColor: '#4CAF5020',
+            '&:hover': { backgroundColor: '#4CAF5030' },
           }}
         >
           <DoneIcon
@@ -58,7 +70,6 @@ const CourseContentsCard = ({
               width: 26,
               height: 26,
               color: '#4CAF50',
-              borderRadius: '50%',
             }}
           />
         </Stack>
@@ -80,7 +91,6 @@ const CourseContentsCard = ({
               width: 26,
               height: 26,
               color: '#1A447B',
-              borderRadius: '50%',
             }}
           />
         </Stack>
@@ -102,14 +112,13 @@ const CourseContentsCard = ({
               width: 26,
               height: 26,
               color: '#1A447B',
-              borderRadius: '50%',
             }}
           />
         </Stack>
       );
     }
 
-    // Default content (book)
+    // Default content (book icon)
     return (
       <Stack
         sx={{
@@ -123,7 +132,6 @@ const CourseContentsCard = ({
             width: 26,
             height: 26,
             color: '#1976d2',
-            borderRadius: '50%',
           }}
         />
       </Stack>
@@ -216,42 +224,76 @@ const CourseContentsCard = ({
             {/* Sub content */}
             {expanded[key] && (
               <Box>
-                {item?.subContents?.map((subItem, subKey) => (
-                  <Link key={subKey} style={{ textDecoration: 'none' }}>
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      mb={1.3}
-                      py={1.5}
-                      px={2.3}
-                      onClick={() => onContentClick(subItem?._id)}
-                      sx={{
-                        backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent',
-                        ml: 6,
-                        pl: 2,
-                        pr: 2,
-                      }}
-                    >
-                      {/* Book Icon on the Left */}
-                      <MenuBook sx={{ width: 26, height: 26, color: '#1A447B' }} />
+                {item?.subContents?.map((subItem, subKey) => {
+                  const isSubCompleted =
+                    studentCourses?.studentCourses?.[0]?.completed_contents?.some(
+                      (c) => c.content._id === subItem._id
+                    );
 
-                      {/* Title next to the Icon */}
-                      <Typography
+                  return (
+                    <Link key={subKey} style={{ textDecoration: 'none' }}>
+                      <Stack
+                        direction="row"
+                        alignItems="center"
+                        mb={1.3}
+                        py={1.5}
+                        px={2.3}
+                        onClick={() => onContentClick(subItem?._id)}
                         sx={{
-                          color: 'black',
-                          fontSize: 14,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          maxWidth: 'calc(100% - 40px)',
-                          ml: 1, // Add some spacing between the icon and title
+                          backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent',
+                          ml: 6,
+                          pl: 2,
+                          pr: 2,
                         }}
                       >
-                        {subItem?.title}
-                      </Typography>
-                    </Stack>
-                  </Link>
-                ))}
+                        {/* Icon Container */}
+                        <Stack
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: 34,
+                            height: 34,
+                            borderRadius: '50%',
+                            mr: 1.5,
+                          }}
+                        >
+                          {isSubCompleted ? (
+                            <DoneIcon
+                              sx={{
+                                width: 26,
+                                height: 26,
+                                color: '#4CAF50',
+                              }}
+                            />
+                          ) : (
+                            <MenuBook
+                              sx={{
+                                width: 26,
+                                height: 26,
+                                color: '#1A447B',
+                              }}
+                            />
+                          )}
+                        </Stack>
+
+                        <Typography
+                          sx={{
+                            color: 'black',
+                            fontSize: 14,
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            maxWidth: 'calc(100% - 40px)',
+                            ml: 1,
+                          }}
+                        >
+                          {subItem?.title}
+                        </Typography>
+                      </Stack>
+                    </Link>
+                  );
+                })}
               </Box>
             )}
           </Card>
