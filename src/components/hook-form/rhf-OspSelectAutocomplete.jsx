@@ -15,6 +15,7 @@ const OspSelectAutocomplete = ({
   multiple,
   disabled,
   onChange,
+  size,
 }) => {
   // Helper function to get the correct defaultValue
   const getDefaultValue = () => {
@@ -45,7 +46,7 @@ const OspSelectAutocomplete = ({
             options={options || []}
             className="auto-tag-input-2"
             autoHighlight
-            size="small"
+            size={size || 'medium'}
             disabled={disabled || false}
             getOptionLabel={(option) => option.label || ''}
             isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -66,7 +67,7 @@ const OspSelectAutocomplete = ({
               <TextField
                 {...params}
                 label={label}
-                size="small"
+                size="medium"
                 required={required}
                 // onChange={(e) => {
                 //   field.onChange(e);
@@ -116,6 +117,7 @@ OspSelectAutocomplete.propTypes = {
   multiple: PropTypes.bool,
   disabled: PropTypes.bool,
   onChange: PropTypes.func,
+  size: PropTypes.any,
 };
 
 export default OspSelectAutocomplete;

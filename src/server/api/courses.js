@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
@@ -40,19 +42,18 @@ export const getAllCoursesList = createAsyncThunk(
 );
 export const createCourse = createAsyncThunk(
   'course/create',
-  async ({ state, dispatch, handleClose, handleClear }) => {
+  async ({ state, dispatch, navigate }) => {
     try {
       const URL = `/course/admin/new`;
       const response = await post(URL, state);
       if (response) {
-        handleClose();
-        handleClear();
-        const credentials = {
-          page: 1,
-          limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
-          search: '',
-        };
-        dispatch(getAllCoursesList(credentials));
+        // const credentials = {
+        //   page: 1,
+        //   limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
+        //   search: '',
+        // };
+        // dispatch(getAllCoursesList(credentials));
+        navigate(paths?.dashboard?.course);
         dispatch(activeSnack({ type: 'success', message: 'Course created successfully' }));
 
         return response;
@@ -83,29 +84,17 @@ export const getCourseDetails = createAsyncThunk(
 
 export const updateCourseDetails = createAsyncThunk(
   'course/update',
-  async ({ state, CourseId, dispatch, handleClose, handleClear }) => {
+  async ({ state, CourseId, dispatch, navigate }) => {
     try {
+      console.log('state', state);
+
       const URL = `/course/admin/${CourseId}`;
 
       const response = await put(URL, state);
       if (response) {
-        if (handleClose) {
-          handleClose();
+        if (navigate) {
+          navigate(paths?.dashboard?.course);
         }
-
-        if (handleClear) {
-          handleClear();
-        }
-        dispatch(
-          getAllCoursesList({
-            page: 1,
-            limit: sessionStorage.getItem(`rowsPerPage_admin-course`),
-            search: '',
-            school: '',
-            sort: '',
-            dispatch,
-          })
-        );
         dispatch(activeSnack({ type: 'success', message: 'Course updated Successfully' }));
         return response;
       }
@@ -321,6 +310,69 @@ export const deleteBillingAddress = createAsyncThunk(
   }
 );
 
+// course category
+
+export const getAllCourseCategoryList = createAsyncThunk(
+  'Course/category/list',
+  async ({ page, limit, search, dispatch, tab }) => {
+    try {
+      const response = await get(
+        `/course-category/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&filterValue=${tab || ''}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createCourseCategory = createAsyncThunk(
+  'course-category/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/course-category/admin/new`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category created successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseCategory = createAsyncThunk(
+  'course-category/update',
+  async ({ state, handleClose, categoryId }, { dispatch }) => {
+    try {
+      const URL = `/course-category/admin/${categoryId}`;
+      const response = await put(URL, state);
+
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category updated successfully' }));
+      }
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to update category' }));
+      throw error;
+    }
+  }
+);
+
 // purchase course
 // /course-order/student/base-order/new
 
@@ -343,6 +395,48 @@ export const createBaseOrderPurchase = createAsyncThunk(
     }
   }
 );
+
+export const updateCourseCategoryStatus = createAsyncThunk(
+  'course-category/status/update',
+  async ({ state, dispatch, categoryId }) => {
+    try {
+      const URL = `/course-category/admin/active/${categoryId}`;
+      const response = await post(URL, state);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Category Status Updated successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteCourseCategory = createAsyncThunk(
+  'course-category/delete',
+  async ({ state, handleModalClose, categoryId }, { dispatch }) => {
+    try {
+      const URL = `/course-category/admin/${categoryId}`;
+      const response = await del(URL, state);
+
+      if (response) {
+        if (handleModalClose) {
+          handleModalClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Category deleted successfully' }));
+      }
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to delete category' }));
+      throw error;
+    }
+  }
+);
+
 export const updateBaseOrderPurchase = createAsyncThunk(
   'course-purchase/base-order/update',
   async ({ state, dispatch }) => {
@@ -357,6 +451,44 @@ export const updateBaseOrderPurchase = createAsyncThunk(
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
+    }
+  }
+);
+
+// course grade
+export const getAllCourseGradeList = createAsyncThunk(
+  'Course/grade/list',
+  async ({ page, limit, search, dispatch, tab }) => {
+    try {
+      const response = await get(
+        `/grade/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&filterValue=${tab}`
+      );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createCourseGrade = createAsyncThunk(
+  'course-grade/create',
+  async ({ state, handleClose }, { dispatch }) => {
+    try {
+      const URL = `/grade/admin/new`;
+      const response = await post(URL, state);
+
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade created successfully' }));
+      }
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to create grade' }));
+      throw error;
     }
   }
 );
@@ -379,6 +511,29 @@ export const createRazorpayOrder = createAsyncThunk(
     }
   }
 );
+
+export const updateCourseGrade = createAsyncThunk(
+  'course-grade/update',
+  async ({ state, handleClose, gradeId }, { dispatch }) => {
+    try {
+      const URL = `/grade/admin/${gradeId}`;
+      const response = await put(URL, state);
+
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade updated successfully' }));
+      }
+
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: 'Failed to update grade' }));
+      throw error;
+    }
+  }
+);
+
 export const verifyRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order-verify',
   async ({ state, dispatch }) => {
@@ -390,6 +545,46 @@ export const verifyRazorpayOrder = createAsyncThunk(
         console.log('verify=>', response);
 
         dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateCourseGradeStatus = createAsyncThunk(
+  'course-grade/status/update',
+  async ({ state, dispatch, gradeId }) => {
+    try {
+      const URL = `/grade/admin/active/${gradeId}`;
+      const response = await post(URL, state);
+      if (response) {
+        dispatch(activeSnack({ type: 'success', message: 'Grade Status Updated successfully' }));
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const deleteCourseGrade = createAsyncThunk(
+  'course-grade/delete',
+  async ({ state, dispatch, handleModalClose, gradeId }) => {
+    try {
+      const URL = `/grade/admin/${gradeId}`;
+      const response = await del(URL, state);
+      if (response) {
+        if (handleModalClose) {
+          handleModalClose();
+        }
+        dispatch(activeSnack({ type: 'success', message: 'Grade Deleted successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -413,6 +608,25 @@ export const updateOrderDetails = createAsyncThunk(
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// transactions
+
+export const getAllTransactions = createAsyncThunk(
+  'transaction/list',
+  async ({ page, sort, date, limit, search, dispatch, status, transactionType }) => {
+    try {
+      const response = await get(
+        `/transaction/admin/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&dateFrom=${date?.from || ''}&dateTo=${date?.to || ''}&sort=${sort || ''}&status=${status || ''}&transaction_type=${transactionType}`
+      );
+      return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;

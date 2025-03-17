@@ -16,6 +16,9 @@ export const DEV_BASE_URL = 'https://test.api.stem-xpert.com/';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 export const LOC_BASE_URL = 'http://192.168.1.37:8000/';
 
+export const RESOURCE_BASE_URL = '/file/v5/admin/upload/folder';
+export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
+
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 
 const axios = axiosApi.create({

@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-
 import Button from '@mui/material/Button';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
@@ -14,140 +13,96 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { useNavigate } from 'react-router';
 
+import { Box, Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
+
 import { paths } from 'src/routes/routes/paths';
 
-// import { fDate, fTime } from 'src/utils/format-time';
+// import { useBoolean } from 'src/hooks/use-boolean';
 
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
-import defaultImage from 'src/assets/other/noImage.png';
-import { deleteCourse, updateCourseDetails } from 'src/server/api/courses';
+import { updateCourseDetails } from 'src/server/api/courses';
 
+import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-import TextMaxLine from 'src/components/text-max-line';
-import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-// ----------------------------------------------------------------------
+// import { usePopover } from 'src/components/custom-popover';
 
 export default function CourseTableRow({
   row,
   selected,
   onSelectRow,
-  onViewRow,
-  onEditRow,
-  onDeleteRow,
-  loading,
-  colSpan,
   handleEditClick,
   index,
   page,
   rowsPerPage,
   sort,
+  setSort,
 }) {
-  const { title, description, lab_model, images, _id, is_active, price, offer_price, base_price } =
+  const { title, _id, is_active, price, offer_price, base_price, is_academy_course, lab_model } =
     row;
 
   const dispatch = useDispatch();
-  const confirm = useBoolean();
-  const popover = usePopover();
-  const { role } = useGetRoles();
   const navigate = useNavigate();
-  console.log(role);
+  // const confirm = useBoolean();
+  // const popover = usePopover();
 
-  const handleDeleteConfirmClick = (id) => {
-    const credentials = {
-      CourseId: id,
-      dispatch,
-    };
+  const [isActive, setIsActive] = useState(is_active);
 
-    dispatch(deleteCourse(credentials));
-    confirm.onFalse();
-  };
+  const handleToggleActive = (e) => {
+    const newActiveState = !isActive; // Toggle the state
+    setIsActive(newActiveState); // Update UI immediately
 
-  // const handleHardDelete = (id) => {
-  //   const credentials = {
-  //     CourseId: id,
-  //     dispatch,
-  //   };
-
-  //   dispatch(hardDeleteCourse(credentials));
-  //   confirm.onFalse();
-  // };
-
-  const handleViewClick = (id) => {
-    navigate(paths.dashboard.course_view(id), {
-      state: id,
-    });
-    // handleCloseMenu();
-  };
-
-  const handleToggleActive = (e, value) => {
     const UpdateCredentials = {
-      state: {
-        title: row?.title,
-        is_active: value,
-      },
+      state: { title: row?.title, is_active: newActiveState },
       CourseId: _id,
       dispatch,
     };
-
     dispatch(updateCourseDetails(UpdateCredentials));
   };
 
-  return (
-    <>
-      <TableRow hover selected={selected}>
-        {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
-        <TableCell>
-          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-            {/* {index + 1}    */}
-            {(page - 1) * rowsPerPage + index + 1}
-          </Typography>
-        </TableCell>
-        {/* <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell> */}
-        <TableCell>
-          {images.length > 0 && images[0]?.url.length > 0 ? (
-            <img
-              src={images[0]?.url}
-              alt="Course"
-              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-            />
-          ) : (
-            <img
-              src={defaultImage}
-              alt="Default "
-              style={{ width: '50px', height: '50px', objectFit: 'cover' }}
-            />
-          )}
-        </TableCell>
-        <TableCell component={Link} to={paths.dashboard.course_view(_id)}>
-          {title}
-        </TableCell>
+  const handleViewClick = (id) => {
+    navigate(paths.dashboard.course_view(id));
+  };
 
-        <TableCell>₹{base_price}</TableCell>
-        <TableCell>
-          <Stack direction="row" alignItems="center" spacing={1}>
-            {offer_price > 0 && (
-              <Typography
-                variant="caption"
-                sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
-              >
-                ₹{price}
+  return (
+    <TableRow hover selected={selected}>
+      <TableCell>
+        <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+          {(page - 1) * rowsPerPage + index + 1}
+        </Typography>
+      </TableCell>
+
+      <TableCell>{title}</TableCell>
+      {(sort === 'academy_course' || sort === 'all') && (
+        <>
+          <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>{' '}
+          <TableCell>
+            <Stack direction="row" alignItems="center" spacing={1}>
+              {offer_price > 0 && (
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                >
+                  {price ? `₹${price}` : '---'}
+                </Typography>
+              )}
+              <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
+                {offer_price ? `₹${offer_price}` : '---'}
               </Typography>
+
+            </Stack>
+          </TableCell>
+        </>
+      )}
+      <TableCell align="left">
+        <Stack sx={{ alignItems: 'left' }}>
+          <Label
+            color={is_academy_course ? 'info' : 'default'}
+            sx={{
+              borderRadius: '6px',
+              padding: '4px 8px',
+              width: 'fit-content',
+
             )}
             <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
               ₹{offer_price > 0 ? offer_price : price}
@@ -215,65 +170,55 @@ export default function CourseTableRow({
             onClick={() => {
               popover.onClose();
               handleDeleteConfirmClick(_id);
-            }}
-            sx={{ color: 'warning.main' }}
-          >
-            <Iconify icon="pajamas:repeat" />
-            Restore
-          </MenuItem>
-        ) : (
-          <MenuItem
-            onClick={() => {
-              confirm.onTrue();
-              popover.onClose();
-            }}
-            sx={{ color: 'error.main' }}
-          >
-            <Iconify icon="solar:trash-bin-trash-bold" />
-            Delete
-          </MenuItem>
-        )}
-        {sort === 'deleted' && (
-          <MenuItem
-            onClick={() => {
-              handleHardDelete(_id);
-              popover.onClose();
-            }}
-            sx={{ color: 'error.main' }}
-          >
-            <Iconify icon="ph:warning-octagon-fill" />
-            Hard Delete
-          </MenuItem>
-        )} */}
-      </CustomPopover>
 
-      <ConfirmDialog
-        open={confirm.value}
-        onClose={confirm.onFalse}
-        title="Delete"
-        content={`Are you sure want to delete '${title}' ?`}
-        action={
-          <Button variant="contained" color="error" onClick={() => handleDeleteConfirmClick(_id)}>
-            Delete
-          </Button>
-        }
-      />
-    </>
+            }}
+          >
+            {is_academy_course ? 'Academy' : 'Lab Model'}
+          </Label>
+          {!is_academy_course && (
+            <Typography
+              variant="caption"
+              sx={{ fontSize: '12px', fontWight: 400, ml: 1.5, mt: 0.5 }}
+            >
+              {lab_model?.title}
+            </Typography>
+          )}
+        </Stack>
+      </TableCell>
+      <TableCell>
+        <Stack flexDirection="column" alignItems="center">
+          <Switch checked={is_active} onChange={handleToggleActive} />
+          <Box
+            sx={{
+              width: '100%',
+              textAlign: 'center',
+            }}
+          >
+            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          </Box>
+        </Stack>
+      </TableCell>
+
+      <TableCell align="left" sx={{ px: 1 }}>
+        <IconButton onClick={() => handleEditClick(row)} sx={{ color: 'gray', ml: 1 }}>
+          <Iconify icon="solar:pen-bold" />
+        </IconButton>
+        <IconButton onClick={() => handleViewClick(_id)} sx={{ color: 'gray' }}>
+          <Iconify icon="solar:eye-bold" />
+        </IconButton>
+      </TableCell>
+    </TableRow>
   );
 }
 
 CourseTableRow.propTypes = {
-  onDeleteRow: PropTypes.func,
-  onEditRow: PropTypes.func,
-  onSelectRow: PropTypes.func,
-  onViewRow: PropTypes.func,
   row: PropTypes.object,
   selected: PropTypes.bool,
-  loading: PropTypes.bool,
-  colSpan: PropTypes.number,
-  handleEditClick: PropTypes.any,
-  index: PropTypes.any,
-  rowsPerPage: PropTypes.any,
-  page: PropTypes.any,
-  sort: PropTypes.any,
+  onSelectRow: PropTypes.func,
+  handleEditClick: PropTypes.func,
+  index: PropTypes.number,
+  page: PropTypes.number,
+  rowsPerPage: PropTypes.number,
+  sort: PropTypes.string,
+  setSort: PropTypes.func,
 };

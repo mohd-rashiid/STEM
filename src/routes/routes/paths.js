@@ -110,9 +110,18 @@ export const paths = {
     school_user: `${ROOTS.DASHBOARD}/schoolUser`,
     school_profile: `${ROOTS.DASHBOARD}/school-profile`,
     school_resource: `${ROOTS.DASHBOARD}/resource`,
-    course: `${ROOTS.DASHBOARD}/course`,
 
+    course: `${ROOTS.DASHBOARD}/course`,
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
+    course_create: `${ROOTS.DASHBOARD}/course/create`,
+    course_update: (id) => `${ROOTS.DASHBOARD}/course/update/${id}`,
+
+    course_category: `${ROOTS.DASHBOARD}/course/category`,
+    course_grade: `${ROOTS.DASHBOARD}/course/grade`,
+
+    course_orders: `${ROOTS.DASHBOARD}/course-orders`,
+    course_order_view: (id) => `${ROOTS.DASHBOARD}/course-order/${id}`,
+
     session_view: (id) => `${ROOTS.DASHBOARD}/session/${id}`,
     lab: `${ROOTS.DASHBOARD}/lab`,
     lab_single: (id) => `${ROOTS.DASHBOARD}/lab/${id}`,
@@ -129,12 +138,13 @@ export const paths = {
     certificates: `${ROOTS.DASHBOARD}/certificates`,
     certificate_template: `${ROOTS.DASHBOARD}/certificate-template`,
     student_certificates: `${ROOTS.DASHBOARD}/student-certificates`,
-    course_orders: `${ROOTS.DASHBOARD}/course-orders`,
 
     kit: `${ROOTS.DASHBOARD}/kit`,
 
     earnings: `${ROOTS.DASHBOARD}/earnings`,
     supportMaterial: `${ROOTS.DASHBOARD}/supportMaterial`,
+
+    transactions: `${ROOTS.DASHBOARD}/transactions`,
   },
 };
 
