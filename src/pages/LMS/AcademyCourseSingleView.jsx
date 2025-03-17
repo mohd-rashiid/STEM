@@ -1,5 +1,5 @@
 import PropType from 'prop-types';
-import { useParams, useNavigate } from 'react-router'; // Import useNavigate
+import { useParams, useNavigate, useLocation } from 'react-router'; // Import useNavigate
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -17,7 +17,7 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import useResponsive from 'src/hooks/useResponsive';
-import { useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
@@ -39,6 +39,19 @@ export default function AcademyCourseSingleView({ minimal }) {
   const navigate = useNavigate(); // Initialize useNavigate
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
+  const path = useLocation();
+  const query = path.search;
+
+  const refId = query.split('?ref_id=')[1]?.split('&')[0];
+
+  console.log('refId', refId);
+
+  useEffect(() => {
+    if (refId) {
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      useSetEncryptLocalData('encryptedRefId', refId);
+    }
+  }, [refId]);
 
   const {
     loading,
