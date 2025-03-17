@@ -105,14 +105,13 @@ const CheckoutPage = () => {
 
   const [refid, setRefid] = useState(sessionStorage.getItem('refid') || '');
 
-  
-    useEffect(()=>{
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      const refId = useGetEncryptLocalData('encryptedRefId')
-       if(refId){
-        setRefid(refId?.data)
-       }
-    },[])
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const refId = useGetEncryptLocalData('encryptedRefId');
+    if (refId) {
+      setRefid(refId?.data);
+    }
+  }, []);
   const {
     billingAddresses,
     studentProfile,
