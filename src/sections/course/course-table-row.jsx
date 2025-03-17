@@ -1,16 +1,5 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
-import Button from '@mui/material/Button';
-import TableRow from '@mui/material/TableRow';
-import MenuItem from '@mui/material/MenuItem';
-import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
-import { Stack, Switch, Typography } from '@mui/material';
-
-import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
-
 import { useNavigate } from 'react-router';
 
 import { Box, Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
@@ -89,7 +78,6 @@ export default function CourseTableRow({
               <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
                 {offer_price ? `₹${offer_price}` : '---'}
               </Typography>
-
             </Stack>
           </TableCell>
         </>
@@ -102,75 +90,6 @@ export default function CourseTableRow({
               borderRadius: '6px',
               padding: '4px 8px',
               width: 'fit-content',
-
-            )}
-            <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
-              ₹{offer_price > 0 ? offer_price : price}
-            </Typography>
-          </Stack>
-        </TableCell>
-        {/* <TableCell>
-            <Label
-              variant="soft"
-              color={
-                (sale_status === 'approved' && 'success') ||
-                (sale_status === 'processing' && 'warning') ||
-                (sale_status === 'overdue' && 'rejected') ||
-                'default'
-              }
-            >
-              {sale_status}
-            </Label>
-          </TableCell> */}
-        <TableCell sx={{ maxWidth: '400px' }}>
-          <TextMaxLine line={3} variant="caption">
-            {description}
-          </TextMaxLine>
-        </TableCell>
-
-        {/* <TableCell sx={{ whiteSpace: "nowrap" }}>{row?.class
-          ?.title || '---'}</TableCell> */}
-
-        <TableCell>{lab_model?.title || '---'}</TableCell>
-
-        <TableCell>
-          <Switch checked={is_active} onChange={handleToggleActive} />
-        </TableCell>
-
-        <TableCell align="right" sx={{ px: 1 }}>
-          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
-        </TableCell>
-      </TableRow>
-
-      <CustomPopover
-        open={popover.open}
-        onClose={popover.onClose}
-        arrow="right-top"
-        sx={{ width: 160 }}
-      >
-        <MenuItem onClick={() => handleViewClick(_id)}>
-          <Iconify icon="solar:eye-bold" />
-          View
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            handleEditClick(row);
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
-
-        {/* {sort === 'deleted' ? (
-          <MenuItem
-            onClick={() => {
-              popover.onClose();
-              handleDeleteConfirmClick(_id);
-
             }}
           >
             {is_academy_course ? 'Academy' : 'Lab Model'}

@@ -369,7 +369,6 @@ export default function SettingsForm() {
               <RHFSwitch name="banner.show_banner" />
             </Stack>
             <Stack spacing={1.5}>
-            {/* <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
                 name="banner.banner_text"
@@ -430,7 +429,7 @@ export default function SettingsForm() {
                 type="number"
                 sx={{ width: '25%' }}
               />
-            </Stack> */}
+            </Stack>
           </Stack>
           {/* <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
             <RHFTextField
