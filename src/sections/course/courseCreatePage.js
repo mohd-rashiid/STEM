@@ -223,6 +223,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       is_kit_required: false,
       is_exclusive: false,
       is_academy_course: false,
+      is_paid_course: true,
       categories: [],
       keywords: [],
       topics_covered: [],
@@ -354,6 +355,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
         lab_model: selectedLabModel?.value || null,
+        course_type: data?.is_paid_course ? 'PAID' : 'FREE',
       },
       CourseId: courseDetails?._id,
       dispatch,
@@ -1035,11 +1037,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       <MetaHelmet title="Course CRUD" />
       <Container maxWidth="xl">
         <CustomBreadcrumbs
-          heading={courseDetails?._id ? 'Course Update' : 'Course Create'}
+          heading={courseDetails?._id ? 'Course Update' : 'Create Course'}
           links={[
             { name: 'Dashboard', href: paths.dashboard.root },
             { name: 'Course', href: paths?.dashboard?.course },
-            { name: courseDetails?._id ? 'Update Course' : 'Create Course' },
+            { name: courseDetails?._id ? 'Course Update' : 'Create Course' },
           ]}
           sx={{ mb: { xs: 3, md: 5 } }}
         />

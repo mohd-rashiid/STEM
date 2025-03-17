@@ -135,6 +135,7 @@ export default function CreateCourseGradeDialog({ open, setOpen, isUpdate, setOp
           label="Priority"
           InputLabelProps={{ shrink: true }}
           sx={{ width: '50%' }}
+          required
         />
       </Stack>
 

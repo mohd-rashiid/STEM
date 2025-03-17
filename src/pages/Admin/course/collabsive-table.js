@@ -44,7 +44,7 @@ const TABLE_HEAD = [
   { id: '', label: 'No.' },
   // { id: 'createDate', label: 'Created at' },
   { id: 'title', label: 'Title' },
-  { id: 'subcontent', label: 'Sub-Content' },
+  { id: 'subcontent', label: 'Sub Content' },
   // { id: 'subcription', label: 'Subscription' },
   { id: 'materials', label: 'Materials' },
   { id: 'is_free', label: 'Status' },

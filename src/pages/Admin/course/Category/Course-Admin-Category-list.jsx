@@ -131,7 +131,7 @@ export default function CourseCategoryList() {
       page: table.page + 1,
       search: searchText || '',
       limit: storedRowsPerPage || table.rowsPerPage,
-      filterValue: tab,
+      tab,
       dispatch,
     };
     dispatch(getAllCourseCategoryList(credentials));
@@ -203,9 +203,12 @@ export default function CourseCategoryList() {
             name: 'Dashboard',
             href: paths.dashboard.root,
           },
-
           {
-            name: 'Course-Category',
+            name: 'Course',
+            href: paths.dashboard.course,
+          },
+          {
+            name: 'Category',
           },
         ]}
         action={

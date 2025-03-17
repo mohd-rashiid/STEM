@@ -104,14 +104,13 @@ export default function CourseTableRow({
           )}
         </Stack>
       </TableCell>
-
       <TableCell>
-        <Stack flexDirection="column" alignItems="left">
+        <Stack flexDirection="column" alignItems="center">
           <Switch checked={is_active} onChange={handleToggleActive} />
           <Box
             sx={{
-              minWidth: 80,
-              textAlign: 'left',
+              width: '100%',
+              textAlign: 'center',
             }}
           >
             <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>

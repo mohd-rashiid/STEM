@@ -195,15 +195,18 @@ export default function CourseGradeList() {
         />
       )}
       <CustomBreadcrumbs
-        heading="Grade"
+        heading="Grades"
         links={[
           {
             name: 'Dashboard',
             href: paths.dashboard.root,
           },
-
           {
-            name: 'Course-Grade',
+            name: 'Course',
+            href: paths.dashboard.course,
+          },
+          {
+            name: 'Grades',
           },
         ]}
         action={

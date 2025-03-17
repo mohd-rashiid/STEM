@@ -314,12 +314,12 @@ export const deleteBillingAddress = createAsyncThunk(
 
 export const getAllCourseCategoryList = createAsyncThunk(
   'Course/category/list',
-  async ({ page, limit, search, dispatch, filterValue }) => {
+  async ({ page, limit, search, dispatch, tab }) => {
     try {
       const response = await get(
         `/course-category/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&filterValue=${filterValue || ''}`
+        }&filterValue=${tab || ''}`
       );
       return response;
     } catch (error) {

@@ -158,7 +158,7 @@ export default function Course() {
     {
       value: 'all',
       label: 'All',
-      color: 'info',
+      color: 'success',
       count: courseList?.count?.activeCount,
     },
     {
