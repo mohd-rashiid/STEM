@@ -628,21 +628,21 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       </Grid>
       {/* Price Fields */}
       {!watch('is_paid_course') && watch('is_academy_course') && (
-         <Grid container spacing={3}>
-        <Grid item xs={12} md={4}>
-          <RHFTextField
-            name="price"
-            label="Price"
-            type="number"
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start" sx={{ color: '#212B36' }}>
-                  ₹
-                </InputAdornment>
-              ),
-            }}
-          />
-        </Grid>
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={4}>
+            <RHFTextField
+              name="price"
+              label="Price"
+              type="number"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                    ₹
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
         </Grid>
       )}
       {watch('is_academy_course') && (
