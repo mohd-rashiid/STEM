@@ -627,50 +627,72 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         )}
       </Grid>
       {/* Price Fields */}
+      {!watch('is_paid_course') && watch('is_academy_course') && (
+         <Grid container spacing={3}>
+        <Grid item xs={12} md={4}>
+          <RHFTextField
+            name="price"
+            label="Price"
+            type="number"
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                  ₹
+                </InputAdornment>
+              ),
+            }}
+          />
+        </Grid>
+        </Grid>
+      )}
       {watch('is_academy_course') && (
         <Grid container spacing={3}>
-          <Grid item xs={12} md={4}>
-            <RHFTextField
-              name="base_price"
-              label="Base Price"
-              type="number"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start" sx={{ color: 'black' }}>
-                    ₹
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <RHFTextField
-              name="price"
-              label="Price"
-              type="number"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start" sx={{ color: '#212B36' }}>
-                    ₹
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <RHFTextField
-              name="offer_price"
-              label="Offer Price"
-              type="number"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start" sx={{ color: 'black' }}>
-                    ₹
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Grid>
+          {watch('is_paid_course') && (
+            <>
+              <Grid item xs={12} md={4}>
+                <RHFTextField
+                  name="base_price"
+                  label="Base Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: 'black' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} md={4}>
+                <RHFTextField
+                  name="price"
+                  label="Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} md={4}>
+                <RHFTextField
+                  name="offer_price"
+                  label="Offer Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: 'black' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+            </>
+          )}
         </Grid>
       )}
       {/* Lab Model Autocomplete */}
@@ -723,27 +745,24 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       </Grid>
       {/* Back & Next Buttons */}
       <Divider sx={{ mt: 2, color: '#919EAB33', height: 3 }} />
-      {/* Adds spacing below the divider */}
       <Grid container justifyContent="flex-end" spacing={2} mt={1}>
-        <Grid container justifyContent="flex-end" spacing={2} mt={1}>
-          <Grid item>
-            <Button
-              variant="outlined"
-              size="small"
-              sx={{ color: 'black', backgroundColor: '#F1F1F1', width: '106px' }}
-              onClick={handlePrevTab}
-            >
-              Back
-            </Button>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{ ml: 2, color: 'white', width: '106px', backgroundColor: '#FDA92D' }}
-              onClick={handleNextTab}
-            >
-              Next
-            </Button>
-          </Grid>
+        <Grid item>
+          <Button
+            variant="outlined"
+            size="small"
+            sx={{ color: 'black', backgroundColor: '#F1F1F1', width: '106px' }}
+            onClick={handlePrevTab}
+          >
+            Back
+          </Button>
+          <Button
+            variant="contained"
+            size="small"
+            sx={{ ml: 2, color: 'white', width: '106px', backgroundColor: '#FDA92D' }}
+            onClick={handleNextTab}
+          >
+            Next
+          </Button>
         </Grid>
       </Grid>
     </Stack>
