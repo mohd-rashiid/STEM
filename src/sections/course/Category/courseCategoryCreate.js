@@ -9,7 +9,7 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
+import { Stack, Dialog, Button, DialogTitle, DialogContent } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -151,17 +151,23 @@ export default function CreateCourseCategoryDialog({ open, setOpen, isUpdate, se
       </Stack>
 
       <Stack
+        direction="row"
+        justifyContent="flex-end"
+        spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
-          sx={{ color: 'white', marginLeft: 'auto' }}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form

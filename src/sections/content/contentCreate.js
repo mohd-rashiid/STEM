@@ -353,7 +353,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
         <Grid container spacing={1.5}>
           <Grid item md={6} lg={12}>
-            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 1.5 }}>
               Upload Study Material
             </Typography>
 
@@ -371,7 +371,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
             />
           </Grid>
           <Grid item md={6} lg={12}>
-            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
               Upload Training PDF
             </Typography>
             <PdfUploadCustom

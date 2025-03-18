@@ -182,9 +182,10 @@ export const PdfUploadCustom = ({
                   justifyContent="center"
                   spacing={1}
                   sx={{
-                    width: 70,
-                    height: 70,
-                    borderRadius: 2,
+                    width: 100,
+                    height: 100,
+                    // p:1.5,
+                    borderRadius: 1,
                     border: '1px dashed #919EAB33',
                     textAlign: 'center',
                     backgroundColor: '#919EAB14',
@@ -215,7 +216,7 @@ export const PdfUploadCustom = ({
           {imagesPreview?.map((img, key) => (
             <Stack
               key={key}
-              sx={{ mt: 3, width: '100%', backgroundColor: 'ThreeDFace', borderRadius: 1, p: 1 }}
+              sx={{ width: '100%', backgroundColor: 'ThreeDFace', borderRadius: 1, p: 1 }}
               direction="row"
               alignItems="center"
               justifyContent="space-between"

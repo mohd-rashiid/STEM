@@ -52,6 +52,8 @@ export default function CollapsibleTableRow({
   const dispatch = useDispatch();
   const popover = usePopover();
 
+  console.log('row', row);
+
   const confirm = useBoolean();
   const params = useParams();
   const handleEditClick = (item) => {
@@ -123,7 +125,16 @@ export default function CollapsibleTableRow({
 
       <TableRow>
         <TableCell> {(page - 1) * rowsPerPage + index + 1}</TableCell>
-        <TableCell align="left">{row?.title}</TableCell>
+        <TableCell align="left">
+          <Stack direction="row" alignItems="center" spacing={1}>
+            <Typography variant="body2">{row?.title}</Typography>
+            {row?.is_preview && (
+              <Label color="info" sx={{ width: 'auto', whiteSpace: 'nowrap' }}>
+                Preview
+              </Label>
+            )}
+          </Stack>
+        </TableCell>
         <TableCell align="left">
           {subContents?.length > 0 ? (
             <Stack direction="row" alignItems="center" spacing={1}>

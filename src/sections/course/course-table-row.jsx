@@ -83,7 +83,9 @@ export default function CourseTableRow({
         </>
       )}
       <TableCell align="left">
-        <Stack sx={{ alignItems: 'left' }}>
+        <Stack sx={{ alignItems: 'flex-start' }}>
+          {' '}
+          {/* Changed from 'left' to 'flex-start' */}
           <Label
             color={is_academy_course ? 'info' : 'default'}
             sx={{
@@ -97,7 +99,11 @@ export default function CourseTableRow({
           {!is_academy_course && (
             <Typography
               variant="caption"
-              sx={{ fontSize: '12px', fontWight: 400, ml: 1.5, mt: 0.5 }}
+              sx={{
+                fontSize: '12px',
+                fontWeight: 400, // Fixed typo 'fontWight'
+                mt: 0.5, // Removed ml:1.5
+              }}
             >
               {lab_model?.title}
             </Typography>

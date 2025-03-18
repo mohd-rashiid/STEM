@@ -9,7 +9,7 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
-import { Stack, Dialog, DialogTitle, DialogContent } from '@mui/material';
+import { Stack, Dialog, Button, DialogTitle, DialogContent } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
@@ -150,18 +150,47 @@ export default function CreateCourseGradeDialog({ open, setOpen, isUpdate, setOp
         />
       </Stack> */}
 
-      <Stack
+      {/* <Stack
+        direction="row"
+        justifyContent="end"
+        spacing={1}
         sx={{
           marginBottom: '1rem',
           alignItems: 'center',
         }}
       >
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
         <LoadingButton
           type="submit"
           variant="contained"
           size="medium"
           loading={isSubmitting || loading}
           sx={{ color: 'white', marginLeft: 'auto' }}
+          color="warning"
+        >
+          Submit Form
+        </LoadingButton>
+      </Stack> */}
+      <Stack
+        direction="row"
+        justifyContent="flex-end"
+        spacing={1}
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
+        <LoadingButton
+          type="submit"
+          variant="contained"
+          size="medium"
+          loading={isSubmitting || loading}
+          sx={{ color: 'white' }}
           color="warning"
         >
           Submit Form

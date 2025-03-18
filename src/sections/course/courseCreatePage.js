@@ -576,6 +576,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           />
         </Grid>
       </Grid>
+
       {/* Grades & Categories */}
       <Grid container spacing={3}>
         <Grid item xs={12}>
@@ -597,8 +598,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           />
         </Grid>
       </Grid>
+
       {/* Switches: Is Academy Course, Is Exclusive Course, Is Paid Course */}
-      <Grid container spacing={3} alignItems="center">
+      <Grid container spacing={2} alignItems="center">
         <Grid item xs={12} md={4}>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Typography fontSize={12} fontWeight={600}>
@@ -607,100 +609,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             <RHFSwitch name="is_academy_course" />
           </Stack>
         </Grid>
-        {watch('is_academy_course') && (
-          <>
-            <Grid item xs={12} md={4}>
-              <Stack direction="row" alignItems="center" spacing={2}>
-                <Typography fontSize={12} fontWeight={600}>
-                  Is Exclusive Course?{' '}
-                </Typography>
-                <RHFSwitch name="is_exclusive" />
-              </Stack>
-            </Grid>
-            <Grid item xs={12} md={4}>
-              <Stack direction="row" alignItems="center" spacing={2}>
-                <Typography fontSize={12} fontWeight={600}>
-                  Is Paid Course?{' '}
-                </Typography>
-                <RHFSwitch name="is_paid_course" />
-              </Stack>
-            </Grid>
-          </>
-        )}
-      </Grid>
-      {/* Price Fields */}
-      {!watch('is_paid_course') && watch('is_academy_course') && (
-        <Grid container spacing={3}>
-          <Grid item xs={12} md={4}>
-            <RHFTextField
-              name="price"
-              label="Price"
-              type="number"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start" sx={{ color: '#212B36' }}>
-                    ₹
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Grid>
-        </Grid>
-      )}
-      {watch('is_academy_course') && (
-        <Grid container spacing={3}>
-          {watch('is_paid_course') && (
-            <>
-              <Grid item xs={12} md={4}>
-                <RHFTextField
-                  name="base_price"
-                  label="Base Price"
-                  type="number"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start" sx={{ color: 'black' }}>
-                        ₹
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <RHFTextField
-                  name="price"
-                  label="Price"
-                  type="number"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start" sx={{ color: '#212B36' }}>
-                        ₹
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              </Grid>
-              <Grid item xs={12} md={4}>
-                <RHFTextField
-                  name="offer_price"
-                  label="Offer Price"
-                  type="number"
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start" sx={{ color: 'black' }}>
-                        ₹
-                      </InputAdornment>
-                    ),
-                  }}
-                />
-              </Grid>
-            </>
-          )}
-        </Grid>
-      )}
-      {/* Lab Model Autocomplete */}
-      {!watch('is_academy_course') && (
-        <Grid container spacing={3}>
-          <Grid item xs={12}>
+
+        {/* Lab Model Autocomplete */}
+        {!watch('is_academy_course') && (
+          <Grid item xs={12} md={8}>
             <Autocomplete
               id="lab-model-select"
               options={optionLabModel}
@@ -729,8 +641,102 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               )}
             />
           </Grid>
+        )}
+
+        {/* Conditional Switches for Academy Course */}
+        {watch('is_academy_course') && (
+          <>
+            <Grid item xs={12} md={4}>
+              <Stack direction="row" alignItems="center" spacing={2}>
+                <Typography fontSize={12} fontWeight={600}>
+                  Is Exclusive Course?{' '}
+                </Typography>
+                <RHFSwitch name="is_exclusive" />
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <Stack direction="row" alignItems="center" spacing={2}>
+                <Typography fontSize={12} fontWeight={600}>
+                  Is Paid Course?{' '}
+                </Typography>
+                <RHFSwitch name="is_paid_course" />
+              </Stack>
+            </Grid>
+          </>
+        )}
+      </Grid>
+
+      {/* Price Fields */}
+      {!watch('is_paid_course') && watch('is_academy_course') && (
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={3}>
+            <RHFTextField
+              name="price"
+              label="Price"
+              type="number"
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                    ₹
+                  </InputAdornment>
+                ),
+              }}
+            />
+          </Grid>
         </Grid>
       )}
+
+      {watch('is_academy_course') && (
+        <Grid container spacing={3}>
+          {watch('is_paid_course') && (
+            <>
+              <Grid item xs={12} md={3}>
+                <RHFTextField
+                  name="base_price"
+                  label="Base Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: 'black' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <RHFTextField
+                  name="price"
+                  label="Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <RHFTextField
+                  name="offer_price"
+                  label="Offer Price"
+                  type="number"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ color: 'black' }}>
+                        ₹
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+            </>
+          )}
+        </Grid>
+      )}
+
       {/* Image Upload */}
       <Grid container spacing={3}>
         <Grid item xs={12}>
@@ -745,6 +751,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           />
         </Grid>
       </Grid>
+
       {/* Back & Next Buttons */}
       <Divider sx={{ mt: 2, color: '#919EAB33', height: 3 }} />
       <Grid container justifyContent="flex-end" spacing={2} mt={1}>
@@ -939,7 +946,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               <Typography fontSize={12} fontWeight={600}>
                 Is Course Kit Required?
               </Typography>
-              <RHFSwitch name="is_kit_required" />
+              <RHFSwitch name="is_kit_required" disabled />
             </Stack>
           </Grid>
           {isKitRequired && (

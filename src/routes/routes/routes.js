@@ -42,22 +42,27 @@ import CoursePage from 'src/pages/LandingPage/Courses';
 import CollagePage from 'src/pages/LandingPage/Collage';
 import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import CourseOrders from 'src/pages/Admin/orders/Orders';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
 import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
+import CourseGradeList from 'src/pages/Admin/course/Grade/Course-Admin-Grade-list';
 import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
+import CourseCategoryList from 'src/pages/Admin/course/Category/Course-Admin-Category-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
 import PaymentSuccessPage from 'src/sections/lms/courses/CourseCheckout/PaymentSuccessPage';
 import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentFailurePage';
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
@@ -267,7 +272,6 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
-
       {
         // remove incept option from this page
         path: 'payment-failure/:id',
@@ -684,6 +688,10 @@ const adminRoutes = [
     element: <EarningAdminPage />,
   },
   {
+    path: 'course/create',
+    element: <NewCourseCRUDPage />,
+  },
+  {
     path: 'sale',
     element: <SalePage />,
   },
@@ -747,12 +755,30 @@ const adminRoutes = [
     element: <CertificateTemplateList />,
   },
   {
+    path: 'course/category',
+    element: <CourseCategoryList />,
+  },
+  {
+    path: 'course/grade',
+    element: <CourseGradeList />,
+  },
+  {
     path: 'student-exams',
     element: <StudentExams />,
+  },
+  
+  {
+    path: 'course-orders',
+    element: <CourseOrders />,
   },
   {
     path: 'resource',
     element: <ResourceView />,
+  },
+  
+  {
+    path: 'course-order/:id',
+    element: <OrderSingleView />,
   },
   {
     path: 'subscription',
