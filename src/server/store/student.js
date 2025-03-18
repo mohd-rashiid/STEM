@@ -5,6 +5,7 @@ import {
   createStudent,
   deleteStudent,
   getAllStudents,
+  getOrderDetails,
   getStudentDetails,
   getStudentCourses,
   getAllGradesPublic,
@@ -32,6 +33,7 @@ export const studentSlice = createSlice({
     checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
+    orderDitails:{},
     studentCoursesDetails: {},
     adminStudentCourse: {},
   },
@@ -224,6 +226,19 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [updateStudentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+     // student order details
+     [getOrderDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getOrderDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.orderDitails = action.payload;
+      state.error = {};
+    },
+    [getOrderDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

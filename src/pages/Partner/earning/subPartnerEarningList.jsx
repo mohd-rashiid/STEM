@@ -133,7 +133,7 @@ export default function SubPartnerEarningList({ filterData }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: earningList?.count?.allCount ?? 0 },
+    { value: '', label: 'All', color: 'default', count: earningList?.total ?? 0 },
     {
       value: 'pending',
       label: 'Pending',

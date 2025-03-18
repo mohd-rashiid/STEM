@@ -162,7 +162,7 @@ export default function CourseItem({ course }) {
             )}
             {offer_price !== 0 && (
               <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹{offer_price.toFixed(0)}
+                ₹{offer_price?.toFixed(0)}
               </Typography>
             )}
           </Stack>

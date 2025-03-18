@@ -8,18 +8,17 @@ import { Stack, Button, Divider, Typography } from '@mui/material';
 import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { getAllStudentCourseOrders } from 'src/server/api/student';
+import { getOrderDetails } from 'src/server/api/student';
 
 import Image from 'src/components/image';
 
 export default function PaymentSuccessPage() {
-  const { studentCourseOrders } = useSelector((state) => ({
-    studentCourseOrders: state.student.studentCourseOrders,
+  const {orderDitails } = useSelector((state) => ({
+    // studentCourseOrders: state.student.studentCourseOrders,
+    orderDitails: state.student.orderDitails
   }));
 
-  console.log('studentCourseOrders =>', studentCourseOrders);
-
-  const courseOrder = studentCourseOrders?.courseorders?.[0];
+  // const courseOrder = studentCourseOrders?.courseorders?.[0];
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -27,7 +26,8 @@ export default function PaymentSuccessPage() {
 
   useEffect(() => {
     if (param?.id) {
-      dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
+      dispatch(getOrderDetails({ search: '', page: '', limit: '', orderId: param?.id }))
+      // dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
     }
   }, [dispatch, param._id, param?.id]);
 
@@ -53,7 +53,7 @@ export default function PaymentSuccessPage() {
           Paymeny Successfull
         </Typography>
         <Typography sx={{ fontWeight: 500, fontSize: '16px', mt: 1 }}>
-          {`Your Payment of ₹${courseOrder?.total_price} was successfully received`}
+          {`Your Payment of ₹${orderDitails?.total_price} was successfully received`}
         </Typography>
       </Stack>
 
@@ -76,7 +76,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" px={3} spacing={2} alignItems="center">
           <Image
-            src={courseOrder?.course?.images?.[0]?.url}
+            src={orderDitails?.course?.images?.[0]?.url}
             alt="Course"
             width={80}
             height={60}
@@ -84,9 +84,9 @@ export default function PaymentSuccessPage() {
           />
 
           <Stack sx={{ flex: 1, textAlign: 'left' }}>
-            <Typography fontWeight="bold">{courseOrder?.course?.title}</Typography>
+            <Typography fontWeight="bold">{orderDitails?.course?.title}</Typography>
             <Typography variant="body2" color="text.secondary">
-              {courseOrder?.course?.discription}
+              {orderDitails?.course?.discription}
             </Typography>
           </Stack>
         </Stack>
@@ -111,7 +111,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" mt={2} px={3} spacing={1}>
           <Typography fontWeight="bold">Order ID :</Typography>
-          <Typography>{courseOrder?.order_id}</Typography>
+          <Typography>{orderDitails?.order_id}</Typography>
         </Stack>
 
         <Stack spacing={2}>
@@ -129,21 +129,22 @@ export default function PaymentSuccessPage() {
             >
               BILLING ADDRESS
             </Typography>
-            <Divider sx={{ flexGrow: 1, height: 1, backgroundColor: '#EEEEEE' }} />
+            <Divider sx={{ flexGrow: 1, height: 1,mt:1, backgroundColor: '#EEEEEE' }} />
           </Stack>
           <Stack px={3} mt={2} spacing={0.5} textAlign="left">
             <Typography fontWeight="bold" color="text.primary">
-              {courseOrder?.billing_address?.full_name}
+              {orderDitails?.billing_address?.full_name}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
-              +{courseOrder?.billing_address?.country_code}
-              {courseOrder?.billing_address?.phone}
+              +{orderDitails?.billing_address?.country_code}
+              {orderDitails?.billing_address?.phone}
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
               <Typography variant="body2" sx={{ color: '#212B36' }}>
-                {courseOrder?.billing_address?.state?.name},
-                {courseOrder?.billing_address?.country?.name}-
-                {courseOrder?.billing_address?.pincode},{courseOrder?.billing_address?.email}
+              {orderDitails?.billing_address?.address},
+                {orderDitails?.billing_address?.state?.name},
+                {orderDitails?.billing_address?.country?.name}-
+                {orderDitails?.billing_address?.pincode},{orderDitails?.billing_address?.email}
               </Typography>
             </Typography>
           </Stack>
@@ -166,7 +167,7 @@ export default function PaymentSuccessPage() {
           >
             PAYMENT DETAILS
           </Typography>
-          <Divider sx={{ flexGrow: 1, height: 1, backgroundColor: '#EEEEEE' }} />
+          <Divider sx={{ flexGrow: 1, height: 1,mt:1, backgroundColor: '#EEEEEE' }} />
         </Stack>
         <Stack direction="row" px={3} spacing={1}>
           <Typography>Payment Method :</Typography>
@@ -174,7 +175,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" px={3} spacing={1}>
           <Typography>Amount :</Typography>
-          <Typography>₹{courseOrder?.total_price}</Typography>
+          <Typography>₹{orderDitails?.total_price}</Typography>
         </Stack>
       </Stack>
 

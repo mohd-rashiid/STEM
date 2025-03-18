@@ -120,7 +120,7 @@ const CheckoutPage = () => {
     publicSettingsDetails,
     razorpayInfo,
     // razorpayVerifyInfo,
-    // purchase,
+    purchase,
     partnerCodesCheck,
   } = useSelector((state) => ({
     billingAddresses: state.Course.billingAddresses,
@@ -134,6 +134,10 @@ const CheckoutPage = () => {
     partnerCodesCheck: state.school.checkPartnerCodes,
   }));
 
+  console.log('razorpayInfo d',razorpayInfo);
+  console.log('purchase',purchase);
+
+  
   const { price, offer_price, title } = courseDetails;
   const discountPrice = offer_price ? price - offer_price : 0;
   const billingAddressesList = billingAddresses?.billingAddresses || [];
@@ -341,14 +345,14 @@ const CheckoutPage = () => {
         try {
           // dispatch(verifyRazorpayOrder(res));
           if (res.razorpay_payment_id) {
-            router.push(paths.public.payment_successpage(courseId));
+            router.push(paths.public.payment_successpage(purchase?._id));
           } else {
-            router.push(paths.public.payment_failurepage(courseId));
+            router.push(paths.public.payment_failurepage(purchase?._id));
           }
         } catch (error) {
           console.log('error', error);
           enqueueSnackbar('payment verification failed, try again', { variant: 'error' });
-          router.push(paths.public.payment_failurepage(courseId));
+          router.push(paths.public.payment_failurepage(purchase?._id));
         }
       },
       notes: {

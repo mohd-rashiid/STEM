@@ -49,6 +49,7 @@ import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import Transactions from 'src/pages/Admin/Transactions/Transaction';
 import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
@@ -731,6 +732,10 @@ const adminRoutes = [
     path: 'course',
     element: <CourseListPage />,
   },
+  {
+    path: 'course/update/:id',
+    element: <NewCourseCRUDPage />,
+  },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {
     path: 'exam',
@@ -757,6 +762,11 @@ const adminRoutes = [
   {
     path: 'course/category',
     element: <CourseCategoryList />,
+  },
+  
+  {
+    path: 'transactions',
+    element: <Transactions />,
   },
   {
     path: 'course/grade',

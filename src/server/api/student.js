@@ -276,7 +276,23 @@ export const getAllStudentCourseOrders = createAsyncThunk(
     }
   }
 );
-
+export const getOrderDetails = createAsyncThunk(
+  'student/order-deteils',
+  async ({ orderId,dispatch, search, page, limit }) => {
+    try {
+      const response = await get(
+        `/course-order/student/${orderId}`
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 export const getStudentCoursesForAdmin = createAsyncThunk(
   'admin/student/courses',
   async ({ dispatch, search, page, limit, state }) => {
