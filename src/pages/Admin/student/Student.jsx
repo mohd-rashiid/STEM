@@ -92,7 +92,7 @@ export default function Student() {
     to: '',
   });
   // const [sort, setSort] = useState('school');
-  const identifier = 'admin-student';
+  const identifier = 'admin-student-list';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [tableData, setTableData] = useState([]);
