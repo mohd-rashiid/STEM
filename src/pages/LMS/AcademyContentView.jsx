@@ -256,7 +256,7 @@ export default function AcademyContentView({ minimal }) {
   if (academycontentDetails?.content?.pdf_url) {
     TABS.push({ value: 'document', label: 'Materials' });
   }
-  TABS.push({ value: 'activity sheet', label: 'Activity Sheet' });
+  TABS.push({ value: 'activity_sheet', label: 'Activity Sheet' });
   return (
     <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
       <MetaHelmet title="Content" />

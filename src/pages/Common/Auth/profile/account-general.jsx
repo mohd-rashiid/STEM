@@ -347,6 +347,33 @@ export default function AccountGeneral() {
                   Save
                 </LoadingButton>
               </Stack>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                sx={{ mt:5 }}
+              >
+                {/* Billing Address Text */}
+                <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#212B36' }}>
+                  Billing Address
+                </Typography>
+
+                {/* Add New Address Button (if more than 2 addresses) */}
+                {addresses.length > 1 && (
+                  <Button
+                    startIcon={<AddIcon />}
+                    sx={{
+                      textTransform: 'none',
+                      fontWeight: 'bold',
+                      color: '#1A447B',
+                    }}
+                    onClick={handleAddAddress}
+                  >
+                    New address
+                  </Button>
+                )}
+              </Stack>
+
               <Grid container spacing={2} sx={{ mt: 1.5 }}>
                 {/* Map through the addresses */}
                 {addresses.length > 0 &&
@@ -359,8 +386,8 @@ export default function AccountGeneral() {
                           padding: '1.5rem',
                           borderRadius: '10px',
                           boxShadow: 3,
-                          minHeight: '180px', // Ensuring consistent height
-                          flexGrow: 1, // Makes all cards take equal space
+                          minHeight: '180px',
+                          flexGrow: 1,
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'space-between',
@@ -379,48 +406,16 @@ export default function AccountGeneral() {
                           >
                             {address?.full_name}
                           </Typography>
-                          <Typography
-                            color="gray"
-                            sx={{
-                              fontSize: '14px',
-                              wordBreak: 'break-word',
-                              overflowWrap: 'break-word',
-                              maxWidth: '100%',
-                            }}
-                          >
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
                             +{address?.country_code} {address?.phone}
                           </Typography>
-                          <Typography
-                            color="gray"
-                            sx={{
-                              fontSize: '14px',
-                              wordBreak: 'break-word',
-                              overflowWrap: 'break-word',
-                              maxWidth: '100%',
-                            }}
-                          >
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
                             {address?.address}
                           </Typography>
-                          <Typography
-                            color="gray"
-                            sx={{
-                              fontSize: '14px',
-                              wordBreak: 'break-word',
-                              overflowWrap: 'break-word',
-                              maxWidth: '100%',
-                            }}
-                          >
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
                             {address?.state?.name}, {address?.district?.name} - {address?.pincode}
                           </Typography>
-                          <Typography
-                            color="gray"
-                            sx={{
-                              fontSize: '14px',
-                              wordBreak: 'break-word',
-                              overflowWrap: 'break-word',
-                              maxWidth: '100%',
-                            }}
-                          >
+                          <Typography color="gray" sx={{ fontSize: '14px' }}>
                             {address?.email}
                           </Typography>
                         </Stack>
@@ -446,38 +441,40 @@ export default function AccountGeneral() {
                     </Grid>
                   ))}
 
-                {/* Add new address button */}
-                <Grid item xs={12} sm={6} md={6} sx={{ display: 'flex' }}>
-                  <Stack
-                    sx={{
-                      width: '100%',
-                      minHeight: '250px', // Same as the address cards
-                      borderRadius: '10px',
-                      boxShadow: 3,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      flexGrow: 1, // Ensures the button container takes full height
-                    }}
-                  >
-                    <Button
+                {/* Add New Address Card (if less than 2 addresses) */}
+                {addresses.length < 2 && (
+                  <Grid item xs={12} sm={6} md={6} sx={{ display: 'flex' }}>
+                    <Stack
                       sx={{
                         width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
+                        minHeight: '250px',
+                        borderRadius: '10px',
+                        boxShadow: 3,
                         justifyContent: 'center',
-                        color: '#1A447B',
+                        alignItems: 'center',
+                        flexGrow: 1,
                       }}
-                      onClick={handleAddAddress}
                     >
-                      <AddIcon fontSize="large" sx={{ mb: 1 }} />
-                      <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
-                        Add new address
-                      </Typography>
-                    </Button>
-                  </Stack>
-                </Grid>
+                      <Button
+                        sx={{
+                          width: '100%',
+                          height: '100%',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#1A447B',
+                        }}
+                        onClick={handleAddAddress}
+                      >
+                        <AddIcon fontSize="large" sx={{ mb: 1 }} />
+                        <Typography sx={{ color: 'gray', fontWeight: 'bold' }}>
+                          Add new address
+                        </Typography>
+                      </Button>
+                    </Stack>
+                  </Grid>
+                )}
               </Grid>
 
               <Box mt={7}>

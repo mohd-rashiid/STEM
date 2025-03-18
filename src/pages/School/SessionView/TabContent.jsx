@@ -283,7 +283,7 @@ export default function TabContent({
           </Scrollbar>
         );
 
-      case 'training':
+      case 'activity_sheet':
         if (!trainingPdfUrl) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }

@@ -99,7 +99,7 @@ export default function StudentCourseOrders() {
                     </Typography>
                   </Stack>
 
-                  <Stack sx={{ flex: 2, textAlign: 'center' }}>
+                  <Stack sx={{ flex: 2, alignItems: 'flex-start', minWidth: '150px' }}>
                     <Typography
                       variant="body2"
                       fontWeight="bold"
@@ -107,7 +107,13 @@ export default function StudentCourseOrders() {
                     >
                       Course
                     </Typography>
-                    <Typography sx={{ color: '#212B36', fontSize: '14px' }}>
+                    <Typography
+                      sx={{
+                        color: '#212B36',
+                        fontSize: '14px',
+                        mt: '2px', // Small spacing between label and value
+                      }}
+                    >
                       {order?.course?.title || 'N/A'}
                     </Typography>
                   </Stack>
