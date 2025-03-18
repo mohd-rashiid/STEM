@@ -763,7 +763,7 @@ const adminRoutes = [
     path: 'course/category',
     element: <CourseCategoryList />,
   },
-  
+
   {
     path: 'transactions',
     element: <Transactions />,

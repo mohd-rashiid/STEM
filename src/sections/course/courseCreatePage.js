@@ -564,7 +564,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       {/* Title & Description */}
       <Grid container spacing={3}>
         <Grid item xs={12}>
-          <RHFTextField name="title" required size='medium' label="Title" placeholder="Enter Course Title" />
+          <RHFTextField
+            name="title"
+            required
+            size="medium"
+            label="Title"
+            placeholder="Enter Course Title"
+          />
         </Grid>
         <Grid item xs={12}>
           <RHFTextField
@@ -600,7 +606,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       </Grid>
 
       {/* Switches: Is Academy Course, Is Exclusive Course, Is Paid Course */}
-      <Grid container spacing={2} alignItems="center" >
+      <Grid container spacing={2} alignItems="center">
         <Grid item xs={12} md={3.5}>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Typography fontSize={12} fontWeight={600}>

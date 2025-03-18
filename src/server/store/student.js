@@ -33,7 +33,7 @@ export const studentSlice = createSlice({
     checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
-    orderDitails:{},
+    orderDitails: {},
     studentCoursesDetails: {},
     adminStudentCourse: {},
   },
@@ -229,8 +229,8 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-     // student order details
-     [getOrderDetails.pending]: (state) => {
+    // student order details
+    [getOrderDetails.pending]: (state) => {
       state.loading = true;
     },
     [getOrderDetails.fulfilled]: (state, action) => {

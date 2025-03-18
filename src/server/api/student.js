@@ -278,11 +278,9 @@ export const getAllStudentCourseOrders = createAsyncThunk(
 );
 export const getOrderDetails = createAsyncThunk(
   'student/order-deteils',
-  async ({ orderId,dispatch, search, page, limit }) => {
+  async ({ orderId, dispatch, search, page, limit }) => {
     try {
-      const response = await get(
-        `/course-order/student/${orderId}`
-      );
+      const response = await get(`/course-order/student/${orderId}`);
       if (response) {
         return response;
       }

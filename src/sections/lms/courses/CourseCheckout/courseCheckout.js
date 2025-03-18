@@ -134,10 +134,9 @@ const CheckoutPage = () => {
     partnerCodesCheck: state.school.checkPartnerCodes,
   }));
 
-  console.log('razorpayInfo d',razorpayInfo);
-  console.log('purchase',purchase);
+  console.log('razorpayInfo d', razorpayInfo);
+  console.log('purchase', purchase);
 
-  
   const { price, offer_price, title } = courseDetails;
   const discountPrice = offer_price ? price - offer_price : 0;
   const billingAddressesList = billingAddresses?.billingAddresses || [];

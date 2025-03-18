@@ -13,9 +13,9 @@ import { getOrderDetails } from 'src/server/api/student';
 import Image from 'src/components/image';
 
 export default function PaymentSuccessPage() {
-  const {orderDitails } = useSelector((state) => ({
+  const { orderDitails } = useSelector((state) => ({
     // studentCourseOrders: state.student.studentCourseOrders,
-    orderDitails: state.student.orderDitails
+    orderDitails: state.student.orderDitails,
   }));
 
   // const courseOrder = studentCourseOrders?.courseorders?.[0];
@@ -26,7 +26,7 @@ export default function PaymentSuccessPage() {
 
   useEffect(() => {
     if (param?.id) {
-      dispatch(getOrderDetails({ search: '', page: '', limit: '', orderId: param?.id }))
+      dispatch(getOrderDetails({ search: '', page: '', limit: '', orderId: param?.id }));
       // dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
     }
   }, [dispatch, param._id, param?.id]);
@@ -129,7 +129,7 @@ export default function PaymentSuccessPage() {
             >
               BILLING ADDRESS
             </Typography>
-            <Divider sx={{ flexGrow: 1, height: 1,mt:1, backgroundColor: '#EEEEEE' }} />
+            <Divider sx={{ flexGrow: 1, height: 1, mt: 1, backgroundColor: '#EEEEEE' }} />
           </Stack>
           <Stack px={3} mt={2} spacing={0.5} textAlign="left">
             <Typography fontWeight="bold" color="text.primary">
@@ -141,7 +141,7 @@ export default function PaymentSuccessPage() {
             </Typography>
             <Typography mt={1} sx={{ color: '#637381' }}>
               <Typography variant="body2" sx={{ color: '#212B36' }}>
-              {orderDitails?.billing_address?.address},
+                {orderDitails?.billing_address?.address},
                 {orderDitails?.billing_address?.state?.name},
                 {orderDitails?.billing_address?.country?.name}-
                 {orderDitails?.billing_address?.pincode},{orderDitails?.billing_address?.email}
@@ -167,7 +167,7 @@ export default function PaymentSuccessPage() {
           >
             PAYMENT DETAILS
           </Typography>
-          <Divider sx={{ flexGrow: 1, height: 1,mt:1, backgroundColor: '#EEEEEE' }} />
+          <Divider sx={{ flexGrow: 1, height: 1, mt: 1, backgroundColor: '#EEEEEE' }} />
         </Stack>
         <Stack direction="row" px={3} spacing={1}>
           <Typography>Payment Method :</Typography>
