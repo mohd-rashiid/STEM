@@ -130,7 +130,7 @@ export default function CourseCategoryList() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: storedRowsPerPage||table.rowsPerPage,
+      limit: storedRowsPerPage || table.rowsPerPage,
       tab,
       dispatch,
     };
