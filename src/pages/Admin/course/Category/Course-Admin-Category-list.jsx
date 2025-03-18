@@ -59,7 +59,7 @@ export default function CourseCategoryList() {
   const dispatch = useDispatch();
   const theme = useTheme();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
 
   // const { role } = useGetRoles();
@@ -130,7 +130,7 @@ export default function CourseCategoryList() {
     const credentials = {
       page: table.page + 1,
       search: searchText || '',
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: table.rowsPerPage,
       tab,
       dispatch,
     };

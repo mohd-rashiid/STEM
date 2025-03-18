@@ -64,7 +64,7 @@ export default function Course() {
   // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const navigate = useNavigate();
 
@@ -81,6 +81,7 @@ export default function Course() {
 
   const identifier = 'admin-course';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -119,13 +120,14 @@ export default function Course() {
     TABLE_HEAD.splice(2, 0, { id: 'base_price', label: 'Base Price' });
     TABLE_HEAD.splice(3, 0, { id: 'price', label: 'Price' });
   }
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
       sort,
       date: sortDate,
       search: searchText || '',
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: table.rowsPerPage,
       lab_model: selectedLabModel?.value,
       classID: selectedClass?.value,
 
@@ -138,7 +140,6 @@ export default function Course() {
     table.page,
     table.rowsPerPage,
     selectedClass?.value,
-    storedRowsPerPage,
     selectedLabModel?.value,
     sortDate,
     sort,
@@ -528,7 +529,7 @@ export default function Course() {
                       // setOpenSchoolId={setOpenSchoolId}
                       index={index}
                       page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}
                       handleEditClick={handleEditClick}
                       key={row.id}
                       row={row}
