@@ -140,7 +140,7 @@ export default function CourseSingleView() {
                   <Label color="success">
                     {CourseDetails?.course_type
                       ? CourseDetails.course_type.charAt(0).toUpperCase() +
-                      CourseDetails.course_type.slice(1).toLowerCase()
+                        CourseDetails.course_type.slice(1).toLowerCase()
                       : ''}
                   </Label>{' '}
                 </Stack>
@@ -152,12 +152,15 @@ export default function CourseSingleView() {
                   >
                     Price :
                   </Typography>
-                  {CourseDetails?.offer_price ? <Typography sx={{ fontWeight: 400, fontSize: '12px', color: '#637381' }}>
-                    <del> ₹ {CourseDetails?.price}</del>&nbsp;  ₹ {CourseDetails?.offer_price}
-                  </Typography>
-                    : <Typography sx={{ fontWeight: 400, fontSize: '12px', color: '#637381' }}>
+                  {CourseDetails?.offer_price ? (
+                    <Typography sx={{ fontWeight: 400, fontSize: '12px', color: '#637381' }}>
+                      <del> ₹ {CourseDetails?.price}</del>&nbsp; ₹ {CourseDetails?.offer_price}
+                    </Typography>
+                  ) : (
+                    <Typography sx={{ fontWeight: 400, fontSize: '12px', color: '#637381' }}>
                       ₹ {CourseDetails?.price}
-                    </Typography>}
+                    </Typography>
+                  )}
                 </Stack>
               </>
             )}

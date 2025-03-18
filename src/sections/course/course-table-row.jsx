@@ -92,7 +92,6 @@ export default function CourseTableRow({
               borderRadius: '6px',
               padding: '4px 8px',
               width: 'fit-content',
-
             }}
           >
             {is_academy_course ? 'Academy' : 'Lab Model'}
@@ -111,10 +110,12 @@ export default function CourseTableRow({
           )}
         </Stack>
       </TableCell>
-      <TableCell align='right'>
+      <TableCell align="right">
         <Stack flexDirection="column" alignItems="start" justifyContent="flex-start">
           <Switch checked={is_active} onChange={handleToggleActive} />
-          <Typography sx={{ width: "55px", textAlign: "center" }} variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
+          <Typography sx={{ width: '55px', textAlign: 'center' }} variant="caption">
+            {is_active ? 'Published' : 'Draft'}
+          </Typography>
         </Stack>
       </TableCell>
 
