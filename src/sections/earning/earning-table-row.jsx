@@ -29,8 +29,6 @@ export default function EarningTableRow({
   rowsPerPage,
   filterData,
 }) {
-  console.log('row', row);
-
   const {
     commission_percentage,
     // total_price,
