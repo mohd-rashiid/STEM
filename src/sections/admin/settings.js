@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import moment from 'moment';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { useMemo, useState, useEffect } from 'react';
@@ -17,7 +18,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getSettingsDetails, updateSettingsDetails } from 'src/server/api/settings';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
 
@@ -55,7 +56,20 @@ export default function SettingsForm() {
     exam_introduction: Yup.string(),
     question_limit: Yup.number(),
     instagram_token: Yup.string(),
+    banner: Yup.object().shape({
+      show_banner: Yup.bool(),
+      banner_text: Yup.string(),
+      date: Yup.date(),
+    }),
+    academy_course_discount: Yup.object().shape({
+      is_site_wide_discount: Yup.bool(),
+      site_wide_discount_percentage: Yup.string(),
+    }),
   });
+
+  const formattedDate = settingsDetails?.banner?.date
+    ? moment(settingsDetails?.banner?.date).format('YYYY-MM-DD')
+    : '';
 
   const defaultValues = useMemo(
     () => ({
@@ -81,9 +95,22 @@ export default function SettingsForm() {
       exam_introduction: settingsDetails?.exam_introduction,
       question_limit: settingsDetails?.question_limit,
       instagram_token: settingsDetails?.instagram_token,
+      banner: {
+        show_banner: settingsDetails?.banner?.show_banner,
+        banner_text: settingsDetails?.banner?.banner_text,
+        date: formattedDate,
+      },
+
+      academy_course_discount: {
+        is_site_wide_discount: settingsDetails?.academy_course_discount?.is_site_wide_discount,
+        site_wide_discount_percentage:
+          settingsDetails?.academy_course_discount?.site_wide_discount_percentage || 0,
+      },
     }),
-    [settingsDetails]
+    [settingsDetails, formattedDate]
   );
+
+  console.log(defaultValues);
 
   const methods = useForm({
     resolver: yupResolver(NewJobSchema),
@@ -311,14 +338,107 @@ export default function SettingsForm() {
                 label="Currency Symbol"
               />
             </Stack>
-            {/* <Stack spacing={1.5}>
+          </Stack>
+        </Card>
+      </Grid>
+    </>
+  );
+
+  const eventBannerDetails = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" sx={{ mb: 0.5 }}>
+            Event Banner
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Event Banner
+          </Typography>
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Details" />}
+
+          <Stack spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={1} flexDirection="row" alignItems="center">
+              <Typography variant="caption" color="black">
+                Show Banner
+              </Typography>
+              <RHFSwitch name="banner.show_banner" />
+            </Stack>
+            <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
-                name="tax_percentage"
-                label="Tax Percentage"
+                name="banner.banner_text"
+                label="Banner Text"
               />
-            </Stack> */}
+            </Stack>
+            <Stack spacing={1.5} width="50%">
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="banner.date"
+                label="Date"
+                type="date"
+              />
+            </Stack>
           </Stack>
+        </Card>
+      </Grid>
+    </>
+  );
+  // const OPTIONS = [
+  //   { label: 'Yes', value: true },
+  //   { label: 'No', value: false },
+  // ];
+
+  const academyDetails = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" sx={{ mb: 0.5 }}>
+            Academy Course Discount
+          </Typography>
+          {/* <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Event Banner
+          </Typography> */}
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Details" />}
+
+          <Stack direction="column" spacing={5} justifyContent="start" sx={{ p: 3 }}>
+            <Stack spacing={3} flexDirection="row" alignItems="center">
+              <Typography fontSize={12} fontWeight={600} color="text.primary">
+                Is site wide discount available?
+              </Typography>
+              <RHFSwitch name="academy_course_discount.is_site_wide_discount" />
+            </Stack>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Typography fontSize={12} fontWeight={600} color="text.primary" sx={{}}>
+                Site Wide Discount Percentage
+              </Typography>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                name="academy_course_discount.site_wide_discount_percentage"
+                // label="Site Wide Discount Percentage"
+                placeholder="%"
+                type="number"
+                sx={{ width: '25%' }}
+              />
+            </Stack>
+          </Stack>
+          {/* <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
+            <RHFTextField
+              InputLabelProps={{ shrink: true }}
+              name="site_wide_discount_percentage"
+              label="Site Wide Discount Percentage"
+              statIcon={<PercentIcon />}
+            />
+          </Stack> */}
         </Card>
       </Grid>
     </>
@@ -391,7 +511,8 @@ export default function SettingsForm() {
         {currencyDetails}
 
         {/* {examDetails} */}
-
+        {eventBannerDetails}
+        {academyDetails}
         {renderActions}
       </Grid>
     </FormProvider>

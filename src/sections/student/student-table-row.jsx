@@ -9,7 +9,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText, CircularProgress } from '@mui/material';
+import { Typography, ListItemText } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -39,6 +39,7 @@ export default function StudentTableRow({
   index,
   page,
   rowsPerPage,
+  tab,
 }) {
   const { name, phone, email, _id, createdAt, country_code } = row;
   // const navigate = useNavigate();
@@ -67,56 +68,56 @@ export default function StudentTableRow({
   };
   return (
     <>
-      {loading ? (
-        <TableRow>
-          <TableCell colSpan={colSpan + 1} align="center">
-            <CircularProgress size="16px" />
-          </TableCell>
-        </TableRow>
-      ) : (
-        <TableRow hover selected={selected}>
-          {/* <TableCell padding="checkbox">
+      <TableRow hover selected={selected}>
+        {/* <TableCell padding="checkbox">
             <Checkbox checked={selected} onClick={onSelectRow} />
           </TableCell> */}
-          <TableCell>
-            <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-              {/* {index + 1}    */}
-              {(page - 1) * rowsPerPage + index + 1}
-            </Typography>
-          </TableCell>
+        <TableCell>
+          <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
+            {/* {index + 1}    */}
+            {(page - 1) * rowsPerPage + index + 1}
+          </Typography>
+        </TableCell>
 
-          <TableCell>
-            <ListItemText
-              primary={fDate(createdAt)}
-              secondary={fTime(createdAt)}
-              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
-            />
-          </TableCell>
+        <TableCell>
+          <ListItemText
+            primary={fDate(tab === 'COURSE' ? row?.start_date : createdAt)}
+            secondary={fTime(tab === 'COURSE' ? row?.start_date : createdAt)}
+            primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+            secondaryTypographyProps={{
+              mt: 0.5,
+              component: 'span',
+              typography: 'caption',
+            }}
+          />
+        </TableCell>
 
-          <TableCell>{name}</TableCell>
+        <TableCell>{tab === 'COURSE' ? row?.student?.name : name || '---'}</TableCell>
+        <TableCell align="left">
+          <Typography variant="body2">
+            {tab === 'COURSE' ? row?.student?.phone || '---' : phoneNumber || '---'}
+          </Typography>
+        </TableCell>
 
+        <TableCell align="left">
+          <Typography variant="body2">
+            {tab === 'COURSE' ? row?.student?.email || '---' : email || '---'}
+          </Typography>
+        </TableCell>
+        {tab === 'COURSE' && (
           <TableCell align="left">
-            <Typography variant="caption">{phoneNumber}</Typography>
+            <Typography variant="body2">{row?.course?.title || '---'}</Typography>
           </TableCell>
+        )}
 
-          <TableCell align="left">
-            <Typography variant="caption">{email}</Typography>
+        {role === 'super_admin' && (
+          <TableCell align="right" sx={{ px: 1 }}>
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
           </TableCell>
-
-          {role === 'super_admin' && (
-            <TableCell align="right" sx={{ px: 1 }}>
-              <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-                <Iconify icon="eva:more-vertical-fill" />
-              </IconButton>
-            </TableCell>
-          )}
-        </TableRow>
-      )}
+        )}
+      </TableRow>
 
       <CustomPopover
         open={popover.open}
@@ -179,4 +180,5 @@ StudentTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  tab: PropTypes.any,
 };

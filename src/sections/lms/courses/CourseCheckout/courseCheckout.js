@@ -27,6 +27,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import Paytm from 'src/assets/other/Paytm.svg';
 import Upilogo from 'src/assets/other/UPI_logo.svg';
@@ -102,6 +103,15 @@ const CheckoutPage = () => {
   const { enqueueSnackbar } = useSnackbar();
   const Razorpay = useRazorpay();
 
+  const [refid, setRefid] = useState(sessionStorage.getItem('refid') || '');
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const refId = useGetEncryptLocalData('encryptedRefId');
+    if (refId) {
+      setRefid(refId?.data);
+    }
+  }, []);
   const {
     billingAddresses,
     studentProfile,
@@ -205,8 +215,9 @@ const CheckoutPage = () => {
         value: '',
       },
       pincode: '',
+      referral_code: refid || '',
     }),
-    [studentProfile?.email]
+    [refid, studentProfile?.email]
   );
 
   const methods = useForm({
