@@ -351,7 +351,7 @@ export default function AccountGeneral() {
                 direction="row"
                 justifyContent="space-between"
                 alignItems="center"
-                sx={{ mt:5 }}
+                sx={{ mt: 5 }}
               >
                 {/* Billing Address Text */}
                 <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#212B36' }}>
