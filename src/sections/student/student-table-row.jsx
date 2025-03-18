@@ -69,12 +69,9 @@ export default function StudentTableRow({
   return (
     <>
       <TableRow hover selected={selected}>
-        {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
+
         <TableCell>
           <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-            {/* {index + 1}    */}
             {(page - 1) * rowsPerPage + index + 1}
           </Typography>
         </TableCell>
@@ -92,23 +89,40 @@ export default function StudentTableRow({
           />
         </TableCell>
 
-        <TableCell>{tab === 'COURSE' ? row?.student?.name : name || '---'}</TableCell>
-        <TableCell align="left">
-          <Typography variant="body2">
-            {tab === 'COURSE' ? row?.student?.phone || '---' : phoneNumber || '---'}
-          </Typography>
-        </TableCell>
-
-        <TableCell align="left">
-          <Typography variant="body2">
-            {tab === 'COURSE' ? row?.student?.email || '---' : email || '---'}
-          </Typography>
-        </TableCell>
-        {tab === 'COURSE' && (
+        {tab === 'COURSE' ? <>
+          <TableCell align="left">
+            <ListItemText
+              primary={row?.student?.phone || row?.student?.name || '---'}
+              secondary={row?.student?.email}
+              primaryTypographyProps={{ typography: 'body2', noWrap: true }}
+              secondaryTypographyProps={{
+                mt: 0.5,
+                component: 'span',
+                typography: 'caption',
+              }}
+            />
+          </TableCell>
           <TableCell align="left">
             <Typography variant="body2">{row?.course?.title || '---'}</Typography>
           </TableCell>
-        )}
+
+        </> : <>
+          <TableCell>{name || '---'}</TableCell>
+          <TableCell align="left">
+            <Typography variant="body2">
+              {phoneNumber || '---'}
+            </Typography>
+          </TableCell>
+
+          <TableCell align="left">
+            <Typography variant="body2">
+              {email || '---'}
+            </Typography>
+          </TableCell>
+        </>}
+
+
+
 
         {role === 'super_admin' && (
           <TableCell align="right" sx={{ px: 1 }}>

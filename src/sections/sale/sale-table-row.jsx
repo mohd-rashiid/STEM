@@ -190,6 +190,7 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
+
           {/* {other_product && ( */}
           {/* <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
             <ListItemText
@@ -224,7 +225,7 @@ export default function SaleTableRow({
                   typography: 'caption',
                 }}
               />
-              <Label color="warning">{type}</Label>
+              <Label color={type === 'school' ? 'success' : 'info'}>{type}</Label>
             </Typography>
           </TableCell>
 

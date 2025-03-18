@@ -8,6 +8,7 @@ import ClassIcon from '@mui/icons-material/Class';
 import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
 import RedeemIcon from '@mui/icons-material/Redeem';
+import ReceiptIcon from '@mui/icons-material/Receipt';
 import NoteAltIcon from '@mui/icons-material/NoteAlt';
 import Person3Icon from '@mui/icons-material/Person3';
 import PortraitIcon from '@mui/icons-material/Portrait';
@@ -93,7 +94,7 @@ export function useNavData() {
           {
             title: 'Transactions',
             path: paths.dashboard.transactions,
-            icon: icon('ic_order'),
+            icon: <ReceiptIcon />,
             info: <Label color="warning">{counts?.totalTransactionCount}</Label>,
           },
         ],

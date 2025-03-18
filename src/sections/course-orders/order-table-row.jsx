@@ -30,7 +30,7 @@ export default function OrderTableRow({
   page,
   rowsPerPage,
 }) {
-  const { _id, student, course, createdAt, price, order_id, is_paid } = row;
+  const { _id, student, course, createdAt, total_price, order_id, is_paid } = row;
   // const navigate = useNavigate();
   const confirm = useBoolean();
   const popover = usePopover();
@@ -103,7 +103,7 @@ export default function OrderTableRow({
         </TableCell>
 
         <TableCell align="left">
-          <Typography variant="body2">{price || 0}</Typography>
+          <Typography variant="body2">₹ {total_price || 0}</Typography>
         </TableCell>
         <TableCell align="center">
           {/* <Label variant="soft" color={is_paid ? 'success': 'default'}>

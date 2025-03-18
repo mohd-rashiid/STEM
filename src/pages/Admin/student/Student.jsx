@@ -20,7 +20,6 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
@@ -67,15 +66,13 @@ export default function Student() {
   const [selectedCourse, setSelectedCourse] = useState('');
   const [selectedStudent, setSelectedStudent] = useState('');
 
-  const { role } = useGetRoles();
   const { loading, studentsList, ExcelData, studentsCourses } = useSelector((state) => ({
     loading: state.student.loading,
     studentsList: state.student.students,
     studentsCourses: state.student.adminStudentCourse,
     ExcelData: state.excel.ExcelData,
   }));
-  console.log(role, theme);
-  console.log(studentsList);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -113,19 +110,23 @@ export default function Student() {
     { id: '' },
   ];
 
-  if (type === 'COURSE') {
-    const registeredDateIndex = TABLE_HEAD.findIndex((item) => item.id === 'createDate');
-    if (registeredDateIndex !== -1) {
-      TABLE_HEAD[registeredDateIndex].label = 'Start Date';
-    }
+  const COURSE_TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Start Date' },
+    { id: 'contact', label: 'Contact' },
+    { id: 'course_name', label: 'Course Name' },
+    { id: '' },
+  ];
 
-    const emailIndex = TABLE_HEAD.findIndex((item) => item.id === 'email');
-    if (emailIndex !== -1) {
-      TABLE_HEAD.splice(emailIndex + 1, 0, { id: 'course_name', label: 'Course Name' });
+  const handleTableHead = () => {
+    if (type === 'COURSE') {
+      return COURSE_TABLE_HEAD
     }
+    return TABLE_HEAD
+
   }
 
-  console.log(TABLE_HEAD);
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -201,7 +202,7 @@ export default function Student() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -400,14 +401,14 @@ export default function Student() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-                // icon={
-                //   <Label
-                //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
-                //     color={tab.color}
-                //   >
-                //     {tab.count}
-                //   </Label>
-                // }
+              // icon={
+              //   <Label
+              //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
+              //     color={tab.color}
+              //   >
+              //     {tab.count}
+              //   </Label>
+              // }
               />
             ))}
           </Tabs>
@@ -486,16 +487,11 @@ export default function Student() {
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
+                  headLabel={handleTableHead()}
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+
                 />
                 {loading ? (
                   <TableBody>
@@ -515,8 +511,6 @@ export default function Student() {
                   <TableBody>
                     {(tableData || []).map((row, index) => (
                       <StudentTableRow
-                        // setOpenCreateStudentDialog={setOpenCreateStudentDialog}
-                        // setOpenStudentId={setOpenStudentId}
                         index={index}
                         page={table.page + 1}
                         rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
@@ -529,7 +523,7 @@ export default function Student() {
                         onEditRow={() => handleEditRow(row.id)}
                         onDeleteRow={() => handleDeleteRow(row.id)}
                         loading={loading}
-                        colSpan={TABLE_HEAD?.length}
+                        colSpan={handleTableHead()?.length}
                         tab={type}
                       />
                     ))}

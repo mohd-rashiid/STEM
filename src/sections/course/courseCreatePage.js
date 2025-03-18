@@ -600,8 +600,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       </Grid>
 
       {/* Switches: Is Academy Course, Is Exclusive Course, Is Paid Course */}
-      <Grid container spacing={2} alignItems="center">
-        <Grid item xs={12} md={4}>
+      <Grid container spacing={2} alignItems="center" maxWidth="md">
+        <Grid item xs={12} md={3.5}>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Typography fontSize={12} fontWeight={600}>
               Is Academy Course?{' '}
@@ -646,7 +646,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         {/* Conditional Switches for Academy Course */}
         {watch('is_academy_course') && (
           <>
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} md={3.5}>
               <Stack direction="row" alignItems="center" spacing={2}>
                 <Typography fontSize={12} fontWeight={600}>
                   Is Exclusive Course?{' '}

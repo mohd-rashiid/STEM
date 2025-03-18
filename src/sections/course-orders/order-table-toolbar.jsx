@@ -63,7 +63,7 @@ export default function OrderTableToolbar({
       alignItems="center"
       justifyContent="end"
       direction={{ xs: 'column', md: 'row' }}
-      sx={{ p: 2.5, pr: { xs: 2.5, md: 1 } }}
+      sx={{ p: 2.5, pr: { xs: 2.5, md: 2 } }}
     >
       {/* Search Field */}
       {isSearchAvailable && (

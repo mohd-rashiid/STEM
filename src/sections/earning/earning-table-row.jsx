@@ -66,7 +66,7 @@ export default function EarningTableRow({
             {handleSaleItemName().charAt(0).toUpperCase() +
               handleSaleItemName().slice(1).toLowerCase()}
           </Typography>
-          <Label sx={{ width: 'fit-content' }}>{sale_item_type}</Label>
+          <Label color={sale_item_type === 'school' ? 'success' : 'info'} sx={{ width: 'fit-content' }} >{sale_item_type}</Label>
         </Stack>
       </TableCell>
 

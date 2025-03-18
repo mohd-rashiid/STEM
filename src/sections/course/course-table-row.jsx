@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Box, Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
+import { Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -83,7 +83,7 @@ export default function CourseTableRow({
         </>
       )}
       <TableCell align="left">
-        <Stack sx={{ alignItems: 'flex-start' }}>
+        <Stack sx={{ alignItems: 'flex-start' }} spacing={0.5}>
           {' '}
           {/* Changed from 'left' to 'flex-start' */}
           <Label
@@ -92,6 +92,7 @@ export default function CourseTableRow({
               borderRadius: '6px',
               padding: '4px 8px',
               width: 'fit-content',
+
             }}
           >
             {is_academy_course ? 'Academy' : 'Lab Model'}
@@ -110,17 +111,10 @@ export default function CourseTableRow({
           )}
         </Stack>
       </TableCell>
-      <TableCell>
-        <Stack flexDirection="column" alignItems="center">
+      <TableCell align='right'>
+        <Stack flexDirection="column" alignItems="start" justifyContent="flex-start">
           <Switch checked={is_active} onChange={handleToggleActive} />
-          <Box
-            sx={{
-              width: '100%',
-              textAlign: 'center',
-            }}
-          >
-            <Typography variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
-          </Box>
+          <Typography sx={{ width: "55px", textAlign: "center" }} variant="caption">{is_active ? 'Published' : 'Draft'}</Typography>
         </Stack>
       </TableCell>
 
