@@ -766,7 +766,7 @@ const adminRoutes = [
     path: 'student-exams',
     element: <StudentExams />,
   },
-  
+
   {
     path: 'course-orders',
     element: <CourseOrders />,
@@ -775,7 +775,7 @@ const adminRoutes = [
     path: 'resource',
     element: <ResourceView />,
   },
-  
+
   {
     path: 'course-order/:id',
     element: <OrderSingleView />,
