@@ -10,7 +10,6 @@ const env = 'dev'; // dev prod
 
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';
-export const frontEndUrlLoc = 'http://192.168.1.5:3000';
 
 export const frontEndUrl = env === 'prod' ? frontEndUrlProd : frontEndUrlDev;
 
