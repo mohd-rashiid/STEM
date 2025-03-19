@@ -61,7 +61,7 @@ export default function StudentCertificateList({ studentId }) {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 5 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
 
   const [selectedStudent, setSelectedStudent] = useState('');

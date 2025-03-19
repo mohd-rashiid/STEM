@@ -49,6 +49,7 @@ export function useNavData() {
 
   const counts = sidebarCounts?.dashboardCounts;
 
+  
   useEffect(() => {
     const credentials = {
       userType: role,
@@ -193,7 +194,7 @@ export function useNavData() {
             title: 'Orders',
             path: paths.dashboard.course_orders,
             icon: <LocalMallIcon />,
-            info: <Label color="warning">{counts?.totalOrdersCount || 0}</Label>,
+            info: <Label color="warning">{counts?.totalCourseOrderCount || 0}</Label>,
           },
           {
             title: 'Exams',

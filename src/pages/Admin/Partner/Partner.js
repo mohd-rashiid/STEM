@@ -61,7 +61,7 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
 
   const theme = useTheme();
 
@@ -129,7 +129,7 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage  || table.rowsPerPage,
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
@@ -138,19 +138,7 @@ export default function PartnerPage() {
       taluk: selectedTaluk?.value,
     };
     dispatch(getAllPartner(credentials));
-  }, [
-    dispatch,
-    page,
-    limit,
-    searchText,
-    storedRowsPerPage,
-    selectedCountry?.value,
-    selectedPartnerType?.value,
-    sortType,
-    selectedState?.value,
-    selectedDistrict?.value,
-    selectedTaluk?.value,
-  ]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedCountry?.value, selectedPartnerType?.value, sortType, selectedState?.value, selectedDistrict?.value, selectedTaluk?.value, table.rowsPerPage]);
 
   const handleClose = () => {
     setOpenCreatePartnerDialog(false);
@@ -158,7 +146,7 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,

@@ -64,7 +64,7 @@ export default function CourseOrders() {
   const settings = useSettingsContext();
   const theme = useTheme();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt',defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const [type, setType] = useState('');
 
@@ -322,7 +322,7 @@ export default function CourseOrders() {
           }}
         />
 
-        <Card>
+        <Card py={2}>
           <Tabs
             value={type}
             onChange={(e, newValue) => setType(newValue)}

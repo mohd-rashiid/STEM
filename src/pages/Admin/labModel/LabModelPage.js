@@ -35,7 +35,7 @@ import { CSVLink } from 'react-csv';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
 // import TextMaxLine from 'src/components/text-max-line';
-import { TablePaginationCustom } from 'src/components/table';
+import { useTable, TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -67,6 +67,7 @@ const TABLE_HEAD = [
 
 export default function LabModel() {
   const dispatch = useDispatch();
+  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
 
   const { loading, labModelList, ExcelData } = useSelector((state) => ({
     loading: state.labModel.loading,
@@ -105,11 +106,11 @@ export default function LabModel() {
       page: page + 1,
       search: searchText || '',
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       // school: selectedSchool?.value,
     };
     dispatch(getAllLabModel(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, table.rowsPerPage]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);

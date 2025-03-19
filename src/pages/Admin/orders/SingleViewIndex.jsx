@@ -11,7 +11,7 @@ import { Box, Card, Grid, Stack, Divider, CardMedia, Typography } from '@mui/mat
 
 import { paths } from 'src/routes/routes/paths';
 
-import { fDateTime } from 'src/utils/format-time';
+// import { fDateTime } from 'src/utils/format-time';
 
 import { getOrderDetails } from 'src/server/api/order';
 
@@ -120,7 +120,7 @@ export default function OrderSingleView() {
                     <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
                       Order ID
                     </Typography>
-                    <Typography color="text.primary" fontSize={14} fontWeight={400}>
+                    <Typography color="text.primary" fontSize={14} fontWeight={500}>
                       : {orderDetails?.order_id || '---'}
                     </Typography>
                   </Stack>
@@ -130,18 +130,35 @@ export default function OrderSingleView() {
                     </Typography>
                     <Typography color="text.primary" fontSize={14} fontWeight={400}>
                       :{' '}
-                      {orderDetails?.createdAt
-                        ? new Date(orderDetails.createdAt).toLocaleString('en-GB', {
+                      {orderDetails?.createdAt ? (
+                        <>
+                          {new Date(orderDetails.createdAt).toLocaleDateString('en-GB', {
                             day: '2-digit',
                             month: '2-digit',
                             year: 'numeric',
-                            hour: '2-digit',
-                            minute: '2-digit',
-                            hour12: true,
-                          })
-                        : '---'}
+                          })}
+                          <Typography
+                            component="span"
+                            sx={{
+                              marginLeft: 1,
+                              color: 'text.secondary',
+                              fontSize: 14,
+                              fontWeight: 400,
+                            }}
+                          >
+                            {new Date(orderDetails.createdAt).toLocaleTimeString('en-GB', {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              hour12: true,
+                            })}
+                          </Typography>
+                        </>
+                      ) : (
+                        '---'
+                      )}
                     </Typography>
                   </Stack>
+
                   <Stack direction="row" alignItems="center">
                     <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
                       Student
@@ -165,27 +182,29 @@ export default function OrderSingleView() {
               {/* Student Information Column */}
 
               {/* Partner Details Column */}
-              <Grid item xs={12} md={4}>
-                <Card sx={{ border: ' 1px solid #919EAB33', p: 2, height: '156px' }}>
-                  <Stack spacing={1}>
-                    <Typography color="text.primary" fontSize={18} fontWeight={700}>
-                      Partner
-                    </Typography>
-                    <Stack direction="row" alignItems="center">
-                      <Typography sx={{ color: '#212B36' }} fontSize={14} fontWeight={400}>
-                        {orderDetails?.partner?.name || '---'}
+
+              {orderDetails?.partner && (
+                <Grid item xs={12} md={4}>
+                  <Card sx={{ border: ' 1px solid #919EAB33', p: 2, height: '156px' }}>
+                    <Stack spacing={1}>
+                      <Typography color="text.primary" fontSize={18} fontWeight={700}>
+                        Partner
                       </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems="center">
-                      <Typography
-                        onClick={handlePartnerRoute}
-                        sx={{ color: '#1877F2', textDecoration: 'underline', cursor: 'pointer' }}
-                        fontSize={14}
-                        fontWeight={400}
-                      >
-                        {orderDetails?.partner?.partner_code || '---'}
-                      </Typography>
-                      {/* {orderDetails?.partner?.partner_code && (
+                      <Stack direction="row" alignItems="center">
+                        <Typography sx={{ color: '#212B36' }} fontSize={14} fontWeight={400}>
+                          {orderDetails?.partner?.name || '---'}
+                        </Typography>
+                      </Stack>
+                      <Stack direction="row" alignItems="center">
+                        <Typography
+                          onClick={handlePartnerRoute}
+                          sx={{ color: '#1877F2', textDecoration: 'underline', cursor: 'pointer' }}
+                          fontSize={14}
+                          fontWeight={400}
+                        >
+                          ID: {orderDetails?.partner?.partner_code || '---'}
+                        </Typography>
+                        {/* {orderDetails?.partner?.partner_code && (
                       <Button
                         size="small"
                         variant="contained"
@@ -205,15 +224,15 @@ export default function OrderSingleView() {
                         View
                       </Button>
                     )} */}
-                    </Stack>
+                      </Stack>
 
-                    <Stack direction="row" alignItems="center">
-                      <Label color="warning" sx={{ mb: 2 }}>
-                        {orderDetails?.partner?.partner_type?.title || '---'}
-                      </Label>
-                    </Stack>
+                      <Stack direction="row" alignItems="center">
+                        <Label color="warning" sx={{ mb: 2 }}>
+                          {orderDetails?.partner?.partner_type?.title || '---'}
+                        </Label>
+                      </Stack>
 
-                    {/* <Stack direction="row" alignItems="center">
+                      {/* <Stack direction="row" alignItems="center">
                     <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
                       E-mail
                     </Typography>
@@ -221,10 +240,10 @@ export default function OrderSingleView() {
                       : {orderDetails?.partner?.email || '---'}
                     </Typography>
                   </Stack> */}
-                  </Stack>
-                </Card>
-              </Grid>
-
+                    </Stack>
+                  </Card>
+                </Grid>
+              )}
               <Grid item xs={12} md={4}>
                 <Card
                   sx={{
@@ -302,9 +321,36 @@ export default function OrderSingleView() {
                       Paid At
                     </Typography>
                     <Typography color="text.primary" fontSize={14} fontWeight={400}>
-                      : {orderDetails?.paid_at ? fDateTime(orderDetails.paid_at) : '---'}
+                      :{' '}
+                      {orderDetails?.paid_at ? (
+                        <>
+                          {new Date(orderDetails.paid_at).toLocaleDateString('en-GB', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                          })}
+                          <Typography
+                            component="span"
+                            sx={{
+                              marginLeft: 1,
+                              color: 'text.secondary',
+                              fontSize: 14,
+                              fontWeight: 400,
+                            }}
+                          >
+                            {new Date(orderDetails.paid_at).toLocaleTimeString('en-GB', {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              hour12: true,
+                            })}
+                          </Typography>
+                        </>
+                      ) : (
+                        '---'
+                      )}
                     </Typography>
                   </Stack>
+
                   <Stack direction="row" alignItems="center">
                     <Typography width="97px" color="text.secondary" fontSize={12} fontWeight={600}>
                       Payment ID

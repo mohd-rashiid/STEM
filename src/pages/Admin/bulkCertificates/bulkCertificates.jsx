@@ -32,7 +32,7 @@ import CreateBulkCertificateDialog from 'src/sections/common/BulkCertificate/Cre
 export default function BulkCertificates() {
   const dispatch = useDispatch();
   const theme = useTheme();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { bulkCertificates, loading } = useSelector((state) => ({
     loading: state.bulkCertificate.loading,

@@ -44,16 +44,28 @@ export default function CollapsibleTableRow({
   index,
   page,
   rowsPerPage,
+  isAcademyCourse
 }) {
+  console.log('row=>',row);
+  
   const collapsible = useBoolean();
   const [openCreateSubContentDialog, setOpenCreateSubContentDialog] = useState(false);
   const [openSubContentId, setOpenSubContentId] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
   const dispatch = useDispatch();
   const popover = usePopover();
+  const [selectedSubItem, setSelectedSubItem] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
 
-  console.log('row', row);
-
+  const handleOpenPopover = (event, item) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedSubItem(item);
+  };
+  
+  const handleClosePopover = () => {
+    setAnchorEl(null);
+    setSelectedSubItem(null);
+  };
   const confirm = useBoolean();
   const params = useParams();
   const handleEditClick = (item) => {
@@ -61,6 +73,7 @@ export default function CollapsibleTableRow({
     setOpenContentId(item);
   };
   const handleEditSubcontentClick = (item) => {
+
     setOpenCreateSubContentDialog(true);
     setOpenSubContentId(item);
   };
@@ -109,6 +122,11 @@ export default function CollapsibleTableRow({
       setIsExpanded(true);
     }
   }, [createdContent, subContents]);
+  useEffect(() => {
+    if (openCreateSubContentDialog) {
+      handleClosePopover();
+    }
+  }, [createdContent, openCreateSubContentDialog, subContents]);
 
   return (
     <>
@@ -116,10 +134,12 @@ export default function CollapsibleTableRow({
         <CreateSubContentDialog
           isUpdate={openSubContentId}
           setOpenContentId={setOpenSubContentId}
+          setOpenSubContentId={setOpenSubContentId}
           setOpen={setOpenCreateSubContentDialog}
           open={openCreateSubContentDialog}
           contentId={row}
           handleToggleCollabse={handleToggleCollabse}
+          
         />
       )}
 
@@ -170,6 +190,13 @@ export default function CollapsibleTableRow({
             </Button>
           )}
         </TableCell>
+        {!isAcademyCourse&&(
+             <TableCell align="center">
+             <Label color={row?.is_free?'success':'warning'} sx={{width:'59px'}}>
+               {row?.is_free?'Free':'Paid'}
+             </Label>
+           </TableCell>
+        )}
         {/* <TableCell align="center">Demo</TableCell> */}
         <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
@@ -237,7 +264,7 @@ export default function CollapsibleTableRow({
                       <TableCell>No</TableCell>
                       <TableCell>Content Title</TableCell>
                       <TableCell>Description</TableCell>
-                      {/* <TableCell>Materials</TableCell> */}
+                      <TableCell>Materials</TableCell>
                       <TableCell>Status</TableCell>
                       <TableCell> </TableCell>
                     </TableRow>
@@ -245,10 +272,11 @@ export default function CollapsibleTableRow({
                   <TableBody>
                     {subContents.map((subItem, k) => (
                       <TableRow key={k}>
+                        {  console.log(subItem)}
                         <TableCell>{k + 1}</TableCell>
                         <TableCell align="left">{subItem.title}</TableCell>
                         <TableCell align="left">{parse(subItem.description)}</TableCell>
-                        {/* <TableCell align="center">
+                        <TableCell align="center">
                           <Stack direction="row" alignItems="center" spacing={1}>
                             {subItem?.is_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
 
@@ -268,7 +296,7 @@ export default function CollapsibleTableRow({
                               />
                             )}
                           </Stack>
-                        </TableCell> */}
+                        </TableCell>
                         <TableCell align="left">
                           <Switch
                             checked={subItem?.is_active}
@@ -288,18 +316,21 @@ export default function CollapsibleTableRow({
                         >
                           <IconButton
                             color={popover.open ? 'inherit' : 'default'}
-                            onClick={popover.onOpen}
-                          >
+                            onClick={(e) => handleOpenPopover(e, subItem)}
+                              >
                             <Iconify icon="eva:more-vertical-fill" />
                           </IconButton>
                           <CustomPopover
-                            open={popover.open}
-                            onClose={popover.onClose}
+                             open={Boolean(anchorEl)}
+                             anchorEl={anchorEl}
+                            onClose={handleClosePopover}
                             arrow="right-top"
                             sx={{ width: 160 }}
                           >
                             <MenuItem
-                              onClick={() => handleEditSubcontentClick(subItem)}
+                                // onClick={() => handleEditSubcontentClick(subItem)}
+                                onClick={() => handleEditSubcontentClick(selectedSubItem)}
+
                               sx={{ color: 'text.primary' }}
                             >
                               <Iconify icon="solar:pen-bold" />
@@ -309,7 +340,7 @@ export default function CollapsibleTableRow({
                             <Divider sx={{ borderStyle: 'dashed' }} />
 
                             <MenuItem
-                              onClick={() => handleDelete(subItem)}
+                              onClick={() => handleDelete(selectedSubItem)}
                               sx={{ color: 'error.main' }}
                             >
                               <Iconify icon="solar:trash-bin-trash-bold" />
@@ -353,4 +384,5 @@ CollapsibleTableRow.propTypes = {
   page: PropTypes.any,
   rowsPerPage: PropTypes.any,
   createdContent: PropTypes.any,
+  isAcademyCourse: PropTypes.any,
 };

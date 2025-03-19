@@ -63,7 +63,7 @@ export default function Transactions() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt' , defaultRowsPerPage: 10});
   const confirm = useBoolean();
   const theme = useTheme();
 
@@ -97,7 +97,7 @@ export default function Transactions() {
     to: '',
   });
   // const [sort, setSort] = useState('school');
-  const identifier = 'admin-order';
+  const identifier = 'admin-transaction';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [tableData, setTableData] = useState([]);
@@ -437,7 +437,7 @@ export default function Transactions() {
                       <TransactionTableRow
                         index={index}
                         page={table.page + 1}
-                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}
                         key={row.id}
                         row={row}
                         selected={table?.selected?.includes(row.id)}

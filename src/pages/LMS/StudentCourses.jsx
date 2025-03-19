@@ -158,25 +158,34 @@ export default function StudentCourses() {
                       />
                     )}
                     <CardContent sx={{ position: 'relative', flexGrow: 1 }}>
-                      {course?.course?.grades.length > 0 &&
-                        course?.course?.grades.map((grade, index) => (
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{
+                          mt: 1,
+                          flexWrap: 'wrap',
+                          rowGap: 1,
+                        }}
+                      >
+                        {course?.course?.grades?.map((grade, index) => (
                           <Label
                             key={index}
                             variant="soft"
                             sx={{
-                              mt: 1,
-                              position: 'absolute',
-                              top: -1,
-                              left: 13,
-                              ml: 1,
                               background: '#FFF6E5',
                               color: '#66625C',
                               borderRadius: 2,
+                              fontSize: '0.75rem',
+                              height: 24,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
                             }}
                           >
                             {grade?.title}
                           </Label>
                         ))}
+                      </Stack>
 
                       <Typography
                         fontSize={14}

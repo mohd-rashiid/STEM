@@ -44,7 +44,7 @@ export default function OtherProducts() {
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const { role } = useGetRoles();
 

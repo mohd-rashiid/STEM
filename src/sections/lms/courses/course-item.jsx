@@ -36,7 +36,7 @@ export default function CourseItem({ course }) {
     >
       <Link
         component={RouterLink}
-        href={paths.public.course_view(title.replace(/\s+/g, '-'))}
+        href={paths.public.course_view(title?.replace(/\s+/g, '-'))}
         color="inherit"
         style={{ textDecoration: 'unset' }}
       >

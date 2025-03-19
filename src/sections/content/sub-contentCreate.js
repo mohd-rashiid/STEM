@@ -33,19 +33,17 @@ import FormProvider, { RHFEditor, RHFCheckbox, RHFTextField } from 'src/componen
 CreateSubContentDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  setOpenContentId: PropTypes.func,
   isUpdate: PropTypes.object,
   contentId: PropTypes.any,
-  handleToggleCollabse: PropTypes.any,
+  handleToggleCollabse: PropTypes.any,setOpenSubContentId: PropTypes.any
 };
 
 export default function CreateSubContentDialog({
   open,
   setOpen,
   isUpdate,
-  setOpenContentId,
   contentId,
-  handleToggleCollabse,
+  handleToggleCollabse,setOpenSubContentId
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -54,10 +52,10 @@ export default function CreateSubContentDialog({
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
   }));
-
+console.log('isUpdate sub conten',isUpdate)
   const handleClose = () => {
     setOpen(false);
-    setOpenContentId({});
+    setOpenSubContentId('')
   };
   const dispatch = useDispatch();
 

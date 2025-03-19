@@ -66,7 +66,7 @@ export const getAllPartnerCommission = createAsyncThunk(
   async ({ page, type, limit, partnerType, country, typeValue, dispatch }) => {
     try {
       const response = await get(
-        `/partner-commission/admin/all?page=${page && page}&limit=${limit || 5}&sale_item_type=${
+        `/partner-commission/admin/all?page=${page && page}&limit=${limit || 10}&sale_item_type=${
           type || ''
         }&partner_type=${partnerType || ''}&country=${country || ''}&type=${typeValue || ''}`
       );

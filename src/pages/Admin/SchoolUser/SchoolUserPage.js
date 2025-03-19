@@ -34,7 +34,7 @@ import { deleteSchoolUser, getAllSchoolUser } from 'src/server/api/schoolUser';
 // components
 import Iconify from 'src/components/iconify';
 // import Scrollbar from 'src/components/scrollbar';
-import { TablePaginationCustom } from 'src/components/table';
+import { useTable, TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -59,6 +59,7 @@ const TABLE_HEAD = [
 
 export default function SchoolUser() {
   const dispatch = useDispatch();
+  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
 
   const { loading, schoolUserList, schoolList, ExcelData } = useSelector((state) => ({
     loading: state.schoolUser.loading,
@@ -96,11 +97,11 @@ export default function SchoolUser() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       school: selectedSchool?.value,
     };
     dispatch(getAllSchoolUser(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedSchool?.value]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedSchool?.value, table.rowsPerPage]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };
