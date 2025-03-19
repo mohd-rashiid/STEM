@@ -59,7 +59,7 @@ const TABLE_HEAD = [
 
 export default function SchoolUser() {
   const dispatch = useDispatch();
-  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, schoolUserList, schoolList, ExcelData } = useSelector((state) => ({
     loading: state.schoolUser.loading,
@@ -101,7 +101,15 @@ export default function SchoolUser() {
       school: selectedSchool?.value,
     };
     dispatch(getAllSchoolUser(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedSchool?.value, table.rowsPerPage]);
+  }, [
+    dispatch,
+    page,
+    limit,
+    searchText,
+    storedRowsPerPage,
+    selectedSchool?.value,
+    table.rowsPerPage,
+  ]);
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
   };

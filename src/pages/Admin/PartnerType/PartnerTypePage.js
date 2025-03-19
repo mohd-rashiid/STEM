@@ -58,7 +58,7 @@ const TABLE_HEAD = [
 
 export default function PartnerType() {
   const dispatch = useDispatch();
-  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, partnerTypesList, ExcelData, countryList } = useSelector((state) => ({
     loading: state.partnerType.loading,
@@ -95,7 +95,16 @@ export default function PartnerType() {
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedCountry?.value, table.rowsPerPaget, table.rowsPerPage]);
+  }, [
+    dispatch,
+    page,
+    limit,
+    searchText,
+    storedRowsPerPage,
+    selectedCountry?.value,
+    table.rowsPerPaget,
+    table.rowsPerPage,
+  ]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);

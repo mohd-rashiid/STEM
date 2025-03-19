@@ -35,7 +35,8 @@ CreateSubContentDialog.propTypes = {
   setOpen: PropTypes.func,
   isUpdate: PropTypes.object,
   contentId: PropTypes.any,
-  handleToggleCollabse: PropTypes.any,setOpenSubContentId: PropTypes.any
+  handleToggleCollabse: PropTypes.any,
+  setOpenSubContentId: PropTypes.any,
 };
 
 export default function CreateSubContentDialog({
@@ -43,7 +44,8 @@ export default function CreateSubContentDialog({
   setOpen,
   isUpdate,
   contentId,
-  handleToggleCollabse,setOpenSubContentId
+  handleToggleCollabse,
+  setOpenSubContentId,
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -52,10 +54,10 @@ export default function CreateSubContentDialog({
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
   }));
-console.log('isUpdate sub conten',isUpdate)
+  console.log('isUpdate sub conten', isUpdate);
   const handleClose = () => {
     setOpen(false);
-    setOpenSubContentId('')
+    setOpenSubContentId('');
   };
   const dispatch = useDispatch();
 

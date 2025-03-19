@@ -169,7 +169,7 @@ export default function CourseSingleView() {
       </Grid>
 
       <Box sx={{ mt: 3 }}>
-        <CollapsibleTable CourseDetails={CourseDetails}  />
+        <CollapsibleTable CourseDetails={CourseDetails} />
       </Box>
     </Container>
   );

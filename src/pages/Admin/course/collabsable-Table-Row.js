@@ -44,10 +44,10 @@ export default function CollapsibleTableRow({
   index,
   page,
   rowsPerPage,
-  isAcademyCourse
+  isAcademyCourse,
 }) {
-  console.log('row=>',row);
-  
+  console.log('row=>', row);
+
   const collapsible = useBoolean();
   const [openCreateSubContentDialog, setOpenCreateSubContentDialog] = useState(false);
   const [openSubContentId, setOpenSubContentId] = useState(null);
@@ -61,7 +61,7 @@ export default function CollapsibleTableRow({
     setAnchorEl(event.currentTarget);
     setSelectedSubItem(item);
   };
-  
+
   const handleClosePopover = () => {
     setAnchorEl(null);
     setSelectedSubItem(null);
@@ -73,7 +73,6 @@ export default function CollapsibleTableRow({
     setOpenContentId(item);
   };
   const handleEditSubcontentClick = (item) => {
-
     setOpenCreateSubContentDialog(true);
     setOpenSubContentId(item);
   };
@@ -139,7 +138,6 @@ export default function CollapsibleTableRow({
           open={openCreateSubContentDialog}
           contentId={row}
           handleToggleCollabse={handleToggleCollabse}
-          
         />
       )}
 
@@ -190,12 +188,12 @@ export default function CollapsibleTableRow({
             </Button>
           )}
         </TableCell>
-        {!isAcademyCourse&&(
-             <TableCell align="center">
-             <Label color={row?.is_free?'success':'warning'} sx={{width:'59px'}}>
-               {row?.is_free?'Free':'Paid'}
-             </Label>
-           </TableCell>
+        {!isAcademyCourse && (
+          <TableCell align="center">
+            <Label color={row?.is_free ? 'success' : 'warning'} sx={{ width: '59px' }}>
+              {row?.is_free ? 'Free' : 'Paid'}
+            </Label>
+          </TableCell>
         )}
         {/* <TableCell align="center">Demo</TableCell> */}
         <TableCell align="center">
@@ -272,7 +270,7 @@ export default function CollapsibleTableRow({
                   <TableBody>
                     {subContents.map((subItem, k) => (
                       <TableRow key={k}>
-                        {  console.log(subItem)}
+                        {console.log(subItem)}
                         <TableCell>{k + 1}</TableCell>
                         <TableCell align="left">{subItem.title}</TableCell>
                         <TableCell align="left">{parse(subItem.description)}</TableCell>
@@ -317,20 +315,19 @@ export default function CollapsibleTableRow({
                           <IconButton
                             color={popover.open ? 'inherit' : 'default'}
                             onClick={(e) => handleOpenPopover(e, subItem)}
-                              >
+                          >
                             <Iconify icon="eva:more-vertical-fill" />
                           </IconButton>
                           <CustomPopover
-                             open={Boolean(anchorEl)}
-                             anchorEl={anchorEl}
+                            open={Boolean(anchorEl)}
+                            anchorEl={anchorEl}
                             onClose={handleClosePopover}
                             arrow="right-top"
                             sx={{ width: 160 }}
                           >
                             <MenuItem
-                                // onClick={() => handleEditSubcontentClick(subItem)}
-                                onClick={() => handleEditSubcontentClick(selectedSubItem)}
-
+                              // onClick={() => handleEditSubcontentClick(subItem)}
+                              onClick={() => handleEditSubcontentClick(selectedSubItem)}
                               sx={{ color: 'text.primary' }}
                             >
                               <Iconify icon="solar:pen-bold" />

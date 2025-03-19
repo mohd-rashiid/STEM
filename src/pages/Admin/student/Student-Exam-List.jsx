@@ -60,7 +60,7 @@ export default function StudentExamList({ studentId }) {
   console.log(studentId);
   const params = useParams();
   const parmsId = params.id;
-  const table = useTable({ defaultOrderBy: 'createdAt',defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const [studentExamStatus, setStudentExamStatus] = useState('');
   const [studentExamStatusLabel, setStudentExamStatusLabel] = useState();

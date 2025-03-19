@@ -79,9 +79,8 @@ export default function SaleListView() {
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const totalPage = saleList?.total;
 
-  console.log('storedRowsPerPage sales>>>',storedRowsPerPage);
-  console.log('table.rowsPerPage sales>>>',table.rowsPerPage);
-
+  console.log('storedRowsPerPage sales>>>', storedRowsPerPage);
+  console.log('table.rowsPerPage sales>>>', table.rowsPerPage);
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },

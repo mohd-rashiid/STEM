@@ -64,7 +64,7 @@ export default function CourseOrders() {
   const settings = useSettingsContext();
   const theme = useTheme();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt',defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const [type, setType] = useState('');
 

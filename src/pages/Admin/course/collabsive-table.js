@@ -41,11 +41,9 @@ import CreateContentDialog from 'src/sections/content/contentCreate';
 import CollapsibleTableRow from './collabsable-Table-Row';
 // ----------------------------------------------------------------------
 
-
-
 // ----------------------------------------------------------------------
 
-export function CollapsibleTable({CourseDetails}) {
+export function CollapsibleTable({ CourseDetails }) {
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const dispatch = useDispatch();
   const params = useParams();
@@ -62,9 +60,7 @@ export function CollapsibleTable({CourseDetails}) {
 
   const totalPage = contents?.total;
   const identifier = 'admin-contents';
-  const isAcademyCourse =CourseDetails?.is_academy_course
-
-
+  const isAcademyCourse = CourseDetails?.is_academy_course;
 
   useEffect(() => {
     setTableData(contents?.contents);
@@ -97,9 +93,9 @@ export function CollapsibleTable({CourseDetails}) {
     // { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];
-  
+
   if (!isAcademyCourse) {
-    const subcontentIndex = TABLE_HEAD.findIndex(item => item.id === 'subcontent');
+    const subcontentIndex = TABLE_HEAD.findIndex((item) => item.id === 'subcontent');
     if (subcontentIndex !== -1) {
       TABLE_HEAD.splice(subcontentIndex + 1, 0, { id: 'subscription', label: 'Subscription' });
     }

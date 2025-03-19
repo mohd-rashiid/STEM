@@ -49,7 +49,6 @@ export function useNavData() {
 
   const counts = sidebarCounts?.dashboardCounts;
 
-  
   useEffect(() => {
     const credentials = {
       userType: role,

@@ -67,7 +67,7 @@ const TABLE_HEAD = [
 
 export default function LabModel() {
   const dispatch = useDispatch();
-  const table = useTable({ defaultOrderBy: 'createdAt' ,defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, labModelList, ExcelData } = useSelector((state) => ({
     loading: state.labModel.loading,
