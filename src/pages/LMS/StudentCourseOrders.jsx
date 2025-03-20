@@ -17,7 +17,10 @@ import {
   AccordionDetails,
 } from '@mui/material';
 
+import noItemImg from 'src/assets/other/no_resourses.png';
 import { getAllStudentCourseOrders } from 'src/server/api/student';
+
+import Image from 'src/components/image';
 
 export default function StudentCourseOrders() {
   const dispatch = useDispatch();
@@ -26,7 +29,6 @@ export default function StudentCourseOrders() {
   }));
 
   const ITEMS_PER_PAGE = 8;
-  console.log('studentCourseOrders', studentCourseOrders);
 
   const total = studentCourseOrders?.total || 0;
 
@@ -69,8 +71,9 @@ export default function StudentCourseOrders() {
 
         {total === 0 ? (
           <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
-            <Typography sx={{ color: '#637381', fontSize: '14px', fontWeight: 'bold' }}>
-              No courseorder available
+            <Image alt="no resource img" src={noItemImg} sx={{ width: '150px', height: '236px' }} />
+            <Typography sx={{ color: '#637381', fontSize: '14px'  }}>
+              No course orders available
             </Typography>
           </Stack>
         ) : (

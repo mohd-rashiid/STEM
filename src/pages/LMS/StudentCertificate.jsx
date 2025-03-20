@@ -7,6 +7,10 @@ import { getAllStudentCertificate } from 'src/server/api/student';
 
 // import DashboardLoading from 'src/components/loading/DashboardLoading';
 
+import noitemImg from 'src/assets/other/no_resourses.png';
+
+import Image from 'src/components/image';
+
 import CertificateList from './CertificateList';
 
 export default function StudentCertificateList() {
@@ -55,7 +59,8 @@ export default function StudentCertificateList() {
         />
         {total === 0 ? (
           <Stack sx={{ justifyContent: 'center', alignItems: 'center', width: '100%' }}>
-            <Typography sx={{ color: '#637381', fontSize: '14px', fontWeight: 'bold' }}>
+            <Image alt="no resource img" src={noitemImg} sx={{ width: '150px', height: '236px' }} />
+            <Typography sx={{ color: '#637381', fontSize: '14px' }}>
               No certificates available
             </Typography>
           </Stack>
