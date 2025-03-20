@@ -72,7 +72,7 @@ export default function StudentCourseOrders() {
         {total === 0 ? (
           <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
             <Image alt="no resource img" src={noItemImg} sx={{ width: '150px', height: '236px' }} />
-            <Typography sx={{ color: '#637381', fontSize: '14px'  }}>
+            <Typography sx={{ color: '#637381', fontSize: '14px' }}>
               No course orders available
             </Typography>
           </Stack>
