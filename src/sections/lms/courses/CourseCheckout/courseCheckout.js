@@ -135,7 +135,7 @@ const CheckoutPage = () => {
   }));
 
   const { price, offer_price, title } = courseDetails;
-  // const {price, discount,total_price} =purchase 
+  // const {price, discount,total_price} =purchase
   const discountPrice = offer_price ? price - offer_price : 0;
   const billingAddressesList = billingAddresses?.billingAddresses || [];
   const courseId = param?.id;
@@ -252,7 +252,6 @@ const CheckoutPage = () => {
     }
   }, [courseDetails?._id, dispatch, referCode, selectedAddress?._id]);
 
-
   useEffect(() => {
     if (referCode?.length >= 6) {
       dispatch(CheckPartnerCode({ state: { partner_code: referCode } }));
@@ -269,7 +268,6 @@ const CheckoutPage = () => {
   }, [reset, defaultValues, studentProfile?.email]);
 
   const onSubmit = handleSubmit(async (data) => {
-
     if (billingAddressesList?.length > 0 && !selectedAddress) {
       enqueueSnackbar('Please provide a billing address.', { variant: 'warning' });
       return;
@@ -288,7 +286,6 @@ const CheckoutPage = () => {
         country: data?.country?.value || null,
         district: data?.district?.value || null,
       };
-
 
       const credentials = {
         state: registerData,
