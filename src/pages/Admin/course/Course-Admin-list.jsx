@@ -160,13 +160,14 @@ export default function Course() {
       value: 'all',
       label: 'All',
       color: 'success',
-      count: courseList?.count?.activeCount,
+      count: courseList?.count?.allCount
+      ,
     },
     {
       value: 'school_course',
       label: 'Lab Model',
       color: 'warning',
-      count: courseList?.count?.academyCourseCount,
+      count: courseList?.count?.schoolCourseCount,
     },
     // {
     //   value: 'product',
@@ -179,7 +180,7 @@ export default function Course() {
       value: 'academy_course',
       label: 'Academy',
       color: 'error',
-      count: courseList?.count?.schoolCourseCount,
+      count: courseList?.count?.academyCourseCount,
     },
   ];
 
