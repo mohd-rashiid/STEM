@@ -189,7 +189,7 @@ export default function ClassDialog({
     const credentials = {
       page: 1,
       search: searchCourse,
-      labModel:selectedLabModel,
+      labModel: selectedLabModel,
       limit: 10,
       dispatch,
     };
