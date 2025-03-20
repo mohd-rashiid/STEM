@@ -86,11 +86,7 @@ export default function CourseTableRow({
                   >
                     {price ? `₹${price}` : '---'}
                   </Typography>
-                  <Label
-                    color="success"
-                  >
-                    Free
-                  </Label>
+                  <Label color="success">Free</Label>
                 </>
               ) : (
                 <>

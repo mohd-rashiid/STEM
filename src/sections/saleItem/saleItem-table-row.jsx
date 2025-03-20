@@ -106,12 +106,7 @@ export default function SaleItemTableRow({
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
               {course_type === 'FREE' ? (
-                <Label
-                  color="success"
-                 
-                >
-                  Free
-                </Label>
+                <Label color="success">Free</Label>
               ) : (
                 <>
                   {offer_price > 0 && (
@@ -132,9 +127,7 @@ export default function SaleItemTableRow({
           {/* Direct Commission */}
           <TableCell>
             {course_type === 'FREE' ? (
-              <Typography variant="caption" >
-                ₹0
-              </Typography>
+              <Typography variant="caption">₹0</Typography>
             ) : isNaN(finalDirectCommission) ? (
               'N/A'
             ) : (
@@ -145,16 +138,14 @@ export default function SaleItemTableRow({
           {/* Hierarchy Commission */}
           <TableCell>
             {course_type === 'FREE' ? (
-              <Typography variant="caption" >
-                ₹0
-              </Typography>
+              <Typography variant="caption">₹0</Typography>
             ) : isNaN(finalHierarchyCommission) ? (
               'N/A'
             ) : (
               `₹${finalHierarchyCommission.toFixed(2)}`
             )}
           </TableCell>
-        
+
           <TableCell>
             <IconButton onClick={() => handleEditClick(title?.replace(/\s+/g, '-'))}>
               <VisibilityIcon />
