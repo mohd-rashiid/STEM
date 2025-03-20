@@ -27,8 +27,19 @@ export default function CourseTableRow({
   sort,
   setSort,
 }) {
-  const { title, _id, is_active, price, offer_price, base_price, is_academy_course, lab_model } =
-    row;
+  const {
+    title,
+    _id,
+    is_active,
+    price,
+    offer_price,
+    course_type,
+    base_price,
+    is_academy_course,
+    lab_model,
+  } = row;
+
+  console.log('row=>>>', row);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -64,24 +75,43 @@ export default function CourseTableRow({
       <TableCell>{title}</TableCell>
       {(sort === 'academy_course' || sort === 'all') && (
         <>
-          <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>{' '}
+          <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
-              {offer_price > 0 && (
-                <Typography
-                  variant="caption"
-                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
-                >
-                  {price ? `₹${price}` : '---'}
-                </Typography>
+              {course_type === 'FREE' ? (
+                <>
+                  <Typography
+                    variant="caption"
+                    sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                  >
+                    {price ? `₹${price}` : '---'}
+                  </Typography>
+                  <Label
+                    color="success"
+                  >
+                    Free
+                  </Label>
+                </>
+              ) : (
+                <>
+                  {offer_price > 0 && (
+                    <Typography
+                      variant="caption"
+                      sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                    >
+                      {price ? `₹${price}` : '---'}
+                    </Typography>
+                  )}
+                  <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
+                    {offer_price ? `₹${offer_price}` : '---'}
+                  </Typography>
+                </>
               )}
-              <Typography variant="caption" sx={{ fontWeight: 'bold' }}>
-                {offer_price ? `₹${offer_price}` : '---'}
-              </Typography>
             </Stack>
           </TableCell>
         </>
       )}
+
       <TableCell align="left">
         <Stack sx={{ alignItems: 'flex-start' }} spacing={0.5}>
           {' '}

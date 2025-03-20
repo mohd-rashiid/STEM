@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import PropTypes from 'prop-types';
 // import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -21,6 +22,8 @@ import { paths } from 'src/routes/routes/paths';
 import { frontEndUrl } from 'src/server/api/http';
 import noImage from 'src/assets/other/noImage.png';
 
+import Label from 'src/components/label';
+
 // ----------------------------------------------------------------------
 
 export default function SaleItemTableRow({
@@ -37,7 +40,9 @@ export default function SaleItemTableRow({
   taxPercentage,
 }) {
   const navigate = useNavigate();
-  const { title, images, price, offer_price, base_price } = row;
+  const { title, images, price, course_type, offer_price, base_price } = row;
+
+  console.log('row course sale item=>', row);
 
   const directCommission = courseData?.direct_commission;
   const hierarchyCommission = courseData?.hierarchy_commission;
@@ -45,15 +50,14 @@ export default function SaleItemTableRow({
   const valuePrice = offer_price || price;
   const finalPrice = valuePrice;
 
-  // Calculate without tax price value
-  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
+  // Check if course is FREE, set commissions to 0
+  const priceWithoutTax =
+    course_type === 'FREE' ? 0 : finalPrice / (1 + taxPercentage / 100) - base_price;
 
-  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
-  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
-
-  // const { profile } = useSelector((state) => ({
-  //   profile: state.partner.profile,
-  // }));
+  const finalDirectCommission =
+    course_type === 'FREE' ? 0 : priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission =
+    course_type === 'FREE' ? 0 : priceWithoutTax * (hierarchyCommission / 100);
 
   const handleEditClick = (id) => {
     navigate(paths.public.course_view(id));
@@ -62,6 +66,7 @@ export default function SaleItemTableRow({
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
   };
+
   return (
     <>
       {loading ? (
@@ -100,28 +105,58 @@ export default function SaleItemTableRow({
           </TableCell>
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
-              {offer_price > 0 && (
-                <Typography
-                  variant="caption"
-                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+              {course_type === 'FREE' ? (
+                <Label
+                  color="success"
+                 
                 >
-                  ₹{price}
-                </Typography>
+                  Free
+                </Label>
+              ) : (
+                <>
+                  {offer_price > 0 && (
+                    <Typography
+                      variant="caption"
+                      sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                    >
+                      ₹{price}
+                    </Typography>
+                  )}
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+                    ₹{offer_price > 0 ? offer_price : price}
+                  </Typography>
+                </>
               )}
-              <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
-                ₹{offer_price > 0 ? offer_price : price}
-              </Typography>
             </Stack>
           </TableCell>
+          {/* Direct Commission */}
           <TableCell>
-            {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
-          </TableCell>{' '}
-          <TableCell>
-            {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
+            {course_type === 'FREE' ? (
+              <Typography variant="caption" >
+                ₹0
+              </Typography>
+            ) : isNaN(finalDirectCommission) ? (
+              'N/A'
+            ) : (
+              `₹${finalDirectCommission.toFixed(2)}`
+            )}
           </TableCell>
+
+          {/* Hierarchy Commission */}
+          <TableCell>
+            {course_type === 'FREE' ? (
+              <Typography variant="caption" >
+                ₹0
+              </Typography>
+            ) : isNaN(finalHierarchyCommission) ? (
+              'N/A'
+            ) : (
+              `₹${finalHierarchyCommission.toFixed(2)}`
+            )}
+          </TableCell>
+        
           <TableCell>
             <IconButton onClick={() => handleEditClick(title?.replace(/\s+/g, '-'))}>
-              {' '}
               <VisibilityIcon />
             </IconButton>
           </TableCell>
