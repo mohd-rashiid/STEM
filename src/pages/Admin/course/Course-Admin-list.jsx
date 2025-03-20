@@ -160,8 +160,7 @@ export default function Course() {
       value: 'all',
       label: 'All',
       color: 'success',
-      count: courseList?.count?.allCount
-      ,
+      count: courseList?.count?.allCount,
     },
     {
       value: 'school_course',
