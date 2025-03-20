@@ -134,10 +134,8 @@ const CheckoutPage = () => {
     partnerCodesCheck: state.school.checkPartnerCodes,
   }));
 
-  console.log('razorpayInfo d', razorpayInfo);
-  console.log('purchase', purchase);
-
   const { price, offer_price, title } = courseDetails;
+  // const {price, discount,total_price} =purchase 
   const discountPrice = offer_price ? price - offer_price : 0;
   const billingAddressesList = billingAddresses?.billingAddresses || [];
   const courseId = param?.id;
@@ -254,7 +252,6 @@ const CheckoutPage = () => {
     }
   }, [courseDetails?._id, dispatch, referCode, selectedAddress?._id]);
 
-  console.log(referCode);
 
   useEffect(() => {
     if (referCode?.length >= 6) {
@@ -272,7 +269,6 @@ const CheckoutPage = () => {
   }, [reset, defaultValues, studentProfile?.email]);
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(selectedAddress);
 
     if (billingAddressesList?.length > 0 && !selectedAddress) {
       enqueueSnackbar('Please provide a billing address.', { variant: 'warning' });
@@ -293,7 +289,6 @@ const CheckoutPage = () => {
         district: data?.district?.value || null,
       };
 
-      console.log('registerData', registerData);
 
       const credentials = {
         state: registerData,
@@ -349,7 +344,6 @@ const CheckoutPage = () => {
             router.push(paths.public.payment_failurepage(purchase?._id));
           }
         } catch (error) {
-          console.log('error', error);
           enqueueSnackbar('payment verification failed, try again', { variant: 'error' });
           router.push(paths.public.payment_failurepage(purchase?._id));
         }
@@ -514,7 +508,7 @@ const CheckoutPage = () => {
 
           <Grid item xs={12} md={6} lg={6}>
             <Paper elevation={3} sx={{ padding: '1.5rem', borderRadius: '10px' }}>
-              <RHFTextField label="Referral Code" name="referral_code" type="text" fullWidth />
+              <RHFTextField label="Referral code" name="referral_code" type="text" fullWidth />
               {referCode?.length >= 6 && (
                 <Stack sx={{ mb: 2, mt: 1 }}>
                   {partnerCodesCheck?.is_verify ? (

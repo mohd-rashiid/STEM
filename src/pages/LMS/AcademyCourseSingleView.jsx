@@ -44,8 +44,6 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   const refId = query.split('?ref_id=')[1]?.split('&')[0];
 
-  console.log('refId', refId);
-
   useEffect(() => {
     if (refId) {
       // eslint-disable-next-line react-hooks/rules-of-hooks
