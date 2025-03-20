@@ -26,7 +26,6 @@ export const getAllCoursesList = createAsyncThunk(
   'Courses/list',
   async ({ page, sort, date, limit, search, school, lab_model, classID, dispatch }) => {
     try {
-
       const response = await get(
         `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
@@ -158,7 +157,6 @@ export const getAllPublicCourses = createAsyncThunk(
     dispatch,
     filterValue,
   }) => {
-
     try {
       const response = await get(
         `/course/public/all?page=${page && page}&search=${search && search}&limit=${
