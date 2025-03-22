@@ -39,7 +39,6 @@ export default function CourseTableRow({
     lab_model,
   } = row;
 
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   // const confirm = useBoolean();

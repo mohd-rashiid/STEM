@@ -64,7 +64,6 @@ export default function MainHeader({ noBanner }) {
   // Countdown timer logic
   useEffect(() => {
     if (bannerData?.show_banner && bannerData?.date) {
-
       const targetDate = moment.utc(bannerData.date).valueOf();
 
       if (!targetDate || Number.isNaN(targetDate)) {
@@ -132,7 +131,7 @@ export default function MainHeader({ noBanner }) {
               <>
                 STARTS IN{' '}
                 <span style={{ color: colors.stem_orange, fontStyle: 'italic' }}>{countdown}</span>{' '}
-                 or{' '}
+                or{' '}
               </>
             )}
           </Typography>
