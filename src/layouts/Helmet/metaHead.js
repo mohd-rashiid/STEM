@@ -27,7 +27,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical 
   <Helmet>
     {/* Primary Meta Tags */}
     <title>{`${title || 'Home'}` || title}</title>
-    <meta name="description" content={description || description} />
+    <meta name="description" content={description} />
     <meta name="keywords" content={keywords || ''} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="public/favicon/favicon-32x32.png" />
@@ -36,7 +36,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical 
     {openGraph && (
       <>
         <meta property="og:title" content={openGraph.title || title} />
-        <meta property="og:description" content={openGraph.description || description} />
+        <meta property="og:description" content={openGraph.description} />
         <meta property="og:url" content="https://stem-xpert.com" />
         <meta property="og:type" content="website" />
 
@@ -50,7 +50,7 @@ const MetaHead = ({ title, description, keywords, openGraph, twitter, canonical 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="https://x.com/STEMXpert" />
         <meta name="twitter:title" content={twitter.title} />
-        <meta name="twitter:description" content={twitter.description || description} />
+        <meta name="twitter:description" content={twitter.description} />
         <meta name="twitter:image" content={twitter?.image?.url} />
       </>
     )}
