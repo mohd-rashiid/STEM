@@ -143,10 +143,9 @@ export default function SettingsForm() {
 
     // const modifiedData = {
     //   ...data,
-    //   address: {
-    //     ...data.address,
-    //     district: data?.address?.district?.value,
-    //     state: data?.address?.state?.value,
+    //   banner: {
+    //     ...data.banner,
+    //     date: data?.banner?.date,
     //   },
     //   phone: data?.phone?.toString(),
     //   country: data?.country?.value,

@@ -39,7 +39,6 @@ export default function CourseTableRow({
     lab_model,
   } = row;
 
-  console.log('row=>>>', row);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -78,7 +77,7 @@ export default function CourseTableRow({
           <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
-              {course_type === 'FREE' ? (
+              {course_type === 'FREE' && is_academy_course ? (
                 <>
                   <Typography
                     variant="caption"
