@@ -121,27 +121,39 @@ export default function MainHeader({ noBanner }) {
           direction="row"
           sx={{ backgroundColor: '#B20000', textAlign: 'center' }}
         >
-          <Typography
-            variant={mobile ? 'caption' : 'body2'}
-            color={colors.white}
-            sx={{ fontWeight: 'bold' }}
-          >
-            {bannerData?.banner_text}{' '}
-            {countdown !== 'Event Started' && (
-              <>
-                STARTS IN{' '}
-                <span style={{ color: colors.stem_orange, fontStyle: 'italic' }}>{countdown}</span>{' '}
-                or{' '}
-              </>
-            )}
-          </Typography>
+          {countdown === 'Event Started' ? (
+            <Typography
+              variant={mobile ? 'caption' : 'body2'}
+              sx={{
+                color: colors.stem_orange,
+                fontStyle: 'italic',
+                fontWeight: 'bold',
+                marginRight: 1, // Added margin for spacing
+              }}
+            >
+              Event Started on
+            </Typography>
+          ) : (
+            <Typography
+              variant={mobile ? 'caption' : 'body2'}
+              color={colors.white}
+              sx={{ fontWeight: 'bold' }}
+            >
+              {bannerData?.banner_text} STARTS IN{' '}
+              <Box component="span" sx={{ color: colors.stem_orange, fontStyle: 'italic' }}>
+                {countdown}
+              </Box>
+              <Box component="span" sx={{ mx: 0.5, color: colors.white }}>
+                or
+              </Box>
+            </Typography>
+          )}
           <Typography
             variant={mobile ? 'caption' : 'body2'}
             sx={{
               color: colors.stem_orange,
               fontStyle: 'italic',
               fontWeight: 'bold',
-              marginLeft: 1,
             }}
           >
             {new Date(bannerData?.date).toLocaleDateString('en-GB')}
