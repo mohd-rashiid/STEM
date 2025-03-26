@@ -65,8 +65,8 @@ export default function SessionView({ minimal }) {
       schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
     }));
 
-    console.log('contentDetails',contentDetails);
-    
+  console.log('contentDetails', contentDetails);
+
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);

@@ -22,83 +22,83 @@ export default function TabContentSchool({
   getTitle,
   academyContentsAll,
   isMaincontentVideo,
-  contentDetails
+  contentDetails,
 }) {
   // const dispatch = useDispatch();
-//   const { academycontentDetails } = useSelector((state) => ({
-//     academycontentDetails: state.content.academycontentDetails,
-//   }));
+  //   const { academycontentDetails } = useSelector((state) => ({
+  //     academycontentDetails: state.content.academycontentDetails,
+  //   }));
 
-//   const studentCourseId = studentCourses?.studentCourses?.[0]?._id;
-//   const contentId = academycontentDetails?.content?._id;
+  //   const studentCourseId = studentCourses?.studentCourses?.[0]?._id;
+  //   const contentId = academycontentDetails?.content?._id;
 
   const [numPages, setNumPages] = useState(null);
   const [showNextPopup, setShowNextPopup] = useState(false);
   const [timer, setTimer] = useState(5); // Timer state
 
   console.log(numPages); // do not remove
-  
+
   const onDocumentLoadSuccess = ({ Pages }) => {
     setNumPages(Pages);
   };
 
-//   const handleCompletedContent = () => {
-//     const currentContent = academycontentDetails?.content;
-//     if (!currentContent) return;
+  //   const handleCompletedContent = () => {
+  //     const currentContent = academycontentDetails?.content;
+  //     if (!currentContent) return;
 
-//     const completedContents = [];
-//     const isSubContent = currentContent.is_sub_content;
-//     const mainContentId = currentContent.main_content?._id;
+  //     const completedContents = [];
+  //     const isSubContent = currentContent.is_sub_content;
+  //     const mainContentId = currentContent.main_content?._id;
 
-//     if (isSubContent) {
-//       // Always add current subcontent to completed
-//       completedContents.push({ content: contentId });
+  //     if (isSubContent) {
+  //       // Always add current subcontent to completed
+  //       completedContents.push({ content: contentId });
 
-//       // Find parent content
-//       const parentContent = academyContentsAll?.contents?.find(
-//         (c) => c.mainContent._id === mainContentId
-//       );
+  //       // Find parent content
+  //       const parentContent = academyContentsAll?.contents?.find(
+  //         (c) => c.mainContent._id === mainContentId
+  //       );
 
-//       if (parentContent) {
-//         const subIds = parentContent.subContents.map((sub) => sub._id);
+  //       if (parentContent) {
+  //         const subIds = parentContent.subContents.map((sub) => sub._id);
 
-//         // Check if all subcontents are completed
-//         const allCompleted = subIds.every(
-//           (subId) =>
-//             completedContents.some((c) => c.content === subId) || // Current subcontent
-//             studentCourses?.studentCourses?.[0]?.completed_contents?.some(
-//               (c) => c.content._id === subId
-//             )
-//         );
+  //         // Check if all subcontents are completed
+  //         const allCompleted = subIds.every(
+  //           (subId) =>
+  //             completedContents.some((c) => c.content === subId) || // Current subcontent
+  //             studentCourses?.studentCourses?.[0]?.completed_contents?.some(
+  //               (c) => c.content._id === subId
+  //             )
+  //         );
 
-//         // Add main content if all subs completed
-//         if (allCompleted) {
-//           completedContents.push({ content: mainContentId });
-//         }
-//       }
-//     } else {
-//       // Handle main content
-//       const hasSubs =
-//         academyContentsAll?.contents?.find((c) => c.mainContent._id === contentId)?.subContents
-//           ?.length > 0;
+  //         // Add main content if all subs completed
+  //         if (allCompleted) {
+  //           completedContents.push({ content: mainContentId });
+  //         }
+  //       }
+  //     } else {
+  //       // Handle main content
+  //       const hasSubs =
+  //         academyContentsAll?.contents?.find((c) => c.mainContent._id === contentId)?.subContents
+  //           ?.length > 0;
 
-//       // Add main content only if no subs exist
-//       if (!hasSubs) {
-//         completedContents.push({ content: contentId });
-//       }
-//     }
+  //       // Add main content only if no subs exist
+  //       if (!hasSubs) {
+  //         completedContents.push({ content: contentId });
+  //       }
+  //     }
 
-//     // Always call API if there's something to update
-//     if (completedContents.length > 0) {
-//       dispatch(
-//         createCompletedStudentCourseContent({
-//           studentCourseId,
-//           state: { completed_contents: completedContents },
-//           dispatch,
-//         })
-//       );
-//     }
-//   };
+  //     // Always call API if there's something to update
+  //     if (completedContents.length > 0) {
+  //       dispatch(
+  //         createCompletedStudentCourseContent({
+  //           studentCourseId,
+  //           state: { completed_contents: completedContents },
+  //           dispatch,
+  //         })
+  //       );
+  //     }
+  //   };
 
   // const handleVideoStateChange = (event) => {
   //   // Check if the video has ended
@@ -134,22 +134,14 @@ export default function TabContentSchool({
     }
   }, [handleNext, showNextPopup, timer]);
 
-  const pdfUrl =
-  contentDetails?.pdf_url?.length > 0 &&
-  contentDetails?.pdf_url[0]?.url;
+  const pdfUrl = contentDetails?.pdf_url?.length > 0 && contentDetails?.pdf_url[0]?.url;
   const trainingPdfUrl =
-  contentDetails?.training_pdf_url?.length > 0 &&
-  contentDetails?.training_pdf_url[0]?.url;
-
-
+    contentDetails?.training_pdf_url?.length > 0 && contentDetails?.training_pdf_url[0]?.url;
 
   const renderContent = () => {
     switch (activeTab) {
       case 'video':
-        if (
-          !contentDetails?.is_youtube ||
-          !contentDetails?.video_url
-        ) {
+        if (!contentDetails?.is_youtube || !contentDetails?.video_url) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -227,5 +219,5 @@ TabContentSchool.propTypes = {
   getTitle: PropType.any,
   academyContentsAll: PropType.any,
   isMaincontentVideo: PropType.any,
-  contentDetails: PropType.any, 
+  contentDetails: PropType.any,
 };
