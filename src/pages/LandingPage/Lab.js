@@ -314,28 +314,39 @@ export default function LabPage() {
                     </Grid>
                   </Grid>
                 </Stack> */}
-
-                  <Grid display="flex" mt={3}>
-                    <a
-                      href={paths.public.school_login}
+                  <Grid display="flex" mt={3} gap={2}>
+                    {' '}
+                    {/* Added gap for spacing */}
+                    <Button
+                      className="lab-main-button1"
+                      href={paths.public.school_login} // Directly use href inside Button
                       target="_blank"
                       rel="noreferrer"
-                      style={{ textDecoration: 'none', color: 'white' }}
+                      sx={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        fontSize: 16, // Increased font size
+                        padding: '12px 24px', // Increased padding for better touch target
+                        minWidth: 180, // Ensures proper button size
+                      }}
                     >
-                      <Stack>
-                        <Button className="lab-main-button1">Go To School Login</Button>
-                      </Stack>
-                    </a>
-                    <a
-                      style={{ textDecoration: 'none', color: 'white' }}
-                      href={paths.public.school_regstration}
+                      Go To School Login
+                    </Button>
+                    <Button
+                      className="lab-main-button2"
+                      href={paths.public.school_regstration} // Directly use href inside Button
                       target="_blank"
                       rel="noreferrer"
+                      sx={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        fontSize: 16, // Increased font size
+                        padding: '12px 24px', // Bigger touch area
+                        minWidth: 220, // Ensures proper button size
+                      }}
                     >
-                      <Stack ml={2}>
-                        <Button className="lab-main-button2">Experience Lab For Free</Button>
-                      </Stack>
-                    </a>
+                      Experience Lab For Free
+                    </Button>
                   </Grid>
                 </Box>
               </Grid>
