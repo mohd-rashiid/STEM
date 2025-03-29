@@ -640,7 +640,7 @@ export default function OtherProductForm({
         }}
       >
         <Typography variant="subtitle1" fontSize={18} gutterBottom>
-          Enter your details to register
+          Enter your Details to Register
         </Typography>
 
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
