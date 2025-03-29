@@ -38,8 +38,8 @@ export default function TabContentSchool({
 
   console.log(numPages); // do not remove
 
-  console.log('contentDetails', contentDetails); 
-  
+  console.log('contentDetails', contentDetails);
+
   const onDocumentLoadSuccess = ({ Pages }) => {
     setNumPages(Pages);
   };

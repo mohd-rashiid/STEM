@@ -89,20 +89,18 @@ export function CollapsibleTable({ CourseDetails }) {
     { id: 'action', label: 'Action' },
     { id: '', label: '' },
   ];
-  
+
   // Add 'Sub Content' only if it's an Academy Course
   if (isAcademyCourse) {
     TABLE_HEAD.splice(2, 0, { id: 'subcontent', label: 'Sub Content' });
   }
-  
+
   // Add 'Subscription' column only for non-Academy Courses
   if (!isAcademyCourse) {
     const materialsIndex = TABLE_HEAD.findIndex((item) => item.id === 'materials');
     TABLE_HEAD.splice(materialsIndex, 0, { id: 'subscription', label: 'Subscription' });
   }
 
-
-  
   return (
     <Card sx={{ p: 3 }}>
       {/* Header Section */}
