@@ -83,23 +83,26 @@ export function CollapsibleTable({ CourseDetails }) {
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
-    // { id: 'createDate', label: 'Created at' },
     { id: 'title', label: 'Title' },
-    { id: 'subcontent', label: 'Sub Content' },
-    // { id: 'subcription', label: 'Subscription' },
     { id: 'materials', label: 'Materials' },
     { id: 'is_free', label: 'Status' },
     { id: 'action', label: 'Action' },
-    // { id: 'material', label: 'Material' },
     { id: '', label: '' },
   ];
-
-  if (!isAcademyCourse) {
-    const subcontentIndex = TABLE_HEAD.findIndex((item) => item.id === 'subcontent');
-    if (subcontentIndex !== -1) {
-      TABLE_HEAD.splice(subcontentIndex + 1, 0, { id: 'subscription', label: 'Subscription' });
-    }
+  
+  // Add 'Sub Content' only if it's an Academy Course
+  if (isAcademyCourse) {
+    TABLE_HEAD.splice(2, 0, { id: 'subcontent', label: 'Sub Content' });
   }
+  
+  // Add 'Subscription' column only for non-Academy Courses
+  if (!isAcademyCourse) {
+    const materialsIndex = TABLE_HEAD.findIndex((item) => item.id === 'materials');
+    TABLE_HEAD.splice(materialsIndex, 0, { id: 'subscription', label: 'Subscription' });
+  }
+
+
+  
   return (
     <Card sx={{ p: 3 }}>
       {/* Header Section */}

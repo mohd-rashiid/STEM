@@ -46,8 +46,6 @@ export default function CollapsibleTableRow({
   rowsPerPage,
   isAcademyCourse,
 }) {
-  console.log('row=>', row);
-
   const collapsible = useBoolean();
   const [openCreateSubContentDialog, setOpenCreateSubContentDialog] = useState(false);
   const [openSubContentId, setOpenSubContentId] = useState(null);
@@ -153,41 +151,43 @@ export default function CollapsibleTableRow({
             )}
           </Stack>
         </TableCell>
-        <TableCell align="left">
-          {subContents?.length > 0 ? (
-            <Stack direction="row" alignItems="center" spacing={1}>
-              <Label>Sub-Contents ({subContents?.length})</Label>
-              <IconButton onClick={handleToggleCollabse} sx={{ padding: 0 }}>
-                {isExpanded ? (
-                  <ExpandLessIcon fontSize="small" />
-                ) : (
-                  <ExpandMoreIcon fontSize="small" />
-                )}
-              </IconButton>
-            </Stack>
-          ) : (
-            <Button
-              variant="outlined"
-              startIcon={<AddIcon />}
-              onClick={() => setOpenCreateSubContentDialog(true)}
-              sx={{
-                width: '132px',
-                height: '24px',
-                fontSize: '12px',
-                borderRadius: '6px',
-                color: '#6b7280',
-                borderColor: '#ccc',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                textTransform: 'none',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              New Sub-Content
-            </Button>
-          )}
-        </TableCell>
+        {isAcademyCourse && (
+          <TableCell align="left">
+            {subContents?.length > 0 ? (
+              <Stack direction="row" alignItems="center" spacing={1}>
+                <Label>Sub-Contents ({subContents?.length})</Label>
+                <IconButton onClick={handleToggleCollabse} sx={{ padding: 0 }}>
+                  {isExpanded ? (
+                    <ExpandLessIcon fontSize="small" />
+                  ) : (
+                    <ExpandMoreIcon fontSize="small" />
+                  )}
+                </IconButton>
+              </Stack>
+            ) : (
+              <Button
+                variant="outlined"
+                startIcon={<AddIcon />}
+                onClick={() => setOpenCreateSubContentDialog(true)}
+                sx={{
+                  width: '132px',
+                  height: '24px',
+                  fontSize: '12px',
+                  borderRadius: '6px',
+                  color: '#6b7280',
+                  borderColor: '#ccc',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  textTransform: 'none',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                New Sub-Content
+              </Button>
+            )}
+          </TableCell>
+        )}
         {!isAcademyCourse && (
           <TableCell align="center">
             <Label color={row?.is_free ? 'success' : 'warning'} sx={{ width: '59px' }}>

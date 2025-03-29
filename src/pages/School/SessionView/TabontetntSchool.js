@@ -38,6 +38,8 @@ export default function TabContentSchool({
 
   console.log(numPages); // do not remove
 
+  console.log('contentDetails', contentDetails); 
+  
   const onDocumentLoadSuccess = ({ Pages }) => {
     setNumPages(Pages);
   };
@@ -182,7 +184,7 @@ export default function TabContentSchool({
           </Scrollbar>
         );
 
-      case 'activity_sheet':
+      case 'training':
         if (!trainingPdfUrl) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
