@@ -63,20 +63,20 @@ export default function RightCard({
 
   return (
     <Box
-    sx={{
-      p: 1,
-      position: 'absolute',
-      top: '22px',
-      right: {
-        lg: '100px', 
-        xl: '150px',
-      },
-      width: 350,
-      boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
-      backgroundColor: 'white',
-      borderRadius: '5px',
-    }}
-  >
+      sx={{
+        p: 1,
+        position: 'absolute',
+        top: '22px',
+        right: {
+          lg: '100px',
+          xl: '150px',
+        },
+        width: 350,
+        boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+        backgroundColor: 'white',
+        borderRadius: '5px',
+      }}
+    >
       <Stack sx={{ position: 'relative' }}>
         {/* Video Player for the First Content in previewContents */}
         {previewContents?.contents && (

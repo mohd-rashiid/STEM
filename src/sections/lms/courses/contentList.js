@@ -107,78 +107,88 @@ const ContentList = ({
 
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
-        <Stack sx={{ borderRadius: '12px', backgroundColor: '#EBF1FA', p: 3, mb: 2, mt: '32px',ml:2,mr:2 }}> 
-          <Grid container spacing={1}>
-            {contentToShow?.map((item, key) => (
-              <Grid key={key} md={12} mb={2}>
-                <Card
-                  onClick={() => handleContentViewClick(courseDetails?._id)}
-                  sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer', }}
-                >
-                  <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                    <Stack>
-                      <Typography
-                        fontWeight={600}
-                        fontSize={16}
-                        display="flex"
-                        flexDirection="column"
-                      >
-                        {item?.title}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems="center" spacing={1}>
-                      <Button
-                        state={{ schoolCourseId: schoolCourseData?._id }}
-                        size="medium"
-                        sx={{
-                          px: 1,
-                          py: 0.5,
-                        }}
-                      >
-                        <Stack direction="row" spacing={0.5} alignItems="center">
-                          {item?.is_pdf && (
-                            <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
-                          )}
-                          {item?.is_youtube && (
-                            <PlayCircleIcon
-                              fontSize="small"
-                              sx={{ color: '#00008B', marginLeft: '10px' }}
-                            />
-                          )}
-                        </Stack>
-                      </Button>
-                    </Stack>
-                  </Box>
-                  <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
-                    {parse(item?.description)}
-                  </Typography>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-
-          {sessionData?.contents?.length > 3 && !showAll && (
-            <Button
-              fullWidth
-              variant="outlined"
-              sx={{ mt: '5px', p: 1, color: '#1A447B' }}
-              onClick={() => setShowAll(true)}
-            >
-              View All
-            </Button>
-          )}
-          {previewContents?.contents?.length > 0 && (
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-              <Link
-                variant="body-2"
-                sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
-                onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+      <Stack
+        sx={{
+          borderRadius: '12px',
+          backgroundColor: '#EBF1FA',
+          p: 3,
+          mb: 2,
+          mt: '32px',
+          ml: 2,
+          mr: 2,
+        }}
+      >
+        <Grid container spacing={1}>
+          {contentToShow?.map((item, key) => (
+            <Grid key={key} md={12} mb={2}>
+              <Card
+                onClick={() => handleContentViewClick(courseDetails?._id)}
+                sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer' }}
               >
-                Preview Course
-              </Link>
-            </Box>
-          )}
-        </Stack>
+                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                  <Stack>
+                    <Typography
+                      fontWeight={600}
+                      fontSize={16}
+                      display="flex"
+                      flexDirection="column"
+                    >
+                      {item?.title}
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    <Button
+                      state={{ schoolCourseId: schoolCourseData?._id }}
+                      size="medium"
+                      sx={{
+                        px: 1,
+                        py: 0.5,
+                      }}
+                    >
+                      <Stack direction="row" spacing={0.5} alignItems="center">
+                        {item?.is_pdf && (
+                          <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
+                        )}
+                        {item?.is_youtube && (
+                          <PlayCircleIcon
+                            fontSize="small"
+                            sx={{ color: '#00008B', marginLeft: '10px' }}
+                          />
+                        )}
+                      </Stack>
+                    </Button>
+                  </Stack>
+                </Box>
+                <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
+                  {parse(item?.description)}
+                </Typography>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+
+        {sessionData?.contents?.length > 3 && !showAll && (
+          <Button
+            fullWidth
+            variant="outlined"
+            sx={{ mt: '5px', p: 1, color: '#1A447B' }}
+            onClick={() => setShowAll(true)}
+          >
+            View All
+          </Button>
+        )}
+        {previewContents?.contents?.length > 0 && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
+            <Link
+              variant="body-2"
+              sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
+              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+            >
+              Preview Course
+            </Link>
+          </Box>
+        )}
+      </Stack>
       {sessionData?.total > 10 && (
         <Pagination
           onChange={(e, value) => setPage(value)}

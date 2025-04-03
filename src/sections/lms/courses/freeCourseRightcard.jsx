@@ -93,7 +93,7 @@ export default function FreeCourseRightCard({
 
         position: 'absolute',
         top: '50px',
-        right:{lg:'100px',xl:'200px'},
+        right: { lg: '100px', xl: '200px' },
         borderRadius: 1,
         width: 350,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',

@@ -35,25 +35,27 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box 
-            py={5} 
-            px={mobile ? 3 : 6} 
+          <Box
+            py={5}
+            px={mobile ? 3 : 6}
             sx={{
               display: 'flex',
               flexDirection: 'column',
               // justifyContent: 'center',
               alignItems: 'center',
               width: '100%',
-              textAlign: mobile ? 'center' : 'left'
+              textAlign: mobile ? 'center' : 'left',
             }}
           >
-            <Box sx={{ 
-              width: '100%',
-              maxWidth: mobile ? '100%' : '80%',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: mobile ? 'center' : 'flex-start'
-            }}>
+            <Box
+              sx={{
+                width: '100%',
+                maxWidth: mobile ? '100%' : '80%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: mobile ? 'center' : 'flex-start',
+              }}
+            >
               <Stack
                 spacing={1.5}
                 display="inline-flex"
@@ -70,15 +72,15 @@ export default function AcademyHero() {
                 spacing={1.5}
                 display="inline-flex"
                 direction="row"
-                sx={{ color: colors.stem_blue  }}
+                sx={{ color: colors.stem_blue }}
                 justifyContent={mobile ? 'center' : 'flex-start'}
               >
                 <TextAnimate typography="h3" text="STEM" />
                 <TextAnimate typography="h3" text="Education" />
               </Stack>
-              <Stack 
-                spacing={1.5} 
-                display="inline-flex" 
+              <Stack
+                spacing={1.5}
+                display="inline-flex"
                 direction="row"
                 flexWrap="wrap"
                 justifyContent={mobile ? 'center' : 'flex-start'}
@@ -118,10 +120,12 @@ export default function AcademyHero() {
                 </m.div>
               </Stack>
               <m.div variants={varFade().inRight}>
-                <Box sx={{ 
-                  width: '100%',
-                  mt: 3,
-                }}>
+                <Box
+                  sx={{
+                    width: '100%',
+                    mt: 3,
+                  }}
+                >
                   <Typography
                     variant="body1"
                     sx={{
