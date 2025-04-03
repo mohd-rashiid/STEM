@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 // import { useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-extraneous-dependencies
 
-import { useNavigate } from 'react-router';
+// import { useNavigate } from 'react-router';
 import { enqueueSnackbar } from 'notistack';
 // import CopyToClipboard from 'react-copy-to-clipboard';
 
@@ -39,10 +39,8 @@ export default function SaleItemTableRow({
   courseData,
   taxPercentage,
 }) {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { title, images, price, course_type, offer_price, base_price } = row;
-
-  console.log('row course sale item=>', row);
 
   const directCommission = courseData?.direct_commission;
   const hierarchyCommission = courseData?.hierarchy_commission;
@@ -59,9 +57,9 @@ export default function SaleItemTableRow({
   const finalHierarchyCommission =
     course_type === 'FREE' ? 0 : priceWithoutTax * (hierarchyCommission / 100);
 
-  const handleEditClick = (id) => {
-    navigate(paths.public.course_view(id));
-  };
+  // const handleEditClick = (id) => {
+  //   navigate(paths.public.course_view(id));
+  // };
 
   const handleCopy = () => {
     enqueueSnackbar('Link copied!', { variant: 'success' });
@@ -147,7 +145,13 @@ export default function SaleItemTableRow({
           </TableCell>
 
           <TableCell>
-            <IconButton onClick={() => handleEditClick(title?.replace(/\s+/g, '-'))}>
+            <IconButton
+              component="a"
+              href={paths.public.course_view(title?.replace(/\s+/g, '-'))}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {' '}
               <VisibilityIcon />
             </IconButton>
           </TableCell>

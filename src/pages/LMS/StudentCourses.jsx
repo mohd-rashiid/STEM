@@ -157,40 +157,43 @@ export default function StudentCourses() {
                         }}
                       />
                     )}
-                    <CardContent sx={{ position: 'relative', flexGrow: 1 }}>
-                      <Stack
-                        direction="row"
-                        spacing={1}
-                        sx={{
-                          mt: 1,
-                          flexWrap: 'wrap',
-                          rowGap: 1,
-                        }}
-                      >
-                        {course?.course?.grades?.map((grade, index) => (
-                          <Label
-                            key={index}
-                            variant="soft"
-                            sx={{
-                              background: '#FFF6E5',
-                              color: '#66625C',
-                              borderRadius: 2,
-                              fontSize: '0.75rem',
-                              height: 24,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                            }}
-                          >
-                            {grade?.title}
-                          </Label>
-                        ))}
-                      </Stack>
+                    <Box
+                      sx={{
+                        mt: 2.5,
+                        ml: 2,
+                        minHeight: 32,
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 0.5,
+                      }}
+                    >
+                      {course?.course?.grades && course?.course?.grades.length > 0 && (
+                        <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
+                          {course?.course?.grades.map((grade, index) => (
+                            <Box key={index} sx={{ minWidth: 50 }}>
+                              <Label
+                                variant="soft"
+                                sx={{
+                                  backgroundColor: '#FFF6E5',
+                                  borderRadius: 2,
+                                  fontWeight: 'normal',
+                                  fontSize: 12,
+                                  padding: '2px 6px',
+                                }}
+                              >
+                                {grade.title}
+                              </Label>
+                            </Box>
+                          ))}
+                        </Stack>
+                      )}
+                    </Box>
 
+                    <CardContent sx={{ position: 'relative', flexGrow: 1 }}>
                       <Typography
                         fontSize={14}
                         fontWeight={600}
-                        mt={1.5}
+                        mt={1}
                         mb={1}
                         sx={{
                           color: '#1A447B',

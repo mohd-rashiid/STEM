@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
 import TwitterIcon from '@mui/icons-material/Twitter';
@@ -154,7 +154,14 @@ const MainFooter = () => {
                       Company
                     </Typography>
                     {footerCompanyItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                      <a
+                        key={key}
+                        href={item?.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        {' '}
                         <ListItem
                           TextAlign={mdUp ? 'flex-start' : 'center'}
                           sx={{
@@ -171,7 +178,7 @@ const MainFooter = () => {
                             className="footer-item"
                           />
                         </ListItem>
-                      </Link>
+                      </a>
                     ))}
                   </List>
                 </ul>
@@ -194,7 +201,14 @@ const MainFooter = () => {
                       Quick Links
                     </Typography>
                     {footerQuickItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                      <a
+                        key={key}
+                        href={item?.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        {' '}
                         <ListItem
                           sx={{
                             display: 'flex',
@@ -210,7 +224,7 @@ const MainFooter = () => {
                             primary={item?.itemName}
                           />
                         </ListItem>
-                      </Link>
+                      </a>
                     ))}
                   </List>
                 </ul>

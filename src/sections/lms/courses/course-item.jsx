@@ -107,7 +107,7 @@ export default function CourseItem({ course }) {
               )}
             </Box>
 
-            <Box sx={{ px: 2, mb: 1, flexGrow: 1 }}>
+            <Box sx={{ px: 2, mb: 1,mt:1, flexGrow: 1 }}>
               <Typography
                 variant="subtitle1"
                 sx={{

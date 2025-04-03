@@ -93,7 +93,7 @@ export default function FreeCourseRightCard({
 
         position: 'absolute',
         top: '50px',
-        right: '100px',
+        right:{lg:'100px',xl:'200px'},
         borderRadius: 1,
         width: 350,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
@@ -242,7 +242,11 @@ export default function FreeCourseRightCard({
                   Language
                 </Typography>
                 <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
-                  {courseDetails?.video_language}
+                  {courseDetails?.video_language
+                    ? courseDetails.video_language
+                        .toLowerCase()
+                        .replace(/\b\w/g, (char) => char.toUpperCase())
+                    : ''}
                 </Typography>
               </Stack>
               {courseDetails?.is_kit_required && (

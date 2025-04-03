@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, CardMedia, Typography } from '@mui/material';
+import { Box, Stack, CardMedia, Container, Typography } from '@mui/material';
 
 import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
@@ -17,33 +17,35 @@ export default function MainSection({ courseDetails }) {
         py: 7,
       }}
     >
-      <Stack direction="row" alignItems="center" spacing={1} sx={{ width: '60%' }}>
-        {/* Title and Badge in the same Box */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            width: '100%',
-          }}
-        >
-          <Typography fontSize={24} fontWeight={700} color="white" sx={{ mt: 1.5 }}>
-            {courseDetails?.title}
-          </Typography>
+      <Container maxWidth="xl" component="main">
+        <Stack direction="row" alignItems="center" spacing={1} sx={{ width: '60%' }}>
+          {/* Title and Badge in the same Box */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              width: '100%',
+            }}
+          >
+            <Typography fontSize={24} fontWeight={700} color="white" sx={{ mt: 1.5 }}>
+              {courseDetails?.title}
+            </Typography>
 
-          {courseDetails?.is_exclusive && (
-            <CardMedia
-              component="img"
-              alt="exclusive badge"
-              src={exclusiveimage}
-              sx={{
-                width: '55px',
-                height: 'auto',
-                ml: 2,
-              }}
-            />
-          )}
-        </Box>
-      </Stack>
+            {courseDetails?.is_exclusive && (
+              <CardMedia
+                component="img"
+                alt="exclusive badge"
+                src={exclusiveimage}
+                sx={{
+                  width: '55px',
+                  height: 'auto',
+                  ml: 2,
+                }}
+              />
+            )}
+          </Box>
+        </Stack>
+     
 
       {/* Description directly under the title, no extra space */}
       <Box sx={{ width: '60%', mb: 2 }}>
@@ -56,6 +58,7 @@ export default function MainSection({ courseDetails }) {
           {courseDetails?.description}
         </Typography>
       </Box>
+      </Container>
     </Box>
   );
 }
