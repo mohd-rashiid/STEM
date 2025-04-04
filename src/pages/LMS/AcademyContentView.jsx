@@ -8,6 +8,9 @@ import { useState, useEffect, useCallback } from 'react';
 
 import HomeIcon from '@mui/icons-material/Home';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import DescriptionIcon from '@mui/icons-material/Description';
 import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
 import {
   Box,
@@ -248,15 +251,26 @@ export default function AcademyContentView({ minimal }) {
     setContentId(Id);
   };
 
-  // 2. Build TABS conditionally
   const TABS = [];
   if (academycontentDetails?.content?.video_url && !hasSubContents) {
-    TABS.push({ value: 'video', label: 'Video' });
+    TABS.push({
+      value: 'video',
+      label: 'Video',
+      icon: <PlayCircleIcon fontSize="small" />,
+    });
   }
   if (academycontentDetails?.content?.pdf_url) {
-    TABS.push({ value: 'document', label: 'Materials' });
+    TABS.push({
+      value: 'document',
+      label: 'Materials',
+      icon: <DescriptionIcon fontSize="small" />,
+    });
   }
-  TABS.push({ value: 'activity_sheet', label: 'Activity Sheet' });
+  TABS.push({
+    value: 'activity_sheet',
+    label: 'Activity Sheet',
+    icon: <AssignmentIcon fontSize="small" />,
+  });
   return (
     <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
       <MetaHelmet title="Content" />
@@ -333,10 +347,23 @@ export default function AcademyContentView({ minimal }) {
                       <Tab
                         key={tab.value}
                         value={tab.value}
-                        label={tab.label}
+                        label={
+                          <Stack direction="row" alignItems="center" gap={1}>
+                            {tab.icon}
+                            {tab.label}
+                          </Stack>
+                        }
                         sx={{
-                          '&.Mui-selected': { color: '#1A447B' },
+                          '&.Mui-selected': {
+                            color: '#1A447B',
+                            '& svg': { color: '#1A447B' },
+                          },
                           textTransform: 'none',
+                          color: 'text.secondary',
+                          '& svg': {
+                            color: 'text.secondary',
+                            fontSize: '1.2rem',
+                          },
                         }}
                       />
                     ))}

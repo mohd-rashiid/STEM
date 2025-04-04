@@ -60,14 +60,16 @@ export default function StudentCourses() {
   const handleGoBack = () => {
     navigate(-1);
   };
-
+  const handleViewMoreCourses = () => {
+    navigate(paths.public.academy_landing);
+  };
   const total = studentCourses?.total || 0;
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
   const displayedCourses = studentCourses?.studentCourses || [];
 
   return (
     <Box sx={{ p: 5, background: '#f8f9fc', minHeight: '100vh' }}>
-      <Box
+     <Box
         sx={{
           maxWidth: 1000,
           mx: 'auto',
@@ -81,14 +83,24 @@ export default function StudentCourses() {
         <Typography variant="h6" fontWeight={600}>
           My learning
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{ cursor: 'pointer', color: '#1A447B', fontWeight: 500, fontSize: '14px' }}
-          onClick={handleGoBack}
-        >
-          Go back
-        </Typography>
+        <Stack direction="row" spacing={2}>
+          <Typography
+            variant="body1"
+            sx={{ cursor: 'pointer', color: '#1A447B', fontWeight: 600, fontSize: '14px' }}
+            onClick={handleViewMoreCourses}
+          >
+            For More Courses
+          </Typography>
+          <Typography
+            variant="body1"
+            sx={{ cursor: 'pointer', color: '#1A447B', fontWeight: 500, fontSize: '14px' }}
+            onClick={handleGoBack}
+          >
+            Go back
+          </Typography>
+        </Stack>
       </Box>
+
 
       <Box
         sx={{

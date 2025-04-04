@@ -13,7 +13,6 @@ export default function MainSection({ courseDetails }) {
         width: '100%',
         minHeight: 304,
         height: 'auto',
-        px: 10,
         py: 7,
       }}
     >
