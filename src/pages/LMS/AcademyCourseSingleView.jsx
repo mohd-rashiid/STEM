@@ -179,7 +179,7 @@ export default function AcademyCourseSingleView({ minimal }) {
               </Grid>
               {/* Course content - Left Section */}
               <Container maxWidth="xl" component="main">
-                <Grid item xs={12} sm={4} lg={8} md={5} >
+                <Grid item xs={12} sm={4} lg={8} md={5}>
                   <Box mt={2}>
                     <CourseOverView
                       highlights={courseDetails?.highlights}

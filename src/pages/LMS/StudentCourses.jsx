@@ -69,7 +69,7 @@ export default function StudentCourses() {
 
   return (
     <Box sx={{ p: 5, background: '#f8f9fc', minHeight: '100vh' }}>
-     <Box
+      <Box
         sx={{
           maxWidth: 1000,
           mx: 'auto',
@@ -100,7 +100,6 @@ export default function StudentCourses() {
           </Typography>
         </Stack>
       </Box>
-
 
       <Box
         sx={{
