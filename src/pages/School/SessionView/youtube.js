@@ -25,7 +25,7 @@ export default function Youtube({ link, onStateChange }) {
   };
 
   return (
-    <Grid container direction="row" pr={1} width="100%" className="bg-color">
+    <Grid container direction="row"  width="100%" className="bg-color">
       <Grid width="100%">
         <YouTube
           videoId={link}

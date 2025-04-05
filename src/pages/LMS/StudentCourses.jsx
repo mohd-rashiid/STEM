@@ -66,11 +66,11 @@ export default function StudentCourses() {
   const displayedCourses = studentCourses?.studentCourses || [];
 
   return (
-    <Box sx={{ p: 5, background: '#f8f9fc', minHeight: '100vh' }}>
+    <Box sx={{ p:{xs:2,md:5} , background: '#f8f9fc', minHeight: '100vh' }}>
       <Box
         sx={{
           maxWidth: 1000,
-          mx: 'auto',
+          mx: {xs:1,md:'auto'},
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',

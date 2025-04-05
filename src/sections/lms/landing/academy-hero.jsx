@@ -21,7 +21,7 @@ export default function AcademyHero() {
         height: { md: 500 },
         overflow: 'hidden',
         position: 'relative',
-        pt: 3,
+        pt: mobile ? 0 : 3,
       }}
     >
       <Box sx={{ height: '100%' }} component={MotionContainer}>
@@ -35,7 +35,7 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box py={7} px={5}>
+          <Box py={7} px={mobile ? 0 : 5}>
             <Stack
               spacing={1.5}
               display="inline-flex"
@@ -93,7 +93,7 @@ export default function AcademyHero() {
               </m.div>
             </Stack>
             <m.div variants={varFade().inRight}>
-              <Box pr={2} sx={{ width: '80%' }}>
+              <Box pr={2} sx={{ width: mobile ? '100%' : '80%' }}>
                 <Typography
                   variant="body1"
                   sx={{
@@ -112,82 +112,84 @@ export default function AcademyHero() {
           </Box>
 
           {/* Right Side: Image and Live Class Card */}
-          <Box
-            sx={{
-              width: '220px',
-              height: '95%',
-
-              position: 'relative',
-              flexShrink: 0,
-              backgroundImage: `url(${liveClassBg})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '12px',
-              display: 'flex',
-              flexDirection: 'column', // Arrange children in a column
-              justifyContent: 'space-between', // Space between heading and body text
-            }}
-          >
-            <CardContent
+          {!mobile && (
+            <Box
               sx={{
-                textAlign: 'center',
-                padding: '16px 8px',
+                width: '220px',
+                height: '95%',
+
+                position: 'relative',
+                flexShrink: 0,
+                backgroundImage: `url(${liveClassBg})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                borderRadius: '12px',
                 display: 'flex',
-                flexDirection: 'column',
-                height: '100%', // Ensure it takes full height of the card
+                flexDirection: 'column', // Arrange children in a column
+                justifyContent: 'space-between', // Space between heading and body text
               }}
             >
-              <Stack
-                direction="row"
-                justifyContent="center"
-                alignItems="center"
-                spacing={1}
-                sx={{ display: 'flex' }}
+              <CardContent
+                sx={{
+                  textAlign: 'center',
+                  padding: '16px 8px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%', // Ensure it takes full height of the card
+                }}
               >
-                {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
-                <Image
-                  alt="exclusive badge"
-                  src={Icon}
+                <Stack
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                  spacing={1}
+                  sx={{ display: 'flex' }}
+                >
+                  {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
+                  <Image
+                    alt="exclusive badge"
+                    src={Icon}
+                    sx={{
+                      width: '13px',
+                      mb: 1.5,
+                    }}
+                  />
+
+                  <Typography variant="h6" sx={{ color: 'white' }}>
+                    Live class
+                  </Typography>
+                </Stack>
+
+                {/* Light blue underline */}
+                <Box
                   sx={{
-                    width: '13px',
-                    mb: 1.5,
+                    width: '100%',
+                    height: '2px',
+                    backgroundColor: '#1F5294',
+                    marginTop: 1,
+                    marginBottom: 2,
                   }}
                 />
 
-                <Typography variant="h6" sx={{ color: 'white' }}>
-                  Live class
-                </Typography>
-              </Stack>
-
-              {/* Light blue underline */}
-              <Box
-                sx={{
-                  width: '100%',
-                  height: '2px',
-                  backgroundColor: '#1F5294',
-                  marginTop: 1,
-                  marginBottom: 2,
-                }}
-              />
-
-              <Box
-                sx={{
-                  color: 'white',
-                  fontSize: '16px',
-                  textAlign: 'center',
-                  alignItems: 'center',
-                  flexGrow: 1,
-                  display: 'flex',
-                  justifyContent: 'center',
-                  mb: 3,
-                }}
-              >
-                <Typography variant="body2" sx={{ lineHeight: 1.5, mb: 4 }}>
-                  No Classes Currently Scheduled. Stay Tuned for Updates
-                </Typography>
-              </Box>
-            </CardContent>
-          </Box>
+                <Box
+                  sx={{
+                    color: 'white',
+                    fontSize: '16px',
+                    textAlign: 'center',
+                    alignItems: 'center',
+                    flexGrow: 1,
+                    display: 'flex',
+                    justifyContent: 'center',
+                    mb: 3,
+                  }}
+                >
+                  <Typography variant="body2" sx={{ lineHeight: 1.5, mb: 4 }}>
+                    No Classes Currently Scheduled. Stay Tuned for Updates
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Box>
+          )}
         </Box>
       </Box>
     </Box>

@@ -262,7 +262,7 @@ export default function AcademyContentView({ minimal }) {
       <MetaHelmet title="Content" />
 
       {(loading || studentLoading) && <LinearProgress color="warning" />}
-      <Grid container spacing={3} pt={3}>
+      <Grid container spacing={3} pt={3} >
         <Grid
           item
           xs={12}
@@ -282,10 +282,10 @@ export default function AcademyContentView({ minimal }) {
           />
         </Grid>
 
-        <Grid item xs={12} md={9}>
+        <Grid item xs={12} md={9} sx={{ px: 2 }}>
           <>
             {/* Breadcrumb and Navigation Buttons */}
-            <Stack direction="row" alignItems="center" spacing={0} mb={2} color="GrayText">
+            <Stack direction="row" alignItems="center" spacing={0} mx={2} mb={2} color="GrayText">
               <IconButton onClick={() => navigate(paths.public.academy_landing)}>
                 <HomeIcon fontSize="small" />
               </IconButton>
@@ -304,17 +304,17 @@ export default function AcademyContentView({ minimal }) {
               </Link>
             </Stack>
 
-            <Box mb={2}>
+            <Box mb={2} mx={2}>
               <Typography fontSize={24} fontWeight={700}>
                 {academycontentDetails?.content?.main_content?.title ||
                   academycontentDetails?.content?.title}
               </Typography>
             </Box>
 
-            <Stack mt={2} mr={2}>
+            <Stack mt={2} mx={2}>
               <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
-                  flexDirection="row"
+                  flexDirection={{ xs: 'column', sm: 'row' }} // column on mobile, row on larger screens
                   alignItems="center"
                   justifyContent="space-between"
                   gap={2}
@@ -341,7 +341,7 @@ export default function AcademyContentView({ minimal }) {
                       />
                     ))}
                   </Tabs>
-                  {activeTab === 'video' && (
+                  {/* {activeTab === 'video' && ( */}
                     <Box display="flex" alignItems="center" gap={1}>
                       {/* Previous Button */}
                       <NavigationButton
@@ -388,7 +388,7 @@ export default function AcademyContentView({ minimal }) {
                         }
                       />
                     </Box>
-                  )}
+                  {/* )} */}
                 </Stack>
 
                 {academycontentDetails?.content?.is_sub_content && (

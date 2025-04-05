@@ -104,34 +104,37 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email }) => {
 
   return (
     <Modal open={open} onClose={handleModalClose} aria-labelledby="add-address-modal">
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: '100%',
+        px: 2, // horizontal padding on small screens
+      }}
+    >
       <Box
         sx={{
-          width: 630,
-          padding: 2,
-          margin: 'auto',
-          mt: '6%',
+          width: '100%',
+          maxWidth: 630,
           bgcolor: 'background.paper',
           borderRadius: 2,
           boxShadow: 24,
+          p: { xs: 2, sm: 3 },
         }}
       >
-        <Typography variant="h6" ml={2} mb={1}>
+        <Typography variant="h6" ml={1} mb={2}>
           {addressForEdit?._id ? 'Edit Address' : 'New Address'}
         </Typography>
         <FormProvider methods={methods} onSubmit={onSubmit}>
-          <Box
-            sx={{
-              width: 600,
-              padding: 2,
-            }}
-          >
+          <Box sx={{ width: '100%' }}>
             <AddressForm
               control={control}
               watch={watch}
               countryCode={countryCode}
               setCountryCode={setCountryCode}
             />
-            <Box display="flex" justifyContent="flex-end" mt={3}>
+            <Box display="flex" justifyContent="flex-end" mt={3} flexWrap="wrap" gap={1}>
               <LoadingButton
                 type="submit"
                 variant="contained"
@@ -144,14 +147,15 @@ const AddAddressModal = ({ open, handleClose, addressForEdit, email }) => {
               >
                 {addressForEdit?._id ? 'Update Address' : 'Add this Address'}
               </LoadingButton>
-              <Button onClick={handleModalClose} sx={{ ml: 1, border: '1px solid #919EAB' }}>
+              <Button onClick={handleModalClose} sx={{ border: '1px solid #919EAB' }}>
                 Cancel
               </Button>
             </Box>
           </Box>
         </FormProvider>
       </Box>
-    </Modal>
+    </Box>
+  </Modal>
   );
 };
 
