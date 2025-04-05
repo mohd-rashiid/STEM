@@ -262,7 +262,7 @@ export default function AcademyContentView({ minimal }) {
       <MetaHelmet title="Content" />
 
       {(loading || studentLoading) && <LinearProgress color="warning" />}
-      <Grid container spacing={3} pt={3} >
+      <Grid container spacing={3} pt={3}>
         <Grid
           item
           xs={12}
@@ -342,52 +342,51 @@ export default function AcademyContentView({ minimal }) {
                     ))}
                   </Tabs>
                   {/* {activeTab === 'video' && ( */}
-                    <Box display="flex" alignItems="center" gap={1}>
-                      {/* Previous Button */}
-                      <NavigationButton
-                        label="Previous"
-                        onClick={handlePrevious}
-                        disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
-                        getTitle={getPreviousContentTitle}
-                        icon={
-                          <SkipPreviousIcon
-                            fontSize="small"
-                            sx={{
-                              color:
-                                currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                  ? '#ACACAC'
-                                  : '#121212',
-                            }}
-                          />
-                        }
-                      />
+                  <Box display="flex" alignItems="center" gap={1}>
+                    {/* Previous Button */}
+                    <NavigationButton
+                      label="Previous"
+                      onClick={handlePrevious}
+                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
+                      getTitle={getPreviousContentTitle}
+                      icon={
+                        <SkipPreviousIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
 
-                      {/* Next Button */}
-                      <NavigationButton
-                        label="Next"
-                        onClick={handleNext}
-                        disabled={
-                          currentContentIndex === sortedContents.length - 1 &&
-                          currentSubContentIndex ===
-                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                        }
-                        getTitle={getNextContentTitle}
-                        icon={
-                          <SkipNextIcon
-                            fontSize="small"
-                            sx={{
-                              color:
-                                currentContentIndex === sortedContents.length - 1 &&
-                                currentSubContentIndex ===
-                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
-                                    -1)
-                                  ? '#ACACAC'
-                                  : '#121212',
-                            }}
-                          />
-                        }
-                      />
-                    </Box>
+                    {/* Next Button */}
+                    <NavigationButton
+                      label="Next"
+                      onClick={handleNext}
+                      disabled={
+                        currentContentIndex === sortedContents.length - 1 &&
+                        currentSubContentIndex ===
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                      }
+                      getTitle={getNextContentTitle}
+                      icon={
+                        <SkipNextIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
+                  </Box>
                   {/* )} */}
                 </Stack>
 

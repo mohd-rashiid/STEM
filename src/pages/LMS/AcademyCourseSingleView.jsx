@@ -40,11 +40,10 @@ import EnrolledModal from 'src/sections/lms/courses/EnrolledModal';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
 import FreeCourseRightCard from 'src/sections/lms/courses/freeCourseRightcard';
 
-
 export default function AcademyCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
   const path = useLocation();

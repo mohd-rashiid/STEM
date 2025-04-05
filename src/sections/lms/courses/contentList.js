@@ -72,8 +72,8 @@ const ContentList = ({
   };
 
   const handleContentViewClick = (id) => {
-    console.log('id',id);
-    
+    console.log('id', id);
+
     if (!isEnrolled) {
       enqueueSnackbar('You need to enroll in the course to access this content.', {
         variant: 'info',
@@ -102,7 +102,7 @@ const ContentList = ({
           sx={{
             borderRadius: '12px',
             backgroundColor: '#EBF1FA',
-            px: { xs: 2  },
+            px: { xs: 2 },
             py: { xs: 2 },
             mb: 4,
           }}
@@ -115,8 +115,8 @@ const ContentList = ({
                   sx={{
                     borderRadius: 0,
                     minHeight: 120,
-                    px: { xs: 2},
-                    py: { xs: 2},
+                    px: { xs: 2 },
+                    py: { xs: 2 },
                     width: '100%',
                     boxShadow: '0 2px 6px rgba(0, 0, 0, 0.06)',
                     transition: '0.3s',

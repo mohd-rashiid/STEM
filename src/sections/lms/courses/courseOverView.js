@@ -12,7 +12,7 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
     <Box
       sx={{
         px: { xs: 2, sm: 4, md: 6 }, // Horizontal padding responsive
-        py: { xs: 2, sm: 3 },       // Vertical padding for separation
+        py: { xs: 2, sm: 3 }, // Vertical padding for separation
       }}
     >
       <Typography
@@ -27,12 +27,7 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
 
       {/* Highlights Section */}
       <Box mb={{ xs: 3, sm: 4 }}>
-        <Typography
-          fontSize={{ xs: 14, sm: 15 }}
-          fontWeight={700}
-          color="#212B36"
-          mb={1}
-        >
+        <Typography fontSize={{ xs: 14, sm: 15 }} fontWeight={700} color="#212B36" mb={1}>
           Highlights
         </Typography>
 
@@ -51,12 +46,7 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
 
       {/* Learning Outcome Section */}
       <Box>
-        <Typography
-          fontSize={{ xs: 14, sm: 15 }}
-          fontWeight={700}
-          color="#212B36"
-          mb={1}
-        >
+        <Typography fontSize={{ xs: 14, sm: 15 }} fontWeight={700} color="#212B36" mb={1}>
           Learning Outcome
         </Typography>
 

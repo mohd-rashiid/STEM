@@ -92,7 +92,7 @@ export default function AcademyLandingView() {
         </Box>
       )}
 
-      <Box sx={{ width: isWeb ? '80%' : '100%', p:isWeb ? 2:0 }}>
+      <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0 }}>
         <AcademyHero />
         {/* <AcademyBanner /> */}
 

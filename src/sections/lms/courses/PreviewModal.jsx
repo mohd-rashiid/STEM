@@ -4,14 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useTheme } from '@mui/material/styles';
 import { Close as CloseIcon } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import {
-  Box,
-  Stack,
-  Dialog,
-  IconButton,
-  Typography,
-  useMediaQuery,
-} from '@mui/material';
+import { Box, Stack, Dialog, IconButton, Typography, useMediaQuery } from '@mui/material';
 
 import Scrollbar from 'src/components/scrollbar';
 
@@ -73,7 +66,7 @@ export default function PreviewModal({
           <CloseIcon />
         </IconButton>
 
-        <Box sx={{ mb: 2, px: 2, py: 1, }}>
+        <Box sx={{ mb: 2, px: 2, py: 1 }}>
           <Typography sx={{ fontWeight: 500, fontSize: 12, color: '#212B36' }}>
             Course Preview
           </Typography>
