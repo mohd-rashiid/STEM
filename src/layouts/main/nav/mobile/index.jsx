@@ -59,9 +59,11 @@ export default function NavMobile({ data }) {
           <Logo sx={{ mx: 2.5, my: 3 }} />
 
           {data
-            .filter(
-              (list) => list.title !== 'My Learning' || (list.title === 'My Learning' && token)
-            )
+            .filter((list) => {
+              if (list.title === 'My Learning') return !!token;
+              if (list.title === 'Login' || list.title === 'Sign up') return !token;
+              return true;
+            })
             .map((list) => (
               <NavList key={list.title} data={list} />
             ))}
