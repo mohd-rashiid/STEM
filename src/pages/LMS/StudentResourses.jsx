@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Card, Grid, Stack, TextField, Pagination, Typography } from '@mui/material';
+import { Box, Card, Stack, TextField, Pagination, Typography } from '@mui/material';
 
 import noResourseImg from 'src/assets/other/no_resourses.png';
 import { getAllStudentResourses } from 'src/server/api/student';
@@ -40,18 +40,25 @@ export default function StudentResourses() {
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   return (
-    <Grid spacing={3} mb={5} alignItems="stretch">
+    <Box sx={{ px: { xs: 2, sm: 3, md: 4 }, mb: 5 }}>
       <Card
         sx={{
-          p: 3,
+          p: { xs: 3, sm: 4 },
           backgroundColor: '#F5F5F5',
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
         }}
       >
+        {/* Search Field */}
         <TextField
-          sx={{ borderRadius: 1, '& input': { py: 1.2 }, width: { xs: '100%', md: '50%' }, mb: 2 }}
+          fullWidth
+          sx={{
+            borderRadius: 1,
+            '& input': { py: 1.2 },
+            mb: 2,
+            maxWidth: { md: '50%' },
+          }}
           placeholder="Search..."
           variant="outlined"
           size="large"
@@ -59,19 +66,20 @@ export default function StudentResourses() {
           onChange={handleSearch}
         />
 
+        {/* No Resources Case */}
         {total === 0 ? (
-          <Stack sx={{ justifyContent: 'center', alignItems: 'center' }}>
+          <Stack sx={{ justifyContent: 'center', alignItems: 'center', mt: 4, mb: 2 }}>
             <Image
               alt="no resource img"
               src={noResourseImg}
               sx={{ width: '150px', height: '236px' }}
             />
-            <Typography sx={{ color: '#637381', fontSize: '14px' }}>
-              {' '}
-              No resources availible{' '}
+            <Typography sx={{ color: '#637381', fontSize: '14px', mt: 2 }}>
+              No resources available
             </Typography>
           </Stack>
         ) : (
+          // Resource Grid
           <Box
             gap={3}
             display="grid"
@@ -80,19 +88,25 @@ export default function StudentResourses() {
               xs: 'repeat(1, 1fr)',
               sm: 'repeat(2, 1fr)',
               md: 'repeat(3, 1fr)',
-              lg: 'repeat(3, 1fr)',
             }}
           >
             {(studentResources?.resources || []).map((row, index) => (
-              <ResourceItem folder={row} index={index} />
+              <ResourceItem key={index} folder={row} index={index} />
             ))}
           </Box>
         )}
       </Card>
 
+      {/* Pagination */}
       {total > 0 && (
         <Stack
-          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 5, mb: 4 }}
+          sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            mt: 5,
+            mb: 4,
+          }}
         >
           <Pagination
             count={totalPages}
@@ -102,6 +116,6 @@ export default function StudentResourses() {
           />
         </Stack>
       )}
-    </Grid>
+    </Box>
   );
 }

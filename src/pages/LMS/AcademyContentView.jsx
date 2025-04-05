@@ -282,10 +282,10 @@ export default function AcademyContentView({ minimal }) {
           />
         </Grid>
 
-        <Grid item xs={12} md={9}>
+        <Grid item xs={12} md={9} sx={{ px: 2 }}>
           <>
             {/* Breadcrumb and Navigation Buttons */}
-            <Stack direction="row" alignItems="center" spacing={0} mb={2} color="GrayText">
+            <Stack direction="row" alignItems="center" spacing={0} mx={2} mb={2} color="GrayText">
               <IconButton onClick={() => navigate(paths.public.academy_landing)}>
                 <HomeIcon fontSize="small" />
               </IconButton>
@@ -304,17 +304,17 @@ export default function AcademyContentView({ minimal }) {
               </Link>
             </Stack>
 
-            <Box mb={2}>
+            <Box mb={2} mx={2}>
               <Typography fontSize={24} fontWeight={700}>
                 {academycontentDetails?.content?.main_content?.title ||
                   academycontentDetails?.content?.title}
               </Typography>
             </Box>
 
-            <Stack mt={2} mr={2}>
+            <Stack mt={2} mx={2}>
               <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
-                  flexDirection="row"
+                  flexDirection={{ xs: 'column', sm: 'row' }} // column on mobile, row on larger screens
                   alignItems="center"
                   justifyContent="space-between"
                   gap={2}
@@ -341,54 +341,53 @@ export default function AcademyContentView({ minimal }) {
                       />
                     ))}
                   </Tabs>
-                  {activeTab === 'video' && (
-                    <Box display="flex" alignItems="center" gap={1}>
-                      {/* Previous Button */}
-                      <NavigationButton
-                        label="Previous"
-                        onClick={handlePrevious}
-                        disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
-                        getTitle={getPreviousContentTitle}
-                        icon={
-                          <SkipPreviousIcon
-                            fontSize="small"
-                            sx={{
-                              color:
-                                currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                  ? '#ACACAC'
-                                  : '#121212',
-                            }}
-                          />
-                        }
-                      />
+                  {/* {activeTab === 'video' && ( */}
+                  <Box display="flex" alignItems="center" gap={1}>
+                    {/* Previous Button */}
+                    <NavigationButton
+                      label="Previous"
+                      onClick={handlePrevious}
+                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
+                      getTitle={getPreviousContentTitle}
+                      icon={
+                        <SkipPreviousIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
 
-                      {/* Next Button */}
-                      <NavigationButton
-                        label="Next"
-                        onClick={handleNext}
-                        disabled={
-                          currentContentIndex === sortedContents.length - 1 &&
-                          currentSubContentIndex ===
-                            (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                        }
-                        getTitle={getNextContentTitle}
-                        icon={
-                          <SkipNextIcon
-                            fontSize="small"
-                            sx={{
-                              color:
-                                currentContentIndex === sortedContents.length - 1 &&
-                                currentSubContentIndex ===
-                                  (sortedContents[currentContentIndex]?.subContents?.length - 1 ||
-                                    -1)
-                                  ? '#ACACAC'
-                                  : '#121212',
-                            }}
-                          />
-                        }
-                      />
-                    </Box>
-                  )}
+                    {/* Next Button */}
+                    <NavigationButton
+                      label="Next"
+                      onClick={handleNext}
+                      disabled={
+                        currentContentIndex === sortedContents.length - 1 &&
+                        currentSubContentIndex ===
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                      }
+                      getTitle={getNextContentTitle}
+                      icon={
+                        <SkipNextIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
+                  </Box>
+                  {/* )} */}
                 </Stack>
 
                 {academycontentDetails?.content?.is_sub_content && (
