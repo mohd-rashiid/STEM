@@ -192,7 +192,7 @@ export default function StudentCourseOrders() {
                 </Grid>
 
                 <Grid container spacing={2} sx={{ mt: 2 }}>
-                  <Grid item xs={4}>
+                  <Grid item xs={12} sm={4}>
                     <Typography
                       variant="body2"
                       fontWeight="bold"
@@ -206,7 +206,7 @@ export default function StudentCourseOrders() {
                         : 'N/A'}
                     </Typography>
                   </Grid>
-                  <Grid item xs={4}>
+                  <Grid item xs={12} sm={4}>
                     <Typography
                       variant="body2"
                       fontWeight="bold"
@@ -218,7 +218,7 @@ export default function StudentCourseOrders() {
                       {order?.paid_at ? format(new Date(order?.paid_at), 'dd/MM/yyyy') : 'N/A'}
                     </Typography>
                   </Grid>
-                  <Grid item xs={4}>
+                  <Grid item xs={12} sm={4}>
                     <Typography
                       variant="body2"
                       fontWeight="bold"
@@ -228,7 +228,7 @@ export default function StudentCourseOrders() {
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
                       {order?.billing_address?.full_name}, {order?.billing_address?.address},
-                      {order?.billing_address?.state?.name},{order?.billing_address?.country?.name}
+                      {order?.billing_address?.state?.name}, {order?.billing_address?.country?.name}
                     </Typography>
                   </Grid>
                 </Grid>

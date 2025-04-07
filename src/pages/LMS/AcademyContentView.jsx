@@ -342,7 +342,13 @@ export default function AcademyContentView({ minimal }) {
                     ))}
                   </Tabs>
                   {/* {activeTab === 'video' && ( */}
-                  <Box display="flex" alignItems="center" gap={1}>
+                  <Box
+                    display="flex"
+                    alignItems="center"
+                    gap={{ xs: 2, sm: 1 }}
+                    width={{ xs: '100%', sm: 'auto' }}
+                    mt={{ xs: 2, sm: 0 }}
+                  >
                     {/* Previous Button */}
                     <NavigationButton
                       label="Previous"
@@ -431,13 +437,13 @@ const NavigationButton = ({ label, onClick, disabled, getTitle, icon }) => (
       color: disabled ? '#ACACAC' : '#121212',
       borderColor: '#ACACAC',
       textTransform: 'none',
-      borderRadius: '24px',
+      borderRadius:{xs:'5px',sm:'24px'},
       padding: '3px 10px',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      width: '129px',
+      width:{xs:'100%',sm:'129px'},
       height: '48px',
       overflow: 'hidden',
       position: 'relative',
