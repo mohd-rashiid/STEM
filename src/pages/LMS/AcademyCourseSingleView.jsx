@@ -103,7 +103,7 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   useEffect(() => {
     if (courseDetails?._id && token) {
-      const credentials = { 
+      const credentials = {
         courseId: courseDetails?._id,
         dispatch,
       };

@@ -106,44 +106,41 @@ const ContentList = ({
           mr: 2,
         }}
       >
-       <Grid container spacing={2}>
-  {contentToShow?.map((item, key) => (
-    <Grid key={key} item xs={12}>
-      <Card
-        onClick={() => handleContentViewClick(courseDetails?._id)}
-        sx={{
-          borderRadius: '0',
-          minHeight: '92px',
-          width: '100%',
-          cursor: 'pointer',
-          p: 2,
-        }}
-      >
-        {/* Top row: Title (left), Icons (right) */}
-        <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
-          <Typography fontWeight={600} fontSize={16}>
-            {item?.title}
-          </Typography>
+        <Grid container spacing={2}>
+          {contentToShow?.map((item, key) => (
+            <Grid key={key} item xs={12}>
+              <Card
+                onClick={() => handleContentViewClick(courseDetails?._id)}
+                sx={{
+                  borderRadius: '0',
+                  minHeight: '92px',
+                  width: '100%',
+                  cursor: 'pointer',
+                  p: 2,
+                }}
+              >
+                {/* Top row: Title (left), Icons (right) */}
+                <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
+                  <Typography fontWeight={600} fontSize={16}>
+                    {item?.title}
+                  </Typography>
 
-          <Stack direction="row" spacing={1}>
-            {item?.is_pdf && (
-              <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
-            )}
-            {item?.is_youtube && (
-              <PlayCircleIcon fontSize="small" sx={{ color: '#00008B' }} />
-            )}
-          </Stack>
-        </Box>
+                  <Stack direction="row" spacing={1}>
+                    {item?.is_pdf && <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />}
+                    {item?.is_youtube && (
+                      <PlayCircleIcon fontSize="small" sx={{ color: '#00008B' }} />
+                    )}
+                  </Stack>
+                </Box>
 
-        {/* Bottom row: Description */}
-        <Typography fontSize={13} fontWeight={400} color="#637381">
-          {parse(item?.description)}
-        </Typography>
-      </Card>
-    </Grid>
-  ))}
-</Grid>
-
+                {/* Bottom row: Description */}
+                <Typography fontSize={13} fontWeight={400} color="#637381">
+                  {parse(item?.description)}
+                </Typography>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
 
         {sessionData?.contents?.length > 3 && !showAll && (
           <Button

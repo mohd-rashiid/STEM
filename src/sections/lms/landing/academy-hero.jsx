@@ -169,7 +169,6 @@ export default function AcademyHero() {
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
-
                 }}
               >
                 <Stack

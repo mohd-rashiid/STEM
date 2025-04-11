@@ -1,7 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, useTheme, CardMedia, Container, Typography, useMediaQuery } from '@mui/material';
+import {
+  Box,
+  Stack,
+  useTheme,
+  CardMedia,
+  Container,
+  Typography,
+  useMediaQuery,
+} from '@mui/material';
 
 import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
@@ -49,7 +57,7 @@ export default function MainSection({ courseDetails }) {
         </Stack>
 
         {/* Description directly under the title, no extra space */}
-        <Box sx={{ width:isMobile?'100%':'60%', mb: 2 }}>
+        <Box sx={{ width: isMobile ? '100%' : '60%', mb: 2 }}>
           <Typography
             fontSize={15}
             fontWeight={400}
@@ -60,7 +68,6 @@ export default function MainSection({ courseDetails }) {
           </Typography>
         </Box>
       </Container>
-
     </Box>
   );
 }
