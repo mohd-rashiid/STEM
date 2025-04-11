@@ -140,8 +140,8 @@ const CourseContentsCard = ({
 
   return (
     <Box>
-      <Box py={1} px={2.5}>
-        <Typography variant="subtitle1" mb={4} fontSize={20}>
+      <Box py={{ xs: 4, md: 1 }} px={2.5}>
+        <Typography variant="subtitle1" mb={3} fontSize={20}>
           {courseDetails?.title}
         </Typography>
         <Typography fontWeight="bold" sx={{ color: '#989898' }}>

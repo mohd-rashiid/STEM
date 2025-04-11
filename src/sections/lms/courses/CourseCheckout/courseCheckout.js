@@ -231,7 +231,7 @@ const CheckoutPage = () => {
     reset,
     watch,
     control,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
   // watch form
@@ -257,8 +257,6 @@ const CheckoutPage = () => {
       dispatch(CheckPartnerCode({ state: { partner_code: referCode } }));
     }
   }, [dispatch, referCode]);
-
-  console.log(errors);
 
   useEffect(() => {
     reset({
@@ -421,76 +419,105 @@ const CheckoutPage = () => {
 
             {billingAddressesList?.length > 0 ? (
               <Stack
-                sx={{ flexDirection: 'row', alignItems: 'start', width: '100%', flexWrap: 'wrap' }}
-                spacing={2}
+                sx={{
+                  flexDirection: 'row',
+                  alignItems: 'flex-start',
+                  width: '100%',
+                  flexWrap: 'wrap',
+                  justifyContent: { xs: 'center', sm: 'flex-start' }, // center on mobile
+                  gap: 2,
+                }}
               >
                 {billingAddressesList?.map((address, index) => (
-                  <Card
+                  <Box
                     key={index}
                     sx={{
-                      padding: 3,
-                      minWidth: '248px',
-                      height: '230px',
-                      border: selectedAddress?._id === address?._id ? '2px solid #1A447B' : 'none',
+                      width: {
+                        xs: '100%',
+                        sm: 'calc(50% - 16px)',
+                        md: 'calc(50% - 16px)',
+                        maxWidth: '400px',
+                      }, // responsive width
+                      display: 'flex',
+                      justifyContent: 'center', // center the card inside Box
                     }}
                   >
-                    <Box onClick={() => setSelectedAddress(address)} sx={{ cursor: 'pointer' }}>
-                      <Typography variant="subtitle1">{address?.full_name}</Typography>
-                      <Typography variant="body2" color="gray" mt={2}>
-                        +{address?.country_code} {address?.phone}
-                      </Typography>
-                      <Typography variant="body2" color="gray" mt={1.5}>
-                        {address?.address}
-                      </Typography>
-                      <Typography variant="body2" color="gray">
-                        {address?.state?.name},{address?.district?.name}
-                        {address?.pincode ? '-' : ''} {address?.pincode}
-                      </Typography>
-                      <Typography variant="body2" color="gray">
-                        {address?.email}
-                      </Typography>
-                    </Box>
+                    <Card
+                      sx={{
+                        padding: 3,
+                        width: '100%',
+                        maxWidth: '360px',
+                        height: '230px',
+                        border:
+                          selectedAddress?._id === address?._id ? '2px solid #1A447B' : 'none',
+                      }}
+                    >
+                      <Box onClick={() => setSelectedAddress(address)} sx={{ cursor: 'pointer' }}>
+                        <Typography variant="subtitle1">{address?.full_name}</Typography>
+                        <Typography variant="body2" color="gray" mt={2}>
+                          +{address?.country_code} {address?.phone}
+                        </Typography>
+                        <Typography variant="body2" color="gray" mt={1.5}>
+                          {address?.address}
+                        </Typography>
+                        <Typography variant="body2" color="gray">
+                          {address?.state?.name}, {address?.district?.name}
+                          {address?.pincode ? ' - ' : ''} {address?.pincode}
+                        </Typography>
+                        <Typography variant="body2" color="gray">
+                          {address?.email}
+                        </Typography>
+                      </Box>
 
-                    <Box sx={{ display: 'flex', gap: 1, mt: 2, mb: 2 }}>
-                      <Button
-                        variant="text"
-                        color="error"
-                        onClick={() => handleDelete(address?._id)}
-                        sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                      >
-                        Delete
-                      </Button>
-                      <Button
-                        variant="outlined"
-                        onClick={() => handleEdit(address)}
-                        sx={{ textTransform: 'none', fontWeight: 'bold' }}
-                      >
-                        Edit
-                      </Button>
-                    </Box>
-                  </Card>
+                      <Box sx={{ display: 'flex', gap: 1, mt: 2, mb: 2 }}>
+                        <Button
+                          variant="text"
+                          color="error"
+                          onClick={() => handleDelete(address?._id)}
+                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        >
+                          Delete
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          onClick={() => handleEdit(address)}
+                          sx={{ textTransform: 'none', fontWeight: 'bold' }}
+                        >
+                          Edit
+                        </Button>
+                      </Box>
+                    </Card>
+                  </Box>
                 ))}
 
                 {billingAddressesList?.length < 2 && (
-                  <Card sx={{ padding: 0, width: '248px', height: '230px' }}>
-                    <Button
-                      onClick={handleAddAddress}
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#1A447B',
-                      }}
-                    >
-                      <AddIcon fontSize="large" sx={{ mb: 2 }} />
-                      <Typography variant="body2" color="gray">
-                        Add new address
-                      </Typography>
-                    </Button>
-                  </Card>
+                  <Box
+                    sx={{
+                      width: { xs: '100%', sm: 'calc(50% - 16px)', maxWidth: '400px' },
+                      display: 'flex',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Card sx={{ padding: 0, width: '100%', maxWidth: '360px', height: '230px' }}>
+                      <Button
+                        onClick={handleAddAddress}
+                        sx={{
+                          width: '100%',
+                          height: '100%',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#1A447B',
+                        }}
+                      >
+                        <AddIcon fontSize="large" sx={{ mb: 2 }} />
+                        <Typography variant="body2" color="gray">
+                          Add new address
+                        </Typography>
+                      </Button>
+                    </Card>
+                  </Box>
                 )}
               </Stack>
             ) : (

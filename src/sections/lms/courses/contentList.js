@@ -14,6 +14,7 @@ import {
   Link,
   Stack,
   Button,
+  Container,
   Typography,
   Pagination,
   paginationClasses,
@@ -46,22 +47,10 @@ const ContentList = ({
   const { role } = useGetRoles();
 
   const [showAll, setShowAll] = useState(false);
-  // const [openPreview, setOpenPreview] = useState(false);
-
-  // const handleOpenPreview = () => setOpenPreview(true);
-  // const handleClosePreview = () => setOpenPreview(false);
-
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
   const handleVideoClick = (videoUrl) => {
-    // if (!isEnrolled) {
-    //   enqueueSnackbar('You need to enroll in the course to access this content.', {
-    //     variant: 'info',
-    //     autoHideDuration: 5000,
-    //   });
-    //   return;
-    // }
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };
@@ -84,6 +73,7 @@ const ContentList = ({
 
   const handleContentViewClick = (id) => {
     console.log('id', id);
+
     if (!isEnrolled) {
       enqueueSnackbar('You need to enroll in the course to access this content.', {
         variant: 'info',
@@ -93,18 +83,17 @@ const ContentList = ({
     }
     const logged = checkUserLogged();
     if (logged || isEnrolled) {
-      navigate(paths.public.course_content_view(id));
+      navigate(paths.public.course_content_view(courseDetails?._id));
     }
   };
 
   const contentToShow = showAll ? sessionData?.contents : sessionData?.contents?.slice(0, 3);
 
   return (
-    <>
-      <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
+    <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 4, md: 6 }, mt: { xs: 3, md: 5 } }}>
+      <Typography fontSize={{ xs: 16, sm: 17, md: 18 }} fontWeight={700} color="#212B36" mb={2}>
         Course content
       </Typography>
-
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
       <Stack
@@ -133,69 +122,61 @@ const ContentList = ({
                       display="flex"
                       flexDirection="column"
                     >
+
                       {item?.title}
                     </Typography>
-                  </Stack>
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    <Button
-                      state={{ schoolCourseId: schoolCourseData?._id }}
-                      size="medium"
-                      sx={{
-                        px: 1,
-                        py: 0.5,
-                      }}
-                    >
-                      <Stack direction="row" spacing={0.5} alignItems="center">
-                        {item?.is_pdf && (
-                          <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
-                        )}
-                        {item?.is_youtube && (
-                          <PlayCircleIcon
-                            fontSize="small"
-                            sx={{ color: '#00008B', marginLeft: '10px' }}
-                          />
-                        )}
-                      </Stack>
-                    </Button>
-                  </Stack>
-                </Box>
-                <Typography fontSize={13} fontFamily={400} color="#637381" px="24px" py="12px">
-                  {parse(item?.description)}
-                </Typography>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
 
-        {sessionData?.contents?.length > 3 && !showAll && (
-          <Button
-            fullWidth
-            variant="outlined"
-            sx={{ mt: '5px', p: 1, color: '#1A447B' }}
-            onClick={() => setShowAll(true)}
-          >
-            View All
-          </Button>
-        )}
-        {previewContents?.contents?.length > 0 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 2 }}>
-            <Link
-              variant="body-2"
-              sx={{ textDecoration: 'underline', color: '#637381', cursor: 'pointer' }}
-              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                      {item?.is_pdf && (
+                        <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
+                      )}
+                      {item?.is_youtube && (
+                        <PlayCircleIcon fontSize="small" sx={{ color: '#00008B' }} />
+                      )}
+                    </Stack>
+                  </Box>
+
+                  <Typography fontSize={13} fontWeight={400} color="#637381">
+                    {parse(item?.description)}
+                  </Typography>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+
+          {sessionData?.contents?.length > 3 && !showAll && (
+            <Button
+              fullWidth
+              variant="outlined"
+              sx={{ mt: 2, p: 1, color: '#1A447B' }}
+              onClick={() => setShowAll(true)}
+            >
+              View All
+            </Button>
+          )}
+
+          {previewContents?.contents?.length > 0 && (
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                mt: { xs: 2, sm: 2.5 },
+              }}
             >
               Preview Course
             </Link>
           </Box>
         )}
       </Stack>
+
       {sessionData?.total > 10 && (
         <Pagination
           onChange={(e, value) => setPage(value)}
           count={total}
           defaultValue={page}
           sx={{
-            mt: 8,
+            mt: 4,
             [`& .${paginationClasses.ul}`]: {
               justifyContent: 'center',
             },
@@ -211,12 +192,7 @@ const ContentList = ({
         onClose={handleCloseModal}
         previewContents={previewContents}
       />
-      {/* <CoursePreviewModal
-        open={openPreview}
-        handleClose={handleClosePreview}
-        // previews={sessionData?.contents.map(item => item.title)||[]}
-      /> */}
-    </>
+    </Container>
   );
 };
 

@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 
+import { useTheme } from '@mui/material/styles';
 import { Close as CloseIcon } from '@mui/icons-material';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import { Box, Stack, Dialog, IconButton, Typography } from '@mui/material';
+import { Box, Stack, Dialog, IconButton, Typography, useMediaQuery } from '@mui/material';
 
 import Scrollbar from 'src/components/scrollbar';
 
@@ -19,6 +20,9 @@ export default function PreviewModal({
 }) {
   const [currentVideo, setCurrentVideo] = useState(videoUrl);
 
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   useEffect(() => {
     if (open && videoUrl) {
       setCurrentVideo(videoUrl);
@@ -29,11 +33,14 @@ export default function PreviewModal({
     <Dialog
       open={open}
       onClose={onClose}
+      fullScreen={isMobile}
       sx={{
         '& .MuiDialog-paper': {
-          paddingBottom: 3.5, // Increased bottom padding for dialog paper
+          paddingBottom: 3.5,
           overflow: 'hidden',
-          margin: 2, // Adds margin around the dialog for spacing from viewport edges
+          margin: isMobile ? 0 : 2,
+          borderRadius: isMobile ? 0 : 2,
+          width: isMobile ? '100%' : 'auto',
         },
       }}
     >
@@ -43,7 +50,7 @@ export default function PreviewModal({
           position: 'relative',
           width: '100%',
           pt: 1,
-          pb: 3, // Added bottom padding to main container
+          pb: 3,
         }}
       >
         <IconButton
@@ -73,15 +80,12 @@ export default function PreviewModal({
         </Box>
 
         <Box sx={{ pb: 2 }}>
-          {' '}
-          {/* Reduced bottom padding here since parent has padding */}
           <Typography variant="body2" px={2} fontWeight={600} mb={1}>
             Free Sample Contents:
           </Typography>
           <Scrollbar
             sx={{
               height: 190,
-              // Added bottom padding inside scroll container
               '& .simplebar-content': {
                 paddingBottom: '24px !important',
               },

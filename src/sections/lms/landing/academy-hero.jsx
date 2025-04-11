@@ -21,7 +21,7 @@ export default function AcademyHero() {
         height: { md: 500 },
         overflow: 'hidden',
         position: 'relative',
-        pt: 3,
+        pt: mobile ? 0 : 3,
       }}
     >
       <Box sx={{ height: '100%' }} component={MotionContainer}>
@@ -35,6 +35,7 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
+
           <Box
             py={5}
             px={mobile ? 3 : 6}
@@ -168,6 +169,7 @@ export default function AcademyHero() {
                   display: 'flex',
                   flexDirection: 'column',
                   height: '100%',
+
                 }}
               >
                 <Stack

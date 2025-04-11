@@ -1,47 +1,64 @@
 import React from 'react';
 import PropType from 'prop-types';
-// import parse from 'html-react-parser';
 import parse from 'html-react-parser';
 
 import { Box, Typography } from '@mui/material';
 
 export default function CourseOverView({ highlights, learningOutcomes }) {
+  // const theme = useTheme();
+  // const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
-    <>
-      <Typography fontSize={18} fontWeight={700} color="#212B36" pt="32px">
+    <Box
+      sx={{
+        px: { xs: 2, sm: 4, md: 6 }, // Horizontal padding responsive
+        py: { xs: 2, sm: 3 }, // Vertical padding for separation
+      }}
+    >
+      <Typography
+        fontSize={{ xs: 16, sm: 17, md: 18 }}
+        fontWeight={700}
+        color="#212B36"
+        pt={{ xs: 1, md: 3 }}
+        mb={{ xs: 2, md: 2.5 }}
+      >
         Course overview
       </Typography>
 
-      <Box sx={{ marginLeft: '20px' }}>
-        <Typography fontSize={15} fontWeight={700} color="#212B36" pt="20px" mt="10px">
+      {/* Highlights Section */}
+      <Box mb={{ xs: 3, sm: 4 }}>
+        <Typography fontSize={{ xs: 14, sm: 15 }} fontWeight={700} color="#212B36" mb={1}>
           Highlights
         </Typography>
+
         {highlights && (
           <Typography
-            fontSize={15}
+            fontSize={{ xs: 13.5, sm: 14.5 }}
             fontWeight={400}
             color="#637381"
-            pt="8px"
-            width="95%"
             textAlign="justify"
+            sx={{ width: '100%' }}
           >
             {parse(highlights)}
           </Typography>
         )}
+      </Box>
 
-        <Typography fontSize={15} fontWeight={700} color="#212B36" pt="15px">
+      {/* Learning Outcome Section */}
+      <Box>
+        <Typography fontSize={{ xs: 14, sm: 15 }} fontWeight={700} color="#212B36" mb={1}>
           Learning Outcome
         </Typography>
+
         {learningOutcomes && (
           <Typography
-            fontSize={15}
+            fontSize={{ xs: 13.5, sm: 14.5 }}
             fontWeight={400}
             color="#637381"
-            pt="3px"
-            width="95%"
             textAlign="justify"
             component="div"
             sx={{
+              width: '100%',
               '& p': {
                 margin: '4px 0',
               },
@@ -51,7 +68,7 @@ export default function CourseOverView({ highlights, learningOutcomes }) {
           </Typography>
         )}
       </Box>
-    </>
+    </Box>
   );
 }
 
