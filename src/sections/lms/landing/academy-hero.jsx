@@ -37,7 +37,7 @@ export default function AcademyHero() {
           {/* Left Side: Hero Text and Animation */}
 
           <Box
-            py={5}
+            py={mobile ? 7 : 5}
             px={mobile ? 3 : 6}
             sx={{
               display: 'flex',

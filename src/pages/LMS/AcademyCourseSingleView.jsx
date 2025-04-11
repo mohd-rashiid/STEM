@@ -34,8 +34,9 @@ import Label from 'src/components/label';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import RightCard from 'src/sections/lms/courses/rightCard';
-import ContentList from 'src/sections/lms/courses/contentList';
+// import ContentList from 'src/sections/lms/courses/contentList';
 import MainSection from 'src/sections/lms/courses/MainSection';
+import ContentList from 'src/sections/lms/courses/contentList';
 import PreviewModal from 'src/sections/lms/courses/PreviewModal';
 import EnrolledModal from 'src/sections/lms/courses/EnrolledModal';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
@@ -102,7 +103,7 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   useEffect(() => {
     if (courseDetails?._id && token) {
-      const credentials = {
+      const credentials = { 
         courseId: courseDetails?._id,
         dispatch,
       };

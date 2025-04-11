@@ -11,7 +11,6 @@ import {
   Box,
   Card,
   Grid,
-  Link,
   Stack,
   Button,
   Container,
@@ -72,8 +71,6 @@ const ContentList = ({
   };
 
   const handleContentViewClick = (id) => {
-    console.log('id', id);
-
     if (!isEnrolled) {
       enqueueSnackbar('You need to enroll in the course to access this content.', {
         variant: 'info',
@@ -81,6 +78,7 @@ const ContentList = ({
       });
       return;
     }
+
     const logged = checkUserLogged();
     if (logged || isEnrolled) {
       navigate(paths.public.course_content_view(courseDetails?._id));
@@ -94,6 +92,7 @@ const ContentList = ({
       <Typography fontSize={{ xs: 16, sm: 17, md: 18 }} fontWeight={700} color="#212B36" mb={2}>
         Course content
       </Typography>
+
       {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
       <Stack
@@ -107,65 +106,68 @@ const ContentList = ({
           mr: 2,
         }}
       >
-        <Grid container spacing={1}>
-          {contentToShow?.map((item, key) => (
-            <Grid key={key} md={12} mb={2}>
-              <Card
-                onClick={() => handleContentViewClick(courseDetails?._id)}
-                sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer' }}
-              >
-                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                  <Stack>
-                    <Typography
-                      fontWeight={600}
-                      fontSize={16}
-                      display="flex"
-                      flexDirection="column"
-                    >
+       <Grid container spacing={2}>
+  {contentToShow?.map((item, key) => (
+    <Grid key={key} item xs={12}>
+      <Card
+        onClick={() => handleContentViewClick(courseDetails?._id)}
+        sx={{
+          borderRadius: '0',
+          minHeight: '92px',
+          width: '100%',
+          cursor: 'pointer',
+          p: 2,
+        }}
+      >
+        {/* Top row: Title (left), Icons (right) */}
+        <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
+          <Typography fontWeight={600} fontSize={16}>
+            {item?.title}
+          </Typography>
 
-                      {item?.title}
-                    </Typography>
+          <Stack direction="row" spacing={1}>
+            {item?.is_pdf && (
+              <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
+            )}
+            {item?.is_youtube && (
+              <PlayCircleIcon fontSize="small" sx={{ color: '#00008B' }} />
+            )}
+          </Stack>
+        </Box>
 
-                    <Stack direction="row" alignItems="center" spacing={1}>
-                      {item?.is_pdf && (
-                        <TextSnippetIcon fontSize="small" sx={{ color: '#00008B' }} />
-                      )}
-                      {item?.is_youtube && (
-                        <PlayCircleIcon fontSize="small" sx={{ color: '#00008B' }} />
-                      )}
-                    </Stack>
-                  </Box>
+        {/* Bottom row: Description */}
+        <Typography fontSize={13} fontWeight={400} color="#637381">
+          {parse(item?.description)}
+        </Typography>
+      </Card>
+    </Grid>
+  ))}
+</Grid>
 
-                  <Typography fontSize={13} fontWeight={400} color="#637381">
-                    {parse(item?.description)}
-                  </Typography>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
 
-          {sessionData?.contents?.length > 3 && !showAll && (
-            <Button
-              fullWidth
-              variant="outlined"
-              sx={{ mt: 2, p: 1, color: '#1A447B' }}
-              onClick={() => setShowAll(true)}
-            >
-              View All
-            </Button>
-          )}
+        {sessionData?.contents?.length > 3 && !showAll && (
+          <Button
+            fullWidth
+            variant="outlined"
+            sx={{ mt: 2, p: 1, color: '#1A447B' }}
+            onClick={() => setShowAll(true)}
+          >
+            View All
+          </Button>
+        )}
 
-          {previewContents?.contents?.length > 0 && (
-            <Box
-              sx={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                mt: { xs: 2, sm: 2.5 },
-              }}
-            >
+        {previewContents?.contents?.length > 0 && (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              mt: { xs: 2, sm: 2.5 },
+            }}
+          >
+            <Button variant="contained" onClick={() => setOpenModal(true)}>
               Preview Course
-            </Link>
+            </Button>
           </Box>
         )}
       </Stack>
@@ -174,7 +176,7 @@ const ContentList = ({
         <Pagination
           onChange={(e, value) => setPage(value)}
           count={total}
-          defaultValue={page}
+          page={page}
           sx={{
             mt: 4,
             [`& .${paginationClasses.ul}`]: {
