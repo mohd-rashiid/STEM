@@ -170,7 +170,12 @@ const Footer = () => {
                         Company
                       </Typography>
                       {footerCompanyItems?.map((item, key) => (
-                        <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                        <Link
+                          key={key}
+                          component="button"
+                          onClick={() => window.open(item?.link, '_blank', 'noopener,noreferrer')}
+                          sx={{ textDecoration: 'none', color: '#d9cbcb' }}
+                        >
                           <ListItem
                             sx={{
                               display: 'flex',

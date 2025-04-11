@@ -94,45 +94,35 @@ const ContentList = ({
       <Typography fontSize={{ xs: 16, sm: 17, md: 18 }} fontWeight={700} color="#212B36" mb={2}>
         Course content
       </Typography>
+      {sessionData?.total <= 0 && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
-      {sessionData?.total <= 0 ? (
-        <EmptyContent filled title="No Data" sx={{ py: 10 }} />
-      ) : (
-        <Stack
-          sx={{
-            borderRadius: '12px',
-            backgroundColor: '#EBF1FA',
-            px: { xs: 2 },
-            py: { xs: 2 },
-            mb: 4,
-          }}
-        >
-          <Grid container spacing={2}>
-            {contentToShow?.map((item, key) => (
-              <Grid item xs={12} key={key}>
-                <Card
-                  onClick={() => handleContentViewClick(courseDetails?._id)}
-                  sx={{
-                    borderRadius: 0,
-                    minHeight: 120,
-                    px: { xs: 2 },
-                    py: { xs: 2 },
-                    width: '100%',
-                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.06)',
-                    transition: '0.3s',
-                    '&:hover': {
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                    },
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Box
-                    display="flex"
-                    justifyContent="space-between"
-                    alignItems="flex-start"
-                    mb={1.5}
-                  >
-                    <Typography fontWeight={600} fontSize={{ xs: 14, sm: 15, md: 16 }}>
+      <Stack
+        sx={{
+          borderRadius: '12px',
+          backgroundColor: '#EBF1FA',
+          p: 3,
+          mb: 2,
+          mt: '32px',
+          ml: 2,
+          mr: 2,
+        }}
+      >
+        <Grid container spacing={1}>
+          {contentToShow?.map((item, key) => (
+            <Grid key={key} md={12} mb={2}>
+              <Card
+                onClick={() => handleContentViewClick(courseDetails?._id)}
+                sx={{ borderRadius: '0', minHeight: '92px', width: '100%', cursor: 'pointer' }}
+              >
+                <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
+                  <Stack>
+                    <Typography
+                      fontWeight={600}
+                      fontSize={16}
+                      display="flex"
+                      flexDirection="column"
+                    >
+
                       {item?.title}
                     </Typography>
 
@@ -174,22 +164,11 @@ const ContentList = ({
                 mt: { xs: 2, sm: 2.5 },
               }}
             >
-              <Link
-                variant="body2"
-                sx={{
-                  textDecoration: 'underline',
-                  color: '#637381',
-                  cursor: 'pointer',
-                  fontSize: { xs: 13.5, sm: 14 },
-                }}
-                onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
-              >
-                Preview Course
-              </Link>
-            </Box>
-          )}
-        </Stack>
-      )}
+              Preview Course
+            </Link>
+          </Box>
+        )}
+      </Stack>
 
       {sessionData?.total > 10 && (
         <Pagination

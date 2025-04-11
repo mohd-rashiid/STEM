@@ -29,86 +29,120 @@ export default function AcademyHero() {
           sx={{
             display: 'flex',
             direction: 'row',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
             height: '100%',
             flexDirection: mobile ? 'column' : 'row',
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-          <Box py={7} px={mobile ? 0 : 5}>
-            <Stack
-              spacing={1.5}
-              display="inline-flex"
-              direction="row"
-              sx={{ color: colors.stem_blue }}
+
+          <Box
+            py={5}
+            px={mobile ? 3 : 6}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              // justifyContent: 'center',
+              alignItems: 'center',
+              width: '100%',
+              textAlign: mobile ? 'center' : 'left',
+            }}
+          >
+            <Box
+              sx={{
+                width: '100%',
+                maxWidth: mobile ? '100%' : '80%',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: mobile ? 'center' : 'flex-start',
+              }}
             >
-              <TextAnimate typography="h3" text="Complete" />
-              <TextAnimate typography="h3" text="solution" />
-              <TextAnimate typography="h3" text="for" />
-            </Stack>
-            <br />
-            <Stack
-              spacing={1.5}
-              display="inline-flex"
-              direction="row"
-              sx={{ color: colors.stem_blue }}
-            >
-              <TextAnimate typography="h3" text="STEM" />
-              <TextAnimate typography="h3" text="Education" />
-            </Stack>
-            <br />
-            <Stack spacing={1.5} display="inline-flex" direction="row">
+              <Stack
+                spacing={1.5}
+                display="inline-flex"
+                direction="row"
+                sx={{ color: colors.stem_blue }}
+                flexWrap="wrap"
+                justifyContent={mobile ? 'center' : 'flex-start'}
+              >
+                <TextAnimate typography="h3" text="Complete" />
+                <TextAnimate typography="h3" text="solution" />
+                <TextAnimate typography="h3" text="for" />
+              </Stack>
+              <Stack
+                spacing={1.5}
+                display="inline-flex"
+                direction="row"
+                sx={{ color: colors.stem_blue }}
+                justifyContent={mobile ? 'center' : 'flex-start'}
+              >
+                <TextAnimate typography="h3" text="STEM" />
+                <TextAnimate typography="h3" text="Education" />
+              </Stack>
+              <Stack
+                spacing={1.5}
+                display="inline-flex"
+                direction="row"
+                flexWrap="wrap"
+                justifyContent={mobile ? 'center' : 'flex-start'}
+              >
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    Coding,
+                  </Typography>
+                </m.div>
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    Robotics,
+                  </Typography>
+                </m.div>
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    AI, IoT & more
+                  </Typography>
+                </m.div>
+              </Stack>
               <m.div variants={varFade().inRight}>
-                <Typography
-                  variant={mobile ? 'h4' : 'h3'}
+                <Box
                   sx={{
-                    color: colors.stem_orange,
-                    fontWeight: 'fontWeightSemiBold',
-                  }}
-                >
-                  Coding,
-                </Typography>
-              </m.div>
-              <m.div variants={varFade().inRight}>
-                <Typography
-                  variant={mobile ? 'h4' : 'h3'}
-                  sx={{
-                    color: colors.stem_orange,
-                    fontWeight: 'fontWeightSemiBold',
-                  }}
-                >
-                  Robotics,
-                </Typography>
-              </m.div>
-              <m.div variants={varFade().inRight}>
-                <Typography
-                  variant={mobile ? 'h4' : 'h3'}
-                  sx={{
-                    color: colors.stem_orange,
-                    fontWeight: 'fontWeightSemiBold',
-                  }}
-                >
-                  AI, IoT & more
-                </Typography>
-              </m.div>
-            </Stack>
-            <m.div variants={varFade().inRight}>
-              <Box pr={2} sx={{ width: mobile ? '100%' : '80%' }}>
-                <Typography
-                  variant="body1"
-                  sx={{
+                    width: '100%',
                     mt: 3,
-                    color: '#989898',
-                    fontWeight: 600,
-                    lineHeight: '1.8',
                   }}
                 >
-                  Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in
-                  interactive, skill-centric learning. Tailored for K-12 students, graduates,
-                  educators, and professionals alike.
-                </Typography>
-              </Box>
-            </m.div>
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      color: '#989898',
+                      fontWeight: 600,
+                      lineHeight: '1.8',
+                      textAlign: mobile ? 'center' : 'left',
+                    }}
+                  >
+                    Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in
+                    interactive, skill-centric learning. Tailored for K-12 students, graduates,
+                    educators, and professionals alike.
+                  </Typography>
+                </Box>
+              </m.div>
+            </Box>
           </Box>
 
           {/* Right Side: Image and Live Class Card */}
@@ -117,7 +151,6 @@ export default function AcademyHero() {
               sx={{
                 width: '220px',
                 height: '95%',
-
                 position: 'relative',
                 flexShrink: 0,
                 backgroundImage: `url(${liveClassBg})`,
@@ -125,8 +158,8 @@ export default function AcademyHero() {
                 backgroundPosition: 'center',
                 borderRadius: '12px',
                 display: 'flex',
-                flexDirection: 'column', // Arrange children in a column
-                justifyContent: 'space-between', // Space between heading and body text
+                flexDirection: 'column',
+                justifyContent: 'space-between',
               }}
             >
               <CardContent
@@ -135,7 +168,8 @@ export default function AcademyHero() {
                   padding: '16px 8px',
                   display: 'flex',
                   flexDirection: 'column',
-                  height: '100%', // Ensure it takes full height of the card
+                  height: '100%',
+
                 }}
               >
                 <Stack
@@ -145,7 +179,6 @@ export default function AcademyHero() {
                   spacing={1}
                   sx={{ display: 'flex' }}
                 >
-                  {/* <Box sx={{ color: 'red', fontSize: '1.5rem' }}>●</Box>{' '} */}
                   <Image
                     alt="exclusive badge"
                     src={Icon}
@@ -154,13 +187,11 @@ export default function AcademyHero() {
                       mb: 1.5,
                     }}
                   />
-
                   <Typography variant="h6" sx={{ color: 'white' }}>
                     Live class
                   </Typography>
                 </Stack>
 
-                {/* Light blue underline */}
                 <Box
                   sx={{
                     width: '100%',

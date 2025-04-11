@@ -11,6 +11,7 @@ import {
   Button,
   Divider,
   CardMedia,
+  Container,
   Typography,
   LinearProgress,
 } from '@mui/material';
@@ -236,50 +237,52 @@ export default function AcademyCourseSingleView({ minimal }) {
         <Box sx={{ mb: 10, mt: { xs: 5, sm: 3, md: 2, lg: 1 } }}>
           {loading && courseLoading && <LinearProgress color="warning" />}
           {isWeb ? (
-            <Grid container sx={{ position: 'relative', minHeight: '160vh' }}>
+            <Grid container sx={{ position: 'relative' }}>
               {/* Full-width blue box */}
+
               <Grid item xs={12}>
                 <MainSection courseDetails={courseDetails} />
               </Grid>
-
               {/* Course content - Left Section */}
-              <Grid item xs={12} sm={4} lg={6} md={5} sx={{ mx: 9 }}>
-                <Box mt={2}>
-                  <CourseOverView
-                    highlights={courseDetails?.highlights}
-                    learningOutcomes={courseDetails?.learning_outcomes}
-                  />
-                  <ContentList
-                    isEnrolled={isEnrolled}
-                    isStudent
-                    sessionData={academyContents}
-                    courseDetails={courseDetails}
-                    previewContents={previewContents}
-                    page={pageContent}
-                    setPage={setPageContent}
-                    total={totalClassCount}
-                  />
-                </Box>
-              </Grid>
+              <Container maxWidth="xl" component="main">
+                <Grid item xs={12} sm={4} lg={8} md={5}>
+                  <Box mt={2}>
+                    <CourseOverView
+                      highlights={courseDetails?.highlights}
+                      learningOutcomes={courseDetails?.learning_outcomes}
+                    />
+                    <ContentList
+                      isEnrolled={isEnrolled}
+                      isStudent
+                      sessionData={academyContents}
+                      courseDetails={courseDetails}
+                      previewContents={previewContents}
+                      page={pageContent}
+                      setPage={setPageContent}
+                      total={totalClassCount}
+                    />
+                  </Box>
+                </Grid>
 
-              {/* Sidebar - Right Section */}
-              <Grid item xs={12} sm={4}>
-                {courseDetails?.course_type === 'FREE' ? (
-                  <FreeCourseRightCard
-                    academyContents={academyContents}
-                    courseDetails={courseDetails}
-                    previewContents={previewContents}
-                  />
-                ) : (
-                  <RightCard
-                    isEnrolled={isEnrolled}
-                    academyContents={academyContents}
-                    courseDetails={courseDetails}
-                    discountPrice={discountPrice}
-                    previewContents={previewContents}
-                  />
-                )}
-              </Grid>
+                {/* Sidebar - Right Section */}
+                <Grid item xs={12} sm={4}>
+                  {courseDetails?.course_type === 'FREE' ? (
+                    <FreeCourseRightCard
+                      academyContents={academyContents}
+                      courseDetails={courseDetails}
+                      previewContents={previewContents}
+                    />
+                  ) : (
+                    <RightCard
+                      isEnrolled={isEnrolled}
+                      academyContents={academyContents}
+                      courseDetails={courseDetails}
+                      discountPrice={discountPrice}
+                      previewContents={previewContents}
+                    />
+                  )}
+                </Grid>
+              </Container>
             </Grid>
           ) : (
             <Box mt="14px">

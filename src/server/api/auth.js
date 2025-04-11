@@ -257,7 +257,7 @@ export const studentLoginApi = createAsyncThunk(
         if (isExam === 'isExam') {
           navigate(paths.auth.exams);
         } else {
-          navigate(paths.public.academy_landing, { replace: true });
+          navigate(paths.public.student_courses, { replace: true });
         }
         return response;
       }

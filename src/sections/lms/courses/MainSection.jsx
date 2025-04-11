@@ -16,61 +16,51 @@ export default function MainSection({ courseDetails }) {
         width: '100%',
         minHeight: 304,
         height: 'auto',
-        px: { xs: 2, sm: 4, md: 10 },
-        py: { xs: 4, sm: 6, md: 7 },
+        py: 7,
       }}
     >
-      <Stack
-        direction={isMobile ? 'column' : 'row'}
-        alignItems={isMobile ? 'flex-start' : 'center'}
-        spacing={1}
-        sx={{ width: { xs: '100%', md: '60%' } }}
-      >
-        {/* Title and Badge */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            width: '100%',
-            flexWrap: 'wrap',
-          }}
-        >
-          <Typography
-            fontSize={{ xs: 20, sm: 22, md: 24 }}
-            fontWeight={700}
-            color="white"
-            sx={{ mt: 1.5 }}
+      <Container maxWidth="xl" component="main">
+        <Stack direction="row" alignItems="center" spacing={1} sx={{ width: '60%' }}>
+          {/* Title and Badge in the same Box */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              width: '100%',
+            }}
           >
-            {courseDetails?.title}
+            <Typography fontSize={24} fontWeight={700} color="white" sx={{ mt: 1.5 }}>
+              {courseDetails?.title}
+            </Typography>
+
+            {courseDetails?.is_exclusive && (
+              <CardMedia
+                component="img"
+                alt="exclusive badge"
+                src={exclusiveimage}
+                sx={{
+                  width: '55px',
+                  height: 'auto',
+                  ml: 2,
+                }}
+              />
+            )}
+          </Box>
+        </Stack>
+
+        {/* Description directly under the title, no extra space */}
+        <Box sx={{ width: '60%', mb: 2 }}>
+          <Typography
+            fontSize={15}
+            fontWeight={400}
+            textAlign="justify"
+            sx={{ mt: '30px', color: '#FFFFFF' }}
+          >
+            {courseDetails?.description}
           </Typography>
-
-          {courseDetails?.is_exclusive && (
-            <CardMedia
-              component="img"
-              alt="exclusive badge"
-              src={exclusiveimage}
-              sx={{
-                width: '45px',
-                height: 'auto',
-                ml: 2,
-                mt: { xs: 1, sm: 0 },
-              }}
-            />
-          )}
         </Box>
-      </Stack>
+      </Container>
 
-      {/* Description */}
-      <Box sx={{ width: { xs: '100%', md: '60%' }, mt: 3 }}>
-        <Typography
-          fontSize={{ xs: 14, sm: 15 }}
-          fontWeight={400}
-          textAlign="justify"
-          sx={{ color: '#FFFFFF' }}
-        >
-          {courseDetails?.description}
-        </Typography>
-      </Box>
     </Box>
   );
 }
