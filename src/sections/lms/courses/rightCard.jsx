@@ -57,9 +57,9 @@ export default function RightCard({
 
   // Get the last element of the topicsCovered array
   // eslint-disable-next-line no-unsafe-optional-chaining
-  const lastElement = courseDetails?.topics_covered?.length - 1;
-  const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
-  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
+  // const lastElement = courseDetails?.topics_covered?.length - 1;
+  // const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
+  // const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
 
   return (
     <Box
@@ -196,23 +196,64 @@ export default function RightCard({
               </Stack>
 
               {/* Topics Covered */}
-              <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                spacing={2}
+                alignItems="flex-start"
+              >
+                <Typography
+                  sx={{ fontSize: '14px', color: '#212B36', whiteSpace: 'nowrap' }}
+                  fontWeight={500}
+                >
                   Topics Covered
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                  {lastTopicCovered}
-                </Typography>
+
+                <Box
+                  sx={{
+                    flex: 1,
+                    textAlign: 'right',
+                    wordBreak: 'break-word',
+                    whiteSpace: 'normal',
+                  }}
+                >
+                  <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                    {courseDetails?.topics_covered?.map(
+                      (topic, index, arr) => `${topic}${index !== arr.length - 1 ? ', ' : ''}`
+                    )}
+                  </Typography>
+                </Box>
               </Stack>
 
               {/* Grade */}
-              <Stack direction="row" justifyContent="space-between">
-                <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="flex-start"
+                spacing={3}
+              >
+                <Typography
+                  sx={{ fontSize: '14px', color: '#212B36', whiteSpace: 'nowrap' }}
+                  fontWeight={500}
+                >
                   Grades
                 </Typography>
-                <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                  {gradeTitles}
-                </Typography>
+
+                <Box
+                  sx={{
+                    flex: 1,
+                    textAlign: 'right', // start from the left
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
+                    whiteSpace: 'normal',
+                  }}
+                >
+                  <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                    {courseDetails?.grades?.map(
+                      (grade, index, arr) => `${grade.title}${index < arr.length - 1 ? ', ' : ''}`
+                    )}
+                  </Typography>
+                </Box>
               </Stack>
 
               {/* Language */}

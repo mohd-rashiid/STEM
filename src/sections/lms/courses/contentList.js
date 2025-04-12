@@ -162,9 +162,18 @@ const ContentList = ({
               mt: { xs: 2, sm: 2.5 },
             }}
           >
-            <Button variant="contained" onClick={() => setOpenModal(true)}>
+            <Typography
+              onClick={() => setOpenModal(true)}
+              sx={{
+                cursor: 'pointer',
+                textDecoration: 'underline',
+                color: '#637381',
+                fontWeight: 500,
+                fontSize: 14,
+              }}
+            >
               Preview Course
-            </Button>
+            </Typography>
           </Box>
         )}
       </Stack>

@@ -38,6 +38,7 @@ import {
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
 
 import TabContent from '../School/SessionView/TabContent';
@@ -46,6 +47,7 @@ export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
   const navigate = useNavigate();
+  const { isMobile } = useDevice();
 
   const {
     academycontentDetails,
@@ -379,6 +381,7 @@ export default function AcademyContentView({ minimal }) {
                     {/* Previous Button */}
                     <NavigationButton
                       label="Previous"
+                      isMobile={isMobile}
                       onClick={handlePrevious}
                       disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
                       getTitle={getPreviousContentTitle}
@@ -398,6 +401,7 @@ export default function AcademyContentView({ minimal }) {
                     {/* Next Button */}
                     <NavigationButton
                       label="Next"
+                      isMobile={isMobile}
                       onClick={handleNext}
                       disabled={
                         currentContentIndex === sortedContents.length - 1 &&
@@ -454,68 +458,86 @@ export default function AcademyContentView({ minimal }) {
     </Box>
   );
 }
+const NavigationButton = ({ label, onClick, disabled, getTitle, icon, isMobile }) => {
+  console.log('isMobilefsfsfsf:', isMobile); // 👈 Logs true or false
 
-const NavigationButton = ({ label, onClick, disabled, getTitle, icon }) => (
-  <Button
-    variant="outlined"
-    onClick={onClick}
-    disabled={disabled}
-    sx={{
-      color: disabled ? '#ACACAC' : '#121212',
-      borderColor: '#ACACAC',
-      textTransform: 'none',
-      borderRadius: { xs: '5px', sm: '24px' },
-      padding: '3px 10px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: { xs: '100%', sm: '129px' },
-      height: '48px',
-      overflow: 'hidden',
-      position: 'relative',
-      '&.Mui-disabled': {
-        color: '#ACACAC',
-        borderColor: '#ACACAC',
-      },
-    }}
-  >
-    <Stack alignItems="center" display="flex" flexDirection="row" spacing={1}>
-      {icon}
-      <Typography
-        variant="body2"
-        sx={{
-          fontWeight: 400,
-          fontSize: '12px',
-          color: disabled ? '#ACACAC' : '#121212',
-        }}
-      >
-        {label}
-      </Typography>
-    </Stack>
-    <Box
+  return (
+    <Button
+      variant="outlined"
+      onClick={onClick}
+      disabled={disabled}
       sx={{
-        width: '120%',
+        color: disabled ? '#ACACAC' : '#121212',
+        borderColor: '#ACACAC',
+        textTransform: 'none',
+        borderRadius: { xs: '5px', sm: '24px' },
+        padding: '3px 10px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: { xs: '100%', sm: '129px' },
+        height: '48px',
         overflow: 'hidden',
-        whiteSpace: 'nowrap',
         position: 'relative',
-        mb: -0.5,
-        px: 2,
+        '&.Mui-disabled': {
+          color: '#ACACAC',
+          borderColor: '#ACACAC',
+        },
       }}
     >
-      <m.div
-        style={{ display: 'inline-block' }}
-        initial={{ x: 0 }}
-        whileHover={{ x: '-100%' }}
-        transition={{ duration: 4, ease: 'linear' }}
-      >
-        <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
-          {getTitle()}
+      <Stack alignItems="center" display="flex" flexDirection="row" spacing={1}>
+        {icon}
+        <Typography
+          variant="body2"
+          sx={{
+            fontWeight: 400,
+            fontSize: '12px',
+            color: disabled ? '#ACACAC' : '#121212',
+          }}
+        >
+          {label}
         </Typography>
-      </m.div>
-    </Box>
-  </Button>
-);
+      </Stack>
+      <Box
+        sx={{
+          width: '120%',
+          overflow: 'hidden',
+          whiteSpace: 'nowrap',
+          position: 'relative',
+          mb: -0.5,
+          px: 2,
+        }}
+      >
+        {isMobile ? (
+          // Mobile: always auto-scroll
+          <m.div
+            style={{ display: 'inline-block' }}
+            initial={{ x: 0 }}
+            animate={{ x: '-100%' }}
+            transition={{ duration: 4, ease: 'linear', repeat: Infinity }}
+          >
+            <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
+              {getTitle()}
+            </Typography>
+          </m.div>
+        ) : (
+          // Desktop: scroll on hover
+          <m.div
+            style={{ display: 'inline-block' }}
+            initial={{ x: 0 }}
+            whileHover={{ x: '-100%' }}
+            transition={{ duration: 4, ease: 'linear' }}
+          >
+            <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
+              {getTitle()}
+            </Typography>
+          </m.div>
+        )}
+      </Box>
+    </Button>
+  );
+};
 
 NavigationButton.propTypes = {
   label: PropType.any,
@@ -523,6 +545,7 @@ NavigationButton.propTypes = {
   disabled: PropType.any,
   getTitle: PropType.any,
   icon: PropType.any,
+  isMobile: PropType.any,
 };
 AcademyContentView.propTypes = {
   minimal: PropType.bool,

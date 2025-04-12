@@ -167,19 +167,7 @@ export default function CourseItem({ course }) {
             )}
           </Stack>
 
-          {discountPercentage !== null && offer_price ? (
-            <Label
-              variant="soft"
-              sx={{
-                px: 1,
-                borderRadius: 1,
-                backgroundColor: '#D7FAF2',
-                color: '#00895D',
-              }}
-            >
-              {discountPercentage}% off
-            </Label>
-          ) : course_type === 'FREE' ? (
+          {course_type === 'FREE' ? (
             <Label
               variant="soft"
               sx={{
@@ -191,6 +179,18 @@ export default function CourseItem({ course }) {
               }}
             >
               FREE
+            </Label>
+          ) : discountPercentage !== null && offer_price ? (
+            <Label
+              variant="soft"
+              sx={{
+                px: 1,
+                borderRadius: 1,
+                backgroundColor: '#D7FAF2',
+                color: '#00895D',
+              }}
+            >
+              {discountPercentage}% off
             </Label>
           ) : null}
         </Stack>

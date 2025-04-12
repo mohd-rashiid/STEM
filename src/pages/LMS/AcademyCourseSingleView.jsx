@@ -93,6 +93,8 @@ export default function AcademyCourseSingleView({ minimal }) {
       ? courseDetails.price - courseDetails.offer_price
       : null;
 
+  console.log('discountprice', discountPrice);
+
   useEffect(() => {
     const credentials = {
       title: courseTitle,
@@ -185,9 +187,9 @@ export default function AcademyCourseSingleView({ minimal }) {
   };
 
   // eslint-disable-next-line no-unsafe-optional-chaining
-  const lastElement = courseDetails?.topics_covered?.length - 1;
-  const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
-  const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
+  // const lastElement = courseDetails?.topics_covered?.length - 1;
+  // const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
+  // const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
 
   if (error?.message === 'course not fount') {
     return (
@@ -430,23 +432,66 @@ export default function AcademyCourseSingleView({ minimal }) {
                         </Stack>
 
                         {/* Topics Covered */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                        <Stack
+                          direction="row"
+                          justifyContent="space-between"
+                          spacing={2}
+                          alignItems="flex-start"
+                        >
+                          <Typography
+                            sx={{ fontSize: '14px', color: '#212B36', whiteSpace: 'nowrap' }}
+                            fontWeight={500}
+                          >
                             Topics Covered
                           </Typography>
-                          <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                            {lastTopicCovered}
-                          </Typography>
+
+                          <Box
+                            sx={{
+                              flex: 1,
+                              textAlign: 'right',
+                              wordBreak: 'break-word',
+                              whiteSpace: 'normal',
+                            }}
+                          >
+                            <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                              {courseDetails?.topics_covered?.map(
+                                (topic, index, arr) =>
+                                  `${topic}${index !== arr.length - 1 ? ', ' : ''}`
+                              )}
+                            </Typography>
+                          </Box>
                         </Stack>
 
                         {/* Grade */}
-                        <Stack direction="row" justifyContent="space-between">
-                          <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                        <Stack
+                          direction="row"
+                          justifyContent="space-between"
+                          alignItems="flex-start"
+                          spacing={3}
+                        >
+                          <Typography
+                            sx={{ fontSize: '14px', color: '#212B36', whiteSpace: 'nowrap' }}
+                            fontWeight={500}
+                          >
                             Grades
                           </Typography>
-                          <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                            {gradeTitles}
-                          </Typography>
+
+                          <Box
+                            sx={{
+                              flex: 1,
+                              textAlign: 'right', // start from the left
+                              wordBreak: 'break-word',
+                              overflowWrap: 'break-word',
+                              whiteSpace: 'normal',
+                            }}
+                          >
+                            <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
+                              {courseDetails?.grades?.map(
+                                (grade, index, arr) =>
+                                  `${grade.title}${index < arr.length - 1 ? ', ' : ''}`
+                              )}
+                            </Typography>
+                          </Box>
                         </Stack>
 
                         {/* Language */}
@@ -455,7 +500,11 @@ export default function AcademyCourseSingleView({ minimal }) {
                             Language
                           </Typography>
                           <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
-                            {courseDetails?.video_language}
+                            {courseDetails?.video_language
+                              ? courseDetails.video_language
+                                  .toLowerCase()
+                                  .replace(/\b\w/g, (char) => char.toUpperCase())
+                              : ''}{' '}
                           </Typography>
                         </Stack>
                         {courseDetails?.is_kit_required && (
@@ -587,7 +636,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                                   sx={{ mt: 2, color: 'black' }}
                                   fontWeight={500}
                                 >
-                                  ₹{discountPrice.toFixed(2)}
+                                  {discountPrice ? `₹${discountPrice}` : '₹0'}
                                 </Typography>
                               )}
                             </Stack>
