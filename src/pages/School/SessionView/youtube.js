@@ -19,25 +19,32 @@ export default function Youtube({ link, onStateChange }) {
   };
 
   return (
-    <Grid container className="bg-color" sx={{
-      width: '100%',
-      height: '100%',
-      position: 'relative',
-      paddingTop: '56.25%', // 16:9 aspect ratio
-      borderRadius: '10px', 
-      overflow: 'hidden', 
-    }}>
-      <Grid item sx={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
+    <Grid
+      container
+      className="bg-color"
+      sx={{
         width: '100%',
         height: '100%',
-        borderRadius: '10px', 
+        position: 'relative',
+        paddingTop: '56.25%', // 16:9 aspect ratio
+        borderRadius: '10px',
         overflow: 'hidden',
-        // Optional shadow
-        boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-      }}>
+      }}
+    >
+      <Grid
+        item
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          borderRadius: '10px',
+          overflow: 'hidden',
+          // Optional shadow
+          boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
+        }}
+      >
         <YouTube
           videoId={link}
           opts={opts}

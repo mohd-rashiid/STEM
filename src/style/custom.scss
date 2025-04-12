@@ -861,11 +861,11 @@ input {
 // }
 .youtube-iframe {
   position: absolute;
-    top: 0;
-    left: 0;
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 10px; // Match container radius
-    overflow: hidden !important;
-    transform: translateZ(0); // Fix for border-radius clipping in some browsers
-  }
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 10px; // Match container radius
+  overflow: hidden !important;
+  transform: translateZ(0); // Fix for border-radius clipping in some browsers
+}
