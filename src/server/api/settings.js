@@ -18,6 +18,7 @@ export const getSettingsDetails = createAsyncThunk('settings/details', async ({ 
   }
 });
 
+
 export const updateSettingsDetails = createAsyncThunk(
   'settings/update',
   async ({ state, settingsId, dispatch, navigate }) => {
