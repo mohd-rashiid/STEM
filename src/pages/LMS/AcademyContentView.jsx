@@ -181,6 +181,13 @@ export default function AcademyContentView({ minimal }) {
                     color="#22C55E"
                     display="flex"
                     alignItems="center"
+<<<<<<< Updated upstream
+=======
+                    gap={{ xs: 2, sm: 1 }}
+                    width={{ xs: '100%', sm: 'auto' }}
+                    mt={{ xs: 2, sm: 0 }}
+                      
+>>>>>>> Stashed changes
                   >
                     <Check sx={{ color: '#22C55E', mr: '8px', width: '20px', height: '20px' }} />
                     Completed
