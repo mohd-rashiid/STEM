@@ -21,6 +21,7 @@ export default function RightCard({
   previewContents,
   isEnrolled,
   academyContents,
+  settingsDetails,
 }) {
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
@@ -60,6 +61,20 @@ export default function RightCard({
   // const lastElement = courseDetails?.topics_covered?.length - 1;
   // const lastTopicCovered = courseDetails?.topics_covered?.[lastElement];
   // const gradeTitles = courseDetails?.grades?.map((grade) => grade.title).join(',');
+  const discountSettings = settingsDetails?.academy_course_discount || {};
+  const isSiteWide = discountSettings.is_site_wide_discount;
+  const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
+
+  const getDiscountedPrice = (amount) => amount - (amount * siteWidePercentage) / 100;
+
+  const getTotalPrice = () => {
+    if (isSiteWide) {
+      return getDiscountedPrice(courseDetails?.price)?.toFixed(0);
+    }
+    return courseDetails?.offer_price && courseDetails?.offer_price !== 0
+      ? courseDetails.offer_price.toFixed(0)
+      : courseDetails?.price?.toFixed(0);
+  };
 
   return (
     <Box
@@ -367,12 +382,12 @@ export default function RightCard({
 
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
-                      Discount
+                      {isSiteWide ? settingsDetails?.discount_text : 'Discount'}
                     </Typography>
                     {discountPrice && (
-                      <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
-                        ₹{discountPrice.toFixed(2)}
-                      </Typography>
+                     <Typography variant="body2" sx={{ mt: 2,fontWeight:400, color: '#157A3A' }} fontWeight={500}>
+                     -{discountPrice.toFixed(2)}
+                   </Typography>
                     )}
                   </Stack>
 
@@ -383,10 +398,7 @@ export default function RightCard({
                       Total
                     </Typography>
                     <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
-                      ₹
-                      {courseDetails?.offer_price !== 0
-                        ? courseDetails?.offer_price
-                        : courseDetails?.price}
+                      ₹{getTotalPrice()}
                     </Typography>
                   </Stack>
                 </Box>
@@ -439,4 +451,5 @@ RightCard.propTypes = {
   previewContents: PropTypes.any,
   isEnrolled: PropTypes.any,
   academyContents: PropTypes.any,
+  settingsDetails: PropTypes.any,
 };

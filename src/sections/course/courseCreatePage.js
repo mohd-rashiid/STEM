@@ -27,7 +27,7 @@ import {
   InputAdornment,
 } from '@mui/material';
 
-import { useGetRoles } from 'src/hooks/useHandleSessions';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // components
 
@@ -66,7 +66,6 @@ NewCourseCRUDPage.propTypes = {
 export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { role } = useGetRoles();
   const { categoryList, gradeList, labModelList, courseDetails } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
     categoryList: state.Course.courseCategory,
@@ -76,11 +75,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   const params = useParams();
   const navigate = useNavigate();
 
-  console.log(courseDetails);
 
   // const isUpdateData = !!courseDetails?._id;
 
-  console.log(role);
   // const handleClose = () => {
   //   setOpen(false);
   //   setOpenSchoolId({});
@@ -249,10 +246,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     handleSubmit,
     watch,
     setValue,
-    formState: { isSubmitting, errors },
+    formState: { isSubmitting },
   } = methods;
 
-  console.log('errors =>', errors);
   const isKitRequired = watch('is_kit_required');
 
   const topicsCovered = watch('topics_covered') || [];

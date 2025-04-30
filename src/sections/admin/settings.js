@@ -18,6 +18,7 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { getSettingsDetails, updateSettingsDetails } from 'src/server/api/settings';
 
+import OspImageUploader from 'src/components/image-upload-new';
 import FormProvider, { RHFSwitch, RHFTextField } from 'src/components/hook-form';
 
 // ----------------------------------------------------------------------
@@ -32,6 +33,12 @@ export default function SettingsForm() {
     settingsDetails: state.settings.settingsDetails?.settings,
     loading: state.settings.loading,
   }));
+
+  const [webImagePreview, setWebImagePreview] = useState([]);
+  const [appImagePreview, setAppImagePreview] = useState([]);
+
+  console.log('settingsDetails', settingsDetails);
+  // console.log('appImagePreview', appImagePreview);
 
   const NewJobSchema = Yup.object().shape({
     contact_details: Yup.object().shape({
@@ -52,6 +59,7 @@ export default function SettingsForm() {
     defaultCurrency: Yup.string(),
     defaultCurrencySymbol: Yup.string(),
     tax_percentage: Yup.number(),
+    discount_text: Yup.string(),
 
     exam_introduction: Yup.string(),
     question_limit: Yup.number(),
@@ -91,7 +99,7 @@ export default function SettingsForm() {
       defaultCurrency: settingsDetails?.defaultCurrency,
       defaultCurrencySymbol: settingsDetails?.defaultCurrencySymbol,
       tax_percentage: settingsDetails?.tax_percentage,
-
+      discount_text: settingsDetails?.discount_text || '',
       exam_introduction: settingsDetails?.exam_introduction,
       question_limit: settingsDetails?.question_limit,
       instagram_token: settingsDetails?.instagram_token,
@@ -101,16 +109,16 @@ export default function SettingsForm() {
         date: formattedDate,
       },
 
+      // In the academy_course_discount default values
       academy_course_discount: {
-        is_site_wide_discount: settingsDetails?.academy_course_discount?.is_site_wide_discount,
+        is_site_wide_discount:
+          settingsDetails?.academy_course_discount?.is_site_wide_discount ?? false,
         site_wide_discount_percentage:
           settingsDetails?.academy_course_discount?.site_wide_discount_percentage || 0,
       },
     }),
     [settingsDetails, formattedDate]
   );
-
-  console.log(defaultValues);
 
   const methods = useForm({
     resolver: yupResolver(NewJobSchema),
@@ -126,6 +134,26 @@ export default function SettingsForm() {
   useEffect(() => {
     if (settingsDetails) {
       reset(defaultValues);
+
+      // Set web banner preview
+      if (settingsDetails.web_popup_banner) {
+        setWebImagePreview([
+          {
+            url: settingsDetails.web_popup_banner.url,
+            public_id: settingsDetails.web_popup_banner.public_id,
+          },
+        ]);
+      }
+
+      // Set app banner preview
+      if (settingsDetails.app_popup_banner) {
+        setAppImagePreview([
+          {
+            url: settingsDetails.app_popup_banner.url,
+            public_id: settingsDetails.app_popup_banner.public_id,
+          },
+        ]);
+      }
     }
   }, [settingsDetails, defaultValues, reset]);
 
@@ -139,20 +167,12 @@ export default function SettingsForm() {
   const onSubmit = handleSubmit(async (data) => {
     const settingsId = settingsDetails?._id;
 
-    console.log('settings datas', data);
-
-    // const modifiedData = {
-    //   ...data,
-    //   banner: {
-    //     ...data.banner,
-    //     date: data?.banner?.date,
-    //   },
-    //   phone: data?.phone?.toString(),
-    //   country: data?.country?.value,
-    // };
-
     const credentials = {
-      state: data,
+      state: {
+        ...data,
+        web_popup_banner: webImagePreview[0] || null,
+        app_popup_banner: appImagePreview[0] || null,
+      },
       settingsId,
       dispatch,
       navigate,
@@ -429,6 +449,18 @@ export default function SettingsForm() {
                 sx={{ width: '25%' }}
               />
             </Stack>
+
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Typography fontSize={12} fontWeight={600} color="text.primary">
+                Discount Text
+              </Typography>
+              <RHFTextField
+                name="discount_text"
+                fullWidth
+                InputLabelProps={{ shrink: true }}
+                sx={{ width: '40%' }}
+              />
+            </Stack>
           </Stack>
           {/* <Stack spacing={1.5} width="50%" sx={{ pb: 3, px: 3 }}>
             <RHFTextField
@@ -438,6 +470,49 @@ export default function SettingsForm() {
               statIcon={<PercentIcon />}
             />
           </Stack> */}
+        </Card>
+      </Grid>
+    </>
+  );
+
+  const imageUploadDetails = (
+    <>
+      {mdUp && (
+        <Grid md={4}>
+          <Typography variant="h6" sx={{ mb: 0.5 }}>
+            Banner Images
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            Upload platform-specific banner images
+          </Typography>
+        </Grid>
+      )}
+
+      <Grid xs={12} md={8}>
+        <Card>
+          {!mdUp && <CardHeader title="Banner Images" />}
+
+          <Stack spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={2}>
+              <Typography variant="subtitle2">Web Banner</Typography>
+              <OspImageUploader
+                setImagesPreview={setWebImagePreview}
+                imagesPreview={webImagePreview}
+                folder="web_banners"
+                single
+              />
+            </Stack>
+
+            <Stack spacing={2}>
+              <Typography variant="subtitle2">App Banner</Typography>
+              <OspImageUploader
+                setImagesPreview={setAppImagePreview}
+                imagesPreview={appImagePreview}
+                folder="app_banners"
+                single
+              />
+            </Stack>
+          </Stack>
         </Card>
       </Grid>
     </>
@@ -504,14 +579,11 @@ export default function SettingsForm() {
     <FormProvider methods={methods} onSubmit={onSubmit}>
       <Grid container spacing={3}>
         {contactDetails}
-
         {socialDetails}
-
         {currencyDetails}
-
-        {/* {examDetails} */}
         {eventBannerDetails}
         {academyDetails}
+        {imageUploadDetails} {/* Add new section here */}
         {renderActions}
       </Grid>
     </FormProvider>

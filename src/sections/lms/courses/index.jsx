@@ -18,6 +18,7 @@ export default function CourseListView({
   coursePage,
   setCoursePage,
   handileSetPage,
+  settingsDetails,
   loading,
 }) {
   const settings = useSettingsContext();
@@ -42,6 +43,7 @@ export default function CourseListView({
       {notFound && <EmptyContent filled title="No Data" sx={{ py: 10 }} />}
 
       <CourseList
+        settingsDetails={settingsDetails}
         page={coursePage}
         setPage={setCoursePage}
         handileSetPage={handileSetPage}
@@ -61,4 +63,5 @@ CourseListView.propTypes = {
   setCoursePage: PropTypes.any,
   loading: PropTypes.any,
   handileSetPage: PropTypes.any,
+  settingsDetails: PropTypes.any,
 };

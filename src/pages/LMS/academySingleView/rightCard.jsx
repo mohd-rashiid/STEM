@@ -11,7 +11,6 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-  console.log('previewContents', previewContents);
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -19,7 +18,6 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
   };
 
   const handleCloseModal = () => {
-    console.log('fdfdfdfdf');
 
     setOpenModal(false);
     setCurrentVideoUrl(null);

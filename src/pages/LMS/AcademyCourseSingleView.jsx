@@ -68,6 +68,7 @@ export default function AcademyCourseSingleView({ minimal }) {
     previewContents,
     academyContents,
     enrollCheck,
+    settingsDetails
   } = useSelector((state) => ({
     courseDetails: state.Course.publicCourseDetails,
     error: state.Course.error,
@@ -76,8 +77,12 @@ export default function AcademyCourseSingleView({ minimal }) {
     courseLoading: state.Course.loading,
     previewContents: state.Course.previewContents,
     enrollCheck: state.content.enrollCheck,
+    settingsDetails: state.settings.settingsDetails?.settings,
+
   }));
 
+  console.log('settingsDetails', settingsDetails);
+  
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
 
@@ -88,12 +93,24 @@ export default function AcademyCourseSingleView({ minimal }) {
 
   const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
-  const discountPrice =
-    courseDetails?.price && courseDetails?.offer_price
-      ? courseDetails.price - courseDetails.offer_price
-      : null;
+  
+  const isSiteWide = settingsDetails?.academy_course_discount?.is_site_wide_discount;
 
-  console.log('discountprice', discountPrice);
+  
+
+const siteWideDiscountPercentage =
+  settingsDetails?.academy_course_discount?.site_wide_discount_percentage || 0;
+
+
+// eslint-disable-next-line no-nested-ternary
+const discountPrice = isSiteWide
+  ? courseDetails?.price
+    ? (courseDetails.price * siteWideDiscountPercentage) / 100
+    : null
+  : courseDetails?.price && courseDetails?.offer_price
+  ? courseDetails.price - courseDetails.offer_price
+  : null;
+
 
   useEffect(() => {
     const credentials = {
@@ -282,6 +299,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                       courseDetails={courseDetails}
                       discountPrice={discountPrice}
                       previewContents={previewContents}
+                      settingsDetails={settingsDetails}
                     />
                   )}
                 </Grid>

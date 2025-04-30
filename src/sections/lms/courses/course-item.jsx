@@ -14,13 +14,21 @@ import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 
-export default function CourseItem({ course }) {
+export default function CourseItem({ course, settingsDetails }) {
   const { title, images, offer_price, price, grades, is_exclusive, course_type } = course;
 
   const [isHovered, setIsHovered] = useState(false);
 
+  const discountSettings = settingsDetails?.settings?.academy_course_discount || {};
+  const isSiteWide = discountSettings.is_site_wide_discount;
+  const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
+
   const discountPercentage =
-    price && offer_price !== 0 ? Math.round(((price - offer_price) / price) * 100) : null;
+    price && offer_price !== 0
+      ? Math.round(((price - offer_price) / price) * 100)
+      : null;
+
+  const getDiscountedPrice = (amount) => amount - (amount * siteWidePercentage) / 100;
 
   return (
     <Card
@@ -47,7 +55,7 @@ export default function CourseItem({ course }) {
               height: 170,
               position: 'relative',
               flexShrink: 0,
-              overflow: 'hidden', // Prevents flickering during the transition
+              overflow: 'hidden',
             }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -65,10 +73,11 @@ export default function CourseItem({ course }) {
                 width: 1,
                 objectFit: 'cover',
                 transition: 'opacity 0.9s ease-in-out',
-                opacity: isHovered && images?.length > 1 ? 1 : 0.9, // Slight fade effect for smooth change
+                opacity: isHovered && images?.length > 1 ? 1 : 0.9,
               }}
             />
           </Box>
+
           {is_exclusive && (
             <Image
               alt="exclusive badge"
@@ -160,9 +169,14 @@ export default function CourseItem({ course }) {
                 )}
               </>
             )}
-            {offer_price !== 0 && (
+            {price && (
               <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹{offer_price?.toFixed(0)}
+                ₹
+                {course_type === 'FREE'
+                  ? '0'
+                  : isSiteWide
+                  ? getDiscountedPrice(price).toFixed(0)
+                  : offer_price?.toFixed(0)}
               </Typography>
             )}
           </Stack>
@@ -201,4 +215,5 @@ export default function CourseItem({ course }) {
 
 CourseItem.propTypes = {
   course: PropTypes.object,
+  settingsDetails: PropTypes.object,
 };
