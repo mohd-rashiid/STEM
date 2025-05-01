@@ -14,33 +14,35 @@ export default function PopupBanner({ open, onClose, imageUrl }) {
       fullWidth
       PaperProps={{
         sx: {
-          maxWidth: '600px', 
+          maxWidth: '600px',
           borderRadius: 2,
           overflow: 'hidden',
         },
       }}
     >
-      <DialogContent sx={{ 
-        position: 'relative', 
-        p: 0,
-        height: { xs: '60vh', sm: '70vh' }, 
-        maxHeight: '80vh', 
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
+      <DialogContent
+        sx={{
+          position: 'relative',
+          p: 0,
+          height: { xs: '60vh', sm: '70vh' },
+          maxHeight: '80vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         <IconButton
           onClick={onClose}
-          sx={{ 
-            position: 'absolute', 
-            top: 8, 
-            right: 8, 
-            zIndex: 1, 
+          sx={{
+            position: 'absolute',
+            top: 8,
+            right: 8,
+            zIndex: 1,
             color: '#fff',
             backgroundColor: 'rgba(0,0,0,0.3)',
             '&:hover': {
-              backgroundColor: 'rgba(0,0,0,0.5)'
-            }
+              backgroundColor: 'rgba(0,0,0,0.5)',
+            },
           }}
         >
           <CloseIcon />
@@ -49,13 +51,13 @@ export default function PopupBanner({ open, onClose, imageUrl }) {
         <Image
           alt="Banner"
           src={imageUrl}
-          sx={{ 
+          sx={{
             width: '100%',
             height: '100%',
             objectFit: 'contain', // Ensures image stays within container
             display: 'block',
             // p: 1,
-            backgroundColor: 'background.paper'
+            backgroundColor: 'background.paper',
           }}
         />
       </DialogContent>

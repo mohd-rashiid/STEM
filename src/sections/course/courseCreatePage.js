@@ -75,7 +75,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   const params = useParams();
   const navigate = useNavigate();
 
-
   // const isUpdateData = !!courseDetails?._id;
 
   // const handleClose = () => {

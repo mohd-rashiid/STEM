@@ -385,9 +385,13 @@ export default function RightCard({
                       {isSiteWide ? settingsDetails?.discount_text : 'Discount'}
                     </Typography>
                     {discountPrice && (
-                     <Typography variant="body2" sx={{ mt: 2,fontWeight:400, color: '#157A3A' }} fontWeight={500}>
-                     -{discountPrice.toFixed(2)}
-                   </Typography>
+                      <Typography
+                        variant="body2"
+                        sx={{ mt: 2, fontWeight: 400, color: '#157A3A' }}
+                        fontWeight={500}
+                      >
+                        -{discountPrice.toFixed(2)}
+                      </Typography>
                     )}
                   </Stack>
 

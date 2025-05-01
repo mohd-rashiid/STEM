@@ -24,9 +24,7 @@ export default function CourseItem({ course, settingsDetails }) {
   const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
 
   const discountPercentage =
-    price && offer_price !== 0
-      ? Math.round(((price - offer_price) / price) * 100)
-      : null;
+    price && offer_price !== 0 ? Math.round(((price - offer_price) / price) * 100) : null;
 
   const getDiscountedPrice = (amount) => amount - (amount * siteWidePercentage) / 100;
 
@@ -175,8 +173,8 @@ export default function CourseItem({ course, settingsDetails }) {
                 {course_type === 'FREE'
                   ? '0'
                   : isSiteWide
-                  ? getDiscountedPrice(price).toFixed(0)
-                  : offer_price?.toFixed(0)}
+                    ? getDiscountedPrice(price).toFixed(0)
+                    : offer_price?.toFixed(0)}
               </Typography>
             )}
           </Stack>

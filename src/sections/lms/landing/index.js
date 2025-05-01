@@ -11,7 +11,7 @@ import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/cou
 import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
-import PopupBanner from './popup-banner'; 
+import PopupBanner from './popup-banner';
 
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
@@ -27,24 +27,20 @@ export default function AcademyLandingView() {
     })
   );
 
-  
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
     _id: 1,
   });
   const [coursePage, setCoursePage] = useState(1);
 
-  const [showPopup, setShowPopup] = useState(false); 
+  const [showPopup, setShowPopup] = useState(false);
 
-  
   const bannerImageUrl = isWeb
     ? settingsDetails?.settings?.web_popup_banner?.url
     : settingsDetails?.settings?.app_popup_banner?.url;
 
-    const isSiteWide = settingsDetails?.settings?.academy_course_discount?.is_site_wide_discount
-    
+  const isSiteWide = settingsDetails?.settings?.academy_course_discount?.is_site_wide_discount;
 
-    
   useEffect(() => {
     if (bannerImageUrl) {
       setShowPopup(true);
@@ -100,7 +96,11 @@ export default function AcademyLandingView() {
       sx={{ display: 'flex', width: '100%', height: '100%' }}
     >
       {showPopup && bannerImageUrl && isSiteWide && (
-        <PopupBanner open={showPopup} onClose={() => setShowPopup(false)} imageUrl={bannerImageUrl} />
+        <PopupBanner
+          open={showPopup}
+          onClose={() => setShowPopup(false)}
+          imageUrl={bannerImageUrl}
+        />
       )}
 
       {isWeb && (

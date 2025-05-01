@@ -11,14 +11,12 @@ export default function RightCard({ courseDetails, discountPrice, previewContent
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };
 
   const handleCloseModal = () => {
-
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
