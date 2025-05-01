@@ -51,7 +51,7 @@ export const coursesSlice = createSlice({
     // partner
     courses: {},
     searchCourse: defaultCourseSearch,
-    gradeFilter:defaultCourseGrade,
+    gradeFilter: defaultCourseGrade,
     courseCategories: {},
     previewContents: {},
     course: {},
@@ -63,7 +63,7 @@ export const coursesSlice = createSlice({
     courseCategoryLoading: false,
     categoryStatusLoading: false,
     courseGrade: {},
-    gradeList:{},
+    gradeList: {},
     courseGradeLoading: false,
     gradeStatusLoading: false,
     transactionLoading: false,
@@ -84,7 +84,7 @@ export const coursesSlice = createSlice({
     searchCourseState: (state, action) => {
       state.searchCourse = action.payload;
     },
-    gradeCourseState: (state, action) => {      
+    gradeCourseState: (state, action) => {
       state.gradeFilter = action.payload;
     },
     clearSearchCourse: (state) => {
@@ -474,11 +474,9 @@ export const coursesSlice = createSlice({
       state.courseCategoryLoading = false;
       state.error = action.error;
     },
-    
 
-
-     // course Grade public
-     [getAllPublicCourseGradeList.pending]: (state) => {
+    // course Grade public
+    [getAllPublicCourseGradeList.pending]: (state) => {
       state.courseGradeLoading = true;
     },
     [getAllPublicCourseGradeList.fulfilled]: (state, action) => {
@@ -503,9 +501,6 @@ export const coursesSlice = createSlice({
       state.courseGradeLoading = false;
       state.error = action.error;
     },
-
-
-
 
     [createCourseGrade.pending]: (state) => {
       state.courseGradeLoading = true;
@@ -690,7 +685,12 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError, searchCourseState, gradeCourseState, clearSearchCourse, clearRazorPayInfo } =
-  coursesSlice.actions;
+export const {
+  clearStaffError,
+  searchCourseState,
+  gradeCourseState,
+  clearSearchCourse,
+  clearRazorPayInfo,
+} = coursesSlice.actions;
 
 export default coursesSlice.reducer;

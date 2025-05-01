@@ -9,7 +9,7 @@ import {
   TextField,
   IconButton,
   FormControl,
-  InputAdornment
+  InputAdornment,
 } from '@mui/material';
 
 import { getAllPublicCourseGradeList } from 'src/server/api/courses';
@@ -68,9 +68,7 @@ function CourseSearchBar() {
     const selectedgrade = event.target.value;
     setSelectedGrade(selectedgrade);
 
-    dispatch(
-      gradeCourseState({ grade: selectedgrade === 'All' ? '' : selectedgrade })
-    );
+    dispatch(gradeCourseState({ grade: selectedgrade === 'All' ? '' : selectedgrade }));
 
     hasScrolled.current = false;
 
@@ -101,7 +99,7 @@ function CourseSearchBar() {
                   MenuProps={{
                     PaperProps: {
                       sx: {
-                        width: 150, 
+                        width: 150,
                       },
                     },
                   }}
@@ -122,7 +120,7 @@ function CourseSearchBar() {
                 <Iconify icon="eva:search-fill" />
               </IconButton>
             </InputAdornment>
-          )
+          ),
         }}
       />
 

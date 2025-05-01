@@ -17,16 +17,15 @@ export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
   const dispatch = useDispatch();
 
-  const { courseList, loading, courseCategoriesList, settingsDetails,gradeFilter, searchCourse } = useSelector(
-    (state) => ({
+  const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
+    useSelector((state) => ({
       loading: state.Course.loading,
       courseList: state.Course.course,
       courseCategoriesList: state.Course.courseCategories,
       searchCourse: state.Course.searchCourse,
       gradeFilter: state.Course.gradeFilter,
       settingsDetails: state.settings.settingsDetails,
-    })
-  );
+    }));
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
@@ -70,7 +69,7 @@ export default function AcademyLandingView() {
       page: coursePage,
       limit: 12,
       search: searchCourse?.search,
-      grade:  gradeFilter?.grade,
+      grade: gradeFilter?.grade,
       dispatch,
       filterValue: 'ACADEMY',
       labModel: '',
