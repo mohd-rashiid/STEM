@@ -143,39 +143,59 @@ export default function CourseItem({ course, settingsDetails }) {
             {price && (
               <>
                 {course_type === 'FREE' ? (
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: 'text.disabled',
-                      textDecoration: 'line-through',
-                      fontWeight: 'normal',
-                    }}
-                  >
-                    ₹{price}
-                  </Typography>
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹0
+                    </Typography>
+                  </>
+                ) : isSiteWide ? (
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹{getDiscountedPrice(price).toFixed(0)}
+                    </Typography>
+                  </>
+                ) : offer_price !== price && offer_price !== 0 ? (
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹{offer_price.toFixed(0)}
+                    </Typography>
+                  </>
                 ) : (
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: offer_price ? 'text.disabled' : 'black',
-                      textDecoration: offer_price ? 'line-through' : 'none',
-                      fontWeight: offer_price ? 'normal' : 'bold',
-                    }}
-                  >
+                  <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                     ₹{price}
                   </Typography>
                 )}
               </>
-            )}
-            {price && (
-              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹
-                {course_type === 'FREE'
-                  ? '0'
-                  : isSiteWide
-                    ? getDiscountedPrice(price).toFixed(0)
-                    : offer_price?.toFixed(0)}
-              </Typography>
             )}
           </Stack>
 
@@ -192,7 +212,19 @@ export default function CourseItem({ course, settingsDetails }) {
             >
               FREE
             </Label>
-          ) : discountPercentage !== null && offer_price ? (
+          ) : isSiteWide && siteWidePercentage > 0 ? (
+            <Label
+              variant="soft"
+              sx={{
+                px: 1,
+                borderRadius: 1,
+                backgroundColor: '#D7FAF2',
+                color: '#00895D',
+              }}
+            >
+              {siteWidePercentage}% off
+            </Label>
+          ) : discountPercentage !== null && offer_price !== 0 && offer_price !== price ? (
             <Label
               variant="soft"
               sx={{
