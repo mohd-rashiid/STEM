@@ -151,6 +151,7 @@ export const getAllPublicCourses = createAsyncThunk(
     page,
     limit,
     search,
+    grade,
     labModel,
     courseCategory,
     currentClass,
@@ -159,7 +160,7 @@ export const getAllPublicCourses = createAsyncThunk(
   }) => {
     try {
       const response = await get(
-        `/course/public/all?page=${page && page}&search=${search && search}&limit=${
+        `/course/public/all?page=${page && page}&search=${search && search}&grade=${grade && grade}&limit=${
           limit && limit
         }&lab_model=${labModel || ''}&class=${currentClass || ''}&filterValue=${filterValue || ''}&categories=${courseCategory || ''}`
       );
@@ -461,6 +462,20 @@ export const getAllCourseGradeList = createAsyncThunk(
       const response = await get(
         `/grade/admin/all?page=${page && page}&search=${search && search}&limit=${limit || 5}&filterValue=${tab}`
       );
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+// course grade public
+export const getAllPublicCourseGradeList = createAsyncThunk(
+  'Course/grade/list/public',
+  async ({ dispatch }) => {
+    try {
+      const response = await get(`/grade/all`);
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));

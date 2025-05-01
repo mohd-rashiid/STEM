@@ -11,25 +11,41 @@ import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/cou
 import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
+import PopupBanner from './popup-banner';
 
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
-  // const isMobile = useResponsive('down', 'sm'); // Detects if it's a small screen
-
   const dispatch = useDispatch();
-  const { courseList, loading, courseCategoriesList, searchCourse } = useSelector((state) => ({
-    loading: state.Course.loading,
-    courseList: state.Course.course,
-    courseCategoriesList: state.Course.courseCategories,
-    searchCourse: state.Course.searchCourse,
-  }));
+
+  const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
+    useSelector((state) => ({
+      loading: state.Course.loading,
+      courseList: state.Course.course,
+      courseCategoriesList: state.Course.courseCategories,
+      searchCourse: state.Course.searchCourse,
+      gradeFilter: state.Course.gradeFilter,
+      settingsDetails: state.settings.settingsDetails,
+    }));
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
     _id: 1,
   });
-
   const [coursePage, setCoursePage] = useState(1);
+
+  const [showPopup, setShowPopup] = useState(false);
+
+  const bannerImageUrl = isWeb
+    ? settingsDetails?.settings?.web_popup_banner?.url
+    : settingsDetails?.settings?.app_popup_banner?.url;
+
+  const isSiteWide = settingsDetails?.settings?.academy_course_discount?.is_site_wide_discount;
+
+  useEffect(() => {
+    if (bannerImageUrl) {
+      setShowPopup(true);
+    }
+  }, [bannerImageUrl]);
 
   useEffect(() => {
     dispatch(clearSearchCourse());
@@ -47,19 +63,20 @@ export default function AcademyLandingView() {
     }
     setCoursePage(value);
   };
+
   useEffect(() => {
     const credentials = {
       page: coursePage,
       limit: 12,
       search: searchCourse?.search,
+      grade: gradeFilter?.grade,
       dispatch,
       filterValue: 'ACADEMY',
       labModel: '',
       courseCategory: selectedCourseCategory?._id !== 1 ? selectedCourseCategory?._id : '',
     };
-
     dispatch(getAllPublicCourses(credentials));
-  }, [coursePage, dispatch, searchCourse?.search, selectedCourseCategory?._id]);
+  }, [coursePage, dispatch, gradeFilter?.grade, searchCourse?.search, selectedCourseCategory?._id]);
 
   useEffect(() => {
     const credentials = {
@@ -70,7 +87,6 @@ export default function AcademyLandingView() {
       filterValue: '',
       labModel: '',
     };
-
     dispatch(getAllCoursesCategories(credentials));
   }, [courseCategoriesList?.total, dispatch]);
 
@@ -80,7 +96,13 @@ export default function AcademyLandingView() {
       component="main"
       sx={{ display: 'flex', width: '100%', height: '100%' }}
     >
-      {/* Sidebar will only render on small screens */}
+      {showPopup && bannerImageUrl && isSiteWide && (
+        <PopupBanner
+          open={showPopup}
+          onClose={() => setShowPopup(false)}
+          imageUrl={bannerImageUrl}
+        />
+      )}
 
       {isWeb && (
         <Box sx={{ width: '20%' }}>
@@ -94,14 +116,13 @@ export default function AcademyLandingView() {
 
       <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0 }}>
         <AcademyHero />
-        {/* <AcademyBanner /> */}
-
         <CourseListView
           courseList={courseList}
           courseCategoriesList={courseCategoriesList}
           selectedCourseCategory={selectedCourseCategory}
           setSelectedCourseCategory={setSelectedCourseCategory}
           coursePage={coursePage}
+          settingsDetails={settingsDetails}
           setCoursePage={setCoursePage}
           handileSetPage={handileSetPage}
           loading={loading}

@@ -33,11 +33,15 @@ import {
   updateBaseOrderPurchase,
   getAllCourseCategoryList,
   updateCourseCategoryStatus,
+  getAllPublicCourseGradeList,
   getPublicCourseDetailsTitle,
 } from '../api/courses';
 
 const defaultCourseSearch = {
   search: '',
+};
+const defaultCourseGrade = {
+  grade: '',
 };
 export const coursesSlice = createSlice({
   name: 'Course',
@@ -47,6 +51,7 @@ export const coursesSlice = createSlice({
     // partner
     courses: {},
     searchCourse: defaultCourseSearch,
+    gradeFilter: defaultCourseGrade,
     courseCategories: {},
     previewContents: {},
     course: {},
@@ -58,6 +63,7 @@ export const coursesSlice = createSlice({
     courseCategoryLoading: false,
     categoryStatusLoading: false,
     courseGrade: {},
+    gradeList: {},
     courseGradeLoading: false,
     gradeStatusLoading: false,
     transactionLoading: false,
@@ -77,6 +83,9 @@ export const coursesSlice = createSlice({
     },
     searchCourseState: (state, action) => {
       state.searchCourse = action.payload;
+    },
+    gradeCourseState: (state, action) => {
+      state.gradeFilter = action.payload;
     },
     clearSearchCourse: (state) => {
       state.searchCourse.search = '';
@@ -466,6 +475,19 @@ export const coursesSlice = createSlice({
       state.error = action.error;
     },
 
+    // course Grade public
+    [getAllPublicCourseGradeList.pending]: (state) => {
+      state.courseGradeLoading = true;
+    },
+    [getAllPublicCourseGradeList.fulfilled]: (state, action) => {
+      state.courseGradeLoading = false;
+      state.gradeList = action.payload;
+      state.error = {};
+    },
+    [getAllPublicCourseGradeList.rejected]: (state, action) => {
+      state.courseGradeLoading = false;
+      state.error = action.error;
+    },
     // course Grade
     [getAllCourseGradeList.pending]: (state) => {
       state.courseGradeLoading = true;
@@ -663,7 +685,12 @@ export const coursesSlice = createSlice({
   },
 });
 
-export const { clearStaffError, searchCourseState, clearSearchCourse, clearRazorPayInfo } =
-  coursesSlice.actions;
+export const {
+  clearStaffError,
+  searchCourseState,
+  gradeCourseState,
+  clearSearchCourse,
+  clearRazorPayInfo,
+} = coursesSlice.actions;
 
 export default coursesSlice.reducer;

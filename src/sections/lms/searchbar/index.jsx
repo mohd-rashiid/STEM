@@ -1,14 +1,19 @@
-import { useRef, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { useRef, useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import { TextField } from '@mui/material';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
+import {
+  Box,
+  Select,
+  MenuItem,
+  TextField,
+  IconButton,
+  FormControl,
+  InputAdornment,
+} from '@mui/material';
 
-import { searchCourseState } from 'src/server/store/courses';
+import { getAllPublicCourseGradeList } from 'src/server/api/courses';
+import { gradeCourseState, searchCourseState } from 'src/server/store/courses';
 
 import Iconify from 'src/components/iconify';
 
@@ -19,24 +24,27 @@ function CourseSearchBar() {
   const hasScrolled = useRef(false);
   const isAtTop = useRef(true);
 
+  const { gradeList } = useSelector((state) => ({
+    loading: state.Course.loading,
+    gradeList: state.Course.gradeList,
+  }));
+
+  const [searchValue, setSearchValue] = useState('');
+  const [selectedGrade, setSelectedGrade] = useState('All');
+
   const handleScroll = () => {
     const scrollY = window.scrollY || window.pageYOffset;
-
-    if (scrollY === 0) {
-      isAtTop.current = true;
-    } else {
-      isAtTop.current = false;
-    }
+    isAtTop.current = scrollY === 0;
 
     if (isAtTop.current && !hasScrolled.current) {
-      const scrollAmount = window.innerHeight * 0.8;
-      window.scrollBy({
-        top: scrollAmount,
-        behavior: 'smooth',
-      });
+      window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
       hasScrolled.current = true;
     }
   };
+
+  useEffect(() => {
+    dispatch(getAllPublicCourseGradeList({ dispatch }));
+  }, [dispatch]);
 
   useEffect(() => {
     if (location?.state) {
@@ -47,6 +55,7 @@ function CourseSearchBar() {
   }, [location?.state]);
 
   const handleSearch = (value) => {
+    setSearchValue(value);
     dispatch(searchCourseState({ search: value }));
     hasScrolled.current = false;
 
@@ -55,33 +64,68 @@ function CourseSearchBar() {
     }, 500);
   };
 
+  const handleGradeChange = (event) => {
+    const selectedgrade = event.target.value;
+    setSelectedGrade(selectedgrade);
+
+    dispatch(gradeCourseState({ grade: selectedgrade === 'All' ? '' : selectedgrade }));
+
+    hasScrolled.current = false;
+
+    setTimeout(() => {
+      handleScroll();
+    }, 500);
+  };
+
   return (
-    <Box sx={{ width: '50%' }}>
-      <Stack direction="row" alignItems="center" sx={{ width: '100%' }}>
-        <TextField
-          size="small"
-          fullWidth
-          onClick={handleScroll}
-          placeholder="Search a Course"
-          onChange={(e) => handleSearch(e.target.value)}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <IconButton>
-                  <Iconify icon="eva:search-fill" />
-                </IconButton>
-              </InputAdornment>
-            ),
-          }}
-        />
-      </Stack>
+    <Box sx={{ width: '100%', maxWidth: 600 }}>
+      <TextField
+        size="small"
+        fullWidth
+        value={searchValue}
+        onClick={handleScroll}
+        placeholder="Search a Course"
+        onChange={(e) => handleSearch(e.target.value)}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start" sx={{ pl: 1 }}>
+              <FormControl size="small" sx={{ minWidth: 100 }}>
+                <Select
+                  value={selectedGrade}
+                  onChange={handleGradeChange}
+                  displayEmpty
+                  variant="standard"
+                  disableUnderline
+                  MenuProps={{
+                    PaperProps: {
+                      sx: {
+                        width: 150,
+                      },
+                    },
+                  }}
+                >
+                  <MenuItem value="All">All</MenuItem>
+                  {gradeList?.grades?.map((grade) => (
+                    <MenuItem key={grade._id} value={grade._id}>
+                      {grade.title}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </InputAdornment>
+          ),
+          endAdornment: (
+            <InputAdornment position="end">
+              <IconButton>
+                <Iconify icon="eva:search-fill" />
+              </IconButton>
+            </InputAdornment>
+          ),
+        }}
+      />
 
       {/* Target section to scroll to */}
-      <div ref={tableSection}>
-        {/* Render your search results or table here */}
-        {/* Example: */}
-        {/* <SearchResults /> */}
-      </div>
+      <div ref={tableSection}>{/* Render search results or course table */}</div>
     </Box>
   );
 }

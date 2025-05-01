@@ -8,7 +8,14 @@ import CourseItem from './course-item';
 
 // ----------------------------------------------------------------------
 
-export default function CourseList({ course, page, setPage, total, handileSetPage }) {
+export default function CourseList({
+  course,
+  page,
+  setPage,
+  total,
+  settingsDetails,
+  handileSetPage,
+}) {
   const totalPages = Math.ceil(total / 12);
 
   return (
@@ -35,7 +42,7 @@ export default function CourseList({ course, page, setPage, total, handileSetPag
         }}
       >
         {course?.map((item) => (
-          <CourseItem key={item._id} course={item} />
+          <CourseItem key={item._id} settingsDetails={settingsDetails} course={item} />
         ))}
       </Box>
     </>
@@ -48,4 +55,5 @@ CourseList.propTypes = {
   total: PropTypes.number,
   setPage: PropTypes.func,
   handileSetPage: PropTypes.any,
+  settingsDetails: PropTypes.object,
 };

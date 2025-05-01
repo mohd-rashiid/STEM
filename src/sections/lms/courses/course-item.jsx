@@ -14,13 +14,19 @@ import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 import Image from 'src/components/image';
 import Label from 'src/components/label';
 
-export default function CourseItem({ course }) {
+export default function CourseItem({ course, settingsDetails }) {
   const { title, images, offer_price, price, grades, is_exclusive, course_type } = course;
 
   const [isHovered, setIsHovered] = useState(false);
 
+  const discountSettings = settingsDetails?.settings?.academy_course_discount || {};
+  const isSiteWide = discountSettings.is_site_wide_discount;
+  const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
+
   const discountPercentage =
     price && offer_price !== 0 ? Math.round(((price - offer_price) / price) * 100) : null;
+
+  const getDiscountedPrice = (amount) => amount - (amount * siteWidePercentage) / 100;
 
   return (
     <Card
@@ -47,7 +53,7 @@ export default function CourseItem({ course }) {
               height: 170,
               position: 'relative',
               flexShrink: 0,
-              overflow: 'hidden', // Prevents flickering during the transition
+              overflow: 'hidden',
             }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -65,10 +71,11 @@ export default function CourseItem({ course }) {
                 width: 1,
                 objectFit: 'cover',
                 transition: 'opacity 0.9s ease-in-out',
-                opacity: isHovered && images?.length > 1 ? 1 : 0.9, // Slight fade effect for smooth change
+                opacity: isHovered && images?.length > 1 ? 1 : 0.9,
               }}
             />
           </Box>
+
           {is_exclusive && (
             <Image
               alt="exclusive badge"
@@ -136,34 +143,59 @@ export default function CourseItem({ course }) {
             {price && (
               <>
                 {course_type === 'FREE' ? (
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: 'text.disabled',
-                      textDecoration: 'line-through',
-                      fontWeight: 'normal',
-                    }}
-                  >
-                    ₹{price}
-                  </Typography>
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹0
+                    </Typography>
+                  </>
+                ) : isSiteWide ? (
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹{getDiscountedPrice(price).toFixed(0)}
+                    </Typography>
+                  </>
+                ) : offer_price !== price && offer_price !== 0 ? (
+                  <>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
+                        fontWeight: 'normal',
+                      }}
+                    >
+                      ₹{price}
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                      ₹{offer_price.toFixed(0)}
+                    </Typography>
+                  </>
                 ) : (
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: offer_price ? 'text.disabled' : 'black',
-                      textDecoration: offer_price ? 'line-through' : 'none',
-                      fontWeight: offer_price ? 'normal' : 'bold',
-                    }}
-                  >
+                  <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                     ₹{price}
                   </Typography>
                 )}
               </>
-            )}
-            {offer_price !== 0 && (
-              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹{offer_price?.toFixed(0)}
-              </Typography>
             )}
           </Stack>
 
@@ -180,7 +212,19 @@ export default function CourseItem({ course }) {
             >
               FREE
             </Label>
-          ) : discountPercentage !== null && offer_price ? (
+          ) : isSiteWide && siteWidePercentage > 0 ? (
+            <Label
+              variant="soft"
+              sx={{
+                px: 1,
+                borderRadius: 1,
+                backgroundColor: '#D7FAF2',
+                color: '#00895D',
+              }}
+            >
+              {siteWidePercentage}% off
+            </Label>
+          ) : discountPercentage !== null && offer_price !== 0 && offer_price !== price ? (
             <Label
               variant="soft"
               sx={{
@@ -201,4 +245,5 @@ export default function CourseItem({ course }) {
 
 CourseItem.propTypes = {
   course: PropTypes.object,
+  settingsDetails: PropTypes.object,
 };
