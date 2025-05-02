@@ -23,6 +23,7 @@ import { bgGradient } from 'src/theme/css';
 import {
   adminLoginApi,
   loginSchoolApi,
+  memberLoginApi,
   studentLoginApi,
   loginPartnerApi,
 } from 'src/server/api/auth';
@@ -89,7 +90,9 @@ export default function LoginView({ role }) {
       case AuthRoles.school:
         dispatch(loginSchoolApi(credentials));
         break;
-
+      case AuthRoles.member:
+        dispatch(memberLoginApi(credentials));
+        break;
       default:
         break;
     }

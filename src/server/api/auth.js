@@ -67,7 +67,8 @@ export const passwordReset = createAsyncThunk(
             return router.push(paths.public.school_login);
           case 'student':
             return router.push(`${paths.public.academy_login}?isExam`);
-
+          case 'member':
+            return router.push(paths.public.member_login);
           default:
             router.push(paths.public.admin_login);
         }
@@ -174,7 +175,27 @@ export const adminLoginApi = createAsyncThunk(
     }
   }
 );
+export const memberLoginApi = createAsyncThunk(
+  'auth/login',
+  async ({ state, dispatch, navigate }) => {
+    try {
+      const response = await post('member/login', state);
 
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      if (response) {
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+        navigate(paths.dashboard.root, { replace: true });
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 export const logoutApi = createAsyncThunk('auth/logout', async ({ dispatch, navigate }) => {
   try {
     const response = await get('/logout');

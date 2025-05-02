@@ -8,6 +8,7 @@ import talukReducer from './taluk';
 import ClassReducer from './class';
 import StateReducer from './state';
 import ordersReducer from './order';
+import memberReducer from './member';
 import commonReducer from './common';
 import schoolReducer from './school';
 import CourseReducer from './courses';
@@ -26,6 +27,7 @@ import labModelReducer from './labModel';
 import resourceReducer from './resource';
 import dashboardReducer from './dashboard';
 import excelReducer from './excelDownload';
+import memberRoleReducer from './memberRole';
 import schoolUserReducer from './schoolUser';
 import partnerTypeReducer from './partnerType';
 import schoolClassReducer from './schoolClass';
@@ -85,5 +87,7 @@ export default configureStore({
     customField: customFieldReducer,
     bulkCertificate: bulkCertificateReducer,
     orders: ordersReducer,
+    memberRole: memberRoleReducer,
+    member: memberReducer,
   },
 });

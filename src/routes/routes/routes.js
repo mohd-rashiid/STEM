@@ -141,6 +141,11 @@ const AdminPartnerList = lazy(() => import('src/pages/Admin/Partner/Partner'));
 const SupportMaterialPage = lazy(() => import('src/pages/Admin/supportMaterial/SupportMaterial'));
 const CourseListPage = lazy(() => import('src/pages/Admin/course/Course-Admin-list'));
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
+const MemberRoleList = lazy(() => import('src/pages/Admin/memberRole/MemberRoleAdmin-list'));
+const MemberList = lazy(() => import('src/pages/Admin/member/Member-Admin-list'));
+
+const MemberRoleView = lazy(() => import('src/sections/memberRole/memberRoleCreatePage'));
+
 const ExamPage = lazy(() => import('src/pages/Admin/exam/Exam-Admin-list'));
 const ExamSingleViewPage = lazy(() => import('src/pages/Admin/exam/SingleViewIndex'));
 const StudentPage = lazy(() => import('src/pages/Admin/student/Student'));
@@ -375,6 +380,14 @@ const publicRoutes = [
     element: (
       <AuthLayout image={LoginAdmin} title="Authenticate as an administrator" userRole="admin">
         <LoginAdminPage role={AuthRoles.admin} />
+      </AuthLayout>
+    ),
+  },
+  {
+    path: 'member-login',
+    element: (
+      <AuthLayout image={LoginAdmin} title="Authenticate as an administrator" userRole="member">
+        <LoginAdminPage role={AuthRoles.member} />
       </AuthLayout>
     ),
   },
@@ -793,6 +806,22 @@ const adminRoutes = [
   {
     path: 'subscription',
     element: <SubscriptionView />,
+  },
+  {
+    path: 'member-role',
+    element: <MemberRoleList />,
+  },
+  {
+    path: 'member-role/:id',
+    element: <MemberRoleView />,
+  },
+  {
+    path: 'member-role/create',
+    element: <MemberRoleView />,
+  },
+  {
+    path: 'member',
+    element: <MemberList />,
   },
 ];
 

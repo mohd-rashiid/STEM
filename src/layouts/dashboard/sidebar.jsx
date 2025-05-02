@@ -17,6 +17,8 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import LocalMallIcon from '@mui/icons-material/LocalMall';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import GroupAddRoundedIcon from '@mui/icons-material/GroupAddRounded';
+import AssignmentIndRoundedIcon from '@mui/icons-material/AssignmentIndRounded';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -255,6 +257,23 @@ export function useNavData() {
       },
 
       {
+        subheader: 'Member',
+        items: [
+          {
+            title: 'Member',
+            path: paths.dashboard.members,
+            icon: <GroupAddRoundedIcon fontSize="small" />,
+            info: <Label color="warning">{counts?.totalMemberCount ?? 0}</Label>,
+          },
+          {
+            title: 'Member Roles',
+            path: paths.dashboard.memberRoles,
+            icon: <AssignmentIndRoundedIcon fontSize="small" />,
+            info: <Label color="warning">{counts?.totalMemberRoleCount ?? 0}</Label>,
+          },
+        ],
+      },
+      {
         subheader: 'SETTINGS',
         items: [
           {
@@ -409,6 +428,9 @@ export function useNavData() {
           }
         case 'school_user':
           return schoolSideBarData;
+        case 'member':
+          // change here
+          return adminSideBarData;
         default:
           return [];
       }

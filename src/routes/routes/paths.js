@@ -15,6 +15,8 @@ export const paths = {
   public: {
     landing: '/landing',
     admin_login: '/admin-login',
+    member_login: '/member-login',
+
     partner_login: '/partner-login',
     school_login: '/school-login',
     partner_regstration: '/partner/registration',
@@ -99,6 +101,12 @@ export const paths = {
 
     school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
     school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
+
+    memberRoles: `${ROOTS.DASHBOARD}/member-role`,
+    memberRole_create: `${ROOTS.DASHBOARD}/member-role/create`,
+    memberRole_view: (id) => `${ROOTS.DASHBOARD}/member-role/${id}`,
+
+    members: `${ROOTS.DASHBOARD}/member`,
 
     sale_items: `${ROOTS.DASHBOARD}/sale-items`,
     partnership_schools: `${ROOTS.DASHBOARD}/partnership-schools`,

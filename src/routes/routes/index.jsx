@@ -9,6 +9,7 @@ import AccountView from 'src/pages/Common/Auth/profile';
 import OnBoarding from 'src/pages/School/Onboarding/onBoarding';
 import DashboardAdminApp from 'src/pages/Common/Dashboard/DashboardAdminApp';
 import DashboardSchoolApp from 'src/pages/Common/Dashboard/DashboardSchoolApp';
+import DashboardMemberApp from 'src/pages/Common/Dashboard/DashboardMemberApp';
 import DashboardPartnerApp from 'src/pages/Common/Dashboard/DashboardPartnerApp';
 
 import { LoadingScreen } from 'src/components/loading-screen';
@@ -30,6 +31,8 @@ export default function Router() {
         return <DashboardPartnerApp />;
       case 'school_user':
         return <DashboardSchoolApp />;
+      case 'member':
+        return <DashboardMemberApp />;
       default:
         return '';
     }

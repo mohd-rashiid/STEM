@@ -58,6 +58,8 @@ export default function NewPasswordView({ type }) {
         return 'school_user';
       case 'student':
         return 'student';
+      case 'member':
+        return 'member';
       default:
         return '';
     }
