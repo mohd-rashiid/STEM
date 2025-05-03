@@ -202,7 +202,7 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
-     
+
       {
         path: 'course/:title',
         element: (
@@ -361,7 +361,7 @@ const publicRoutes = [
             path: 'aboutUs',
             element: <AboutUs />,
           },
-         
+
           // add other routes here
         ],
       },
@@ -1090,4 +1090,4 @@ const schoolUserRoutes = [
   },
 ];
 
-export { authRoutes, adminRoutes, publicRoutes, memberRoutes, partnerRoutes,schoolUserRoutes };
+export { authRoutes, adminRoutes, publicRoutes, memberRoutes, partnerRoutes, schoolUserRoutes };

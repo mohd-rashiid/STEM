@@ -177,7 +177,7 @@ export const adminLoginApi = createAsyncThunk(
 );
 export const memberLoginApi = createAsyncThunk(
   'auth/login',
-  async ({ state, dispatch, navigate,enqueueSnackbar }) => {
+  async ({ state, dispatch, navigate, enqueueSnackbar }) => {
     try {
       const response = await post('member/login', state);
 
@@ -518,20 +518,17 @@ export const quickRegisterApi = createAsyncThunk(
     }
   }
 );
-export const getMemberProfile = createAsyncThunk(
-  'member/profile',
-  async ({ enqueueSnackbar }) => {
-    try {
-      const response = await get(`/member`);
-      if (response) {
-        useSetEncryptLocalData('permissions', response?.member_role?.options);
+export const getMemberProfile = createAsyncThunk('member/profile', async ({ enqueueSnackbar }) => {
+  try {
+    const response = await get(`/member`);
+    if (response) {
+      useSetEncryptLocalData('permissions', response?.member_role?.options);
 
-        return response;
-      }
-      return enqueueSnackbar('something went wrong', { variant: 'error' });
-    } catch (error) {
-      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
-      throw error?.response?.data?.message;
+      return response;
     }
+    return enqueueSnackbar('something went wrong', { variant: 'error' });
+  } catch (error) {
+    enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
+    throw error?.response?.data?.message;
   }
-);
+});

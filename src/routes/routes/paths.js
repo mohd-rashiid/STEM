@@ -161,5 +161,5 @@ export const AuthRoles = {
   partner: 'Partner',
   school: 'School',
   academy: 'Student',
-  member:'Member'
+  member: 'Member',
 };

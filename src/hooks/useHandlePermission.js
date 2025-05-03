@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 
 import { useGetRoles, useGetEncryptLocalData } from './useHandleSessions';
 
-
 export const permissionsData = [
   {
     title: 'member mufeeda',
@@ -200,7 +199,7 @@ export const usePermission = (module) => {
   const { data: localPermissions } = useGetEncryptLocalData('permissions');
 
   const permissions = localPermissions || serverPermissions;
-console.log(permissions)
+  console.log(permissions);
   return useMemo(() => {
     // for prod
     const userPermissions = permissions || [];
@@ -231,7 +230,6 @@ console.log(permissions)
         isCreateAllowed: true,
         isUpdateAllowed: true,
         isDeleteAllowed: true,
-       
       };
     }
 
@@ -241,7 +239,6 @@ console.log(permissions)
       isCreateAllowed: modulePermissions?.is_create_option_allowed || false,
       isUpdateAllowed: modulePermissions?.is_update_option_allowed || false,
       isDeleteAllowed: modulePermissions?.is_delete_option_allowed || false,
-    
     };
   }, [permissions, module, role]);
 };

@@ -35,7 +35,7 @@ export const authSlice = createSlice({
     loginLoading: false,
     otpLoading: false,
     quickRegisterData: {},
-    memberProfile:{},
+    memberProfile: {},
     error: {},
     user: {
       email: '',

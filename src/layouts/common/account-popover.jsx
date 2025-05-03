@@ -79,10 +79,10 @@ export default function AccountPopover({ changeTheme }) {
         // role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
         // eslint-disable-next-line no-nested-ternary
         role === 'student'
-        ? paths.auth.student_profile
-        : role === 'member'
-        ? paths.dashboard.member_profile
-        : `${paths.dashboard.profile}#general`,
+          ? paths.auth.student_profile
+          : role === 'member'
+            ? paths.dashboard.member_profile
+            : `${paths.dashboard.profile}#general`,
     });
   }
   // if (role === 'student') {

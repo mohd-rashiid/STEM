@@ -10,16 +10,25 @@ import { bgGradient } from 'src/theme/css';
 
 // ----------------------------------------------------------------------
 
-export default function ProfileCover({ name, avatarUrl, phone, coverUrl,designation,email, code }) {
+export default function ProfileCover({
+  name,
+  avatarUrl,
+  phone,
+  coverUrl,
+  designation,
+  email,
+  code,
+}) {
   const theme = useTheme();
   // const mergedContactAndCountryCode = `${code} ${phone}`;
 
   return (
     <Box
-      sx={{ display:'flex',
-        flexDirection:'column',
-        alignItems:'center',
-        justifyContent:'center',
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
         ...bgGradient({
           color: alpha('#0a0909cc', 0.1),
           imgUrl: coverUrl,
@@ -69,11 +78,10 @@ export default function ProfileCover({ name, avatarUrl, phone, coverUrl,designat
           // }
           primaryTypographyProps={{
             typography: 'h4',
-            textAlign:'center'
+            textAlign: 'center',
           }}
           secondaryTypographyProps={{
-            textAlign:'center'
-            
+            textAlign: 'center',
           }}
         />
       </Stack>
@@ -87,6 +95,6 @@ ProfileCover.propTypes = {
   name: PropTypes.string,
   phone: PropTypes.string,
   code: PropTypes.string,
-  designation:PropTypes.string,
-  email:PropTypes.string
+  designation: PropTypes.string,
+  email: PropTypes.string,
 };

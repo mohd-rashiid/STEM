@@ -18,7 +18,7 @@ export default function Profile({ member }) {
 
   return (
     <Stack gap={3} direction={isMobile ? 'column' : 'row'} width="100%">
-      <Stack width='100%'>
+      <Stack width="100%">
         <Card sx={{ p: 3, height: '100%' }}>
           <Typography variant="h6" sx={{ mb: 1, pb: 2 }}>
             About
