@@ -122,7 +122,7 @@ const CheckoutPage = () => {
     // razorpayVerifyInfo,
     purchase,
     partnerCodesCheck,
-    settingsDetails
+    settingsDetails,
   } = useSelector((state) => ({
     billingAddresses: state.Course.billingAddresses,
     studentProfile: state.auth.profile,
@@ -134,7 +134,6 @@ const CheckoutPage = () => {
     purchase: state.Course.purchase,
     partnerCodesCheck: state.school.checkPartnerCodes,
     settingsDetails: state.settings.settingsDetails?.settings,
-
   }));
 
   const { price, offer_price, title } = courseDetails;
@@ -143,17 +142,16 @@ const CheckoutPage = () => {
   const isSiteWide = discountSettings.is_site_wide_discount;
   const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
 
-
   // eslint-disable-next-line no-nested-ternary
   const discountPrice = isSiteWide
-  ? courseDetails?.price
-    ? (courseDetails.price * siteWidePercentage) / 100
-    : null
-  : courseDetails?.price && courseDetails?.offer_price
-    ? courseDetails.price - courseDetails.offer_price
-    : null;
-    
-const billingAddressesList = billingAddresses?.billingAddresses || [];
+    ? courseDetails?.price
+      ? (courseDetails.price * siteWidePercentage) / 100
+      : null
+    : courseDetails?.price && courseDetails?.offer_price
+      ? courseDetails.price - courseDetails.offer_price
+      : null;
+
+  const billingAddressesList = billingAddresses?.billingAddresses || [];
   const courseId = param?.id;
 
   // const finalPrice = offer_price || price; // final price after discount
@@ -624,7 +622,7 @@ const billingAddressesList = billingAddresses?.billingAddresses || [];
                     Total
                   </Typography>
                   <Typography variant="body2" fontWeight="bold">
-                  ₹{getTotalPrice()}
+                    ₹{getTotalPrice()}
                   </Typography>
                 </Box>
               </Stack>

@@ -74,7 +74,7 @@ function CourseSearchDropdown() {
   useEffect(() => {
     const credentials = {
       page: 1,
-      limit: 8, 
+      limit: 8,
       search: searchQuery,
       dispatch,
       labModel: '',

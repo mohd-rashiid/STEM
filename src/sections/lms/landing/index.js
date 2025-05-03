@@ -20,22 +20,15 @@ export default function AcademyLandingView() {
   const dispatch = useDispatch();
   const { token } = useGetToken(TOKEN_PREFIX);
 
-
-  const {
-    courseList,
-    loading,
-    courseCategoriesList,
-    settingsDetails,
-    gradeFilter,
-    searchCourse,
-  } = useSelector((state) => ({
-    loading: state.Course.loading,
-    courseList: state.Course.course,
-    courseCategoriesList: state.Course.courseCategories,
-    searchCourse: state.Course.searchCourse,
-    gradeFilter: state.Course.gradeFilter,
-    settingsDetails: state.settings.settingsDetails,
-  }));
+  const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
+    useSelector((state) => ({
+      loading: state.Course.loading,
+      courseList: state.Course.course,
+      courseCategoriesList: state.Course.courseCategories,
+      searchCourse: state.Course.searchCourse,
+      gradeFilter: state.Course.gradeFilter,
+      settingsDetails: state.settings.settingsDetails,
+    }));
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
