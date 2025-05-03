@@ -4,7 +4,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Container } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
+import { TOKEN_PREFIX } from 'src/server/api/http';
 import { clearSearchCourse } from 'src/server/store/courses';
 import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/courses';
 
@@ -16,16 +18,24 @@ import PopupBanner from './popup-banner';
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
   const dispatch = useDispatch();
+  const { token } = useGetToken(TOKEN_PREFIX);
 
-  const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
-    useSelector((state) => ({
-      loading: state.Course.loading,
-      courseList: state.Course.course,
-      courseCategoriesList: state.Course.courseCategories,
-      searchCourse: state.Course.searchCourse,
-      gradeFilter: state.Course.gradeFilter,
-      settingsDetails: state.settings.settingsDetails,
-    }));
+
+  const {
+    courseList,
+    loading,
+    courseCategoriesList,
+    settingsDetails,
+    gradeFilter,
+    searchCourse,
+  } = useSelector((state) => ({
+    loading: state.Course.loading,
+    courseList: state.Course.course,
+    courseCategoriesList: state.Course.courseCategories,
+    searchCourse: state.Course.searchCourse,
+    gradeFilter: state.Course.gradeFilter,
+    settingsDetails: state.settings.settingsDetails,
+  }));
 
   const [selectedCourseCategory, setSelectedCourseCategory] = useState({
     title: 'All',
@@ -42,10 +52,12 @@ export default function AcademyLandingView() {
   const isSiteWide = settingsDetails?.settings?.academy_course_discount?.is_site_wide_discount;
 
   useEffect(() => {
-    if (bannerImageUrl) {
+    const hasSeenPopup = sessionStorage.getItem('academyBannerSeen');
+    if (token && bannerImageUrl && !hasSeenPopup && isSiteWide) {
       setShowPopup(true);
+      sessionStorage.setItem('academyBannerSeen', true);
     }
-  }, [bannerImageUrl]);
+  }, [bannerImageUrl, isSiteWide, token]);
 
   useEffect(() => {
     dispatch(clearSearchCourse());

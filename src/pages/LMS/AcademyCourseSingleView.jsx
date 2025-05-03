@@ -80,7 +80,6 @@ export default function AcademyCourseSingleView({ minimal }) {
     settingsDetails: state.settings.settingsDetails?.settings,
   }));
 
-  console.log('settingsDetails', settingsDetails);
 
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');

@@ -12,6 +12,8 @@ import {
   InputAdornment,
 } from '@mui/material';
 
+import { paths } from 'src/routes/routes/paths';
+
 import { getAllPublicCourseGradeList } from 'src/server/api/courses';
 import { gradeCourseState, searchCourseState } from 'src/server/store/courses';
 
@@ -43,8 +45,10 @@ function CourseSearchBar() {
   };
 
   useEffect(() => {
-    dispatch(getAllPublicCourseGradeList({ dispatch }));
-  }, [dispatch]);
+    if (location.pathname === `${paths.public.academy_landing}/home`) {
+      dispatch(getAllPublicCourseGradeList({ dispatch }));
+    }
+  }, [dispatch, location.pathname]);
 
   useEffect(() => {
     if (location?.state) {
@@ -88,14 +92,18 @@ function CourseSearchBar() {
         onChange={(e) => handleSearch(e.target.value)}
         InputProps={{
           startAdornment: (
-            <InputAdornment position="start" sx={{ pl: 1 }}>
-              <FormControl size="small" sx={{ minWidth: 100 }}>
+            <InputAdornment position="start" sx={{ pl: 1, alignItems: 'center' }}>
+              <FormControl size="small" sx={{ minWidth: 100, mt: '4px' }}>
                 <Select
                   value={selectedGrade}
                   onChange={handleGradeChange}
                   displayEmpty
                   variant="standard"
                   disableUnderline
+                  sx={{
+                    fontSize: '0.875rem',
+                    lineHeight: '1.5',
+                  }}
                   MenuProps={{
                     PaperProps: {
                       sx: {
