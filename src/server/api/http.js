@@ -47,6 +47,8 @@ axios.interceptors.request.use(
           return 'school-user';
         case 'student':
           return 'student';
+          case 'member':
+            return 'member';
         default:
           return '';
       }

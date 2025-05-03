@@ -54,6 +54,7 @@ import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
+import MemberViewPage from 'src/pages/Common/Auth/profile/MemberViewPage';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
 import CourseGradeList from 'src/pages/Admin/course/Grade/Course-Admin-Grade-list';
@@ -201,6 +202,7 @@ const lmsRoutes = [
           </PublicGuard>
         ),
       },
+     
       {
         path: 'course/:title',
         element: (
@@ -359,6 +361,7 @@ const publicRoutes = [
             path: 'aboutUs',
             element: <AboutUs />,
           },
+         
           // add other routes here
         ],
       },
@@ -653,6 +656,7 @@ const adminRoutes = [
   //   path: 'certificate',
   //   element: <StudentCertificate2 />,
   // },
+
   {
     path: 'region',
     element: <RegionPage />,
@@ -824,7 +828,191 @@ const adminRoutes = [
     element: <MemberList />,
   },
 ];
+const memberRoutes = [
+  // common
+  // {
+  //   path: 'certificate',
+  //   element: <StudentCertificate2 />,
+  // },
+  {
+    path: 'member-profile',
+    element: (
+      <PublicGuard>
+        <MemberViewPage />
+      </PublicGuard>
+    ),
+  },
+  {
+    path: 'region',
+    element: <RegionPage />,
+  },
+  {
+    path: 'other-products',
+    element: <OtherProducts />,
+  },
 
+  {
+    path: 'create-otherproduct',
+    element: <CreateOtherProduct />,
+  },
+  {
+    path: 'update-otherproduct/:id',
+    element: <CreateOtherProduct />,
+  },
+  {
+    path: 'registrations',
+    element: <Registrations />,
+  },
+  {
+    path: 'registration/:id',
+    element: <RegistrationView />,
+  },
+  {
+    path: 'settings',
+    element: <SettingsPage />,
+  },
+
+  // partner
+  {
+    path: 'partner',
+    element: <AdminPartnerList />,
+  },
+  { path: 'partner/:id', element: <PartnerProfileView /> },
+  {
+    path: 'partner-type',
+    element: <PartnerTypePage />,
+  },
+  {
+    path: 'partner-income',
+    element: <PartnerCommissionAdmin />,
+  },
+  {
+    path: 'earnings',
+    element: <EarningAdminPage />,
+  },
+  {
+    path: 'course/create',
+    element: <NewCourseCRUDPage />,
+  },
+  {
+    path: 'sale',
+    element: <SalePage />,
+  },
+  { path: 'sale/:id', element: <SaleDetailsPage /> },
+
+  {
+    path: 'sale-items',
+    element: <SaleItemsListView />,
+  },
+
+  // School
+  {
+    path: 'school',
+    element: <SchoolPage />,
+  },
+  {
+    path: 'class',
+    element: <ClassList />,
+  },
+  { path: 'school/update/:id', element: <SchoolDetailsPage /> },
+  { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
+
+  {
+    path: 'schoolUser',
+    element: <SchoolUserPage />,
+  },
+
+  {
+    path: 'labModel',
+    element: <LabModelPage />,
+  },
+  {
+    path: 'supportMaterial',
+    element: <SupportMaterialPage />,
+  },
+  {
+    path: 'course',
+    element: <CourseListPage />,
+  },
+  {
+    path: 'course/update/:id',
+    element: <NewCourseCRUDPage />,
+  },
+  { path: 'course/:id', element: <CourseSingleViewPage /> },
+  {
+    path: 'exam',
+    element: <ExamPage />,
+  },
+  { path: 'exam/:id', element: <ExamSingleViewPage /> },
+  {
+    path: 'students',
+    element: <StudentPage />,
+  },
+  { path: 'student/:id', element: <StudentSingleViewPage /> },
+  {
+    path: 'student-certificates',
+    element: <StudentCertificatePage />,
+  },
+  {
+    path: 'bulk-certificate',
+    element: <BulkCertificateList />,
+  },
+  {
+    path: 'certificate-template',
+    element: <CertificateTemplateList />,
+  },
+  {
+    path: 'course/category',
+    element: <CourseCategoryList />,
+  },
+
+  {
+    path: 'transactions',
+    element: <Transactions />,
+  },
+  {
+    path: 'course/grade',
+    element: <CourseGradeList />,
+  },
+  {
+    path: 'student-exams',
+    element: <StudentExams />,
+  },
+
+  {
+    path: 'course-orders',
+    element: <CourseOrders />,
+  },
+  {
+    path: 'resource',
+    element: <ResourceView />,
+  },
+
+  {
+    path: 'course-order/:id',
+    element: <OrderSingleView />,
+  },
+  {
+    path: 'subscription',
+    element: <SubscriptionView />,
+  },
+  {
+    path: 'member-role',
+    element: <MemberRoleList />,
+  },
+  {
+    path: 'member-role/:id',
+    element: <MemberRoleView />,
+  },
+  {
+    path: 'member-role/create',
+    element: <MemberRoleView />,
+  },
+  {
+    path: 'member',
+    element: <MemberList />,
+  },
+];
 // partner
 const partnerRoutes = [
   {
@@ -902,4 +1090,4 @@ const schoolUserRoutes = [
   },
 ];
 
-export { authRoutes, adminRoutes, publicRoutes, partnerRoutes, schoolUserRoutes };
+export { authRoutes, adminRoutes, publicRoutes, memberRoutes, partnerRoutes,schoolUserRoutes };

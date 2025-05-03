@@ -1,5 +1,6 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -36,6 +37,7 @@ export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
+  const { enqueueSnackbar } = useSnackbar();
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
@@ -72,6 +74,7 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
+      enqueueSnackbar,
       isExam: isAcadamyExam,
     };
 

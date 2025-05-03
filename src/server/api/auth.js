@@ -177,15 +177,17 @@ export const adminLoginApi = createAsyncThunk(
 );
 export const memberLoginApi = createAsyncThunk(
   'auth/login',
-  async ({ state, dispatch, navigate }) => {
+  async ({ state, dispatch, navigate,enqueueSnackbar }) => {
     try {
       const response = await post('member/login', state);
 
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
+        dispatch(getMemberProfile({ enqueueSnackbar }));
         useSetToken(response?.token);
         useSetRole(response?.role);
-        navigate(paths.dashboard.root, { replace: true });
+        navigate(paths.dashboard.member_profile, { replace: true });
+
         return response;
       }
 
@@ -512,6 +514,23 @@ export const quickRegisterApi = createAsyncThunk(
       console.log(error);
 
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+export const getMemberProfile = createAsyncThunk(
+  'member/profile',
+  async ({ enqueueSnackbar }) => {
+    try {
+      const response = await get(`/member`);
+      if (response) {
+        useSetEncryptLocalData('permissions', response?.member_role?.options);
+
+        return response;
+      }
+      return enqueueSnackbar('something went wrong', { variant: 'error' });
+    } catch (error) {
+      enqueueSnackbar(error?.response?.data?.message, { variant: 'error' });
       throw error?.response?.data?.message;
     }
   }

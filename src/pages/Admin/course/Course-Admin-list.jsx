@@ -29,6 +29,8 @@ import { useNavigate } from 'react-router';
 
 import { Tab, Tabs, Link, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
 import { getExcelDetails } from 'src/server/api/excelDownload';
@@ -67,6 +69,12 @@ export default function Course() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const navigate = useNavigate();
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('COURSE');
+  console.log(isDetailsReadAllowed, 'isDetailsReadAllowed');
+  console.log(isCreateAllowed, 'isCreateAllowed');
+  console.log(isDeleteAllowed, 'isDeleteAllowed');
+  console.log(isUpdateAllowed, 'isUpdateAllowed');
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');

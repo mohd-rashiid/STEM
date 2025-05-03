@@ -71,7 +71,7 @@ export const paths = {
     onBoarding: '/on-boarding',
 
     profile: `${ROOTS.DASHBOARD}/profile`,
-
+    member_profile: `${ROOTS.DASHBOARD}/member-profile`,
     region: `${ROOTS.DASHBOARD}/region`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     bulk_certificate: `${ROOTS.DASHBOARD}/bulk-certificate`,
@@ -161,4 +161,5 @@ export const AuthRoles = {
   partner: 'Partner',
   school: 'School',
   academy: 'Student',
+  member:'Member'
 };

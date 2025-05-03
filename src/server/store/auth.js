@@ -14,6 +14,7 @@ import {
   loginPartnerApi,
   otpVerification,
   quickRegisterApi,
+  getMemberProfile,
   getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
@@ -34,6 +35,7 @@ export const authSlice = createSlice({
     loginLoading: false,
     otpLoading: false,
     quickRegisterData: {},
+    memberProfile:{},
     error: {},
     user: {
       email: '',
@@ -322,6 +324,19 @@ export const authSlice = createSlice({
       state.error = {};
     },
     [otpVerification.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // member Profile
+    [getMemberProfile.pending]: (state) => {
+      state.loading = true;
+    },
+    [getMemberProfile.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.memberProfile = action.payload;
+      state.error = {};
+    },
+    [getMemberProfile.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
