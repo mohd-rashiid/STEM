@@ -136,7 +136,7 @@ const CheckoutPage = () => {
     settingsDetails: state.settings.settingsDetails?.settings,
   }));
 
-  const { price, offer_price, title } = courseDetails;
+  const { price, title } = courseDetails;
   // const {price, discount,total_price} =purchase
   const discountSettings = settingsDetails?.academy_course_discount || {};
   const isSiteWide = discountSettings.is_site_wide_discount;
@@ -614,7 +614,7 @@ const CheckoutPage = () => {
                     Discount
                   </Typography>
                   <Typography variant="body2" sx={{ color: '#00A76F' }}>
-                    ₹ {discountPrice?.toFixed(2)}
+                     -{discountPrice?.toFixed(2)}
                   </Typography>
                 </Box>
                 <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -642,7 +642,7 @@ const CheckoutPage = () => {
                   }}
                   loading={isSubmitting || addressLoading}
                 >
-                  Pay (₹{offer_price || price})
+                  Pay (₹{getTotalPrice()})
                 </LoadingButton>
               </Stack>
               <Stack direction="row" spacing={3} mt={2} mb={1} justifyContent="center">
