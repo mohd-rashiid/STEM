@@ -46,7 +46,7 @@ export default function AcademyLandingView() {
 
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem('academyBannerSeen');
-  
+
     if (bannerImageUrl && isSiteWide && !hasSeenPopup) {
       setShowPopup(true);
       sessionStorage.setItem('academyBannerSeen', 'true');

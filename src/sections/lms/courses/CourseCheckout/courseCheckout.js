@@ -614,7 +614,7 @@ const CheckoutPage = () => {
                     Discount
                   </Typography>
                   <Typography variant="body2" sx={{ color: '#00A76F' }}>
-                     -{discountPrice?.toFixed(2)}
+                    -{discountPrice?.toFixed(2)}
                   </Typography>
                 </Box>
                 <Box display="flex" justifyContent="space-between" alignItems="center">
