@@ -373,13 +373,15 @@ export default function Course() {
                 )}
               </Stack>
               <Link href={paths?.dashboard?.course_create}>
-                <Button
-                  // onClick={() => setOpenCreateSchoolDialog(true)}
-                  variant="contained"
-                  startIcon={<Iconify icon="mingcute:add-line" />}
-                >
-                  New Course
-                </Button>
+                {isCreateAllowed && (
+                  <Button
+                    // onClick={() => setOpenCreateSchoolDialog(true)}
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:add-line" />}
+                  >
+                    New Course
+                  </Button>
+                )}
               </Link>
             </Stack>
           }

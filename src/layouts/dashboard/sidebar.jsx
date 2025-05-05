@@ -312,6 +312,7 @@ export function useNavData() {
             { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
             {
               title: 'Sales',
+              name: 'SALE',
               path: paths.dashboard.sale,
               icon: icon('ic_order'),
               info: <Label color="warning">{counts?.totalSalesCount}</Label>,

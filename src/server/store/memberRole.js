@@ -2,11 +2,11 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { covertToJSON } from '../../utils/stateToJson';
 import {
-  changeMemberRoleStatus,
   createMemberRole,
   deleteMemberRole,
   getAllMemberRoleList,
   getMemberRoleDetails,
+  changeMemberRoleStatus,
   updateMemberRoleDetails,
 } from '../api/memberRole';
 

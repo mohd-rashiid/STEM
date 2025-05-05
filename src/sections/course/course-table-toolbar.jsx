@@ -72,7 +72,7 @@ export default function CourseTableToolbar({
     setSort(newValue ? 'inActive' : '');
     setPage(0);
   };
-
+  
   return (
     <Stack
       spacing={2}
@@ -98,7 +98,7 @@ export default function CourseTableToolbar({
         />
       )}
       <Stack direction="row" alignItems="center" spacing={2}>
-        {role === 'super_admin' && (
+        {role === 'super_admin' || role === 'member' &&  (
           <Autocomplete
             id="lab-model-select"
             sx={{ width: 200, height: 40 }}
