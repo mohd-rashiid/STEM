@@ -72,7 +72,7 @@ export default function CourseTableToolbar({
     setSort(newValue ? 'inActive' : '');
     setPage(0);
   };
-  
+
   return (
     <Stack
       spacing={2}
@@ -98,25 +98,26 @@ export default function CourseTableToolbar({
         />
       )}
       <Stack direction="row" alignItems="center" spacing={2}>
-        {role === 'super_admin' || role === 'member' &&  (
-          <Autocomplete
-            id="lab-model-select"
-            sx={{ width: 200, height: 40 }}
-            options={optionLabModel}
-            autoHighlight
-            size="small"
-            getOptionLabel={(option) => option.label}
-            onChange={handleAutocompleteChange}
-            renderOption={(props, option) => (
-              <Box component="li" {...props}>
-                {option.label}
-              </Box>
-            )}
-            renderInput={(params) => (
-              <TextField {...params} label="Lab Model" onChange={handleTextFieldChange} />
-            )}
-          />
-        )}
+        {role === 'super_admin' ||
+          (role === 'member' && (
+            <Autocomplete
+              id="lab-model-select"
+              sx={{ width: 200, height: 40 }}
+              options={optionLabModel}
+              autoHighlight
+              size="small"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChange}
+              renderOption={(props, option) => (
+                <Box component="li" {...props}>
+                  {option.label}
+                </Box>
+              )}
+              renderInput={(params) => (
+                <TextField {...params} label="Lab Model" onChange={handleTextFieldChange} />
+              )}
+            />
+          ))}
         <Stack direction="row" alignItems="center" spacing={1}>
           <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '12px' }}>
             View All Drafts
