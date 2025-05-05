@@ -147,16 +147,16 @@ export default function CourseItem({ course, settingsDetails }) {
                     <Typography
                       variant="body2"
                       sx={{
-                        color: 'text.disabled',
-                        textDecoration: 'line-through',
-                        fontWeight: 'normal',
+                        // color: 'text.disabled',
+                        // textDecoration: 'line-through',
+                        fontWeight: 'bold',
                       }}
                     >
                       ₹{price}
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+                    {/* <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                       ₹0
-                    </Typography>
+                    </Typography> */}
                   </>
                 ) : isSiteWide ? (
                   <>

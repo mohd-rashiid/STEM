@@ -122,6 +122,7 @@ const CheckoutPage = () => {
     // razorpayVerifyInfo,
     purchase,
     partnerCodesCheck,
+    settingsDetails,
   } = useSelector((state) => ({
     billingAddresses: state.Course.billingAddresses,
     studentProfile: state.auth.profile,
@@ -132,11 +133,24 @@ const CheckoutPage = () => {
     razorpayVerifyInfo: state.Course.razorpayVerifyInfo,
     purchase: state.Course.purchase,
     partnerCodesCheck: state.school.checkPartnerCodes,
+    settingsDetails: state.settings.settingsDetails?.settings,
   }));
 
   const { price, offer_price, title } = courseDetails;
   // const {price, discount,total_price} =purchase
-  const discountPrice = offer_price ? price - offer_price : 0;
+  const discountSettings = settingsDetails?.academy_course_discount || {};
+  const isSiteWide = discountSettings.is_site_wide_discount;
+  const siteWidePercentage = discountSettings.site_wide_discount_percentage || 0;
+
+  // eslint-disable-next-line no-nested-ternary
+  const discountPrice = isSiteWide
+    ? courseDetails?.price
+      ? (courseDetails.price * siteWidePercentage) / 100
+      : null
+    : courseDetails?.price && courseDetails?.offer_price
+      ? courseDetails.price - courseDetails.offer_price
+      : null;
+
   const billingAddressesList = billingAddresses?.billingAddresses || [];
   const courseId = param?.id;
 
@@ -380,6 +394,16 @@ const CheckoutPage = () => {
   //   razorpayVerifyInfo?.razorpayRes,
   // ]);
 
+  const getDiscountedPrice = (amount) => amount - (amount * siteWidePercentage) / 100;
+
+  const getTotalPrice = () => {
+    if (isSiteWide) {
+      return getDiscountedPrice(courseDetails?.price)?.toFixed(0);
+    }
+    return courseDetails?.offer_price && courseDetails?.offer_price !== 0
+      ? courseDetails.offer_price.toFixed(0)
+      : courseDetails?.price?.toFixed(0);
+  };
   return (
     <>
       <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -598,7 +622,7 @@ const CheckoutPage = () => {
                     Total
                   </Typography>
                   <Typography variant="body2" fontWeight="bold">
-                    ₹{offer_price || price}
+                    ₹{getTotalPrice()}
                   </Typography>
                 </Box>
               </Stack>

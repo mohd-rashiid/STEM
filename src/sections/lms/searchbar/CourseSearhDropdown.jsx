@@ -78,6 +78,7 @@ function CourseSearchDropdown() {
       search: searchQuery,
       dispatch,
       labModel: '',
+      grade: '',
       currentClass: '',
     };
     dispatch(getAllPublicCourses(credentials));
