@@ -346,14 +346,14 @@ export default function FreeCourseRightCard({
                     </Typography>
                   </Stack>
 
-                  <Stack direction="row" justifyContent="space-between">
+                  {/* <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>
                       Marker Kit
                     </Typography>
                     <Typography variant="body2" sx={{ mt: 2, color: 'black' }} fontWeight={500}>
                       ₹0
                     </Typography>
-                  </Stack>
+                  </Stack> */}
 
                   <Stack direction="row" justifyContent="space-between">
                     <Typography variant="body2" sx={{ mt: 2, color: '#637381' }} fontWeight={600}>

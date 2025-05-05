@@ -32,7 +32,7 @@ function CourseSearchBar() {
   }));
 
   const [searchValue, setSearchValue] = useState('');
-  const [selectedGrade, setSelectedGrade] = useState('All');
+  const [selectedGrade, setSelectedGrade] = useState('All Grades');
 
   const handleScroll = () => {
     const scrollY = window.scrollY || window.pageYOffset;
@@ -72,7 +72,7 @@ function CourseSearchBar() {
     const selectedgrade = event.target.value;
     setSelectedGrade(selectedgrade);
 
-    dispatch(gradeCourseState({ grade: selectedgrade === 'All' ? '' : selectedgrade }));
+    dispatch(gradeCourseState({ grade: selectedgrade === 'All Grades' ? '' : selectedgrade }));
 
     hasScrolled.current = false;
 
@@ -112,7 +112,7 @@ function CourseSearchBar() {
                     },
                   }}
                 >
-                  <MenuItem value="All">All</MenuItem>
+                  <MenuItem value="All Grades">All Grades</MenuItem>
                   {gradeList?.grades?.map((grade) => (
                     <MenuItem key={grade._id} value={grade._id}>
                       {grade.title}

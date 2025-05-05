@@ -4,9 +4,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Box, Container } from '@mui/material';
 
 import useResponsive from 'src/hooks/useResponsive';
-import { useGetToken } from 'src/hooks/useHandleSessions';
+// import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { TOKEN_PREFIX } from 'src/server/api/http';
+// import { TOKEN_PREFIX } from 'src/server/api/http';
 import { clearSearchCourse } from 'src/server/store/courses';
 import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/courses';
 
@@ -18,7 +18,7 @@ import PopupBanner from './popup-banner';
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
   const dispatch = useDispatch();
-  const { token } = useGetToken(TOKEN_PREFIX);
+  // const { token } = useGetToken(TOKEN_PREFIX);
 
   const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
     useSelector((state) => ({
@@ -46,11 +46,12 @@ export default function AcademyLandingView() {
 
   useEffect(() => {
     const hasSeenPopup = sessionStorage.getItem('academyBannerSeen');
-    if (token && bannerImageUrl && !hasSeenPopup && isSiteWide) {
+
+    if (bannerImageUrl && isSiteWide && !hasSeenPopup) {
       setShowPopup(true);
-      sessionStorage.setItem('academyBannerSeen', true);
+      sessionStorage.setItem('academyBannerSeen', 'true');
     }
-  }, [bannerImageUrl, isSiteWide, token]);
+  }, [bannerImageUrl, isSiteWide]);
 
   useEffect(() => {
     dispatch(clearSearchCourse());

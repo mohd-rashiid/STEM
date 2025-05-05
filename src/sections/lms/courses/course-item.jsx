@@ -147,8 +147,8 @@ export default function CourseItem({ course, settingsDetails }) {
                     <Typography
                       variant="body2"
                       sx={{
-                        // color: 'text.disabled',
-                        // textDecoration: 'line-through',
+                        color: 'text.disabled',
+                        textDecoration: 'line-through',
                         fontWeight: 'bold',
                       }}
                     >

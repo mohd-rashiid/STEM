@@ -254,6 +254,8 @@ export const studentLoginApi = createAsyncThunk(
       if (response) {
         useSetToken(response?.token);
         useSetRole(response?.role);
+        sessionStorage.removeItem('academyBannerSeen');
+
         if (isExam === 'isExam') {
           navigate(paths.auth.exams);
         } else {
@@ -314,6 +316,7 @@ export const studentRegisterApi = createAsyncThunk(
       }
       if (response?.createStudentData?._id) {
         localStorage.setItem('userRole', 'student');
+        sessionStorage.removeItem('academyBannerSeen');
         enqueueSnackbar(response?.setPasswordData?.message);
         if (isExam) {
           navigate(`${paths.public.academy_login}?${isExam}`, { replace: true });
