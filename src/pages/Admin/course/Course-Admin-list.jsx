@@ -71,10 +71,7 @@ export default function Course() {
   const navigate = useNavigate();
   const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
     usePermission('COURSE');
-  console.log(isDetailsReadAllowed, 'isDetailsReadAllowed');
-  console.log(isCreateAllowed, 'isCreateAllowed');
-  console.log(isDeleteAllowed, 'isDeleteAllowed');
-  console.log(isUpdateAllowed, 'isUpdateAllowed');
+  
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -537,6 +534,9 @@ export default function Course() {
                     <CourseTableRow
                       // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
                       // setOpenSchoolId={setOpenSchoolId}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}

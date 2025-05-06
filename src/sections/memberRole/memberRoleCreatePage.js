@@ -198,7 +198,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Student Certificate', value: 'STUDENT_CERTIFICATE' },
     { label: 'Bulk Certificate', value: 'BULK_CERTIFICATE' },
     { label: 'Grade', value: 'GRADE' },
-    { label: 'Category', value: 'CATEGORY' },
+    { label: 'Course Category', value: 'COURSE_CATEGORY' },
     { label: 'Settings', value: 'SETTINGS' },
     { label: 'Certificate Template', value: 'CERTIFICATE_TEMPLATE' },
   ];

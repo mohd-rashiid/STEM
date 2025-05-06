@@ -27,6 +27,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { getAllCourseCategoryList } from 'src/server/api/courses';
 
@@ -61,6 +62,8 @@ export default function CourseCategoryList() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('COURSE_CATEGORY');
 
   // const { role } = useGetRoles();
   const { loading, courseCategoryList, statusLoading, courseCategoryCount } = useSelector(
@@ -212,13 +215,17 @@ export default function CourseCategoryList() {
           },
         ]}
         action={
-          <Button
-            onClick={() => setOpenCreateSchoolDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="mingcute:add-line" />}
-          >
-            New Category
-          </Button>
+          <Stack>
+            {isCreateAllowed && (
+              <Button
+                onClick={() => setOpenCreateSchoolDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Category
+              </Button>
+            )}
+          </Stack>
         }
         sx={{
           pb: 2,
@@ -359,6 +366,9 @@ export default function CourseCategoryList() {
                     <CourseCategoryTableRow
                       // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
                       // setOpenSchoolId={setOpenSchoolId}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}

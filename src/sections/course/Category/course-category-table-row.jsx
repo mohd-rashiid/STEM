@@ -6,7 +6,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Box, Switch, Typography } from '@mui/material';
+import { Box, Switch, Tooltip, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 // import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
@@ -32,6 +32,9 @@ export default function CourseCategoryTableRow({
   page,
   rowsPerPage,
   sort,
+   isDetailsReadAllowed,
+    isDeleteAllowed,
+    isUpdateAllowed,
 }) {
   const { title, _id, is_active } = row;
 
@@ -125,32 +128,42 @@ export default function CourseCategoryTableRow({
       </TableRow>
 
       <CustomPopover
-        open={popover.open}
-        onClose={popover.onClose}
-        arrow="right-top"
-        sx={{ width: 160 }}
-      >
-        <MenuItem
-          onClick={() => {
-            handleEditClick(row);
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
-      </CustomPopover>
+              open={popover.open}
+              onClose={popover.onClose}
+              arrow="right-top"
+              sx={{ width: 160 }}
+            >
+              <Tooltip title={isUpdateAllowed ? 'Edit Grade' : "You don't have permission"}>
+                <span>
+                  <MenuItem
+                    disabled={!isUpdateAllowed}
+                    onClick={() => {
+                      handleEditClick(row);
+                      popover.onClose();
+                    }}
+                  >
+                    <Iconify icon="solar:pen-bold" />
+                    Edit
+                  </MenuItem>
+                </span>
+              </Tooltip>
+      
+              <Tooltip title={isDeleteAllowed ? 'Delete Grade' : "You don't have permission"}>
+                <span>
+                  <MenuItem
+                    disabled={!isDeleteAllowed}
+                    onClick={() => {
+                      confirm.onTrue();
+                      popover.onClose();
+                    }}
+                    sx={{ color: 'error.main' }}
+                  >
+                    <Iconify icon="solar:trash-bin-trash-bold" />
+                    Delete
+                  </MenuItem>
+                </span>
+              </Tooltip>
+            </CustomPopover>
 
       <ConfirmDialog
         open={confirm.value}
@@ -175,4 +188,7 @@ CourseCategoryTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   sort: PropTypes.any,
+    isDetailsReadAllowed: PropTypes.any,
+    isDeleteAllowed: PropTypes.any,
+    isUpdateAllowed: PropTypes.any,
 };

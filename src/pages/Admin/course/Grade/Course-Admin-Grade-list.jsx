@@ -27,6 +27,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { getAllCourseGradeList } from 'src/server/api/courses';
 
@@ -61,6 +62,8 @@ export default function CourseGradeList() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } = usePermission('GRADE');
+
   const [tab, setTab] = useState('all');
 
   // const { role } = useGetRoles();
@@ -210,13 +213,18 @@ export default function CourseGradeList() {
           },
         ]}
         action={
-          <Button
-            onClick={() => setOpenCreateSchoolDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="mingcute:add-line" />}
-          >
-            New Grade
-          </Button>
+          <Stack>
+
+            {isCreateAllowed && (
+            <Button
+              onClick={() => setOpenCreateSchoolDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="mingcute:add-line" />}
+            >
+              New Grade
+            </Button>
+            )}
+          </Stack>
         }
         sx={{
           pb: 2,
@@ -357,6 +365,10 @@ export default function CourseGradeList() {
                     <CourseGradeTableRow
                       // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
                       // setOpenSchoolId={setOpenSchoolId}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
+
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}
