@@ -70,9 +70,7 @@ export default function CourseGradeTableRow({
           </Typography>
         </TableCell>
 
-        <TableCell sx={{ textDecoration: 'none' }}>
-          {title}
-        </TableCell>
+        <TableCell sx={{ textDecoration: 'none' }}>{title}</TableCell>
 
         <TableCell align="left">
           <Box

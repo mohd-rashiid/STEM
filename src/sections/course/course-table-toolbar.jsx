@@ -23,7 +23,6 @@ export default function CourseTableToolbar({
   dateFilter,
   setPage,
   setSort,
- 
 }) {
   const dispatch = useDispatch();
   const { labModelList } = useSelector((state) => ({
@@ -143,5 +142,4 @@ CourseTableToolbar.propTypes = {
   setSelectedClass: PropTypes.any,
   setPage: PropTypes.any,
   setSort: PropTypes.func.isRequired,
-  
 };

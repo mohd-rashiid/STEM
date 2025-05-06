@@ -71,7 +71,6 @@ export default function Course() {
   const navigate = useNavigate();
   const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
     usePermission('COURSE');
-  
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');

@@ -65,8 +65,7 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
-  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } =
-    usePermission('PARTNER');
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('PARTNER');
 
   const theme = useTheme();
 

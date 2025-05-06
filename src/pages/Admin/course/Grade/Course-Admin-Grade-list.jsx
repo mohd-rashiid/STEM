@@ -62,7 +62,8 @@ export default function CourseGradeList() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
-  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } = usePermission('GRADE');
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('GRADE');
 
   const [tab, setTab] = useState('all');
 
@@ -214,15 +215,14 @@ export default function CourseGradeList() {
         ]}
         action={
           <Stack>
-
             {isCreateAllowed && (
-            <Button
-              onClick={() => setOpenCreateSchoolDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Grade
-            </Button>
+              <Button
+                onClick={() => setOpenCreateSchoolDialog(true)}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                New Grade
+              </Button>
             )}
           </Stack>
         }
@@ -368,7 +368,6 @@ export default function CourseGradeList() {
                       isDetailsReadAllowed={isDetailsReadAllowed}
                       isDeleteAllowed={isDeleteAllowed}
                       isUpdateAllowed={isUpdateAllowed}
-
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}
