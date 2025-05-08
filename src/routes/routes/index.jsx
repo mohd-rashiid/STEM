@@ -33,7 +33,7 @@ function getMemberRoutesFromPermissions(permissions = []) {
   const allowedModules =
     permissions?.map((perm) => perm.module.toLowerCase().replaceAll('_', '-')) || [];
 
-  // console.log('allowedModules>>>>>>>>>>>>',allowedModules)
+  console.log('allowedModules>>>>>>>>>>>>',allowedModules)
   // console.log(memberRoutes,'memberRoutes>>>>>>>')
   // Always include member-profile route
   const memberProfileRoute = memberRoutes.find((route) =>

@@ -923,7 +923,7 @@ const memberRoutes = [
   },
 
   {
-    path: 'labModel',
+    path: 'lab-model',
     element: <LabModelPage />,
   },
   {

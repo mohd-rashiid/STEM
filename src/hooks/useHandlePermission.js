@@ -216,14 +216,14 @@ export const usePermission = (module) => {
 
     // sidebar
     if (!module) {
-      if (role === 'admin') {
+      if (role === 'super_admin') {
         return [];
       }
       return modules;
     }
 
     // modules
-    if (role === 'admin') {
+    if (role === 'super_admin') {
       return {
         isListReadAllowed: true,
         isDetailsReadAllowed: true,

@@ -91,7 +91,7 @@ export const paths = {
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
 
-    labModel: `${ROOTS.DASHBOARD}/labModel`,
+    labModel: `${ROOTS.DASHBOARD}/lab-model`,
 
     school: `${ROOTS.DASHBOARD}/school`,
     resource: `${ROOTS.DASHBOARD}/resource`,

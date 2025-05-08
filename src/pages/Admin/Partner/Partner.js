@@ -67,6 +67,8 @@ export default function PartnerPage() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('PARTNER');
 
+
+  
   const theme = useTheme();
 
   const { loading, partnersList, ExcelData } = useSelector((state) => ({
