@@ -62,9 +62,7 @@ const TABLE_HEAD = [
 export default function PartnerType() {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
-  const { 
-    isUpdateAllowed, isCreateAllowed, isDeleteAllowed } =
-    usePermission('PARTNER_TYPE');
+  const { isUpdateAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('PARTNER_TYPE');
   const { loading, partnerTypesList, ExcelData, countryList } = useSelector((state) => ({
     loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
