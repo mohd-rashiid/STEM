@@ -36,15 +36,17 @@ import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions
 
 import { colors } from 'src/theme/colors';
 import { getAllTaluk } from 'src/server/api/taluk';
+import { activeSnack } from 'src/server/store/common';
 // components
 import { getAllCountry } from 'src/server/api/country';
 import { getAllPartnerType } from 'src/server/api/partnerType';
 import { getAllState, getAllDistrict } from 'src/server/api/address';
-import { createPartner, getAllPartner } from 'src/server/api/partner';
+import { createPartner, getAllPartnerV2 } from 'src/server/api/partner';
 
 import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+
 
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
@@ -76,7 +78,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     error: state.partner.error,
     countryList: state.country.country,
     partnerTypesList: state.partnerType.partnerType,
-    partnersList: state.partner.partner,
+    partnersList: state.partner.partnerList,
     partnerDetails: state.partner.profile,
     stateList: state.address.state,
     districtList: state.address.district,
@@ -84,6 +86,9 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     talukList: state.taluk.taluk,
   }));
 
+  console.log('partnerList', partnersList?.is_filtered_result_empty);
+
+  
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -97,18 +102,12 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [searchValueDistrict, setSearchValueDistrict] = useState('');
 
-  const [selectedTaluk, setSelectedTaluk] = useState({
-    label: '',
-    value: '',
-  });
+  const [selectedTaluk, setSelectedTaluk] = useState({ label: '', value: '' });
 
   const [searchTextTaluk, setSearchvalueTaluk] = useState('');
 
   // partner type
-  const [selectedPartnerType, setSelectedPartnerType] = useState({
-    label: '',
-    value: '',
-  });
+  const [selectedPartnerType, setSelectedPartnerType] = useState({ label: '', value: '' });
   const [partnerTypeSearchText, setPartnerTypeSearchText] = useState('');
 
   // partner
@@ -125,27 +124,15 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     email: Yup.string().email(),
     qualification: Yup.string(),
     type: Yup.string(),
-    country: Yup.object().shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    }),
+    country: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
     other_country: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string().required('address is required'),
       address_line2: Yup.string(),
       pincode: Yup.number().required('Pincode is required'),
-      state: Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      }),
-      district: Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      }),
-      taluk: Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      }),
+      state: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
+      district: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
+      taluk: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
       other_state: Yup.string(),
       other_district: Yup.string(),
     }),
@@ -163,6 +150,17 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     (item) => item?._id === selectedPartnerType?.value
   );
 
+
+  useEffect(() => {
+    if (headPartnerType&&partnersList?.is_filtered_result_empty ) {
+      dispatch(
+        activeSnack({
+          type: 'info',
+          message: 'Listed all head partners because no direct head partner is available.',
+        })
+      );
+    }
+  }, [dispatch, headPartnerType, partnersList?.is_filtered_result_empty]);
   // stepper
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed] = React.useState({});
@@ -199,12 +197,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   ];
 
   useEffect(() => {
-    const credentials = {
-      page: '',
-      search: searchCountryText,
-      dispatch,
-      limit: '',
-    };
+    const credentials = { page: '', search: searchCountryText, dispatch, limit: '' };
     dispatch(getAllCountry(credentials));
   }, [searchCountryText, dispatch]);
 
@@ -238,10 +231,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     });
   }, [partnerDetails]);
 
-  const methods = useForm({
-    resolver: yupResolver(PartnerSchema),
-    defaultValues,
-  });
+  const methods = useForm({ resolver: yupResolver(PartnerSchema), defaultValues });
 
   const {
     reset,
@@ -318,10 +308,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     setSearchValueSate(event.target.value);
   };
   const optionState = [
-    ...(stateList?.states || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
+    ...(stateList?.states || []).map((results) => ({ label: results?.name, value: results?._id })),
   ];
   // district
   useEffect(() => {
@@ -360,10 +347,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   ];
 
   const handleAutocompleteChange = (e, newValue) => {
-    setSelectedPartnerType({
-      label: newValue?.label || '',
-      value: newValue?.value || '',
-    });
+    setSelectedPartnerType({ label: newValue?.label || '', value: newValue?.value || '' });
   };
 
   const handleTextFieldChange = (event) => {
@@ -407,7 +391,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
         partner_type: headPartnerType?.head_partner_type?._id || '',
         country: selectedCountry?.value,
       };
-      dispatch(getAllPartner(credentials));
+      dispatch(getAllPartnerV2(credentials));
     }
   }, [
     dispatch,
@@ -424,30 +408,19 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const otherCountry = watch('other_country');
 
   useEffect(() => {
-    const credentials = {
-      page: 1,
-      search: searchTextTaluk,
-      dispatch,
-      limit: 10,
-    };
+    const credentials = { page: 1, search: searchTextTaluk, dispatch, limit: 10 };
     dispatch(getAllTaluk(credentials));
   }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);
 
   const handleAutocompleteChangeTaluk = (_, newValue) => {
-    setSelectedTaluk({
-      label: newValue?.label || '',
-      value: newValue?.value || '',
-    });
+    setSelectedTaluk({ label: newValue?.label || '', value: newValue?.value || '' });
   };
   const handleTextFieldChangeTaluk = (event) => {
     setSearchvalueTaluk(event.target.value);
   };
 
   const optionTaluk = [
-    ...(talukList?.taluks || []).map((results) => ({
-      label: results?.name,
-      value: results?._id,
-    })),
+    ...(talukList?.taluks || []).map((results) => ({ label: results?.name, value: results?._id })),
   ];
   const renderPartner = (
     <Stack>
@@ -474,9 +447,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   // name="head_partner_type"
                   required={!otherCountry}
                   onChange={(e) => setSearchCountryText(e.target.value)}
-                  inputProps={{
-                    ...params.inputProps,
-                  }}
+                  inputProps={{ ...params.inputProps }}
                 />
               )}
             />
@@ -531,10 +502,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                 label="Partner Type"
                 onChange={handleTextFieldChange}
                 size="medium"
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
+                inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
               />
             )}
           />
@@ -562,10 +530,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   label="Head Partner"
                   onChange={(e) => setPartnerSearchText(e.target.value)}
                   size="medium"
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
+                  inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
                 />
               )}
             />
@@ -649,10 +614,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                 label="State/Emirates/Province"
                 required={selectedCountry?.value && !UAE_COUNTRY_ID}
                 onChange={handleTextFieldChangeState}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
+                inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
               />
             )}
           />
@@ -676,10 +638,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   required={selectedCountry?.value && !UAE_COUNTRY_ID}
                   label="District"
                   onChange={handleTextFieldChangeDistrict}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
+                  inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
                 />
               )}
             />
@@ -709,10 +668,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                 required={selectedCountry?.value && !UAE_COUNTRY_ID}
                 name="address.taluk"
                 onChange={handleTextFieldChangeTaluk}
-                inputProps={{
-                  ...params.inputProps,
-                  autoComplete: 'new-password',
-                }}
+                inputProps={{ ...params.inputProps, autoComplete: 'new-password' }}
               />
             )}
           />
@@ -754,11 +710,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
             color="inherit"
             onClick={handleClose}
             aria-label="close"
-            sx={{
-              position: 'relative',
-              left: '18.5rem',
-              top: '-15px',
-            }}
+            sx={{ position: 'relative', left: '18.5rem', top: '-15px' }}
           >
             <CloseIcon />
           </IconButton>
@@ -815,10 +767,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                     color="info"
                     disabled={activeStep === 0}
                     onClick={handleBack}
-                    sx={{
-                      mr: 1,
-                      padding: '5px 20px',
-                    }}
+                    sx={{ mr: 1, padding: '5px 20px' }}
                     size="medium"
                     autoFocus
                     variant="outlined"
@@ -834,9 +783,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                         mr: 1,
                         color: 'white',
                         padding: '8px 25px',
-                        '&:hover': {
-                          backgroundColor: colors.green,
-                        },
+                        '&:hover': { backgroundColor: colors.green },
                       }}
                       size="medium"
                       color="info"
@@ -847,11 +794,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
                   )}
                   {activeStep === 2 && (
                     <LoadingButton
-                      sx={{
-                        backgroundColor: colors.green,
-                        color: 'white',
-                        padding: '5px 20px',
-                      }}
+                      sx={{ backgroundColor: colors.green, color: 'white', padding: '5px 20px' }}
                       size="medium"
                       type="submit"
                       variant="contained"

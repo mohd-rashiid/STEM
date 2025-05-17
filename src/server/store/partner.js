@@ -5,6 +5,7 @@ import {
   createPartner,
   getAllPartner,
   deletePartner,
+  getAllPartnerV2,
   getPartnerDetails,
   getPartnerProfile,
   registerPartnerV2,
@@ -25,6 +26,7 @@ export const partnerSlice = createSlice({
     error: {},
     // partner
     partner: {},
+    partnerList: {},
     directPartner: {},
     staffDropList: [],
     partnerDetails: {},
@@ -138,10 +140,25 @@ export const partnerSlice = createSlice({
     },
     [getAllPartner.fulfilled]: (state, action) => {
       state.loading = false;
+
       state.partner = action.payload;
       state.error = {};
     },
     [getAllPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partner v2
+    [getAllPartnerV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerList = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerV2.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
