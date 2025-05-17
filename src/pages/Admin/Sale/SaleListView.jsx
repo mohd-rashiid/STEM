@@ -52,8 +52,8 @@ export default function SaleListView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
-    const { isDetailsReadAllowed} = usePermission('SALE');
-  
+  const { isDetailsReadAllowed } = usePermission('SALE');
+
   const { role } = useGetRoles();
 
   const { loading, saleList, excelData } = useSelector((state) => ({

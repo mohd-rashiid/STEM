@@ -38,7 +38,7 @@ export default function SaleTableRow({
   rowsPerPage,
   minimal,
   tab,
-  isDetailsReadAllowed
+  isDetailsReadAllowed,
 }) {
   const {
     createdAt,
@@ -380,5 +380,4 @@ SaleTableRow.propTypes = {
   minimal: PropTypes.any,
   tab: PropTypes.any,
   isDetailsReadAllowed: PropTypes.any,
-
 };
