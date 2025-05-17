@@ -18,6 +18,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { fDate } from 'src/utils/format-time';
 
@@ -51,6 +52,8 @@ export default function SaleListView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+    const { isDetailsReadAllowed} = usePermission('SALE');
+  
   const { role } = useGetRoles();
 
   const { loading, saleList, excelData } = useSelector((state) => ({
@@ -401,6 +404,7 @@ export default function SaleListView() {
                       onSelectRow={() => table.onSelectRow(row.id)}
                       loading={loading}
                       colSpan={TABLE_HEAD?.length}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
                     />
                   ))}
                 </TableBody>
