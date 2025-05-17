@@ -47,7 +47,6 @@ import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
 
-
 CreatePartnerDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
@@ -88,7 +87,6 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
 
   console.log('partnerList', partnersList?.is_filtered_result_empty);
 
-  
   // country
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
@@ -150,9 +148,8 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     (item) => item?._id === selectedPartnerType?.value
   );
 
-
   useEffect(() => {
-    if (headPartnerType&&partnersList?.is_filtered_result_empty ) {
+    if (headPartnerType && partnersList?.is_filtered_result_empty) {
       dispatch(
         activeSnack({
           type: 'info',

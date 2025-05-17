@@ -71,7 +71,7 @@ export default function PartnerPage() {
     // countryList: state.country.country,
     ExcelData: state.excel.ExcelData,
   }));
-  
+
   // country
   const [selectedCountry, setSelectedCountry] = useState('');
   const [selectedState, setSelectedState] = useState('');
