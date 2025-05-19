@@ -8,7 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Stack, Typography,IconButton, CircularProgress } from '@mui/material';
+import { Stack, Typography, IconButton, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -65,7 +65,6 @@ export default function SaleTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
-
 
   // const handleSaleItemName = () =>
   //   other_product?.title || school?.lab_model?.title || course?.title || '---';

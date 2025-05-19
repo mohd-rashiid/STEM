@@ -101,11 +101,10 @@ export default function LabModel() {
   const [limit, setLimit] = useState('');
   const total = labModelList?.total;
   const identifier = 'admin-labModel';
-    const {isCreateAllowed, isUpdateAllowed } = usePermission('LAB_MODEL');
-  
+  const { isCreateAllowed, isUpdateAllowed } = usePermission('LAB_MODEL');
+
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
-  
   useEffect(() => {
     const credentials = {
       page: page + 1,
@@ -290,14 +289,14 @@ export default function LabModel() {
             </Button>
           )}
           {isCreateAllowed && (
-          <Button
-            onClick={() => setOpenCreateLabModelDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
-            type="button"
-          >
-            New Lab Model
-          </Button>
+            <Button
+              onClick={() => setOpenCreateLabModelDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+              type="button"
+            >
+              New Lab Model
+            </Button>
           )}
         </Stack>
       </Stack>

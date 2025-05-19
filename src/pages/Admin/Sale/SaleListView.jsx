@@ -91,7 +91,7 @@ export default function SaleListView() {
     { id: 'sale_item', label: 'Sale Item' },
   ];
 
-  if ((role === 'member' || role === 'super_admin')) {
+  if (role === 'member' || role === 'super_admin') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
   }
 
