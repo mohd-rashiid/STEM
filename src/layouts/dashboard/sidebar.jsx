@@ -54,10 +54,7 @@ export function useNavData() {
   const counts = sidebarCounts?.dashboardCounts;
 
   useEffect(() => {
-    const credentials = {
-      userType: role,
-      enqueueSnackbar,
-    };
+    const credentials = { userType: role, enqueueSnackbar };
     dispatch(getSidebarItemCountData(credentials));
   }, [dispatch, enqueueSnackbar, role]);
 
@@ -179,18 +176,9 @@ export function useNavData() {
 
             info: <Label color="warning">{counts?.totalCourseCount}</Label>,
             children: [
-              {
-                title: 'Course',
-                path: paths.dashboard.course,
-              },
-              {
-                title: 'Grades',
-                path: paths.dashboard.course_grade,
-              },
-              {
-                title: 'Category',
-                path: paths.dashboard.course_category,
-              },
+              { title: 'Course', path: paths.dashboard.course },
+              { title: 'Grades', path: paths.dashboard.course_grade },
+              { title: 'Category', path: paths.dashboard.course_category },
             ],
           },
           {
@@ -434,7 +422,7 @@ export function useNavData() {
                 },
                 {
                   title: 'Category',
-                  name: 'CATEGORY',
+                  name: 'COURSE_CATEGORY',
 
                   path: paths.dashboard.course_category,
                 },
@@ -594,11 +582,7 @@ export function useNavData() {
     () => [
       {
         items: [
-          {
-            title: 'Dashboard',
-            path: `${paths.dashboard.root}/app`,
-            icon: <DashboardIcon />,
-          },
+          { title: 'Dashboard', path: `${paths.dashboard.root}/app`, icon: <DashboardIcon /> },
           {
             title: 'Earnings',
             path: paths.dashboard.earnings,

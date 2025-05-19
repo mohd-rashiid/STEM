@@ -56,9 +56,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
 
   useEffect(() => {
     if (params?.id) {
-      const credentials = {
-        memberRoleId: params?.id,
-      };
+      const credentials = { memberRoleId: params?.id };
       dispatch(getMemberRoleDetails(credentials));
     }
   }, [dispatch, params?.id]);
@@ -106,10 +104,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     [memberRoleDetails?.description, memberRoleDetails?.options, memberRoleDetails?.title]
   );
 
-  const methods = useForm({
-    resolver: yupResolver(FormSchema),
-    defaultValues,
-  });
+  const methods = useForm({ resolver: yupResolver(FormSchema), defaultValues });
 
   const {
     reset,
@@ -123,10 +118,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     fields: fieldsCredentials,
     append: appendCredentials,
     remove: removeCredentials,
-  } = useFieldArray({
-    control,
-    name: 'options',
-  });
+  } = useFieldArray({ control, name: 'options' });
 
   useEffect(() => {
     reset(defaultValues);
@@ -135,18 +127,10 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
   const onSubmit = handleSubmit(async (data) => {
     console.log('form submit datas =>', data);
 
-    const createCredentials = {
-      state: {
-        ...data,
-      },
-      dispatch,
-      navigate,
-    };
+    const createCredentials = { state: { ...data }, dispatch, navigate };
 
     const updateCredentials = {
-      state: {
-        ...data,
-      },
+      state: { ...data },
       memberRoleId: memberRoleDetails?._id,
       dispatch,
       navigate,
@@ -178,6 +162,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
 
   const moduleOption = [
     { label: 'Course', value: 'COURSE' },
+    { label: 'content', value: 'CONTENT' },
     { label: 'Sale', value: 'SALE' },
     { label: 'Transaction', value: 'TRANSACTION' },
     { label: 'Partner', value: 'PARTNER' },
@@ -201,6 +186,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Course Category', value: 'COURSE_CATEGORY' },
     { label: 'Settings', value: 'SETTINGS' },
     { label: 'Certificate Template', value: 'CERTIFICATE_TEMPLATE' },
+    { label: 'Session', value: 'SESSION' },
   ];
 
   const options = watch('options');
@@ -218,16 +204,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
           sx={{ mb: { xs: 3, md: 5 } }}
         />
 
-        <Card
-          sx={{
-            px: 4,
-            pb: 4,
-            width: {
-              xs: '85%',
-              xl: '100%',
-            },
-          }}
-        >
+        <Card sx={{ px: 4, pb: 4, width: { xs: '85%', xl: '100%' } }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
             <Stack spacing={3} sx={{ pt: 3 }} className="memberRole">
               {/* Title & Description */}
@@ -381,10 +358,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                     <Box
                       sx={{
                         p: 5,
-                        width: {
-                          xs: '250px',
-                          xl: '230px',
-                        },
+                        width: { xs: '250px', xl: '230px' },
                         height: '188px',
                         outline: 'none',
                         borderRadius: '16px',
@@ -394,9 +368,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                         bgcolor: (theme) => alpha(theme.palette.grey[500], 0.08),
                         border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
                         transition: (theme) => theme.transitions.create(['opacity', 'padding']),
-                        '&:hover': {
-                          opacity: 0.72,
-                        },
+                        '&:hover': { opacity: 0.72 },
                       }}
                     >
                       <Stack

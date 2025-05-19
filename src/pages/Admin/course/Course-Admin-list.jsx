@@ -72,6 +72,7 @@ export default function Course() {
   const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
     usePermission('COURSE');
 
+    
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
 

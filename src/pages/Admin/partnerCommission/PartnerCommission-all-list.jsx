@@ -23,6 +23,8 @@ import { useBoolean } from 'src/hooks/use-boolean';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
@@ -71,6 +73,8 @@ export default function PartneredCommission() {
   }));
   const identifier = 'admin-partnerCommission';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
+  const { isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('PARTNER_INCOME');
 
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
@@ -313,16 +317,7 @@ export default function PartneredCommission() {
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
           heading="Income"
-          links={[
-            {
-              name: 'Dashboard',
-              href: paths.dashboard.root,
-            },
-
-            {
-              name: 'Partner Income',
-            },
-          ]}
+          links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Partner Income' }]}
           action={
             <Stack spacing={2} flexDirection="row" alignItems="center">
               {ExcelData &&
@@ -354,18 +349,18 @@ export default function PartneredCommission() {
                     </CSVLink>
                   </Button>
                 )}
-              <Button
-                onClick={() => setOpenCreatePartnerCommissionDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                New Partner Income
-              </Button>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenCreatePartnerCommissionDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Partner Income
+                </Button>
+              )}
             </Stack>
           }
-          sx={{
-            mb: { xs: 3, md: 5 },
-          }}
+          sx={{ mb: { xs: 3, md: 5 } }}
         />
 
         <Card>
@@ -501,11 +496,7 @@ export default function PartneredCommission() {
                   <TableBody>
                     <TableRow>
                       <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
-                        <Paper
-                          sx={{
-                            textAlign: 'center',
-                          }}
-                        >
+                        <Paper sx={{ textAlign: 'center' }}>
                           <CircularProgress color="warning" />
                         </Paper>
                       </TableCell>
@@ -530,6 +521,8 @@ export default function PartneredCommission() {
                         onDeleteRow={() => handleDeleteRow(row.id)}
                         loading={loading}
                         colSpan={TABLE_HEAD?.length}
+                        isDeleteAllowed={isDeleteAllowed}
+                        isUpdateAllowed={isUpdateAllowed}
                       />
                     ))}
                   </TableBody>
