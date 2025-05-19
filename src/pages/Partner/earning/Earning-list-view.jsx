@@ -31,7 +31,7 @@ import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import {getExcelDetailsV3 } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';

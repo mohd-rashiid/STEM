@@ -245,7 +245,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   // };
 
   console.log('dfdfdfdf dsfdfgdhsf dshfjf d');
-  
+
   useEffect(() => {
     if (partnerProfile?.type !== 'affiliate') {
       const credentials = {
