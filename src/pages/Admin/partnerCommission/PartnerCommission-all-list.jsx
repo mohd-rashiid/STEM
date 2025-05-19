@@ -73,8 +73,7 @@ export default function PartneredCommission() {
   }));
   const identifier = 'admin-partnerCommission';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
-  const { isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
-    usePermission('PARTNER_INCOME');
+  const { isCreateAllowed, isDeleteAllowed, isUpdateAllowed } = usePermission('PARTNER_INCOME');
 
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
