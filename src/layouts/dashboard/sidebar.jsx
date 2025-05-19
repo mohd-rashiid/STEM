@@ -349,7 +349,6 @@ export function useNavData() {
             {
               title: 'Partner Income',
               name: 'PARTNER_INCOME',
-
               path: paths.dashboard.partner_commission,
               icon: <ChecklistRtlIcon />,
               // info: <Label color="warning">{counts?.totalPartnerCommissionsCount}</Label>,

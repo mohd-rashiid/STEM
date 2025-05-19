@@ -8,7 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Stack, Typography, CircularProgress } from '@mui/material';
+import { Stack, Typography,IconButton, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -66,14 +66,12 @@ export default function SaleTableRow({
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
 
+
   // const handleSaleItemName = () =>
   //   other_product?.title || school?.lab_model?.title || course?.title || '---';
 
   const handleDeleteConfirmClick = (id) => {
-    const credentials = {
-      dispatch,
-      saleId: id,
-    };
+    const credentials = { dispatch, saleId: id };
     dispatch(deleteSale(credentials));
   };
 
@@ -81,22 +79,13 @@ export default function SaleTableRow({
     switch (type) {
       case 'other':
       case 'partnership':
-        return {
-          title: other_product?.title,
-          subtitle: '',
-        };
+        return { title: other_product?.title, subtitle: '' };
 
       case 'course':
-        return {
-          title: course?.title,
-          subtitle: '',
-        };
+        return { title: course?.title, subtitle: '' };
 
       case 'school':
-        return {
-          title: school?.lab_model?.title,
-          subtitle: '',
-        };
+        return { title: school?.lab_model?.title, subtitle: '' };
 
       default:
         return '';
@@ -130,11 +119,7 @@ export default function SaleTableRow({
               primary={fDate(createdAt)}
               secondary={fTime(createdAt)}
               primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-              secondaryTypographyProps={{
-                mt: 0.5,
-                component: 'span',
-                typography: 'caption',
-              }}
+              secondaryTypographyProps={{ mt: 0.5, component: 'span', typography: 'caption' }}
             />
           </TableCell>
           {partnerType === 'country_head' && (tab === 'subpartner' || !tab) && (
@@ -220,17 +205,13 @@ export default function SaleTableRow({
                   },
                   typography: 'body2',
                 }}
-                secondaryTypographyProps={{
-                  mt: 0.5,
-                  component: 'span',
-                  typography: 'caption',
-                }}
+                secondaryTypographyProps={{ mt: 0.5, component: 'span', typography: 'caption' }}
               />
               <Label color={type === 'school' ? 'success' : 'info'}>{type}</Label>
             </Typography>
           </TableCell>
 
-          {role === 'super_admin' && !minimal && (
+          {(role === 'member' || role === 'super_admin') && !minimal && (
             <TableCell align="left">
               <Stack spacing={0.5}>
                 {' '}
@@ -275,7 +256,7 @@ export default function SaleTableRow({
             </Typography>
           </TableCell>
 
-          {role === 'super_admin' && (
+          {(role === 'member' || role === 'super_admin') && (
             <TableCell>
               <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
                 ₹ {total_commission?.toFixed(2)}
@@ -302,16 +283,15 @@ export default function SaleTableRow({
               />
             </TableCell>
           )}
-
-          {role === 'super_admin' && (
+          {(role === 'member' || role === 'super_admin') && (
             <TableCell align="right" sx={{ px: 1 }}>
-              {/* <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}> */}
-              <Iconify
-                icon="solar:eye-bold"
-                sx={{ cursor: 'pointer' }}
+              <IconButton
+                disabled={!isDetailsReadAllowed}
+                size="large"
                 onClick={() => handleEditClick(row)}
-              />
-              {/* </IconButton> */}
+              >
+                <Iconify icon="solar:eye-bold" sx={{ cursor: 'pointer' }} />
+              </IconButton>
             </TableCell>
           )}
         </TableRow>

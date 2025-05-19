@@ -182,7 +182,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Transaction', value: 'TRANSACTION' },
     { label: 'Partner', value: 'PARTNER' },
     { label: 'Partner Type', value: 'PARTNER_TYPE' },
-    { label: 'Partner Commission', value: 'PARTNER_COMMISSION' },
+    { label: 'Partner Income', value: 'PARTNER_INCOME' },
     { label: 'Earnings', value: 'EARNINGS' },
     { label: 'Lab Model', value: 'LAB_MODEL' },
     { label: 'School', value: 'SCHOOL' },

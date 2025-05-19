@@ -309,58 +309,22 @@ const publicRoutes = [
       {
         path: '/',
         children: [
-          {
-            path: 'home',
-            element: <HomePage />,
-          },
-          {
-            path: 'page/:title',
-            element: <OtherProductPage />,
-          },
-          {
-            path: 'robotics-ai-course',
-            element: <CoursePage />,
-          },
-          {
-            path: 'robotics-atl-tinkering-lab',
-            element: <LabPage />,
-          },
-          {
-            path: 'college-robotics-ai',
-            element: <CollagePage />,
-          },
-          {
-            path: 'robotics-trainer',
-            element: <FacilitatorPage />,
-          },
+          { path: 'home', element: <HomePage /> },
+          { path: 'page/:title', element: <OtherProductPage /> },
+          { path: 'robotics-ai-course', element: <CoursePage /> },
+          { path: 'robotics-atl-tinkering-lab', element: <LabPage /> },
+          { path: 'college-robotics-ai', element: <CollagePage /> },
+          { path: 'robotics-trainer', element: <FacilitatorPage /> },
           // {
           //   path: 'DIY-kits',
           //   element: <KitPage />,
           // },
-          {
-            path: 'stem-exam',
-            element: <AptitudeTest />,
-          },
-          {
-            path: 'terms&condition',
-            element: <Terms />,
-          },
-          {
-            path: 'privacy&policy',
-            element: <Privacy />,
-          },
-          {
-            path: 'partner-program',
-            element: <PartnerWithUs />,
-          },
-          {
-            path: 'contactUs',
-            element: <ContactUs />,
-          },
-          {
-            path: 'aboutUs',
-            element: <AboutUs />,
-          },
+          { path: 'stem-exam', element: <AptitudeTest /> },
+          { path: 'terms&condition', element: <Terms /> },
+          { path: 'privacy&policy', element: <Privacy /> },
+          { path: 'partner-program', element: <PartnerWithUs /> },
+          { path: 'contactUs', element: <ContactUs /> },
+          { path: 'aboutUs', element: <AboutUs /> },
 
           // add other routes here
         ],
@@ -562,10 +526,7 @@ const authRoutes = [
       //   ),
       // },
 
-      {
-        path: 'logout',
-        element: <LogoutPage />,
-      },
+      { path: 'logout', element: <LogoutPage /> },
       {
         path: 'forgot-password',
         element: (
@@ -657,176 +618,63 @@ const adminRoutes = [
   //   element: <StudentCertificate2 />,
   // },
 
-  {
-    path: 'region',
-    element: <RegionPage />,
-  },
-  {
-    path: 'other-products',
-    element: <OtherProducts />,
-  },
+  { path: 'region', element: <RegionPage /> },
+  { path: 'other-products', element: <OtherProducts /> },
 
-  {
-    path: 'create-otherproduct',
-    element: <CreateOtherProduct />,
-  },
-  {
-    path: 'update-otherproduct/:id',
-    element: <CreateOtherProduct />,
-  },
-  {
-    path: 'registrations',
-    element: <Registrations />,
-  },
-  {
-    path: 'registration/:id',
-    element: <RegistrationView />,
-  },
-  {
-    path: 'settings',
-    element: <SettingsPage />,
-  },
+  { path: 'create-otherproduct', element: <CreateOtherProduct /> },
+  { path: 'update-otherproduct/:id', element: <CreateOtherProduct /> },
+  { path: 'registrations', element: <Registrations /> },
+  { path: 'registration/:id', element: <RegistrationView /> },
+  { path: 'settings', element: <SettingsPage /> },
 
   // partner
-  {
-    path: 'partner',
-    element: <AdminPartnerList />,
-  },
+  { path: 'partner', element: <AdminPartnerList /> },
   { path: 'partner/:id', element: <PartnerProfileView /> },
-  {
-    path: 'partner-type',
-    element: <PartnerTypePage />,
-  },
-  {
-    path: 'partner-income',
-    element: <PartnerCommissionAdmin />,
-  },
-  {
-    path: 'earnings',
-    element: <EarningAdminPage />,
-  },
-  {
-    path: 'course/create',
-    element: <NewCourseCRUDPage />,
-  },
-  {
-    path: 'sale',
-    element: <SalePage />,
-  },
+  { path: 'partner-type', element: <PartnerTypePage /> },
+  { path: 'partner-income', element: <PartnerCommissionAdmin /> },
+  { path: 'earnings', element: <EarningAdminPage /> },
+  { path: 'course/create', element: <NewCourseCRUDPage /> },
+  { path: 'sale', element: <SalePage /> },
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
-  {
-    path: 'sale-items',
-    element: <SaleItemsListView />,
-  },
+  { path: 'sale-items', element: <SaleItemsListView /> },
 
   // School
-  {
-    path: 'school',
-    element: <SchoolPage />,
-  },
-  {
-    path: 'class',
-    element: <ClassList />,
-  },
+  { path: 'school', element: <SchoolPage /> },
+  { path: 'class', element: <ClassList /> },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 
-  {
-    path: 'schoolUser',
-    element: <SchoolUserPage />,
-  },
+  { path: 'schoolUser', element: <SchoolUserPage /> },
 
-  {
-    path: 'labModel',
-    element: <LabModelPage />,
-  },
-  {
-    path: 'supportMaterial',
-    element: <SupportMaterialPage />,
-  },
-  {
-    path: 'course',
-    element: <CourseListPage />,
-  },
-  {
-    path: 'course/update/:id',
-    element: <NewCourseCRUDPage />,
-  },
+  { path: 'labModel', element: <LabModelPage /> },
+  { path: 'supportMaterial', element: <SupportMaterialPage /> },
+  { path: 'course', element: <CourseListPage /> },
+  { path: 'course/update/:id', element: <NewCourseCRUDPage /> },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
-  {
-    path: 'exam',
-    element: <ExamPage />,
-  },
+  { path: 'exam', element: <ExamPage /> },
   { path: 'exam/:id', element: <ExamSingleViewPage /> },
-  {
-    path: 'students',
-    element: <StudentPage />,
-  },
+  { path: 'students', element: <StudentPage /> },
   { path: 'student/:id', element: <StudentSingleViewPage /> },
-  {
-    path: 'student-certificates',
-    element: <StudentCertificatePage />,
-  },
-  {
-    path: 'bulk-certificate',
-    element: <BulkCertificateList />,
-  },
-  {
-    path: 'certificate-template',
-    element: <CertificateTemplateList />,
-  },
-  {
-    path: 'course/category',
-    element: <CourseCategoryList />,
-  },
+  { path: 'student-certificates', element: <StudentCertificatePage /> },
+  { path: 'bulk-certificate', element: <BulkCertificateList /> },
+  { path: 'lab-model', element: <LabModelPage /> },
+  { path: 'certificate-template', element: <CertificateTemplateList /> },
+  { path: 'course/category', element: <CourseCategoryList /> },
 
-  {
-    path: 'transactions',
-    element: <Transactions />,
-  },
-  {
-    path: 'course/grade',
-    element: <CourseGradeList />,
-  },
-  {
-    path: 'student-exams',
-    element: <StudentExams />,
-  },
+  { path: 'transactions', element: <Transactions /> },
+  { path: 'course/grade', element: <CourseGradeList /> },
+  { path: 'student-exams', element: <StudentExams /> },
 
-  {
-    path: 'course-orders',
-    element: <CourseOrders />,
-  },
-  {
-    path: 'resource',
-    element: <ResourceView />,
-  },
+  { path: 'course-orders', element: <CourseOrders /> },
+  { path: 'resource', element: <ResourceView /> },
 
-  {
-    path: 'course-order/:id',
-    element: <OrderSingleView />,
-  },
-  {
-    path: 'subscription',
-    element: <SubscriptionView />,
-  },
-  {
-    path: 'member-role',
-    element: <MemberRoleList />,
-  },
-  {
-    path: 'member-role/:id',
-    element: <MemberRoleView />,
-  },
-  {
-    path: 'member-role/create',
-    element: <MemberRoleView />,
-  },
-  {
-    path: 'member',
-    element: <MemberList />,
-  },
+  { path: 'course-order/:id', element: <OrderSingleView /> },
+  { path: 'subscription', element: <SubscriptionView /> },
+  { path: 'member-role', element: <MemberRoleList /> },
+  { path: 'member-role/:id', element: <MemberRoleView /> },
+  { path: 'member-role/create', element: <MemberRoleView /> },
+  { path: 'member', element: <MemberList /> },
 ];
 const memberRoutes = [
   // common
@@ -842,252 +690,90 @@ const memberRoutes = [
       </PublicGuard>
     ),
   },
-  {
-    path: 'region',
-    element: <RegionPage />,
-  },
-  {
-    path: 'other-products',
-    element: <OtherProducts />,
-  },
+  { path: 'region', element: <RegionPage /> },
+  { path: 'other-products', element: <OtherProducts /> },
 
-  {
-    path: 'create-otherproduct',
-    element: <CreateOtherProduct />,
-  },
-  {
-    path: 'update-otherproduct/:id',
-    element: <CreateOtherProduct />,
-  },
-  {
-    path: 'registrations',
-    element: <Registrations />,
-  },
-  {
-    path: 'registration/:id',
-    element: <RegistrationView />,
-  },
-  {
-    path: 'settings',
-    element: <SettingsPage />,
-  },
+  { path: 'create-otherproduct', element: <CreateOtherProduct /> },
+  { path: 'update-otherproduct/:id', element: <CreateOtherProduct /> },
+  { path: 'registrations', element: <Registrations /> },
+  { path: 'registration/:id', element: <RegistrationView /> },
+  { path: 'settings', element: <SettingsPage /> },
 
   // partner
-  {
-    path: 'partner',
-    element: <AdminPartnerList />,
-  },
+  { path: 'partner', element: <AdminPartnerList /> },
   { path: 'partner/:id', element: <PartnerProfileView /> },
-  {
-    path: 'partner-type',
-    element: <PartnerTypePage />,
-  },
-  {
-    path: 'partner-income',
-    element: <PartnerCommissionAdmin />,
-  },
-  {
-    path: 'earnings',
-    element: <EarningAdminPage />,
-  },
-  {
-    path: 'course/create',
-    element: <NewCourseCRUDPage />,
-  },
-  {
-    path: 'sale',
-    element: <SalePage />,
-  },
+  { path: 'partner-type', element: <PartnerTypePage /> },
+  { path: 'partner-income', element: <PartnerCommissionAdmin /> },
+  { path: 'earnings', element: <EarningAdminPage /> },
+  { path: 'course/create', element: <NewCourseCRUDPage /> },
+  { path: 'sale', element: <SalePage /> },
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
-  {
-    path: 'sale-items',
-    element: <SaleItemsListView />,
-  },
+  { path: 'sale-items', element: <SaleItemsListView /> },
 
   // School
-  {
-    path: 'school',
-    element: <SchoolPage />,
-  },
-  {
-    path: 'class',
-    element: <ClassList />,
-  },
+  { path: 'school', element: <SchoolPage /> },
+  { path: 'class', element: <ClassList /> },
   { path: 'school/update/:id', element: <SchoolDetailsPage /> },
   { path: 'school/singleView/:id', element: <SchoolSingleViewPage /> },
 
-  {
-    path: 'schoolUser',
-    element: <SchoolUserPage />,
-  },
+  { path: 'schoolUser', element: <SchoolUserPage /> },
 
-  {
-    path: 'lab-model',
-    element: <LabModelPage />,
-  },
-  {
-    path: 'supportMaterial',
-    element: <SupportMaterialPage />,
-  },
-  {
-    path: 'course',
-    element: <CourseListPage />,
-  },
-  {
-    path: 'course/update/:id',
-    element: <NewCourseCRUDPage />,
-  },
+  { path: 'lab-model', element: <LabModelPage /> },
+  { path: 'supportMaterial', element: <SupportMaterialPage /> },
+  { path: 'course', element: <CourseListPage /> },
+  { path: 'course/update/:id', element: <NewCourseCRUDPage /> },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
-  {
-    path: 'exam',
-    element: <ExamPage />,
-  },
+  { path: 'exam', element: <ExamPage /> },
   { path: 'exam/:id', element: <ExamSingleViewPage /> },
-  {
-    path: 'students',
-    element: <StudentPage />,
-  },
+  { path: 'students', element: <StudentPage /> },
   { path: 'student/:id', element: <StudentSingleViewPage /> },
-  {
-    path: 'student-certificates',
-    element: <StudentCertificatePage />,
-  },
-  {
-    path: 'bulk-certificate',
-    element: <BulkCertificateList />,
-  },
-  {
-    path: 'certificate-template',
-    element: <CertificateTemplateList />,
-  },
-  {
-    path: 'course/category',
-    element: <CourseCategoryList />,
-  },
+  { path: 'student-certificates', element: <StudentCertificatePage /> },
+  { path: 'bulk-certificate', element: <BulkCertificateList /> },
+  { path: 'certificate-template', element: <CertificateTemplateList /> },
+  { path: 'course/category', element: <CourseCategoryList /> },
 
-  {
-    path: 'transactions',
-    element: <Transactions />,
-  },
-  {
-    path: 'course/grade',
-    element: <CourseGradeList />,
-  },
-  {
-    path: 'student-exams',
-    element: <StudentExams />,
-  },
+  { path: 'transactions', element: <Transactions /> },
+  { path: 'course/grade', element: <CourseGradeList /> },
+  { path: 'student-exams', element: <StudentExams /> },
 
-  {
-    path: 'course-orders',
-    element: <CourseOrders />,
-  },
-  {
-    path: 'resource',
-    element: <ResourceView />,
-  },
+  { path: 'course-orders', element: <CourseOrders /> },
+  { path: 'resource', element: <ResourceView /> },
 
-  {
-    path: 'course-order/:id',
-    element: <OrderSingleView />,
-  },
-  {
-    path: 'subscription',
-    element: <SubscriptionView />,
-  },
-  {
-    path: 'member-role',
-    element: <MemberRoleList />,
-  },
-  {
-    path: 'member-role/:id',
-    element: <MemberRoleView />,
-  },
-  {
-    path: 'member-role/create',
-    element: <MemberRoleView />,
-  },
-  {
-    path: 'member',
-    element: <MemberList />,
-  },
+  { path: 'course-order/:id', element: <OrderSingleView /> },
+  { path: 'subscription', element: <SubscriptionView /> },
+  { path: 'member-role', element: <MemberRoleList /> },
+  { path: 'member-role/:id', element: <MemberRoleView /> },
+  { path: 'member-role/create', element: <MemberRoleView /> },
+  { path: 'member', element: <MemberList /> },
 ];
 // partner
 const partnerRoutes = [
-  {
-    path: 'earnings',
-    element: <PartneredEarnings />,
-  },
-  {
-    path: 'partnership-schools',
-    element: <PartneredSchools />,
-  },
+  { path: 'earnings', element: <PartneredEarnings /> },
+  { path: 'partnership-schools', element: <PartneredSchools /> },
 
-  {
-    path: 'sale',
-    element: <PartneredSales />,
-  },
+  { path: 'sale', element: <PartneredSales /> },
   { path: 'sale/:id', element: <SaleDetailsPage /> },
 
-  {
-    path: 'sale-items',
-    element: <SaleItemsListViewForPartner />,
-  },
-  {
-    path: 'partner',
-    element: <PartnersList />,
-  },
+  { path: 'sale-items', element: <SaleItemsListViewForPartner /> },
+  { path: 'partner', element: <PartnersList /> },
   { path: 'partner/:id', element: <PartnerProfileView /> },
-  {
-    path: 'partner-income',
-    element: <PartnerCommissionListView />,
-  },
+  { path: 'partner-income', element: <PartnerCommissionListView /> },
 
-  {
-    path: 'partner-type',
-    element: <PartnerTypePartnerView />,
-  },
-  {
-    path: 'registrations-partner',
-    element: <PartneredRegistrations />,
-  },
-  {
-    path: 'registrations-view/:id',
-    element: <PartnerRegistrationsView />,
-  },
+  { path: 'partner-type', element: <PartnerTypePartnerView /> },
+  { path: 'registrations-partner', element: <PartneredRegistrations /> },
+  { path: 'registrations-view/:id', element: <PartnerRegistrationsView /> },
 ];
 
 // school user (school admin)
 const schoolUserRoutes = [
-  {
-    path: 'school-profile',
-    element: <SchoolProfile />,
-  },
-  {
-    path: 'course',
-    element: <CourseListView />,
-  },
-  {
-    path: 'course/:id',
-    element: <CourseSingleView />,
-  },
-  {
-    path: 'session/:id',
-    element: <SessionView />,
-  },
-  {
-    path: 'lab',
-    element: <LabModelView />,
-  },
-  {
-    path: 'lab/:id',
-    element: <LabView />,
-  },
-  {
-    path: 'resource',
-    element: <ResourceSchoolView />,
-  },
+  { path: 'school-profile', element: <SchoolProfile /> },
+  { path: 'course', element: <CourseListView /> },
+  { path: 'course/:id', element: <CourseSingleView /> },
+  { path: 'session/:id', element: <SessionView /> },
+  { path: 'lab', element: <LabModelView /> },
+  { path: 'lab/:id', element: <LabView /> },
+  { path: 'resource', element: <ResourceSchoolView /> },
 ];
 
 export { authRoutes, adminRoutes, publicRoutes, memberRoutes, partnerRoutes, schoolUserRoutes };
