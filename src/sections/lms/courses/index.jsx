@@ -32,7 +32,7 @@ export default function CourseListView({
         selectedCourseCategory={selectedCourseCategory}
         setSelectedCourseCategory={setSelectedCourseCategory}
       />
-      <Box sx={{ mb: 3, color: 'gray' }}>
+      <Box sx={{ mb: 3, color: 'gray', textAlign: 'center' }}>
         <Typography sx={{ fontWeight: 'bold' }}>
           {selectedCourseCategory?.description
             ? selectedCourseCategory?.description

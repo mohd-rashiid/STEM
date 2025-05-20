@@ -92,6 +92,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
             sx={{
               fontSize: '15px',
               pt: 1,
+              px: isMobile ? 1 : 0,
               textAlign: 'justify',
               width: '400px',
             }}

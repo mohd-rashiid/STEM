@@ -14,6 +14,7 @@ import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
 import PopupBanner from './popup-banner';
+import CourseSearchBar from '../searchbar';
 
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
@@ -97,43 +98,46 @@ export default function AcademyLandingView() {
   }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <Container
-      maxWidth="xl"
-      component="main"
-      sx={{ display: 'flex', width: '100%', height: '100%' }}
-    >
-      {showPopup && bannerImageUrl && isSiteWide && (
-        <PopupBanner
-          open={showPopup}
-          onClose={() => setShowPopup(false)}
-          imageUrl={bannerImageUrl}
-        />
-      )}
+    <>
+      {!isWeb && <Box sx={{mt:6}}><CourseSearchBar /></Box>} {/* This ensures it shows above everything else on mobile */}
+      <Container
+        maxWidth="xl"
+        component="main"
+        sx={{ display: 'flex', width: '100%', height: '100%' }}
+      >
+        {showPopup && bannerImageUrl && isSiteWide && (
+          <PopupBanner
+            open={showPopup}
+            onClose={() => setShowPopup(false)}
+            imageUrl={bannerImageUrl}
+          />
+        )}
 
-      {isWeb && (
-        <Box sx={{ width: '20%' }}>
-          <Sidebar
+        {isWeb && (
+          <Box sx={{ width: '20%' }}>
+            <Sidebar
+              courseCategoriesList={courseCategoriesList}
+              selectedCourseCategory={selectedCourseCategory}
+              setSelectedCourseCategory={setSelectedCourseCategory}
+            />
+          </Box>
+        )}
+
+        <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0, height: '100%' }}>
+          <AcademyHero />
+          <CourseListView
+            courseList={courseList}
             courseCategoriesList={courseCategoriesList}
             selectedCourseCategory={selectedCourseCategory}
             setSelectedCourseCategory={setSelectedCourseCategory}
+            coursePage={coursePage}
+            settingsDetails={settingsDetails}
+            setCoursePage={setCoursePage}
+            handileSetPage={handileSetPage}
+            loading={loading}
           />
         </Box>
-      )}
-
-      <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0 }}>
-        <AcademyHero />
-        <CourseListView
-          courseList={courseList}
-          courseCategoriesList={courseCategoriesList}
-          selectedCourseCategory={selectedCourseCategory}
-          setSelectedCourseCategory={setSelectedCourseCategory}
-          coursePage={coursePage}
-          settingsDetails={settingsDetails}
-          setCoursePage={setCoursePage}
-          handileSetPage={handileSetPage}
-          loading={loading}
-        />
-      </Box>
-    </Container>
+      </Container>
+    </>
   );
 }

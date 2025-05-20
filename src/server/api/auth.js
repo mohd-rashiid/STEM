@@ -337,12 +337,20 @@ export const emailVerifyAcademy = createAsyncThunk(
   async ({ state, dispatch, handleOtpCode }) => {
     try {
       const URL = `/student/v2/register`;
+
       const response = await post(URL, state);
+      console.log('response=>', response);
+
       if (response?.user) {
         if (handleOtpCode) {
           handleOtpCode();
         }
+
         dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      if (response?.is_registered) {
+        dispatch(activeSnack({ type: 'error', message: 'Email already exist' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: response?.message }));
@@ -477,6 +485,8 @@ export const quickRegisterApi = createAsyncThunk(
   async ({ state, dispatch, handleChangeStep }) => {
     try {
       const response = await post('/student/v2/register', state);
+      console.log('fdfdfdfdfdfdf');
+
       if (response) {
         if (response?.is_registered) {
           handleChangeStep('password');

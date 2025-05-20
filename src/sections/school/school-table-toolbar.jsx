@@ -21,9 +21,9 @@ export default function SchoolTableToolbar({ schoolFilters }) {
     stateList: state.address.state,
     districtList: state.address.district,
     labModelList: state.labModel.labModel,
-  }));
+  })); 
 
-  const {
+  const { 
     setSelectedLabModel,
     setSelectedCountry,
     setSelectedState,

@@ -18,12 +18,15 @@ import { getAllPublicCourseGradeList } from 'src/server/api/courses';
 import { gradeCourseState, searchCourseState } from 'src/server/store/courses';
 
 import Iconify from 'src/components/iconify';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 
 function CourseSearchBar() {
   const dispatch = useDispatch();
   const location = useLocation();
   const tableSection = useRef(null);
   const hasScrolled = useRef(false);
+  const { isMobile } = useDevice();
+
   const isAtTop = useRef(true);
 
   const { gradeList } = useSelector((state) => ({
@@ -82,7 +85,8 @@ function CourseSearchBar() {
   };
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 600 }}>
+    <Box sx={{ px: isMobile ? 3 : 0, width: '100%', maxWidth: 600 }}>
+      {' '}
       <TextField
         size="small"
         fullWidth
@@ -131,7 +135,6 @@ function CourseSearchBar() {
           ),
         }}
       />
-
       {/* Target section to scroll to */}
       <div ref={tableSection}>{/* Render search results or course table */}</div>
     </Box>

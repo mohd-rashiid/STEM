@@ -12,7 +12,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
 
-import Logo from 'src/components/logo';
+// import Logo from 'src/components/logo';
+import LogoAcademy from 'src/components/logo/logoAcademy';
 // import { useDevice } from '../../hooks/useResponsive';
 // import MobileFooter from './MobileFooter';
 
@@ -99,7 +100,15 @@ const MainFooter = () => {
                         marginLeft: -13,
                       }}
                     /> */}
-                    <Logo
+                    {/* <Logo
+                      theme="dark"
+                      sx={{
+                        zIndex: 9,
+                        // No need for absolute positioning here
+                        m: { xs: 2, md: 5 },
+                      }}
+                    /> */}
+                    <LogoAcademy
                       theme="dark"
                       sx={{
                         zIndex: 9,
@@ -107,23 +116,36 @@ const MainFooter = () => {
                         m: { xs: 2, md: 5 },
                       }}
                     />
+
                     <ul>
                       {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                         Be sure to take a look at our Terms of Use and Privacy Policy
                       </Typography>
                       <br /> */}
-                      <Typography
-                        sx={{ color: colors.white }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                      <a
+                        style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                        href="tel:9400 451 133"
                       >
-                        +91 9400 451 133
-                      </Typography>
-                      <Typography
-                        sx={{ color: colors.white, fontSize: '14px' }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                        <Typography
+                          sx={{ color: colors.white }}
+                          textAlign={mdUp ? 'flex-start' : 'center'}
+                        >
+                          +91 9400 451 133
+                        </Typography>
+                      </a>
+                      <a
+                        target="_blank"
+                        href="mailto:contact@stem-xpert.com"
+                        style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                        rel="noreferrer"
                       >
-                        contact@stem-xpert.com
-                      </Typography>
+                        <Typography
+                          sx={{ color: colors.white, fontSize: '14px' }}
+                          textAlign={mdUp ? 'flex-start' : 'center'}
+                        >
+                          contact@stem-xpert.com
+                        </Typography>
+                      </a>
                     </ul>
                   </Box>
                 </Grid>
@@ -148,7 +170,7 @@ const MainFooter = () => {
                         // alignItems: 'center',
                         // justifyContent: 'flex-start',
                         paddingBottom: '25px',
-                        marginLeft: 2,
+                        marginLeft: mdUp ? 2 : 0,
                       }}
                     >
                       Company
@@ -195,7 +217,7 @@ const MainFooter = () => {
                         alignItems: 'center',
 
                         paddingBottom: '25px',
-                        marginLeft: 2,
+                        marginLeft: mdUp ? 2 : 0,
                       }}
                     >
                       Quick Links
@@ -276,7 +298,7 @@ const MainFooter = () => {
                     <LinkedInIcon sx={{ marginRight: 1 }} />
                   </a>
                   <a
-                    href="https://api.whatsapp.com/send?phone=9400451133"
+                    href="https://api.whatsapp.com/send?phone=919400451133"
                     target="_blank"
                     style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"

@@ -47,8 +47,6 @@ export default function EmailOtpForm({ name }) {
     otpLoading: state.auth.loading,
   }));
 
-  console.log('user data', userDataAcademy);
-
   const handleUserData = () => {
     if (name === 'Partner') {
       return userDataPartner;
@@ -86,8 +84,6 @@ export default function EmailOtpForm({ name }) {
   } = methods;
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('email data school ', data);
-
     setEmail(data?.email);
     const credentials = {
       state: data,
@@ -100,6 +96,7 @@ export default function EmailOtpForm({ name }) {
         userId: handleUserData()?.user,
       },
       handleOtpCode,
+
       dispatch,
       email,
     };
