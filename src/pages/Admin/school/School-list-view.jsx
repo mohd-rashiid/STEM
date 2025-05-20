@@ -91,7 +91,7 @@ export default function EarningListView() {
     { id: 'email', label: 'Email' },
     { id: 'lab_model', label: 'Lab Model', align: 'center' },
   ];
-   if ((role === 'super_admin'|| role === 'member')) {
+  if (role === 'super_admin' || role === 'member') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
 
