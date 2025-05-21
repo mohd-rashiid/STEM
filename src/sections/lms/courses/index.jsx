@@ -27,11 +27,13 @@ export default function CourseListView({
 
   return (
     <Box maxWidth={settings.themeStretch ? false : 'lg'} sx={{ mb: 5 }}>
-      {courseCategoriesList.courseCategories?.length && <CourseCategories
-        list={courseCategoriesList.courseCategories || []}
-        selectedCourseCategory={selectedCourseCategory}
-        setSelectedCourseCategory={setSelectedCourseCategory}
-      />}
+      {courseCategoriesList.courseCategories?.length && (
+        <CourseCategories
+          list={courseCategoriesList.courseCategories || []}
+          selectedCourseCategory={selectedCourseCategory}
+          setSelectedCourseCategory={setSelectedCourseCategory}
+        />
+      )}
       <Box sx={{ mb: 3, color: 'gray', textAlign: 'center' }}>
         <Typography sx={{ fontWeight: 'bold' }}>
           {selectedCourseCategory?.description
