@@ -1,5 +1,5 @@
 import PropType from 'prop-types';
-import { useParams, useNavigate, useLocation } from 'react-router'; // Import useNavigate
+import { useParams, useNavigate } from 'react-router'; // Import useNavigate
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -16,31 +16,31 @@ import {
   LinearProgress,
 } from '@mui/material';
 
-import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import useResponsive from 'src/hooks/useResponsive';
-import { useGetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetToken, } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
-import { createStudentCourse } from 'src/server/api/student';
 // import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
-import { getCheckCourseEnroll, getAcademyCourseContents } from 'src/server/api/content';
-import { getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/api/courses';
+import {
+  getCheckCourseEnroll,
+  getAllContents,
+} from 'src/server/api/content';
+import { getAllPreviewContents } from 'src/server/api/courses';
 
 // import Image from 'src/components/image';
 import Label from 'src/components/label';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
-import RightCard from 'src/sections/lms/courses/rightCard';
 // import ContentList from 'src/sections/lms/courses/contentList';
 import MainSection from 'src/sections/lms/courses/MainSection';
 import ContentList from 'src/sections/lms/courses/contentList';
 import PreviewModal from 'src/sections/lms/courses/PreviewModal';
-import EnrolledModal from 'src/sections/lms/courses/EnrolledModal';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
-import FreeCourseRightCard from 'src/sections/lms/courses/freeCourseRightcard';
+import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
+import SchoolCourseRightCard from './CourseRightCard';
 
 export default function SchoolCourseSingleView({ minimal }) {
   const dispatch = useDispatch();
@@ -48,17 +48,6 @@ export default function SchoolCourseSingleView({ minimal }) {
   const navigate = useNavigate();
   const isWeb = useResponsive('up', 'sm');
   const { token } = useGetToken(TOKEN_PREFIX);
-  const path = useLocation();
-  const query = path.search;
-  const router = useRouter();
-  const refId = query.split('?ref_id=')[1]?.split('&')[0];
-
-  useEffect(() => {
-    if (refId) {
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      useSetEncryptLocalData('encryptedRefId', refId);
-    }
-  }, [refId]);
 
   const {
     loading,
@@ -70,9 +59,9 @@ export default function SchoolCourseSingleView({ minimal }) {
     enrollCheck,
     settingsDetails,
   } = useSelector((state) => ({
-    courseDetails: state.Course.publicCourseDetails,
+    courseDetails: state.schoolCourse.schoolCourseDetails,
     error: state.Course.error,
-    academyContents: state.content.academyContents,
+    academyContents: state.content.contents,
     loading: state.content.loading,
     courseLoading: state.Course.loading,
     previewContents: state.Course.previewContents,
@@ -86,7 +75,6 @@ export default function SchoolCourseSingleView({ minimal }) {
   const [pageContent, setPageContent] = useState(1);
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
-  const [enrolledModalOpen, setEnrolledModalOpen] = useState(false);
 
   const totalContent = academyContents?.total;
   const totalClassCount = Math.ceil(totalContent / 10);
@@ -107,11 +95,11 @@ export default function SchoolCourseSingleView({ minimal }) {
 
   useEffect(() => {
     const credentials = {
-      title: courseTitle,
+      schoolCourseId: params?.id,
       dispatch,
     };
-    dispatch(getPublicCourseDetailsTitle(credentials));
-  }, [dispatch, courseTitle]);
+    dispatch(getSchoolCourseDetails(credentials));
+  }, [dispatch, params?.id]);
 
   useEffect(() => {
     if (courseDetails?._id && token) {
@@ -132,7 +120,7 @@ export default function SchoolCourseSingleView({ minimal }) {
         courseId: courseDetails?._id,
         dispatch,
       };
-      dispatch(getAcademyCourseContents(credentials));
+      dispatch(getAllContents(credentials));
     }
   }, [courseDetails?._id, dispatch, pageContent]);
 
@@ -168,33 +156,7 @@ export default function SchoolCourseSingleView({ minimal }) {
         : navigate(paths.public.quick_register(courseDetails?._id));
     }
   };
-  const freeCourseEnroll = () => {
-    if (isEnrolled) {
-      navigate(
-        academyContents?.contents?.length > 0
-          ? paths.public.course_content_view(courseDetails?._id)
-          : paths.public.course_view(courseDetails?.title.replace(/\s+/g, '-'))
-      );
-    } else {
-      const course = courseDetails?._id;
-      const credentials = {
-        state: { course },
-        setEnrolledModalOpen,
-        dispatch,
-      };
-      dispatch(createStudentCourse(credentials));
-    }
-  };
-  const handleEnrolledModalOpen = () => {
-    setEnrolledModalOpen(false);
-    // if (courseDetails?._id && token) {
-    const credentials = {
-      courseId: courseDetails?._id,
-      dispatch,
-    };
-    dispatch(getCheckCourseEnroll(credentials));
-    // }
-  };
+
 
   // eslint-disable-next-line no-unsafe-optional-chaining
   // const lastElement = courseDetails?.topics_covered?.length - 1;
@@ -254,11 +216,11 @@ export default function SchoolCourseSingleView({ minimal }) {
               {/* Full-width blue box */}
 
               <Grid item xs={12}>
-                <MainSection courseDetails={courseDetails} />
+                <MainSection school="school" courseDetails={courseDetails} />
               </Grid>
               {/* Course content - Left Section */}
               <Container maxWidth="xl" component="main">
-                <Grid item xs={12} sm={4} lg={8} md={5} sx={{minHeight: '700px'}}>
+                <Grid item xs={12} sm={4} lg={8} md={5} sx={{ minHeight: '700px' }}>
                   <Box mt={2}>
                     <CourseOverView
                       highlights={courseDetails?.highlights}
@@ -279,22 +241,11 @@ export default function SchoolCourseSingleView({ minimal }) {
 
                 {/* Sidebar - Right Section */}
                 <Grid item xs={12} sm={4}>
-                  {courseDetails?.course_type === 'FREE' ? (
-                    <FreeCourseRightCard
-                      academyContents={academyContents}
-                      courseDetails={courseDetails}
-                      previewContents={previewContents}
-                    />
-                  ) : (
-                    <RightCard
-                      isEnrolled={isEnrolled}
-                      academyContents={academyContents}
-                      courseDetails={courseDetails}
-                      discountPrice={discountPrice}
-                      previewContents={previewContents}
-                      settingsDetails={settingsDetails}
-                    />
-                  )}
+                  <SchoolCourseRightCard
+                    academyContents={academyContents}
+                    courseDetails={courseDetails}
+                    previewContents={previewContents}
+                  />
                 </Grid>
               </Container>
             </Grid>
@@ -302,7 +253,7 @@ export default function SchoolCourseSingleView({ minimal }) {
             <Box mt="14px">
               <Box mt={2}>
                 <Grid item xs={12}>
-                  <MainSection courseDetails={courseDetails} />
+                  <MainSection school="school" courseDetails={courseDetails} />
                 </Grid>
 
                 {/* Ensure proper spacing from the button */}
@@ -403,16 +354,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                         <Stack spacing={2}>
                           <Button
                             variant="contained"
-                            onClick={() => {
-                              if (token) {
-                                // eslint-disable-next-line no-unused-expressions
-                                courseDetails?.course_type === 'FREE'
-                                  ? freeCourseEnroll()
-                                  : CourseEnroll();
-                              } else {
-                                navigate(paths.public.quick_register(courseDetails?._id));
-                              }
-                            }}
+                          
                             sx={{
                               mb: 2,
                               backgroundColor: '#1A447B',
@@ -784,13 +726,13 @@ export default function SchoolCourseSingleView({ minimal }) {
                           </Box>
                           <Button
                             variant="contained"
-                            onClick={() => {
-                              if (token) {
-                                freeCourseEnroll();
-                              } else {
-                                router.push(paths.public.quick_register(courseDetails?._id));
-                              }
-                            }}
+                            // onClick={() => {
+                            //   if (token) {
+                            //     freeCourseEnroll();
+                            //   } else {
+                            //     router.push(paths.public.quick_register(courseDetails?._id));
+                            //   }
+                            // }}
                             sx={{
                               mt: 1,
                               backgroundColor: '#1B3A61',
@@ -844,7 +786,7 @@ export default function SchoolCourseSingleView({ minimal }) {
           )}
         </Box>
       )}
-      {courseDetails && token && enrolledModalOpen && (
+      {/* {courseDetails && token && enrolledModalOpen && (
         <EnrolledModal
           academyContents={academyContents}
           courseId={courseDetails?._id}
@@ -855,7 +797,7 @@ export default function SchoolCourseSingleView({ minimal }) {
 
           // onClose={() => setEnrolledModalOpen(false)}
         />
-      )}
+      )} */}
       {previewContents?.contents?.length > 0 && (
         <PreviewModal
           title={courseDetails?.title}
