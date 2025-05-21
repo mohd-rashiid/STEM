@@ -14,7 +14,6 @@ import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
 import PopupBanner from './popup-banner';
-import CourseSearchBar from '../searchbar';
 
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
@@ -98,12 +97,7 @@ export default function AcademyLandingView() {
   }, [courseCategoriesList?.total, dispatch]);
 
   return (
-    <>
-      {!isWeb && (
-        <Box sx={{ mt: 6 }}>
-          <CourseSearchBar />
-        </Box>
-      )}
+    
       <Container
         maxWidth="xl"
         component="main"
@@ -149,6 +143,5 @@ export default function AcademyLandingView() {
           />
         </Box>
       </Container>
-    </>
   );
 }
