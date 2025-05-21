@@ -110,8 +110,6 @@ export default function MainHeader({ noBanner }) {
   return (
     <AppBar sx={{ backgroundColor: '#fff' }}>
       {/* Banner Section */}
-      {/* Banner Section */}
-      {/* Banner Section */}
       {!noBanner && bannerData?.show_banner && (
         <Stack
           display="flex"
@@ -128,7 +126,7 @@ export default function MainHeader({ noBanner }) {
                 color: colors.stem_orange,
                 fontStyle: 'italic',
                 fontWeight: 'bold',
-                marginRight: 1, // Added margin for spacing
+                marginRight: 1,
               }}
             >
               Event Started on
@@ -161,7 +159,7 @@ export default function MainHeader({ noBanner }) {
         </Stack>
       )}
 
-      {/* Main Header */}
+      {/* Main Toolbar */}
       <Toolbar
         disableGutters
         sx={{
@@ -174,9 +172,7 @@ export default function MainHeader({ noBanner }) {
             duration: theme.transitions.duration.shorter,
           }),
           ...(offsetTop && {
-            ...bgBlur({
-              color: theme.palette.background.default,
-            }),
+            ...bgBlur({ color: theme.palette.background.default }),
             height: {
               md: HEADER.H_DESKTOP_OFFSET,
             },
@@ -194,6 +190,7 @@ export default function MainHeader({ noBanner }) {
         >
           <LogoAcademy />
 
+          {/* Desktop Search */}
           {mdUp &&
             (location.pathname === `${paths.public.academy_landing}/home` ? (
               <CourseSearchBar />
@@ -201,24 +198,25 @@ export default function MainHeader({ noBanner }) {
               <CourseSearchDropdown />
             ))}
 
+          {/* Buttons & Menu */}
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
               {!token && mdUp && (
                 <LoginButton
                   variant="contained"
-                  sx={{ backgroundColor: colors.stem_blue, color: colors?.white }}
+                  sx={{ backgroundColor: colors.stem_blue, color: colors.white }}
                   title="Sign up"
                   path={paths.public.academy_regstration}
                 />
               )}
               {!token && mdUp && (
-                <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />
+                <LoginButton path={paths.public.academy_login} sx={{ color: colors.stem_blue }} />
               )}
               {token && mdUp && (
                 <Button
                   onClick={handleProfileViewClick}
                   variant="outlined"
-                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                  sx={{ mr: 1, color: colors.stem_blue, width: 'max-content' }}
                 >
                   Account
                 </Button>
@@ -227,7 +225,7 @@ export default function MainHeader({ noBanner }) {
                 <Button
                   onClick={handleCoursesViewClick}
                   variant="outlined"
-                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                  sx={{ mr: 1, color: colors.stem_blue, width: 'max-content' }}
                 >
                   My Learning
                 </Button>
@@ -238,6 +236,17 @@ export default function MainHeader({ noBanner }) {
           </Box>
         </Container>
       </Toolbar>
+
+      {/* Mobile Search - Under Toolbar */}
+      {!mdUp && (
+        <Box sx={{ px: 2, py: 1, backgroundColor: '#fff' }}>
+          {location.pathname === `${paths.public.academy_landing}/home` ? (
+            <CourseSearchBar />
+          ) : (
+            <CourseSearchDropdown />
+          )}
+        </Box>
+      )}
 
       {/* Header Shadow */}
       {offsetTop && <HeaderShadow />}

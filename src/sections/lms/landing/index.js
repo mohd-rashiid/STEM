@@ -103,8 +103,7 @@ export default function AcademyLandingView() {
         <Box sx={{ mt: 6 }}>
           <CourseSearchBar />
         </Box>
-      )}{' '}
-      {/* This ensures it shows above everything else on mobile */}
+      )}
       <Container
         maxWidth="xl"
         component="main"
@@ -128,7 +127,14 @@ export default function AcademyLandingView() {
           </Box>
         )}
 
-        <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0, height: '100%' }}>
+        <Box
+          sx={{
+            width: isWeb ? '80%' : '100%',
+            p: isWeb ? 2 : 0,
+            height: '100%',
+            mt: isWeb ? 0 : 6.5,
+          }}
+        >
           <AcademyHero />
           <CourseListView
             courseList={courseList}
