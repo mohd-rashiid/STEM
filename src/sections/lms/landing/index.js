@@ -99,7 +99,12 @@ export default function AcademyLandingView() {
 
   return (
     <>
-      {!isWeb && <Box sx={{mt:6}}><CourseSearchBar /></Box>} {/* This ensures it shows above everything else on mobile */}
+      {!isWeb && (
+        <Box sx={{ mt: 6 }}>
+          <CourseSearchBar />
+        </Box>
+      )}{' '}
+      {/* This ensures it shows above everything else on mobile */}
       <Container
         maxWidth="xl"
         component="main"
