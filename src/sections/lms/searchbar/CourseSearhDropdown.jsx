@@ -23,6 +23,7 @@ import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import SearchNotFound from 'src/components/search-not-found';
+import useResponsive from 'src/hooks/useResponsive';
 
 import ResultItem from './result-item';
 
@@ -44,6 +45,7 @@ function CourseSearchDropdown() {
     courseList: state.Course.course,
   }));
   const [searchQuery, setSearchQuery] = useState('');
+  const mobile = useResponsive('down', 'md');
 
   const handleClose = useCallback(() => {
     search.onFalse();
@@ -103,7 +105,7 @@ function CourseSearchDropdown() {
   );
 
   const renderButton = (
-    <Stack direction="row" alignItems="center" width="65%">
+    <Stack direction="row" alignItems="center"  width={mobile ? '100%' : '65%'}>
       <Stack
         direction="row"
         alignItems="center"
