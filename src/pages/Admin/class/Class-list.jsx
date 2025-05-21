@@ -20,6 +20,7 @@ import ClassDialog from 'src/sections/class/ClassDialog';
 import SessionList from 'src/sections/class/sessionList';
 import ClassToolBar from 'src/sections/class/ClassToolbar';
 import SessionDialog from 'src/sections/class/SessionDialog';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -30,6 +31,9 @@ export default function ClassList() {
   const [classData, setClassData] = useState({});
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('CLASS');
+
+
   const { classes, labModel, sessionList } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
     classes: state.class.classes,
@@ -215,13 +219,17 @@ export default function ClassList() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateClassDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Class
-            </Button>
+            <Box>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenCreateClassDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Class
+                </Button>
+              )}
+            </Box>
           }
           sx={{
             mb: { xs: 3, md: 5 },

@@ -14,6 +14,7 @@ import {
   Pagination,
   CardContent,
   paginationClasses,
+  IconButton,
 } from '@mui/material';
 
 import { deleteSession, getAllSessions } from 'src/server/api/session';
@@ -21,6 +22,7 @@ import { deleteSession, getAllSessions } from 'src/server/api/session';
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import session from '../../assets/labModel/session.png';
 
@@ -42,6 +44,7 @@ export default function SessionList({ handleEditSession }) {
   const [pageSession, setPageSession] = useState(1);
   const totalSessions = sessionList?.total;
   const sessionCount = Math.ceil(totalSessions / 10);
+  const { isUpdateAllowed, isDeleteAllowed } = usePermission('SESSION');
 
   useEffect(() => {
     const credentials = {
@@ -119,19 +122,27 @@ export default function SessionList({ handleEditSession }) {
                       </Stack>
                     </Box>
                     <Stack direction="row" spacing={1}>
-                      <Tooltip title="Edit">
-                        <Iconify
-                          onClick={() => handleEditSession(item)}
-                          sx={{ cursor: 'pointer' }}
-                          icon="solar:pen-bold"
-                        />
+                      <Tooltip title={isDeleteAllowed ? 'Edit' : "You don't have permission"}>
+                        <span>
+                          <IconButton
+                            disabled={!isUpdateAllowed}
+                            onClick={() => handleEditSession(item)}
+                            sx={{ cursor: 'pointer' }}
+                          >
+                            <Iconify icon="solar:pen-bold" />
+                          </IconButton>
+                        </span>
                       </Tooltip>
-                      <Tooltip title="Delete">
-                        <Iconify
-                          onClick={() => handleDelete(item?._id)}
-                          sx={{ cursor: 'pointer', color: 'red' }}
-                          icon="solar:trash-bin-trash-bold"
-                        />
+                      <Tooltip t title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+                        <span>
+                          <IconButton
+                            disabled={!isDeleteAllowed}
+                            onClick={() => handleDelete(item?._id)}
+                            sx={{ cursor: 'pointer', color: 'red' }}
+                          >
+                            <Iconify icon="solar:trash-bin-trash-bold" />
+                          </IconButton>
+                        </span>
                       </Tooltip>
                     </Stack>
                   </Grid>

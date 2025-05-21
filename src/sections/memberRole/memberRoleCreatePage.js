@@ -187,6 +187,9 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Settings', value: 'SETTINGS' },
     { label: 'Certificate Template', value: 'CERTIFICATE_TEMPLATE' },
     { label: 'Session', value: 'SESSION' },
+    { label: 'School Class', value: 'SCHOOL_CLASS' },
+    { label: 'School Division', value: 'SCHOOL_DIVISION' },
+    { label: 'School Course', value: 'SCHOOL_COURSE' },
   ];
 
   const options = watch('options');

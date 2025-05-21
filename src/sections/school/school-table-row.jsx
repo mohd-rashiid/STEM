@@ -65,7 +65,7 @@ export default function SchoolTableRow({
     });
   };
 
-  console.log('role', role);
+  console.log('isDetailsReadAllowed', isDetailsReadAllowed);
 
   return (
     <>
@@ -127,7 +127,7 @@ export default function SchoolTableRow({
         sx={{ width: 160 }}
       >
         <Tooltip title={isDetailsReadAllowed ? 'View Details' : "You don't have permission"}>
-          <MenuItem disabled={isDetailsReadAllowed} onClick={() => handleViewClick(_id)}>
+          <MenuItem disabled={!isDetailsReadAllowed} onClick={() => handleViewClick(_id)}>
             <Iconify icon="solar:eye-bold" />
             View
           </MenuItem>

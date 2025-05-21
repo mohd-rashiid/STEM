@@ -23,6 +23,7 @@ import {
   TableContainer,
   // TablePagination,
   CircularProgress,
+  Tooltip,
 } from '@mui/material';
 
 // import Label from 'src/components/label/Label';
@@ -41,6 +42,7 @@ import ListHead from 'src/sections/common/ListHead';
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -72,6 +74,7 @@ export default function SchoolUser() {
     tab: 0,
     label: 'courses',
   });
+  const { isCreateAllowed, isUpdateAllowed, isDeleteAllowed } = usePermission('SCHOOL_USER');
 
   const [openSchoolUserId, setOpenSchoolUserId] = useState({});
 
@@ -279,14 +282,16 @@ export default function SchoolUser() {
               </CSVLink>
             </Button>
           )}
-          <Button
-            onClick={() => setOpenCreateSchoolUserDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
-            type="button"
-          >
-            New School User
-          </Button>
+          {isCreateAllowed && (
+            <Button
+              onClick={() => setOpenCreateSchoolUserDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+              type="button"
+            >
+              New School User
+            </Button>
+          )}
         </Stack>
       </Stack>
 
@@ -435,20 +440,34 @@ export default function SchoolUser() {
 
                         <TableCell align="right">
                           <Stack direction="row" alignItems="center" justifyContent="end">
-                            <IconButton
-                              size="large"
-                              color="inherit"
-                              onClick={() => handleEditClick(item)}
+                            <Tooltip
+                              title={isUpdateAllowed ? 'Edit' : "You don't have permission"}
                             >
-                              <Iconify icon="eva:edit-fill" />
-                            </IconButton>
-                            <IconButton
-                              size="large"
-                              color="error"
-                              onClick={() => handleDeleteClick(item)}
+                              <span>
+                                <IconButton
+                                  disabled={!isUpdateAllowed}
+                                  size="large"
+                                  color="inherit"
+                                  onClick={() => handleEditClick(item)}
+                                >
+                                  <Iconify icon="eva:edit-fill" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
+                            <Tooltip
+                              title={isDeleteAllowed ? 'Delete' : "You don't have permission"}
                             >
-                              <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
+                              <span>
+                                <IconButton
+                                  disabled={!isDeleteAllowed}
+                                  size="large"
+                                  color="error"
+                                  onClick={() => handleDeleteClick(item)}
+                                >
+                                  <Iconify icon="eva:trash-2-outline" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
                           </Stack>
                         </TableCell>
                       </TableRow>
