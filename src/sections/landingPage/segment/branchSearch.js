@@ -104,21 +104,21 @@ function BranchSearch({ px }) {
       // center: 'STEMXpert Ramanattukara',
       //   place: 'India Kerala Kannur Payyanur',
       address: 'Door No.7, Ground Floor, KINFRA Advanced Technology Park, Ramanattukara  ',
-      mobile: ' PH: +91 9400451133',
+      mobile: ' PH: +919400451133',
     },
     {
       heading: 'Crinnolabs',
       // center: 'STEMXpert Kozhikode',
       //   place: 'India Kerala Kannur Payyanur',
       address: 'City Tower Ramanattukara, Kozhikode. ',
-      mobile: 'PH: +91 9400451133',
+      mobile: 'PH: +919400451133',
     },
     {
       heading: 'Techgenius Robotics',
       // center: 'Malappuram',
       //   place: 'Konnar Tower Edavannapara',
       address: 'Konnar Tower Edavannappara, Malappuram ',
-      mobile: 'PH: +91 9400451133',
+      mobile: 'PH: +919400451133',
     },
   ];
   return (

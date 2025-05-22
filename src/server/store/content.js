@@ -15,7 +15,9 @@ import {
   getAcademyCourseContents,
   getAcademyContentsByCourse,
   getallContentsWithsubcontents,
+  getallContentsWithsubcontentsSchool,
   getAcademyCourseContentDetails,
+  getSchoolCourseContentDetails
 } from '../api/content';
 // import { covertToJSON } from '../../utils/stateToJson';
 
@@ -28,8 +30,10 @@ export const contentSlice = createSlice({
     enrollCheck: {},
     academyContents: {},
     academyContentsAll: {},
+    schoolContentsAll: {},
     contentDetails: {},
     academycontentDetails: {},
+    schoolcontentDetails: {},
     createdContent: {},
   },
   reducers: {
@@ -95,6 +99,19 @@ export const contentSlice = createSlice({
       state.error = action.error;
     },
 
+    // get all contents with sub contetns school
+    [getallContentsWithsubcontentsSchool.pending]: (state) => {
+      state.loading = true;
+    },
+    [getallContentsWithsubcontentsSchool.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolContentsAll = action.payload;
+      state.error = {};
+    },
+    [getallContentsWithsubcontentsSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // get enroll check
     [getCheckCourseEnroll.pending]: (state) => {
       state.loading = true;
@@ -256,6 +273,20 @@ export const contentSlice = createSlice({
       state.error = {};
     },
     [getAcademyCourseContentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    
+     // public academy
+    [getSchoolCourseContentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolCourseContentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolcontentDetails = action.payload;
+      state.error = {};
+    },
+    [getSchoolCourseContentDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

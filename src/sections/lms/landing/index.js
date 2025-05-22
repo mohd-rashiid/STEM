@@ -121,7 +121,14 @@ export default function AcademyLandingView() {
           </Box>
         )}
 
-        <Box sx={{ width: isWeb ? '80%' : '100%', p: isWeb ? 2 : 0, height: '100%',mt:isWeb ? 0 : 6.5 }}>
+        <Box
+          sx={{
+            width: isWeb ? '80%' : '100%',
+            p: isWeb ? 2 : 0,
+            height: '100%',
+            mt: isWeb ? 0 : 6.5,
+          }}
+        >
           <AcademyHero />
           <CourseListView
             courseList={courseList}
@@ -136,6 +143,5 @@ export default function AcademyLandingView() {
           />
         </Box>
       </Container>
-    
   );
 }

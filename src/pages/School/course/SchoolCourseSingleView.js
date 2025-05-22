@@ -19,13 +19,13 @@ import {
 import { paths } from 'src/routes/routes/paths';
 
 import useResponsive from 'src/hooks/useResponsive';
-import { useGetToken, } from 'src/hooks/useHandleSessions';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 // import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
 import {
-//   getCheckCourseEnroll,
+  //   getCheckCourseEnroll,
   getAllContents,
 } from 'src/server/api/content';
 import { getAllPreviewContents } from 'src/server/api/courses';
@@ -69,8 +69,10 @@ export default function SchoolCourseSingleView({ minimal }) {
     settingsDetails: state.settings.settingsDetails?.settings,
   }));
 
+
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
+  const course= courseDetails?.school_class?.class?.course;
 
   const [pageContent, setPageContent] = useState(1);
   const [openModal, setOpenModal] = useState(false);
@@ -101,15 +103,15 @@ export default function SchoolCourseSingleView({ minimal }) {
     dispatch(getSchoolCourseDetails(credentials));
   }, [dispatch, params?.id]);
 
-//   useEffect(() => {
-//     if (courseDetails?._id && token) {
-//       const credentials = {
-//         courseId: courseDetails?._id,
-//         dispatch,
-//       };
-//       dispatch(getCheckCourseEnroll(credentials));
-//     }
-//   }, [courseDetails?._id, dispatch, params.id, token]);
+  //   useEffect(() => {
+  //     if (courseDetails?._id && token) {
+  //       const credentials = {
+  //         courseId: courseDetails?._id,
+  //         dispatch,
+  //       };
+  //       dispatch(getCheckCourseEnroll(credentials));
+  //     }
+  //   }, [courseDetails?._id, dispatch, params.id, token]);
 
   useEffect(() => {
     if (courseDetails?._id) {
@@ -117,22 +119,22 @@ export default function SchoolCourseSingleView({ minimal }) {
         page: pageContent,
         search: '',
         limit: 10,
-        courseId: courseDetails?._id,
+        courseId: course?._id,
         dispatch,
       };
       dispatch(getAllContents(credentials));
     }
-  }, [courseDetails?._id, dispatch, pageContent]);
+  }, [courseDetails?._id, dispatch, course?._id, pageContent]);
 
   useEffect(() => {
     if (courseDetails?._id) {
       const credentials = {
-        courseId: courseDetails?._id,
+        courseId: course?._id,
         dispatch,
       };
       dispatch(getAllPreviewContents(credentials));
     }
-  }, [dispatch, courseDetails?._id, token]);
+  }, [dispatch, courseDetails?._id, course?._id,token]);
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -156,7 +158,6 @@ export default function SchoolCourseSingleView({ minimal }) {
         : navigate(paths.public.quick_register(courseDetails?._id));
     }
   };
-
 
   // eslint-disable-next-line no-unsafe-optional-chaining
   // const lastElement = courseDetails?.topics_covered?.length - 1;
@@ -223,14 +224,14 @@ export default function SchoolCourseSingleView({ minimal }) {
                 <Grid item xs={12} sm={4} lg={8} md={5} sx={{ minHeight: '700px' }}>
                   <Box mt={2}>
                     <CourseOverView
-                      highlights={courseDetails?.highlights}
-                      learningOutcomes={courseDetails?.learning_outcomes}
+                      highlights={course?.highlights}
+                      learningOutcomes={course?.learning_outcomes}
                     />
                     <ContentList
                       isEnrolled={isEnrolled}
                       isStudent
                       sessionData={academyContents}
-                      courseDetails={courseDetails}
+                      courseDetails={course}
                       previewContents={previewContents}
                       page={pageContent}
                       setPage={setPageContent}
@@ -243,7 +244,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                 <Grid item xs={12} sm={4}>
                   <SchoolCourseRightCard
                     academyContents={academyContents}
-                    courseDetails={courseDetails}
+                    courseDetails={course}
                     previewContents={previewContents}
                   />
                 </Grid>
@@ -253,14 +254,14 @@ export default function SchoolCourseSingleView({ minimal }) {
             <Box mt="14px">
               <Box mt={2}>
                 <Grid item xs={12}>
-                  <MainSection school="school" courseDetails={courseDetails} />
+                  <MainSection school="school" courseDetails={course} />
                 </Grid>
 
                 {/* Ensure proper spacing from the button */}
                 <Box mt={4}>
                   <CourseOverView
-                    highlights={courseDetails?.highlights}
-                    learningOutcomes={courseDetails?.learning_outcomes}
+                    highlights={course?.highlights}
+                    learningOutcomes={course?.learning_outcomes}
                   />
                   <ContentList
                     isEnrolled={isEnrolled}
@@ -270,7 +271,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                     page={pageContent}
                     setPage={setPageContent}
                     total={totalClassCount}
-                    courseDetails={courseDetails}
+                    courseDetails={course}
                   />
                 </Box>
               </Box>
@@ -348,13 +349,12 @@ export default function SchoolCourseSingleView({ minimal }) {
                       </Box>
                     </Box>
                   )}
-                  {courseDetails && (
+                  {course && (
                     <Box mt={1.5} p={2}>
                       {isEnrolled && (
                         <Stack spacing={2}>
                           <Button
                             variant="contained"
-                          
                             sx={{
                               mb: 2,
                               backgroundColor: '#1A447B',
@@ -380,7 +380,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                             Duration
                           </Typography>
                           <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                            {courseDetails?.duration}
+                            {course?.duration}
                           </Typography>
                         </Stack>
 
@@ -407,7 +407,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                             }}
                           >
                             <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                              {courseDetails?.topics_covered?.map(
+                              {course?.topics_covered?.map(
                                 (topic, index, arr) =>
                                   `${topic}${index !== arr.length - 1 ? ', ' : ''}`
                               )}
@@ -439,7 +439,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                             }}
                           >
                             <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={400}>
-                              {courseDetails?.grades?.map(
+                              {course?.grades?.map(
                                 (grade, index, arr) =>
                                   `${grade.title}${index < arr.length - 1 ? ', ' : ''}`
                               )}
@@ -453,8 +453,8 @@ export default function SchoolCourseSingleView({ minimal }) {
                             Language
                           </Typography>
                           <Typography variant="body2" sx={{ color: '#637381' }} fontWeight={500}>
-                            {courseDetails?.video_language
-                              ? courseDetails.video_language
+                            {course?.video_language
+                              ? course.video_language
                                   .toLowerCase()
                                   .replace(/\b\w/g, (char) => char.toUpperCase())
                               : ''}{' '}
@@ -496,14 +496,14 @@ export default function SchoolCourseSingleView({ minimal }) {
                             Projects
                           </Typography>
 
-                          {courseDetails?.projects?.map((project, index) => (
+                          {course?.projects?.map((project, index) => (
                             <Typography key={index} sx={{ color: '#616161', fontSize: '14px' }}>
                               • {project}
                             </Typography>
                           ))}
                         </Box>
                       </Stack>
-                      {!isEnrolled && courseDetails?.course_type === 'PAID' && (
+                      {!isEnrolled && course?.course_type === 'PAID' && (
                         <Button
                           variant="contained"
                           // href={`${token ? paths.public.course_checkout(courseDetails?._id) : `${paths.public.quick_register}?param=${courseDetails?._id}`}`}
@@ -511,7 +511,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                             if (token) {
                               CourseEnroll();
                             } else {
-                              navigate(paths.public.quick_register(courseDetails?._id));
+                              navigate(paths.public.quick_register(course?._id));
                             }
                           }}
                           sx={{
@@ -532,7 +532,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                         </Button>
                       )}
 
-                      {!isEnrolled && courseDetails?.course_type === 'PAID' && (
+                      {!isEnrolled && course?.course_type === 'PAID' && (
                         <Stack spacing={2}>
                           <Box
                             sx={{
@@ -547,14 +547,14 @@ export default function SchoolCourseSingleView({ minimal }) {
                                 sx={{ mt: 2, color: '#637381' }}
                                 fontWeight={600}
                               >
-                                {courseDetails?.title}
+                                {course?.title}
                               </Typography>
                               <Typography
                                 variant="body2"
                                 sx={{ mt: 2, color: 'black' }}
                                 fontWeight={500}
                               >
-                                ₹{courseDetails?.price}
+                                ₹{course?.price}
                               </Typography>
                             </Stack>
 
@@ -602,9 +602,9 @@ export default function SchoolCourseSingleView({ minimal }) {
                               </Typography>
                               <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
                                 ₹
-                                {courseDetails?.offer_price !== 0
-                                  ? courseDetails?.offer_price
-                                  : courseDetails?.price}
+                                {course?.offer_price !== 0
+                                  ? course?.offer_price
+                                  : course?.price}
                               </Typography>
                             </Stack>
                           </Box>
@@ -636,7 +636,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                           </Stack>
                         </Stack>
                       )}
-                      {!isEnrolled && courseDetails?.course_type === 'FREE' && (
+                      {!isEnrolled && course?.course_type === 'FREE' && (
                         <Stack spacing={2}>
                           <Box
                             sx={{
@@ -652,14 +652,14 @@ export default function SchoolCourseSingleView({ minimal }) {
                                 sx={{ mt: 2, color: '#637381' }}
                                 fontWeight={600}
                               >
-                                {courseDetails?.title}
+                                {course?.title}
                               </Typography>
                               <Typography
                                 variant="body2"
                                 sx={{ mt: 2, color: 'black' }}
                                 fontWeight={500}
                               >
-                                ₹{courseDetails?.price}
+                                ₹{course?.price}
                               </Typography>
                             </Stack>
 
@@ -712,7 +712,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                                   fontWeight={600}
                                   sx={{ textDecoration: 'line-through', color: 'gray' }}
                                 >
-                                  ₹{Number(courseDetails?.price || 0).toLocaleString('en-IN')}
+                                  ₹{Number(course?.price || 0).toLocaleString('en-IN')}
                                 </Typography>
                                 <Typography
                                   variant="body1"
@@ -800,7 +800,7 @@ export default function SchoolCourseSingleView({ minimal }) {
       )} */}
       {previewContents?.contents?.length > 0 && (
         <PreviewModal
-          title={courseDetails?.title}
+          title={course?.title}
           open={openModal}
           videoUrl={currentVideoUrl}
           handleVideoClick={handleVideoClick}

@@ -105,7 +105,7 @@ function CourseSearchDropdown() {
   );
 
   const renderButton = (
-    <Stack direction="row" alignItems="center"  width={mobile ? '100%' : '65%'}>
+    <Stack direction="row" alignItems="center" width={mobile ? '100%' : '65%'}>
       <Stack
         direction="row"
         alignItems="center"

@@ -32,8 +32,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getStudentCourses } from 'src/server/api/student';
 import {
   // getAcademyCourseContents,
-  getallContentsWithsubcontents,
-  getAcademyCourseContentDetails,
+  getallContentsWithsubcontentsSchool,
+  getSchoolCourseContentDetails,
 } from 'src/server/api/content';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
@@ -50,16 +50,16 @@ export default function SchoolContentView({ minimal }) {
   const { isMobile } = useDevice();
 
   const {
-    academycontentDetails,
+    schoolcontentDetails,
     loading,
     // academyContents,
-    academyContentsAll,
+    schoolContentsAll,
     studentCourses,
     studentLoading,
   } = useSelector((state) => ({
-    academycontentDetails: state.content.academycontentDetails,
+    schoolcontentDetails: state.content.schoolcontentDetails,
     academyContents: state.content.academyContents,
-    academyContentsAll: state.content.academyContentsAll,
+    schoolContentsAll: state.content.schoolContentsAll,
     loading: state.content.loading,
     studentCourses: state.student.studentCourses,
     studentLoading: state.student.loading,
@@ -67,7 +67,11 @@ export default function SchoolContentView({ minimal }) {
 
   // console.log('academyContents', academyContents);
 
-  const courseDetails = academycontentDetails?.content?.course;
+  console.log('schoollContentsAll', schoolContentsAll);
+    console.log('schoolcontentDetails', schoolcontentDetails);
+
+  
+  const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
   // const totalContent = academyContentsAll?.total;
@@ -80,14 +84,14 @@ export default function SchoolContentView({ minimal }) {
 
   // Set initial contentId to the first content's ID
   useEffect(() => {
-    if (academyContentsAll?.contents?.length > 0 && !contentId) {
-      setContentId(academyContentsAll.contents[0]?.mainContent?._id);
+    if (schoolContentsAll?.contents?.length > 0 && !contentId) {
+      setContentId(schoolContentsAll.contents[0]?.mainContent?._id);
     }
-  }, [academyContentsAll, contentId]);
+  }, [schoolContentsAll, contentId]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const checkIfMaincontentVideo = useCallback(() =>
-    academyContentsAll?.contents?.some(
+    schoolContentsAll?.contents?.some(
       (content) => content.mainContent?._id === contentId && content.subContents.length > 0
     )
   );
@@ -96,12 +100,12 @@ export default function SchoolContentView({ minimal }) {
   useEffect(() => {
     if (hasSubContents) {
       setActiveTab('document');
-    } else if (academycontentDetails?.content?.video_url) {
+    } else if (schoolcontentDetails?.content?.video_url) {
       setActiveTab('video');
     } else {
       setActiveTab('document');
     }
-  }, [contentId, hasSubContents, academycontentDetails?.content?.video_url]);
+  }, [contentId, hasSubContents, schoolcontentDetails?.content?.video_url]);
   // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
     if (contentId && sortedContents.length > 0) {
@@ -152,19 +156,19 @@ export default function SchoolContentView({ minimal }) {
 
   useEffect(() => {
     if (contentId) {
-      dispatch(getAcademyCourseContentDetails({ contentId, dispatch }));
+      dispatch(getSchoolCourseContentDetails({ contentId, dispatch }));
     }
   }, [dispatch, contentId]);
 
   useEffect(() => {
     if (params?.id) {
-      dispatch(getallContentsWithsubcontents({ courseId: params?.id, dispatch }));
+      dispatch(getallContentsWithsubcontentsSchool({ courseId: params?.id, dispatch }));
     }
   }, [params?.id, dispatch]);
 
   useEffect(() => {
-    setSortedContents(academyContentsAll?.contents || []);
-  }, [academyContentsAll]);
+    setSortedContents(schoolContentsAll?.contents || []);
+  }, [schoolContentsAll]);
 
   // Handle next content navigation
   const handleNext = () => {
@@ -254,14 +258,14 @@ export default function SchoolContentView({ minimal }) {
   };
 
   const TABS = [];
-  if (academycontentDetails?.content?.video_url && !hasSubContents) {
+  if (schoolcontentDetails?.content?.video_url && !hasSubContents) {
     TABS.push({
       value: 'video',
       label: 'Video',
       icon: <PlayCircleIcon fontSize="small" />,
     });
   }
-  if (academycontentDetails?.content?.pdf_url) {
+  if (schoolcontentDetails?.content?.pdf_url) {
     TABS.push({
       value: 'document',
       label: 'Materials',
@@ -292,7 +296,7 @@ export default function SchoolContentView({ minimal }) {
           <CourseContentsCard
             studentCourses={studentCourses}
             courseDetails={courseDetails}
-            academyContents={academyContentsAll}
+            academyContents={schoolContentsAll}
             onContentClick={handleContentClick}
             Id={contentId}
           />
@@ -322,8 +326,8 @@ export default function SchoolContentView({ minimal }) {
 
             <Box mb={2} mx={2}>
               <Typography fontSize={24} fontWeight={700}>
-                {academycontentDetails?.content?.main_content?.title ||
-                  academycontentDetails?.content?.title}
+                {schoolcontentDetails?.content?.main_content?.title ||
+                  schoolcontentDetails?.content?.title}
               </Typography>
             </Box>
 
@@ -427,11 +431,11 @@ export default function SchoolContentView({ minimal }) {
                   {/* )} */}
                 </Stack>
 
-                {academycontentDetails?.content?.is_sub_content && (
+                {schoolcontentDetails?.content?.is_sub_content && (
                   <Stack direction="row" alignItems="start" px={2} my={2} gap={1} width="100%">
                     <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
                     <Typography fontWeight="bold">
-                      {academycontentDetails?.content?.title}
+                      {schoolcontentDetails?.content?.title}
                     </Typography>
                   </Stack>
                 )}
@@ -445,7 +449,7 @@ export default function SchoolContentView({ minimal }) {
                     activeTab={activeTab}
                     isMaincontentVideo={checkIfMaincontentVideo}
                     studentCourses={studentCourses}
-                    academyContentsAll={academyContentsAll}
+                    academyContentsAll={schoolContentsAll}
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
                   />

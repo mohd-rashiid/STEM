@@ -169,7 +169,9 @@ const lmsRoutes = [
     path: 'academy',
     element: (
       <MainLayout fallback={<SplashScreen />}>
-        <Outlet />
+        <div style={{ minHeight: '100vh' }}>
+          <Outlet />
+        </div>
       </MainLayout>
     ),
     children: [

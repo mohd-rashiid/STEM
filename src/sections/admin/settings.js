@@ -50,7 +50,8 @@ export default function SettingsForm() {
       whatsapp_number: Yup.string(),
     }),
     social_links: Yup.object().shape({
-      whatsapp: Yup.string(),
+      whatsapp: Yup.number(),
+      whatsapp_chanel: Yup.string(),
       instagram: Yup.string(),
       facebook: Yup.string(),
       linkedIn: Yup.string(),
@@ -88,6 +89,7 @@ export default function SettingsForm() {
       },
       social_links: {
         whatsapp: settingsDetails?.social_links?.whatsapp,
+        
         instagram: settingsDetails?.social_links?.instagram,
         facebook: settingsDetails?.social_links?.facebook,
         linkedIn: settingsDetails?.social_links?.linkedIn,
@@ -261,6 +263,14 @@ export default function SettingsForm() {
           {!mdUp && <CardHeader title="Details" />}
 
           <Stack spacing={3} sx={{ p: 3 }}>
+            <Stack spacing={1.5}>
+              <RHFTextField
+                InputLabelProps={{ shrink: true }}
+                type='number'
+                name="social_links.whatsapp"
+                label="Whatsapp Number"
+              />
+            </Stack>
             <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}

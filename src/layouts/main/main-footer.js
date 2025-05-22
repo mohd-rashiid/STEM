@@ -298,12 +298,12 @@ const MainFooter = () => {
                     <LinkedInIcon sx={{ marginRight: 1 }} />
                   </a>
                   <a
-                    href="https://api.whatsapp.com/send?phone=919400451133"
+                    href="https://api.whatsapp.com/send?phone=919400451133" // todo 
                     target="_blank"
                     style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
-                    <WhatsAppIcon sx={{ marginRight: 1 }} />
+                    <WhatsAppIcon sx={{ marginRight: 1 }}  />
                   </a>
                   {/* <YouTubeIcon /> */}
                 </Box>
