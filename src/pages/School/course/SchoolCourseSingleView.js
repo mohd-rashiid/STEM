@@ -25,7 +25,7 @@ import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
 // import exclusiveImage from 'src/assets/other/Exclusive_badge.png';
 import {
-  getCheckCourseEnroll,
+//   getCheckCourseEnroll,
   getAllContents,
 } from 'src/server/api/content';
 import { getAllPreviewContents } from 'src/server/api/courses';
@@ -101,15 +101,15 @@ export default function SchoolCourseSingleView({ minimal }) {
     dispatch(getSchoolCourseDetails(credentials));
   }, [dispatch, params?.id]);
 
-  useEffect(() => {
-    if (courseDetails?._id && token) {
-      const credentials = {
-        courseId: courseDetails?._id,
-        dispatch,
-      };
-      dispatch(getCheckCourseEnroll(credentials));
-    }
-  }, [courseDetails?._id, dispatch, params.id, token]);
+//   useEffect(() => {
+//     if (courseDetails?._id && token) {
+//       const credentials = {
+//         courseId: courseDetails?._id,
+//         dispatch,
+//       };
+//       dispatch(getCheckCourseEnroll(credentials));
+//     }
+//   }, [courseDetails?._id, dispatch, params.id, token]);
 
   useEffect(() => {
     if (courseDetails?._id) {

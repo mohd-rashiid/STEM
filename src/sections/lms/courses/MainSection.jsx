@@ -22,7 +22,6 @@ export default function MainSection({ school, courseDetails }) {
   return (
     <Box
       sx={{
-        m: school ? 3 : 0,
         borderRadius: school ? 2 : 0,
         backgroundColor: '#1A447B',
         width: '100%',

@@ -70,6 +70,7 @@ import AcademyRegistrationView from 'src/sections/auth/academyRegistration/acade
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
 import SchoolCourseSingleView from 'src/pages/School/course/SchoolCourseSingleView';
+import SchoolContentView from 'src/pages/School/course/SchoolContentView';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -855,6 +856,10 @@ const schoolUserRoutes = [
   {
     path: 'course/:id',
     element: <SchoolCourseSingleView />,
+  },
+  {
+    path: 'course/content/:id',
+    element: <SchoolContentView/>,
   },
   {
     path: 'session/:id',

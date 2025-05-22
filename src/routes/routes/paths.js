@@ -29,6 +29,8 @@ export const paths = {
     academy_regstration: '/academy-registration',
     course_view: (id) => `${ROOTS.LMS}/course/${id}`,
     course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
+    school_course_content_view: (id) => `${ROOTS.LMS}/course/content/${id}`,
+
     quick_register: (id) => `/academy-quick-register/${id}`,
     course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
     student_courses: `${ROOTS.LMS}/courses`,
@@ -115,6 +117,7 @@ export const paths = {
     course_view: (id) => `${ROOTS.DASHBOARD}/course/${id}`,
     course_create: `${ROOTS.DASHBOARD}/course/create`,
     course_update: (id) => `${ROOTS.DASHBOARD}/course/update/${id}`,
+    course_content_view: (id) => `${ROOTS.DASHBOARD}/course/content/${id}`,
 
     course_category: `${ROOTS.DASHBOARD}/course/category`,
     course_grade: `${ROOTS.DASHBOARD}/course/grade`,

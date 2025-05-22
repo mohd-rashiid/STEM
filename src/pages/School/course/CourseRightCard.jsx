@@ -1,21 +1,20 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
+// import { useSelector } from 'react-redux';
 
 import { Box, Stack, Button, CardMedia, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useGetToken } from 'src/hooks/useHandleSessions';
+// import { useGetToken } from 'src/hooks/useHandleSessions';
 
-import { TOKEN_PREFIX } from 'src/server/api/http';
+// import { TOKEN_PREFIX } from 'src/server/api/http';
 import PlayCircle from 'src/assets/other/play_circle.svg';
-import { createStudentCourse } from 'src/server/api/student';
+// import { createStudentCourse } from 'src/server/api/student';
 
 import Label from 'src/components/label';
 import PreviewModal from 'src/pages/LMS/academySingleView/PreviewModal';
-
 
 export default function SchoolCourseRightCard({
   courseDetails,
@@ -23,46 +22,47 @@ export default function SchoolCourseRightCard({
   previewContents,
   academyContents,
 }) {
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const [openModal, setOpenModal] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState(null);
 
-  const { token } = useGetToken(TOKEN_PREFIX);
-  const { enrollCheck } = useSelector((state) => ({
-    enrollCheck: state.content.enrollCheck,
-  }));
-  const isEnrolled = enrollCheck?.is_enrolled;
+  // const { token } = useGetToken(TOKEN_PREFIX);
+  // const { enrollCheck } = useSelector((state) => ({
+  //   enrollCheck: state.content.enrollCheck,
+  // }));
+  // const isEnrolled = enrollCheck?.is_enrolled;
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
     setOpenModal(true);
   };
 
-
   const handleCloseModal = () => {
     setOpenModal(false);
     setCurrentVideoUrl(null);
   };
 
- 
-
-  const freeCourseEnroll = () => {
-    if (isEnrolled) {
-      navigate(
-        academyContents?.contents?.length > 0
-          ? paths.public.course_content_view(courseDetails?._id)
-          : paths.public.course_view(courseDetails?.title.replace(/\s+/g, '-'))
-      );
-    } else {
-      const course = courseDetails?._id;
-      const credentials = {
-        state: { course },
-        dispatch,
-      };
-      dispatch(createStudentCourse(credentials));
-    }
+  // const freeCourseEnroll = () => {
+  //   if (isEnrolled) {
+  //     navigate(
+  //       academyContents?.contents?.length > 0
+  //         ? paths.dashboard.course_content_view(courseDetails?._id)
+  //         : paths.dashboard.course_view(courseDetails?.title.replace(/\s+/g, '-'))
+  //     );
+  //   } else {
+  //     const course = courseDetails?._id;
+  //     const credentials = {
+  //       state: { course },
+  //       dispatch,
+  //     };
+  //     dispatch(createStudentCourse(credentials));
+  //   }
+  // };
+  
+  const contnentView = (courseId) => {
+    navigate(paths.dashboard.course_content_view(courseId));
   };
 
   return (
@@ -72,7 +72,7 @@ export default function SchoolCourseRightCard({
 
         position: 'absolute',
         top: '50px',
-        right: { lg: '100px', xl: '200px' },
+        right: { lg: '50px', xl: '100px' },
         borderRadius: 1,
         width: 350,
         boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
@@ -155,33 +155,27 @@ export default function SchoolCourseRightCard({
 
         {courseDetails && (
           <Box mt={1.5} p={2}>
-              <Stack spacing={2}>
-                <Button
-                  variant="contained"
-                  onClick={() => {
-                    if (token) {
-                      freeCourseEnroll();
-                    } else {
-                      navigate(paths.public.quick_register(courseDetails?._id));
-                    }
-                  }}
-                  sx={{
-                    mb: 2,
-                    backgroundColor: '#1A447B',
-                    color: 'white',
-                    borderRadius: '5px',
-                    textTransform: 'none',
-                    padding: '10px 18px',
-                    width: '100%',
-                    fontWeight: 'bold',
-                    '&:hover': {
-                      backgroundColor: '#1A3360',
-                    },
-                  }}
-                >
-                  View Course
-                </Button>
-              </Stack>
+            <Stack spacing={2}>
+              <Button
+                variant="contained"
+                onClick={() => contnentView(courseDetails?._id)}
+                sx={{
+                  mb: 2,
+                  backgroundColor: '#1A447B',
+                  color: 'white',
+                  borderRadius: '5px',
+                  textTransform: 'none',
+                  padding: '10px 18px',
+                  width: '100%',
+                  fontWeight: 'bold',
+                  '&:hover': {
+                    backgroundColor: '#1A3360',
+                  },
+                }}
+              >
+                View Course
+              </Button>
+            </Stack>
             <Stack spacing={2}>
               {/* Duration */}
               <Stack direction="row" justifyContent="space-between">
@@ -307,8 +301,6 @@ export default function SchoolCourseRightCard({
                 ))}
               </Box>
             </Stack>
-
-       
           </Box>
         )}
       </Stack>
