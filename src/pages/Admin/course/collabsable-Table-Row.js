@@ -151,7 +151,6 @@ export default function CollapsibleTableRow({
             )}
           </Stack>
         </TableCell>
-        {isAcademyCourse && (
           <TableCell align="left">
             {subContents?.length > 0 ? (
               <Stack direction="row" alignItems="center" spacing={1}>
@@ -187,14 +186,13 @@ export default function CollapsibleTableRow({
               </Button>
             )}
           </TableCell>
-        )}
-        {!isAcademyCourse && (
+        
           <TableCell align="center">
             <Label color={row?.is_free ? 'success' : 'warning'} sx={{ width: '59px' }}>
               {row?.is_free ? 'Free' : 'Paid'}
             </Label>
           </TableCell>
-        )}
+  
         {/* <TableCell align="center">Demo</TableCell> */}
         <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
